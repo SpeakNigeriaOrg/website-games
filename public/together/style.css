@@ -17,9 +17,11 @@
 .card.part { background: #fff3d6; box-shadow: 0 0 0 4px #e9a23b, 0 6px 0 rgba(0,0,0,.18); }
 .card.pouring { position: fixed; z-index: 6; pointer-events: none; }
 /* a bound piece (the ì- of ìgbálẹ̀): no picture, so a round written bubble with the same warm frame */
-.card.text { border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-.written { font: 900 clamp(26px, 40%, 72px)/1 system-ui, sans-serif; color: #7a4a12; letter-spacing: .02em; white-space: nowrap; }
-.card.text .written { font-size: min(9vmin, 64px); }
+.card.text { border-radius: 50%; display: flex; align-items: center; justify-content: center; container-type: size; }
+.written { font: 700 clamp(26px, 40%, 72px)/1 Andika, system-ui, sans-serif; color: #7a4a12; letter-spacing: .02em; white-space: nowrap; }
+/* Long pieces shrink to stay inside the circle: about 0.6em per letter plus the hyphen, kept within 78% of the
+   circle's width (cqw). Andika is wider than the system font was, and àtẹ́lẹ̀- touched the ring without this. */
+.card.text .written { font-size: min(9vmin, 64px, calc(78cqw / (var(--len, 1) * 0.6 + 0.4))); }
 .card.talking { animation: talk .3s ease-in-out infinite; }
 @keyframes talk { 50% { transform: scale(1.05, .96); } }
 .card.moving { z-index: 3; transition: left .5s cubic-bezier(.3,1.3,.5,1), top .5s cubic-bezier(.3,1.3,.5,1), width .5s, height .5s; }

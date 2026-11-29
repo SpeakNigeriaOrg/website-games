@@ -12,7 +12,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body.game {
-  font-family: "Nunito", system-ui, sans-serif;
+  font-family: "Andika", system-ui, sans-serif;
   background: var(--paper);
   color: var(--ink);
   touch-action: manipulation;

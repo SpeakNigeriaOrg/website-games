@@ -35,6 +35,13 @@ tools/
   segmenter/       - local SAM-2 click-to-segment authoring tool for the
                      story game (see its README)
   smoke/           - headless-Chrome check of the three games
+  build-fonts.py   - builds dev/games/fonts/ (copied to public/fonts/ by
+                     assemble_site.mjs): Andika in the games, chosen for
+                     children learning to read and for every Nigerian
+                     language's letters; Noto Serif + Noto Sans on the
+                     landing page, matching speaknigeria.org. One file per
+                     face, so tone marks stay attached to underdotted letters.
+                     fonts.css in that folder explains the choice.
   kit_to_practice.mjs - builds the three games' data from the suite's kit
 wrangler.toml      - Cloudflare Pages deploy config
 ```

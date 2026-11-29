@@ -62,8 +62,10 @@ function place() {
 
 // ---------------------------------------------------------------- pieces
 
+/** Letters in a written piece, not counting tone marks or the hyphen: sizes long pieces such as àtẹ́lẹ̀- to fit. */
+const letters = (t) => t.normalize('NFD').replace(/[^\p{L}]/gu, '').length;
 /** A picture card, or for a bound piece (ì-) a written bubble: it has no picture and is never said alone. */
-const face = (w) => (w.text ? `<span class="written">${w.display}</span>` : `<img src="${w.image}" alt="">`);
+const face = (w) => (w.text ? `<span class="written" style="--len:${letters(w.display)}">${w.display}</span>` : `<img src="${w.image}" alt="">`);
 function card(w, cls) {
   const b = el('button', 'card ' + cls + (w.text ? ' text' : ''), face(w));
   b.setAttribute('aria-label', w.text ? w.display : 'picture');
@@ -274,7 +276,6 @@ async function nextTurn() {
 /** The finale's record of one compound built: its parts, small, then the whole (part + part = whole). */
 function madeHtml(w) {
   // a written piece's --len (its letters, not its tone marks) shrinks long pieces such as àtẹ́lẹ̀- to fit
-  const letters = (t) => t.normalize('NFD').replace(/[^\p{L}]/gu, '').length;
   const parts = partsOf(w, content.byId).map((p) => (p.text ? `<span class="bit written" style="--len:${letters(p.display)}">${p.display}</span>` : `<img class="bit" src="${p.image}" alt="">`)).join('<b>+</b>');
   return `<div class="made">${parts}<b>=</b><img class="whole" src="${w.image}" alt=""></div>`;
 }

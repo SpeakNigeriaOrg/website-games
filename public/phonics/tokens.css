@@ -29,10 +29,10 @@
   --accent-videos:  #2E6F9E;  /* sky blue     */
 
   /* ===== TYPOGRAPHY ===== */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body:    'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  --font-mono:    'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
-  --font-yoruba:  'Noto Serif', 'Charis SIL', Georgia, serif; /* robust diacritic support */
+  --font-display: 'Andika', system-ui, sans-serif;
+  --font-body:    'Andika', system-ui, sans-serif;
+  --font-mono:    'Andika', system-ui, sans-serif; /* small tone labels; nothing needs fixed width */
+  --font-yoruba:  'Andika', 'Charis SIL', system-ui, sans-serif; /* covers tone marks over underdots */
 
   /* ===== SPACING / TYPE SCALE ===== */
   --step--1: clamp(0.83rem, 0.79rem + 0.2vw, 0.94rem);

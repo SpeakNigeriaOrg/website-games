@@ -1,0 +1,36 @@
+/* Speak Nigeria games: web fonts, served from this site. Built by tools/build-fonts.py.
+
+   Andika (SIL) in the games: designed for children learning to read (single-storey
+   a and g, an l that can't be mistaken for I), and it covers every Nigerian language
+   we plan for: Yorùbá ẹ ọ ṣ, Igbo ị ụ ṅ, Hausa and Fulfulde ɓ ɗ ƙ ƴ ʼ, Edo and Efik
+   ɛ ɔ, with tone marks positioned over underdots. Nunito, which it replaces, had no
+   ǹ, ƙ, ɛ or ɔ. Andika has no weight above 700, so 800 and 900 render as Bold.
+
+   Noto Serif + Noto Sans on the landing page, matching speaknigeria.org.
+
+   One file per face and no unicode-range, on purpose: a letter, its underdot and its
+   tone mark must come from the same file, or the browser can't position the marks. */
+@font-face {
+  font-family: 'Andika'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("Andika-Regular-c4d067fb25.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Andika'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("Andika-Medium-ffa671351c.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Andika'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("Andika-SemiBold-a028bf55bf.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Andika'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("Andika-Bold-a0123b8e5d.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Noto Sans'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("NotoSans-107e0103c4.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Noto Serif'; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("NotoSerif-0828f9d105.woff2") format("woff2");
+}
