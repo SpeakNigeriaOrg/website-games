@@ -1,0 +1,27 @@
+{
+  "order": 9, "slug": "things-parents-say", "kind": "topic", "shelf": "family",
+  "question": "Things Yorùbá parents say to little children",
+  "crumb": "Things parents say",
+  "teaser": "Come, sit, eat, don't cry: the words of an ordinary day",
+  "title": "Yorùbá phrases for parents: come, sit down, eat, don't cry (with audio) | Speak Nigeria",
+  "description": "Everyday Yorùbá a parent says to a small child, each with a native speaker's recording: come is wá, sit down is jókòó, eat is jẹun, don't cry is má sunkún. With whole sentences and a one-minute game.",
+  "lede": "Not a vocabulary list: the things you already say twenty times a day. Start with one.",
+  "headline": "wa_come",
+  "labels": { "fi_sile_leave_it": "leave it, put it down", "wa_come": "come", "jokoo_sit": "sit down", "dide_stand": "stand up", "jeun_eat": "eat", "sun_to_sleep": "sleep", "we_to_bathe": "have a bath", "omo_daadaa_good_child": "good boy, good girl", "o_ti_to_enough": "that's enough", "o_gbona_hot": "it's hot", "o_doti_dirty": "it's dirty", "ebi_n_pa_e_you_hungry": "you are hungry", "omo_mi_my_baby": "my baby, my child", "ma_not": "do not", "sunkun_weep": "cry" },
+  "groups": [
+    { "k": "Do this", "title": "Come, sit, eat", "ids": ["wa_come", "jokoo_sit", "dide_stand", "jeun_eat", "mu_omi_drink_water", "sun_to_sleep", "we_to_bathe", "fun_mi_give_me", "dii_mu_hold", "nu_u_cleanit", "so_o_nu_throw_away"] },
+    { "k": "Not that", "title": "Gently, no", "note": "The first three begin with {{ma_not}}, the word that turns an instruction into \"don't\".", "ids": ["ma_sunkun_not_cry", "ma_se_bee_stop_that", "ma_fowo_kan_an_no_touch", "fi_sile_leave_it", "jokoo_je_sit_still"] },
+    { "k": "What is going on", "title": "Naming the moment", "ids": ["omo_daadaa_good_child", "omo_mi_my_baby", "ebi_n_pa_e_you_hungry", "o_gbona_hot", "o_doti_dirty", "o_ti_to_enough"] }
+  ],
+  "built": { "title": "Don't cry, taken apart", "note": "Learn {{ma_not}} once and you can hear it at the front of every \"don't\".", "ids": ["ma_sunkun_not_cry"] },
+  "examples": ["1f46203b", "dba39001", "beb2832a", "52170e02", "c5bd4df9", "3cb41c38", "80e67e5f", "f5d36db8"],
+  "examplesTitle": "Whole sentences, at natural speed",
+  "game": { "find": ["wa_come", "jokoo_sit", "jeun_eat", "sun_to_sleep", "dide_stand", "ma_sunkun_not_cry", "mu_omi_drink_water", "fun_mi_give_me"], "say": ["jokoo_sit", "ma_sunkun_not_cry", "mu_omi_drink_water"], "title": "What did Mum say? Hear it, find it", "text": "Listen and touch the picture of what was asked; then beat each one out on the drum and say it along." },
+  "parents": { "title": "Try this at dinner", "steps": [
+    "Choose one instruction you give every evening and say it only in Yorùbá from tonight: {{wa_come}}, {{jokoo_sit}} or {{jeun_eat}}.",
+    "Say it with the gesture you always use. The gesture carries the meaning while the word settles in.",
+    "After a week, add {{mu_omi_drink_water}}. Two phrases used daily beat twenty practised once.",
+    "If you are learning too, say so. Children like being the one who remembers."
+  ] },
+  "next": { "pages": ["first-words", "please", "sorry"], "games": ["helper", "home"] }
+}

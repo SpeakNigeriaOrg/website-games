@@ -20,6 +20,7 @@ export const usable = (w) => !!w && !REJECTED[w.id] && !!w.image && !!w.audio &&
 export const fit = {
   game: 'stretchy',
   job: 'teach', // no wrong answer: pull it long and it says itself slowly
+  turn: 'shown', // nothing is asked, so nothing played here is evidence that a word is known
   voices: 'single', // plays the word's syllable clips one after another
   minFocus: 1,
   roundSize: Object.values(PER_ROUND).reduce((a, b) => a + b, 0),

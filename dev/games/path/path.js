@@ -1,6 +1,7 @@
 // The learning path page: units as rows of stepping stones (path.json, from build.mjs). The next stone bobs;
 // done stones carry a star (the games' finale records them in localStorage). Tapping a stone opens its game
 // with the stone's words and level. Nothing here needs reading: the grown-ups panel holds all the text.
+import { media } from '../engine/media.js';
 const PROGRESS = 'yo-path-progress-v1';
 const progress = () => { try { return JSON.parse(localStorage.getItem(PROGRESS) || '{}'); } catch { return {}; } };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -14,7 +15,7 @@ const [plan, content] = await Promise.all([
   fetch('../content/content.json').then((r) => r.json()),
 ]);
 const words = new Map(content.words.map((w) => [w.id, w]));
-const img = (id) => (words.get(id)?.image ? `../content/${words.get(id).image}` : null);
+const img = (id) => (words.get(id)?.image ? media(`../content/${words.get(id).image}`) : null);
 const done = progress();
 const stones = plan.units.flatMap((u) => u.meetings.flatMap((m) => m.stones));
 const next = stones.find((s) => !done[s.id]);
@@ -33,7 +34,7 @@ for (const u of plan.units) {
   unit.className = 'unit';
   const pics = u.words.map((w) => img(w.id)).filter(Boolean).slice(0, 8);
   const list = u.words.map((w) => { const x = words.get(w.id); return `${w.source === 'curriculum' ? '●' : '○'} <b>${esc(x?.display)}</b> ${esc(short(x?.gloss))}${x?.person === 'Tolani' ? ' (Tolani)' : ''}`; }).join(' · ');
-  unit.innerHTML = `<div class="banner">${u.art ? `<img class="scene" src="../art/unit_${u.art}.webp" alt="">` : ''}<div class="banner-head"><h2 lang="yo">${esc(u.yo)}</h2><span class="en">${esc(u.en)} · ${u.words.length} words</span></div>
+  unit.innerHTML = `<div class="banner">${u.art ? `<img class="scene" src="${media(`../art/unit_${u.art}.webp`)}" alt="">` : ''}<div class="banner-head"><h2 lang="yo">${esc(u.yo)}</h2><span class="en">${esc(u.en)} · ${u.words.length} words</span></div>
     <div class="pics">${pics.map((p) => `<img src="${p}" alt="">`).join('')}</div><div class="words">${list}${u.waiting?.length ? `<br><i>No game can play yet:</i> ${u.waiting.map((id) => esc(words.get(id)?.display)).join(', ')}` : ''}</div></div>`;
   // Stones in order, with a rest between sittings. Within a unit, a sitting after the unit's current one is
   // locked: its stones show, but cannot be opened until the sittings before it are done. Every unit can be
@@ -63,7 +64,7 @@ for (const u of plan.units) {
     if (!locked) a.href = href(s);
     a.id = s.id;
     a.style.left = `${x}px`; a.style.top = `${y}px`;
-    a.style.backgroundImage = `url(../art/game_${s.game}.png)`;
+    a.style.backgroundImage = `url(${media(`../art/game_${s.game}.png`)})`;
     a.setAttribute('aria-label', `${s.game}: ${s.focus.map((id) => words.get(id)?.display).join(', ')}`);
     const thumbs = document.createElement('div');
     thumbs.className = 'thumbs';

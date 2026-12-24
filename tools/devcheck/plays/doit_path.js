@@ -1,5 +1,7 @@
 // Path play-through for Do It!: the round's commands include the step's, the ghost lessons play, one miss and
 // real pointer gestures for every correct action, to the finale and its path button.
+// (the path has no stone for this game now, so run_all.mjs plays it on one that was made up)
+// @run doit --query=path=meal2.understand.1&focus=nu_u_cleanit,so_o_nu_throw_away&review=&level=3
 const g = window.__game;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const wait = async (cond, ms = 40000) => { const t0 = Date.now(); while (!cond()) { if (Date.now() - t0 > ms) throw new Error('timeout; state ' + JSON.stringify(g.state)); await pause(50); } };

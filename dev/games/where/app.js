@@ -7,6 +7,7 @@
 // fill the strip. The first turn of a session is shown by the ghost hand. Demand: a verb's meaning from the word.
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
 import { fit, PLACES } from './fit.js';
+import { media } from '../engine/media.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): places in the yard, clean turns in the round.
 const N_PLACES = path.pickLevel([2, 4, 6]);
@@ -22,9 +23,9 @@ const POSE = {
   basin: { img: 'where_kid_bathe.png', at: [0.5, 1.02], w: 0.95, hide: true },
   chair: { img: 'where_kid_sit.png', at: [0.5, 0.86], h: 0.82 },
 };
-const poseImgs = Object.fromEntries(Object.entries(POSE).map(([k, d]) => { const i = new Image(); i.src = '../art/' + d.img; return [k, i]; }));
-const STAND = '../art/where_kid.png';
-const WALK = new Image(); WALK.src = '../art/where_kid_walk.png';
+const poseImgs = Object.fromEntries(Object.entries(POSE).map(([k, d]) => { const i = new Image(); i.src = media('../art/' + d.img); return [k, i]; }));
+const STAND = media('../art/where_kid.png');
+const WALK = new Image(); WALK.src = media('../art/where_kid_walk.png');
 
 const $ = (id) => document.getElementById(id);
 const bg = $('bg'), placesEl = $('places'), kid = $('kid'), kidImg = kid.querySelector('img');
@@ -52,7 +53,7 @@ const SLOTS = {
 
 function layout() {
   const W = innerWidth, H = innerHeight, landscape = W > H;
-  bg.src = landscape ? '../art/bg_where_wide.png' : '../art/bg_where_tall.png';
+  bg.src = landscape ? media('../art/bg_where_wide.png') : media('../art/bg_where_tall.png');
   bg.style.objectPosition = landscape ? '50% 30%' : '50% 100%'; // landscape: the whole house, not just its door
   const S = SLOTS[landscape ? 'landscape' : 'portrait'];
   const n = places.length || 1;
@@ -92,7 +93,7 @@ function buildRound() {
   const chosen = PLACES.filter((p) => words.some((w) => w.id === p.verb));
   placesEl.innerHTML = '';
   places = chosen.map((def) => {
-    const node = el('button', 'place', `<img src="../art/${def.art}" alt="">`);
+    const node = el('button', 'place', `<img src="${media(`../art/${def.art}`)}" alt="">`);
     node.setAttribute('aria-label', 'place');
     node.dataset.choice = ''; // keyboard: the places are the choices
     node.dataset.place = def.id;
@@ -278,7 +279,7 @@ async function right(p) {
   const c = centre(kid);
   if (!turn.teaching) {
     const clean = queue.done();
-    memory.seen(turn.word.id, clean);
+    queue.remember(turn.word.id);
     if (clean) { strip.add(); confetti(c.x, c.y, 22); }
   } else firstTurn = false;
   await walkTo({ x: 0, y: 0 }, walkMs({ x: 0, y: 0 }));
@@ -306,8 +307,8 @@ async function wrong(p) {
   turn.missed = true; turn.misses++;
   await sleep(300);
   turn.busy = false;
-  await shell.prompt(() => say());
-  if (turn.misses >= 2) await shell.prompt(() => showDrag(turn.place));
+  const heard = await shell.prompt(() => say(), { answerable: true });
+  if (heard && turn.misses >= 2) await shell.prompt(() => showDrag(turn.place));
 }
 
 /** The ghost hand drags a see-through boy to the place (teaching turn, or after two misses). */
@@ -345,14 +346,14 @@ async function nextTurn() {
   turn = { word, place: places.find((p) => p.word === word), teaching, busy: false, missed: false, misses: 0, acting: null };
   await sleep(450);
   if (teaching) await shell.prompt(async () => { await say(); await sleep(250); await showDrag(turn.place); await sleep(200); await say(); });
-  else await shell.prompt(() => say());
+  else await shell.prompt(() => say(), { answerable: true });
 }
 
 function endRound() {
   turn = null;
   shell.clearIdle();
   // the boy, tired out, asleep in his bed
-  finale(`<div class="fin-where"><img class="fin-bed" src="../art/where_bed.png" alt=""><img class="fin-kid" src="../art/where_kid_sleep.png" alt=""><span class="fin-z">z</span><span class="fin-z">z</span><span class="fin-z">z</span></div>`, startRound);
+  finale(`<div class="fin-where"><img class="fin-bed" src="${media('../art/where_bed.png')}" alt=""><img class="fin-kid" src="${media('../art/where_kid_sleep.png')}" alt=""><span class="fin-z">z</span><span class="fin-z">z</span><span class="fin-z">z</span></div>`, startRound);
 }
 
 function startRound() {

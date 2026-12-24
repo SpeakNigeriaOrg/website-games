@@ -1,0 +1,166 @@
+{
+  "order": 7,
+  "slug": "family",
+  "kind": "topic",
+  "shelf": "topic",
+  "question": "Family words in Yorùbá: mother, father, brother, sister, aunt, uncle",
+  "crumb": "Family",
+  "teaser": "Older or younger matters more than brother or sister",
+  "title": "Family in Yorùbá, with audio: màmá, bàbá, ẹ̀gbọ́n, àbúrò | Speak Nigeria",
+  "description": "Family words in Yorùbá in a native speaker's voice: màmá, bàbá, ẹ̀gbọ́n (older sibling), àbúrò (younger). Build aunt and uncle from three pieces.",
+  "lede": "Yorùbá sorts brothers and sisters by age first. Once you have that, aunts and uncles build themselves.",
+  "headline": "mama_mother",
+  "clips": {
+    "baba_father": [
+      3.54,
+      4.42
+    ]
+  },
+  "labels": {
+    "mama_mother": "mother, mum",
+    "iya_mother": "mother",
+    "baba_father": "father, dad",
+    "egbon_older_sibling": "older brother or sister",
+    "aburo_younger_sibling": "younger brother or sister",
+    "omo_mi_my_baby": "my child",
+    "oko_husband": "husband",
+    "agba_adult": "an elder, a grown-up",
+    "okunrin_man": "man"
+  },
+  "avatars": {
+    "iya_mother": {
+      "sex": "f",
+      "age": "adult",
+      "side": "iya",
+      "n": 1
+    },
+    "aburo_younger_sibling": {
+      "sex": "f",
+      "age": "child",
+      "side": "none",
+      "n": 2
+    },
+    "oko_husband": {
+      "sex": "m",
+      "age": "adult",
+      "side": "baba",
+      "n": 0
+    },
+    "okunrin_man": {
+      "sex": "m",
+      "age": "adult",
+      "side": "none",
+      "n": 3
+    }
+  },
+  "groups": [
+    {
+      "k": "At home",
+      "title": "The people closest to you",
+      "ids": [
+        "mama_mother",
+        "iya_mother",
+        "baba_father",
+        "egbon_older_sibling",
+        "aburo_younger_sibling",
+        "omo_mi_my_baby",
+        "oko_husband",
+        "agba_adult"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "k": "The big idea",
+      "h": "Older or younger, not brother or sister",
+      "p": [
+        "English asks whether a sibling is a boy or a girl. Yorùbá asks who was born first. {{egbon_older_sibling}} is any brother or sister older than you; {{aburo_younger_sibling}} is any who is younger.",
+        "To say which, add the word for man or woman afterwards. And the same two words reach beyond the house: they are how you place cousins, and your parents' brothers and sisters."
+      ],
+      "review": "The meanings of ẹ̀gbọ́n and àbúrò are from our dictionary. The sentence about cousins is general knowledge that a speaker has not yet approved."
+    }
+  ],
+  "kin": {
+    "title": "Build an aunt or an uncle",
+    "note": "There is no single word for aunt or uncle. You say how they are related: older or younger, your father's or your mother's, man or woman. Three choices make eight people.",
+    "age": [
+      [
+        "egbon",
+        "egbon_older_sibling",
+        "older"
+      ],
+      [
+        "aburo",
+        "aburo_younger_sibling",
+        "younger"
+      ]
+    ],
+    "side": [
+      [
+        "baba",
+        "baba_father",
+        "father's"
+      ],
+      [
+        "iya",
+        "iya_mother",
+        "mother's"
+      ]
+    ],
+    "sex": [
+      [
+        "okunrin",
+        "okunrin_man",
+        "man"
+      ],
+      [
+        "obinrin",
+        "obinrin_woman",
+        "woman"
+      ]
+    ],
+    "heardIn": {
+      "egbon|baba|obinrin": "a30541f7",
+      "egbon|iya|obinrin": "2cb65ce6"
+    },
+    "review": "Five of the eight names are recorded in the kit. The other three are put together here from the same three kit words in the same order, and two of those can be heard inside a recorded sentence. In one recorded sentence the speaker puts \"my\" in the middle of the name, so the order is not fixed in real speech."
+  },
+  "examples": [
+    "8efa3cc3",
+    "c23b8dfb"
+  ],
+  "game": {
+    "find": [
+      "mama_mother",
+      "baba_father",
+      "egbon_older_sibling",
+      "omo_mi_my_baby",
+      "agba_adult"
+    ],
+    "say": [
+      "mama_mother",
+      "egbon_older_sibling",
+      "aburo_younger_sibling"
+    ]
+  },
+  "parents": {
+    "title": "Try this with the family photos",
+    "steps": [
+      "Open the photos on your phone and name who is in each one: {{mama_mother}}, {{baba_father}}, {{egbon_older_sibling}}.",
+      "For brothers and sisters ask one question, \"older or younger than you?\", and give the word: {{egbon_older_sibling}} or {{aburo_younger_sibling}}.",
+      "Use the builder above for one real aunt or uncle. Say the name of the relationship next time they call.",
+      "Many families use the relationship word with the person's name. Ask the elders how yours does it."
+    ]
+  },
+  "next": {
+    "pages": [
+      "first-words",
+      "things-parents-say",
+      "thank-you"
+    ],
+    "games": [
+      "family",
+      "together"
+    ]
+  }
+}

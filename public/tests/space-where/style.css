@@ -1,0 +1,72 @@
+body.game { background: #d3dcd2; }
+#view { position: fixed; inset: 0; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hot button { position: absolute; border: 0; padding: 0; background: none; border-radius: 18px; touch-action: none; cursor: pointer; }
+#label { position: fixed; z-index: 20; left: 50%; bottom: calc(118px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; max-width: min(94vw, 720px); width: max-content; text-align: center; font: 700 clamp(26px, 8vmin, 44px)/1.45 Andika; color: #211c1b; background: #ece4d0; border: 3px solid #211c1b; border-radius: 6px; padding: 2px 18px 6px; pointer-events: none; opacity: 0; transition: opacity .15s; }
+#label.on { opacity: 1; }
+#label.touch.on { pointer-events: auto; cursor: pointer; }
+#label.long { font-size: clamp(21px, 5.6vmin, 32px); }
+.mute { font-size: .62em; margin-left: .4em; opacity: .75; vertical-align: .1em; }
+/* touch it again and there is more: a finger, and something said */
+.more { display: inline-flex; align-items: center; gap: 4px; margin-left: 14px; padding: 0 9px 0 5px; height: 32px; font-size: 20px; line-height: 1; background: #fff; border: 2px solid #211c1b; border-radius: 16px 16px 16px 3px; vertical-align: .18em; }
+.more i { font-style: normal; animation: press 1.3s ease-in-out infinite; }
+.more b { width: 6px; height: 6px; border-radius: 50%; background: #211c1b; }
+@keyframes press { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -4px; } }
+.own { color: #9c2f1d; text-decoration: underline 3px; text-underline-offset: .18em; }
+.now { background: #f3d78f; border-radius: 4px; }
+#balloon { position: fixed; z-index: 22; display: none; min-width: 96px; min-height: 90px; max-width: min(88vw, 400px); padding: 8px 18px 10px; border: 3px solid #211c1b; border-radius: 24px; background: #fff; color: #211c1b; font: 700 clamp(21px, 5.6vmin, 28px)/1.45 Andika; cursor: pointer; }
+#balloon.on { display: block; animation: open .28s ease-out; }
+#balloon .in { display: flex; align-items: center; justify-content: center; gap: 12px; }
+#balloon.text .in { display: block; }
+.bars { display: inline-flex; align-items: center; gap: 5px; height: 44px; }
+.bars i { width: 7px; height: 12px; border-radius: 4px; background: #9c2f1d; }
+.talk .bars i { height: 42px; animation: bars .62s ease-in-out infinite alternate; }
+.talk .bars i:nth-child(2) { animation-delay: -.45s; } .talk .bars i:nth-child(3) { animation-delay: -.2s; } .talk .bars i:nth-child(4) { animation-delay: -.55s; } .talk .bars i:nth-child(5) { animation-delay: -.3s; }
+#balloon .again { width: 34px; height: 34px; }
+#balloon.fail .again { width: 42px; height: 42px; color: #9c2f1d; } #balloon.fail .mute { font-size: 30px; margin: 0; }
+@keyframes bars { from { scale: 1 .22; } to { scale: 1 1; } }
+@keyframes open { from { scale: .4; opacity: 0; } 70% { scale: 1.06; } }
+#mode { position: fixed; z-index: 40; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); min-width: 116px; height: 92px; padding: 4px 12px 6px; border-radius: 22px; border: 0; background: #dba02c; color: #211c1b; font: 700 17px/1.3 Andika; box-shadow: var(--shadow); cursor: pointer; }
+#mode i { display: block; font-style: normal; font-size: 36px; line-height: 1.25; }
+
+#label .bars { display: none; height: 26px; margin-left: 14px; vertical-align: .05em; } #label.talk .bars { display: inline-flex; } #label.talk .bars i { height: 24px; width: 5px; } #label.talk .more { display: none; }
+#label { pointer-events: none; } #label.on { pointer-events: auto; cursor: pointer; }
+#balloon.text .in { display: flex; } #balloon { width: max-content; } #balloon.text .bars { flex: none; visibility: hidden; } #balloon.text.saying .bars { visibility: visible; } #balloon.saying .bars i { height: 42px; animation: bars .62s ease-in-out infinite alternate; }
+#balloon.saying .bars i:nth-child(2n) { animation-delay: -.4s; } #balloon.tall .in { flex-wrap: wrap; } #balloon.task .in { display: block; }
+.en { font-size: 20px; line-height: 1.3; flex-basis: 100%; }
+.own { background: #f3d78f; border-radius: 5px; padding: 0 .1em; }
+.now { background: #dba02c; }
+/* a place it could go */
+.mark { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 0; border: 3px dashed #211c1b; border-radius: 50%; background: #fffdf54d; pointer-events: none; animation: breathe 1.6s ease-in-out infinite; }
+.mark.near { border-style: solid; border-width: 5px; border-color: #dba02c; outline: 2px solid #211c1b; background: #fffdf533; scale: 1.4; animation: none; }
+@keyframes breathe { 50% { transform: scale(1.09); } }
+.fleck { position: absolute; width: 11px; height: 11px; margin: -5px; border-radius: 50%; pointer-events: none; animation: fleck .65s ease-out forwards; }
+@keyframes fleck { 70% { opacity: 1; } to { translate: var(--x) var(--y); opacity: 0; } }
+#marks, #hot { position: absolute; inset: 0; pointer-events: none; }
+#hot button { pointer-events: none; }
+#turn { position: fixed; z-index: 40; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); margin-left: -44px; width: 92px; height: 92px; padding: 4px 6px 6px; border-radius: 22px; border: 0; background: #ece4d0; color: #211c1b; font: 700 17px/1.3 Andika; box-shadow: var(--shadow); cursor: pointer; }
+#turn i { display: block; height: 46px; } #turn svg { width: 42px; height: 42px; }
+#turn.call { animation: call 1.1s ease-in-out infinite; background: #dba02c; } #mode { background: #ece4d0; }
+@keyframes call { 50% { scale: 1.09; } }
+#ghost { position: fixed; z-index: 25; font-size: 50px; line-height: 1; pointer-events: none; opacity: 0; }
+#ghost.tap { animation: tap 1.1s ease-in-out 3; } #ghost.carry { animation: carry 2s ease-in-out 2; }
+@keyframes tap { 0%, 100% { opacity: 0; translate: -14px 18px; } 25%, 75% { opacity: 1; translate: -14px 14px; } 50% { opacity: 1; translate: -14px 0; } }
+@keyframes carry { 0% { opacity: 0; translate: -14px 0; } 20% { opacity: 1; translate: -14px 0; } 80% { opacity: 1; translate: -90px -50px; } 100% { opacity: 0; translate: -90px -50px; } }
+[hidden] { display: none !important; }
+@media (max-height: 480px) { #balloon { max-width: 270px; font-size: 21px; } .en { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .more i, #balloon.on, .mark, #turn.call { animation: none; } }
+
+/* the tail: a long thin wedge, drawn line and all, from the balloon to him */
+#balloon .tail, #balloon .tail::after { position: absolute; display: block; content: ''; }
+#balloon[data-side=over] .tail { left: calc(var(--tx) - 13px); top: calc(100% - 1px); width: 24px; height: var(--reach); background: #211c1b; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+#balloon[data-side=over] .tail::after { inset: -3px 0 9px 0; background: #fff; clip-path: polygon(3px 0, calc(100% - 3px) 0, 50% 100%); }
+#balloon[data-side=right] .tail { top: calc(var(--ty) - 15px); right: calc(100% - 1px); height: calc(24px + var(--drop)); width: var(--reach); background: #211c1b; clip-path: polygon(100% 0, 100% 24px, 0 calc(100% - 12px)); }
+#balloon[data-side=right] .tail::after { inset: 0 -3px 0 9px; background: #fff; clip-path: polygon(100% 3px, 100% 21px, 0 calc(100% - 12px)); }
+@media (max-height: 480px) { #balloon { max-width: min(290px, 36vw); } }
+/* A wide screen has a column of its own on the right, and nothing in it lies over the room: his balloon on top, the card under it, the buttons at the foot. */
+@media (min-aspect-ratio: 10/11) {
+  #turn { left: auto; margin: 0; right: calc(142px + env(safe-area-inset-right, 0px)); }
+  #label { left: auto; translate: 0 0; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(120px + env(safe-area-inset-bottom, 0px)); max-width: calc(31vw - 14px); overflow-wrap: anywhere; }
+}
+@media (min-aspect-ratio: 10/11) and (max-height: 480px) { #label { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); font-size: 24px; line-height: 1.3; padding: 2px 12px 4px; } #label .more { margin-left: 8px; } }

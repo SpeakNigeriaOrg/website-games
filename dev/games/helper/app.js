@@ -13,6 +13,7 @@
 // only to a player who has never met it. Levels: 1 = wipe, throw, hold; 2 = and don't touch; 3 = all five.
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, confetti, centre, finale, progressStrip, ghost, shuffle, sleep, el, path } from '../engine/engine.js';
 import { CMDS, THINGS, LEVELS, fit } from './fit.js';
+import { media } from '../engine/media.js';
 
 const GOAL = 6;
 const ART = '../art/helper/';
@@ -35,9 +36,9 @@ async function say() {
 /** The boy doing it, on a card, while Grandma says it again. */
 async function showAct(key) {
   const frames = THINGS[key].act;
-  actImg.src = ART + frames[0] + '.webp';
+  actImg.src = media(ART + frames[0] + '.webp');
   actEl.classList.add('on');
-  const pictures = (async () => { for (const f of frames.slice(1)) { await sleep(1100); actImg.src = ART + f + '.webp'; } await sleep(1300); })();
+  const pictures = (async () => { for (const f of frames.slice(1)) { await sleep(1100); actImg.src = media(ART + f + '.webp'); } await sleep(1300); })();
   await Promise.all([pictures, sleep(250).then(say)]);
   actEl.classList.remove('on');
   await sleep(300);
@@ -49,7 +50,7 @@ function buildCards() {
   thingsEl.innerHTML = '';
   cards = {};
   for (const key of keys) {
-    const node = el('button', 'thing', `<img src="${ART + THINGS[key].thing}.webp" alt="">`);
+    const node = el('button', 'thing', `<img src="${media(`${ART + THINGS[key].thing}.webp`)}" alt="">`);
     node.dataset.choice = '';
     node.setAttribute('aria-label', THINGS[key].thing);
     onTap(node, () => choose(key));
@@ -69,12 +70,19 @@ function cycles(keys, n = 4, last = null) {
   return out.map((key) => ({ key }));
 }
 
+const newQueue = (items, opts) => new Queue(items, { ...opts, key: (it) => it.key }); // a command is the same word every time it is asked
+/** She asks, and the child may answer at once. */
+async function askNow() {
+  turn.answer = shell.decision({ options: keys.length, by: turn.teach ? 'none' : 'meaning' }); // a lesson has just shown the answer
+  await shell.prompt(say, { answerable: true });
+}
+
 async function nextTurn() {
   // never the same command twice running: a missed turn comes back two turns later, which can put it next to its twin
   const p = queue.pending, prev = turn?.key;
   if (p.length && p[0].key === prev) { const j = p.findIndex((it) => it.key !== prev); if (j > 0) [p[0], p[j]] = [p[j], p[0]]; }
   let item = queue.next();
-  if (!item) { queue = new Queue(cycles(keys, 4, turn?.key)); item = queue.next(); }
+  if (!item) { queue = newQueue(cycles(keys, 4, turn?.key), { owed: queue.owed }); item = queue.next(); }
   turn = { ...item, cmd: content.byId[CMDS[item.key]] };
   attempts = 0;
   phase = 'listen';
@@ -91,13 +99,15 @@ async function nextTurn() {
     await showAct(item.key);
     await sleep(500);
   }
-  await shell.prompt(say);
   phase = 'act';
+  await askNow();
 }
 
 async function choose(key) {
   if (phase !== 'act' || shell.locked) return;
   phase = 'busy';
+  if (!turn.teach && !shell.heard()) queue.lucky(); // touched before she has said it
+  turn.answer(key === turn.key);
   shell.lock();
   const card = cards[key];
   if (key === turn.key) {
@@ -107,9 +117,9 @@ async function choose(key) {
     card.classList.add('done');
     await showAct(key);
     card.classList.remove('done');
-    const clean = queue.done();
-    if (clean && !turn.teach) strip.add(); // a lesson's tap copies what was just shown: only real questions earn stars
-    memory.seen(turn.cmd.id, clean);
+    const counts = queue.done();
+    if (counts && !turn.teach) strip.add(); // a lesson's tap copies what was just shown: only real questions earn stars
+    queue.remember(turn.cmd.id);
     return endTurn();
   }
   sfx.boing();
@@ -118,8 +128,8 @@ async function choose(key) {
   await sleep(500);
   if (attempts === 1) {
     queue.miss();
-    await shell.prompt(say);
     phase = 'act';
+    await askNow();
     return;
   }
   // a second miss: the right thing glows, the ghost hand taps it, and the boy does it
@@ -130,7 +140,7 @@ async function choose(key) {
   right.classList.remove('glow');
   await showAct(turn.key);
   queue.done();
-  memory.seen(turn.cmd.id, false);
+  queue.remember(turn.cmd.id);
   endTurn();
 }
 
@@ -162,13 +172,13 @@ function startRound() {
   buildCards();
   strip = progressStrip(shell, goal);
   audio.preload(keys.map((k) => content.byId[CMDS[k]].audio));
-  for (const k of keys) for (const f of THINGS[k].act) new Image().src = ART + f + '.webp';
+  for (const k of keys) for (const f of THINGS[k].act) new Image().src = media(ART + f + '.webp');
   // a command is shown first only if this player has never met it (memory: this browser's record of every word met,
   // so a check stone after its teach stone asks without re-teaching; a new device teaches again)
   const met = memory.read();
   const lessons = keys.filter((k) => !taught.has(k) && !met[CMDS[k]]).map((key) => ({ key, teach: true }));
   lessons.forEach((l) => taught.add(l.key));
-  queue = new Queue([...lessons, ...cycles(keys, 4, lessons.at(-1)?.key)], { cleanToWin: goal });
+  queue = newQueue([...lessons, ...cycles(keys, 4, lessons.at(-1)?.key)], { cleanToWin: goal });
   turn = null;
   nextTurn();
 }
@@ -183,7 +193,7 @@ const shell = createShell({
 
 // For the play-check script: read the turn; tap a thing through the same handler a finger uses.
 window.__game = {
-  get state() { return { phase, locked: shell.locked, level, cmd: turn?.key, teach: !!turn?.teach, attempts, stars: strip?.count ?? 0, goal, keys: [...keys], finished: !!document.querySelector('.finale') }; },
+  get state() { return { phase, locked: shell.locked || !shell.heard(), level, cmd: turn?.key, teach: !!turn?.teach, attempts, stars: strip?.count ?? 0, goal, keys: [...keys], finished: !!document.querySelector('.finale') }; },
   get words() { return keys.map((k) => CMDS[k]); },
   act(key) { return choose(key); },
   card: (key) => cards[key],

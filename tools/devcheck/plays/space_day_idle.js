@@ -1,0 +1,6 @@
+// A Day at Home left alone for two minutes: the day goes on, nobody speaks, nothing asks, nothing breaks.
+const g = window.__game, pause = (ms) => new Promise((r) => setTimeout(r, ms)); while (!g.started) await pause(100);
+const h0 = g.S.hour, t0 = Date.now(); let shown = 0, hours = []; g.STAT.frames.length = 0;
+while (Date.now() - t0 < 120000) { await pause(500); if (g.LOG.length) throw new Error('it spoke by itself: ' + g.LOG); if (g.open || !document.getElementById('shelf').hidden || document.querySelector('.finale')) throw new Error('something opened by itself'); if (document.getElementById('swipe').getAnimations().length) shown++; hours.push(g.S.hour); }
+if (hours.at(-1) <= h0) throw new Error('the day stood still'); if (shown > 14) throw new Error('the turning hand kept on: ' + shown); if (Object.keys(g.kept.heard).length) throw new Error('heard without a touch'); window.__shot('idle');
+const f = g.STAT.frames, m = (k) => f.map((x) => x[k]).sort((a, b) => a - b)[f.length >> 1].toFixed(1); return `from ${h0.toFixed(1)} to ${hours.at(-1).toFixed(1)} o'clock in two minutes, nothing said, nothing opened, the hand shown for ${shown / 2} s; frame gap median ${m(0)} ms, script ${m(1)} ms`;

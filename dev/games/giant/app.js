@@ -7,6 +7,7 @@
 // with the giant collapsing with laughter. Demand: meaning.
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, path } from '../engine/engine.js';
 import { fit, WORDS, EASY, HARD } from './fit.js';
+import { media } from '../engine/media.js';
 
 const ROUND = 8;
 const IMG_W = 721, IMG_H = 1102;
@@ -182,15 +183,14 @@ async function onGiantTap(e) {
   await t;
   await sleep(350);
   turn.busy = false;
-  await shell.prompt(ask);
+  await shell.prompt(ask, { answerable: !turn.teaching });
 }
 
 async function finishTurn() {
-  const clean = !turn.missed;
   if (turn.teaching) firstTurn = false;
   else {
-    queue.done();
-    memory.seen(wordOf(turn.part).id, clean);
+    const clean = queue.done();
+    queue.remember(wordOf(turn.part).id);
     if (clean) {
       const r = giant.getBoundingClientRect();
       confetti(r.left + r.width / 2, Math.max(80, r.top + r.height * 0.2), 20);
@@ -206,7 +206,7 @@ async function startTurn(part, teaching = false) {
   const v = viewFor(part);
   if (v !== view) await setView(v);
   await sleep(300);
-  await shell.prompt(ask);
+  await shell.prompt(ask, { answerable: !turn.teaching });
   if (teaching) {
     const z = ZONES.find((q) => q.part === part).rects[0];
     const r = giant.getBoundingClientRect(), k = r.width / IMG_W;
@@ -249,7 +249,7 @@ async function speedNext() {
   turn = { part: speed.list[speed.i++], missed: false };
   const v = viewFor(turn.part);
   if (v !== view) await setView(v);
-  await shell.prompt(ask);
+  await shell.prompt(ask, { answerable: !turn.teaching });
 }
 
 async function collapse() {
@@ -274,7 +274,7 @@ async function collapse() {
 
 function goodbye() {
   shell.unlock(); shell.clearIdle();
-  finale(`<div class="finale-pic"><img src="../art/giant.png" alt=""></div>`, () => { giant.classList.remove('collapsed'); startRound(); });
+  finale(`<div class="finale-pic"><img src="${media('../art/giant.png')}" alt=""></div>`, () => { giant.classList.remove('collapsed'); startRound(); });
 }
 
 function startRound() {

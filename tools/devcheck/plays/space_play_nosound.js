@@ -1,0 +1,5 @@
+// Sound that cannot start: the balloon must say so and offer to play it again, and playing again must work once sound is back.
+const g = window.__game, pause = (ms) => new Promise((r) => setTimeout(r, ms)), b = document.getElementById('balloon'); while (!g.started) await pause(100);
+const { audio } = await import('../engine/engine.js'), real = audio.ctx.resume.bind(audio.ctx); await audio.ctx.suspend(); audio.ctx.resume = () => Promise.resolve();
+document.querySelector('[data-choice=dad]').__tap(); for (let i = 0; i < 60 && !/fail/.test(b.className); i++) await pause(100); if (!/fail/.test(b.className) || !b.querySelector('.mute')) throw new Error('silence was not shown: ' + b.className); window.__shot('nosound'); await pause(500);
+audio.ctx.resume = real; await real(); const n = g.LOG.length; b.click(); for (let i = 0; i < 60 && g.LOG.length === n; i++) await pause(100); if (g.LOG.length === n) throw new Error('touching the balloon did not play it'); return 'shown as silent, then played on touch';

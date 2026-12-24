@@ -35,8 +35,8 @@ function init() {
 }
 
 /** The round's id: the path step it was opened for, else the game's own free play at its level. */
-const levelId = () => (path.active ? `${GAME} ${path.step}` : `${GAME} free play L${path.level}`);
-const category = () => (path.active ? 'path' : 'free_play');
+const levelId = () => (path.village ? `${GAME} village L${path.level}` : path.active ? `${GAME} ${path.step}` : `${GAME} free play L${path.level}`);
+const category = () => (path.village ? 'village' : path.active ? 'path' : 'free_play');
 
 let placeCache = null;
 async function pathPlace() {
@@ -71,7 +71,7 @@ export const analytics = {
       durationMs: Date.now() - round.startedAt, totalWrong: round.wrong };
     // On the path, where in it the child is: the unit and the stone's place in the whole path (1-based), so how far
     // people get can be read off these events (per browser: progress is not synced between devices).
-    if (path.active) Object.assign(props, await pathPlace());
+    if (path.active && !path.village) Object.assign(props, await pathPlace());
     window.snTrack('level_complete', props);
   },
 };

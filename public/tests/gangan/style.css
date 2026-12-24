@@ -1,0 +1,13 @@
+body.game { background: #14122e; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.progress-strip { display: none; } /* the string of lanterns is the progress */
+.start-overlay { background: rgba(20, 18, 46, .55); }
+.replay-btn { background: #fff3d6; width: 62px; height: 62px; }
+.ear { display: none; } /* the lantern leans in to listen instead */
+
+/* opened from a word trail: the word, its English, and a line, where the lantern leaves room */
+#spell { position: fixed; z-index: 5; left: 50%; translate: -50% 0; top: calc(11.8vh + env(safe-area-inset-top, 0px)); width: min(92vw, 440px); text-align: center; color: #fff6de; font: 400 17px/1.3 Andika, sans-serif; pointer-events: none; text-shadow: 0 2px 6px #14102e; }
+#spell b { font-size: 40px; line-height: 1.1; margin-right: 12px; } #spell i { font-style: normal; font-size: 20px; color: #ffd9a0; } #spell p { margin: 2px 0 0; text-wrap: balance; } #spell[hidden] { display: none; }
+.lamp { position: fixed; z-index: 5; translate: -50% 0; color: #fff6de; font: 700 34px/1.2 Andika, sans-serif; pointer-events: none; text-shadow: 0 2px 6px #14102e; }
+@media (orientation: landscape) { #spell { left: 66%; top: 17.5vh; width: 62vw; font-size: 16px; } #spell b { font-size: 34px; } #spell p { display: inline; margin-left: 12px; } .lamp { font-size: 26px; } }
+@media (orientation: landscape) { #spell.calling { left: 17%; top: 34vh; width: 27vw; font-size: 18px; } #spell.calling p { display: block; margin: 0; } .lamp { font-size: 30px; } }

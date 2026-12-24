@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Same Letters, Another Word</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><a href="../../" aria-label="All the games">←</a><h1 id="title">Same Letters, Another Word</h1></header>
+  <div id="picture"><canvas id="a" role="img" aria-label="A short film. An old man asks a child for things, and one small change of voice brings the wrong one."></canvas><button type="button" id="go" aria-label="Play the film" disabled></button></div>
+  <div id="caps" aria-live="off"></div>
+  <nav>
+    <button type="button" id="play" aria-label="Play"></button>
+    <input type="range" id="seek" min="0" max="1" step="0.05" value="0" aria-label="Place in the film">
+    <span id="time">0:00</span>
+    <button type="button" id="again" aria-label="Play from the start"></button>
+    <button type="button" id="cc" aria-pressed="true" aria-label="Captions">CC</button>
+  </nav>
+</main>
+<script defer src="../../media-map.e11b8a78ea28.js"></script>
+<script src="paint/brush.js"></script><script src="paint/kit.js"></script><script src="paint/rig.js"></script><script src="paint/faces.js"></script><script src="paint/props.js"></script>
+<script src="paint/people.js"></script><script src="paint/things.js"></script><script src="paint/places.js"></script><script src="paint/film.js"></script>
+<script type="module" src="../../engine/trail.js"></script>
+<script type="module" src="film.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The House of Words</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css?v=3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view"><canvas id="c" role="img" aria-label="A room you can turn, with doors to other rooms"></canvas><div id="hot"></div></div>
+<div id="tiles" lang="yo" aria-hidden="true"></div>
+<div id="wash"></div>
+<div id="label" aria-live="polite"></div>
+<div id="top"><button id="back" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 3.5 12 10 19M4 12h16.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Back</span></button><div id="trail" aria-label="Doors you have come through"></div></div>
+<nav id="tools">
+<button id="find"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="3"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></i><span>Find</span></button>
+<button id="english" aria-pressed="true"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12.5h-9L7 21v-4.5H3z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M7.5 8.4h9M7.5 12h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="no" d="M3 21 21 3" stroke="#a33a2a" stroke-width="3.4" stroke-linecap="round"/></svg></i><span>English</span></button>
+<button id="map"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V21h-17z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 4v17M3.5 13.5h17" stroke="currentColor" stroke-width="2.2"/></svg></i><span>Map</span></button>
+</nav>
+<div id="swipe" aria-hidden="true">👆</div>
+<section id="sheet" hidden role="dialog"><div class="in"></div></section>
+<script src="paint/brush.js"></script><script src="paint/cloth.js"></script><script src="paint/heads.js"></script><script src="paint/people.js"></script><script src="paint/sheet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

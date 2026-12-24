@@ -1,0 +1,8 @@
+// A careless player of The Small Word: always the left photograph, as soon as it is there, for the whole round. Must not finish the shelf,
+// must be offered help after two misses, and nothing played with help may be reported. Open with --query=at=which.
+// @query at=which
+const g = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms)), bad = (m) => { throw new Error(m); }; let help = 0, touches = 0, seen = 0; const t0 = performance.now();
+while (!document.querySelector('.finale') && performance.now() - t0 < 200000) { const t = g.turn; if (t?.help && g.turnNo !== seen) { seen = g.turnNo; help++; if (help === 1) window.__shot('help'); if (g.photos().length !== 2) bad('three photographs with help'); } const p = document.querySelector('.photo'); if (p) { const r = p.getBoundingClientRect(); p.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.x + 9, clientY: r.y + 9, pointerId: 3, pointerType: 'touch', isPrimary: true })); p.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: r.x + 9, clientY: r.y + 9, pointerId: 3, pointerType: 'touch', isPrimary: true })); touches++; } await wait(230); }
+if (!document.querySelector('.finale')) bad('the round never ends'); if (g.piles >= g.total) bad('a careless player filled the shelf'); if (!help) bad('no help came');
+const m = JSON.parse(localStorage.getItem('yo-games-memory-v1')), n = g.L.sides.map((s) => m[s.node]?.n ?? 0).reduce((a, b) => a + b, 0), counted = g.kept.trials.filter((x) => x.node).length; if (n !== counted) bad(`reported ${n}, counted ${counted}`);
+return `touches ${touches}, questions ${g.turnNo}, piles ${g.piles}/${g.total}, turns with help ${help}, answers reported ${n}, ${Math.round((performance.now() - t0) / 1000)} s`;

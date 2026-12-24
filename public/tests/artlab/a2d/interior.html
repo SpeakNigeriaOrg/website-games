@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Home</title>
+<style>
+html,body{margin:0;height:100%;background:linear-gradient(#d9ab96,#a9c2a0 45%,#8d5f7c);overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden}
+#stage canvas,.bird{position:absolute;display:block}
+.breathe{animation:br 3.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.nodg{animation:ng 5.2s ease-in-out infinite alternate}.nodk{animation:nk 3.1s ease-in-out infinite alternate}
+.nodg.blink{animation:ng 5.2s ease-in-out infinite alternate,bl 4.9s step-end infinite}.nodk.blink{animation:nk 3.1s ease-in-out infinite alternate,bl 3.7s step-end infinite}
+.idle{animation:id .34s ease-in-out infinite alternate}.sway{animation:sw 4.6s ease-in-out infinite alternate}
+.bird{animation:fly 26s linear infinite}.wing{animation:wg .32s ease-in-out infinite alternate;transform-origin:0 0}
+.fan{animation:fn .5s ease-in-out infinite alternate}.veil{animation:vl 5s ease-in-out infinite alternate;transform-origin:50% 0}@keyframes fn{from{transform:scaleX(1)}to{transform:scaleX(.55)}}@keyframes vl{from{transform:skewX(-.6deg)}to{transform:skewX(1.4deg)}}
+@keyframes br{to{transform:scaleY(1.006)}}@keyframes ng{from{transform:rotate(-.8deg)}to{transform:translateY(-1.5px) rotate(1deg)}}@keyframes nk{from{transform:rotate(-1.2deg)}to{transform:translateY(-1.5px) rotate(1.6deg)}}
+@keyframes bl{0%,95.5%{opacity:0}96%,100%{opacity:1}}@keyframes id{to{transform:translateY(-.7px)}}@keyframes sw{from{transform:rotate(-1deg)}to{transform:rotate(1.8deg)}}
+@keyframes wg{to{transform:scaleY(-.35)}}@keyframes fly{from{transform:translate(-22vw,3vh) scale(var(--k))}to{transform:translate(95vw,-9vh) scale(var(--k))}}
+@media (prefers-reduced-motion:reduce){#stage *{animation:none!important}.blink{opacity:0}}
+</style></head>
+<body><div id="stage" role="img" aria-label="A sitting room at sunset: a girl eats rice on the rug while her grandmother watches from the sofa and her father comes in."></div>
+<script defer src="../../media-map.e11b8a78ea28.js"></script>
+<script src="paint.js"></script><script src="faces.js"></script><script src="people.js"></script><script src="world.js"></script><script src="interior.js"></script><script>
+const go=()=>{const t=performance.now();room(document.getElementById('stage'),innerHeight>innerWidth?ROOM.tall:ROOM.wide);console.log('painted in',Math.round(performance.now()-t),'ms')};
+go();let q,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(q);q=setTimeout(go,150)});
+</script></body></html>

@@ -1,0 +1,15 @@
+// The Little Dog (--query=s=dog) by children who do not listen. 1: each turn 24 times, one of the three at random the moment it opens; about one in
+// three may be right first time, never most of them. 2: a child who goes by the picture, touching what Father is at: must never be right. 3: anything at
+// all touched every 0.4 s for 40 s: the story must not break, and nothing but the two asked words may be credited.
+// @query s=dog
+const g = window.__game, pause = (ms) => new Promise((r) => setTimeout(r, ms)), until = async (f, what, ms = 15000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout: ' + what); await pause(20); } };
+const touch = (e, x, y) => e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y })), out = [], N = 24; await until(() => g.line, 'the first line');
+const visit = async (at, pick) => { g.won.clear(); g.go(at); await until(() => g.turn && document.querySelectorAll('[data-choice]').length === 3, 'a turn'); clearTimeout(g.turn.timer); g.turn.open = true; const n = g.log.length, all = [...document.querySelectorAll('[data-choice]')]; touch(pick(all), 0, 0); const c = g.log.slice(n).find((l) => l[0] === 'chosen'); if (!c) throw new Error('the choice was not taken'); await pause(25); return c[2]; };
+for (const [at, name] of [[4, 'door'], [7, 'under the bed']]) { let ok = 0; for (let i = 0; i < N; i++) ok += await visit(at, (a) => a[Math.floor(Math.random() * 3)]); if (ok > 17) throw new Error(`${name}: luck is right ${ok} of ${N}`); out.push(`${name} by luck ${ok} of ${N}`); }
+{ let ok = 0; const seen = new Set(); for (let i = 0; i < 12; i++) ok += await visit(4, (a) => { const w = a.find((b) => b.dataset.choice === 'window'); seen.add(Math.round(w.getBoundingClientRect().left)); return w; }); if (ok) throw new Error('going by the picture was right'); if (seen.size < 2) throw new Error('the window is always in one place'); out.push('door by the picture 0 of 12'); }
+g.go(0); const t0 = Date.now(), lines = new Set(); let n = 0, ends = 0; while (Date.now() - t0 < 40000) {
+  const f = document.querySelector('.finale'); if (f) { ends++; f.querySelector('.again-btn').click(); await pause(300); continue; }
+  const all = [...document.querySelectorAll('[data-choice], #words .sw, #bar button, #a')].filter((e) => !e.disabled && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && e.id !== 'film'), e = Math.random() < .35 ? document.getElementById('next') : all[Math.floor(Math.random() * all.length)], r = e.getBoundingClientRect(); touch(e, r.left + Math.random() * r.width, r.top + Math.random() * r.height); if (e.tagName === 'BUTTON' && !e.dataset.choice) e.click(); n++; lines.add(g.at); await pause(400);
+}
+const other = Object.entries(JSON.parse(localStorage.getItem('yo-games-memory-v1') || '{}')).filter(([k, e]) => e.n && !['ilekun_door', 'ibusun_bed'].includes(k)); if (other.length) throw new Error('credited: ' + other.map((o) => o[0]));
+return `${out.join('; ')}; then ${n} touches anywhere, ${lines.size} of 13 pictures seen, the end ${ends} times`;

@@ -1,0 +1,15 @@
+/* Shared by the three sketches. The interface is a few painted buttons; everything else is the road. */
+html, body { margin: 0; height: 100%; background: #c4cdc4; overflow: hidden; font: 600 16px/1.35 system-ui, sans-serif; color: #211c1b; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#c { display: block; width: 100vw; height: 100dvh; touch-action: none; }
+.btn { position: fixed; z-index: 3; border: 4px solid #211c1b; border-radius: 14px 11px 15px 10px; background: #ece4d0; width: 60px; height: 60px; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.btn svg { width: 36px; height: 36px; }
+#ear { left: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+#ear.on { background: #dba02c; }
+#home { right: 12px; top: 12px; width: 56px; height: 56px; text-decoration: none; }
+#strip { position: fixed; z-index: 2; left: 10px; top: 12px; right: 76px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
+#strip canvas { width: 46px; height: 46px; border: 3px solid #211c1b; border-radius: 8px 6px 9px 7px; background: #ece4d0; }
+#start { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: #211c1b44; border: 0; width: 100%; padding: 0; cursor: pointer; }
+#start i { width: 132px; height: 132px; border: 6px solid #211c1b; border-radius: 30px 24px 32px 22px; background: #dba02c; display: grid; place-items: center; }
+#start svg { width: 74px; height: 74px; margin-left: 10px; }
+#tune { position: fixed; z-index: 2; left: 50%; top: 12px; transform: translateX(-50%); width: 176px; height: 96px; pointer-events: none; }
+#card { position: fixed; z-index: 2; left: 10px; top: 12px; width: 72px; height: 72px; border: 4px solid #211c1b; border-radius: 13px 10px 14px 9px; background: #ece4d0 center/contain no-repeat; display: none; }

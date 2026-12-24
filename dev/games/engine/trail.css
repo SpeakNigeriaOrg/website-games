@@ -1,0 +1,34 @@
+/* What engine/trail.js puts on a page that was opened from a word trail. */
+.trail-card { max-width: min(88vw, 400px); background: #fff; color: #2b2118; border-radius: 20px; padding: 14px 20px 16px; box-shadow: 0 6px 0 rgba(0, 0, 0, .14); text-align: center; font-family: Andika, system-ui, sans-serif; }
+.start-overlay:has(.trail-card) { align-content: center; gap: 26px; }
+.trail-card p { margin: 0; font-size: 18px; line-height: 1.4; text-wrap: balance; }
+.trail-card .trail-head { font-size: 15px; font-weight: 700; color: #b93d17; margin-bottom: 3px; }
+.trail-card.alone { position: fixed; z-index: 70; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: min(92vw, 400px); box-shadow: 0 6px 0 rgba(0, 0, 0, .14), 0 0 0 100vmax rgba(43, 33, 24, .45); }
+.trail-ok, .trail-go, .trail-stay { font: 700 18px/1.2 Andika, system-ui, sans-serif; min-height: 56px; padding: 8px 22px; border-radius: 16px; border: 0; cursor: pointer; display: inline-grid; place-items: center; text-decoration: none; }
+.trail-ok { background: #b93d17; color: #fff; margin-top: 12px; min-width: 150px; }
+.trail-top { box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 6px calc(10px + env(safe-area-inset-right, 0px)) 6px calc(10px + env(safe-area-inset-left, 0px)); background: #fff8ec; }
+.trail-back { flex: none; min-height: 56px; padding: 0 8px 0 4px; display: grid; place-items: center; color: #2b2118; font: 700 17px/1 Andika, system-ui, sans-serif; text-decoration: none; }
+.trail-top .trail-find { position: static; grid-auto-flow: column; grid-auto-columns: minmax(0, 44px); gap: 4px; margin-left: auto; min-width: 0; } .trail-top .trail-find img { width: 100%; height: auto; aspect-ratio: 1; box-sizing: border-box; }
+header a.trail-own { width: auto; min-width: 92px; min-height: 56px; padding: 0 14px; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.trail-find { position: fixed; z-index: 39; top: calc(92px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); display: grid; gap: 6px; pointer-events: none; }
+.trail-find img { width: 48px; height: 48px; object-fit: contain; border-radius: 12px; background: #fff; border: 3px solid #fff; opacity: .72; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.trail-find img.got { opacity: 1; border-color: #f2b33d; animation: trailgot .5s ease-out; }
+@keyframes trailgot { 40% { scale: 1.35; } }
+.trail-bar { position: fixed; z-index: 60; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: max-content; max-width: 94vw; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; background: #fff; color: #2b2118; border-radius: 22px; padding: 12px 16px; box-shadow: 0 6px 0 rgba(0, 0, 0, .14), 0 6px 26px rgba(0, 0, 0, .3); font-family: Andika, system-ui, sans-serif; animation: trailup .35s ease-out; }
+.trail-bar.high { bottom: auto; top: calc(8px + env(safe-area-inset-top, 0px)); left: auto; right: calc(8px + env(safe-area-inset-right, 0px)); translate: none; max-width: calc(100vw - 84px); animation: none; }
+.on-trail .home-btn::after { content: 'Trail'; position: absolute; left: 50%; top: calc(100% - 6px); translate: -50% 0; background: #fff; border-radius: 999px; padding: 1px 9px; font: 700 14px/1.4 Andika, system-ui, sans-serif; color: #2b2118; box-shadow: 0 2px 0 rgba(0, 0, 0, .16); }
+.trail-bar p { margin: 0; font-size: 18px; flex: 1 0 100%; text-align: center; }
+.trail-go { background: #b93d17; color: #fff; }
+.trail-stay { background: #f7ead2; color: #2b2118; }
+@keyframes trailup { from { translate: -50% 40px; opacity: 0; } }
+.path-btn.trail-on { width: auto; min-width: 84px; padding: 0 24px; border-radius: 999px; grid-auto-flow: column; gap: 10px; background: #b93d17; }
+.path-btn.trail-on span { font: 700 24px/1 Andika, system-ui, sans-serif; order: -1; }
+@media (max-height: 480px) {
+  .start-overlay:has(.trail-card) { grid-auto-flow: column; justify-content: center; }
+  .trail-find { grid-auto-flow: column; top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(74px + env(safe-area-inset-left, 0px)); }
+  .trail-bar p { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .trail-bar, .trail-find img.got { animation: none; } }
+.trail-learned { text-align: center; font: 400 18px/1.45 Andika, system-ui, sans-serif; color: #2b2118; margin: 6px auto 14px; max-width: 19em; text-wrap: balance; } .trail-learned .word { font-weight: 700; color: #a33a2a; }
+.trail-top.over .trail-find { display: none; } .trail-top .trail-go { margin: 0 0 0 auto; min-height: 54px; padding: 4px 24px; border-radius: 14px; align-self: center; animation: trailgot .5s ease-out; }
+.on-trail .turns button.there { background: #ece4d0; animation: none; } /* nothing a trail asks for is out of sight */

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sowing Board</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="still"></canvas><canvas id="moving"></canvas>
+  <div id="houses"></div>
+</div>
+<div id="card" aria-live="polite"><b id="num"></b><span id="say" lang="yo"></span></div>
+<div class="plate p1" id="plate1"><i></i><span></span><b>0</b></div>
+<div class="plate p0" id="plate0"><i></i><span></span><b>0</b></div>
+<button id="help" aria-label="How to play">?</button>
+<script defer src="../media-map.e11b8a78ea28.js"></script>
+<script src="brush.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

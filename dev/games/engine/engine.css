@@ -8,7 +8,9 @@
   --sky: #9fd3f0;
   --shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
   color-scheme: light;
+  --home-size: 56px; /* the way home: 10 mm on a phone 360 px wide (5.3 px a millimetre), and on a wider one (6 px a millimetre) */
 }
+@media (min-width: 390px) { :root { --home-size: 60px; } }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body.game {
@@ -51,7 +53,7 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 }
 .ear.listening { opacity: 1; animation: pulse 0.8s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(1.25); } }
-body.locked .playfield { filter: saturate(.75) brightness(.97); }
+/* (A locked playfield used to turn greyer. That dulled every reaction, the very moments meant to shine: removed 2026-12.) */
 
 /* Progress strip along the top. */
 .progress-strip {
@@ -93,3 +95,58 @@ body.locked .playfield { filter: saturate(.75) brightness(.97); }
 
 /* keyboard highlight (Left/Right among more than two choices) */
 .key-focus { outline: 6px solid #ffd23f; outline-offset: 4px; border-radius: 18px; }
+
+/* The way back to the games: top-left on every game, above the start screen and the finale. Small and pale during play;
+   the first touch wakes it (bigger, gold, ringing) and the second leaves. */
+.home-btn {
+  position: fixed; z-index: 56; top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px));
+  width: var(--home-size); height: var(--home-size); border-radius: 50%; border: 0; padding: calc(var(--home-size) * .2); background: rgba(255, 255, 255, .78); color: var(--ink);
+  opacity: .8; box-shadow: 0 3px 0 rgba(0, 0, 0, .16); cursor: pointer; transform-origin: 20% 20%; transition: scale .16s ease-out, opacity .16s, background .16s;
+}
+.home-btn svg { width: 100%; height: 100%; display: block; }
+.home-btn:active { translate: 0 2px; box-shadow: 0 1px 0 rgba(0, 0, 0, .16); }
+.home-btn.armed { scale: 1.3; opacity: 1; background: var(--gold); animation: homering .7s ease-in-out infinite; }
+@keyframes homering { 50% { box-shadow: 0 3px 0 rgba(0, 0, 0, .16), 0 0 0 7px rgba(242, 179, 61, .45); } }
+/* A strip never runs under the home button or off the screen: a long one stands a little to the right of the middle (clearHome in
+   engine.js), and past the room that leaves its slots get narrower. */
+.progress-strip { max-width: calc(100vw - var(--home-size) - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
+.progress-strip .slot { min-width: 0; }
+.progress-strip .slot img { max-width: 100%; }
+/* On a narrow phone a long progress strip would run under the home button: its slots get smaller instead. */
+@media (max-width: 380px) {
+  .progress-strip:has(.slot:nth-child(6)) { gap: 4px; padding: 5px 8px; }
+  .progress-strip:has(.slot:nth-child(6)) .slot { width: 26px; height: 26px; font-size: 17px; }
+  .progress-strip:has(.slot:nth-child(6)) .slot img { width: 26px; height: 26px; }
+}
+@media (max-width: 480px) {
+  .progress-strip:has(.slot:nth-child(7)) { gap: 4px; padding: 5px 8px; }
+  .progress-strip:has(.slot:nth-child(7)) .slot { width: 26px; height: 26px; font-size: 17px; }
+  .progress-strip:has(.slot:nth-child(7)) .slot img { width: 26px; height: 26px; }
+}
+
+/* Finale: this round and the best round, side by side; a beaten best turns gold. */
+.finale-best { display: flex; gap: 10px; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.finale-best span { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .06); }
+.finale-best i { font-style: normal; font-size: 20px; }
+.finale-best .fb-best { opacity: .7; }
+.finale-best.new .fb-now { display: none; } /* the new best is the round just played: one gold number says it */
+.finale-best.new .fb-best { opacity: 1; background: var(--gold); font-size: 26px; animation: popin .5s .3s ease-out both, bestglow 1.1s .8s ease-in-out 3; }
+.finale-best .fb-ribbon { background: none; padding: 0; font-size: 30px; animation: popin .5s .55s ease-out both; }
+@keyframes bestglow { 50% { box-shadow: 0 0 0 8px rgba(242, 179, 61, .4); } }
+
+/* Less motion, where the device asks for it: nothing breathes, pulses, wobbles or pops; states still show. */
+@media (prefers-reduced-motion: reduce) {
+  .start-btn, .ear.listening, .wobble, .progress-strip .slot.filled, .finale-card, .home-btn.armed,
+  .finale-best.new .fb-best, .finale-best .fb-ribbon { animation: none; }
+  .glow { animation: none; filter: drop-shadow(0 0 10px #fff6a8) drop-shadow(0 0 5px #ffd23f); }
+  .ghost-hand, .home-btn { transition: none; }
+  .home-btn.armed { box-shadow: 0 3px 0 rgba(0, 0, 0, .16), 0 0 0 6px rgba(242, 179, 61, .45); }
+}
+/* A short screen (a phone on its side): the finale card, with its best-round line, still fits. */
+@media (max-height: 480px) {
+  .finale-card { gap: 8px; padding: 12px 22px; }
+  .finale-best { font-size: 18px; }
+  .finale-best.new .fb-best { font-size: 21px; }
+  .finale-best .fb-ribbon { font-size: 24px; }
+  .again-btn, .path-btn { width: 68px; height: 68px; font-size: 36px; }
+}

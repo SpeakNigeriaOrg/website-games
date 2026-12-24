@@ -9,10 +9,11 @@
 // the pair returns two turns later. Only first tries fill the strip. The first asked pair is shown by the ghost
 // hand. The narrator says the sentence "<animal> ń <action>", stitched from single-word recordings (combo.js say;
 // two bare words where a combination has none). Demand: composition (subject + action).
-import { loadContent, createShell, audio, sfx, onTap, Queue, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
-import { fit } from './fit.js';
+import { loadContent, createShell, memory, audio, sfx, onTap, Queue, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
+import { fit, FRAME } from './fit.js';
 import { SUBJECTS, ACTIONS, GRID_BY_LEVEL, combo, portrait, apartOk, isSubject, isAction } from '../combo.js';
 import { scene, artUrl } from '../combo_scene.js';
+import { media } from '../engine/media.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): animals x actions on show, clean turns in the round.
 const [N_SUBJECTS, N_ACTIONS] = path.pickLevel(GRID_BY_LEVEL);
@@ -24,7 +25,7 @@ const $ = (id) => document.getElementById(id);
 const stageEl = $('stage-box'), sceneHolder = $('scene'), curtainL = $('curtain-l'), curtainR = $('curtain-r');
 const subjectRow = $('subjects'), actionRow = $('actions'), bg = $('bg');
 
-let content, subjects = [], actions = [], picks = [], queue, strip, turn = null, mode = 'free', freePlays = 0, firstTurn = true, teachPair = null, turnNo = 0;
+let content, subjects = [], actions = [], picks = [], queue, strip, turn = null, mode = 'free', freePlays = 0, firstTurn = true, teachPair = null, turnNo = 0, nags = 0, choices = 0;
 let chosen = { subject: null, action: null }, busy = false, showing = null;
 
 // ---------------------------------------------------------------- layout
@@ -32,8 +33,8 @@ let chosen = { subject: null, action: null }, busy = false, showing = null;
 // The room pictures, measured on the chosen art (fractions of the picture): the dark stage opening the scene plays in
 // (x0, y0, x1, y1), the top of the carved frame and the bottom of the platform.
 const ROOM = {
-  tall: { src: '../art/theatre_tall.png', w: 832, h: 1216, open: [0.147, 0.363, 0.852, 0.76], frameTop: 0.18, floor: 0.9 },
-  wide: { src: '../art/theatre_wide.png', w: 1216, h: 832, open: [0.248, 0.315, 0.752, 0.744], frameTop: 0.13, floor: 0.86 },
+  tall: { src: media('../art/theatre_tall.png'), w: 832, h: 1216, open: [0.147, 0.363, 0.852, 0.76], frameTop: 0.18, floor: 0.9 },
+  wide: { src: media('../art/theatre_wide.png'), w: 1216, h: 832, open: [0.248, 0.315, 0.752, 0.744], frameTop: 0.13, floor: 0.86 },
 };
 
 /** The room picture is placed so that its stage opening is the stage box. Portrait: the whole theatre on top, the
@@ -41,15 +42,15 @@ const ROOM = {
  * column on the left, the actions on the right. */
 function layout() {
   const W = innerWidth, H = innerHeight, landscape = W > H, R = ROOM[landscape ? 'wide' : 'tall'];
-  const gap = 10, [ox0, oy0, ox1, oy1] = R.open;
+  const gap = landscape ? 6 : 10, [ox0, oy0, ox1, oy1] = R.open;
   let k, left, top, rows;
   if (landscape) {
     // as wide as the screen; the opening's foot a little above the bottom
     k = Math.max(W / R.w, H / R.h);
     left = (W - R.w * k) / 2;
     top = Math.min(48 - R.frameTop * R.h * k, H - 24 - oy1 * R.h * k);
-    const colW = Math.min((W - (ox1 - ox0) * R.w * k) / 2 - 2 * gap, 150);
-    rows = [{ el: subjectRow, x: gap, y: 58, w: colW, h: H - 58 - 96, vertical: true }, { el: actionRow, x: W - colW - gap, y: 58, w: colW, h: H - 58 - 10, vertical: true }];
+    const colW = Math.min((W - (ox1 - ox0) * R.w * k) / 2 - 20, 150);
+    rows = [{ el: subjectRow, x: 10, y: 58, w: colW, h: H - 58 - 88, vertical: true }, { el: actionRow, x: W - colW - 10, y: 58, w: colW, h: H - 58 - 10, vertical: true }];
   } else {
     const rowH = Math.min(W / (Math.max(N_ACTIONS, N_SUBJECTS, 3) + 0.6), 108);
     const room = H - 50 - (2 * rowH + 3 * gap + 90);
@@ -137,9 +138,11 @@ async function choose(p) {
   if (mode === 'free') {
     // free play: each choice says its word
     sfx.tap();
-    busy = true;
-    await shell.prompt(() => speak(p.w));
-    busy = false;
+    // the next choice may be made while this one still speaks; the scene waits for the word it was made with
+    const mine = ++choices;
+    shell.lock(); // cuts off the hand, or the word before this one
+    await shell.prompt(() => speak(p.w), { answerable: true });
+    if (mine !== choices || busy) return;
   } else sfx.pop();
   if (chosen.subject && chosen.action) await go();
 }
@@ -152,9 +155,9 @@ async function speak(w) {
 }
 /** The sentence "<animal> ń <action>" (combo.js say), lighting the animal's pick and then, as the action is said,
  * the action's (as speak() lights each word); the two bare words where the combination has no sentence. */
-async function sayPair(s, a) {
+async function sayPair(s, a, live = () => true) {
   const say = combo(s.id, a.id).say;
-  if (!say) { await speak(s); await sleep(380); await speak(a); return; }
+  if (!say) { await speak(s); await sleep(380); if (live()) await speak(a); return; }
   const ps = pickOf(s), pa = pickOf(a);
   ps?.el.classList.add('speaking');
   const next = setTimeout(() => { ps?.el.classList.remove('speaking'); pa?.el.classList.add('speaking'); }, say.actionAt * 1000);
@@ -201,6 +204,7 @@ async function go() {
     await show(s, a);
     await closeCurtain();
     showing?.stop();
+    memory.seen(FRAME, true, { kind: 'made', choices: 1 }); // made freely, and nothing could go wrong: the pattern is met, no more
     chosen = { subject: null, action: null }; mark();
     freePlays++;
     busy = false;
@@ -222,6 +226,8 @@ async function go() {
     stageEl.classList.remove('bravo');
     await closeCurtain();
     showing?.stop();
+    // the asked sentence, put together from its parts: made, out of as many as could have been. After the ghost hand has shown it, only met
+    memory.seen(FRAME, !turn.missed, { kind: 'made', choices: turn.teaching ? 1 : subjects.length * actions.length });
     if (turn.teaching) firstTurn = false;
     chosen = { subject: null, action: null }; mark();
     busy = false; turn = null;
@@ -247,8 +253,9 @@ async function go() {
 }
 
 /** The ghost hand taps the asked animal, then the asked action (the teaching turn, or after two misses). */
-async function demo(t) {
+async function demo(t, live = () => true) {
   for (const w of [t.s, t.a]) {
+    if (!live()) return;
     const p = pickOf(w);
     p.el.classList.add('over');
     await ghost.tap(p.el);
@@ -265,7 +272,7 @@ function startGame() {
   const turns = chooseTurns();
   // the teaching turn shows the first pair; it is asked for real last
   if (firstTurn) { teachPair = turns[0]; turns.push(turns.shift()); }
-  queue = new Queue(turns, { cleanToWin: ROUNDS });
+  queue = new Queue(turns, { cleanToWin: ROUNDS, key: (p) => p.s.id + '.' + p.a.id });
   strip = progressStrip(shell, ROUNDS, '⭐');
   nextTurn();
 }
@@ -277,7 +284,7 @@ async function nextTurn() {
     pair = queue.next();
     if (!pair || queue.finished) return endRound();
   }
-  turnNo++;
+  turnNo++; nags = 0;
   turn = { s: pair.s, a: pair.a, teaching, missed: false, misses: 0 };
   await sleep(500);
   if (teaching) await shell.prompt(async () => { await sayPair(turn.s, turn.a); await sleep(300); await demo(turn); await sleep(200); await sayPair(turn.s, turn.a); });
@@ -299,24 +306,31 @@ function startRound() {
   else {
     // free play: the ghost hand points out the animals, then the actions (never one answer)
     strip = progressStrip(shell, ROUNDS, '⭐');
-    shell.prompt(async () => { await sleep(400); await ghost.hoverEach([...subjectRow.children, ...actionRow.children], 380); });
+    shell.prompt(async (live) => { await sleep(400); await ghost.hoverEach([...subjectRow.children, ...actionRow.children], 380, live); }, { answerable: true });
   }
 }
+
+/** Free play: the hand goes from the animals to the actions, on whichever row is still to be chosen from. */
+const pointOut = (live) => ghost.hoverEach([chosen.subject ? pickOf(chosen.subject).el : subjectRow.children[0], actionRow.children[0]].slice(chosen.subject ? 1 : 0, chosen.action ? 1 : 2), 600, live);
 
 const shell = createShell({
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     startRound();
   },
-  replay: () => (mode === 'game' && turn ? sayPair(turn.s, turn.a) : Promise.resolve()),
+  answerable: true, // a choice made while the narrator repeats is taken
+  replay: (live) => (mode === 'game' ? (turn ? sayPair(turn.s, turn.a, live) : Promise.resolve()) : pointOut(live)),
   // idle: the pair again (the teaching turn shows the taps again too); in free play, the hand points the rows out
   onIdle: async () => {
-    if (mode === 'free') { if (!busy) await shell.prompt(() => ghost.hoverEach([subjectRow.children[0], actionRow.children[0]], 600)); return; }
+    if (nags++ >= 2) return; // then it waits quietly for a touch
+    if (mode === 'free') { if (!busy) await shell.doReplay(); return; }
+    const t = turn;
     await shell.doReplay();
-    if (turn?.teaching && !shell.locked) await shell.prompt(() => demo(turn));
+    if (t?.teaching && turn === t && !busy && !shell.locked) await shell.prompt((live) => demo(t, live), { answerable: true, again: true });
   },
 });
 layout();
+addEventListener('pointerdown', () => { nags = 0; }, true);
 
 // for scripted play-throughs (tools/devcheck)
 window.__game = {

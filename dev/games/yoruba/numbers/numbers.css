@@ -1,0 +1,4 @@
+/* only what this page adds to ../brother-sister/page.css */
+.answer a[data-k=turkeys] { color: #1f4f86; }
+.answer a[data-k=eggs] { color: #23523a; }
+.wall [data-n] { touch-action: manipulation; }

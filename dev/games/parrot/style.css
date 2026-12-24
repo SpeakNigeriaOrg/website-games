@@ -61,3 +61,10 @@ body.locked .big-btn { cursor: default; }
   .buttons { flex-direction: row; align-self: center; margin-bottom: 0; }
   .big-btn { width: clamp(110px, 20vw, 170px); }
 }
+
+.spilt { position: fixed; z-index: 45; pointer-events: none; }
+.dash-bar { width: min(52vw, 320px); height: 16px; border-radius: 99px; background: rgba(0,0,0,.14); overflow: hidden; align-self: center; }
+.dash-bar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #ffd23f, #ff7a3c); }
+.dash-pile { display: flex; flex-wrap: wrap; gap: 3px; min-width: 40px; max-width: 34vw; }
+.dash-pile .seed-icon { animation: popin .3s ease-out; }
+.finale-seeds { flex-wrap: wrap; max-width: 300px; }

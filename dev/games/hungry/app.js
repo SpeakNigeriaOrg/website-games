@@ -6,6 +6,7 @@
 // Demand: meaning (which picture the heard word names). Nothing on screen marks the wanted food.
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, path } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
+import { media } from '../engine/media.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): clean feeds to fill the strip, foods in the
 // round, the most plates on the table, and whether it asks for two foods in a row late in the round.
@@ -124,14 +125,22 @@ function buildTurn(target, n, double) {
 }
 
 /** The request: the food(s) still wanted, in order. */
-async function ask() {
+async function ask(live = () => true) {
   const urls = turn.wants.slice(turn.step).map((w) => w.audio);
-  for (let i = 0; i < urls.length; i++) { await talk(urls[i]); if (i < urls.length - 1) await sleep(450); }
+  for (let i = 0; i < urls.length && live(); i++) { await talk(urls[i]); if (i < urls.length - 1) await sleep(450); }
+}
+
+/** The goat asks, and the child may answer at once. */
+async function askNow() {
+  turn.answer = shell.decision({ options: turn.plates.filter((p) => !p.eaten).length });
+  await shell.prompt(ask, { answerable: true });
 }
 
 async function choose(p) {
   if (shell.locked || !turn || p.eaten || turn.busy) return;
   turn.busy = true;
+  if (!turn.teaching && !shell.heard()) queue.lucky(); // a plate grabbed before the goat has said the word
+  turn.answer?.(p.word === turn.wants[turn.step]);
   shell.lock();
   sfx.whoosh();
   const want = turn.wants[turn.step];
@@ -149,7 +158,7 @@ async function choose(p) {
     if (turn.step < turn.wants.length) {
       await sleep(300);
       turn.busy = false;
-      await shell.prompt(ask);
+      await askNow();
       return;
     }
     await finishTurn();
@@ -171,7 +180,7 @@ async function choose(p) {
     turn.missed = true;
     await sleep(250);
     turn.busy = false;
-    await shell.prompt(ask);
+    await askNow();
   }
 }
 
@@ -211,12 +220,11 @@ function shrink() {
 
 async function finishTurn() {
   sfx.cheer();
-  const clean = !turn.missed;
   if (turn.teaching) {
     firstTurn = false;
   } else {
-    queue.done();
-    memory.seen(turn.target.id, clean);
+    const clean = queue.done();
+    queue.remember(turn.target.id);
     if (clean) {
       const m = mouth(); confetti(m.x, m.y); strip.add(`<img src="${turn.target.image}" alt="">`);
       rights++;
@@ -250,13 +258,13 @@ async function nextTurn() {
     turn = null;
     platesEl.innerHTML = '';
     goat.classList.add('full');
-    finale(`<div class="finale-pic"><img src="../art/goat.png" alt=""></div>`, () => { goat.classList.remove('full'); startRound(); });
+    finale(`<div class="finale-pic"><img src="${media('../art/goat.png')}" alt=""></div>`, () => { goat.classList.remove('full'); startRound(); });
     return;
   }
   const { n, double } = level();
   buildTurn(target, n, double);
   await sleep(500);
-  await shell.prompt(ask);
+  await askNow();
 }
 
 function startRound() {
@@ -287,13 +295,14 @@ const shell = createShell({
     layout();
     startRound();
   },
-  replay: () => ask(),
+  answerable: true, // a plate taken while the goat repeats itself is taken
+  replay: (live) => ask(live),
 });
 layout();
 
 // for scripted play-throughs (tools/devcheck)
 window.__game = {
-  get locked() { return shell.locked || !turn || !!turn.busy; },
+  get locked() { return shell.locked || !turn || !!turn.busy || !shell.heard(); },
   get finished() { return !turn && !!document.querySelector('.finale'); },
   get want() { return turn && turn.wants[turn.step]?.id; },
   get choices() { return turn ? turn.plates.filter((p) => !p.eaten).map((p) => p.word.id) : []; },

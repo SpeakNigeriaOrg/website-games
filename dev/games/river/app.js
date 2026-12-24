@@ -4,6 +4,7 @@
 // Only crossings with no splash build the village. Demand: hearing (which syllable is in the word).
 import { loadContent, path, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el } from '../engine/engine.js';
 import { fit } from './fit.js';
+import { media } from '../engine/media.js';
 
 // Crossings per round; on the learning path, level 1 (first meeting) is a short round of 4.
 const ROUND = path.pickLevel([4, 5, 6]);
@@ -65,7 +66,7 @@ function buildRows() {
     const y = rowY(i, n);
     const choices = shuffle([{ syl, right: true }, { syl: distractor(syl, word), right: false }]);
     const stones = choices.map((c, k) => {
-      const b = el('button', 'stone faint', `<img src="../art/stone.png" alt="">${READING ? `<span class="label">${c.syl.text}</span>` : ''}`);
+      const b = el('button', 'stone faint', `<img src="${media('../art/stone.png')}" alt="">${READING ? `<span class="label">${c.syl.text}</span>` : ''}`);
       b.style.left = (k ? 72 : 28) + '%'; b.style.top = y + '%';
       b.setAttribute('aria-label', 'stone');
       b.dataset.choice = ''; // the keyboard's Left/Right pick the row's two stones
@@ -81,8 +82,9 @@ function setGoal() {
   goal.innerHTML = word.image ? `<img src="${word.image}" alt="">` : '';
 }
 
-async function speakRow(row) {
+async function speakRow(row, live = () => true) {
   for (const s of row.stones) {
+    if (!live()) return;
     s.el.classList.add('speaking');
     await audio.play(s.syl.audio);
     s.el.classList.remove('speaking');
@@ -91,25 +93,29 @@ async function speakRow(row) {
 }
 
 /** The prompt for the current step: the word, then the row's stones in turn. */
-async function promptStep() {
+async function promptStep(live = () => true) {
   goal.classList.add('pulse');
   await audio.play(word.audio);
   goal.classList.remove('pulse');
+  if (!live()) return;
   await sleep(300);
-  await speakRow(word.rows[rowIndex]);
-  if (isTeaching && rowIndex === 0) await ghost.hoverEach(word.rows[rowIndex].stones.map((s) => s.el), 500);
+  await speakRow(word.rows[rowIndex], live);
+  if (live() && isTeaching && rowIndex === 0) await ghost.hoverEach(word.rows[rowIndex].stones.map((s) => s.el), 500);
 }
 
 async function activateRow() {
   const row = word.rows[rowIndex];
   row.stones.forEach((s) => s.el.classList.remove('faint'));
-  await shell.prompt(promptStep);
+  row.answer = shell.decision({ options: 2, by: 'sound' });
+  await shell.prompt(promptStep, { answerable: true });
 }
 
 async function choose(stone) {
   if (shell.locked) return;
   const row = word.rows[rowIndex];
   if (!row.stones.includes(stone)) return;
+  if (!shell.heard(2)) queue.lucky(); // the word, and at least one stone: the stones look alike, so before that it is a guess
+  row.answer(stone.right);
   shell.lock();
   sfx.tap();
   await placeFrog(stone.x, stone.y, 520);
@@ -143,18 +149,19 @@ async function choose(stone) {
     row.stones.forEach((s) => { s.el.style.left = s.x + '%'; s.el.style.opacity = ''; s.el.style.transform = ''; animate(s.el, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); });
     row.stones.reverse();
     await sleep(300);
-    await shell.prompt(promptStep);
+    row.answer = shell.decision({ options: 2, by: 'sound' });
+    await shell.prompt(promptStep, { answerable: true });
   }
 }
 
 async function reachBank() {
-  const clean = !queue.missedThisTurn;
+  const clean = queue.done(); // the hut goes up when the word counts
   const [x, y] = clean ? HUT_SPOTS[huts % HUT_SPOTS.length] : [30, 27];
   // the frog lands in front of the spot, so the hut it builds stays in view behind it
   await placeFrog(x, y + 7, 650);
   if (clean) {
     const hut = village.appendChild(el('img', 'hut'));
-    hut.src = `../art/${HUTS[huts % HUTS.length]}.webp`; hut.alt = '';
+    hut.src = media(`../art/${HUTS[huts % HUTS.length]}.webp`); hut.alt = '';
     hut.style.left = x + '%'; hut.style.top = y + '%';
     huts++;
     sfx.pop();
@@ -167,8 +174,7 @@ async function reachBank() {
   for (const s of crossed) { s.el.classList.remove('gone'); s.el.classList.add('lit'); await audio.play(s.syl.audio); s.el.classList.remove('lit'); await sleep(120); }
   await sleep(200);
   await audio.play(word.audio);
-  queue.done();
-  memory.seen(word.id, clean);
+  queue.remember(word.id);
   if (clean) {
     const r = goal.getBoundingClientRect();
     confetti(r.left + r.width / 2, r.top + r.height / 2);
@@ -218,7 +224,7 @@ const shell = createShell({
 
 // state for scripted checks (tools/devcheck)
 window.__game = {
-  get word() { return word; }, get rowIndex() { return rowIndex; }, get locked() { return shell.locked; },
+  get word() { return word; }, get rowIndex() { return rowIndex; }, get locked() { return shell.locked || !shell.heard(2); },
   get clean() { return queue?.clean ?? 0; }, get huts() { return huts; }, get words() { return roundWords; }, get finished() { return !!document.querySelector(".finale"); },
   choose: (right) => { const row = word?.rows?.[rowIndex]; if (row) choose(row.stones.find((s) => s.right === right)); },
 };

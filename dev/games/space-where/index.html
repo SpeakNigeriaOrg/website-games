@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="yo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where Is It?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css?v=3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view"><canvas id="c" role="img" aria-label="A bedroom you can turn"></canvas><div id="marks"></div><div id="hot"></div></div>
+<div id="label" lang="yo" aria-live="polite"></div>
+<button id="balloon" lang="yo" aria-label="Hear him again"><span class="in"></span><i class="tail"></i></button>
+<button id="turn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20.6 2.4v6.4h-6.4z" fill="currentColor"/></svg></i>Turn</button>
+<button id="mode" hidden><i>🔍</i>Look around</button>
+<div id="ghost" aria-hidden="true">👆</div>
+<script src="paint/brush.js"></script><script src="paint/cloth.js"></script><script src="paint/heads.js"></script><script src="paint/people.js"></script><script src="paint/sheet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

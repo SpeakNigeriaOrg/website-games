@@ -1,0 +1,64 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "animals": [
+  {
+   "k": "dog",
+   "en": "dog",
+   "id": "aja_dog",
+   "text": "ajá",
+   "url": "../../content/audio/5cb4e73e-7d34-459f-b782-c0b3b76a9a86.mp3",
+   "syls": [
+    "a",
+    "já"
+   ],
+   "sentence": {
+    "id": "3ae3aaca-ef07-484d-883c-3296f6ac5d63",
+    "text": "Ajá náà ń sùn",
+    "gloss": "The dog is sleeping.",
+    "url": "../../content/audio/ex-3ae3aaca-ef07-484d-883c-3296f6ac5d63.mp3"
+   }
+  },
+  {
+   "k": "hen",
+   "en": "chicken",
+   "id": "adiye_chicken",
+   "text": "adìyẹ",
+   "url": "../../content/audio/609f96d7-5b9d-4248-aa1d-7f896aad6ad6.mp3",
+   "syls": [
+    "a",
+    "dì",
+    "yẹ"
+   ]
+  },
+  {
+   "k": "cow",
+   "en": "cow",
+   "id": "maluu_cow",
+   "text": "màlúù",
+   "url": "../../content/audio/0ed5046f-c97c-425e-89a4-5dc27844caab.mp3",
+   "syls": [
+    "mà",
+    "lú",
+    "ù"
+   ],
+   "sentence": {
+    "id": "86431366-9c07-43d1-a83a-f1db1d3336e2",
+    "text": "A rí màlúù abo kan ní oko.",
+    "gloss": "We saw a female cow on the farm.",
+    "url": "../../content/audio/ex-86431366-9c07-43d1-a83a-f1db1d3336e2.mp3"
+   }
+  },
+  {
+   "k": "tortoise",
+   "en": "tortoise",
+   "id": "ijapa_tortoise",
+   "text": "ìjàpá",
+   "url": "../../content/audio/f3ee58fd-093b-43b8-9614-180bc8b6e4f5.mp3",
+   "syls": [
+    "ì",
+    "jà",
+    "pá"
+   ]
+  }
+ ]
+}

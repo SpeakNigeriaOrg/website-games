@@ -1,0 +1,27 @@
+// Get Up, the Ground Is Dirty, played by a child who listens: every line heard to the end, one wrong thing at each of the two turns and then the
+// right one, a word touched, the bowl blown on, to the end, and then the film from start to finish. With --query=short the film is not run.
+const g = window.__game, pause = (ms) => new Promise((r) => setTimeout(r, ms)), until = async (f, what, ms = 20000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout: ' + what + ' at line ' + ((g.at ?? 0) + 1)); await pause(30); } };
+const press = (n) => { const r = n.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y); if (!n.contains(hit)) throw new Error('covered: ' + (n.id || n.dataset.choice) + ' by ' + (hit?.id || hit?.className || hit?.tagName)); for (const t of ['pointerdown', 'pointerup']) hit.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: x, clientY: y, pointerId: 5, isPrimary: true })); hit.click(); };
+const data = await fetch('story.json').then((r) => r.json()), key = 'yo-games-memory-v1', mem = () => JSON.parse(localStorage.getItem(key) || '{}'), heard = (id) => g.log.filter((l) => l[0] === 'heard' && l[1] === id).length;
+const bad = []; let missMs = 0; await until(() => g.line, 'the first line');
+for (let i = g.at; i < 15; i++) {
+  const l = data.lines[i], shown = [...document.querySelectorAll('#words .sw-text')].map((e) => e.textContent).join(' '); if (shown !== l.text.join(' ')) bad.push(shown); if (g.line.id !== l.id) throw new Error('wrong line');
+  const box = document.getElementById('words').getBoundingClientRect(), p = document.querySelector('#words .sentence').getBoundingClientRect(); if (p.height > box.height + 1) bad.push(`line ${i + 1} does not fit: ${Math.round(p.height)} in ${Math.round(box.height)}`);
+  if (l.turn) {
+    await pause(150); const early = document.querySelector('[data-choice]'); press(early); if (g.log.some((x) => x[0] === 'chosen' && x[1] === l.turn)) throw new Error('a touch before the word was said counted');
+    await until(() => g.turn?.open, 'the turn opens'); window.__shot('turn' + (i + 1)); const right = i === 7 ? 'cloth' : 'food', wrong = [...document.querySelectorAll('[data-choice]')].find((b) => b.dataset.choice !== right);
+    const w = Math.min(...[...document.querySelectorAll('[data-choice]')].map((b) => b.getBoundingClientRect().width)); if (w < 106) bad.push(`a choice is ${Math.round(w)} px wide`);
+    const t = performance.now(); press(wrong); await pause(700); window.__shot('wrong' + (i + 1)); await until(() => !g.turn.busy, 'open again after a miss'); missMs = Math.max(missMs, performance.now() - t); if (mem()[l.turn].clean) throw new Error('a miss was credited');
+    press(document.querySelector(`[data-choice="${right}"]`)); await pause(900); window.__shot('right' + (i + 1)); await until(() => heard(l.id) || !document.querySelector('[data-choice]'), 'the right one is taken'); await pause(1800); await until(() => !g.voice.speaking(), 'the line said again');
+  } else {
+    await until(() => heard(l.id), 'the line heard'); if (i === 1) { press(document.querySelectorAll('#words .sw')[2]); await pause(300); if (!g.lastWord[2]) throw new Error('that word should play alone'); } if (i === 11) { const c = document.getElementById('a').getBoundingClientRect(); const s = g.S; document.getElementById('a').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: c.left + s.ox + 178 * s.k, clientY: c.top + s.oy + 320 * s.k })); if (!g.log.some((x) => x[0] === 'touched')) throw new Error('the bowl did not take the touch'); } await pause(500); window.__shot('line' + (i + 1));
+  }
+  press(document.getElementById('next'));
+}
+await until(() => document.querySelector('.finale'), 'the end'); await pause(500); window.__shot('finale');
+const m = mem(), chosen = Object.entries(m).filter(([, e]) => e.n > 0).map(([k]) => k), onlyShown = Object.entries(m).filter(([, e]) => !e.n).map(([k]) => k); if (chosen.sort().join() !== 'aso_cloth,ebi_hunger') bad.push('answers recorded for ' + chosen); if (onlyShown.length !== 15) bad.push('shown: ' + onlyShown);
+if (bad.length) throw new Error(bad.join(' | '));
+if (location.search.includes('short')) return `15 lines, a miss costs at most ${Math.round(missMs)} ms, recorded: chosen ${chosen}, shown ${onlyShown.length}`;
+const before = JSON.stringify(m), n = g.log.length; press(document.querySelector('.watch')); await until(() => document.body.classList.contains('film'), 'the film starts'); await until(() => g.film === 8, 'half the film', 60000); window.__shot('film'); await until(() => document.querySelector('.finale'), 'the film ends', 90000);
+const inFilm = g.log.slice(n).filter((l) => l[0] === 'heard').map((l) => l[1]); if (inFilm.join() !== data.lines.map((l) => l.id).join()) throw new Error('the film did not play every line whole, in order'); if (JSON.stringify(mem()) !== before) throw new Error('watching the film changed the record');
+const st = [...g.S.stat].sort((a, b) => a - b); return `15 lines, a miss costs at most ${Math.round(missMs)} ms, chosen ${chosen}, shown ${onlyShown.length}; film ${(g.filmMs / 1000).toFixed(1)} s, silences between lines ${Math.min(...g.gaps)} to ${Math.max(...g.gaps)} ms; a drawing takes ${st[st.length >> 1].toFixed(1)} ms, 95% under ${st[Math.floor(st.length * 0.95)].toFixed(1)}`;

@@ -1,0 +1,108 @@
+{
+  "order": 5,
+  "slug": "animals",
+  "kind": "topic",
+  "shelf": "topic",
+  "question": "Animals in Yorùbá",
+  "crumb": "Animals",
+  "teaser": "Dog, bird, elephant, and a zebra built from two words",
+  "title": "Animals in Yorùbá, with audio: ajá, ẹyẹ, erin, ẹṣin | Speak Nigeria",
+  "description": "Animal names in Yorùbá in a native speaker's voice: ajá (dog), ẹyẹ (bird), erin (elephant), ẹṣin (horse). See how zebra is built from donkey.",
+  "lede": "Tap any animal to hear its name.",
+  "headline": "aja_dog",
+  "groups": [
+    {
+      "k": "At home and nearby",
+      "title": "Animals you might meet",
+      "ids": [
+        "aja_dog",
+        "eye_bird",
+        "esin_horse",
+        "maluu_cow",
+        "elede_pig",
+        "pepeye_duck",
+        "ehoro_rabbit",
+        "ketekete_donkey",
+        "alangba_lizard",
+        "esinsin_fly"
+      ]
+    },
+    {
+      "k": "Further off",
+      "title": "Animals from stories",
+      "ids": [
+        "erin_elephant",
+        "ekun_leopard",
+        "ejo_snake",
+        "ijapa_tortoise",
+        "okere_squirrel",
+        "ketekete_abila_zebra",
+        "amotekun_cheetah"
+      ]
+    }
+  ],
+  "built": {
+    "title": "A zebra is a striped donkey",
+    "note": "Yorùbá often names a new thing with words it already has. Learn the pieces and you can hear them inside the longer name.",
+    "ids": [
+      "ketekete_abila_zebra",
+      "omo_ehoro_baby_bunny",
+      "odo_agutan_lamb"
+    ]
+  },
+  "examples": [
+    "3ae3aaca",
+    "63697bc8",
+    "39a8fa75"
+  ],
+  "game": {
+    "find": [
+      "aja_dog",
+      "eye_bird",
+      "erin_elephant",
+      "esin_horse",
+      "ejo_snake",
+      "ehoro_rabbit",
+      "maluu_cow",
+      "pepeye_duck"
+    ],
+    "say": [
+      "aja_dog",
+      "erin_elephant",
+      "ehoro_rabbit"
+    ]
+  },
+  "parents": {
+    "title": "Try this on the way to school",
+    "steps": [
+      "Pick the animal you are most likely to see, a dog or a bird, and name it every time: {{aja_dog}}! {{eye_bird}}!",
+      "Make the animal's noise and let your child answer with its name.",
+      "With a picture book, cover the English word with your thumb and say the Yorùbá one.",
+      "When {{ketekete_donkey}} is easy, show them {{ketekete_abila_zebra}} and ask what they can hear inside it."
+    ]
+  },
+  "next": {
+    "pages": [
+      "food",
+      "body-parts",
+      "first-words"
+    ],
+    "games": [
+      "yard",
+      "magic"
+    ]
+  },
+  "labels": {
+    "ketekete_donkey": "donkey",
+    "abila_striped": "striped (\"owner of stripes\")",
+    "elede_pig": "pig",
+    "maluu_cow": "cow",
+    "ehoro_rabbit": "rabbit",
+    "okere_squirrel": "squirrel",
+    "ijapa_tortoise": "tortoise",
+    "esinsin_fly": "fly",
+    "omo_ehoro_baby_bunny": "baby rabbit",
+    "odo_young": "a young one",
+    "omo_child": "child"
+  }
+}

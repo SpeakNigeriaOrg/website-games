@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A word trail</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a id="home" href="../" aria-label="All the games">←</a>
+  <img id="pic" alt="">
+  <div id="top"><p class="over">A word trail</p><h1 id="title"></h1><p id="lead"></p><p id="state" aria-live="polite"></p></div>
+</header>
+<main>
+  <section id="now"></section>
+  <section id="way" aria-labelledby="h-way"><h2 id="h-way">The trail</h2><p class="under">One step leads to the next, but you can open any of them.</p><div id="map"><svg id="road" aria-hidden="true"></svg><ol id="steps"></ol></div></section>
+  <section id="words" aria-labelledby="h-words"><h2 id="h-words">Your words</h2><p class="under">Touch a word to hear it.</p><div id="cards"></div><h3 id="h-small">The small words, and what is built from them</h3><div id="small"></div></section>
+  <section id="end" aria-labelledby="h-end"><h2 id="h-end"></h2><p class="under" id="end-lead"></p><ul id="sentences"></ul></section>
+  <section id="later" aria-labelledby="h-later"><h2 id="h-later">Coming back</h2><div id="back"></div></section>
+  <p id="foot"><button id="forget" type="button">Start this trail again</button></p>
+</main>
+<script defer src="../media-map.e11b8a78ea28.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

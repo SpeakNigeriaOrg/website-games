@@ -1,0 +1,80 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "words": {
+  "one": {
+   "id": "o_se_thank_you",
+   "display": "o ṣé",
+   "gloss": "thank you (non-honorific, to a singular person)",
+   "audio": "audio/2cf48c99-fca3-4c86-8bfb-5a0afa4dc425.mp3"
+  },
+  "elder": {
+   "id": "e_se_thank_you",
+   "display": "ẹ ṣé",
+   "audio": null
+  },
+  "o": {
+   "id": "o_you",
+   "display": "o",
+   "gloss": "you (second-person singular non-honorific personal pronoun)",
+   "audio": null
+  },
+  "e": {
+   "id": "e_you",
+   "display": "ẹ",
+   "gloss": "you (second-person plural or honorific personal pronoun)",
+   "audio": "audio/a11ed9b6-f34c-4bfd-9d43-0e4091b9ba3f.mp3"
+  },
+  "please": {
+   "id": "e_joo_please",
+   "display": "ẹ jọ̀ọ́",
+   "gloss": "Please",
+   "audio": "audio/edf544b9-6434-4c95-979b-74fb2bc7a9c1.mp3"
+  },
+  "help": {
+   "id": "8b04425c-450a-470b-9bf1-702cd36eec7e",
+   "display": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "gloss": "Please, help me.",
+   "audio": "audio/ex-8b04425c-450a-470b-9bf1-702cd36eec7e.mp3"
+  },
+  "sorry": {
+   "id": "pele_sorry",
+   "display": "pẹ̀lẹ́",
+   "gloss": "sorry (used to apologize or express condolence)",
+   "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
+  }
+ },
+ "pieces": {
+  "o0": {
+   "text": "ò",
+   "audio": "audio/ebdc1c7f-6a52-4d67-9092-8a82a004aade.mp3"
+  },
+  "o1": {
+   "text": "o",
+   "audio": "audio/b10f3828-b47e-422e-8052-61d8872a3343.mp3"
+  },
+  "o2": {
+   "text": "ó",
+   "audio": "audio/df7ddf31-de69-4d0a-972b-668643bd3494.mp3"
+  },
+  "e0": {
+   "text": "ẹ̀",
+   "audio": "audio/59fc8b02-5963-42bd-8834-03a323485545.mp3"
+  },
+  "e1": {
+   "text": "ẹ",
+   "audio": "audio/70bc9019-1749-4102-840b-ba4d6b1af857.mp3"
+  },
+  "e2": {
+   "text": "ẹ́",
+   "audio": "audio/3e35f1a0-43f4-4574-b04d-9a15a95461bc.mp3"
+  },
+  "se1": {
+   "text": "ṣe",
+   "audio": "audio/51c26613-d700-4398-8bca-99f65a1630ab.mp3"
+  },
+  "se2": {
+   "text": "ṣé",
+   "audio": "audio/644331ae-4f84-46e1-a2a4-8727f5e9152b.mp3"
+  }
+ }
+}

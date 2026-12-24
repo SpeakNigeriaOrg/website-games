@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="yo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Yard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A yard. Bring words into it from the cards below."></canvas>
+<div id="over"></div>
+<button id="sweep"><canvas width="112" height="112"></canvas></button>
+<div id="tray" role="toolbar" aria-label="Your words"></div>
+<button id="left" class="slide" aria-label="Earlier words" hidden>‹</button><button id="right" class="slide" aria-label="More words" hidden>›</button>
+<div id="hand" aria-hidden="true"><canvas width="160" height="160"></canvas><svg viewBox="0 0 48 60" width="48" height="60"><path d="M17 57c-2-7-12-15-13-21-1-4 4-6 7-2l5 6V8c0-6 8-6 8 0v16c1-4 7-3 7 1 2-3 7-2 7 2 2-2 6-1 6 3v12c0 6-3 9-4 15z" fill="#7a4a2e" stroke="#1b1210" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
+<script defer src="../media-map.e11b8a78ea28.js"></script>
+<script src="vendor/matter.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

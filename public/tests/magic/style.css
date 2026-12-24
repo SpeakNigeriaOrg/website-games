@@ -1,0 +1,4 @@
+body.game { background: #8ed3f4; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.ear { display: none; } /* Grandma cups her own ear */
+.replay-btn { display: none; } /* tapping Grandma asks her to say it again: she is the replay button */

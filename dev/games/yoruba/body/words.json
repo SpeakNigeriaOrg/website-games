@@ -1,0 +1,117 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "words": {
+  "head": {
+   "id": "ori_head",
+   "display": "orí",
+   "en": "head",
+   "audio": "../../content/audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3",
+   "seconds": 1.07
+  },
+  "shoulder": {
+   "id": "ejika_shoulder",
+   "display": "èjìká",
+   "en": "shoulder",
+   "audio": "../../content/audio/8fc919d0-c42b-4dfa-ab49-88a3a66adae0.mp3",
+   "seconds": 1.397
+  },
+  "hand": {
+   "id": "owo_hand",
+   "display": "ọwọ́",
+   "en": "hand",
+   "audio": "../../content/audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3",
+   "seconds": 0.945
+  },
+  "belly": {
+   "id": "ikun_stomach",
+   "display": "ikùn",
+   "en": "belly",
+   "audio": "../../content/audio/8b923e4d-40b3-4998-95d7-465fdb0a0e4c.mp3",
+   "seconds": 0.89
+  },
+  "knee": {
+   "id": "orunkun_knee",
+   "display": "orúnkún",
+   "en": "knee",
+   "audio": "../../content/audio/0b42e4af-6ff7-46bc-9d77-a0d365718b4c.mp3",
+   "seconds": 1.12
+  },
+  "foot": {
+   "id": "ese_leg",
+   "display": "ẹsẹ̀",
+   "en": "foot, leg",
+   "audio": "../../content/audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3",
+   "seconds": 0.66
+  },
+  "hair": {
+   "id": "irun_hair",
+   "display": "irun",
+   "en": "hair",
+   "audio": "../../content/audio/f2d61e02-dea5-4537-87ed-850819e7a7e8.mp3",
+   "seconds": 1.11
+  },
+  "eye": {
+   "id": "oju_eye",
+   "display": "ojú",
+   "en": "eye",
+   "audio": "../../content/audio/a78c5d1d-04f9-40f0-ae11-401e98515da7.mp3",
+   "seconds": 1.415
+  },
+  "ear": {
+   "id": "eti_ear",
+   "display": "etí",
+   "en": "ear",
+   "audio": "../../content/audio/426c0970-424e-42db-8bdb-63cc72310ecc.mp3",
+   "seconds": 1.58
+  },
+  "nose": {
+   "id": "imu_nose",
+   "display": "imú",
+   "en": "nose",
+   "audio": "../../content/audio/608c6b5d-487b-4e70-90db-0af6baefed8d.mp3",
+   "seconds": 0.934
+  },
+  "mouth": {
+   "id": "enu_mouth",
+   "display": "ẹnu",
+   "en": "mouth",
+   "audio": "../../content/audio/5ebbde5e-c303-4ce6-b42b-bd42fd758b3c.mp3",
+   "seconds": 0.883
+  },
+  "neck": {
+   "id": "orun_neck",
+   "display": "ọrùn",
+   "en": "neck",
+   "audio": "../../content/audio/bc68e760-0fd2-4aa5-94ca-8320242ceafc.mp3",
+   "seconds": 1.036
+  },
+  "finger": {
+   "id": "ika_owo_finger",
+   "display": "ìka ọwọ́",
+   "en": "finger",
+   "audio": "../../content/audio/3b63cd2d-5204-4ef4-b1fc-a9aa6e500a01.mp3",
+   "seconds": 1.049
+  },
+  "palm": {
+   "id": "atelewo_palm",
+   "display": "àtẹ́lẹwọ́",
+   "en": "palm",
+   "audio": "../../content/audio/14b41cce-0555-4027-af34-60821b3e757c.mp3",
+   "seconds": 0.979
+  },
+  "chest": {
+   "id": "aya_chest",
+   "display": "àyà",
+   "en": "chest",
+   "audio": "../../content/audio/7de1ab59-1aa4-40b0-84ee-77820b0b13ed.mp3",
+   "seconds": 0.558
+  },
+  "back": {
+   "id": "eyin_back",
+   "display": "ẹ̀yìn",
+   "en": "back",
+   "audio": "../../content/audio/a7a534be-efdf-40aa-baa7-9baf47331909.mp3",
+   "seconds": 0.645
+  }
+ }
+}

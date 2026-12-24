@@ -1,0 +1,102 @@
+{
+  "order": 8,
+  "slug": "months",
+  "kind": "topic",
+  "shelf": "topic",
+  "index": false,
+  "question": "The months of the year in Yorùbá",
+  "crumb": "Months of the year",
+  "teaser": "The twelve traditional month names, spoken",
+  "title": "Months in Yorùbá, with audio: Ṣẹẹrẹ, Èrèlé, Ẹrénà | Speak Nigeria",
+  "description": "The twelve traditional Yorùbá month names, each spoken by a native speaker: January is Ṣẹẹrẹ, February is Èrèlé, March is Ẹrénà. With a listening game.",
+  "lede": "Twelve names from the traditional calendar, set beside the months you know.",
+  "headline": "seere_january",
+  "labels": {
+    "seere_january": "January",
+    "erele_february": "February",
+    "erena_march": "March",
+    "igbe_april": "April",
+    "ebibi_may": "May",
+    "okudu_june": "June",
+    "agemo_july": "July",
+    "ogun_august": "August",
+    "owewe_september": "September",
+    "owawa_october": "October",
+    "beelu_november": "November",
+    "ope_december": "December"
+  },
+  "groups": [
+    {
+      "k": "The year",
+      "title": "January to December",
+      "ids": [
+        "seere_january",
+        "erele_february",
+        "erena_march",
+        "igbe_april",
+        "ebibi_may",
+        "okudu_june",
+        "agemo_july",
+        "ogun_august",
+        "owewe_september",
+        "owawa_october",
+        "beelu_november",
+        "ope_december"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "at": "end",
+      "k": "Good to know",
+      "h": "A calendar of its own",
+      "p": [
+        "These are the month names of the traditional Yorùbá calendar. Our dictionary matches each to a month of the international year, as shown here, and records that the traditional year begins with {{okudu_june}}, in June.",
+        "If you typed \"January in Yoruba\" hoping for one word, {{seere_january}} is that word. Ask the elders in your family which names they use day to day: usage differs from home to home, and their answer is the right one for your family."
+      ],
+      "review": "Five of these spellings differ in their tone marks from an encyclopedia list a checker compared them with. Treat the marks as provisional until a speaker has reviewed them. We hold one natural recording of each name and no slow takes."
+    }
+  ],
+  "game": {
+    "find": [
+      "seere_january",
+      "erele_february",
+      "erena_march",
+      "igbe_april",
+      "ebibi_may",
+      "okudu_june",
+      "agemo_july",
+      "ogun_august",
+      "owewe_september",
+      "owawa_october",
+      "beelu_november",
+      "ope_december"
+    ],
+    "say": [
+      "okudu_june",
+      "ope_december",
+      "erele_february"
+    ],
+    "title": "Hear the month, find it",
+    "text": "This one is for readers: the cards show the English month. Listen, touch the month you heard, then beat three month names out on the drum."
+  },
+  "parents": {
+    "title": "Try this on a birthday",
+    "steps": [
+      "Find the month each person in the family was born and play its name.",
+      "Let your child say their own birthday month. One name they own is worth twelve they recite.",
+      "Ask a grandparent what they call that month, and what happens in it."
+    ]
+  },
+  "next": {
+    "pages": [
+      "first-words",
+      "family",
+      "food"
+    ],
+    "games": [
+      "gangan",
+      "village"
+    ]
+  }
+}

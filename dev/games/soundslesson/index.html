@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Letters that surprise you</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css?v=3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<main id="lesson">
+  <h1 id="title">Letters that surprise you</h1>
+  <div id="say"><p id="line" aria-live="polite"></p><p id="aside"></p></div>
+  <div id="cards"></div>
+  <div id="ask"><button id="ear" type="button" aria-label="Hear it again"></button><div id="hole" lang="yo"></div><p id="means"></p></div>
+  <div id="boards"></div>
+</main>
+<nav id="letters" aria-label="Letters"></nav>
+<nav id="ways"><button id="back" type="button" aria-label="Back to the two words"></button><button id="next" type="button" aria-label="Go on"></button></nav>
+<script src="paint/brush.js"></script><script src="paint/wall.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

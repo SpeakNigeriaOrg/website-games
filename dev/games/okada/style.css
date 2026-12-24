@@ -1,0 +1,6 @@
+body.game { background: #9fdcf5; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.ear { display: none; }
+.start-overlay { background: rgba(30, 60, 90, .25); }
+.replay-btn { background: #fff3d6; width: 62px; height: 62px; z-index: 5; }
+@media (orientation: landscape) { .progress-strip { left: 14px; right: auto; transform: none; } }

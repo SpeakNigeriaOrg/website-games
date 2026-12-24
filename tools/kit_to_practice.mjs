@@ -6,6 +6,8 @@
 //   node tools/kit_to_practice.mjs                      # kit at dev/games/content
 //   node tools/kit_to_practice.mjs --kit <dir>          # any other kit folder (levels from <dir>/../path/path.json, or --path <file>)
 //   node tools/kit_to_practice.mjs --check              # report only, write nothing
+//   node tools/kit_to_practice.mjs --levels packs --out <dir>   # levels from the curriculum's packs (dev/games/curriculum/packs.js, or --packs <file>)
+//                                                       # instead of the old learning path. Asks for --out (or --check): what is live stays as it is
 //
 // Rerun it whenever the kit is rebuilt (scripts/buildDevGameKit.mjs in the
 // platform repo), commit the three JSON files, and deploy them together with the
@@ -38,7 +40,7 @@
 // usable words. Clips are only ever the same person's, so a level stays one voice.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -60,9 +62,24 @@ const NOT_ALONE = new Set(['prefix', 'pronoun', 'particle']);   // engine.js NOT
 // at most MAX_LEVEL_WORDS, which keeps Phonics' bank (one button per distinct syllable) near the 20 the games aim
 // for. Usable words on no unit still play, in the Random rounds.
 const PATH_JSON = path.resolve(opt('--path') || path.join(KIT, '..', 'path', 'path.json'));
-const THEMES = JSON.parse(fs.readFileSync(PATH_JSON, 'utf8')).units.map((u) => ({
+// --levels packs: a pack that can be opened today is a level, in the packs' order, named by its English title (packs have no Yorùbá one). A
+// word is in the first pack that has it and in no later one, so no level repeats another's words. `items`, not `live`: these three games
+// need a recording and a picture, not a game that can teach the word. Two words the newer games keep out of one round (SAME_MEANING,
+// VERB_APART in engine/fits.js) are not put in one level.
+const LEVELS_FROM = opt('--levels') || 'path';
+if (!['path', 'packs'].includes(LEVELS_FROM)) { console.error('--levels is path or packs'); process.exit(1); }
+if (LEVELS_FROM === 'packs' && !CHECK_ONLY && (!opt('--out') || path.relative(path.join(ROOT, 'public'), OUT).split(path.sep)[0] !== '..')) { console.error('--levels packs needs --check, or --out <a folder outside public/>: the owner has not switched the live games'); process.exit(1); }
+const packThemes = async () => {
+  const { PACKS } = await import(pathToFileURL(path.resolve(opt('--packs') || path.join(ROOT, 'dev/games/curriculum/packs.js'))).href), used = new Set();
+  return PACKS.filter((p) => !['waiting', 'hidden'].includes(p.state)).map((p) => ({ name: p.en, ids: new Set(p.items.filter((id) => !id.includes(':') && !used.has(id) && used.add(id))) })).filter((t) => t.ids.size);
+};
+const THEMES = LEVELS_FROM === 'packs' ? await packThemes() : JSON.parse(fs.readFileSync(PATH_JSON, 'utf8')).units.map((u) => ({
   name: `${u.yo} (${u.en})`, ids: new Set(u.words.map((w) => w.id)),
 }));
+const TOO_CLOSE = LEVELS_FROM === 'packs' ? (await import('../dev/games/engine/fits.js')).SAME : [];
+// A level is where a word is first met here, so not with a picture that was looked at and turned down, nor a dated word.
+const { may } = await import('../dev/games/engine/roles.js'), { REJECTED } = await import('../dev/games/verbs.js');
+const UNFIT = (id) => (REJECTED[id] ? 'its picture does not show it (dev/games/verbs.js)' : may(byId[id], 'newItem').why);
 const MIN_LEVEL_WORDS = 3;
 const MAX_LEVEL_WORDS = 8;
 const RANDOM_LEVEL_WORDS = 8;
@@ -208,7 +225,15 @@ const themeSkipped = [];
 let levelNumber = 0;
 for (const theme of THEMES) {
   const inTheme = usable.filter((u) => theme.ids.has(u.id));
-  const groups = bySpeaker(inTheme).filter(([sp, words]) => {
+  const groups = bySpeaker(inTheme).map(([sp, words]) => {
+    if (LEVELS_FROM !== 'packs') return [sp, words];
+    const order = [...theme.ids], keep = [];
+    for (const u of [...words].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))) {
+      const twin = keep.find((q) => TOO_CLOSE.some((p) => p.includes(u.id) && p.includes(q.id))), no = twin ? `too close to ${twin.id}` : UNFIT(u.id);
+      if (no) themeSkipped.push(`${theme.name} — ${sp}: ${u.id} left to Random, ${no}`); else keep.push(u);
+    }
+    return [sp, keep];
+  }).filter(([sp, words]) => {
     if (words.length >= MIN_LEVEL_WORDS) return true;
     themeSkipped.push(`${theme.name} — ${sp}: only ${words.length} word(s) (${words.map((w) => w.id).join(', ')}); left to Random`);
     return false;
@@ -252,6 +277,7 @@ const lines = [];
 const say = (s = '') => lines.push(s);
 say(`Kit: ${KIT}`);
 say(`  built ${content.builtAt}; ${content.words.length} words; ${canonicalKit.syllables.length} canonical syllables`);
+say(`Levels from: ${LEVELS_FROM === 'packs' ? 'the packs of the curriculum' : PATH_JSON}`);
 say(`Usable words: ${usable.length} (${bySpeaker(usable).map(([sp, w]) => `${sp} ${w.length}`).join(', ')}); ` +
   `${usable.filter((u) => u.entry.syllableSource !== 'kit').length} syllabified from spelling`);
 say(`Syllabifier vs kit: agrees on ${kitSplit.length - disagree.length}/${kitSplit.length}` +

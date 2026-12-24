@@ -1,0 +1,59 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "words": {
+  "egbon": {
+   "text": "ẹ̀gbọ́n",
+   "syls": [
+    "ẹ̀",
+    "gbọ́n"
+   ],
+   "audio": "audio/b6deb6e3-ba0c-43a5-9e0c-d5294eeb5679.mp3",
+   "seconds": 0.77,
+   "times": [
+    [
+     0.03,
+     0.28
+    ],
+    [
+     0.28,
+     0.63
+    ]
+   ]
+  },
+  "aburo": {
+   "text": "àbúrò",
+   "syls": [
+    "à",
+    "bú",
+    "rò"
+   ],
+   "audio": "audio/4e31e85d-8496-4d21-abd2-4360aab69bd5.mp3",
+   "seconds": 1.018,
+   "times": null
+  },
+  "bro": {
+   "text": "àbúrò lọ́kùnrin",
+   "syls": [
+    "à",
+    "bú",
+    "rò",
+    "lọ́",
+    "kùn",
+    "rin"
+   ],
+   "audio": "audio/ba33deab-0268-4c30-ae45-4e8b6f51c796.mp3",
+   "seconds": 1.584,
+   "times": null
+  },
+  "tall": {
+   "text": "ẹ̀gbọ́n mi ga",
+   "audio": "audio/ex-8efa3cc3-b4b9-458c-8ca2-1195b5048613.mp3",
+   "seconds": 1.17
+  },
+  "love": {
+   "text": "Mo nífẹ̀ẹ́ àwọn àbúrò mi gan-an.",
+   "audio": "audio/ex-51c1fa00-39f6-4c06-9096-026ad90f1a3b.mp3",
+   "seconds": 2.424
+  }
+ }
+}

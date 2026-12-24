@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="yo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lunch Rush</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A small eating place: people behind a counter, food on the table in front of you"></canvas>
+<div id="hot"></div>
+<div id="hud">
+  <button id="pause" aria-label="Stop for a moment"><i></i><i></i></button>
+  <span id="coins">0</span>
+  <div id="bar" role="img" aria-label="How far to the stars"><i id="fill"></i><b data-i="0">★</b><b data-i="1">★</b><b data-i="2">★</b><span id="mark"></span></div>
+  <div id="fed"></div>
+  <div id="ear" aria-hidden="true"></div>
+  <div id="clock"></div>
+  <div id="lives" hidden aria-label="Three people may walk out"><i></i><i></i><i></i></div>
+</div>
+<div id="line" aria-live="polite"><canvas width="112" height="92"></canvas><div><p lang="yo"></p><p lang="en"></p><p lang="en" class="tip"></p></div></div>
+<div id="card" lang="en"></div>
+<script defer src="../media-map.e11b8a78ea28.js"></script>
+<script src="../space-kitchen/paint/brush.js"></script><script src="../space-kitchen/paint/cloth.js"></script><script src="../space-kitchen/paint/heads.js"></script><script src="../space-kitchen/paint/people.js"></script><script src="../space-kitchen/paint/sheet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

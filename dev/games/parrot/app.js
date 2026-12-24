@@ -1,10 +1,14 @@
 // Silly Parrot: the parrot holds up a picture and names it. Sometimes it is right, sometimes silly.
 // Right -> feed it a seed. Silly -> bonk its hat with the squeaky hammer, and it squawks the right word.
-// A miss shows what happened (hiccup "oops" / offended parrot), the right word plays, and the child
-// taps the other button. Progress is a streak of clean turns: a miss spills the streak, so guessing
-// (50/50) almost never reaches the end. Demand: hearing whether the spoken word matches the picture.
-import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, centre, ghost, finale, shuffle, pick, sleep, el, path } from '../engine/engine.js';
-import { fit as parrotFit, APART } from './fit.js'; // (fit() here is the layout)
+// The buttons are live from the moment the parrot opens its beak: a child who knows need not wait for it to finish, and
+// a right answer runs straight into the next picture, a note higher each time. (Measured 2026-12: a child used to wait a
+// median 4.5 s after each tap.) A miss shows what happened (hiccup "oops" / offended parrot), the right word plays, and
+// the child taps the other button. A miss costs two seeds, not the whole row: guessing (50/50) still drifts nowhere,
+// and one slip no longer undoes a good run.
+// When the row is full, away from a first meeting: the dash. Fifteen seconds, as many as you can, misses cost only time.
+import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, centre, ghost, finale, shuffle, pick, sleep, realTime, el, path } from '../engine/engine.js';
+import { fit as parrotFit, APART } from './fit.js';
+import { media } from '../engine/media.js'; // (fit() here is the layout)
 
 // By path level (1 first meeting, 2 practice, 3 the full game). On the path the streak is at least as long as
 // the step's words, so each of them is held up.
@@ -20,6 +24,10 @@ const parrotImg = parrot.querySelector('.parrot-img');
 const SPRITE = { sign: { left: 3, top: 2.5, width: 94, height: 37.5 }, beak: { x: 54, y: 53 }, head: { x: 66, y: 45 } };
 
 let content, pool, round, queue, strip, turn, childTurns = 0, deck = [], phase = 'idle', teaching = 0, busy = true;
+let dash = null; // { until, seeds } while the dash runs
+const DASH_S = 15;
+let answer = () => {};
+const RIGHT_OR_SILLY = { kind: 'chosen', choices: 2 }; // seed or hammer: half of all guesses are right, in the dash too
 
 // ---------------------------------------------------------------- extra sounds (synthesised)
 const fx = {
@@ -120,18 +128,21 @@ function wiggle(btn) {
   btn.classList.remove('wiggle'); void btn.offsetWidth; btn.classList.add('wiggle');
 }
 
-async function spillStreak() {
-  const filled = [...shell.progressEl.querySelectorAll('.slot.filled')];
-  await Promise.all(filled.map((s, i) => animate(s, [{ transform: 'translateY(0)', opacity: 1 }, { transform: `translateY(40px) rotate(${i % 2 ? 50 : -50}deg)`, opacity: 0 }], { duration: 450, delay: i * 40 })));
-  strip = progressStrip(shell, STREAK, seedIcon());
+/** A miss: the last two seeds fall. */
+function spillSeeds() {
+  const keep = Math.max(0, strip.count - 2);
+  [...shell.progressEl.querySelectorAll('.slot.filled')].slice(keep).forEach((e, i) => { const r = e.getBoundingClientRect(), c = document.body.appendChild(el('div', 'spilt', e.innerHTML)); c.style.left = r.left + r.width / 2 + 'px'; c.style.top = r.top + r.height / 2 + 'px'; c.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: `translate(-50%, 160px) rotate(${i % 2 ? 220 : -220}deg)`, opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.5,0,.9,.6)' }).finished.then(() => c.remove()); });
+  strip = progressStrip(shell, STREAK, seedIcon()); for (let i = 0; i < keep; i++) strip.add(seedIcon());
 }
+/** Each right answer in a run sounds a note higher (a pentatonic climb, so it never clashes with the next word). */
+const climb = (n) => { const st = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21][Math.min(n, 9)]; [0, 7].forEach((d, i) => setTimeout(() => sfx._tone(523 * 2 ** ((st + d) / 12), 0.16, 'triangle', 0.12), i * 60)); };
 
 const seedIcon = () => '<span class="seed-icon"></span>';
 
 /** The reactions, shared by the child's taps and the ghost demonstrations. */
 const react = {
-  async seedRight() { await flySeed(); sfx.cheer(); parrot.classList.add('happy'); const c = spritePoint(SPRITE.beak); confetti(c.x, c.y); await sleep(500); await say(turn.word); parrot.classList.remove('happy'); },
-  async hammerSilly() { await bonk(); fx.squawk(); parrot.classList.add('shake'); showBubble('❗'); await sleep(550); parrot.classList.remove('shake'); await say(turn.word); sfx.cheer(); },
+  async seedRight() { const said = turn.word; await flySeed(); climb(strip.count + (dash?.seeds ?? 0)); parrot.classList.add('happy'); const c = spritePoint(SPRITE.beak); confetti(c.x, c.y, 14); if (phase === 'demo') { await sleep(500); await say(said); } else await realTime(260); parrot.classList.remove('happy'); },
+  async hammerSilly() { await bonk(); fx.squawk(); parrot.classList.add('shake'); showBubble('❗'); await realTime(230); parrot.classList.remove('shake'); climb(strip.count + (dash?.seeds ?? 0)); await say(turn.word); },
   async seedSilly() { await flySeed(); await sleep(150); for (let i = 0; i < 2; i++) { fx.hiccup(); await jolt([{ transform: 'translateY(0)' }, { transform: 'translateY(-4%)' }, { transform: 'translateY(0)' }], 260); await sleep(120); } showBubble('😳'); await sleep(400); await say(turn.word); wiggle(hammerBtn); },
   async hammerRight() { await bonk(); fx.huff(); parrot.classList.add('offended'); showBubble('💢', 1800); await sleep(700); await say(turn.word); parrot.classList.remove('offended'); wiggle(seedBtn); },
 };
@@ -139,15 +150,19 @@ const react = {
 async function choose(choice) {
   if (busy || shell.locked || phase === 'idle') return;
   busy = true;
+  const heard = shell.heard(); // fed or bonked before the parrot has said anything: a guess
+  if (phase === 'answer') { if (!heard) queue.lucky(); answer(choice === turn.correct); }
   shell.lock();
+  audio.stop(); // answering cuts the parrot short
   sfx.tap();
   if (phase === 'answer') {
     if (choice === turn.correct) {
       await (choice === 'seed' ? react.seedRight() : react.hammerSilly());
       return endTurn();
     }
+    if (dash) { queue.miss(); queue.remember(turn.word.id, RIGHT_OR_SILLY); sfx.bump(); jolt([{ transform: 'translateX(0)' }, { transform: 'translateX(-4%)' }, { transform: 'translateX(4%)' }, { transform: 'translateX(0)' }], 240); await say(turn.word); return nextTurn(); }
     queue.miss();
-    spillStreak();
+    spillSeeds();
     await (choice === 'seed' ? react.seedSilly() : react.hammerRight());
     phase = 'fix';
     busy = false;
@@ -162,29 +177,43 @@ async function choose(choice) {
 }
 
 async function endTurn() {
+  if (dash) { dash.seeds++; queue.remember(turn.word.id, RIGHT_OR_SILLY); dash.pile.innerHTML += seedIcon(); return nextTurn(); }
   const clean = queue.done();
-  memory.seen(turn.word.id, clean);
+  queue.remember(turn.word.id, RIGHT_OR_SILLY);
   childTurns++;
   if (clean) {
     const n = strip.add(seedIcon());
-    if (n >= STREAK) { phase = 'idle'; await sleep(600); finale(`<img src="../art/parrot.png" alt="" style="height:34vh"><div class="finale-seeds">${seedIcon().repeat(STREAK)}</div>`, startRound); return; }
+    if (n >= STREAK) { if (path.level > 1 && !tonePartner.size) return startDash(); phase = 'idle'; await sleep(600); finale(`<img src="${media('../art/parrot.png')}" alt="" style="height:34vh"><div class="finale-seeds">${seedIcon().repeat(STREAK)}</div>`, startRound); return; }
   }
-  await sleep(500);
+  await realTime(clean ? 60 : 300);
   nextTurn();
+}
+
+/** The dash: the row is full, the parrot has caught fire. Time runs along the top of the sign; the pile grows. */
+async function startDash() {
+  phase = 'idle'; sfx.win(); parrot.classList.add('happy'); shell.progressEl.innerHTML = '<div class="dash-bar"><i></i></div><div class="dash-pile"></div>'; await realTime(900); parrot.classList.remove('happy');
+  dash = { seeds: 0, until: performance.now() + DASH_S * 1000, pile: shell.progressEl.querySelector('.dash-pile') };
+  shell.progressEl.querySelector('i').animate([{ width: '100%' }, { width: '0%' }], { duration: DASH_S * 1000, fill: 'forwards' }); nextTurn();
+}
+async function endDash() {
+  const n = STREAK + dash.seeds; dash = null; phase = 'idle'; busy = true; shell.lock(); await realTime(250);
+  finale(`<img src="${media('../art/parrot.png')}" alt="" style="height:30vh"><div class="finale-seeds">${seedIcon().repeat(n)}</div>`, startRound);
 }
 
 async function nextTurn() {
   busy = true;
+  if (dash && performance.now() > dash.until) return endDash();
   let word = queue.next();
-  if (!word) { queue = new Queue(path.active ? shuffle(round) : memory.order(pool)); word = queue.next(); }
+  if (!word) { queue = new Queue(path.active ? shuffle(round) : memory.order(pool), { owed: queue.owed }); word = queue.next(); }
   turn = makeTurn(word, nextSilly());
   phase = 'answer';
   audio.preload([turn.word.audio, turn.said.audio]);
   shell.lock();
-  await showPicture();
-  await sleep(350);
-  await shell.prompt(promptTurn);
-  busy = false;
+  const mine = turn; await showPicture();
+  if (childTurns < 2) await sleep(350);
+  shell.question(); answer = shell.decision({ options: 2, by: tonePartner.size ? 'tone' : 'meaning' });
+  busy = false; shell.unlock(); // live from the first sound of the word
+  await promptTurn(); if (mine === turn && !busy) shell.armIdle();
 }
 
 // ---------------------------------------------------------------- teaching: a ghost plays one right turn and one silly turn
@@ -206,6 +235,7 @@ async function demo(word, silly) {
 }
 
 async function startRound() {
+  dash = null;
   strip = progressStrip(shell, STREAK, seedIcon());
   const order = path.active ? [...round] : memory.order(pool);
   childTurns = 0; deck = [];
@@ -265,7 +295,7 @@ onTap(hammerBtn, () => choose('hammer'));
 // For the play-check script: read the turn, act right or wrong.
 window.__game = {
   get tonePairs() { return [...tonePartner.keys()].map((w) => w.id); },
-  get state() { return { phase, locked: shell.locked, silly: turn?.silly, word: turn?.word.id, said: turn?.said.id, correct: turn?.correct, streak: strip?.count, childTurns, finished: !!document.querySelector('.finale') }; },
+  get state() { return { phase, locked: shell.locked || (phase === 'answer' && !shell.heard()), silly: turn?.silly, word: turn?.word.id, said: turn?.said.id, correct: turn?.correct, streak: strip?.count, childTurns, finished: !!document.querySelector('.finale') }; },
   tap: (choice) => choose(choice),
   get words() { return (round || []).map((w) => w.id); },
 };

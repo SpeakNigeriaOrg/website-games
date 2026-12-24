@@ -1,0 +1,39 @@
+/* the one face this page uses; nothing is shown in another while it loads (fonts.css would swap) */
+@font-face { font-family: Andika; font-display: block; src: url("../../fonts/Andika-Regular-c4d067fb25.woff2") format("woff2"); }
+html, body { margin: 0; background: #ebd8ac; color: #211c1b; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.6 Andika; }
+main { display: flex; flex-direction: column; }
+h1 { font: 400 1.75rem/1.25 Andika; box-sizing: border-box; width: 100%; max-width: 37rem; margin: 0 auto; padding: 14px 16px 6px; }
+.answer, footer { box-sizing: border-box; width: 100%; max-width: 37rem; margin: 0 auto; padding: 0 16px; }
+.answer { padding-top: 10px; }
+.answer p { margin: 0 0 .8em; }
+.answer a { color: #8f241c; text-decoration-thickness: 1px; text-underline-offset: .28em; padding: 10px 17px; margin: 0 -17px; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* a small word is still a full fingertip wide */
+.answer a[data-k=aburo], .answer a[data-k=love] { color: #1f4f86; }
+.answer a[data-k=bro] { color: #23523a; }
+footer { padding: 8px 16px 40px; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+footer a { color: #211c1b; padding: 10px 0; min-height: 48px; box-sizing: border-box; }
+a:focus-visible, .wall [data-n]:focus-visible { outline: 3px dashed #211c1b; outline-offset: -2px; }
+.wall { display: none; position: relative; overflow: hidden; }
+.js .wall { display: block; order: -1; min-height: 100vh; min-height: 100svh; }
+.painted .wall { min-height: 0; }
+.js h1 { position: absolute; z-index: 1; max-width: 24rem; }
+.painted h1, .live, .wall [data-n] span { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+canvas { display: block; width: 100%; }
+.wall [data-n] { position: absolute; display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.wall [data-n][hidden] { display: none; }
+.wall [data-n=you], .wall [data-n=piece] { cursor: grab; }
+.wall [data-n=piece] { touch-action: none; }
+/* first.js: the answer on the wall before anything is touched */
+.first { position: absolute; display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.first > * { box-sizing: border-box; min-height: 48px; margin: 0; padding: 4px 0; border: 0; background: none; font: 400 1.0625rem/1.25 Andika; color: #a3281f; text-align: left; -webkit-tap-highlight-color: transparent; }
+.first button { cursor: pointer; touch-action: manipulation; }
+.first button::before { content: ""; display: inline-block; margin-right: 7px; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: currentColor; }
+.first b { font-weight: 400; font-size: 1.625rem; }
+.first p { padding-top: 10px; }
+.first span { color: #211c1b; }
+.first .line span { display: block; margin-left: 18px; }
+.first button:focus-visible { outline: 3px dashed #211c1b; }
+html:not(.painted) .first { visibility: hidden; }
+/* until the wall is painted, the answer itself stands on it */
+.js:not(.painted) body { position: relative; }
+.js:not(.painted) .answer p:first-child { position: absolute; z-index: 1; top: 5.6rem; left: 0; right: 0; padding: 0 16px; max-width: 37rem; }

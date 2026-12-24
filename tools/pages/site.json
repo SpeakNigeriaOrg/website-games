@@ -1,0 +1,120 @@
+{
+  "origin": "https://games.speaknigeria.org",
+  "base": "/learn/",
+  "org": "Speak Nigeria",
+  "orgUrl": "https://speaknigeria.org/",
+  "contact": "https://speaknigeria.org/get-involved.html",
+  "date": "2026-12-22",
+  "creditVoices": true,
+  "useExamples": true,
+  "review": "pending",
+  "licence": null,
+  "signs": [
+    "oja_market",
+    "ile-iwe_school",
+    "ounje_food"
+  ],
+  "hold": {
+    "owo_hand": "the dictionary now has ọwọ́; the take that plays was made under the old spelling",
+    "ejika_shoulder": "the dictionary now has èjìká; the take that plays was made under the old spelling",
+    "ogede_banana": "kit shows ọ̀gẹ̀dè; the plantain entry writes ọ̀gẹ̀dẹ̀",
+    "adiye_chicken": "kit shows adìyẹ; a recorded example sentence writes adìẹ",
+    "kiniun_lion": "kit spelling flagged by the groundwork critic",
+    "agunfon_giraffe": "kit spelling flagged by the groundwork critic",
+    "ewa_beans": "kit spelling flagged by the groundwork critic"
+  },
+  "games": {
+    "say": {
+      "name": "Say the Right Thing",
+      "text": "Please, thank you, sorry: pick what fits the moment.",
+      "pic": "e_joo_please"
+    },
+    "gangan": {
+      "name": "Gángan, the talking drum",
+      "text": "Make the drum say the word in its own tune.",
+      "pic": "soro_talk"
+    },
+    "giant": {
+      "name": "Tickle the Giant",
+      "text": "The giant names a body part: tickle him there.",
+      "pic": "ori_head"
+    },
+    "yard": {
+      "name": "Hide and Seek",
+      "text": "Find the animal that was called.",
+      "pic": "aja_dog"
+    },
+    "magic": {
+      "name": "Word Magic",
+      "text": "Give an animal an action and the sentence comes true.",
+      "pic": "ehoro_rabbit"
+    },
+    "hungry": {
+      "name": "You're Hungry!",
+      "text": "Feed your friend the food they ask for.",
+      "pic": "ounje_food"
+    },
+    "cook": {
+      "name": "Syllable Kitchen",
+      "text": "Cook a syllable, then set the fire for its tone.",
+      "pic": "dana_cook"
+    },
+    "family": {
+      "name": "Family Photo",
+      "text": "Older or younger, father's side or mother's: who is being called?",
+      "pic": "egbon_older_sibling"
+    },
+    "together": {
+      "name": "Put It Together",
+      "text": "Two words you know go into the pot: what comes out?",
+      "pic": "ikoko_pot"
+    },
+    "helper": {
+      "name": "Help Grandma",
+      "text": "Grandma asks: wipe it, hold it, put it down. Tap what she means.",
+      "pic": "nu_clean"
+    },
+    "home": {
+      "name": "Help at Home",
+      "text": "Whole sentences, acted out in a 3D flat.",
+      "pic": "ile_home"
+    },
+    "house": {
+      "name": "Wake the House",
+      "text": "Wake each sleepy thing and hear its name.",
+      "pic": "ibusun_bed"
+    },
+    "baby": {
+      "name": "Teach the Baby",
+      "text": "The chick believes whatever you teach it.",
+      "pic": "omo_mi_my_baby"
+    },
+    "river": {
+      "name": "River Crossing",
+      "text": "Hop across the river, one stone per syllable.",
+      "pic": "luwe_swim"
+    },
+    "okada": {
+      "name": "Okada Dash",
+      "text": "Catch the word your passenger says and pull in at the right shop.",
+      "pic": "alupupu_motorcycle"
+    },
+    "fish": {
+      "name": "Fishing with Grandma",
+      "text": "Catch the fish that calls its name.",
+      "pic": "peja_to_fish"
+    },
+    "village": {
+      "name": "My Village",
+      "text": "Two or three games chosen for this child, with a lantern for every word they know.",
+      "pic": "irawo_star"
+    }
+  },
+  "alike": [
+    ["pele_sorry", "omo_daadaa_good_child"],
+    ["mama_mother", "omo_mi_my_baby", "iya_mother"]
+  ],
+  "allowWords": {
+    "gángan": "the title of an existing game (dev/games/index.html)"
+  }
+}

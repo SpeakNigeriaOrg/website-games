@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The cast</title>
+<style>
+html,body{margin:0;background:#f3dfc3;color:#4a2c2a;font:600 15px/1.3 ui-rounded,"SF Pro Rounded",Nunito,"Trebuchet MS",system-ui,sans-serif}
+#v{position:absolute;left:0;top:0}canvas{display:block}
+.m{position:absolute;border-radius:22px;box-shadow:0 0 0 10px #f3dfc3;pointer-events:none}.t{position:absolute;z-index:2;transform:translateX(-50%);text-align:center;white-space:nowrap;letter-spacing:.01em}.t.s{font-size:13px;opacity:.72}
+</style><body><div id="v"></div>
+<script type="module">
+import { THREE, V, U, stage, aimSun, Builder, mat, lathe, cylP, hex, Sculpt, mixc, clamp, gradeJS } from './kit.js';
+import { people } from './people.js';
+import { CAST, plate } from './roles.js';
+const t0 = performance.now(), v = document.getElementById('v'), { r, scene, sun } = stage(v, { shadow: 1024, softness: 2.6, keep: true }), q = new URLSearchParams(location.search), dbg = q.get('debug');
+scene.background = null; r.setClearColor('#f3dfc3'); r.setScissorTest(true); r.autoClear = true;
+U.uSunCol.value.set(2.35, 1.80, 1.28); U.uSky.value.set(.50, .52, .68); U.uGnd.value.set(.50, .34, .24); U.uFill.value.set(.24, .20, .19); U.uFog.value.z = 0; U.uFillDir.value.set(-.6, .3, .8).normalize(); U.uRim.value.set(.95, .78, .62);
+// each panel is a little stage: a curved paper backdrop in one colour, its own camera
+const panels = [], clay = mat();
+function panel(id, who, bg, cam, label, extra) { panels.push({ id, who, bg, cam, label, extra }); }
+const K = CAST.child, k = (o) => ({ ...K, ...o });
+panel('front', [k({ expr: 'calm' })], '#f2c48d', { y: .60, h: 1.36 }, 'Child, 6');
+panel('wave', [k({ expr: 'happy', ...CAST.poses.wave, seed: 1 })], '#9fc9bf', { y: .66, h: 1.42 }, 'Waving');
+panel('run', [k({ expr: 'laugh', ...CAST.poses.run, seed: 2 })], '#f0a58a', { y: .62, h: 1.42, ry: .62 }, 'Running');
+panel('sit', [k({ expr: 'chew', ...CAST.poses.sit, seed: 3 })], '#a9b9dc', { y: .50, h: 1.20 }, 'Eating', plate);
+for (const [e, n, b, p] of [['happy', 'Happy', '#f7d27c', [-.05, .12, .07]], ['surprised', 'Surprised', '#a6d3c8', [-.08, -.1, 0]], ['sad', 'Sad', '#a9b9dc', [.16, .1, -.06]], ['thinking', 'Thinking', '#f0b59a', [-.04, -.22, .12]]]) panel(e, [k({ expr: e, pose: { ...K.pose, head: p, ...(e === 'thinking' ? CAST.poses.think.pose : {}), ...(e === 'surprised' ? CAST.poses.gasp.pose : {}) }, seed: e.length })], b, { y: .90, h: .70 }, n);
+panel('grandma', [CAST.grandma], '#efc9a0', { y: .82, h: 1.86 }, 'Grandmother'); panel('father', [CAST.father], '#b8cfc0', { y: .92, h: 2.06 }, 'Father'); panel('market', [CAST.market], '#c4bfe0', { y: .82, h: 1.86 }, 'Market woman');
+const only = q.get('only'), use = panels.filter(p => !only || only.split(',').includes(p.id));
+const made = await people(use.flatMap(p => p.who.map(w => ({ ...w, q: innerWidth < 900 ? 1.25 : 1, noBlink: !!q.get('still') })))); let mi = 0;
+use.forEach((p, i) => { p.g = new THREE.Group(); p.g.position.x = i * 30; p.who.forEach(w => { const m = made[mi++]; m.rotation.y = p.cam.ry || 0; p.g.add(m); (p.m = p.m || []).push(m); if (p.extra) p.extra(m, p.g); if (w.after) w.after(m, p.g); });
+  const B = new Builder(), prof = [[0, -.001]]; const c = p.bg, c2 = mixc(c, '#ffffff', .12); B.add(lathe([[14, 0], [0, 0]], 24), c, { w: 0, gloss: 0 }); const f = B.mesh('wall', mat({ def: { RIM: '0.' } })); f.castShadow = false; p.g.add(f); scene.add(p.g); p.c = new THREE.PerspectiveCamera(20, 1, .5, 80); });
+const fogc = p => { const c = new THREE.Color(p.bg); U.uFogA.value.set(c.r, c.g, c.b).multiplyScalar(1.15); U.uFogB.value.copy(U.uFogA.value); U.uFog.value.set(5.2, .8, 1); };
+let L = [], W, H;
+function layout() { W = document.documentElement.clientWidth; const wide = W >= 900; const pad = wide ? 28 : 14, g = wide ? 18 : 10; let y = pad; L = []; document.querySelectorAll('.t').forEach(e => e.remove()); const get = id => use.find(p => p.id === id); const row = (ids, ratio, small) => { ids = ids.filter(get); if (!ids.length) return; const w = (W - pad * 2 - g * (ids.length - 1)) / ids.length, h = w * ratio; ids.forEach((id, i) => { const p = get(id); L.push({ p, x: pad + i * (w + g), y, w, h }); const d = document.createElement('div'); d.className = 't' + (small ? ' s' : ''); d.textContent = p.label; d.style.left = pad + i * (w + g) + w / 2 + 'px'; d.style.top = y + h + 6 + 'px'; document.body.append(d); }); y += h + 34; };
+  document.querySelectorAll('.m').forEach(e => e.remove()); requestAnimationFrame(() => L.forEach(({ x, y, w, h }) => { const d = document.createElement('div'); d.className = 'm'; d.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; document.body.append(d); }));
+  if (only) row(only.split(','), (innerHeight - 70) / ((W - pad * 2 - g * (use.length - 1)) / use.length)); else if (wide) { row(['front', 'wave', 'run', 'sit'], 1.02); row(['happy', 'surprised', 'sad', 'thinking'], .72, 1); row(['grandma', 'father', 'market'], .98); } else { row(['front', 'wave'], 1.35); row(['run', 'sit'], 1.2); row(['happy', 'surprised'], .95, 1); row(['sad', 'thinking'], .95, 1); row(['grandma', 'father'], 1.55); row(['market'], 1.1); }
+  H = Math.max(y + 4, innerHeight); r.setPixelRatio(Math.min(devicePixelRatio, W < 900 ? 2 : 1.6)); r.setSize(W, H); document.body.style.height = H + 'px'; }
+function corner() { }
+let turn = 0;
+function draw(t) { U.uTime.value = t; const seen = L.filter(({ y, h }) => y + h > scrollY - 60 && y < scrollY + innerHeight + 60), now = first ? L : seen.length ? [seen[turn++ % seen.length]] : []; for (const { p, x, y, w, h } of now) { // one panel a frame: gentle on a phone
+    const sy = scrollY; if (y + h < sy - 60 || y > sy + innerHeight + 60) { if (!first) continue; } p.m.forEach(m => m.userData.tick(t)); const X = p.g.position.x; use.forEach(o => o.g.visible = o === p); fogc(p); aimSun(sun, [.62, .85, .75], [X, .7, 0], [1.7, 1.7], 1, 14);
+    const a = w / h, vh = Math.max(p.cam.h, p.cam.h * .84 / a * (p.cam.wide || 1) * (h > w * 1.2 ? .72 : .9)), d = vh / 2 / Math.tan(Math.PI / 18); p.c.aspect = a; p.c.position.set(X, p.cam.y + d * .10, d); p.c.lookAt(X, p.cam.y, 0); p.c.updateProjectionMatrix(); r.setViewport(x, H - y - h, w, h); r.setScissor(x, H - y - h, w, h); { const f = gradeJS([U.uFogA.value.x, U.uFogA.value.y, U.uFogA.value.z]); r.setClearColor(new THREE.Color(f[0], f[1], f[2])); } U.uFog.value.x = d + .55; r.render(scene, p.c); st.t += r.info.render.triangles; st.c += r.info.render.calls; } }
+let first = true, st = { t: 0, c: 0 }; layout(); r.setScissorTest(false); r.setClearColor('#f3dfc3'); r.clear(); r.setScissorTest(true); draw(+(q.get('t') || 0)); first = false; console.log(`READY ms ${Math.round(performance.now() - t0)} tris+shadow ${st.t} calls ${st.c}`);
+addEventListener('resize', () => { layout(); first = true; draw(0); first = false; }); if (!q.get('still')) { let last = 0; const loop = ms => { requestAnimationFrame(loop); if (document.hidden || ms - last < 30) return; last = ms; draw(ms / 1000); }; requestAnimationFrame(loop); }
+</script>

@@ -1,0 +1,5 @@
+// Where Is It?: pictures of the bedroom from every side, of the marks, and the time a frame takes. No play.
+const g = window.__game, pause = (ms) => new Promise((r) => setTimeout(r, ms)); while (!g.started) await pause(50); const out = [];
+for (const y of [-1.05, -.5, 0, .5, 1.05]) { g.room.view.turnTo(y); await pause(1300); window.__shot('yaw' + y); await pause(350); out.push(`${y}: ${g.seen.length} things in view, not ${g.lines.map((l) => l.thing).filter((x, i, a) => a.indexOf(x) === i && !g.seen.includes(x)).join(' ')}`); }
+g.STAT.frames.length = 0; for (let i = 0; i < 4; i++) { g.room.view.turnTo(i % 2 ? 1 : -1); await pause(900); } const f = g.STAT.frames.map((x) => x[0]).sort((a, b) => a - b), c = g.STAT.frames.map((x) => x[1]).sort((a, b) => a - b), b = g.STAT.bench();
+return out.join(' | ') + ` | frame gap median ${f[f.length >> 1].toFixed(1)} p95 ${f[f.length * .95 | 0].toFixed(1)} ms, script median ${c[c.length >> 1].toFixed(1)} ms, ${f.length} frames, ${g.STAT.info().calls} draws, ${g.STAT.info().triangles} triangles, paint ${g.STAT.paintMs} ms; drawn to the last pixel: best ${b[2].toFixed(1)} median ${b[20].toFixed(1)} ms`;

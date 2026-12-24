@@ -1,0 +1,10 @@
+// The art kit's sheet: waits for it to finish, then checks that everything was drawn, that riders cannot lose their helmets and that signs refuse typed letters.
+  for (let i = 0; i < 300 && !document.documentElement.dataset.done; i++) await new Promise((r) => setTimeout(r, 200));
+  const p = await import('../artkit/people.js'), q = await import('../artkit/props.js'), bad = [];
+  if (!document.documentElement.dataset.done) bad.push('sheet never finished');
+  for (const o of [{ helmet: false }, { helmet: null }, { helmet: 'none' }, { helmet: '' }]) { if (!/data-part="helmet"/.test(p.person('lowcut', { pose: 'ride', ...o }))) bad.push('rider without helmet: ' + JSON.stringify(o)); const s = q.okada({ rider: { preset: 'father', ...o, pose: 'stand' }, passenger: { preset: 'beads', ...o } }); if ((s.match(/data-part="helmet"/g) || []).length !== 2) bad.push('okada without helmet: ' + JSON.stringify(o)); }
+  for (const f of [() => q.sign('ounje'), () => q.prop('motorbike'), () => q.okada({ rider: 'beads' })]) { let threw = false; try { f(); } catch { threw = true; } if (!threw) bad.push('should have refused: ' + f); }
+  const { stage, actor } = await import('../artkit/puppet.js'), cost = {}; // what one frame of one person costs
+  for (const renderer of ['canvas', 'svg']) { const h = document.createElement('div'); h.style.width = '300px'; document.body.append(h); const st = stage(h, { view: [-200, -480, 400, 500], renderer }); st.stop(); const a = st.add(actor('beads', { face: 'smile' })); st.draw(); a.wave(); const t = performance.now(); for (let i = 0; i < 60; i++) { a.step(16, i * 16); st.draw(); } cost[renderer] = ((performance.now() - t) / 60).toFixed(2); h.remove(); }
+  const kb = (s) => Math.round(s.length / 1024), figs = document.querySelectorAll('figure').length; window.__shot && await window.__shot('top');
+  const msg = `${figs} pictures in ${document.documentElement.dataset.done} ms; person ${kb(p.person('beads'))} KB, mother ${kb(p.person('mother'))} KB; script time a frame ${cost.canvas} ms canvas, ${cost.svg} ms svg; ${bad.length ? 'PROBLEMS ' + bad.join('; ') : 'rules hold'}`; if (bad.length) console.error(msg); return msg;

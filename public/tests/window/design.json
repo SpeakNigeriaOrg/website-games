@@ -1,0 +1,16 @@
+{
+  "game": "window",
+  "strand": "words",
+  "ages": [3, 6],
+  "verb": "open",
+  "child_goal": "Find out who has come and give them what they want",
+  "loop": "Hear a name, open that window or hand over that plate, see what the guest thinks of it",
+  "decided_by": "meaning",
+  "feelings": ["fellowship", "discovery", "comedy"],
+  "ear_dial": ["2 plates", "3 plates", "4 plates", "4 plates from the same group of foods"],
+  "hand_dial": ["a touch counts up to 1.5 plate radii out", "1.25", "1.06"],
+  "beats": {"safe": "open the shutters and hear who is there; two plates", "harder": "three plates, a new food under a lid", "surprise": "the goat shoves the guest aside; at the end it has eaten the leftovers", "mastery": "both guests ask at once, four plates"},
+  "miss_costs_s": 1.5,
+  "persists": "the guests are already looking in next time; the ear dial; more foods",
+  "tests": {"sound_off": "a robot that ignores the word: 27 of 78 first tries right, luck gives 34.4", "input_closed_pct": 46, "random_touch_pct": 0, "random_touch_heard_rule_off_pct": 50, "random_touch_one_a_second_pct": 13, "echo": "none: a word is never matched to a sound", "decisions_per_min": 16.6}
+}

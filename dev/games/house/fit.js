@@ -20,6 +20,7 @@ export const usable = (w) => !!(w && w.image && w.audio && w.syllables.every((s)
 export const fit = {
   game: 'house',
   job: 'teach',
+  turn: 'shown', // nothing is asked, so nothing played here is evidence that a word is known
   voices: 'any',
   minFocus: 1,
   roundSize: 5,

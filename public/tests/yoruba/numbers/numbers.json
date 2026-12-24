@@ -1,0 +1,162 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "one": {
+  "id": "ookan_one",
+  "text": "oókan",
+  "gloss": "one (used when counting)",
+  "audio": "audio/9b12ffd7-db6a-4ded-b7bf-e049985837d7.mp3"
+ },
+ "turkeys": {
+  "id": "622c9c98-5422-4767-b36e-50632f34961e",
+  "words": [
+   "Mo",
+   "rí",
+   "tòlótòló",
+   "méjì",
+   "ní",
+   "oko."
+  ],
+  "gloss": "I saw two turkeys on the farm.",
+  "audio": "audio/ex-622c9c98-5422-4767-b36e-50632f34961e.mp3",
+  "seconds": 2.539,
+  "times": [
+   [
+    0.09,
+    0.31
+   ],
+   [
+    0.31,
+    0.53
+   ],
+   [
+    0.53,
+    1.11
+   ],
+   [
+    1.11,
+    1.55
+   ],
+   [
+    1.55,
+    1.98
+   ],
+   [
+    1.98,
+    2.39
+   ]
+  ],
+  "at": {
+   "thing": 2,
+   "number": 3
+  }
+ },
+ "eggs": {
+  "id": "58661ebd-14c6-4cd4-b948-5f6029557f8d",
+  "words": [
+   "Mo",
+   "ra",
+   "ẹyin",
+   "mẹ́fà",
+   "ní",
+   "ọjà."
+  ],
+  "gloss": "I bought six eggs at the market.",
+  "audio": "audio/ex-58661ebd-14c6-4cd4-b948-5f6029557f8d.mp3",
+  "seconds": 1.91,
+  "times": [
+   [
+    0.01,
+    0.23
+   ],
+   [
+    0.23,
+    0.53
+   ],
+   [
+    0.53,
+    0.77
+   ],
+   [
+    0.77,
+    1.17
+   ],
+   [
+    1.17,
+    1.3
+   ],
+   [
+    1.3,
+    1.65
+   ]
+  ],
+  "at": {
+   "thing": 2,
+   "number": 3
+  }
+ },
+ "knows": {
+  "id": "cd450920-ba36-4c9f-9a47-65426b8531f3",
+  "words": [
+   "Ọmọ",
+   "náà",
+   "mọ",
+   "bí",
+   "a",
+   "ṣe",
+   "ń",
+   "kà",
+   "ní",
+   "èdè",
+   "Yorùbá."
+  ],
+  "gloss": "The child knows how to count in Yoruba.",
+  "audio": "audio/ex-cd450920-ba36-4c9f-9a47-65426b8531f3.mp3",
+  "seconds": 3.49,
+  "times": [
+   [
+    0.3,
+    0.55
+   ],
+   [
+    0.55,
+    0.93
+   ],
+   [
+    0.93,
+    1.18
+   ],
+   [
+    1.18,
+    1.35
+   ],
+   [
+    1.35,
+    1.43
+   ],
+   [
+    1.43,
+    1.55
+   ],
+   [
+    1.55,
+    1.74
+   ],
+   [
+    1.74,
+    2.16
+   ],
+   [
+    2.16,
+    2.33
+   ],
+   [
+    2.33,
+    2.76
+   ],
+   [
+    2.76,
+    3.32
+   ]
+  ]
+ }
+}

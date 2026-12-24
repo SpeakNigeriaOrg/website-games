@@ -1,0 +1,59 @@
+{
+  "note": "The most-asked questions we cannot answer with a recording. Forms are copied from plan/groundwork/search-demand.md (section 10) and serp-quality.md (sections 5 and 9). rank is that report's rank among 40 answerable intents. Edit here; build.mjs writes missing.json.",
+  "intents": [
+    { "intent": "Thank you, to an elder", "slug": "thank-you", "rank": 1, "note": "The thank-you page is live with the friend form only. This is the form owed to any adult.", "forms": [
+      { "display": "ẹ ṣé", "role": "thank you, to an elder or to several people", "source": "search-demand.md row 1" },
+      { "display": "kò tọ́pẹ́", "role": "the usual reply to thanks", "source": "serp-quality.md section 4" } ] },
+    { "intent": "I love you", "slug": "i-love-you", "rank": 3, "note": "A recorded example sentence says this another way (see heardInsideRecordedSentences on the second form); the headline form needs a speaker's choice.", "forms": [
+      { "display": "mo nífẹ̀ẹ́ rẹ", "role": "I love you", "source": "search-demand.md row 3" },
+      { "display": "mo fẹ́ràn rẹ", "role": "I love you (the wording of the recorded example)", "source": "content/examples.json" },
+      { "display": "ìfẹ́ mi", "role": "my love", "source": "search-demand.md row 7" } ] },
+    { "intent": "How are you", "slug": "how-are-you", "rank": 4, "forms": [
+      { "display": "báwo ni?", "role": "how are you", "source": "search-demand.md row 4" },
+      { "display": "ṣé dáadáa ni?", "role": "are you well", "source": "search-demand.md row 4" },
+      { "display": "mo wà dáadáa", "role": "the reply: I am fine", "source": "content/examples.json" } ] },
+    { "intent": "Hello", "slug": "hello", "rank": 5, "forms": [
+      { "display": "ẹ ǹlẹ́", "role": "hello, to an elder or several people", "source": "search-demand.md row 5" },
+      { "display": "ǹlẹ́", "role": "hello, to a friend", "source": "search-demand.md row 5" } ] },
+    { "intent": "Good morning", "slug": "good-morning", "rank": 6, "forms": [
+      { "display": "ẹ káàárọ̀", "role": "good morning, to an elder or several people", "source": "search-demand.md row 6" },
+      { "display": "káàárọ̀", "role": "good morning, to a friend", "source": "serp-quality.md section 9" },
+      { "display": "kú", "role": "the greeting piece", "source": "serp-quality.md section 5" },
+      { "display": "àárọ̀", "role": "morning", "source": "serp-quality.md section 5" } ] },
+    { "intent": "Please, to a friend or a child", "slug": "please", "rank": 8, "note": "The please page is live with the form that carries ẹ. The bare word is heard inside three recorded sentences but has no take of its own.", "forms": [
+      { "display": "jọ̀wọ́", "role": "please", "source": "content/parts.json; search-demand.md row 8" } ] },
+    { "intent": "Wife", "slug": "family", "rank": 10, "forms": [
+      { "display": "ìyàwó", "role": "wife", "source": "search-demand.md row 10" },
+      { "display": "aya", "role": "wife", "source": "search-demand.md row 10" } ] },
+    { "intent": "Numbers 1 to 10", "slug": "numbers", "rank": 11, "note": "The kit holds one (counting form) and twenty. Which forms to record (counting or naming) is an open decision, so the other nine are not listed as written forms here.", "forms": [
+      { "display": "oókan", "role": "one, when counting", "source": "kit" },
+      { "display": "ẹẹ́wàá", "role": "ten, when counting", "source": "search-demand.md row 11" } ] },
+    { "intent": "Sorry: don't be angry", "slug": "sorry", "rank": 12, "forms": [
+      { "display": "má bínú", "role": "sorry, don't be angry", "source": "search-demand.md row 12" } ] },
+    { "intent": "No", "slug": "yes-and-no", "rank": 14, "forms": [ { "display": "rárá", "role": "no", "source": "search-demand.md row 14" } ] },
+    { "intent": "Yes", "slug": "yes-and-no", "rank": 15, "forms": [ { "display": "bẹ́ẹ̀ni", "role": "yes", "source": "search-demand.md row 15" } ] },
+    { "intent": "Good afternoon", "slug": "good-afternoon", "rank": 16, "forms": [
+      { "display": "ẹ káàsán", "role": "good afternoon, to an elder or several people", "source": "search-demand.md row 16" },
+      { "display": "ọ̀sán", "role": "afternoon", "source": "serp-quality.md section 9" } ] },
+    { "intent": "Good evening", "slug": "good-evening", "rank": 17, "forms": [
+      { "display": "ẹ káalẹ́", "role": "good evening, to an elder or several people", "source": "search-demand.md row 17" },
+      { "display": "alẹ́", "role": "night, evening", "source": "serp-quality.md section 9" } ] },
+    { "intent": "Welcome", "slug": "welcome", "rank": 25, "forms": [
+      { "display": "ẹ káàbọ̀", "role": "welcome, to an elder or several people", "source": "search-demand.md row 25" },
+      { "display": "káàbọ̀", "role": "welcome, to a friend", "source": "search-demand.md row 25" } ] },
+    { "intent": "Goodbye", "slug": "goodbye", "rank": 26, "forms": [ { "display": "ó dàbọ̀", "role": "goodbye", "source": "search-demand.md row 26" } ] },
+    { "intent": "Good night", "slug": "good-night", "rank": 27, "forms": [ { "display": "ó dàárọ̀", "role": "good night", "source": "search-demand.md row 27" } ] },
+    { "intent": "Friend", "slug": "family", "rank": 28, "forms": [ { "display": "ọ̀rẹ́", "role": "friend", "source": "search-demand.md row 28" } ] },
+    { "intent": "What is your name", "slug": "my-name-is", "rank": 31, "note": "A recorded example sentence uses the answer frame with a speaker's own name; a page needs the frame recorded on its own.", "forms": [
+      { "display": "kí ni orúkọ rẹ?", "role": "what is your name", "source": "search-demand.md row 31" },
+      { "display": "orúkọ mi ni", "role": "my name is ...", "source": "search-demand.md row 31" },
+      { "display": "orúkọ", "role": "name", "source": "search-demand.md row 31" } ] },
+    { "intent": "Happy birthday", "slug": "happy-birthday", "rank": 32, "forms": [
+      { "display": "ẹ kú ọjọ́ ìbí", "role": "happy birthday, to an elder or several people", "source": "search-demand.md row 32" },
+      { "display": "ìbí", "role": "birth", "source": "serp-quality.md section 5" } ] },
+    { "intent": "Colours", "slug": "colours", "rank": null, "note": "Not in the top 40 table; the kit holds no colour. The inventory beyond these three needs a decision.", "forms": [
+      { "display": "pupa", "role": "red", "source": "serp-quality.md section 5" },
+      { "display": "dúdú", "role": "black, dark", "source": "serp-quality.md section 5" },
+      { "display": "funfun", "role": "white", "source": "serp-quality.md section 5" } ] }
+  ]
+}

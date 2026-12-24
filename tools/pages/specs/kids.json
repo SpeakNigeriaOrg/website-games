@@ -1,0 +1,93 @@
+{
+  "order": 11,
+  "slug": "kids",
+  "kind": "topic",
+  "shelf": "family",
+  "gameFirst": true,
+  "question": "Yorùbá for kids: free games to play now",
+  "crumb": "Yorùbá for kids",
+  "teaser": "A game that starts in one tap, and more behind it",
+  "title": "Yorùbá for kids: free games with real voices, no sign-in | Speak Nigeria",
+  "description": "Free Yorùbá games for children with real recorded voices. No sign-in, no adverts, no cookies. Start with a one-minute listening game.",
+  "lede": "Press play. No reading needed, no account, nothing to install.",
+  "headline": "aja_dog",
+  "headlineGloss": "dog. Tap to hear it, then press Play below",
+  "game": {
+    "find": [
+      "aja_dog",
+      "eye_bird",
+      "boolu_ball",
+      "bata_shoe",
+      "ile_home",
+      "osan_orange",
+      "erin_elephant",
+      "moto_automobile",
+      "ibusun_bed",
+      "osupa_moon"
+    ],
+    "say": [
+      "aja_dog",
+      "erin_elephant",
+      "boolu_ball"
+    ],
+    "title": "Start here: hear it, find it",
+    "text": "Listen, then touch the right picture. After that, beat each word out on the drum and say it along. About a minute."
+  },
+  "gamesGrid": {
+    "title": "More games, all free",
+    "games": [
+      "village",
+      "okada",
+      "home",
+      "baby",
+      "hungry",
+      "yard",
+      "giant",
+      "family",
+      "magic",
+      "cook",
+      "gangan",
+      "river"
+    ]
+  },
+  "groups": [
+    {
+      "k": "Today's words",
+      "title": "The words in the game",
+      "ids": [
+        "aja_dog",
+        "eye_bird",
+        "erin_elephant",
+        "boolu_ball",
+        "bata_shoe",
+        "ile_home",
+        "osan_orange",
+        "moto_automobile",
+        "ibusun_bed",
+        "osupa_moon"
+      ]
+    }
+  ],
+  "labels": {
+    "moto_automobile": "car",
+    "ile_home": "home, house",
+    "osupa_moon": "moon"
+  },
+  "parents": {
+    "title": "For the grown-up nearby",
+    "steps": [
+      "Sit beside them for the first minute. Children learn more from a game when an adult is alongside, saying the words too.",
+      "The games use pictures and sound, not reading, so a child who cannot read yet can play. Older children can turn on written words inside some games.",
+      "Nothing here needs an account, and these pages set no cookies. Progress stays on this device.",
+      "When a word comes up at home, say it. The game is the rehearsal; the kitchen is the stage."
+    ]
+  },
+  "next": {
+    "pages": [
+      "first-words",
+      "things-parents-say",
+      "animals"
+    ],
+    "games": []
+  }
+}

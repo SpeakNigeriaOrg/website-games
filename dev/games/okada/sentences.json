@@ -1,0 +1,291 @@
+{
+ "sentences": [
+  {
+   "word": "ọṣẹ",
+   "yo": "Ọṣẹ ni mo lọ rà.",
+   "src": "yof_00610_00403442400",
+   "voice": "f",
+   "sec": 1.46
+  },
+  {
+   "word": "ọṣẹ",
+   "yo": "Ọṣẹ ni mo lọ rà.",
+   "src": "yom_03034_02103527432",
+   "voice": "m",
+   "sec": 1.26
+  },
+  {
+   "word": "oògùn",
+   "yo": "Mo fẹ́ ra oògùn.",
+   "src": "yof_09334_01795725585",
+   "voice": "f",
+   "sec": 1.18
+  },
+  {
+   "word": "oògùn",
+   "yo": "Mo fẹ́ ra oògùn.",
+   "src": "yom_01208_01702841608",
+   "voice": "m",
+   "sec": 1.72
+  },
+  {
+   "word": "ṣòkòtò",
+   "yo": "Ṣòkòtò náà dára lára rẹ̀.",
+   "src": "yof_03034_01026748314",
+   "voice": "f",
+   "sec": 2.14
+  },
+  {
+   "word": "ṣòkòtò",
+   "yo": "Ṣòkòtò náà dára lára rẹ̀.",
+   "src": "yom_08784_00818036389",
+   "voice": "m",
+   "sec": 2.0
+  },
+  {
+   "word": "bàtà",
+   "yo": "Mo ra bàtà mẹ́ta l’ọ́jà Akẹ̀sán.",
+   "src": "yof_00295_00613194089",
+   "voice": "f",
+   "sec": 2.9
+  },
+  {
+   "word": "bàtà",
+   "yo": "Mo ra bàtà mẹ́ta l’ọ́jà Akẹ̀sán.",
+   "src": "yom_04310_00996132431",
+   "voice": "m",
+   "sec": 2.94
+  },
+  {
+   "word": "bàtà",
+   "yo": "Ta ló wọ bàtà mi.",
+   "src": "yof_01208_00379915223",
+   "voice": "f",
+   "sec": 1.2
+  },
+  {
+   "word": "bàtà",
+   "yo": "Bàtà tuntun náà wọ́n jọjọ.",
+   "src": "yom_07049_01373015271",
+   "voice": "m",
+   "sec": 1.96
+  },
+  {
+   "word": "àlùbọ́sà",
+   "yo": "Àlùbọ́sà ni ó ń tà.",
+   "src": "yof_02484_01043432786",
+   "voice": "f",
+   "sec": 1.54
+  },
+  {
+   "word": "àlùbọ́sà",
+   "yo": "Àlùbọ́sà ni ó ń tà.",
+   "src": "yom_01208_01278650394",
+   "voice": "m",
+   "sec": 1.78
+  },
+  {
+   "word": "àlùbọ́sà",
+   "yo": "ọkọ̀ àlùbọ́sà ni mo rà.",
+   "src": "yof_06136_00016098074",
+   "voice": "f",
+   "sec": 1.84
+  },
+  {
+   "word": "aṣọ",
+   "yo": "Mo ní’fẹ́ aṣọ òkè.",
+   "src": "yof_00295_00134108651",
+   "voice": "f",
+   "sec": 1.68
+  },
+  {
+   "word": "aṣọ",
+   "yo": "Mo ní’fẹ́ aṣọ òkè.",
+   "src": "yom_03034_01944400468",
+   "voice": "m",
+   "sec": 1.47
+  },
+  {
+   "word": "aago",
+   "yo": "Mo fẹ́ràn aago yìí.",
+   "src": "yom_02484_00035892457",
+   "voice": "m",
+   "sec": 1.84
+  },
+  {
+   "word": "aago",
+   "yo": "Mo fẹ́ràn aago yí.",
+   "src": "yof_04310_01628595155",
+   "voice": "f",
+   "sec": 1.67
+  },
+  {
+   "word": "ìbẹ́pẹ",
+   "yo": "Ìbẹ́pẹ náà dùn púpọ̀.",
+   "src": "yof_08784_00012858083",
+   "voice": "f",
+   "sec": 1.52
+  },
+  {
+   "word": "ọsàn",
+   "yo": "Àwọn ọsàn náà ti pọ́n.",
+   "src": "yof_00610_01355595385",
+   "voice": "f",
+   "sec": 1.8
+  },
+  {
+   "word": "ọsàn",
+   "yo": "Àwọn ọsàn náà ti pọ́n.",
+   "src": "yom_02436_01439348281",
+   "voice": "m",
+   "sec": 1.82
+  },
+  {
+   "word": "gègé",
+   "yo": "Yá mi ní gègé ìkọ̀wé rẹ.",
+   "src": "yom_07505_01936711064",
+   "voice": "m",
+   "sec": 1.94
+  },
+  {
+   "word": "fìlà",
+   "yo": "Fìlà náà dára lórí rẹ̀.",
+   "src": "yof_02121_00427135576",
+   "voice": "f",
+   "sec": 1.9
+  },
+  {
+   "word": "fìlà",
+   "yo": "Fìlà náà dára lórí rẹ.",
+   "src": "yom_06136_01956912474",
+   "voice": "m",
+   "sec": 2.04
+  },
+  {
+   "word": "búrẹ́dì",
+   "yo": "Jẹ́ ka jẹ búrẹ́dì àti ẹ̀wà.",
+   "src": "yof_08421_01031155147",
+   "voice": "f",
+   "sec": 2.23
+  },
+  {
+   "word": "iṣu",
+   "yo": "Iṣu náà ti bàjẹ́.",
+   "src": "yof_00295_00024634140",
+   "voice": "f",
+   "sec": 1.8
+  },
+  {
+   "word": "iṣu",
+   "yo": "Iṣu náà ti bàjẹ́.",
+   "src": "yom_01523_01316314279",
+   "voice": "m",
+   "sec": 2.15
+  },
+  {
+   "word": "àmàlà",
+   "yo": "Àmàlà náà gbóná fẹlifẹli.",
+   "src": "yof_02436_00596346093",
+   "voice": "f",
+   "sec": 2.24
+  },
+  {
+   "word": "ọ̀bẹ",
+   "yo": "Ibo lẹ fi ọ̀bẹ sí?",
+   "src": "yof_07508_01237670321",
+   "voice": "f",
+   "sec": 1.58
+  },
+  {
+   "word": "ọ̀bẹ",
+   "yo": "Ibo lẹ fi ọ̀bẹ sí?",
+   "src": "yom_06136_00080388109",
+   "voice": "m",
+   "sec": 1.88
+  },
+  {
+   "word": "ṣíbí",
+   "yo": "Mú ṣíbí yẹn kúrò nílẹ̀.",
+   "src": "yof_02121_00269127136",
+   "voice": "f",
+   "sec": 1.78
+  },
+  {
+   "word": "abọ́",
+   "yo": "Gbogbo abọ́ ló ti dọ̀tí.",
+   "src": "yof_00295_01942917421",
+   "voice": "f",
+   "sec": 2.06
+  },
+  {
+   "word": "abọ́",
+   "yo": "Gbogbo abọ́ ló ti dọ̀tí.",
+   "src": "yom_04310_00623693494",
+   "voice": "m",
+   "sec": 2.04
+  },
+  {
+   "word": "abọ́",
+   "yo": "Abọ́ wà nínú korobá náà.",
+   "src": "yof_07505_01696283173",
+   "voice": "f",
+   "sec": 2.0
+  },
+  {
+   "word": "abọ́",
+   "yo": "Abọ́ wà nínú korobá náà.",
+   "src": "yom_07049_00704927809",
+   "voice": "m",
+   "sec": 1.86
+  },
+  {
+   "word": "kọ́kọ́rọ́",
+   "yo": "Lọ gba kọ́kọ́rọ́ wá.",
+   "src": "yof_02121_01849608506",
+   "voice": "f",
+   "sec": 1.54
+  },
+  {
+   "word": "kọ́kọ́rọ́",
+   "yo": "Lọ gba kọ́kọ́rọ́ wá.",
+   "src": "yom_03034_01245173600",
+   "voice": "m",
+   "sec": 1.38
+  },
+  {
+   "word": "ibùsùn",
+   "yo": "Lọ tẹ́ ibùsùn bàbá.",
+   "src": "yof_03397_00984741297",
+   "voice": "f",
+   "sec": 2.14
+  },
+  {
+   "word": "ilẹ̀kùn",
+   "yo": "Kan ilẹ̀kùn pẹ̀lú sùúrù.",
+   "src": "yof_02436_00656157829",
+   "voice": "f",
+   "sec": 2.08
+  },
+  {
+   "word": "dígí",
+   "yo": "Dígí náà tóbi ó sì mọ́.",
+   "src": "yof_06136_01703572881",
+   "voice": "f",
+   "sec": 2.38
+  },
+  {
+   "word": "slow",
+   "yo": "Ẹ rora sáré l’ójú ọ̀nà.",
+   "src": "yof_00295_00069502356",
+   "voice": "f",
+   "sec": 1.92
+  },
+  {
+   "word": "slow",
+   "yo": "Ẹ rora sáré l’ójú ọ̀nà.",
+   "src": "yom_03397_01322486103",
+   "voice": "m",
+   "sec": 2.06
+  }
+ ]
+}

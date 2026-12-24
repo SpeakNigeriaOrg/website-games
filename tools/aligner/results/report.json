@@ -1,0 +1,1023 @@
+{
+ "recordings": 3583,
+ "with_features": 3563,
+ "tokens": 29701,
+ "speakers": 36,
+ "hours": 4.03,
+ "boundaries": {
+  "utterance start": {
+   "n": 3563,
+   "dip_median": 36.6,
+   "dip_lt3": 0.003,
+   "dip_lt1": 0.001,
+   "dip_ge6": 0.997,
+   "flux_median": 37.293,
+   "flux_beats_control": 0.963,
+   "pitch_jump_median_oct": 0.077,
+   "unvoiced_at_cut": 0.994,
+   "letter_p_median": 0.997,
+   "letter_p_lt_half": 0.017
+  },
+  "consonant-initial word": {
+   "n": 18694,
+   "dip_median": 7.9,
+   "dip_lt3": 0.26,
+   "dip_lt1": 0.088,
+   "dip_ge6": 0.564,
+   "flux_median": 8.102,
+   "flux_beats_control": 0.519,
+   "pitch_jump_median_oct": 0.04,
+   "unvoiced_at_cut": 0.398,
+   "letter_p_median": 0.998,
+   "letter_p_lt_half": 0.018
+  },
+  "vowel after vowel": {
+   "n": 7444,
+   "dip_median": 1.9,
+   "dip_lt3": 0.611,
+   "dip_lt1": 0.321,
+   "dip_ge6": 0.254,
+   "flux_median": 7.604,
+   "flux_beats_control": 0.451,
+   "pitch_jump_median_oct": 0.052,
+   "unvoiced_at_cut": 0.26,
+   "letter_p_median": 0.993,
+   "letter_p_lt_half": 0.068
+  },
+  "control: random point inside a word": {
+   "n": 8000,
+   "dip_median": 1.327,
+   "dip_lt3": 0.676,
+   "dip_ge6": 0.21,
+   "flux_median": 8.315,
+   "pitch_jump_median_oct": 0.04,
+   "unvoiced_at_cut": 0.204
+  }
+ },
+ "nuclei_agreement": {
+  "model": "b1.pt",
+  "words_checked": 29644,
+  "agreed": 0.979,
+  "control_spans_by_letter_count_agreed": 0.715,
+  "control_next_words_span_agreed": 0.056,
+  "agreed_voices_that_model_never_trained_on": 0.976,
+  "agreed_when_aligner_sure": 0.982,
+  "agreed_when_aligner_unsure": 0.952
+ },
+ "unsure_words": {
+  "consonant-initial inside, aligner sure": {
+   "n": 16862,
+   "dip_median": 8.05,
+   "dip_ge6": 0.568
+  },
+  "consonant-initial inside, aligner unsure": {
+   "n": 1822,
+   "dip_median": 6.8,
+   "dip_ge6": 0.533
+  }
+ },
+ "aligner_confidence": {
+  "word_conf_median": 0.991,
+  "min_letter_lt_half": 0.11,
+  "raw_min_letter_lt_half_counting_doubled_letters": 0.143
+ },
+ "two_readings": {
+  "sentences": 523,
+  "pairs": 523,
+  "inner_boundaries": 3520,
+  "median_ms": 77.946,
+  "within_50ms": 0.345,
+  "within_100ms": 0.605,
+  "over_200ms": 0.119,
+  "word_share_correlation_median": 0.858,
+  "baseline_letter_count_median_ms": 76.567,
+  "baseline_within_50ms": 0.348,
+  "baseline_word_share_correlation_median": 0.847,
+  "residual_correlation": 0.485,
+  "residual_words": 4043
+ },
+ "kit": {
+  "single_word_displays": 297,
+  "found": 220,
+  "tokens": 11181,
+  "found_3plus": 186,
+  "multiword_found": 11,
+  "multiword_displays": 45,
+  "positions": {
+   "final": 999,
+   "medial": 8926,
+   "initial": 1256
+  }
+ },
+ "duration": {
+  "1 syll, final": {
+   "n": 696,
+   "clip_over_kit_median": 0.5
+  },
+  "1 syll, initial": {
+   "n": 705,
+   "clip_over_kit_median": 0.417
+  },
+  "1 syll, medial": {
+   "n": 6947,
+   "clip_over_kit_median": 0.381
+  },
+  "2 syll, final": {
+   "n": 258,
+   "clip_over_kit_median": 0.547
+  },
+  "2 syll, initial": {
+   "n": 497,
+   "clip_over_kit_median": 0.609
+  },
+  "2 syll, medial": {
+   "n": 1778,
+   "clip_over_kit_median": 0.593
+  },
+  "3 syll, final": {
+   "n": 38,
+   "clip_over_kit_median": 0.873
+  },
+  "3 syll, initial": {
+   "n": 48,
+   "clip_over_kit_median": 0.815
+  },
+  "3 syll, medial": {
+   "n": 188,
+   "clip_over_kit_median": 0.75
+  },
+  "4 syll, final": {
+   "n": 7,
+   "clip_over_kit_median": 0.547
+  },
+  "4 syll, initial": {
+   "n": 6,
+   "clip_over_kit_median": 0.809
+  },
+  "4 syll, medial": {
+   "n": 13,
+   "clip_over_kit_median": 0.605
+  },
+  "kit speech extent median s by syllables": {
+   "1": 0.48,
+   "2": 0.59,
+   "3": 0.715,
+   "4": 0.8
+  },
+  "clip median s by syllables (medial)": {
+   "1": 0.2,
+   "2": 0.33,
+   "3": 0.5,
+   "4": 0.59
+  }
+ },
+ "tone": {
+  "all scored clips": {
+   "n": 3694,
+   "written_first": 0.608,
+   "passes": 0.178,
+   "disagrees": 0.086,
+   "opposite_preferred": 0.097,
+   "one_tone_wrong_spelling_passes": 0.0061,
+   "fold_model_written_first": null,
+   "fold_model_passes": null,
+   "syllable_p_written_median": 0.671
+  },
+  "speakers the word models never heard in pre-training": {
+   "n": 631,
+   "written_first": 0.59,
+   "passes": 0.151,
+   "disagrees": 0.1,
+   "opposite_preferred": 0.087,
+   "one_tone_wrong_spelling_passes": 0.0074,
+   "fold_model_written_first": null,
+   "fold_model_passes": null,
+   "syllable_p_written_median": 0.64
+  },
+  "gate-clean clips": {
+   "n": 568,
+   "written_first": 0.673,
+   "passes": 0.273,
+   "disagrees": 0.092,
+   "opposite_preferred": 0.092,
+   "one_tone_wrong_spelling_passes": 0.0051,
+   "fold_model_written_first": null,
+   "fold_model_passes": null,
+   "syllable_p_written_median": 0.764
+  },
+  "by context": {
+   "utterance-initial": {
+    "n": 463,
+    "written_first": 0.631,
+    "passes": 0.181,
+    "first_syllable_p_written": 0.734,
+    "fold_written_first": null
+   },
+   "vowel after vowel": {
+    "n": 1334,
+    "written_first": 0.494,
+    "passes": 0.098,
+    "first_syllable_p_written": 0.595,
+    "fold_written_first": null
+   },
+   "consonant-initial, inside": {
+    "n": 1897,
+    "written_first": 0.683,
+    "passes": 0.233,
+    "first_syllable_p_written": 0.665,
+    "fold_written_first": null
+   }
+  },
+  "by position": {
+   "initial": {
+    "n": 463,
+    "written_first": 0.631,
+    "passes": 0.181
+   },
+   "medial": {
+    "n": 2745,
+    "written_first": 0.613,
+    "passes": 0.182
+   },
+   "final": {
+    "n": 486,
+    "written_first": 0.558,
+    "passes": 0.15
+   }
+  },
+  "by syllables": {
+   "1": {
+    "n": 1758,
+    "written_first": 0.692,
+    "passes": 0.253,
+    "chance_first": 0.333
+   },
+   "2": {
+    "n": 1653,
+    "written_first": 0.549,
+    "passes": 0.113,
+    "chance_first": 0.111
+   },
+   "3": {
+    "n": 259,
+    "written_first": 0.452,
+    "passes": 0.1,
+    "chance_first": 0.037
+   },
+   "4": {
+    "n": 24,
+    "written_first": 0.25,
+    "passes": 0.042,
+    "chance_first": 0.012
+   }
+  },
+  "kit citation takes, same model and threshold": {
+   "n": 297,
+   "passes": 0.71,
+   "disagrees": 0.128
+  }
+ },
+ "first_vowel": {
+  "after": {
+   "n": 2393,
+   "first_vowel_ms_median": 100,
+   "under_60ms": 0.052,
+   "letter_p_lt_half": 0.068,
+   "own_beat": 0.899,
+   "dip_lt3": 0.636,
+   "dip_ge6": 0.228,
+   "own_beat_and_edge": 0.21,
+   "same_vowel_as_previous": 0.131,
+   "first_syllable_p_written_median": 0.596,
+   "first_syllable_tone_kept": 0.586,
+   "pitch_low_oct": -0.199,
+   "n_low": 342,
+   "pitch_mid_oct": -0.035,
+   "n_mid": 1748,
+   "same vowel: own beat": 0.792,
+   "different vowel: own beat": 0.915
+  },
+  "initial": {
+   "n": 709,
+   "first_vowel_ms_median": 113,
+   "under_60ms": 0.048,
+   "letter_p_lt_half": 0.011,
+   "own_beat": 0.944,
+   "dip_lt3": 0.0,
+   "dip_ge6": 0.999,
+   "own_beat_and_edge": 0.942,
+   "same_vowel_as_previous": 0.0,
+   "first_syllable_p_written_median": 0.723,
+   "first_syllable_tone_kept": 0.75,
+   "pitch_low_oct": -0.065,
+   "n_low": 100,
+   "pitch_mid_oct": 0.15,
+   "n_mid": 496
+  },
+  "every vowel-initial word after a vowel, kit or not": {
+   "n": 7050,
+   "own_beat": 0.911,
+   "dip_lt3": 0.613,
+   "dip_lt1": 0.325,
+   "dip_ge6": 0.253,
+   "pitch_low": -0.202,
+   "pitch_mid": -0.035
+  },
+  "length of the vowels at the join": {
+   "one_vowel_before_a_consonant_ms": 120,
+   "n_one": 14879,
+   "two_vowels_ms": 240,
+   "n_two": 6032,
+   "two_vowels_no_longer_than_1_3x_one": 0.065,
+   "two_vowels_no_longer_than_one": 0.027,
+   "same_vowel_twice_ms": 220,
+   "same_vowel_no_longer_than_1_3x_one": 0.15
+  },
+  "consonant-initial word inside, first syllable pitch": {
+   "high": 0.127,
+   "mid": -0.011,
+   "low": -0.098
+  }
+ },
+ "yield": {
+  "kit": {
+   "words": 220,
+   "any_clean_clip_before_tone": 147,
+   "strict_pass_1": 81,
+   "strict_pass_2_speakers": 43,
+   "strict_pass_3_speakers": 29,
+   "veto_only_1": 138,
+   "veto_only_2_speakers": 98,
+   "loose_floor_pass_1": 89,
+   "loose_floor_pass_2_speakers": 50
+  },
+  "kit_vowel_initial": {
+   "words": 112,
+   "any_clean_clip_before_tone": 69,
+   "strict_pass_1": 32,
+   "strict_pass_2_speakers": 10,
+   "strict_pass_3_speakers": 6,
+   "veto_only_1": 66,
+   "veto_only_2_speakers": 43,
+   "loose_floor_pass_1": 35,
+   "loose_floor_pass_2_speakers": 13
+  },
+  "kit_consonant_initial": {
+   "words": 108,
+   "any_clean_clip_before_tone": 78,
+   "strict_pass_1": 49,
+   "strict_pass_2_speakers": 33,
+   "strict_pass_3_speakers": 23,
+   "veto_only_1": 72,
+   "veto_only_2_speakers": 55,
+   "loose_floor_pass_1": 54,
+   "loose_floor_pass_2_speakers": 37
+  },
+  "kit_gate_failures_of_scored_clips": {
+   "clean": 568,
+   "too short": 1271,
+   "no edge": 1404,
+   "aligner unsure": 395,
+   "syllables outside span": 56
+  },
+  "kit_gate_failures_all_tokens": {
+   "too short": 5789,
+   "no edge": 2669,
+   "clean": 1189,
+   "source": 598,
+   "aligner unsure": 790,
+   "syllables outside span": 146
+  },
+  "kit_tokens_failing_each_gate_alone": {
+   "n": 11181,
+   "too_short": 0.596,
+   "no_edge": 0.72,
+   "aligner_unsure": 0.074,
+   "syllables_outside_span": 0.019
+  },
+  "kit_gate_clean_clips_never_tone_scored": {
+   "clips": 371,
+   "words_that_might_gain": [
+    "a",
+    "tó",
+    "ẹ"
+   ]
+  },
+  "kit_words_strict_2_speakers": [
+   "ayé",
+   "aṣọ",
+   "bàbá",
+   "bàtà",
+   "bá",
+   "bẹ́ẹ̀",
+   "dé",
+   "dọ̀tí",
+   "fi",
+   "fún",
+   "fẹ́",
+   "gbà",
+   "gbé",
+   "ilé",
+   "iná",
+   "jẹ́",
+   "kò",
+   "kọ",
+   "lọ",
+   "mi",
+   "mo",
+   "má",
+   "mú",
+   "mọ",
+   "ní",
+   "ohun",
+   "orí",
+   "pa",
+   "rí",
+   "sílẹ̀",
+   "sùn",
+   "sọ",
+   "ti",
+   "tí",
+   "wà",
+   "wá",
+   "wẹ̀",
+   "yí",
+   "ìjàpá",
+   "ó",
+   "ṣe",
+   "ẹni",
+   "ọmọ"
+  ],
+  "kit_words_strict_1": [
+   "abọ́",
+   "ajá",
+   "ayé",
+   "aṣọ",
+   "balùwẹ̀",
+   "bàbá",
+   "bàtà",
+   "bá",
+   "bẹ́ẹ̀",
+   "bọ́",
+   "bọ́ọ̀lù",
+   "dé",
+   "dọ̀tí",
+   "ejò",
+   "eré",
+   "fi",
+   "fìlà",
+   "fún",
+   "fẹ́",
+   "gbà",
+   "gbá",
+   "gbé",
+   "igbó",
+   "ilé",
+   "ilẹ̀kùn",
+   "imú",
+   "iná",
+   "já",
+   "jẹ́",
+   "kékeré",
+   "kò",
+   "kùn",
+   "kọ",
+   "lọ",
+   "mi",
+   "mo",
+   "màmá",
+   "má",
+   "mú",
+   "mọ",
+   "ní",
+   "ohun",
+   "ojú",
+   "omi",
+   "orí",
+   "pa",
+   "parí",
+   "pẹ̀lẹ́",
+   "rà",
+   "rí",
+   "sílẹ̀",
+   "sùn",
+   "sọ",
+   "sọ̀rọ̀",
+   "ti",
+   "tí",
+   "tó",
+   "wà",
+   "wá",
+   "wẹ̀",
+   "wọ̀",
+   "yí",
+   "àwòrán",
+   "èyí",
+   "ìgbẹ́",
+   "ìjàpá",
+   "ìyá",
+   "ògún",
+   "òní",
+   "ó",
+   "ṣe",
+   "ṣí",
+   "ẹ",
+   "ẹlẹ́dẹ̀",
+   "ẹni",
+   "ẹwà",
+   "ẹ̀rín",
+   "ẹ̀rọ",
+   "ọjọ́",
+   "ọmọ",
+   "ọ̀rọ̀"
+  ],
+  "curriculum_new": {
+   "candidates": 231,
+   "found": 175,
+   "words": 175,
+   "any_clean_clip_before_tone": 125,
+   "strict_pass_1": 57,
+   "strict_pass_2_speakers": 37,
+   "strict_pass_3_speakers": 18,
+   "veto_only_1": 120,
+   "veto_only_2_speakers": 85,
+   "loose_floor_pass_1": 61,
+   "loose_floor_pass_2_speakers": 42
+  },
+  "curriculum_new_words_strict_2_speakers": [
+   [
+    "bàjẹ́",
+    "to spoil, to stop working"
+   ],
+   [
+    "bí",
+    "to give birth, to be born"
+   ],
+   [
+    "bọ̀",
+    "to come back"
+   ],
+   [
+    "dá",
+    "to start, to make — a fire"
+   ],
+   [
+    "dára",
+    "to be good, to look nice"
+   ],
+   [
+    "díẹ̀",
+    "a little"
+   ],
+   [
+    "dùn",
+    "to taste nice, to be sweet"
+   ],
+   [
+    "fẹ́ràn",
+    "to like, to love"
+   ],
+   [
+    "gbọ́",
+    "to hear, to listen"
+   ],
+   [
+    "iṣẹ́",
+    "work"
+   ],
+   [
+    "jáde",
+    "to go out"
+   ],
+   [
+    "jù",
+    "too much — more than it should be"
+   ],
+   [
+    "jọ",
+    "to look like"
+   ],
+   [
+    "kan",
+    "a, a certain — a different word from `kàn`, touch"
+   ],
+   [
+    "kí",
+    "to greet — a different word from the `kí` of `kí ni`, what"
+   ],
+   [
+    "kú",
+    "the greeting word"
+   ],
+   [
+    "kọ́",
+    "to learn, to teach"
+   ],
+   [
+    "lé",
+    "to chase"
+   ],
+   [
+    "ni",
+    "it is — the word that ends a naming"
+   ],
+   [
+    "nínú",
+    "inside"
+   ],
+   [
+    "pàdé",
+    "to meet"
+   ],
+   [
+    "pè",
+    "to call — `pe` before who or what you call"
+   ],
+   [
+    "púpọ̀",
+    "a lot"
+   ],
+   [
+    "sá",
+    "to run away, to flee"
+   ],
+   [
+    "sí",
+    "onto, to"
+   ],
+   [
+    "tán",
+    "to be all gone, to finish"
+   ],
+   [
+    "tóbi",
+    "to be big"
+   ],
+   [
+    "tọ́ka",
+    "to point"
+   ],
+   [
+    "wọ́n",
+    "to be dear, expensive — a different word from `wọ́n`, they"
+   ],
+   [
+    "yọ",
+    "to take off"
+   ],
+   [
+    "àti",
+    "and"
+   ],
+   [
+    "ìlú",
+    "a town — a different word from `ìlù`, drum"
+   ],
+   [
+    "ìwé",
+    "book"
+   ],
+   [
+    "òkè",
+    "up high, the top"
+   ],
+   [
+    "ṣé",
+    "a yes-or-no question word"
+   ],
+   [
+    "ẹyin",
+    "an egg"
+   ],
+   [
+    "ọ̀rẹ́",
+    "friend"
+   ]
+  ],
+  "curriculum_new_words_strict_1": [
+   [
+    "bàjẹ́",
+    "to spoil, to stop working"
+   ],
+   [
+    "bí",
+    "to give birth, to be born"
+   ],
+   [
+    "bọ̀",
+    "to come back"
+   ],
+   [
+    "dà",
+    "where is …?"
+   ],
+   [
+    "dá",
+    "to start, to make — a fire"
+   ],
+   [
+    "dára",
+    "to be good, to look nice"
+   ],
+   [
+    "díẹ̀",
+    "a little"
+   ],
+   [
+    "dùn",
+    "to taste nice, to be sweet"
+   ],
+   [
+    "dúró",
+    "to stand still, to stop, to wait"
+   ],
+   [
+    "erinmi",
+    "hippo (water elephant)"
+   ],
+   [
+    "fá",
+    "to shave"
+   ],
+   [
+    "fẹ́ràn",
+    "to like, to love"
+   ],
+   [
+    "fọ́",
+    "to break, to burst"
+   ],
+   [
+    "gbogbo",
+    "all, every"
+   ],
+   [
+    "gbàgbé",
+    "to forget"
+   ],
+   [
+    "gbọ́",
+    "to hear, to listen"
+   ],
+   [
+    "gún",
+    "to pound"
+   ],
+   [
+    "inú",
+    "the inside, the tummy"
+   ],
+   [
+    "iṣẹ́",
+    "work"
+   ],
+   [
+    "jáde",
+    "to go out"
+   ],
+   [
+    "jù",
+    "too much — more than it should be"
+   ],
+   [
+    "jọ",
+    "to look like"
+   ],
+   [
+    "jọ̀wọ́",
+    "please — to a friend"
+   ],
+   [
+    "kan",
+    "a, a certain — a different word from `kàn`, touch"
+   ],
+   [
+    "kí",
+    "to greet — a different word from the `kí` of `kí ni`, what"
+   ],
+   [
+    "kú",
+    "the greeting word"
+   ],
+   [
+    "kọ́",
+    "to learn, to teach"
+   ],
+   [
+    "lé",
+    "to chase"
+   ],
+   [
+    "lórí",
+    "on top"
+   ],
+   [
+    "ni",
+    "it is — the word that ends a naming"
+   ],
+   [
+    "nínú",
+    "inside"
+   ],
+   [
+    "padà",
+    "to go back, to return"
+   ],
+   [
+    "pàdé",
+    "to meet"
+   ],
+   [
+    "pè",
+    "to call — `pe` before who or what you call"
+   ],
+   [
+    "púpọ̀",
+    "a lot"
+   ],
+   [
+    "pọ̀",
+    "to be a lot, to be many"
+   ],
+   [
+    "sá",
+    "to run away, to flee"
+   ],
+   [
+    "sí",
+    "onto, to"
+   ],
+   [
+    "sórí",
+    "onto the head"
+   ],
+   [
+    "tán",
+    "to be all gone, to finish"
+   ],
+   [
+    "tóbi",
+    "to be big"
+   ],
+   [
+    "tú",
+    "to untie, to undo"
+   ],
+   [
+    "tọ́ka",
+    "to point"
+   ],
+   [
+    "wo",
+    "which? — a different word from `wò`, look"
+   ],
+   [
+    "wé",
+    "to wrap, to tie — a headwrap"
+   ],
+   [
+    "wọ́n",
+    "to be dear, expensive — a different word from `wọ́n`, they"
+   ],
+   [
+    "yọ",
+    "to take off"
+   ],
+   [
+    "àti",
+    "and"
+   ],
+   [
+    "ìlú",
+    "a town — a different word from `ìlù`, drum"
+   ],
+   [
+    "ìwé",
+    "book"
+   ],
+   [
+    "òkè",
+    "up high, the top"
+   ],
+   [
+    "ṣé",
+    "a yes-or-no question word"
+   ],
+   [
+    "ẹyin",
+    "an egg"
+   ],
+   [
+    "ẹ̀wà",
+    "beans"
+   ],
+   [
+    "ọwọ́",
+    "hand"
+   ],
+   [
+    "ọ̀kan",
+    "one"
+   ],
+   [
+    "ọ̀rẹ́",
+    "friend"
+   ]
+  ],
+  "any_other_word_2plus_tokens": {
+   "candidates": 2195,
+   "words": 2191,
+   "any_clean_clip_before_tone": 1000,
+   "strict_pass_1": 175,
+   "strict_pass_2_speakers": 49,
+   "strict_pass_3_speakers": 21,
+   "veto_only_1": 815,
+   "veto_only_2_speakers": 352,
+   "loose_floor_pass_1": 188,
+   "loose_floor_pass_2_speakers": 59
+  }
+ },
+ "thresholds": {
+  "min_letter_p": 0.5,
+  "edge_db": 6.0,
+  "min_s": 0.25,
+  "min_s_per_syllable": 0.12,
+  "tone_margin": 1.99,
+  "cap_per_word": 40,
+  "vowel_ms": 0.06,
+  "loose_min_s": 0.15
+ },
+ "sentences": {
+  "distinct": 2371,
+  "short_2_to_6_words": 812,
+  "up_to_8_words": 1412,
+  "up_to_8_words_pass_screen_no_names": 1029,
+  "short_flagged_tier_A": 36,
+  "short_flagged_tier_B_only": 16,
+  "short_pass_A": 776,
+  "short_pass_A_and_B": 760,
+  "short_pass_and_no_names": 601,
+  "short_pass_A_B_flagged_by_loose_tier_C": 26,
+  "short_pass_A_B_C": 734,
+  "short_pass_A_B_C_and_no_names": 578,
+  "loose_tier_C_flag_counts": {
+   "ìya ~ ìyà": 4,
+   "léṣe ~ ẹ̀ṣẹ̀": 2,
+   "ọdẹ ~ ọ̀dẹ̀": 2,
+   "lóde ~ ọ̀dẹ̀": 2,
+   "òde ~ ọ̀dẹ̀": 2,
+   "lẹ́sẹ̀ ~ ẹ̀ṣẹ̀": 2,
+   "iyá ~ ìyà": 1,
+   "ìjá ~ ìjà": 1,
+   "lọ́tí ~ ọtí": 1,
+   "olóyún ~ oyún": 1,
+   "ọyún ~ oyún": 1,
+   "l'ẹ́sẹ̀ ~ ẹ̀ṣẹ̀": 1,
+   "ìbálòpò ~ ìbálòpọ̀": 1,
+   "òdaràn ~ ọ̀daràn": 1,
+   "ẹlẹ́sẹ̀ ~ ẹ̀ṣẹ̀": 1,
+   "r'ógun ~ ogun": 1,
+   "ọ̀lẹ ~ olè": 1,
+   "lógún ~ ogun": 1
+  },
+  "short_pass_no_names_with_a_clean_recording": 488,
+  "...of those read by two or more speakers": 167,
+  "...of those with a kit word in them": 432,
+  "flag_counts": {
+   "kú": 10,
+   "pa": 9,
+   "ikú": 7,
+   "ìjà": 4,
+   "wèrè": 3,
+   "ìsọkúsọ": 3,
+   "olè": 2,
+   "ogun": 2,
+   "òmùgọ̀": 2,
+   "ẹ̀ṣẹ̀": 2,
+   "ọ̀dẹ̀": 1,
+   "ọtí": 1,
+   "ẹmu": 1,
+   "lù": 1,
+   "burúkú": 1,
+   "jà": 1,
+   "òkú": 1,
+   "ọfà": 1,
+   "ọ̀mùtí": 1,
+   "ìbọn": 1
+  },
+  "recordings_where_every_word_is_sure": {
+   "all": 0.422,
+   "short_suitable": 0.484,
+   "short_suitable_n": 317,
+   "short_suitable_sentences": 264
+  }
+ },
+ "wild": {
+  "kit_words_with_a_sentence": 144,
+  "with_2plus_speakers": 108,
+  "with_both_a_woman_and_a_man": 100,
+  "word_and_recording_pairs": 1083,
+  "distinct_recordings": 566,
+  "distinct_sentences": 423
+ }
+}

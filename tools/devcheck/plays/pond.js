@@ -27,7 +27,7 @@ while (g.phase !== 'done') {
     skipped++; log.push(`missed:${f.word}`);
   } else if (f.isTarget) {
     if (round === 0) { await wait(500); window.__shot("ghost"); }
-    const st = g.stats, blocked = st.wrong >= st.shown / 2;
+    const st = g.stats, blocked = !st.fair || st.owes; // after a mistake the first right catch does not fill a slot either
     tapReal();
     log.push(`${blocked ? 'blocked' : 'catch'}:${f.word}(${st.wrong}/${st.shown})`);
     if (!blocked) {

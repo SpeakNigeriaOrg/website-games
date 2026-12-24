@@ -1,0 +1,7 @@
+{
+  "title": "Brother or sister in Yorùbá",
+  "question": "How do you say brother or sister in Yorùbá?",
+  "words": ["egbon_older_sibling", "aburo_younger_sibling", "aburo_lokunrin_younger_brother"],
+  "fact": { "from": "../../brother-sister/index.html", "lines": [[1, 2], [3]] },
+  "more": ["ounje_food", "wa_come"]
+}

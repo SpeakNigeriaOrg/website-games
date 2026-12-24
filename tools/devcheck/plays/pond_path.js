@@ -1,5 +1,6 @@
 // Path play-through for Frog Pond: the targets include every usable focus word; one wrong frog, then catch
 // each target to the finale, which must offer the way back to the path. Run with --query="path=..&focus=..&level=..".
+// @byhand Frog Pond is off the learning path: Fishing with Grandma took its stones (pond/fit.legacy.js, fish_path.js)
 const g = window.__game;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (f, ms = 60000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout; phase=' + g.phase); await wait(40); } };

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Controls</title><link rel="icon" href="data:,">
+<style>body{margin:0;background:#d9cfb8;color:#211c1b;font:15px/1.35 system-ui,sans-serif;padding:12px 10px 40px}h2{font-size:16px;margin:22px 0 6px}main{max-width:900px}.t{display:grid;grid-template-columns:70px repeat(3,106px);gap:6px 4px;align-items:center}.t span,p{font-size:13px;margin:0}.f{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.f figure{margin:0}.f figcaption{font-size:13px;margin-top:4px}.pic{position:relative;border:0;padding:0;background:none;line-height:0;cursor:pointer}.two section{max-width:430px}@media(max-width:430px){.t{grid-template-columns:repeat(3,106px)}.t>span:first-child{display:none}.t>.n{grid-column:1/-1;font-weight:600}}.two{display:flex;flex-wrap:wrap;gap:0 48px}#panel{background:#ece4d0;border:3px solid #211c1b;padding:12px 14px;width:250px;transform:rotate(-.6deg)}#panel b{display:block;margin-bottom:6px}#panel label{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #211c1b}</style></head>
+<body><main id="m"></main>
+<script type="module">
+import { button, draw, strip, rightMark, wrongMark, finale, padlock, hand } from './controls.js';
+import { card } from './pictures.js';
+const T0 = performance.now(), m = document.getElementById('m'), mk = (t, p, html = '', c = '') => { const e = document.createElement(t); e.innerHTML = html; if (c) e.className = c; p.append(e); return e; };
+const still = c => { const d = document.createElement('div'); c.style.display = 'block'; d.append(c); return d; };
+const two = mk('div', m, '', 'two'), L = mk('section', two), R = mk('section', two);
+mk('h2', L, 'Buttons at touch size (106 px)'); const t = mk('div', L, '<span></span><span>Rest (press me)</span><span>Pressed</span><span>Not available</span>', 't');
+const what = { start: 'Start', replay: 'Hear it again', home: 'Home', back: 'Back', next: 'Next', again: 'Play again' };
+for (const n in what) { mk('span', t, what[n], 'n'); const b = button(n, { label: what[n] }); if (n === 'start') b.classList.add('beckon'); if (n === 'replay') b.onclick = () => { b.playing(1); setTimeout(() => b.playing(0), 1800); }; t.append(b, still(draw(n, 106, 'down')), button(n, { label: what[n], disabled: true })); }
+mk('h2', R, 'Hear it again, while the voice plays'); const s = mk('div', R, '', 'f'); for (const n of [0, 1, 2, 3]) s.append(still(draw('replay', 74, 'up', n)));
+mk('h2', R, 'Progress: 3 to 8 stones (tap a kerb to lay one)'); const pr = mk('div', R); [[3, 1, 240], [5, 3, 240], [6, 6, 240], [8, 5, 240]].forEach(([n, k, w]) => { const e = strip(n, { width: w }); e.fill(k); e.style.marginBottom = '10px'; e.onclick = () => e.fill(e.getAttribute('aria-valuenow') == n ? 0 : undefined); pr.append(e); });
+mk('h2', R, 'Answers (tap the pictures)'); const an = mk('div', R, '', 'f'); [['goat', 0, 'Waiting'], ['goat', rightMark, 'Right', 'big'], ['goat', rightMark, 'Right, after', 'small'], ['shoe', wrongMark, 'Wrong', 1]].forEach(([n, f, c, s]) => { const fig = mk('figure', an), b = mk('button', fig, '', 'pic'); b.setAttribute('aria-label', n); b.append(card(n, 106)); mk('figcaption', fig, c); if (f) { b.onclick = () => f(b); f(b, { still: s }); } });
+mk('h2', R, 'Showing hand and the start button on a small phone'); const hd = mk('div', R, '', 'f'); hd.append(still(hand(96)), still(hand(96, 0)), button('start', { size: 160, label: 'Start' }));
+mk('h2', L, 'Grown-ups (hold the padlock)'); const gr = mk('div', L, '', 'f'), pn = document.createElement('div'); pn.id = 'panel'; pn.innerHTML = '<b>For grown-ups</b><label>Sound <input type="checkbox" checked></label><label>Slower voice <input type="checkbox"></label><label>Start this game over <button>Clear</button></label>'; gr.append(padlock({ onOpen: () => pn.hidden = !pn.hidden }), still(draw('padlock', 52, 'down', .5)), pn);
+mk('h2', R, 'End of a round'); R.append(finale({ words: ['goat', 'bread', 'sweep'], w: 320 }));
+window.DONE = Math.round(performance.now() - T0);
+</script></body></html>

@@ -1,0 +1,174 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "words": {
+  "iya": {
+   "id": "iya_mother",
+   "text": "ìyá",
+   "syls": [
+    "ì",
+    "yá"
+   ],
+   "audio": "audio/4e018360-0332-4293-90a9-f4e9243c93e8.mp3",
+   "seconds": 1.097,
+   "times": null
+  },
+  "mama": {
+   "id": "mama_mother",
+   "text": "màmá",
+   "syls": [
+    "mà",
+    "má"
+   ],
+   "audio": "audio/1d7b0953-8b28-4d3a-a282-c15bc3203b5a.mp3",
+   "seconds": 0.891,
+   "times": [
+    [
+     0.02,
+     0.41
+    ],
+    [
+     0.41,
+     0.73
+    ]
+   ]
+  },
+  "baba": {
+   "id": "baba_father",
+   "text": "bàbá",
+   "syls": [
+    "bà",
+    "bá"
+   ]
+  }
+ },
+ "lines": {
+  "smile": {
+   "text": "Ìyá rẹ́rìn-ín músẹ́ sí ọmọ rẹ̀.",
+   "gloss": "Mother smiled at her child.",
+   "audio": "audio/ex-a5172df1-b65e-45d7-b8a2-97b505c2102e.mp3",
+   "seconds": 2.654,
+   "word": "iya",
+   "at": 0,
+   "times": [
+    [
+     0.02,
+     0.45
+    ],
+    [
+     0.45,
+     0.83
+    ],
+    [
+     0.83,
+     1.71
+    ],
+    [
+     1.71,
+     1.97
+    ],
+    [
+     1.97,
+     2.27
+    ],
+    [
+     2.27,
+     2.59
+    ]
+   ]
+  },
+  "phone": {
+   "text": "Bàbá ń sọ̀rọ̀ lórí fóònù.",
+   "gloss": "Father is talking on the phone.",
+   "audio": "audio/ex-cc0a18a6-a200-48bb-b264-6efe70dc165a.mp3",
+   "seconds": 1.951,
+   "word": "baba",
+   "at": 0,
+   "times": [
+    [
+     0.08,
+     0.45
+    ],
+    [
+     0.45,
+     0.61
+    ],
+    [
+     0.61,
+     1.05
+    ],
+    [
+     1.05,
+     1.37
+    ],
+    [
+     1.37,
+     1.8
+    ]
+   ]
+  },
+  "home": {
+   "text": "Bàbá mi wà ní ilé.",
+   "gloss": "My father is at home.",
+   "audio": "audio/ex-c23b8dfb-4b4b-4405-9763-b0e67a1e14b6.mp3",
+   "seconds": 2.04,
+   "word": "baba",
+   "at": 0,
+   "times": [
+    [
+     0.57,
+     1.07
+    ],
+    [
+     1.07,
+     1.23
+    ],
+    [
+     1.23,
+     1.41
+    ],
+    [
+     1.41,
+     1.51
+    ],
+    [
+     1.51,
+     1.92
+    ]
+   ]
+  },
+  "cap": {
+   "text": "Mo ra fìlà fún bàbá mi.",
+   "gloss": "I bought a cap for my father.",
+   "audio": "audio/ex-69695a0a-c107-4ebf-ac25-3c4101e299b9.mp3",
+   "seconds": 1.959,
+   "word": "baba",
+   "at": 4,
+   "times": [
+    [
+     0.06,
+     0.34
+    ],
+    [
+     0.34,
+     0.58
+    ],
+    [
+     0.58,
+     0.97
+    ],
+    [
+     0.97,
+     1.37
+    ],
+    [
+     1.37,
+     1.79
+    ],
+    [
+     1.79,
+     1.93
+    ]
+   ]
+  }
+ }
+}

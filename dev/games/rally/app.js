@@ -1,13 +1,14 @@
 // Gate Rally: drive up the road and steer through the gate that matches the word.
-// A pair of identical gates comes down the road; a word plays, then each gate has its turn (left, then
-// right), glowing. The child taps (or swipes) left or right to change lane, at any time while the pair comes
-// near, and may change their mind as often as they like: the lane the kart is in when the gates arrive is the answer.
-// The kart never stops: it rolls steadily toward each pair, at a speed set from that pair's prompt, so the word and
-// the gates always finish speaking the same distance out and the child then has the same time to choose (longer on
-// the first lap). It starts every pair between the lanes; with no choice it drives straight between the gates, a
-// gentle miss (no coin, the item returns later),
-// so doing nothing never wins. After any miss the kart slows to a crawl at the gates (it never stops), the right gate glows and says its
-// syllable (in pictures mode, the word), then the word plays again: never a bare "no".
+// The two choices hang over the road as big cards from the moment the word plays (left, then right, each has its
+// turn, glowing); the gates that carry the same choices come up from the horizon. The child taps or swipes left or
+// right to change lane at any time, as often as they like: the lane the kart is in when the gates arrive is the answer.
+// The world always moves fast (world.js). The gates start as far away as the prompt and the choosing time need, so
+// the child has the same time to choose at any speed. Once a child has chosen and kept a lane, the kart sprints:
+// being sure is rewarded with speed (never at level 1, a first meeting).
+// Every pair starts between the lanes; with no choice the kart drives straight between the gates, a gentle miss (no
+// coin, the item returns later), so doing nothing never wins. After two such pairs in a row nobody is playing: the next
+// pair says its word once and its gates wait over the horizon, without a word more, until the road is touched. After any miss the kart loses speed but drives on, and
+// the right card glows and says its syllable (in pictures mode, the word), then the word plays again: never a bare "no".
 //   Syllables mode (hearing): the word, then each gate says a syllable; one of them is in the word.
 //   Pictures mode (understanding): the gates carry two pictures; the word names one. The gates glow in
 //   turn but do not speak, or the child could match sound to sound without knowing the word.
@@ -22,124 +23,80 @@
 // From the learning path: straight into a lap with the step's words (no picker), syllables mode unless ?mode= names
 // another; level 1 is a short, unhurried lap (4 gates; sequence: 3 two-syllable words). ?mode= also skips the picker
 // outside the path.
-import { loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el } from '../engine/engine.js';
-import { fit, BAD, syllableWord, pictureWord, sequenceWord } from './fit.js';
+import { setPace, loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el } from '../engine/engine.js';
+setPace(1); // timed by hand
+import { fit, BAD, lookAlike, syllableWord, pictureWord, sequenceWord } from './fit.js';
+import { createWorld, KY, ROAD, calm } from './world.js';
 
 const LAP = path.pickLevel([4, 6, 8]);
 const SEQ_LAP = path.pickLevel([3, 4, 4]), SEQ_MAX = path.pickLevel([2, 3, 4]); // sequence: words per lap, most syllables
 const MODES = ['syllables', 'pictures', 'sequence'];
 const ASKED = MODES.find((m) => m === new URLSearchParams(location.search).get('mode')) || null;
-// Sequence mode: each word gets a new track (the first is the road the other modes use).
-const TRACKS = ['bg_road', 'rally_track_savanna', 'rally_track_village', 'rally_track_river', 'rally_track_hills'].map((n) => `../art/${n}.png`);
 const READING = new URLSearchParams(location.search).has('read');
 const $ = (id) => document.getElementById(id);
-const road = $('road'), canvas = $('lanes'), world = $('world'), kartWrap = $('kartWrap'), bg = $('bg');
-const g2d = canvas.getContext('2d');
-
-// ---------------------------------------------------------------- road geometry (fractions of the column)
-// Matches bg_road.png: vanishing point at (0.502, 0.243); the road edge reaches the side at y = 0.785.
-const VPX = 0.502, HY = 0.243, KY = 0.80, EDGE = 0.502 / (0.785 - 0.243);
-const SPAWN_Z = 7, PASS_Z = 1.0;
-let W = 0, H = 0, roadColour = 'rgb(214,93,63)';
-const yOf = (z) => HY + (KY - HY) / z;              // screen y (fraction of H) of something at distance z
-const hwOf = (y) => EDGE * (y - HY);                 // road half-width (fraction of W) at screen y
-const laneX = (side, y) => VPX + (side === 'left' ? -0.5 : side === 'right' ? 0.5 : 0) * hwOf(y);
-
-function resize() {
-  const r = road.getBoundingClientRect();
-  W = r.width; H = r.height;
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-  g2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
+const road = $('road'), world = $('world'), kartWrap = $('kartWrap'), kart = $('kart'), cards = $('cards');
+const scene = createWorld($('lanes')), view = scene.view;
+let W = 0, H = 0;
+function resize() { W = road.clientWidth; H = road.clientHeight; scene.resize(); }
 addEventListener('resize', resize);
 
-/** The painted road's colour, near the bottom of a background picture: [r, g, b]. */
-function roadRgb(img) {
-  try {
-    const c = document.createElement('canvas'); c.width = c.height = 1;
-    const x = c.getContext('2d');
-    x.drawImage(img, img.naturalWidth * 0.3, img.naturalHeight * 0.96, 4, 4, 0, 0, 1, 1);
-    return [...x.getImageData(0, 0, 1, 1).data.slice(0, 3)];
-  } catch { return null; }
-}
-function sampleRoadColour() { const c = roadRgb(bg); if (c) roadColour = `rgb(${c})`; }
-if (bg.complete) sampleRoadColour();
-bg.addEventListener('load', sampleRoadColour);
-
 // ---------------------------------------------------------------- motion
-const motion = { s: 0, v: 0, target: 2.2, stopS: Infinity, creepS: Infinity, paused: false, last: 0 };
-// How densely the road is marked: kerb bands, centre dashes and roadside posts pass FLOW times as often per road unit.
-// The gates approach at the speed their prompt and choosing time set (approach(), below), often about 1 unit/s; with
-// sparse markings that looked like a crawl (owner, 2026-11-23: "the rally games feel slow"). Denser markings make the
-// same speed look faster without changing when anything arrives.
-const FLOW = 3;
-let cruise = 2.2;
-
-function drawRoad() {
-  const g = g2d, s = motion.s;
-  g.clearRect(0, 0, W, H);
-  // road surface (covers the picture's painted road so the markings can move)
-  const yb = 1.02, hb = hwOf(yb);
-  g.fillStyle = roadColour;
-  g.beginPath();
-  g.moveTo(VPX * W, HY * H); g.lineTo((VPX - hb * 1.03) * W, yb * H); g.lineTo((VPX + hb * 1.03) * W, yb * H); g.closePath(); g.fill();
-  // kerbs and centre dashes, row by row in perspective
-  for (let py = Math.ceil(HY * H) + 1; py < H; py += 2) {
-    const y = py / H, z = (KY - HY) / (y - HY), wpos = s + z, hw = hwOf(y) * W;
-    // far away, where a band would be thinner than ~3 rows, it would shimmer: draw the kerb its average colour instead
-    const bandRows = (KY - HY) * H / (z * z) / (2.2 * FLOW);
-    const band = Math.floor(wpos * 2.2 * FLOW) % 2 === 0;
-    g.fillStyle = bandRows < 3 ? '#e6958c' : band ? '#f4f1e8' : '#d8342a';
-    const kw = Math.max(1, hw * 0.07);
-    g.fillRect(VPX * W - hw - kw * 0.4, py, kw, 2);
-    g.fillRect(VPX * W + hw - kw * 0.6, py, kw, 2);
-    if (bandRows >= 3 && Math.floor(wpos * 1.4 * FLOW) % 2 === 0) { g.fillStyle = 'rgba(255,255,255,.92)'; const dw = Math.max(1, hw * 0.035); g.fillRect(VPX * W - dw / 2, py, dw, 2); }
-  }
-  // roadside posts every 1.5 / FLOW units, far to near
-  const gap = 1.5 / FLOW, first = Math.floor((s + 0.6) / gap) + 1;
-  for (let k = first + Math.ceil(12 / gap); k >= first; k--) {
-    const z = k * gap - s; if (z < 0.6 || z > 12) continue;
-    const y = yOf(z), hw = hwOf(y), size = (0.05 / z) * W;
-    for (const side of [-1, 1]) {
-      const x = (VPX + side * hw * 1.18) * W;
-      g.fillStyle = '#ffffff'; g.fillRect(x - size * 0.18, y * H - size * 1.6, size * 0.36, size * 1.6);
-      g.fillStyle = '#d8342a'; g.fillRect(x - size * 0.18, y * H - size * 1.6, size * 0.36, size * 0.4);
-    }
-  }
-  // speed streaks whenever the kart moves: faint at first, stronger on a streak
-  if (motion.v > 0.3) {
-    g.strokeStyle = `rgba(255,255,255,${Math.min(0.55, 0.22 + 0.11 * streak)})`; g.lineWidth = 3; g.lineCap = 'round';
-    for (let i = 0; i < 6; i++) {
-      const ph = ((s * 0.9 * FLOW + i * 0.37) % 1), side = i % 2 ? 1 : -1;
-      const x = (0.5 + side * (0.38 + (i % 3) * 0.04)) * W, y = (0.45 + ph * 0.55) * H;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + side * 6, y + 26 + streak * 6); g.stroke();
-    }
-  }
-}
+// Speeds in road units/s (the kart's distance from the camera is 1 unit). A streak raises the cruising speed.
+const PACE = calm ? 0.45 : 1, PASS_Z = 1.0, SHOW_Z = 14, EASE = 0.45; // EASE: seconds to settle to a new speed
+const cruise = () => PACE * ((path.active && path.level === 1 ? 8 : 9.5) + 0.7 * Math.min(streak, 6));
+const motion = { s: 0, v: 0, target: 0, last: 0, shake: 0, zoom: 0 };
+const LANE = { left: -ROAD / 2, right: ROAD / 2 };
+const drive = { x: 0, vx: 0, to: 0 }; // the kart across the road: a spring, so it answers at once and leans as it goes
 
 function frame(t) {
   const dt = Math.min(0.05, (t - (motion.last || t)) / 1000);
   motion.last = t;
-  if (!motion.paused) {
-    const a = motion.v < motion.target ? 2.5 : 4;
-    motion.v += Math.sign(motion.target - motion.v) * Math.min(Math.abs(motion.target - motion.v), a * dt);
-    if (motion.stopS < Infinity) motion.v = Math.min(motion.v, Math.sqrt(2 * 3 * Math.max(0, motion.stopS - motion.s)) + 0.05); // brake smoothly
-    motion.s += motion.v * dt;
-    if (motion.s >= motion.stopS) { motion.s = motion.stopS; motion.v = 0; }
-    // after a miss: slow to a crawl near the gates, but never stop (the owner found stopping frustrating)
-    if (motion.creepS < Infinity) motion.v = Math.min(motion.v, 0.05 + 1.2 * Math.max(0, motion.creepS - motion.s));
-  }
-  kartWrap.classList.toggle('idle', motion.paused || motion.v < 0.2);
-  drawRoad();
+  // sure of the lane: held for a moment after the prompt, away from a first meeting
+  const sure = pair && !pair.held && phase === 'choose' && pair.lane && path.level > 1 && t - pair.steeredAt > (path.only ? 280 : 600);
+  if (sure) pair.answer(pair.gates.find((g) => g.side === pair.lane).opt.right); // decided: until the gates come there is nothing more to choose
+  motion.v += (motion.target * (sure ? (path.only ? 3.2 : 1.7) : 1) - motion.v) * (1 - Math.exp(-dt / EASE));
+  motion.s += motion.v * dt;
+  // a replay holds the gates off until it has been heard; the road keeps coming
+  if (pair?.held) pair.g += motion.v * dt;
+
+  drive.vx += ((drive.to - drive.x) * 260 - drive.vx * 25) * dt;
+  drive.x += drive.vx * dt;
+  view.s = motion.s; view.v = motion.v; view.cam = drive.x * 0.4;
+  scene.draw(dt);
   placeGates();
+
+  motion.shake = Math.max(0, motion.shake - dt * 2.2);
+  motion.zoom += ((calm ? 0 : Math.min(1, Math.max(0, (motion.v - 10) / 10))) - motion.zoom) * Math.min(1, dt * 5);
+  const j = calm ? 0 : motion.shake * motion.shake * 10, bob = Math.sin(t * 0.045) * Math.min(1, motion.v / 10);
+  road.style.transform = `translate(${Math.sin(t * 0.09) * j}px, ${Math.cos(t * 0.11) * j}px) scale(${1 + 0.05 * motion.zoom})`;
+  kartWrap.style.left = scene.X(drive.x, 1) * 100 + '%';
+  kart.style.transform = `translateY(${bob}%) rotate(${Math.max(-14, Math.min(14, drive.vx * 8))}deg)`;
+  engine.set(motion.v, talking > 0);
+  if (motion.v > 13 * PACE && streak >= 3 && Math.random() < dt * 40) scene.burst(scene.X(drive.x, 1), KY, 1, ['#ffd23f', '#ff8a3c']);
+
   // the pair arrives: the lane the kart is in now is the answer (the child may change lanes until this moment)
-  if (pair && (phase === 'prompt' || phase === 'choose') && gateZ() <= PASS_Z && !pair.arrived && !motion.paused) {
+  if (pair && (phase === 'prompt' || phase === 'choose') && gateZ() <= PASS_Z && !pair.arrived) {
     pair.arrived = true;
     arrive();
   }
   requestAnimationFrame(frame);
 }
+
+/** The motor: low and quiet, and all but silent while anyone speaks. Its pitch follows the speed, and a moving pitch
+ * under a word would blur the word's tones, which is what the child is listening for. */
+const engine = {
+  start() {
+    const c = audio.ctx; this.o = c.createOscillator(); this.f = c.createBiquadFilter(); this.g = c.createGain();
+    this.o.type = 'sawtooth'; this.f.type = 'lowpass'; this.f.frequency.value = 260; this.g.gain.value = 0;
+    this.o.connect(this.f).connect(this.g).connect(c.destination); this.o.start();
+  },
+  set(v, speech) {
+    if (!this.o) return;
+    const now = audio.ctx.currentTime;
+    this.o.frequency.setTargetAtTime(38 + 4.2 * v, now, 0.08);
+    this.g.gain.setTargetAtTime(phase === 'done' || phase === 'picker' ? 0 : speech ? 0.004 : 0.035, now, 0.06);
+  },
+};
 
 // ---------------------------------------------------------------- gates
 const WAVE = `<svg class="wave" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 15h6l8-7v24l-8-7H8z" fill="#2b2118"/><path d="M27 13c3 4 3 10 0 14M31 9c5 6 5 16 0 22" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
@@ -160,23 +117,26 @@ const SEQ_ICON = `<svg class="seq-icon" viewBox="0 0 120 50" aria-hidden="true">
 
 let pair = null; // { g: world position, gates: [{side, el, opt}], arrived }
 
+/** One choice: its big card over the road (readable from the first moment, and what speaks), and its gate. */
 function makeGate(side, opt) {
   const inner = mode === 'pictures' ? `<img src="${opt.image}" alt="">` : READING ? `<span class="label">${opt.text}</span>` : WAVE;
-  const e = el('div', 'gate', `${ARCH}<div class="panel">${inner}</div>`);
-  e.dataset.choice = side; e.__tap = () => steer(side); // keyboard: Left and Right steer through a gate
-  world.appendChild(e);
-  return { side, el: e, opt };
+  const card = cards.appendChild(el('div', `choice ${side}`, inner));
+  card.dataset.choice = side; card.__tap = () => steer(side); // keyboard: Left and Right steer
+  const e = world.appendChild(el('div', 'gate', `${ARCH}<div class="panel">${inner}</div>`));
+  return { side, el: e, card, opt };
 }
+function clearPair() { world.innerHTML = ''; cards.innerHTML = ''; pair = null; }
 
 function placeGates() {
   if (!pair) return;
   const z = pair.g - motion.s;
   for (const gt of pair.gates) {
-    if (z < 0.5) { gt.el.style.display = 'none'; continue; }
-    const y = yOf(z), hw = hwOf(y), w = hw * 0.86 * W;
+    if (z < 0.45 || z > SHOW_Z) { gt.el.style.visibility = 'hidden'; continue; }
+    const w = (ROAD / z) * 0.94 * scene.U;
     Object.assign(gt.el.style, {
-      left: laneX(gt.side, y) * W + 'px', top: y * H + 'px', width: w + 'px', fontSize: Math.max(4, w / 22) + 'px',
-      zIndex: z < PASS_Z ? 25 : 10, opacity: Math.max(0, Math.min(1, (SPAWN_Z + 0.5 - z) / 1.2, (z - 0.62) / 0.38)),
+      visibility: 'visible', width: w + 'px', fontSize: Math.max(4, w / 22) + 'px', zIndex: z < PASS_Z ? 25 : 10,
+      transform: `translate(${scene.X(LANE[gt.side], z) * W}px, ${scene.Y(z) * H}px) translate(-50%, -100%)`,
+      opacity: Math.max(0, Math.min(1, (SHOW_Z - z) / 2, (z - 0.45) / 0.3)),
     });
     const label = gt.el.querySelector('.label'); if (label) label.style.fontSize = w / 5 + 'px';
   }
@@ -208,7 +168,7 @@ const sylOptions = (target, d) => [{ right: true, audio: target.audio, text: tar
 function buildOptions(word) {
   if (mode === 'syllables') { const target = pick(word.syllables); return sylOptions(target, foilFor(word, target)); }
   const first = toneless(word.syllables[0]?.text || word.display);
-  const others = pictureWords().filter((w) => w.id !== word.id && w.category !== word.category && toneless(w.syllables[0]?.text || w.display) !== first);
+  const others = path.only ? pictureWords().filter((w) => w.id !== word.id && [...path.focus, ...path.review].includes(w.id)) : pictureWords().filter((w) => w.id !== word.id && w.category !== word.category && !lookAlike(w.id, word.id) && toneless(w.syllables[0]?.text || w.display) !== first);
   const d = pick(others);
   return [{ right: true, image: word.image, text: word.display }, { right: false, image: d.image, text: d.display }];
 }
@@ -221,33 +181,35 @@ let laps = 0; // laps finished this session: the first lap approaches more slowl
 const choiceTime = () => (timed ? Math.max(1.8, 2.6 - 0.12 * Math.min(streak, 6)) : 3.2);
 /** How long the prompt takes: the word, then each gate's turn (as speakGates plays them). */
 const promptSeconds = (opts) => (word.durationS || 0.9) + 0.15 + opts.reduce((n, o) => n + (mode !== 'pictures' ? o.durationS || 0.5 : 0.65) + 0.22, 0);
-/** Approach speed for this pair (road units/s): set so that the prompt always ends the same distance out and the
- * child then has the same choosing time, whatever the word's length (a fixed speed made the syllables come late
- * on long words). */
-const approach = (opts) => (SPAWN_Z - PASS_Z - 0.2) / (promptSeconds(opts) + choiceTime());
+/** How far off the gates must start for the prompt, then the choosing time, to pass on the way: the distance the kart
+ * covers in that time at the cruising speed, plus what it still carries from a sprint (speed settles exponentially). */
+function gateDistance(opts) {
+  const T = promptSeconds(opts) + (teaching ? 1.1 : 0) + choiceTime(), v = motion.target;
+  return PASS_Z + v * T + (motion.v - v) * EASE * (1 - Math.exp(-T / EASE));
+}
 let teaching = true, lastSides = [];
+let untouched = 0; // pairs passed in a row with no lane chosen
 
 async function speakGates(gen) {
   for (const gt of pair.gates) {
-    if (gen !== promptGen) return;
-    gt.el.classList.add('speaking');
+    if (gen !== promptGen || (path.only && pair?.lane)) return; // on a trail the pictures have had their turn once one is chosen: nothing else lights up
+    gt.card.classList.add('speaking');
     if (mode !== 'pictures') await audio.play(gt.opt.audio);
     else { sfx.tap(); await sleep(650); }
-    gt.el.classList.remove('speaking');
+    gt.card.classList.remove('speaking');
     await sleep(220);
   }
 }
 
-/** The prompt: the word, then each gate has its turn as the pair comes near. */
-async function sayPrompt(gen, { wait = true } = {}) {
+/** The prompt: the word, then each choice has its turn. */
+async function sayPrompt(gen) {
   talking++;
   try {
     await audio.play(word.audio);
     if (gen !== promptGen) return;
-    if (wait) await until(() => gen !== promptGen || gateZ() <= 2.7 || motion.s >= motion.stopS);
     await sleep(150);
     await speakGates(gen);
-    if (gen === promptGen && teaching && pair) await ghost.hoverEach(pair.gates.map((g) => g.el.querySelector('.panel')), 550);
+    if (gen === promptGen && teaching && pair && !(path.only && pair.lane)) await ghost.hoverEach(pair.gates.map((g) => g.card), 550, () => !(path.only && pair?.lane));
   } finally { talking--; }
 }
 
@@ -266,59 +228,68 @@ async function launchPair(options) {
   if (lastSides.length >= 2 && lastSides.slice(-2).every((s) => s === side)) opts = opts.reverse();
   lastSides.push(opts[0].right ? 'left' : 'right');
   audio.preload([word.audio, ...opts.map((o) => o.audio)]);
-  world.innerHTML = '';
-  const g = motion.s + SPAWN_Z;
-  pair = { g, gates: [makeGate('left', opts[0]), makeGate('right', opts[1])], arrived: false, lane: null };
+  clearPair();
+  drive.to = 0; // every pair starts between the lanes
+  motion.target = cruise();
+  pair = { g: motion.s + gateDistance(opts), opts, arrived: false, lane: null, changes: 0, steeredAt: 0, held: false };
+  pair.answer = shell.decision({ options: 2, by: mode === 'pictures' ? 'meaning' : mode === 'sequence' ? 'order' : 'sound' });
+  pair.gates = [makeGate('left', opts[0]), makeGate('right', opts[1])];
   pair.done = new Promise((r) => (pair.resolve = r));
-  // steady approach: the word and the gates speak on the way in, then the child has the same time to choose.
-  // Steering is never locked while a pair approaches: the child may change lanes (and their mind) until arrival.
-  motion.stopS = Infinity;
-  motion.target = approach(opts);
   phase = 'prompt';
   shell.unlock();
   const gen = ++promptGen;
-  await sayPrompt(gen, { wait: false });
+  await sayPrompt(gen);
   if (phase === 'prompt') phase = 'choose';
+  if (untouched >= 2 && gen === promptGen && pair && !pair.lane && !pair.arrived) {
+    const p = pair;
+    p.waiting = true; holdGates();
+    await ghost.hoverEach(p.gates.map((g) => g.card), 550, () => p.waiting);
+  }
 }
+/** The gates go back over the horizon, as far as the choosing time needs, and wait there. */
+function holdGates() { pair.held = true; pair.g = motion.s + PASS_Z + cruise() * choiceTime(); }
 
 /** Move to a lane. Allowed whenever a pair is approaching, as often as the child likes; the answer is the lane
  * the kart is in when the pair arrives. Resolves (true) when that pair has been passed. */
 function steer(side) {
-  if (!pair || pair.arrived || (phase !== 'prompt' && phase !== 'choose') || motion.paused) return Promise.resolve(false);
+  if (!pair || pair.arrived || (phase !== 'prompt' && phase !== 'choose')) return Promise.resolve(false);
+  untouched = 0;
+  if (pair.waiting) { pair.waiting = false; pair.held = false; }
   if (pair.lane !== side) {
-    pair.lane = side;
+    if (pair.lane) pair.changes++;
+    pair.lane = side; pair.steeredAt = performance.now();
+    drive.to = LANE[side];
+    for (const g of pair.gates) g.card.classList.toggle('picked', g.side === side);
+    scene.burst(scene.X(drive.x, 1), KY, 4, DUST);
     sfx.tap();
-    kartWrap.classList.remove('lean-l', 'lean-r');
-    kartWrap.classList.add(side === 'left' ? 'lean-l' : 'lean-r');
-    kartWrap.style.left = laneX(side, KY) * 100 + '%';
-    setTimeout(() => kartWrap.classList.remove('lean-l', 'lean-r'), 330);
   }
   return pair.done.then(() => true);
 }
+
+/** Swinging from lane to lane until the gates come is driving, not choosing: which side it ends on is luck. It is free to do, and the
+ * drive goes on just the same; but only a lane that was kept for a moment, or changed at most twice, is an answer. */
+const WEAVE = 3, KEPT_MS = 1500;
+const wove = (p) => p.changes >= WEAVE && performance.now() - p.steeredAt < KEPT_MS;
 
 /** The pair has arrived: through the gate of the kart's lane, or between the gates if it never chose. */
 async function arrive() {
   const p = pair, gate = p.gates.find((g) => g.side === p.lane);
   promptGen++; // a prompt or replay still playing stops here
   audio.stop();
+  if (gate) p.answer(gate.opt.right);
+  if (gate && wove(p)) queue.lucky();
   if (!gate) await passNone();
   else { phase = 'drive'; shell.lock(); if (gate.opt.right) await passRight(gate); else await passWrong(gate); }
   p.resolve();
 }
 
-function puff(n = 4) {
-  for (let i = 0; i < n; i++) {
-    const d = road.appendChild(el('div', 'dust'));
-    const r = kartWrap.getBoundingClientRect(), c = road.getBoundingClientRect();
-    d.style.left = (r.left - c.left + r.width * (0.2 + Math.random() * 0.6)) + 'px'; d.style.top = (r.bottom - c.top - 10) + 'px';
-    animate(d, [{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0.9 }, { transform: `translate(${(Math.random() - 0.5) * 120}%, ${40 + Math.random() * 60}%) scale(1.6)`, opacity: 0 }], { duration: 600 }).then(() => d.remove());
-  }
-}
+const DUST = ['#ffe9cf', '#f3cfa6'];
+const puff = (n) => scene.burst(scene.X(drive.x, 1), KY, n, DUST);
 
 async function flyCoin(fromEl, toEl, html) {
   const a = fromEl.getBoundingClientRect(), b = toEl ? toEl.getBoundingClientRect() : { left: innerWidth / 2, top: 20, width: 0, height: 0 };
   const coin = document.body.appendChild(el('div', 'coin', html));
-  Object.assign(coin.style, { position: 'fixed', left: a.left + a.width / 2 + 'px', top: a.top + a.height / 2 + 'px', width: Math.max(40, W * 0.13) + 'px' });
+  Object.assign(coin.style, { position: 'fixed', left: a.left + a.width / 2 + 'px', top: a.top + a.height / 2 + 'px', width: Math.max(40, scene.U * 0.13) + 'px' });
   confetti(a.left + a.width / 2, a.top + a.height / 2, 18);
   await animate(coin, [{ transform: 'translate(-50%,-50%) scale(.3)' }, { transform: 'translate(-50%,-90%) scale(1.25)', offset: 0.3 },
     { transform: `translate(calc(-50% + ${b.left + b.width / 2 - a.left - a.width / 2}px), calc(-50% + ${b.top + b.height / 2 - a.top - a.height / 2}px)) scale(.55)` }], { duration: 800, easing: 'ease-in-out' });
@@ -327,86 +298,79 @@ async function flyCoin(fromEl, toEl, html) {
 
 async function passRight(gate) {
   sfx.whoosh(); sfx.pop();
-  puff(5);
+  navigator.vibrate?.(12);
+  gate.card.classList.add('won');
+  motion.v += 9 * PACE; // through the gate: a kick of speed, which settles into the faster cruise
+  scene.burst(scene.X(drive.x, 1), KY - 0.12, 16, ['#ffd23f', '#fff3b0', '#29a36a']);
   if (mode === 'sequence') return passRightSyllable(gate);
-  audio.play(word.audio);
+  const said = audio.play(word.audio);
   const clean = queue.done();
-  memory.seen(word.id, clean);
+  queue.remember(word.id);
   const slot = strip && clean ? shell.progressEl.children[strip.count] : null;
   // the coin flies while the kart drives on: the next pair need not wait for it (endLap does)
   const img = word.image;
-  coinFlight = flyCoin(gate.el.querySelector('.panel'), slot, '★').then(() => { if (clean) { strip.add(mode === 'pictures' ? `<img src="${img}" alt="">` : '⭐'); sfx.cheer(); } });
+  coinFlight = flyCoin(kartWrap, slot, '★').then(() => { if (clean) { strip.add(mode === 'pictures' ? `<img src="${img}" alt="">` : '⭐'); sfx.cheer(); } });
   streak++;
-  cruise = 2.2 * (1 + 0.08 * Math.min(streak, 6));
-  motion.target = cruise;
-  await afterPass();
+  motion.target = cruise();
+  await afterPass(said);
 }
 
 /** The pair arrived with no choice: through the middle, no coin, the word again; the item returns later. */
 async function passNone() {
+  untouched++;
   phase = 'drive';
   shell.lock();
-  kartWrap.style.left = '50%';
-  missed();
-  pair.gates.forEach((g) => g.el.classList.toggle('wrong', !g.opt.right));
   sfx.soft();
-  holdGates();
+  await tellRight();
+}
+
+/** After a miss: the kart loses speed and drives on while the right card speaks, large and still, then the word again. */
+async function tellRight() {
+  missed();
+  motion.target = cruise() * 0.5;
+  pair.gates.forEach((g) => g.card.classList.toggle('wrong', !g.opt.right));
   const gen = ++promptGen;
-  await shell.prompt(async () => { talking++; try { await showRight(); if (mode !== 'sequence') await audio.play(word.audio); } finally { talking--; } });
-  if (gen === promptGen) shell.lock();
-  motion.creepS = Infinity;
-  motion.target = cruise * 0.6;
+  talking++;
+  try { await showRight(); if (mode !== 'sequence' && gen === promptGen) await audio.play(word.audio); } finally { talking--; }
+  motion.target = cruise();
   await afterPass();
 }
 
-/** After a miss the gates stay in view while the right one speaks: the kart slows to a crawl near them, never stopping. */
 /** A miss: no coin. The word comes back two items later; in sequence mode the same syllable's pair comes next. */
 function missed() {
   queue.miss();
   if (mode === 'sequence') seq.missed = true; // the word's turn ends (clean or not) when its last syllable is passed
-  else { queue.done(); memory.seen(word.id, false); }
-  streak = 0; cruise = 2.2;
+  else { queue.done(); queue.remember(word.id); }
+  streak = 0;
 }
 
-function holdGates() { motion.creepS = Math.max(motion.s, pair.g - PASS_Z); }
-
-/** Never a bare "no": the right gate glows and says its syllable (in pictures mode, the word). */
+/** Never a bare "no": the right card glows and says its syllable (in pictures mode, the word). */
 async function showRight() {
   const gate = pair.gates.find((g) => g.opt.right);
   await sleep(200);
-  gate.el.classList.add('speaking');
+  gate.card.classList.add('speaking');
   await audio.play(mode !== 'pictures' ? gate.opt.audio : word.audio);
   await sleep(250);
-  gate.el.classList.remove('speaking');
+  gate.card.classList.remove('speaking');
   await sleep(200);
 }
 
-async function passWrong(gate) {
-  gate.el.classList.add('wrong');
-  missed();
+async function passWrong() {
   kartWrap.classList.add('skid');
+  setTimeout(() => kartWrap.classList.remove('skid'), 700);
+  motion.shake = 1; motion.v *= 0.45;
   sfx.bump(); setTimeout(() => sfx.soft(), 180);
-  puff(6);
-  holdGates();
-  await sleep(750);
-  kartWrap.classList.remove('skid');
-  // show the right gate, say the word again, then drive on; it comes back two items later (sequence: the right
-  // gate's syllable, and the same pair comes again next)
-  const gen = ++promptGen;
-  await shell.prompt(async () => { talking++; try { await showRight(); if (mode !== 'sequence') await audio.play(word.audio); } finally { talking--; } });
-  if (gen === promptGen) shell.lock();
-  motion.creepS = Infinity;
-  motion.target = cruise;
-  await afterPass();
+  puff(12);
+  await tellRight();
 }
 
-async function afterPass() {
+/** Drive on to the next pair once this one is behind and what it said has been heard (the next word must not talk over it). */
+async function afterPass(said) {
   teaching = false;
-  await until(() => gateZ() < 0.5);
-  world.innerHTML = '';
-  pair = null;
+  await Promise.all([until(() => gateZ() < 0.45), said, sleep(said ? 650 : 0)]);
+  clearPair();
   phase = 'cruise';
-  kartWrap.style.left = '50%'; // back between the lanes for the next pair
+  drive.to = 0; // back between the lanes for the next pair
   await sleep(300);
   if (mode === 'sequence' && seq.i >= word.syllables.length) completeWord(); else nextItem();
 }
@@ -444,14 +408,13 @@ async function nextSyllable() {
 
 /** A right gate: its syllable plays and the next stone lights, and stays lit. */
 async function passRightSyllable(gate) {
-  audio.play(gate.opt.audio);
+  const said = audio.play(gate.opt.audio);
   const stone = seq.stones[seq.i];
-  coinFlight = flyCoin(gate.el.querySelector('.panel'), stone, '★').then(() => stone.classList.add('lit'));
+  coinFlight = flyCoin(kartWrap, stone, '★').then(() => stone.classList.add('lit'));
   seq.i++;
   streak++;
-  cruise = 2.2 * (1 + 0.08 * Math.min(streak, 6));
-  motion.target = cruise;
-  await afterPass();
+  motion.target = cruise();
+  await afterPass(said);
 }
 
 /** The word is built: it plays, its stones light in turn with their syllables, the word again; then the track
@@ -461,7 +424,7 @@ async function completeWord() {
   shell.lock();
   await coinFlight; // the last stone lights before the word is sung
   const clean = queue.done();
-  memory.seen(word.id, clean);
+  queue.remember(word.id);
   talking++;
   try {
     await sleep(250);
@@ -493,59 +456,42 @@ async function completeWord() {
   nextItem();
 }
 
-const rgbOf = (c) => (c.match(/\d+/g) || [214, 93, 63]).slice(0, 3).map(Number);
-/** The track turns into a new scene: the next picture grows out from the horizon while the road's colour blends. */
+/** The road runs into a new place: it opens out from the horizon while the kart sprints into it. */
 async function transformTrack(n) {
-  const src = TRACKS[n % TRACKS.length];
-  const next = new Image();
-  next.src = src;
-  await next.decode().catch(() => {});
-  const from = rgbOf(roadColour), to = roadRgb(next) || from;
-  const layer = el('img', 'bg bg-next');
-  layer.src = src;
-  road.insertBefore(layer, canvas);
   sfx.whoosh(); setTimeout(() => sfx.win(), 250);
-  const r = road.getBoundingClientRect();
-  confetti(r.left + VPX * W, r.top + HY * H, 30);
-  const at = `at ${VPX * 100}% ${HY * 100}%`, t0 = performance.now(), ms = 1500;
-  const blend = () => {
-    const k = Math.min(1, (performance.now() - t0) / ms);
-    roadColour = `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * k))})`;
-    if (k < 1) requestAnimationFrame(blend);
-  };
-  requestAnimationFrame(blend);
-  await animate(layer, [{ clipPath: `circle(0% ${at})` }, { clipPath: `circle(130% ${at})` }], { duration: ms, easing: 'ease-in', fill: 'none' });
-  bg.src = src;
-  await bg.decode().catch(() => {});
-  layer.remove();
+  motion.v += 7 * PACE;
+  await scene.turnTo(n);
 }
 
 async function endLap() {
   phase = 'done';
   await coinFlight; // the last coin lands in the strip before the finale
-  pair = null; world.innerHTML = '';
+  clearPair();
   motion.target = 0;
   laps++;
   seq = null; seqBox.hidden = true;
-  finale(`<div style="font-size:64px">🏁🏆</div>`, path.active || ASKED ? () => startLap(mode) : showModePicker);
+  finale(path.only ? `<div class="seen">${[...new Set(lapWords)].map((id) => content.words.find((w) => w.id === id)).map((w) => `<figure><img src="${w.image}" alt=""><figcaption lang="yo">${w.display}</figcaption></figure>`).join('')}</div>` : `<div style="font-size:64px">🏁🏆</div>`, path.active || ASKED ? () => startLap(mode) : showModePicker);
 }
 
 function startLap(m) {
   mode = m;
+  document.body.classList.toggle('sounds', m !== 'pictures');
   timed = laps > 0 && path.level > 1; // a first meeting on the path never speeds up
-  streak = 0; cruise = 2.2; lastSides = []; seq = null; trackNo = 0;
-  if (bg.getAttribute('src') !== TRACKS[0]) bg.src = TRACKS[0]; // every lap starts on the first road
+  streak = 0; untouched = 0; lastSides = []; seq = null; trackNo = 0;
   const seqMode = mode === 'sequence', n = seqMode ? SEQ_LAP : LAP;
+  // sequence mode changes place at every word, the others at every lap
+  scene.setTheme(seqMode ? 0 : laps);
   const candidates = mode === 'syllables' ? syllableWords() : seqMode ? sequenceWords() : pictureWords();
   let ordered = memory.order(candidates);
   if (seqMode) ordered = [...ordered.filter(hasPicture), ...ordered.filter((w) => !hasPicture(w))]; // the banner shows a picture where we have one
   // on the learning path: the step's focus words first, then its review words, then the game's own choice
-  const chosen = path.choose(candidates, n, shuffle(ordered.slice(0, n * 2)));
+  const chosen = path.choose(path.only ? candidates.filter((w) => path.focus.includes(w.id)) : candidates, n, path.only ? [] : shuffle(ordered.slice(0, n * 2)));
+  if (path.only && !seqMode) for (let i = 0, k = chosen.length; k > 1 && chosen.length < n; i++) chosen.push(chosen[i]); // few words, a whole lap: they come round again
   lapWords = chosen.map((w) => w.id);
   queue = new Queue(chosen, { cleanToWin: Math.min(n, chosen.length) });
   strip = progressStrip(shell, Math.min(n, chosen.length), '⭐');
-  kartWrap.style.left = '50%';
-  motion.target = cruise;
+  drive.to = 0;
+  motion.target = cruise();
   phase = 'cruise';
   setTimeout(nextItem, 600);
 }
@@ -556,40 +502,47 @@ function showModePicker() {
   shell.progressEl.innerHTML = '';
   const pics = shuffle(pictureWords().filter((w) => w.imageSource === 'approved')).slice(0, 2);
   const picker = document.body.appendChild(el('div', 'mode-picker', `<div class="mode-row">
-    <button class="mode-btn" data-mode="syllables" aria-label="sounds"><span class="mini">${WAVE}</span><span class="mini">${WAVE}</span></button>
-    <button class="mode-btn" data-mode="pictures" aria-label="pictures">${pics.map((w) => `<span class="mini"><img src="${w.image}" alt=""></span>`).join('')}</button>
-    <button class="mode-btn seq" data-mode="sequence" aria-label="sequence">${SEQ_ICON}</button>
+    <button class="mode-btn" data-mode="syllables" ><span class="mini">${WAVE}</span><span class="mini">${WAVE}</span><span class="mode-name">Find the sound</span></button>
+    <button class="mode-btn" data-mode="pictures" >${pics.map((w) => `<span class="mini"><img src="${w.image}" alt=""></span>`).join('')}<span class="mode-name">Find the picture</span></button>
+    <button class="mode-btn seq" data-mode="sequence" >${SEQ_ICON}<span class="mode-name">Build the word</span></button>
   </div>`));
   for (const b of picker.querySelectorAll('.mode-btn')) b.addEventListener('click', () => { sfx.pop(); picker.remove(); startLap(b.dataset.mode); });
 }
 
-// steering: tap the left or right half, or swipe
-let down = null;
-road.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
-road.addEventListener('pointerup', (e) => {
-  if (!down) return;
-  const dx = e.clientX - down.x; down = null;
+// steering: the kart moves as the finger lands (not when it lifts), and follows a finger that slides to the other side
+let finger = null;
+document.querySelector('.stage').addEventListener('pointerdown', (e) => { // the road and the cards over it
   const r = road.getBoundingClientRect();
-  const side = Math.abs(dx) > 30 ? (dx < 0 ? 'left' : 'right') : (e.clientX < r.left + r.width / 2 ? 'left' : 'right');
-  steer(side);
+  finger = e.clientX;
+  steer(e.clientX < r.left + r.width / 2 ? 'left' : 'right');
 });
+addEventListener('pointermove', (e) => {
+  if (finger === null || Math.abs(e.clientX - finger) < 28) return;
+  steer(e.clientX < finger ? 'left' : 'right');
+  finger = e.clientX;
+});
+for (const up of ['pointerup', 'pointercancel']) addEventListener(up, () => { finger = null; });
 
 const shell = createShell({
   onStart: async () => {
-    content = await loadContent({ voices: fit.voices });
+    content = await loadContent({ voices: path.only && ASKED === 'pictures' ? 'any' : fit.voices }); // pictures cut up no word, so whoever said it will do
     sylPool = content.words.filter((w) => !w.flags.some((f) => BAD.test(f))).flatMap((w) => w.syllables).filter((s) => s.audio && !s.flags.some((f) => BAD.test(f)));
     resize();
+    engine.start();
     if (ASKED) startLap(ASKED); else if (path.active) startLap('syllables'); else showModePicker();
   },
   replay: async () => {
     if (!word || !pair || phase === 'cruise' || phase === 'done') return;
     const gen = ++promptGen;
-    await sayPrompt(gen, { wait: false });
+    await sayPrompt(gen);
   },
-  onPause: (p) => { motion.paused = p; },
-  // No idle replay: a replay pauses the kart, and the idle timer (armed when a pair starts) ran out just before the
-  // gates arrived, halting the kart there for the whole replay. The pair arriving already answers a child who does
-  // nothing (through the middle, the right gate speaks). The replay button still replays and pauses.
+  // A replay never stops the road: the gates go back over the horizon, wait there while it plays, and come again.
+  onPause: (p) => {
+    if (!pair || pair.arrived) return;
+    pair.waiting = false;
+    if (p) holdGates(); else pair.held = false;
+  },
+  // No idle replay: the pair arriving already answers a child who does nothing (through the middle, the right card speaks).
   onIdle: () => {},
 });
 shell.lock();
@@ -603,8 +556,8 @@ window.__game = {
   get answer() { return pair?.gates.find((g) => g.opt.right)?.side; }, get word() { return word?.display; },
   get clean() { return queue?.clean ?? 0; }, get words() { return lapWords; }, get streak() { return streak; }, get z() { return gateZ(); },
   get seq() { return seq && { i: seq.i, n: word.syllables.length, missed: seq.missed, lit: seq.stones.filter((s) => s.classList.contains('lit')).length }; },
-  get paused() { return motion.paused; }, get v() { return motion.v; },
-  get target() { return pair?.gates.find((g) => g.opt.right)?.opt.text; }, get track() { return bg.getAttribute('src'); }, get trackNo() { return trackNo; },
+  get held() { return !!pair?.held; }, get v() { return motion.v; },
+  get target() { return pair?.gates.find((g) => g.opt.right)?.opt.text; }, get track() { return scene.theme; }, get trackNo() { return trackNo; },
   get syllables() { return mode === 'sequence' && word ? word.syllables.map((s) => s.text) : null; },
   pickMode: (m) => document.querySelector(`.mode-btn[data-mode="${m}"]`)?.click(),
   steer,

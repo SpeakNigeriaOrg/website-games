@@ -11,3 +11,5 @@ export const fit = {
   curated: [...SUBJECTS, ...ACTIONS].map((x) => x.id),
   canUse(w) { return isSubject(w) || isAction(w); },
 };
+/** The curriculum node the sentence pattern is reported to: somebody is doing something (curriculum/nodes.json). */
+export const FRAME = 'frame:subject_n_verb';

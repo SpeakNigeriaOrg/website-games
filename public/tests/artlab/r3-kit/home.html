@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My street</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#211c1b;overflow:hidden;touch-action:manipulation}#s{position:relative;margin:0 auto;height:100%;overflow:hidden}#s>canvas{position:absolute;inset:0}.pl{position:absolute;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pl:focus-visible{outline:5px dashed #211c1b;outline-offset:-6px}.pl canvas{position:absolute}.pl .d{visibility:hidden}.pl:active .d{visibility:visible}.pl:active .u{visibility:hidden}
+#hand{position:absolute;pointer-events:none;animation:b 1.1s steps(1) infinite}@keyframes b{0%,100%{transform:none}50%{transform:translateY(8px)}}#cab{position:absolute;left:0;pointer-events:none;animation:c 26s steps(260) infinite}@keyframes c{from{transform:translateX(-90px)}to{transform:translateX(var(--w))}}#lock{position:absolute;right:4px;top:4px}
+#in{position:absolute;inset:0;background:#211c1b;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:o .32s steps(5)}#in[hidden]{display:none}@keyframes o{from{clip-path:var(--from)}to{clip-path:inset(0 0 0 0)}}#in .kb{position:absolute;left:8px;bottom:12px}
+@media(prefers-reduced-motion:reduce){#hand,#cab,#in{animation:none}#cab{transform:translateX(30px)}}</style></head>
+<body><main id="s"></main>
+<script defer src="../../media-map.e11b8a78ea28.js"></script>
+<script type="module">
+import { layout, paintStreet, PLACE } from './home.js';
+import { board, button, padlock, hand } from './controls.js';
+import { render, at } from './brush.js'; import { taxi } from './objects.js'; import { card } from './pictures.js';
+const S = document.getElementById('s'), progress = { school: [1, 4], yard: [3, 4], cloth: [0, 4], food: [2, 5], home: [2, 4], market: [0, 5] }, NEXT = 'home';
+function build() {
+  const t = performance.now(), H = innerHeight, W = Math.min(innerWidth, Math.round(H * .62)), L = layout(W, H); S.style.width = W + 'px'; S.replaceChildren(paintStreet(L, progress)); S.setAttribute('aria-label', 'A street of places to enter');
+  const wel = board("E. KA/A\\BO.\\", Math.round(W * .46), Math.round(L.top * .5), 'up', { face: '#23523a' }); wel.style.cssText += `;left:${Math.round(W * .04)}px;top:${Math.round(L.top * .12)}px;right:auto;bottom:auto`; S.append(wel);
+  for (const p of L.P) { const q = PLACE[p.id], b = document.createElement('button'); b.className = 'pl'; b.setAttribute('aria-label', q.say); b.style.cssText = `left:${p.x}px;top:${p.y - p.ph}px;width:${p.w}px;height:${p.ph + L.street * .7}px`;
+    const [w, h, bw, bh, o] = [0, 0, q.sign[1] * p.s, q.sign[2] * p.s, q.sign[3]]; for (const st of ['up', 'down']) { const c = board(q.sign[0], Math.round(bw), Math.round(bh), st, { ...o, picS: o.picS * p.s }); c.className = st[0]; c.style.left = q.at[0] * p.s + 'px'; c.style.top = p.ph * (1 + q.at[1]) - bh / 2 + 'px'; b.append(c); }
+    b.onclick = () => enter(p, q, L); S.append(b); }
+  const n = L.P.find(p => p.id === NEXT), d = PLACE[NEXT].door, hs = Math.round(66 * n.s + 8), hd = hand(hs); hd.id = 'hand'; hd.style.inset = 'auto'; hd.style.left = n.x + (d[0] + d[1] / 2) * n.s - hs * .72 + 'px'; hd.style.top = n.y - 26 * n.s + 'px';
+  const cw = Math.round(86 * L.s + 8), cab = render(cw, cw * .62, 66, () => at(32, 38, 1, 0, taxi), { seed: 3 }); cab.id = 'cab'; cab.style.top = 'auto'; cab.style.bottom = '0'; cab.style.setProperty('--w', W + 20 + 'px'); if (matchMedia('(prefers-reduced-motion:reduce)').matches || /still/.test(location.search)) { cab.style.animation = 'none'; cab.style.transform = `translateX(${W * .56}px)`; }
+  const lk = padlock({ size: 52 }); lk.id = 'lock'; S.append(cab, hd, lk); window.DONE = Math.round(performance.now() - t);
+}
+function enter(p, q, L) { const o = document.createElement('section'), x = p.x + q.door[0] * p.s, y = p.y - q.door[2] * p.s; o.id = 'in'; o.setAttribute('aria-label', q.say); o.style.setProperty('--from', `inset(${y}px ${L.W - x - q.door[1] * p.s}px ${L.H - p.y}px ${x}px)`);
+  const px = Math.round(Math.min(L.W * .46, (L.H - 190) / 3.3)); for (const n of q.pics) { const c = card(n, px); c.setAttribute('role', 'img'); c.setAttribute('aria-label', n); o.append(c); } const b = button('back', { label: 'Back to the street' }); b.onclick = () => o.remove(); o.append(b); S.append(o); b.focus({ preventScroll: true }); }
+let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(build, 160); }); build();
+</script></body></html>

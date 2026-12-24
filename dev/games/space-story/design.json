@@ -1,0 +1,14 @@
+{
+  "game": "space-story",
+  "strand": "text",
+  "mode": "be shown (the telling, with two turns), then do what you hear (the retelling)",
+  "ages": null,
+  "verb": "move somebody",
+  "child_goal": "Make the story happen again",
+  "loop": "Hear a line, move the one it is about to where it happens, see it happen, and hear it again",
+  "decided_by": "meaning",
+  "feelings": ["narrative", "expression", "comedy"],
+  "ear_dial": ["six lines in any order", "all thirteen in the story's order"],
+  "hand_dial": ["none"],
+  "persists": "the line you were on; that you have been to the end"
+}

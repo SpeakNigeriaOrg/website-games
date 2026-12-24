@@ -1,0 +1,39 @@
+@font-face { font-family: Andika; font-display: block; src: url("../../../fonts/Andika-Regular-c4d067fb25.woff2") format("woff2"); }
+html, body { margin: 0; background: #ebd8ac; color: #211c1b; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.4 Andika; }
+header, main, footer { box-sizing: border-box; max-width: 71rem; margin: 0 auto; padding: 0 10px; }
+h1 { font: 400 1.6rem/1.2 Andika; margin: 0; padding: 12px 4px 2px; }
+.how { margin: 0; padding: 0 4px 8px; }
+.comic { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+/* one inked frame to a panel: caption strip above, picture below */
+.comic li { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; border: 3px solid #211c1b; background: #ece4d0; overflow: hidden; }
+.cap { margin: 0; padding: 7px 10px 8px; border-bottom: 3px solid #211c1b; line-height: 1.32; }
+.cap [lang=yo], .answer a[data-k=aburo] { color: #1f4f86; }
+.pic { position: relative; container-type: inline-size; aspect-ratio: 360 / 300; background: #e6c98a; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pic button { position: absolute; box-sizing: border-box; margin: 0; padding: 2.2cqw 4cqw; min-height: 48px; border: 0; background: none; color: inherit; font: 400 7cqw/1.3 Andika; text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.yo { display: block; }
+.yo svg { display: inline-block; width: .72em; height: .72em; margin-left: .3em; vertical-align: -.02em; fill: #a3281f; stroke: #a3281f; stroke-width: 1.8; stroke-linecap: round; }
+.yo path { fill: none; }
+.en { display: block; text-wrap: balance; font-size: max(15px, 4.5cqw); line-height: 1.25; }
+.js .pic button:not(.heard) .en { display: none; }
+.live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.answer { max-width: 37rem; padding: 18px 4px 0; line-height: 1.6; }
+.answer p { margin: 0 0 .7em; }
+.answer a { color: #8f241c; text-decoration-thickness: 1px; text-underline-offset: .28em; padding: 12px 5px; margin: 0 -5px; }
+.answer.top { padding-top: 0; font-size: 1.15em; }
+.answer a[data-k=bro] { color: #23523a; }
+footer { padding: 6px 14px 40px; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+footer a { color: #211c1b; padding: 12px 0; }
+button:focus-visible, a:focus-visible { outline: 3px dashed #211c1b; outline-offset: -2px; }
+@media (min-width: 760px) {
+  .comic { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  header { display: flex; align-items: baseline; gap: 20px; }
+  body { font-size: 1rem; }
+}
+.pic button[data-k=love] { width: 95.5%; padding: 2cqw 2cqw; font-size: 5.7cqw; }
+[data-k=love] .en { font-size: max(14px, 4.1cqw); }
+/* scripts off: the words and their English stand in for the pictures; the links below still play */
+html:not(.js) .pic { aspect-ratio: auto; background: none; }
+html:not(.js) .pic button { position: static; }
+html:not(.js) :is(canvas, .how, .yo svg) { display: none; }

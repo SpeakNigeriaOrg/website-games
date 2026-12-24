@@ -1,0 +1,858 @@
+{
+ "builtAt": "2026-12-23T06:15:57.717Z",
+ "kitBuiltAt": "2026-12-23T05:13:17.548Z",
+ "decompositionsFrom": "content/parts.json (database, 2026-12-23T06:15:42.877Z)",
+ "kitWords": 366,
+ "decomposed": 103,
+ "withTwoOrMoreParts": 98,
+ "letters": {
+  "fused": 32,
+  "exact": 53,
+  "uncertain": 16,
+  "tone": 2
+ },
+ "lettersTwoOrMore": {
+  "fused": 32,
+  "exact": 53,
+  "uncertain": 11,
+  "tone": 2
+ },
+ "spanSource": {
+  "aligned": 53,
+  "estimated": 40,
+  "hand": 5
+ },
+ "joins": {
+  "elision": 26,
+  "joined": 34,
+  "assimilation": 3,
+  "phrase": 58,
+  "harmony": 1,
+  "contraction": 5
+ },
+ "playable": 42,
+ "playableWithPicture": 24,
+ "playableBySpan": {
+  "aligned": 24,
+  "estimated": 16,
+  "hand": 2
+ },
+ "playableByLetters": {
+  "exact": 28,
+  "fused": 14
+ },
+ "playableWithAPicturelessPart": 32,
+ "firstReason": {
+  "a part: no recording": 23,
+  "playable": 42,
+  "a part: take flagged": 19,
+  "stretch not believable": 5,
+  "letters not explained": 4,
+  "one source only (a derivation, not parts joined)": 5,
+  "held back": 4,
+  "the parts fill the same syllable: nothing to pull apart by ear": 1
+ },
+ "everyReason": {
+  "whole: take flagged": 8,
+  "a part has no recording": 28,
+  "a part's take is flagged": 12,
+  "letters not explained": 16,
+  "one source only": 5,
+  "held back": 4,
+  "stretch not believable": 8
+ },
+ "stretchNotBelievable": [
+  "fún mi (aligned): fún 80 ms long, 10 ms of it sound",
+  "sọ ọ́ nù (aligned): ọ́ 80 ms long, 80 ms of it sound",
+  "ẹkùn (aligned): kùn 160 ms long, 30 ms of it sound",
+  "ilé-ìwé (estimated): ìwé 40 ms long, 30 ms of it sound",
+  "ẹ̀rọ asọ̀rọ̀mágbèsì (estimated): ẹ̀rọ 85 ms long, 30 ms of it sound",
+  "ìkólẹ̀ (estimated): kó 30 ms long, 30 ms of it sound",
+  "fi hàn (estimated): hàn 90 ms long, 10 ms of it sound",
+  "dìmọ́ (estimated): mọ́ 20 ms long, 0 ms of it sound"
+ ],
+ "blockedOnlyByMissingRecordings": 17,
+ "recordingsThatCompleteAWordAlone": {
+  "ẹkún (tears, cry, weeping)": [
+   "sunkún"
+  ],
+  "ẹja (fish)": [
+   "pẹja"
+  ],
+  "ìka (finger, toe)": [
+   "ìka ọwọ́"
+  ],
+  "dẹ̀ (to be soft or tender in texture)": [
+   "ẹlẹ́dẹ̀"
+  ],
+  "ìlà (mark, line; facial marks)": [
+   "abìlà"
+  ],
+  "sí (to, at, toward (used when movement is im)": [
+   "sílẹ̀"
+  ],
+  "bàbà (dark red color; sorghum or copper)": [
+   "ọkà bàbà"
+  ],
+  "inú ()": [
+   "ìjàpá inú omi"
+  ],
+  "dá (to create, to make, to initiate, to esta)": [
+   "dáná"
+  ],
+  "amóhùnmáwòrán (Television, TV; literally a thing that c)": [
+   "ẹ̀rọ amóhùnmáwòrán"
+  ],
+  "obìnrin (woman, female)": [
+   "àbúrò bàbá obìnrin"
+  ],
+  "alẹ́ (evening, night (7pm to 10pm))": [
+   "lálẹ́"
+  ]
+ },
+ "recordInThisOrder": [
+  {
+   "record": "ale_evening",
+   "display": "alẹ́",
+   "gloss": "evening, night (7pm to 10pm)",
+   "completes": [
+    "lálẹ́"
+   ],
+   "playableAfter": 43
+  },
+  {
+   "record": "amohunmaworan_television",
+   "display": "amóhùnmáwòrán",
+   "gloss": "Television, TV; literally a thing that catches sound and picture",
+   "completes": [
+    "ẹ̀rọ amóhùnmáwòrán"
+   ],
+   "playableAfter": 44
+  },
+  {
+   "record": "baba_dark_red",
+   "display": "bàbà",
+   "gloss": "dark red color; sorghum or copper",
+   "completes": [
+    "ọkà bàbà"
+   ],
+   "playableAfter": 45
+  },
+  {
+   "record": "da_create",
+   "display": "dá",
+   "gloss": "to create, to make, to initiate, to establish",
+   "completes": [
+    "dáná"
+   ],
+   "playableAfter": 46
+  },
+  {
+   "record": "de_soft",
+   "display": "dẹ̀",
+   "gloss": "to be soft or tender in texture",
+   "completes": [
+    "ẹlẹ́dẹ̀"
+   ],
+   "playableAfter": 47
+  },
+  {
+   "record": "eja_fish",
+   "display": "ẹja",
+   "gloss": "fish",
+   "completes": [
+    "pẹja"
+   ],
+   "playableAfter": 48
+  },
+  {
+   "record": "ekun_tears",
+   "display": "ẹkún",
+   "gloss": "tears, cry, weeping",
+   "completes": [
+    "sunkún"
+   ],
+   "playableAfter": 49
+  },
+  {
+   "record": "ika_finger",
+   "display": "ìka",
+   "gloss": "finger, toe",
+   "completes": [
+    "ìka ọwọ́"
+   ],
+   "playableAfter": 50
+  },
+  {
+   "record": "ila_mark",
+   "display": "ìlà",
+   "gloss": "mark, line; facial marks",
+   "completes": [
+    "abìlà"
+   ],
+   "playableAfter": 51
+  },
+  {
+   "record": "inu_inside",
+   "display": "inú",
+   "gloss": "",
+   "completes": [
+    "ìjàpá inú omi"
+   ],
+   "playableAfter": 52
+  },
+  {
+   "record": "obinrin_woman",
+   "display": "obìnrin",
+   "gloss": "woman, female",
+   "completes": [
+    "àbúrò bàbá obìnrin"
+   ],
+   "playableAfter": 53
+  },
+  {
+   "record": "si_toward",
+   "display": "sí",
+   "gloss": "to, at, toward (used when movement is implied)",
+   "completes": [
+    "sílẹ̀"
+   ],
+   "playableAfter": 54
+  },
+  {
+   "record": "oko_vehicle",
+   "display": "ọkọ̀",
+   "gloss": "vehicle",
+   "completes": [],
+   "playableAfter": 54
+  },
+  {
+   "record": "ayo_joy",
+   "display": "ayọ̀",
+   "gloss": "joy",
+   "completes": [
+    "ọkọ̀ ayọ́kẹ́lẹ́"
+   ],
+   "playableAfter": 55
+  },
+  {
+   "record": "panapana_firefighter",
+   "display": "panápaná",
+   "gloss": "firefighter",
+   "completes": [
+    "ọkọ̀ panápaná"
+   ],
+   "playableAfter": 56
+  },
+  {
+   "record": "ko_pack",
+   "display": "kó",
+   "gloss": "to pack",
+   "completes": [],
+   "playableAfter": 56
+  },
+  {
+   "record": "eru_load",
+   "display": "èrù",
+   "gloss": "load, luggage, baggage",
+   "completes": [
+    "kẹ́rù"
+   ],
+   "playableAfter": 57
+  },
+  {
+   "record": "akara_fried_beans",
+   "display": "àkàrà",
+   "gloss": "a deep-fried ball made of beans",
+   "completes": [],
+   "playableAfter": 57
+  },
+  {
+   "record": "oyinbo_white_person",
+   "display": "Òyìnbó",
+   "gloss": "white person, European",
+   "completes": [
+    "àkàrà òyìnbó"
+   ],
+   "playableAfter": 58
+  },
+  {
+   "record": "odo_young",
+   "display": "ọ̀dọ́",
+   "gloss": "young child or animal; teenager, youth",
+   "completes": [],
+   "playableAfter": 58
+  },
+  {
+   "record": "agutan_sheep",
+   "display": "àgùtàn",
+   "gloss": "sheep",
+   "completes": [
+    "ọ̀dọ́ àgùtàn"
+   ],
+   "playableAfter": 59
+  }
+ ],
+ "blockedOnlyByFlaggedTakes": {
+  "whole": [
+   "àtẹ́lẹsẹ̀",
+   "wòó",
+   "ọmọ ológbò",
+   "àbúrò lọ́kùnrin",
+   "ràn lọ́wọ́",
+   "ìran",
+   "ìyẹn"
+  ],
+  "ọmọ": [
+   "ọmọ dáadáa",
+   "ọmọ mi",
+   "ọmọ ehoro",
+   "ọmọ ológbò"
+  ],
+  "dáadáa": [
+   "ọmọ dáadáa"
+  ],
+  "àlejò": [
+   "ìgbàlejò"
+  ],
+  "ìyá": [
+   "ẹ̀gbọ́n ìyá ọkùnrin"
+  ],
+  "ìran": [
+   "wòran"
+  ],
+  "rìn": [
+   "rìn lára"
+  ],
+  "ọdún": [
+   "lọ́dún"
+  ]
+ },
+ "estimateCheck": {
+  "note": "distance in seconds between a guessed part boundary and the kit alignment, on aligned compounds; the alignment is itself approximate",
+  "boundaries": 61,
+  "evenMedian": 0.05,
+  "evenP90": 0.121,
+  "snappedMedian": 0.03,
+  "snappedP90": 0.18,
+  "within80ms": 0.7,
+  "handTimed": {
+   "boundaries": 10,
+   "median": 0.1,
+   "worst": 0.29
+  }
+ },
+ "lowestAlignedPartConfidence": [
+  "kẹ́lẹ́ in kẹ́lẹ́kẹ́lẹ́: 0.25",
+  "kẹ́lẹ́ in kẹ́lẹ́kẹ́lẹ́: 0.24",
+  "kó in kẹ́rù: 0.17",
+  "èrù in kẹ́rù: 0.17",
+  "ọkọ̀ in ọkọ̀ panápaná: 0.17",
+  "àkàrà in àkàrà òyìnbó: 0.16",
+  "Òyìnbó in àkàrà òyìnbó: 0.18",
+  "pa in pẹja: 0.03",
+  "ẹja in pẹja: 0.03",
+  "ọ̀gẹ̀dè in ọ̀gẹ̀dẹ̀ àgbagbà: 0.08",
+  "ìka in ìka ọwọ́: 0.08",
+  "ọwọ́ in ìka ọwọ́: 0.05",
+  "orí in orúnkún: 0.22",
+  "kún in orúnkún: 0.17",
+  "bẹ́ẹ̀ in má ṣe bẹ́ẹ̀: 0.01",
+  "ọ́ in sọ ọ́ nù: 0.19",
+  "nù in sọ ọ́ nù: 0.22",
+  "ú in nù ú: 0.01",
+  "rín in rẹ́rìn-ín: 0.07",
+  "ẹ̀rín in rẹ́rìn-ín: 0.07",
+  "ọ́ in wọ̀ ọ́: 0.04",
+  "ebi in ebi ń pa ẹ́: 0.07",
+  "ẹ́ in ebi ń pa ẹ́: 0.23",
+  "fi in fọwọ́: 0.25",
+  "ọwọ́ in fọwọ́: 0.25",
+  "fọwọ́ in má fọwọ́ kàn án: 0.23",
+  "án in má fọwọ́ kàn án: 0",
+  "omi in mu omi: 0.07",
+  "í in dìí mú: 0.13",
+  "lù in lùwẹ̀: 0.25",
+  "ọkọ̀ in ọkọ̀ ayọ́kẹ́lẹ́: 0.16",
+  "jíjẹ in oúnjẹ: 0.28",
+  "àtẹ́lẹ̀- in àtẹ́lẹwọ́: 0.28",
+  "kùn in ẹkùn: 0.13",
+  "ìgbàlejò in yàrá ìgbàlejò: 0.17",
+  "rán in rántí: 0.2",
+  "agogo in aago: 0.04",
+  "òyìyà in òòyà: 0.05"
+ ],
+ "notPlayable": [
+  {
+   "word": "sunkún",
+   "parts": "sun + ẹkún",
+   "why": [
+    "ẹkún: no recording"
+   ]
+  },
+  {
+   "word": "kẹ́rù",
+   "parts": "kó + èrù",
+   "why": [
+    "kó: no recording",
+    "èrù: no recording"
+   ]
+  },
+  {
+   "word": "ọkọ̀ panápaná",
+   "parts": "ọkọ̀ + panápaná",
+   "why": [
+    "ọkọ̀: no recording",
+    "panápaná: no recording"
+   ]
+  },
+  {
+   "word": "àkàrà òyìnbó",
+   "parts": "àkàrà + Òyìnbó",
+   "why": [
+    "àkàrà: no recording",
+    "Òyìnbó: no recording"
+   ]
+  },
+  {
+   "word": "pẹja",
+   "parts": "pa + ẹja",
+   "why": [
+    "ẹja: no recording"
+   ]
+  },
+  {
+   "word": "ọ̀gẹ̀dẹ̀ àgbagbà",
+   "parts": "ọ̀gẹ̀dè + àgbagbà",
+   "why": [
+    "àgbagbà: no recording",
+    "letters not explained: è of ọ̀gẹ̀dè is written ẹ̀"
+   ]
+  },
+  {
+   "word": "àtẹ́lẹsẹ̀",
+   "parts": "àtẹ́lẹ̀- + ẹsẹ̀",
+   "why": [
+    "whole: take flagged: more_than_one_utterance"
+   ]
+  },
+  {
+   "word": "ìka ọwọ́",
+   "parts": "ìka + ọwọ́",
+   "why": [
+    "ìka: no recording"
+   ]
+  },
+  {
+   "word": "orúnkún",
+   "parts": "orí + kún",
+   "why": [
+    "kún: no recording",
+    "letters not explained: í of orí is written ú; nothing accounts for the n"
+   ]
+  },
+  {
+   "word": "ẹlẹ́dẹ̀",
+   "parts": "oní- + ẹ̀- + dẹ̀",
+   "why": [
+    "dẹ̀: no recording"
+   ]
+  },
+  {
+   "word": "ọ̀dọ́ àgùtàn",
+   "parts": "ọ̀dọ́ + àgùtàn",
+   "why": [
+    "ọ̀dọ́: no recording",
+    "àgùtàn: no recording"
+   ]
+  },
+  {
+   "word": "abìlà",
+   "parts": "abi- + ìlà",
+   "why": [
+    "ìlà: no recording"
+   ]
+  },
+  {
+   "word": "wòó",
+   "parts": "wò + ó",
+   "why": [
+    "whole: take flagged: clipping"
+   ]
+  },
+  {
+   "word": "o ṣé",
+   "parts": "o + ṣeun",
+   "why": [
+    "o: take flagged: clipping",
+    "ṣeun: no recording",
+    "letters not explained: the u of ṣeun is gone away from a join"
+   ]
+  },
+  {
+   "word": "sílẹ̀",
+   "parts": "sí + ilẹ̀",
+   "why": [
+    "sí: no recording"
+   ]
+  },
+  {
+   "word": "fún mi",
+   "parts": "fún + mi",
+   "why": [
+    "stretch not believable: the fún of this recording would be 80 ms long, 10 ms of it sound"
+   ]
+  },
+  {
+   "word": "sọ ọ́ nù",
+   "parts": "sọ + ọ́ + nù",
+   "why": [
+    "stretch not believable: the ọ́ of this recording would be 80 ms long, 80 ms of it sound"
+   ]
+  },
+  {
+   "word": "rẹ́rìn-ín",
+   "parts": "rín + ẹ̀rín",
+   "why": [
+    "letters not explained: the r of ẹ̀rín is gone; nothing accounts for the r; nothing accounts for the ẹ́"
+   ]
+  },
+  {
+   "word": "ọmọ dáadáa",
+   "parts": "ọmọ + dáadáa",
+   "why": [
+    "ọmọ: take flagged: clipping",
+    "dáadáa: take flagged: unexpectedly_long, more_than_one_utterance"
+   ]
+  },
+  {
+   "word": "ìṣeré",
+   "parts": "ṣeré",
+   "why": [
+    "one source only (a derivation, not parts joined)",
+    "letters not explained: nothing accounts for the ì"
+   ]
+  },
+  {
+   "word": "ọmọ mi",
+   "parts": "ọmọ + mi",
+   "why": [
+    "ọmọ: take flagged: clipping"
+   ]
+  },
+  {
+   "word": "jókòó jẹ́",
+   "parts": "jókòó + jẹ́",
+   "why": [
+    "held back for a speaker: is the jẹ́ of jókòó jẹ́ the kit's jẹ́ \"to be\"? The pieces would read \"sit\" + \"is\""
+   ]
+  },
+  {
+   "word": "dìde ńlẹ̀",
+   "parts": "dìde + ńlẹ̀",
+   "why": [
+    "held back (owner, Put It Together): the pictures do not show how the parts make the whole"
+   ]
+  },
+  {
+   "word": "paná",
+   "parts": "pa + iná",
+   "why": [
+    "held back (owner, Put It Together): the pa of paná is not the kit's pa \"to kill\", whose picture is a swatted fly"
+   ]
+  },
+  {
+   "word": "ọkọ̀ ayọ́kẹ́lẹ́",
+   "parts": "ọkọ̀ + ayọ̀ + kẹ́lẹ́",
+   "why": [
+    "ọkọ̀: no recording",
+    "ayọ̀: no recording"
+   ]
+  },
+  {
+   "word": "oúnjẹ",
+   "parts": "ohun + jíjẹ",
+   "why": [
+    "ohun: take flagged: clipping",
+    "jíjẹ: no recording",
+    "letters not explained: the h of ohun is gone; the í of jíjẹ is gone away from a join; the j of jíjẹ is gone"
+   ]
+  },
+  {
+   "word": "àtètè",
+   "parts": "tètè",
+   "why": [
+    "one source only (a derivation, not parts joined)",
+    "tètè: no recording",
+    "letters not explained: nothing accounts for the à"
+   ]
+  },
+  {
+   "word": "ọkà bàbà",
+   "parts": "ọkà + bàbà",
+   "why": [
+    "bàbà: no recording"
+   ]
+  },
+  {
+   "word": "ọmọ ehoro",
+   "parts": "ọmọ + ehoro",
+   "why": [
+    "ọmọ: take flagged: clipping"
+   ]
+  },
+  {
+   "word": "kékeré",
+   "parts": "kéré",
+   "why": [
+    "one source only (a derivation, not parts joined)",
+    "kéré: no recording",
+    "letters not explained: nothing accounts for the k; nothing accounts for the e"
+   ]
+  },
+  {
+   "word": "ọmọ ológbò",
+   "parts": "ọmọ + ológbò",
+   "why": [
+    "whole: take flagged: repair_rejected, unexpectedly_long, more_than_one_utterance",
+    "ọmọ: take flagged: clipping"
+   ]
+  },
+  {
+   "word": "ẹkùn",
+   "parts": "ẹ- + kùn",
+   "why": [
+    "stretch not believable: the kùn of this recording would be 160 ms long, 30 ms of it sound"
+   ]
+  },
+  {
+   "word": "ìjàpá inú omi",
+   "parts": "ìjàpá + inú + omi",
+   "why": [
+    "inú: no recording"
+   ]
+  },
+  {
+   "word": "ilé-ìwé",
+   "parts": "ilé + ìwé",
+   "why": [
+    "ìwé: no recording",
+    "stretch not believable: the ìwé of this recording would be 40 ms long, 30 ms of it sound"
+   ]
+  },
+  {
+   "word": "dáná",
+   "parts": "dá + iná",
+   "why": [
+    "dá: no recording"
+   ]
+  },
+  {
+   "word": "ẹ̀rọ asọ̀rọ̀mágbèsì",
+   "parts": "ẹ̀rọ + asọ̀rọ̀mágbèsì",
+   "why": [
+    "asọ̀rọ̀mágbèsì: no recording",
+    "stretch not believable: the ẹ̀rọ of this recording would be 85 ms long, 30 ms of it sound"
+   ]
+  },
+  {
+   "word": "ìgbàlejò",
+   "parts": "ì- + gbà + àlejò",
+   "why": [
+    "àlejò: take flagged: repair_rejected"
+   ]
+  },
+  {
+   "word": "àwòrán",
+   "parts": "à- + wò + rántí",
+   "why": [
+    "letters not explained: the t of rántí is gone; the í of rántí is gone away from a join"
+   ]
+  },
+  {
+   "word": "ẹ̀rọ amóhùnmáwòrán",
+   "parts": "ẹ̀rọ + amóhùnmáwòrán",
+   "why": [
+    "amóhùnmáwòrán: no recording"
+   ]
+  },
+  {
+   "word": "aago",
+   "parts": "agogo",
+   "why": [
+    "one source only (a derivation, not parts joined)",
+    "letters not explained: the g of agogo is gone; o of agogo is written a"
+   ]
+  },
+  {
+   "word": "òyìyà",
+   "parts": "ò- + yà + yà",
+   "why": [
+    "letters not explained: à of yà is written ì"
+   ]
+  },
+  {
+   "word": "òòyà",
+   "parts": "òyìyà",
+   "why": [
+    "one source only (a derivation, not parts joined)",
+    "letters not explained: the y of òyìyà is gone; ì of òyìyà is written ò"
+   ]
+  },
+  {
+   "word": "ẹ jọ̀ọ́",
+   "parts": "ẹ + jọ̀wọ́",
+   "why": [
+    "jọ̀wọ́: no recording",
+    "letters not explained: the w of jọ̀wọ́ is gone"
+   ]
+  },
+  {
+   "word": "ìkólẹ̀",
+   "parts": "ì- + kó + ilé",
+   "why": [
+    "kó: no recording",
+    "letters not explained: é of ilé is written ẹ̀",
+    "stretch not believable: the kó of this recording would be 30 ms long, 30 ms of it sound"
+   ]
+  },
+  {
+   "word": "àbúrò bàbá obìnrin",
+   "parts": "àbúrò + bàbá + obìnrin",
+   "why": [
+    "obìnrin: no recording"
+   ]
+  },
+  {
+   "word": "àbúrò ìyá obìnrin",
+   "parts": "àbúrò + ìyá + obìnrin",
+   "why": [
+    "ìyá: take flagged: repair_rejected",
+    "obìnrin: no recording"
+   ]
+  },
+  {
+   "word": "ọkùnrin",
+   "parts": "ọkọ + ẹni",
+   "why": [
+    "letters not explained: nothing accounts for the r; nothing accounts for the n"
+   ]
+  },
+  {
+   "word": "ẹ̀gbọ́n ìyá ọkùnrin",
+   "parts": "ẹ̀gbọ́n + ìyá + ọkùnrin",
+   "why": [
+    "ìyá: take flagged: repair_rejected"
+   ]
+  },
+  {
+   "word": "àbúrò lọ́kùnrin",
+   "parts": "àbúrò + -ní- + ọkùnrin",
+   "why": [
+    "whole: take flagged: repair_rejected"
+   ]
+  },
+  {
+   "word": "ràn lọ́wọ́",
+   "parts": "rán + -ní- + ọwọ́",
+   "why": [
+    "whole: take flagged: repair_rejected"
+   ]
+  },
+  {
+   "word": "ìran",
+   "parts": "ì- + ràn",
+   "why": [
+    "whole: take flagged: repair_rejected"
+   ]
+  },
+  {
+   "word": "wòran",
+   "parts": "wò + ìran",
+   "why": [
+    "ìran: take flagged: repair_rejected"
+   ]
+  },
+  {
+   "word": "fi hàn",
+   "parts": "fi + hàn",
+   "why": [
+    "stretch not believable: the hàn of this recording would be 90 ms long, 10 ms of it sound"
+   ]
+  },
+  {
+   "word": "parí",
+   "parts": "pa + orí",
+   "why": [
+    "held back for a speaker: is the pa of parí the kit's pa \"to kill\"?"
+   ]
+  },
+  {
+   "word": "rìn lára",
+   "parts": "rìn + ní + ara",
+   "why": [
+    "rìn: take flagged: repair_rejected"
+   ]
+  },
+  {
+   "word": "dìmọ́",
+   "parts": "dì + mọ́",
+   "why": [
+    "stretch not believable: the mọ́ of this recording would be 20 ms long, 0 ms of it sound"
+   ]
+  },
+  {
+   "word": "tó",
+   "parts": "tí + ó",
+   "why": [
+    "the parts fill the same syllable: nothing to pull apart by ear"
+   ]
+  },
+  {
+   "word": "èyí",
+   "parts": "è- + yìí",
+   "why": [
+    "whole: take flagged: repair_rejected",
+    "letters not explained: the ì of yìí is gone away from a join"
+   ]
+  },
+  {
+   "word": "lọ́dún",
+   "parts": "ní + ọdún",
+   "why": [
+    "ọdún: take flagged: repair_rejected"
+   ]
+  },
+  {
+   "word": "lálẹ́",
+   "parts": "ní + alẹ́",
+   "why": [
+    "alẹ́: no recording"
+   ]
+  },
+  {
+   "word": "ìyẹn",
+   "parts": "ì- + yẹn",
+   "why": [
+    "whole: take flagged: repair_rejected"
+   ]
+  }
+ ],
+ "toneDiffersFromThePart": [
+  "ẹ̀- in ẹlẹ́dẹ̀",
+  "ṣeun in o ṣé",
+  "rín in rẹ́rìn-ín",
+  "ní in ńlé",
+  "ayọ̀ in ọkọ̀ ayọ́kẹ́lẹ́",
+  "ohun in oúnjẹ",
+  "àtẹ́lẹ̀- in àtẹ́lẹwọ́",
+  "ẹkùn in àmọ̀tẹ́kùn",
+  "ọkùnrin in àbúrò lọ́kùnrin",
+  "rán in ràn lọ́wọ́",
+  "ọwọ́ in ràn lọ́wọ́",
+  "ràn in ìran",
+  "ara in rìn lára",
+  "ọdún in lọ́dún",
+  "alẹ́ in lálẹ́"
+ ]
+}

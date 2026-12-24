@@ -1,0 +1,46 @@
+body.game { background: #58b7ee; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.ear { display: none; }
+.replay-btn { display: none; }                     /* MAKE has no question to hear again */
+body.decode .replay-btn { display: block; }
+body.game .progress-strip:has(.slot) { gap: 4px; padding: 5px 8px; }                         /* nine slots between the home button and the album */
+body.game .progress-strip:has(.slot) .slot { width: 26px; height: 26px; font-size: 17px; }
+.dim { opacity: .3; filter: grayscale(1); }
+
+/* the album button, top right: how many sentences this device has made */
+.album-btn { position: fixed; z-index: 40; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); height: 46px; min-width: 46px; padding: 0 10px 0 6px;
+  border: 0; border-radius: 23px; background: #fff; box-shadow: var(--shadow); font: 700 17px Andika, system-ui, sans-serif; color: var(--ink); display: flex; align-items: center; gap: 2px; cursor: pointer; }
+.album-btn span { font-size: 24px; }
+.album-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+@media (max-width: 400px) { .album-btn { height: 40px; min-width: 40px; font-size: 15px; padding: 0 8px 0 4px; } .album-btn span { font-size: 20px; } body.game .progress-strip:has(.slot) { gap: 3px; padding: 5px 6px; } body.game .progress-strip:has(.slot) .slot { width: 20px; height: 20px; font-size: 13px; } }
+
+.album { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(20,24,48,.6); }
+.album-card { position: relative; width: min(96vw, 620px); max-height: 94vh; overflow: auto; background: #fff8ec; border-radius: 22px; padding: 12px; box-shadow: var(--shadow); display: grid; gap: 8px; }
+.album-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 20px; cursor: pointer; z-index: 2; }
+.album-top { display: flex; align-items: center; gap: 12px; padding-right: 50px; }
+.album-stage { width: 130px; height: 104px; border-radius: 14px; background: #cfeaf7; flex: none; }
+.album-say { font: 700 22px Andika, system-ui, sans-serif; color: var(--ink); }
+.album-scroll { overflow: auto; max-height: 52vh; border-radius: 12px; background: #fff; padding: 4px; }
+.album-grid { --c: clamp(24px, calc((min(96vw, 620px) - 40px) / (var(--n) + 1)), 30px); display: grid; grid-template-columns: repeat(calc(var(--n) + 1), var(--c)); gap: 2px; width: max-content; }
+.album-grid img { width: var(--c); height: var(--c); border-radius: 6px; object-fit: cover; background: #fff; }
+.album-grid > img:nth-child(-n + 21), .album-grid > span { position: sticky; top: 0; z-index: 1; background: #fff; }
+.album-grid button { width: var(--c); height: var(--c); border: 0; border-radius: 6px; background: #ece5d8; padding: 0; cursor: pointer; }
+.album-grid button.made { background: #2a9d8f; }
+.album-grid button.got { background: #f2b33d; }
+.album-grid button.fresh { box-shadow: inset 0 0 0 3px var(--accent); }
+.album-grid button.on { outline: 3px solid var(--ink); outline-offset: -1px; }
+.grown { font: 400 15px/1.45 Andika, system-ui, sans-serif; color: var(--ink); background: #fff; border-radius: 12px; padding: 8px 12px; }
+.grown summary { font-weight: 700; cursor: pointer; padding: 4px 0; }
+.grown p { margin: 8px 0; }
+.grown .nums { background: #f4efe4; border-radius: 8px; padding: 8px; }
+.grown .wipe { border: 1px solid #c9bfae; background: #fff; border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; }
+
+/* the end of a session */
+.fin-stars { font-size: 26px; letter-spacing: 1px; }
+.fin-album { width: min(64vw, 250px); height: auto; border-radius: 12px; background: #fff; cursor: pointer; box-shadow: 0 0 0 2px #ece5d8; }
+.fin-row { display: flex; gap: 22px; font: 700 24px Andika, system-ui, sans-serif; align-items: baseline; }
+.fin-row small { font-size: 14px; font-weight: 400; opacity: .6; }
+.fin-row .new { animation: pulse .8s ease-in-out 4; }
+.fin-note { margin: 0; font: 400 13px Andika, system-ui, sans-serif; opacity: .65; text-align: center; }
+@media (max-height: 480px) { .fin-album { width: 150px; } .finale-card { padding: 12px 18px; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .start-btn, .fin-row .new { animation: none; } }

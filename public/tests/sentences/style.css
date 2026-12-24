@@ -1,0 +1,105 @@
+/* The signpainter's language of artlab/r3-kit: enamel white, eight tins, a black ruled edge, one hard shade. */
+:root { --k: #211c1b; --w: #ece4d0; --y: #dba02c; --r: #a33a2a; --e: #b1714c; --g: #23523a; --b: #27609c; --s: #aebbb6; }
+body.game { background: #d9cfb8; color: var(--k); }
+.view { position: fixed; inset: 0; padding: calc(72px + env(safe-area-inset-top, 0px)) 12px calc(100px + env(safe-area-inset-bottom, 0px)); }
+.view[hidden] { display: none !important; } /* the views below set their own display by id */
+
+/* the shell's own controls, repainted */
+.start-overlay { background: #d9cfb8; backdrop-filter: none; }
+.start-btn { width: 190px; height: 190px; max-width: none; max-height: none; background: url(https://gamemedia.speaknigeria.org/suite/9f6184ae/sentences/art/start.webp) center / contain no-repeat; box-shadow: none; border-radius: 0; }
+.start-btn span, .replay-btn span { display: none; }
+.replay-btn { width: 80px; height: 80px; background: url(https://gamemedia.speaknigeria.org/suite/3a59a278/sentences/art/replay.webp) center / contain no-repeat; box-shadow: none; border-radius: 0; }
+.replay-btn:active { box-shadow: none; }
+.ear { display: none; }
+.home-btn { width: 56px; height: 56px; background: var(--w); border: 3px solid var(--k); border-radius: 5px 8px 4px 7px; opacity: 1; box-shadow: 3px 3px 0 var(--k); }
+.progress-strip { background: none; box-shadow: none; border-radius: 0; gap: 5px; }
+.progress-strip .slot, .progress-strip:has(.slot:nth-child(6)) .slot { width: 34px; height: 34px; border-radius: 3px 5px 4px 3px; border: 3px solid var(--k); background: linear-gradient(0deg, var(--y) var(--full, 0%), var(--s) var(--full, 0%)); overflow: hidden; }
+.progress-strip .slot.filled { background: var(--w); }
+.progress-strip .slot img { width: 100%; height: 100%; }
+
+.plate { appearance: none; border: 0; background: center / contain no-repeat; width: 80px; height: 80px; padding: 0; cursor: pointer; touch-action: manipulation; }
+.plate:active { transform: translate(2px, 3px); }
+.plate.back { background-image: url(https://gamemedia.speaknigeria.org/suite/1b185712/sentences/art/back.webp); } .plate.next { background-image: url(https://gamemedia.speaknigeria.org/suite/56f9e4bf/sentences/art/next.webp); }
+.plate:disabled { opacity: .25; }
+.bar { position: absolute; left: 100px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: flex-end; gap: 14px; }
+#say .bar { gap: 8px; } #say .bar .plate { flex: 0 1 80px; min-width: 0; }
+.plate:focus-visible, .card:focus-visible, .tag:focus-visible { outline: 5px dashed var(--k); outline-offset: 2px; }
+
+/* a word picture: a schoolroom alphabet card */
+.card { appearance: none; position: relative; display: block; padding: 0; margin: 0; border: 4px solid var(--k); border-radius: 4px 7px 3px 6px; background: #fff; box-shadow: 4px 4px 0 var(--k); cursor: pointer; overflow: visible; font: inherit; color: inherit; aspect-ratio: 1; touch-action: manipulation; }
+.card img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 2px; }
+.card.covered { background: var(--b) repeating-linear-gradient(45deg, transparent 0 14px, var(--w) 14px 19px, transparent 19px 24px, var(--y) 24px 27px); }
+.card.covered img { visibility: hidden; }
+
+/* what this page is, and what to do */
+.start-overlay { align-content: center; gap: 26px; } .name { text-align: center; padding: 0 20px; } .name h1 { margin: 0; font-size: clamp(32px, 9vw, 48px); line-height: 1.2; } .name p { text-wrap: balance; margin: 8px 0 0; font-size: 19px; line-height: 1.4; }
+.lead { margin: 0 auto 14px; text-align: center; font-size: 19px; line-height: 1.35; font-weight: 600; text-wrap: balance; } .told .lead { margin-bottom: 12px; }
+/* on a sentence this goes to all the pictures, not to the sentence before: it is drawn as what it does */
+.plate.back.all { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='%23211c1b'%3E%3Crect x='11' y='11' width='30' height='30' rx='3'/%3E%3Crect x='46' y='11' width='30' height='30' rx='3'/%3E%3Crect x='11' y='46' width='30' height='30' rx='3'/%3E%3Crect x='46' y='46' width='30' height='30' rx='3'/%3E%3C/g%3E%3Cg stroke='%23211c1b' stroke-width='4'%3E%3Crect x='7' y='7' width='29' height='29' rx='3' fill='%23a33a2a'/%3E%3Crect x='42' y='7' width='29' height='29' rx='3' fill='%23ece4d0'/%3E%3Crect x='7' y='42' width='29' height='29' rx='3' fill='%23ece4d0'/%3E%3Crect x='42' y='42' width='29' height='29' rx='3' fill='%23dba02c'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* choosing a word */
+#pick { overflow-y: auto; padding-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 14px 12px; max-width: 760px; margin: 0 auto 26px; padding-right: 4px; }
+.grid .card { width: 100%; }
+.shelf { max-width: 760px; margin: 0 auto 20px; display: flex; gap: 14px; align-items: stretch; }
+.shelf .card { width: 100px; height: 100px; flex: none; aspect-ratio: auto; }
+.listen { flex: 1; min-width: 100px; min-height: 100px; border: 4px solid var(--k); border-radius: 5px 8px 4px 7px; background: var(--g) url(https://gamemedia.speaknigeria.org/suite/3a59a278/sentences/art/replay.webp) left 8px center / 60px no-repeat; box-shadow: 4px 4px 0 var(--k); cursor: pointer; appearance: none; display: flex; gap: 6px; align-items: center; justify-content: flex-end; padding: 8px 8px 8px 72px; }
+.listen img { width: 42px; height: 42px; min-width: 0; background: #fff; border: 3px solid var(--k); border-radius: 3px; object-fit: contain; }
+
+/* one sentence */
+#say { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; overflow-y: auto; }
+#say > * { flex: none; }
+#say .stage-card { width: clamp(124px, 27vh, 230px); }
+#say.long .stage-card { width: clamp(106px, 18vh, 170px); }
+.gloss { margin: 0; max-width: 30em; text-align: center; font-size: 18px; line-height: 1.35; background: var(--w); border: 3px solid var(--k); border-radius: 4px 6px 3px 7px; padding: 5px 12px; }
+.gloss[hidden] { display: none; } .gloss::first-letter { text-transform: uppercase; }
+.others { display: flex; gap: 12px; justify-content: center; }
+.others .card { width: 82px; }
+.tag { position: fixed; z-index: 41; top: calc(8px + env(safe-area-inset-top, 0px)); right: 12px; height: 56px; padding: 0 12px; border: 3px solid var(--k); border-radius: 6px 4px 7px 5px; background: var(--w); box-shadow: 3px 3px 0 var(--k); font: 600 16px 'Andika', sans-serif; color: var(--k); cursor: pointer; }
+.tag[aria-pressed="true"] { background: var(--y); }
+.tag[hidden] { display: none; }
+.beckon { animation: beckon 1.4s steps(1) infinite; } @keyframes beckon { 50% { transform: translate(-2px, -3px) rotate(-1.5deg); } }
+
+/* the speaking turn */
+#speak { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px; overflow-y: auto; }
+#speak > * { flex: none; }
+#speak { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); padding-bottom: 4px; } #speak .bar { position: fixed; } /* what does not fit scrolls above the plates, never under them */
+@media (max-height: 700px) { #speak:has(.gloss:not([hidden])) .hold { width: 104px; height: 104px; } #speak:has(.gloss:not([hidden])) .both .one { width: 58px; height: 58px; } #speak:has(.gloss:not([hidden])) { gap: 8px; } }
+.plate.speak { border: 5px solid var(--k); border-radius: 5px 8px 4px 7px; background: var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M23 13q9-8 18 0l1 20q-9 11-20 0z' fill='%23ece4d0' stroke='%23211c1b' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M24 20h17M23 27h19M14 30q2 18 18 18t18-18M32 48v10M20 58h25' fill='none' stroke='%23211c1b' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 74% no-repeat; }
+.hold { appearance: none; position: relative; width: 150px; height: 150px; padding: 0; margin: 8px 0 2px; border: 6px solid var(--k); border-radius: 50%; background: var(--y); box-shadow: 5px 5px 0 var(--k); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: visible; }
+.hold svg { position: absolute; inset: 20%; width: 60%; height: 60%; pointer-events: none; }
+.hold .ring { position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 calc(var(--loud, 0) * 24px) var(--r); }
+[data-state="recording"] .hold { background: var(--r); transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--k); }
+[data-state="opening"] .hold { background: var(--s); }
+[data-state="aloud"] .hold { background: linear-gradient(var(--g) 0 0) bottom / 100% 0 no-repeat var(--y); animation: fill var(--ms, 3s) linear forwards; } @keyframes fill { to { background-size: 100% 100%; } }
+.hold:focus-visible, .both:focus-visible { outline: 5px dashed var(--k); outline-offset: 4px; }
+.told-you { margin: 0; min-height: 30px; font-size: 20px; line-height: 1.4; font-weight: 700; text-align: center; }
+.promise { text-wrap: balance; margin: 0; max-width: 21em; font-size: 15px; line-height: 1.4; text-align: center; } .promise[hidden] { display: none; }
+.both { appearance: none; display: flex; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; } .both[hidden] { display: none; } .both.off { visibility: hidden; }
+.both .one { width: 72px; height: 72px; border: 4px solid var(--k); border-radius: 4px 7px 3px 6px; background: var(--w); display: grid; place-items: center; } .both .one svg { width: 80%; }
+.both .them { background: var(--w) url(https://gamemedia.speaknigeria.org/suite/3a59a278/sentences/art/replay.webp) center / 92% no-repeat; } .both .one.on { background-color: var(--y); box-shadow: 0 0 0 5px var(--y), 0 0 0 9px var(--k); }
+
+/* the listening turn */
+#ask { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
+.told { min-height: 96px; display: grid; align-content: center; justify-items: center; width: 100%; flex: none; }
+.beats { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.beats i { width: 20px; height: 20px; border: 3px solid var(--k); border-radius: 50%; background: var(--w); } .beats i.lit { background: var(--r); }
+.answers { --size: min(calc((100vw - 48px) / 2), calc((100dvh - 72px - 96px - 98px - 44px) / 2), 250px); display: grid; grid-template-columns: repeat(2, var(--size)); gap: 18px 16px; flex: none; }
+.answers .card { width: var(--size); height: var(--size); }
+.answers.settling .card:not(.right) { opacity: .45; }
+.answers .card.said { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 6px 10px 0 var(--k); }
+.answers .card.here { animation: beckon 1s steps(1) infinite; }
+.answers .card.right::after { content: ''; position: absolute; right: -12px; bottom: -10px; width: 46%; height: 46%; background: url(https://gamemedia.speaknigeria.org/suite/9e0bc7a4/sentences/art/tick.webp) center / contain no-repeat; }
+.nothing { max-width: 330px; text-align: center; font-size: 18px; line-height: 1.45; } .nothing p { margin: 0 0 16px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .told .lead { margin-bottom: 6px; } .start-overlay { gap: 6px; } .start-btn { width: 150px; height: 150px; }
+  .answers { --size: min(calc((100vw - 130px) / 4), 150px); grid-template-columns: repeat(4, var(--size)); }
+  .told { min-height: 74px; } .view { padding-bottom: 92px; } #speak { padding-bottom: 4px; } #say { justify-content: flex-start; } #say .stage-card, #say.long .stage-card { width: 106px; }
+  #speak { display: grid; grid-template-columns: 3fr 2fr; grid-auto-rows: min-content; align-content: start; justify-items: center; gap: 4px 12px; } #speak > * { grid-column: 1; } #speak .sw-pic { width: 38px; height: 38px; }
+  #speak .hold { grid-area: 1 / 2 / span 2; width: 112px; height: 112px; } #speak .told-you { grid-area: 3 / 2; } #speak .bar { grid-column: 1 / -1; } #speak .promise { position: fixed; left: 108px; right: 200px; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); max-width: none; } .both .one { width: 48px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .beckon, .answers .card.here { animation: none; } }
+/* the finale: a hung board */
+.finale { background: #d9cfb8; } .finale-card { background: var(--w); border: 5px solid var(--k); border-radius: 6px 9px 5px 8px; box-shadow: 6px 6px 0 var(--k); }
+.again-btn { background: url(https://gamemedia.speaknigeria.org/suite/7a0b2178/sentences/art/again.webp) center / contain no-repeat; box-shadow: none; color: transparent; width: 106px; height: 106px; border-radius: 0; }
+.won { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 290px; } .won img { width: 82px; height: 82px; object-fit: contain; background: #fff; border: 4px solid var(--k); border-radius: 4px; }

@@ -1,0 +1,13 @@
+/* What the yard adds to the classroom's page: English under every name, and a mark where nobody has recorded it. */
+body.game { background: #cfdcd6; }
+.eng { display: block; font-size: max(15px, .48em); line-height: 1.3; font-weight: 400; color: #4a3d36; }
+.eng i { font-style: normal; white-space: nowrap; border-left: 2px solid #b9a88c; margin-left: .3em; padding-left: .5em; }
+#label.long .eng { font-size: max(16px, .68em); }
+#label .part { display: inline-block; line-height: 1.25; }
+#label .part i { display: block; border: 0; margin: 0; padding: 0; font-size: 13px; }
+#label.apart .plus { flex: none; }
+.tag .eng { font-size: 14px; margin-top: -4px; text-align: center; }
+#balloon .count { flex-wrap: wrap; align-items: center; } #balloon .got { font-size: 20px; line-height: 1.35; border: 2px solid #211c1b; border-radius: 6px; padding: 0 7px 2px; background: #fff; }
+.silent { display: inline-grid !important; vertical-align: -4px; margin-left: 5px; color: #8a6f55; } .silent svg { width: 19px; height: 19px; } .eng i.silent { border: 0; padding: 0; } #label .part i.silent { display: inline-grid !important; }
+.twice { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin-top: 4px; padding-top: 3px; border-top: 2px solid #cbb993; } .twice .w { background: #dba02c; border-radius: 5px; padding: 0 9px 2px; font-size: .84em; } .twice span { font: 400 17px/1.4 Andika; color: #4a3d36; }
+#mode.ready { animation: turnmore 1.3s ease-in-out infinite; outline: 4px solid #211c1b; } @media (prefers-reduced-motion: reduce) { #mode.ready { animation: none; } }

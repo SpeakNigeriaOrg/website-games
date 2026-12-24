@@ -1,11 +1,12 @@
-// Flipbook of Frog Pond's two forgiveness rules: round 1, one honest miss then the target (the catch counts);
+// Flipbook of what Frog Pond counts: round 1, one honest miss, then the target: the catch counts (the engine's rule since 24 December
+// 2026; for some weeks before that it had to be caught twice);
 // later rounds, spam-tapping every frog until the anti-spam rule blocks a right frog (it turns into the thing and
 // says its word, no slot fills, the ear pulses). Fails if spam ever fills a slot after a blocked catch.
 const g = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (f, t = 60000) => { const s = Date.now(); while (!f()) { if (Date.now() - s > t) throw new Error('timeout ' + g.phase); await wait(40); } };
 const tapReal = () => { const b = g.tapEl(); if (!b) return; const r = b.getBoundingClientRect(); const o = { clientX: r.left + r.width / 2, clientY: r.top + r.height * 0.6, bubbles: true }; b.dispatchEvent(new PointerEvent('pointerdown', o)); b.dispatchEvent(new PointerEvent('pointerup', o)); };
 const log = [];
-let honestMiss = false, blocked = 0, spamWins = 0;
+let honestMiss = false, first = true, blocked = 0, spamWins = 0;
 while (g.phase !== 'done') {
   await until(() => g.frog || g.phase === 'done' || g.phase === 'between');
   if (g.phase === 'done') break;
@@ -18,7 +19,7 @@ while (g.phase !== 'done') {
       tapReal();
       await wait(4000);
       log.push(`r0 catch after miss (shown ${st.shown}, wrong ${st.wrong}, old rule ${st.wrong < st.shown / 2 ? "passes" : "blocks"}) caught ${before}->${g.caught}`);
-      if (g.caught !== before + 1) throw new Error('honest miss was not forgiven');
+      if (first && g.caught !== before + 1) throw new Error('a right catch after a miss filled no slot'); first = false;
     }
   } else if (blocked && !f.isTarget) { /* after the block: play cleanly */ }
   else {

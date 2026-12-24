@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talking Drum</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css?v=3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A talking drum in a lamplit yard, with people dancing"></canvas>
+<div id="card" hidden></div>
+<p id="say" aria-live="polite"></p>
+<div id="run" hidden><b id="streak"></b></div>
+<button id="done" hidden>Done</button>
+<button id="again" hidden aria-label="Hear it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div id="bar" hidden><i></i></div>
+<div id="page"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

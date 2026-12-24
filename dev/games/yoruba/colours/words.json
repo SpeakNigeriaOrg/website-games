@@ -1,0 +1,62 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "id": "55280e75-09ec-4aea-b979-73e4a166c678",
+ "audio": "audio/ex-55280e75-09ec-4aea-b979-73e4a166c678.mp3",
+ "text": [
+  "Kẹ́tẹ́kẹ́tẹ́",
+  "abìlà",
+  "ní",
+  "àwọ̀",
+  "dúdú",
+  "àti",
+  "funfun."
+ ],
+ "gloss": "A zebra has black and white colours.",
+ "times": [
+  [
+   0.22,
+   0.94,
+   0.25
+  ],
+  [
+   0.94,
+   1.49,
+   0.25
+  ],
+  [
+   1.49,
+   1.88,
+   0.98
+  ],
+  [
+   1.88,
+   2.31,
+   0.94
+  ],
+  [
+   2.31,
+   2.55,
+   0.98
+  ],
+  [
+   2.55,
+   3.03,
+   0.97
+  ],
+  [
+   3.03,
+   3.45,
+   0.88
+  ]
+ ],
+ "at": {
+  "colour": 3,
+  "dark": 4,
+  "white": 6
+ },
+ "forms": {
+  "colour": "àwọ̀",
+  "dark": "dúdú",
+  "white": "funfun"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "1_S_n_V": {
+  "class": "as",
+  "verdict": "stitch as is",
+  "why": "No word changes its tone in this frame. The join is 2 to 4 times slower than speech and the ń clip sits about 3 semitones higher than ń does in a sentence, the same size of gap as every other frame; this is the frame the owner passed by ear."
+ },
+ "2_S_ti_V": {
+  "class": "ctx",
+  "verdict": "stitch with a context clip: ti",
+  "why": "The single take of ti stands about 1.4 semitones above where ti sits in a sentence, and the tone model reads it as mid in only 13 of 30 stitched samples. Cut ti (or mo ti) from one of the whole recordings, as was done for ń."
+ },
+ "3_Ma_V": {
+  "class": "as",
+  "verdict": "stitch as is",
+  "why": "The closest frame to natural speech on the pitch step across the join, and má is read as high every time."
+ },
+ "4_Mo_fe_X": {
+  "class": "ctx",
+  "verdict": "stitch with a context clip: Mo fẹ́",
+  "why": "mo and fẹ́ have no measured cut points, so whole clips play with long silences, and fẹ́ sits 3 semitones too high. The opening Mo fẹ́ cut from a whole recording halves the distance (bottom of this page)."
+ },
+ "5_Lo_mu_X_wa": {
+  "class": "ctx",
+  "verdict": "Mú X wá: stitch as is. Lọ: cut from a main-voice sentence, or record",
+  "why": "The only single-word recording of lọ is in another voice, 10 semitones higher. The main voice says lọ inside whole sentences (Mo lọ sí ..., Kò lọ sí ...), so a take can be cut from one; the opening Lọ mú itself has not been recorded. Without lọ the frame holds its tones, on one measured object-to-wá join."
+ },
+ "6_X_mi": {
+  "class": "ctx",
+  "verdict": "stitch with a context clip: mi",
+  "why": "After a noun the single take of mi is read as mid in only 2 of 30 stitched samples; in whole recordings mi sits 1.5 semitones lower than its single take."
+ },
+ "7_S_ko_V": {
+  "class": "whole",
+  "verdict": "context clip for A kò; record for noun subjects",
+  "why": "The kit has no single-word recording of the negator; its only kò is the verb 'to meet' said alone, so none of the 466 combinations counted below plays the right word today. Against natural kò + verb in other voices it is the second worst join measured. The main voice does say the negator inside whole sentences (A kò jà mọ́, Kò lọ sí ...), so the opening A kò can be cut from one; that cut has not been tried. A noun subject + kò needs recording."
+ },
+ "8a_V_obj_highmid": {
+  "class": "as",
+  "verdict": "stitch as is, as slow speech only",
+  "why": "Tones mostly hold (rí as the verb is read as high in only 4 of 12 stitched samples, the same kind of evidence used against ti and mi), but in natural speech the verb runs into a vowel-initial object with no dip at all; stitched speech is 3 to 5 times slower at that join. Pair it with a whole recording."
+ },
+ "8b_V_obj_low": {
+  "class": "ctx",
+  "verdict": "do not stitch the low take; use the mid form",
+  "why": "Natural speech has the verb mid before its object: written mid 29 times against 7 low before another word in the main voice's sentences, 150 against 44 in the open corpus, and the tone model sides with the mid spelling 93% and 88% of the time. The kit's low take sits 2 semitones lower. Use the opening Mo ra cut from a whole recording, or record mid takes."
+ },
+ "9_ni_place": {
+  "class": "whole",
+  "verdict": "record whole",
+  "why": "The largest mismatch measured: the step from wà up to ní is 7 semitones bigger than in speech, and ní fuses with a vowel-initial place in natural speech (ní ilé said as one). wà is only the verb 'to drive' said alone, so none of the 150 combinations counted below plays a recording made as this word. Three whole recordings exist (Mo wà ní ilé and two more)."
+ },
+ "10_N_mod": {
+  "class": "as",
+  "verdict": "stitch as is (kékeré, yìí, yẹn)",
+  "why": "Close to natural on the pitch step, on 7 joins only. The dáadáa clip holds several repeats and plays for 10 seconds, so it must not be stitched until it is re-cut."
+ }
+}

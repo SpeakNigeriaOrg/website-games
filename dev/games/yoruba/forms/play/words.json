@@ -1,0 +1,23 @@
+{
+ "egbon": {
+  "id": "egbon_older_sibling",
+  "display": "ẹ̀gbọ́n",
+  "syls": [
+   "ẹ̀",
+   "gbọ́n"
+  ],
+  "audio": "audio/b6deb6e3-ba0c-43a5-9e0c-d5294eeb5679.mp3",
+  "durationS": 0.77
+ },
+ "aburo": {
+  "id": "aburo_younger_sibling",
+  "display": "àbúrò",
+  "syls": [
+   "à",
+   "bú",
+   "rò"
+  ],
+  "audio": "audio/4e31e85d-8496-4d21-abd2-4360aab69bd5.mp3",
+  "durationS": 1.018
+ }
+}

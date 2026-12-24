@@ -8,10 +8,11 @@
 // first tries fill the strip. The first pair of a session is shown by the ghost hand. The narrator says the sentence
 // "<animal> ń <action>", stitched from single-word recordings (combo.js say). Demand: composition (subject + action),
 // heard and recognised.
-import { loadContent, createShell, audio, sfx, onTap, Queue, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
-import { fit } from './fit.js';
+import { loadContent, createShell, memory, audio, sfx, onTap, Queue, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
+import { fit, FRAME } from './fit.js';
 import { SUBJECTS, ACTIONS, ACTION_APART, GRID_BY_LEVEL, combo, portrait, apartOk, isSubject, isAction } from '../combo.js';
 import { scene, artUrl } from '../combo_scene.js';
+import { media } from '../engine/media.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): animals x actions in the round, windows, clean turns.
 const [N_SUBJECTS, N_ACTIONS] = path.pickLevel(GRID_BY_LEVEL);
@@ -24,15 +25,15 @@ const FRAME_ASPECT = 823 / 622; // the frame picture's width / height (replaced 
 const $ = (id) => document.getElementById(id);
 const bg = $('bg'), winsEl = $('windows');
 
-let content, subjects = [], actions = [], wins = [], queue, strip, turn = null, firstTurn = true, teachPair = null, turnNo = 0, frameAspect = FRAME_ASPECT;
+let content, subjects = [], actions = [], wins = [], queue, strip, turn = null, firstTurn = true, teachPair = null, turnNo = 0, nags = 0, frameAspect = FRAME_ASPECT;
 
 // ---------------------------------------------------------------- layout
 
 // The plain wall in each house picture, in its own pixels: below the roof's eaves, above the door's top, inside the
 // corners (measured on the art). Windows go only there, so none sits on the roof or the door (owner, 2026-11-20).
 const WALLS = {
-  tall: { src: '../art/house_wall_tall.png', w: 832, h: 1216, top: 367, bottom: 818, left: 0, right: 831 },
-  wide: { src: '../art/house_wall_wide.png', w: 1216, h: 832, top: 253, bottom: 550, left: 45, right: 1171 },
+  tall: { src: media('../art/house_wall_tall.png'), w: 832, h: 1216, top: 367, bottom: 818, left: 0, right: 831 },
+  wide: { src: media('../art/house_wall_wide.png'), w: 1216, h: 832, top: 253, bottom: 550, left: 45, right: 1171 },
 };
 
 /** The wall's rectangle on screen: the background is drawn with object-fit: cover at object-position 50% 30%. */
@@ -117,7 +118,7 @@ function makeWindows(pairs) {
   for (const w of wins) w.scene.stop();
   winsEl.innerHTML = '';
   wins = pairs.map((p) => {
-    const node = el('button', 'win', `<div class="pane"></div><img class="frame" src="../art/window_frame.png" alt="">`);
+    const node = el('button', 'win', `<div class="pane"></div><img class="frame" src="${media('../art/window_frame.png')}" alt="">`);
     node.dataset.choice = '';
     node.setAttribute('aria-label', 'window');
     const pane = node.querySelector('.pane');
@@ -134,11 +135,11 @@ function makeWindows(pairs) {
 }
 
 /** The sentence "<animal> ń <action>" (combo.js say); the two bare words where the combination has none. */
-async function sayPair(s, a, win) {
+async function sayPair(s, a, win, live = () => true) {
   const say = combo(s.id, a.id).say;
   win?.el.classList.add('speaking');
   if (say) await audio.play(artUrl(say.audio));
-  else { await audio.play(s.audio); await sleep(380); await audio.play(a.audio); }
+  else { await audio.play(s.audio); await sleep(380); if (live()) await audio.play(a.audio); }
   win?.el.classList.remove('speaking');
 }
 
@@ -155,6 +156,9 @@ async function tapWindow(win) {
 
 async function right(win) {
   sfx.cheer();
+  // The windows differ in who or in what, never in the small word: ń is in every sentence and decides nothing. So the pattern is met here,
+  // and no answer counts as knowing it (plan/spec/sentences-and-recordings.md, 6.1).
+  memory.seen(FRAME, true, { kind: 'shown' });
   win.el.classList.remove('glow');
   win.el.classList.add('cheer');
   const c = centre(win.el);
@@ -183,7 +187,9 @@ async function wrong(win) {
   const target = wins.find(isRight);
   target.el.classList.add('glow');
   turn.busy = false;
-  await shell.prompt(() => sayPair(turn.s, turn.a));
+  // the answer is glowing: it can be touched at once
+  const t = turn;
+  await shell.prompt((live) => sayPair(t.s, t.a, null, live), { answerable: true });
 }
 
 // ---------------------------------------------------------------- turns
@@ -195,7 +201,7 @@ async function nextTurn() {
     pair = queue.next();
     if (!pair || queue.finished) return endRound();
   }
-  turnNo++;
+  turnNo++; nags = 0;
   turn = { s: pair.s, a: pair.a, teaching, busy: true, missed: false, misses: 0 };
   shell.lock();
   // the windows close and open on new scenes
@@ -220,13 +226,13 @@ function startRound() {
   buildRound();
   const turns = chooseTurns();
   if (firstTurn) { teachPair = turns[0]; turns.push(turns.shift()); }
-  queue = new Queue(turns, { cleanToWin: ROUNDS });
+  queue = new Queue(turns, { cleanToWin: ROUNDS, key: (p) => p.s.id + '.' + p.a.id });
   strip = progressStrip(shell, ROUNDS, '⭐');
   nextTurn();
 }
 
 const frameImg = new Image();
-frameImg.src = '../art/window_frame.png';
+frameImg.src = media('../art/window_frame.png');
 frameImg.decode().then(() => { frameAspect = frameImg.naturalWidth / frameImg.naturalHeight; layout(); }).catch(() => {});
 
 const shell = createShell({
@@ -234,11 +240,18 @@ const shell = createShell({
     content = await loadContent({ voices: fit.voices });
     startRound();
   },
-  replay: () => (turn ? sayPair(turn.s, turn.a) : Promise.resolve()),
-  // idle: the pair again; on the teaching turn the ghost hand shows the tap again too
-  onIdle: async () => { await shell.doReplay(); if (turn?.teaching && !shell.locked) await shell.prompt(() => ghost.tap(wins.find(isRight).el)); },
+  answerable: true, // a window touched while the sentence is repeated is taken
+  replay: (live) => (turn ? sayPair(turn.s, turn.a, null, live) : Promise.resolve()),
+  // idle: the pair again, twice, then it waits quietly; on the teaching turn the ghost hand shows the tap again too
+  onIdle: async () => {
+    const t = turn;
+    if (!t || nags++ >= 2) return;
+    await shell.doReplay();
+    if (t.teaching && turn === t && !t.busy && !shell.locked) await shell.prompt(() => ghost.tap(wins.find(isRight).el), { answerable: true, again: true });
+  },
 });
 layout();
+addEventListener('pointerdown', () => { nags = 0; }, true);
 
 // for scripted play-throughs (tools/devcheck)
 window.__game = {

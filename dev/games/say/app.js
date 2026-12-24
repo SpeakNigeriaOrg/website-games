@@ -7,6 +7,7 @@
 // Distractors are only phrases that clearly do not fit the scene (e.g. never pẹ̀lẹ́ against a spill).
 import { loadContent, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, onTap, centre, path } from '../engine/engine.js';
 import { fit, SCENES } from './fit.js';
+import { media } from '../engine/media.js';
 
 const READING = new URLSearchParams(location.search).has('read');
 const $ = (id) => document.getElementById(id);
@@ -20,7 +21,7 @@ const cue = {
   dirty: () => { sfx._tone(210, 0.6, 'sawtooth', 0.03, 1.1); },
   hungry: () => { sfx._tone(70, 0.7, 'sine', 0.25, 1.6); setTimeout(() => sfx._tone(60, 0.5, 'sine', 0.2, 1.4), 350); },
 };
-const art = (id, f) => `../art/say_${id}_${f}.png`;
+const art = (id, f) => media(`../art/say_${id}_${f}.png`);
 
 const BALLOON = `<svg viewBox="0 0 200 150" aria-hidden="true">
   <path d="M100 8 C160 8 192 34 192 66 C192 98 160 122 112 122 L96 146 L88 121 C40 118 8 96 8 66 C8 34 40 8 100 8 Z"
@@ -28,7 +29,7 @@ const BALLOON = `<svg viewBox="0 0 200 150" aria-hidden="true">
   <circle class="dot" cx="70" cy="66" r="11"/><circle class="dot" cx="100" cy="66" r="11"/><circle class="dot" cx="130" cy="66" r="11"/>
 </svg>`;
 
-let playable = SCENES, content, queue, strip, sc, balloons = [], misses = 0, teaching = true;
+let playable = SCENES, content, queue, strip, sc, balloons = [], misses = 0, teaching = true, answer = () => {};
 
 function showFrame(src, ms = 350) {
   // crossfade: the new frame goes on top
@@ -71,13 +72,18 @@ async function speak(b) {
   b.el.classList.remove('speaking');
 }
 
-async function balloonsSpeak() {
-  for (const b of balloons) {
-    if (b.el.classList.contains('hidden')) {
-      b.el.classList.remove('hidden');
-      sfx.pop();
-      await animate(b.el, [{ transform: 'scale(0)' }, { transform: 'scale(1.1)', offset: 0.7 }, { transform: 'scale(1)' }], { duration: 300, fill: 'none' });
-    }
+/** Both balloons are on the screen before either speaks, and before an answer is taken: a key pressed early must have two to choose from. */
+async function showBalloons() {
+  for (const b of balloons.filter((q) => q.el.classList.contains('hidden'))) {
+    b.el.classList.remove('hidden');
+    sfx.pop();
+    await animate(b.el, [{ transform: 'scale(0)' }, { transform: 'scale(1.1)', offset: 0.7 }, { transform: 'scale(1)' }], { duration: 300, fill: 'none' });
+  }
+}
+
+async function balloonsSpeak(live = () => true) {
+  for (const b of [...balloons]) {
+    if (!live()) return;
     await speak(b);
     await sleep(350);
   }
@@ -92,6 +98,8 @@ async function prompt() {
 
 async function choose(b) {
   if (shell.locked || !balloons.includes(b)) return;
+  if (!shell.heard()) queue.lucky(); // the balloons look alike: before one has spoken there is nothing to choose by
+  answer(b.right);
   shell.lock();
   sfx.tap();
   await speak(b);
@@ -109,11 +117,12 @@ async function choose(b) {
   balloons = [y, x];
   animate(x.el, [{ transform: `translate(${rx.left - x.el.getBoundingClientRect().left}px, ${rx.top - x.el.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 400, fill: 'none' });
   await animate(y.el, [{ transform: `translate(${ry.left - y.el.getBoundingClientRect().left}px, ${ry.top - y.el.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 400, fill: 'none' });
-  await shell.prompt(async () => {
+  answer = shell.decision({ options: 2 });
+  await shell.prompt(async (live) => {
     await sleep(200);
-    await balloonsSpeak();
-    if (misses >= 2) await ghost.tap(balloons.find((q) => q.right).el);
-  });
+    await balloonsSpeak(live);
+    if (live() && misses >= 2) await ghost.tap(balloons.find((q) => q.right).el);
+  }, { answerable: true });
 }
 
 async function success(b) {
@@ -122,7 +131,7 @@ async function success(b) {
   scene.classList.remove('frozen');
   await showFrame(art(sc.id, 'c'), 450);
   const clean = queue.done();
-  memory.seen(sc.phrase, clean);
+  queue.remember(sc.phrase);
   sfx.cheer();
   heartBurst();
   if (clean) {
@@ -155,11 +164,13 @@ async function nextScene() {
   [art(sc.id, 'b'), art(sc.id, 'c')].forEach((src) => { const i = new Image(); i.src = src; });
   shell.lock();
   await leadIn();
-  await shell.prompt(async () => {
+  await showBalloons();
+  answer = shell.decision({ options: 2 });
+  await shell.prompt(async (live) => {
     await sleep(250);
-    await balloonsSpeak();
-    if (teaching) await ghost.hoverEach(balloons.map((q) => q.el), 600);
-  });
+    await balloonsSpeak(live);
+    if (live() && teaching) await ghost.hoverEach(balloons.map((q) => q.el), 600);
+  }, { answerable: true });
 }
 
 function startRound() {
@@ -186,7 +197,7 @@ const shell = createShell({
 });
 
 window.__game = {
-  get scene() { return sc?.id; }, get locked() { return shell.locked; }, get clean() { return queue?.clean ?? 0; },
+  get scene() { return sc?.id; }, get locked() { return shell.locked || !shell.heard(); }, get clean() { return queue?.clean ?? 0; },
   get finished() { return !!document.querySelector('.finale'); }, get misses() { return misses; },
   get phrases() { return balloons.map((b) => b.word.display); },
   get words() { return playable.map((s) => s.phrase); },

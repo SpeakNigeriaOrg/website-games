@@ -3867,35 +3867,6 @@
   },
   {
    "voice": "femi.o",
-   "syllable": "n",
-   "base": "n",
-   "tone": "mid",
-   "recordings": 1,
-   "words": 1,
-   "baseWords": 5,
-   "siblingEvidence": true,
-   "notes": [
-    "single recording of this toned syllable: no same-tone alternative",
-    "best available clip has quality notes"
-   ],
-   "canonical": {
-    "observationId": "5cdb461b-4826-4887-9a5b-52181f148cb0",
-    "audio": "audio/5cdb461b-4826-4887-9a5b-52181f148cb0.mp3",
-    "wordId": "dide_nle_get_up",
-    "position": 2,
-    "durationS": 0.51,
-    "toneSupport": 0.086,
-    "toneClear": false,
-    "siblingOutlier": false,
-    "notes": [
-     "pitch closer to high than to written mid",
-     "export flag: gain_limited_low_level_source"
-    ]
-   },
-   "alternatives": []
-  },
-  {
-   "voice": "femi.o",
    "syllable": "ná",
    "base": "na",
    "tone": "high",
@@ -7478,7 +7449,7 @@
    "syllable": "ń",
    "base": "n",
    "tone": "high",
-   "recordings": 4,
+   "recordings": 5,
    "words": 4,
    "baseWords": 5,
    "siblingEvidence": true,
@@ -7529,6 +7500,21 @@
      "notes": [
       "careful pitch not measurable (,possible_octave_error)",
       "export flag: gain_limited_low_level_source"
+     ]
+    },
+    {
+     "observationId": "5cdb461b-4826-4887-9a5b-52181f148cb0",
+     "audio": "audio/5cdb461b-4826-4887-9a5b-52181f148cb0.mp3",
+     "wordId": "dide_nle_get_up",
+     "position": 2,
+     "durationS": 0.51,
+     "toneSupport": null,
+     "toneClear": false,
+     "siblingOutlier": false,
+     "notes": [
+      "pitch closer to high than to written mid",
+      "export flag: gain_limited_low_level_source",
+      "filed under n until its word was respelled"
      ]
     }
    ]

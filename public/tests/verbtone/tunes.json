@@ -1,0 +1,29 @@
+{
+ "note": "Made by tools/melodies/verb_tunes.py. pitch: every stepS seconds, in semitones from the middle of this voice. from: seconds into the recording. speech: where the sound of a single word begins and ends.",
+ "stepS": 0.02,
+ "sentenceMiddleHz": {
+  "Femi": 126.4
+ },
+ "words": {
+  "ra_buy": { "audio": "audio/78948508-5ae9-4017-84b8-665a0771f374.mp3", "speech": [ 0.05, 0.45 ], "from": 0.16, "pitch": [ -2.0, -1.8, -1.9, -2.0, -2.0, -2.1, -2.3, -2.4, -2.6, -2.9 ] },
+  "fo_wash": { "audio": "audio/9238a30e-bd66-4edb-af57-792564ac5e39.mp3", "speech": [ 0.37, 0.67 ], "from": 0.44, "pitch": [ 1.4, -0.3, -1.5, -2.2, -3.2, -3.5 ] },
+  "wo_to_look": { "audio": "audio/2ef217ce-9324-4165-b9c7-536650615199.mp3", "speech": [ 0.05, 0.83 ], "from": 0.24, "pitch": [ -3.3, -3.4, -3.2, -3.5, -4.0, -4.3, -4.3 ] },
+  "gba_to_take": { "audio": "audio/955289bd-82ac-46a6-bbc3-249b32bf6dfc.mp3", "speech": [ 0.07, 0.53 ], "from": 0.34, "pitch": [ 0.4, -0.7, -0.4, -1.0, -2.0, -3.8 ] },
+  "ya_comb": { "audio": "audio/467d28a3-2252-4b50-8b62-ca241ba87474.mp3", "speech": [ 0.29, 0.69 ], "from": 0.38, "pitch": [ -0.4, -0.8, -1.3, -1.2, -2.0, -2.5, -2.7, -3.7 ] },
+  "nu_clean": { "audio": "audio/24b5b926-4ef7-445c-b628-335a556d1fc3.mp3", "speech": [ 0.05, 0.41 ], "from": 0.12, "pitch": [ 1.7, 0.4, -0.1, -0.2, -0.5, -0.9, -0.9, -0.9, -1.2, -1.6, -1.8 ] },
+  "mo_know": { "audio": "audio/10f67c42-8861-4997-a0a9-9296c2fe4adb.mp3", "speech": [ 0.07, 0.43 ], "from": 0.12, "pitch": [ 0.7, -0.1, -0.4, -1.1, -1.1, -0.9, -0.9, -1.0, -1.3, -1.7, -2.1, -2.6, -3.3 ] }
+ },
+ "sentences": {
+  "821658f5-0313-4811-b2c7-20dd5dae2fcb": { "audio": "audio/ex-821658f5-0313-4811-b2c7-20dd5dae2fcb.mp3", "verb": 1, "from": 0.4, "pitch": [ 0.3, 0.5, 0.5, 0.3, 0.2, 0.2, -0.1, -0.3 ] },
+  "3f396f3c-b5c2-4c69-9191-871487e7ed2c": { "audio": "audio/ex-3f396f3c-b5c2-4c69-9191-871487e7ed2c.mp3", "verb": 1, "from": 0.62, "pitch": [ 1.5, 0.8, 0.1, 0.0, -0.2, -0.3 ] },
+  "b30695a5-53c2-4933-8895-98d6ffc2deec": { "audio": "audio/ex-b30695a5-53c2-4933-8895-98d6ffc2deec.mp3", "verb": 4, "from": 1.04, "pitch": [ 0.2, 0.1, 0.0, -0.1, -0.2, -0.2, -0.2, -0.2, -0.1, -0.1, -0.0, -0.1, -0.2, -0.3 ] },
+  "5b168451-5d40-4ca8-a682-5df659209ca0": { "audio": "audio/ex-5b168451-5d40-4ca8-a682-5df659209ca0.mp3", "verb": 2, "from": 0.72, "pitch": [ 1.6, 0.9, 0.7, 0.6, 0.6, 0.7, 0.7, 0.6, 0.5, 0.4, 0.5, 0.5, 0.5, 0.5, 0.4, 0.3, 0.3, 0.4, 0.5, 0.6, 1.1, 1.4 ] },
+  "e0f62829-2044-4085-8500-46203ff8cfb3": { "audio": "audio/ex-e0f62829-2044-4085-8500-46203ff8cfb3.mp3", "verb": 2, "from": 1.28, "pitch": [ 0.4, -0.0, -0.2, -0.3, -0.4, -0.4 ] },
+  "2ad44fca-5551-4304-9046-93aea9033937": { "audio": "audio/ex-2ad44fca-5551-4304-9046-93aea9033937.mp3", "verb": 2, "from": 0.9, "pitch": [ -0.7, -1.4, -2.0, -2.3, -2.6, -2.8, -2.5, -2.2, -2.0 ] },
+  "86384fcb-60e3-4fb6-8ec4-142fd7a3829c": { "audio": "audio/ex-86384fcb-60e3-4fb6-8ec4-142fd7a3829c.mp3", "verb": 1, "from": 0.72, "pitch": [ -2.2, -2.6, -2.8, -2.9, -3.3, -3.3, -3.2, -3.0, -2.9, -2.8, -2.7 ] },
+  "9e5a34da-b113-49c9-9b38-af1a3e52f348": { "audio": "audio/ex-9e5a34da-b113-49c9-9b38-af1a3e52f348.mp3", "verb": 3, "from": 1.56, "pitch": [ -0.1, -0.3, -0.5, -0.6, -0.6, -0.4, -0.4, -0.3, -0.4, -0.5, -0.5, -0.6, -0.6, -0.6, -0.6, -0.5, -0.4, -0.7, -0.4, -0.1, 0.1, 0.1 ] },
+  "cdf4ca65-b0cf-4cd5-aa44-559dd99702b2": { "audio": "audio/ex-cdf4ca65-b0cf-4cd5-aa44-559dd99702b2.mp3", "verb": 2, "from": 1.8, "pitch": [ -0.7, -0.8, -1.2, -1.4, -1.4, -1.3, -1.3, -1.3, -1.2, -1.0, -0.7 ] },
+  "d708b80d-63c8-475a-ac23-a266232caebf": { "audio": "audio/ex-d708b80d-63c8-475a-ac23-a266232caebf.mp3", "verb": 1, "from": 0.42, "pitch": [ -0.9, -1.2, -1.9, -2.3, -2.4, -2.6, -2.6, -2.7, -2.7, -2.6 ] },
+  "fb4d0ffa-f22d-4111-aaa4-0cbed31a201b": { "audio": "audio/ex-fb4d0ffa-f22d-4111-aaa4-0cbed31a201b.mp3", "verb": 1, "from": 0.46, "pitch": [ 2.6, 2.5, 2.4, 2.3, 2.3, 2.2, 2.1, 2.1, 2.2, 2.2, 2.1, 2.0, 1.9, 1.8, 1.6 ] }
+ }
+}

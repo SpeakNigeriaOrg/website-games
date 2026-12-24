@@ -1,0 +1,2481 @@
+{
+ "builtAt": "2026-12-22T23:30:16.668Z",
+ "buildId": "b267a74d1e",
+ "ssimTarget": 0.98,
+ "p5Floor": 0.92,
+ "opusKbps": 24,
+ "source": {
+  "files": 2179,
+  "bytes": 89967914,
+  "png": 58182259,
+  "mp3": 21315344
+ },
+ "output": {
+  "files": 3646,
+  "bytes": 59723937,
+  "webp": 3183626,
+  "avif": 1708023,
+  "avifCount": 147,
+  "opus": 5738669,
+  "mp3Fallback": 21315344,
+  "oneOfEach": 37559353
+ },
+ "audio": {
+  "clips": 1465,
+  "asOpus": 1251,
+  "keptMp3ByGuard": 214,
+  "mp3Pages": [
+   "learn"
+  ]
+ },
+ "pages": {
+  "(landing)": {
+   "files": 38,
+   "wireBytes": 1156207,
+   "wireBytesAvif": 889795,
+   "kinds": {
+    "image": {
+     "files": 29,
+     "bytes": 563440
+    },
+    "webp": {
+     "files": 1,
+     "bytes": 17146
+    },
+    "css": {
+     "files": 1,
+     "bytes": 734
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 0,
+   "dynamicTable": 0,
+   "words": "none",
+   "pack": null
+  },
+  "actor": {
+   "files": 1289,
+   "wireBytes": 7326293,
+   "wireBytesAvif": 7326293,
+   "kinds": {
+    "js": {
+     "files": 12,
+     "bytes": 174870
+    },
+    "json": {
+     "files": 1,
+     "bytes": 63404
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 5743
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/actor.ce05810c37.json",
+    "wire": 63404,
+    "media": 1266
+   }
+  },
+  "baby": {
+   "files": 1285,
+   "wireBytes": 7303855,
+   "wireBytesAvif": 7303855,
+   "kinds": {
+    "js": {
+     "files": 8,
+     "bytes": 162019
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55779
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 3644
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 8,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/baby.6f78be3c77.json",
+    "wire": 55779,
+    "media": 1266
+   }
+  },
+  "blocks": {
+   "files": 1284,
+   "wireBytes": 7239178,
+   "wireBytesAvif": 7239178,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 37067
+    },
+    "json": {
+     "files": 3,
+     "bytes": 110847
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 7836
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/blocks.6c26d77547.json",
+    "wire": 61514,
+    "media": 1266
+   }
+  },
+  "city": {
+   "files": 1314,
+   "wireBytes": 7687095,
+   "wireBytesAvif": 7465938,
+   "kinds": {
+    "js": {
+     "files": 8,
+     "bytes": 51164
+    },
+    "image": {
+     "files": 30,
+     "bytes": 484956
+    },
+    "json": {
+     "files": 1,
+     "bytes": 61511
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 2,
+     "bytes": 6115
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 8,
+   "dynamicTable": 101,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/city.d7ab58f1c0.json",
+    "wire": 61511,
+    "media": 1266
+   }
+  },
+  "colours": {
+   "files": 1713,
+   "wireBytes": 11112134,
+   "wireBytesAvif": 11112134,
+   "kinds": {
+    "js": {
+     "files": 7,
+     "bytes": 39788
+    },
+    "audio": {
+     "files": 1445,
+     "bytes": 7913066
+    },
+    "json": {
+     "files": 3,
+     "bytes": 62003
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 8035
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 7,
+   "dynamicTable": 1516,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/colours.58ddb748ed.json",
+    "wire": 60397,
+    "media": 1266
+   }
+  },
+  "cook": {
+   "files": 542,
+   "wireBytes": 4247951,
+   "wireBytesAvif": 4247951,
+   "kinds": {
+    "js": {
+     "files": 8,
+     "bytes": 163083
+    },
+    "json": {
+     "files": 2,
+     "bytes": 25979
+    },
+    "audio": {
+     "files": 327,
+     "bytes": 1515852
+    },
+    "webp": {
+     "files": 195,
+     "bytes": 1967034
+    },
+    "css": {
+     "files": 3,
+     "bytes": 3590
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 8,
+   "dynamicTable": 71,
+   "words": "pack",
+   "pack": {
+    "path": "content/packs/cook.7a59599a88.json",
+    "wire": 21208,
+    "media": 390
+   }
+  },
+  "doit": {
+   "files": 1284,
+   "wireBytes": 7253272,
+   "wireBytesAvif": 7223410,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 27874
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55781
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "image": {
+     "files": 2,
+     "bytes": 82628
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4594
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/doit.446f0ef8fa.json",
+    "wire": 55781,
+    "media": 1266
+   }
+  },
+  "drum": {
+   "files": 1290,
+   "wireBytes": 7391225,
+   "wireBytesAvif": 7273278,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 25526
+    },
+    "image": {
+     "files": 8,
+     "bytes": 222992
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55781
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4444
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 77,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/drum.dbc516513e.json",
+    "wire": 55781,
+    "media": 1266
+   }
+  },
+  "errand": {
+   "files": 1288,
+   "wireBytes": 7334852,
+   "wireBytesAvif": 7267657,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 28700
+    },
+    "image": {
+     "files": 6,
+     "bytes": 163360
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4567
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/errand.d1b49832d1.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "family": {
+   "files": 1284,
+   "wireBytes": 7178141,
+   "wireBytesAvif": 7178141,
+   "kinds": {
+    "js": {
+     "files": 7,
+     "bytes": 29902
+    },
+    "json": {
+     "files": 1,
+     "bytes": 62315
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 3584
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 7,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/family.edae27fa8e.json",
+    "wire": 62315,
+    "media": 1266
+   }
+  },
+  "fish": {
+   "files": 1287,
+   "wireBytes": 7433029,
+   "wireBytesAvif": 7350158,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 28687
+    },
+    "image": {
+     "files": 5,
+     "bytes": 261408
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55831
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4630
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/fish.4aff415c69.json",
+    "wire": 55831,
+    "media": 1266
+   }
+  },
+  "flyer": {
+   "files": 147,
+   "wireBytes": 1702277,
+   "wireBytesAvif": 1702277,
+   "kinds": {
+    "js": {
+     "files": 9,
+     "bytes": 164372
+    },
+    "json": {
+     "files": 2,
+     "bytes": 11324
+    },
+    "audio": {
+     "files": 63,
+     "bytes": 309731
+    },
+    "webp": {
+     "files": 63,
+     "bytes": 640708
+    },
+    "css": {
+     "files": 3,
+     "bytes": 3679
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 9,
+   "dynamicTable": 71,
+   "words": "pack",
+   "pack": {
+    "path": "content/packs/flyer.b0c93d7407.json",
+    "wire": 7410,
+    "media": 126
+   }
+  },
+  "forehead": {
+   "files": 1604,
+   "wireBytes": 10457660,
+   "wireBytesAvif": 10457660,
+   "kinds": {
+    "js": {
+     "files": 6,
+     "bytes": 39190
+    },
+    "json": {
+     "files": 2,
+     "bytes": 110135
+    },
+    "audio": {
+     "files": 1338,
+     "bytes": 7254671
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 9332
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 6,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/forehead.15e74f7f79.json",
+    "wire": 67979,
+    "media": 1266
+   }
+  },
+  "gangan": {
+   "files": 1286,
+   "wireBytes": 7190007,
+   "wireBytesAvif": 7190007,
+   "kinds": {
+    "js": {
+     "files": 8,
+     "bytes": 37371
+    },
+    "json": {
+     "files": 2,
+     "bytes": 66723
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 3567
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 8,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/gangan.6801197a0c.json",
+    "wire": 55783,
+    "media": 1266
+   }
+  },
+  "giant": {
+   "files": 1283,
+   "wireBytes": 7206679,
+   "wireBytesAvif": 7188381,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 27540
+    },
+    "image": {
+     "files": 1,
+     "bytes": 36390
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55781
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4582
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/giant.908b5cdef3.json",
+    "wire": 55781,
+    "media": 1266
+   }
+  },
+  "greetings": {
+   "files": 1286,
+   "wireBytes": 7198940,
+   "wireBytesAvif": 7198940,
+   "kinds": {
+    "js": {
+     "files": 7,
+     "bytes": 48628
+    },
+    "json": {
+     "files": 3,
+     "bytes": 57642
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 10155
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 7,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/greetings.0282d6a218.json",
+    "wire": 55786,
+    "media": 1266
+   }
+  },
+  "helper": {
+   "files": 1296,
+   "wireBytes": 7617756,
+   "wireBytesAvif": 7581336,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 24737
+    },
+    "webp": {
+     "files": 259,
+     "bytes": 2828142
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "image": {
+     "files": 3,
+     "bytes": 94020
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4362
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 82,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/helper.6b59edc439.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "home": {
+   "files": 1310,
+   "wireBytes": 7484208,
+   "wireBytesAvif": 7484208,
+   "kinds": {
+    "js": {
+     "files": 9,
+     "bytes": 164269
+    },
+    "audio": {
+     "files": 1041,
+     "bytes": 4215782
+    },
+    "json": {
+     "files": 2,
+     "bytes": 55921
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 3645
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 9,
+   "dynamicTable": 94,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/home.dc7dd34f99.json",
+    "wire": 55779,
+    "media": 1266
+   }
+  },
+  "house": {
+   "files": 1290,
+   "wireBytes": 7295431,
+   "wireBytesAvif": 7226341,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 24546
+    },
+    "image": {
+     "files": 8,
+     "bytes": 128346
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4397
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/house.63a4032c25.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "hungry": {
+   "files": 1285,
+   "wireBytes": 7204278,
+   "wireBytesAvif": 7187312,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26759
+    },
+    "image": {
+     "files": 3,
+     "bytes": 34978
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55780
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4344
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/hungry.997db95fa3.json",
+    "wire": 55780,
+    "media": 1266
+   }
+  },
+  "learn": {
+   "files": 21,
+   "wireBytes": 207673,
+   "wireBytesAvif": 207673,
+   "kinds": {
+    "js": {
+     "files": 1,
+     "bytes": 5288
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "webp": {
+     "files": 14,
+     "bytes": 156890
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 0,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/animals": {
+   "files": 55,
+   "wireBytes": 672991,
+   "wireBytesAvif": 672991,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 20,
+     "bytes": 212356
+    },
+    "audio": {
+     "files": 23,
+     "bytes": 329236
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/body-parts": {
+   "files": 52,
+   "wireBytes": 563356,
+   "wireBytesAvif": 563356,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 21,
+     "bytes": 181544
+    },
+    "audio": {
+     "files": 19,
+     "bytes": 250628
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/family": {
+   "files": 48,
+   "wireBytes": 575439,
+   "wireBytesAvif": 575439,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 12,
+     "bytes": 4711
+    },
+    "audio": {
+     "files": 17,
+     "bytes": 357412
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 8,
+     "bytes": 82760
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/first-words": {
+   "files": 46,
+   "wireBytes": 597023,
+   "wireBytesAvif": 597023,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 16,
+     "bytes": 170256
+    },
+    "audio": {
+     "files": 18,
+     "bytes": 295704
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/food": {
+   "files": 51,
+   "wireBytes": 573875,
+   "wireBytesAvif": 573875,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 19,
+     "bytes": 194854
+    },
+    "audio": {
+     "files": 20,
+     "bytes": 247792
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/kids": {
+   "files": 44,
+   "wireBytes": 447025,
+   "wireBytesAvif": 447025,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 22,
+     "bytes": 202306
+    },
+    "audio": {
+     "files": 10,
+     "bytes": 113912
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/months": {
+   "files": 40,
+   "wireBytes": 365921,
+   "wireBytesAvif": 365921,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 16,
+     "bytes": 123550
+    },
+    "audio": {
+     "files": 12,
+     "bytes": 111696
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/please": {
+   "files": 28,
+   "wireBytes": 350244,
+   "wireBytesAvif": 350244,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 7,
+     "bytes": 76120
+    },
+    "audio": {
+     "files": 9,
+     "bytes": 143268
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/sorry": {
+   "files": 25,
+   "wireBytes": 302947,
+   "wireBytesAvif": 302947,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 7,
+     "bytes": 75220
+    },
+    "audio": {
+     "files": 6,
+     "bytes": 97344
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/thank-you": {
+   "files": 28,
+   "wireBytes": 337341,
+   "wireBytesAvif": 337341,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 7,
+     "bytes": 80508
+    },
+    "audio": {
+     "files": 9,
+     "bytes": 125772
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "learn/yoruba/things-parents-say": {
+   "files": 71,
+   "wireBytes": 944873,
+   "wireBytesAvif": 944873,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26363
+    },
+    "svg": {
+     "files": 1,
+     "bytes": 1215
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 27,
+     "bytes": 241466
+    },
+    "audio": {
+     "files": 32,
+     "bytes": 571264
+    },
+    "css": {
+     "files": 1,
+     "bytes": 5009
+    },
+    "woff2": {
+     "files": 3,
+     "bytes": 34264
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 71,
+   "words": "as-played",
+   "pack": {
+    "path": "content/packs/learn.b0515281f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "magic": {
+   "files": 1310,
+   "wireBytes": 7644358,
+   "wireBytesAvif": 7440857,
+   "kinds": {
+    "js": {
+     "files": 7,
+     "bytes": 36383
+    },
+    "image": {
+     "files": 26,
+     "bytes": 459792
+    },
+    "json": {
+     "files": 1,
+     "bytes": 62317
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 3528
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 7,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/magic.088340492e.json",
+    "wire": 62317,
+    "media": 1266
+   }
+  },
+  "okada": {
+   "files": 105,
+   "wireBytes": 1360292,
+   "wireBytesAvif": 1360292,
+   "kinds": {
+    "js": {
+     "files": 10,
+     "bytes": 165142
+    },
+    "audio": {
+     "files": 62,
+     "bytes": 415128
+    },
+    "json": {
+     "files": 2,
+     "bytes": 4046
+    },
+    "webp": {
+     "files": 21,
+     "bytes": 199252
+    },
+    "css": {
+     "files": 3,
+     "bytes": 3560
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 10,
+   "dynamicTable": 112,
+   "words": "pack",
+   "pack": {
+    "path": "content/packs/okada.3a2337597b.json",
+    "wire": 2774,
+    "media": 42
+   }
+  },
+  "parrot": {
+   "files": 1285,
+   "wireBytes": 7235447,
+   "wireBytesAvif": 7201516,
+   "kinds": {
+    "js": {
+     "files": 6,
+     "bytes": 29628
+    },
+    "image": {
+     "files": 2,
+     "bytes": 62294
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55783
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4738
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 6,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/parrot.d0112bee56.json",
+    "wire": 55783,
+    "media": 1266
+   }
+  },
+  "path": {
+   "files": 1321,
+   "wireBytes": 7877390,
+   "wireBytesAvif": 7656233,
+   "kinds": {
+    "js": {
+     "files": 2,
+     "bytes": 4828
+    },
+    "image": {
+     "files": 30,
+     "bytes": 484956
+    },
+    "webp": {
+     "files": 260,
+     "bytes": 2691170
+    },
+    "json": {
+     "files": 2,
+     "bytes": 82708
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "css": {
+     "files": 2,
+     "bytes": 2546
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 1,
+   "dynamicTable": 42,
+   "words": "none",
+   "pack": null
+  },
+  "rally": {
+   "files": 1285,
+   "wireBytes": 7201617,
+   "wireBytesAvif": 7192178,
+   "kinds": {
+    "js": {
+     "files": 7,
+     "bytes": 38176
+    },
+    "json": {
+     "files": 1,
+     "bytes": 56950
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "image": {
+     "files": 1,
+     "bytes": 18170
+    },
+    "css": {
+     "files": 3,
+     "bytes": 5902
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 7,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/rally.20539d6b7c.json",
+    "wire": 56950,
+    "media": 1266
+   }
+  },
+  "river": {
+   "files": 791,
+   "wireBytes": 4146875,
+   "wireBytesAvif": 4110983,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 25141
+    },
+    "webp": {
+     "files": 107,
+     "bytes": 1148786
+    },
+    "image": {
+     "files": 3,
+     "bytes": 68012
+    },
+    "json": {
+     "files": 1,
+     "bytes": 40217
+    },
+    "audio": {
+     "files": 665,
+     "bytes": 2288044
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4088
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 87,
+   "words": "pack",
+   "pack": {
+    "path": "content/packs/river.c0947a7900.json",
+    "wire": 40217,
+    "media": 756
+   }
+  },
+  "say": {
+   "files": 1300,
+   "wireBytes": 7546844,
+   "wireBytesAvif": 7366378,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 24515
+    },
+    "image": {
+     "files": 18,
+     "bytes": 379534
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55778
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4447
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 89,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/say.c3a4ca8308.json",
+    "wire": 55778,
+    "media": 1266
+   }
+  },
+  "sort": {
+   "files": 1290,
+   "wireBytes": 7313018,
+   "wireBytesAvif": 7244403,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 28131
+    },
+    "image": {
+     "files": 8,
+     "bytes": 142354
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55781
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4364
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/sort.b9938bf4e6.json",
+    "wire": 55781,
+    "media": 1266
+   }
+  },
+  "stretchy": {
+   "files": 1284,
+   "wireBytes": 7176840,
+   "wireBytesAvif": 7176840,
+   "kinds": {
+    "js": {
+     "files": 7,
+     "bytes": 32631
+    },
+    "json": {
+     "files": 1,
+     "bytes": 56893
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4231
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 7,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/stretchy.44626e4705.json",
+    "wire": 56893,
+    "media": 1266
+   }
+  },
+  "studio": {
+   "files": 1285,
+   "wireBytes": 7201161,
+   "wireBytesAvif": 7201161,
+   "kinds": {
+    "js": {
+     "files": 8,
+     "bytes": 50655
+    },
+    "json": {
+     "files": 1,
+     "bytes": 63406
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4720
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 8,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/studio.dfdd7cce89.json",
+    "wire": 63406,
+    "media": 1266
+   }
+  },
+  "theatre": {
+   "files": 106,
+   "wireBytes": 3614887,
+   "wireBytesAvif": 3375049,
+   "kinds": {
+    "js": {
+     "files": 8,
+     "bytes": 30095
+    },
+    "image": {
+     "files": 28,
+     "bytes": 519556
+    },
+    "mp4": {
+     "files": 20,
+     "bytes": 2215076
+    },
+    "audio": {
+     "files": 29,
+     "bytes": 193926
+    },
+    "json": {
+     "files": 1,
+     "bytes": 1649
+    },
+    "webp": {
+     "files": 9,
+     "bytes": 77026
+    },
+    "css": {
+     "files": 4,
+     "bytes": 5056
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 8,
+   "dynamicTable": 71,
+   "words": "pack",
+   "pack": {
+    "path": "content/packs/theatre.6763083813.json",
+    "wire": 1649,
+    "media": 18
+   }
+  },
+  "together": {
+   "files": 1284,
+   "wireBytes": 7208582,
+   "wireBytesAvif": 7187403,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 27521
+    },
+    "image": {
+     "files": 2,
+     "bytes": 37982
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4865
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/together.e7b78e01f6.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "train": {
+   "files": 1282,
+   "wireBytes": 7173979,
+   "wireBytesAvif": 7173979,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 29636
+    },
+    "json": {
+     "files": 1,
+     "bytes": 56886
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4857
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/train.ad33c2cd4c.json",
+    "wire": 56886,
+    "media": 1266
+   }
+  },
+  "village": {
+   "files": 1423,
+   "wireBytes": 10843873,
+   "wireBytesAvif": 10269387,
+   "kinds": {
+    "js": {
+     "files": 33,
+     "bytes": 36241
+    },
+    "image": {
+     "files": 72,
+     "bytes": 1263826
+    },
+    "json": {
+     "files": 3,
+     "bytes": 83980
+    },
+    "audio": {
+     "files": 1038,
+     "bytes": 4198133
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "mp4": {
+     "files": 20,
+     "bytes": 2215076
+    },
+    "css": {
+     "files": 2,
+     "bytes": 1977
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 4,
+   "dynamicTable": 101,
+   "words": "none",
+   "pack": null
+  },
+  "visit": {
+   "files": 1283,
+   "wireBytes": 7189980,
+   "wireBytesAvif": 7177053,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26252
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "image": {
+     "files": 1,
+     "bytes": 20480
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4995
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/visit.a6a37519a9.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "where": {
+   "files": 1297,
+   "wireBytes": 7558084,
+   "wireBytesAvif": 7378091,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 28506
+    },
+    "image": {
+     "files": 15,
+     "bytes": 386512
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55783
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4891
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/where.30dfe2faa6.json",
+    "wire": 55783,
+    "media": 1266
+   }
+  },
+  "windows": {
+   "files": 1353,
+   "wireBytes": 9973141,
+   "wireBytesAvif": 9770947,
+   "kinds": {
+    "js": {
+     "files": 8,
+     "bytes": 29197
+    },
+    "image": {
+     "files": 27,
+     "bytes": 425944
+    },
+    "mp4": {
+     "files": 20,
+     "bytes": 2215076
+    },
+    "audio": {
+     "files": 1038,
+     "bytes": 4198133
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 4,
+     "bytes": 4754
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 8,
+   "dynamicTable": 71,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/windows.6c7a1c3280.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  },
+  "yard": {
+   "files": 1287,
+   "wireBytes": 7196508,
+   "wireBytesAvif": 7186572,
+   "kinds": {
+    "js": {
+     "files": 5,
+     "bytes": 26410
+    },
+    "image": {
+     "files": 5,
+     "bytes": 27648
+    },
+    "json": {
+     "files": 1,
+     "bytes": 55782
+    },
+    "audio": {
+     "files": 1018,
+     "bytes": 4038144
+    },
+    "webp": {
+     "files": 248,
+     "bytes": 2471846
+    },
+    "css": {
+     "files": 3,
+     "bytes": 4244
+    },
+    "woff2": {
+     "files": 6,
+     "bytes": 568872
+    }
+   },
+   "modulepreload": 5,
+   "dynamicTable": 75,
+   "words": "whole kit",
+   "pack": {
+    "path": "content/packs/yard.7b54fa04b5.json",
+    "wire": 55782,
+    "media": 1266
+   }
+  }
+ },
+ "packs": {
+  "actor": {
+   "words": 366,
+   "of": 366,
+   "fields": 20,
+   "raw": 440360,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "baby": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385819,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "blocks": {
+   "words": 366,
+   "of": 366,
+   "fields": 20,
+   "raw": 404466,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "city": {
+   "words": 366,
+   "of": 366,
+   "fields": 20,
+   "raw": 404464,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "colours": {
+   "words": 366,
+   "of": 366,
+   "fields": 19,
+   "raw": 398033,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "cook": {
+   "words": 195,
+   "of": 366,
+   "fields": 18,
+   "raw": 186136,
+   "chosenBy": "tools/light/packs.mjs"
+  },
+  "doit": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385819,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "drum": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385819,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "errand": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385821,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "family": {
+   "words": 366,
+   "of": 366,
+   "fields": 19,
+   "raw": 433927,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "fish": {
+   "words": 366,
+   "of": 366,
+   "fields": 19,
+   "raw": 394288,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "flyer": {
+   "words": 63,
+   "of": 366,
+   "fields": 19,
+   "raw": 59004,
+   "chosenBy": "tools/light/packs.mjs"
+  },
+  "forehead": {
+   "words": 366,
+   "of": 366,
+   "fields": 21,
+   "raw": 452574,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "gangan": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385821,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "giant": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385820,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "greetings": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385824,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "helper": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385821,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "home": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385819,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "house": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385820,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "hungry": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385821,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "learn": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385820,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "magic": {
+   "words": 366,
+   "of": 366,
+   "fields": 19,
+   "raw": 433926,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "okada": {
+   "words": 21,
+   "of": 366,
+   "fields": 18,
+   "raw": 17049,
+   "chosenBy": "tools/light/packs.mjs"
+  },
+  "parrot": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385821,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "rally": {
+   "words": 366,
+   "of": 366,
+   "fields": 20,
+   "raw": 400723,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "river": {
+   "words": 274,
+   "of": 366,
+   "fields": 18,
+   "raw": 298488,
+   "chosenBy": "tools/light/packs.mjs"
+  },
+  "say": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385818,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "sort": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385819,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "stretchy": {
+   "words": 366,
+   "of": 366,
+   "fields": 19,
+   "raw": 392257,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "studio": {
+   "words": 366,
+   "of": 366,
+   "fields": 20,
+   "raw": 440361,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "theatre": {
+   "words": 9,
+   "of": 366,
+   "fields": 18,
+   "raw": 7847,
+   "chosenBy": "tools/light/packs.mjs"
+  },
+  "together": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385823,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "train": {
+   "words": 366,
+   "of": 366,
+   "fields": 19,
+   "raw": 392254,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "visit": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385820,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "where": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385820,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "windows": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385822,
+   "chosenBy": "default: every word, fields trimmed"
+  },
+  "yard": {
+   "words": 366,
+   "of": 366,
+   "fields": 18,
+   "raw": 385819,
+   "chosenBy": "default: every word, fields trimmed"
+  }
+ },
+ "unresolved": [],
+ "orphans": [
+  "art/bg_pond.png",
+  "art/bg_road.png",
+  "art/net.png",
+  "art/rally_track_hills.png",
+  "art/rally_track_river.png",
+  "art/rally_track_savanna.png",
+  "art/rally_track_village.png",
+  "content/img/amohunmaworan_television.webp",
+  "content/img/asoromagbesi_radio.webp",
+  "content/img/dide_nle_get_up.webp",
+  "content/img/esi_answer.webp",
+  "content/img/eyin_egg.webp",
+  "content/img/fowo_with_hand.webp",
+  "content/img/ibi_place.webp",
+  "content/img/igbale_broom.webp",
+  "content/img/mi_my.webp",
+  "content/img/mo_against.webp",
+  "content/img/mo_know.webp",
+  "content/img/oni-_owner.webp",
+  "content/img/ranti_remember.webp",
+  "content/img/ro_soft.webp",
+  "content/img/to_enough.webp",
+  "content/img/to_urinate.webp",
+  "content/img/wo_wear.webp",
+  "learn/yoruba/family/okunrin_man.svg",
+  "numbers.js",
+  "path/curriculum.json",
+  "path/scenes.json"
+ ],
+ "noLadder": [],
+ "leftoversCheck": [
+  {
+   "in": "actor/actions.40106557e5.js",
+   "name": "rig.js",
+   "kind": "CHECK"
+  },
+  {
+   "in": "colours/app.8da452cd8a.js",
+   "name": "index.json",
+   "kind": "CHECK"
+  },
+  {
+   "in": "engine/engine.050d5cb8b9.js",
+   "name": "content.json",
+   "kind": "CHECK"
+  },
+  {
+   "in": "engine/engine.050d5cb8b9.js",
+   "name": "fit.js",
+   "kind": "CHECK"
+  },
+  {
+   "in": "engine/fits.d430559800.js",
+   "name": "fit.js",
+   "kind": "CHECK"
+  },
+  {
+   "in": "engine/vendor/three.2f5fcf44a4.js",
+   "name": "three.js",
+   "kind": "CHECK"
+  },
+  {
+   "in": "gangan/app.c629b79c0c.js",
+   "name": "voice.js",
+   "kind": "CHECK"
+  },
+  {
+   "in": "greetings/app.20cc4b6588.js",
+   "name": "index.json",
+   "kind": "CHECK"
+  }
+ ]
+}

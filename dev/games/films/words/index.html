@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word films</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="reel">
+  <div id="picture"><canvas id="a" role="img" aria-label="A short film about one word"></canvas><div id="sheet" aria-hidden="true"></div><button type="button" id="start" class="start-btn" aria-label="Play the films"></button></div>
+  <section id="panel">
+    <div id="caption" aria-live="polite"></div>
+    <div id="bar"><i id="fill"></i></div>
+    <nav id="keys">
+      <a id="home" href="../../index.html" aria-label="All the games"></a>
+      <button type="button" id="prev" aria-label="Film before"></button>
+      <button type="button" id="play" aria-label="Play"></button>
+      <button type="button" id="again" aria-label="Play this film again"></button>
+      <button type="button" id="next" aria-label="Next film"></button>
+      <button type="button" id="words" aria-pressed="true" aria-label="Captions">Aa</button>
+    </nav>
+    <label id="pick">Films <select id="pack"></select></label>
+    <div id="strip" role="list"></div>
+  </section>
+</main>
+<script src="paint/brush.js"></script><script src="paint/kit.js"></script><script src="paint/rig.js"></script><script src="paint/faces.js"></script>
+<script src="paint/props.js"></script><script src="paint/people.js"></script><script src="paint/dad.js"></script><script src="paint/boy.js"></script><script src="paint/dog.js"></script><script src="paint/things.js"></script>
+<script src="paint/places.js"></script><script src="paint/dogplaces.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

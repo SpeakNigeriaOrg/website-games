@@ -1,0 +1,887 @@
+{
+ "note": "Recording-needed stubs for the most-asked questions we cannot answer out loud. Data only: tools/pages/build.mjs writes no page for these. Forms are copied from plan/groundwork (search-demand.md section 10, serp-quality.md section 9); every one needs a speaker to confirm the written form before it is recorded. Generated: do not edit; edit missing-intents.json.",
+ "builtAt": "2026-12-22",
+ "totals": {
+  "intents": 20,
+  "forms": 39,
+  "clipsNeeded": 76
+ },
+ "intents": [
+  {
+   "intent": "Thank you, to an elder",
+   "slug": "thank-you",
+   "demandRank": 1,
+   "status": "RECORDING NEEDED: no page is generated",
+   "note": "The thank-you page is live with the friend form only. This is the form owed to any adult.",
+   "forms": [
+    {
+     "display": "ẹ ṣé",
+     "role": "thank you, to an elder or to several people",
+     "source": "search-demand.md row 1",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ẹ ṣé (natural take)",
+      "ẹ ṣé (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "kò tọ́pẹ́",
+     "role": "the usual reply to thanks",
+     "source": "serp-quality.md section 4",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "kò tọ́pẹ́ (natural take)",
+      "kò tọ́pẹ́ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ẹ ṣé (natural take)",
+    "ẹ ṣé (slow take, syllable by syllable)",
+    "kò tọ́pẹ́ (natural take)",
+    "kò tọ́pẹ́ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "I love you",
+   "slug": "i-love-you",
+   "demandRank": 3,
+   "status": "RECORDING NEEDED: no page is generated",
+   "note": "A recorded example sentence says this another way (see heardInsideRecordedSentences on the second form); the headline form needs a speaker's choice.",
+   "forms": [
+    {
+     "display": "mo nífẹ̀ẹ́ rẹ",
+     "role": "I love you",
+     "source": "search-demand.md row 3",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "mo nífẹ̀ẹ́ rẹ (natural take)",
+      "mo nífẹ̀ẹ́ rẹ (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "mo fẹ́ràn rẹ",
+     "role": "I love you (the wording of the recorded example)",
+     "source": "content/examples.json",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "83ede680-984d-420a-bdd0-aa2f17631ad2",
+       "display": "Mo fẹ́ràn rẹ.",
+       "gloss": "I love you."
+      }
+     ],
+     "clipsNeeded": [
+      "mo fẹ́ràn rẹ (natural take)",
+      "mo fẹ́ràn rẹ (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "ìfẹ́ mi",
+     "role": "my love",
+     "source": "search-demand.md row 7",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ìfẹ́ mi (natural take)",
+      "ìfẹ́ mi (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "mo nífẹ̀ẹ́ rẹ (natural take)",
+    "mo nífẹ̀ẹ́ rẹ (slow take, syllable by syllable)",
+    "mo fẹ́ràn rẹ (natural take)",
+    "mo fẹ́ràn rẹ (slow take, syllable by syllable)",
+    "ìfẹ́ mi (natural take)",
+    "ìfẹ́ mi (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "How are you",
+   "slug": "how-are-you",
+   "demandRank": 4,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "báwo ni?",
+     "role": "how are you",
+     "source": "search-demand.md row 4",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "báwo ni? (natural take)",
+      "báwo ni? (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "ṣé dáadáa ni?",
+     "role": "are you well",
+     "source": "search-demand.md row 4",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ṣé dáadáa ni? (natural take)",
+      "ṣé dáadáa ni? (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "mo wà dáadáa",
+     "role": "the reply: I am fine",
+     "source": "content/examples.json",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "2f0e13b9-044d-403b-9210-4ec1f716d297",
+       "display": "Mo wà dáadáa.",
+       "gloss": "I am fine."
+      }
+     ],
+     "clipsNeeded": [
+      "mo wà dáadáa (natural take)",
+      "mo wà dáadáa (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "báwo ni? (natural take)",
+    "báwo ni? (slow take, syllable by syllable)",
+    "ṣé dáadáa ni? (natural take)",
+    "ṣé dáadáa ni? (slow take, syllable by syllable)",
+    "mo wà dáadáa (natural take)",
+    "mo wà dáadáa (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Hello",
+   "slug": "hello",
+   "demandRank": 5,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ẹ ǹlẹ́",
+     "role": "hello, to an elder or several people",
+     "source": "search-demand.md row 5",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ẹ ǹlẹ́ (natural take)",
+      "ẹ ǹlẹ́ (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "ǹlẹ́",
+     "role": "hello, to a friend",
+     "source": "search-demand.md row 5",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "in the database, unrecorded",
+     "clipsNeeded": [
+      "ǹlẹ́ (natural take)",
+      "ǹlẹ́ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ẹ ǹlẹ́ (natural take)",
+    "ẹ ǹlẹ́ (slow take, syllable by syllable)",
+    "ǹlẹ́ (natural take)",
+    "ǹlẹ́ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Good morning",
+   "slug": "good-morning",
+   "demandRank": 6,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ẹ káàárọ̀",
+     "role": "good morning, to an elder or several people",
+     "source": "search-demand.md row 6",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ẹ káàárọ̀ (natural take)",
+      "ẹ káàárọ̀ (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "káàárọ̀",
+     "role": "good morning, to a friend",
+     "source": "serp-quality.md section 9",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "káàárọ̀ (natural take)",
+      "káàárọ̀ (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "kú",
+     "role": "the greeting piece",
+     "source": "serp-quality.md section 5",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "in the database, recorded, not in the kit",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "fe915f5d-2493-4163-b577-9229cbc386b5",
+       "display": "Ọmọ náà fẹ́ràn láti máa sunkún",
+       "gloss": "the child loves crying"
+      },
+      {
+       "id": "08a5ef78-5697-427f-81e5-927827f99a53",
+       "display": "Má sunkún, ohun gbogbo máa dára.",
+       "gloss": "Don’t cry, everything will be fine."
+      },
+      {
+       "id": "32a898a6-89cc-40ab-b038-a9b8c208dda2",
+       "display": "Jọ̀ọ́,kó ìgbẹ́ ọmọ náà kúrò.",
+       "gloss": "Please, pack the child’s faeces."
+      }
+     ],
+     "clipsNeeded": [
+      "kú (natural take)",
+      "kú (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "àárọ̀",
+     "role": "morning",
+     "source": "serp-quality.md section 5",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "in the database, unrecorded",
+     "clipsNeeded": [
+      "àárọ̀ (natural take)",
+      "àárọ̀ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ẹ káàárọ̀ (natural take)",
+    "ẹ káàárọ̀ (slow take, syllable by syllable)",
+    "káàárọ̀ (natural take)",
+    "káàárọ̀ (slow take, syllable by syllable)",
+    "kú (natural take)",
+    "kú (slow take, syllable by syllable)",
+    "àárọ̀ (natural take)",
+    "àárọ̀ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Please, to a friend or a child",
+   "slug": "please",
+   "demandRank": 8,
+   "status": "RECORDING NEEDED: no page is generated",
+   "note": "The please page is live with the form that carries ẹ. The bare word is heard inside three recorded sentences but has no take of its own.",
+   "forms": [
+    {
+     "display": "jọ̀wọ́",
+     "role": "please",
+     "source": "content/parts.json; search-demand.md row 8",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "in the database, unrecorded",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "b739ecf5-724b-4421-9fa5-259424742724",
+       "display": "Jọ̀wọ́, ṣe é pẹ̀lẹ́.",
+       "gloss": "Please, do it gently."
+      },
+      {
+       "id": "52f75069-aadf-47a5-a27a-af485c4ebd35",
+       "display": "Jọ̀wọ́, wò mí.",
+       "gloss": "Please, look at me."
+      },
+      {
+       "id": "a4bcd53e-247e-48e2-88c5-8824ca105f24",
+       "display": "Oúnjẹ náà gbóná; jọ̀wọ́, dúró díẹ̀ kí ó fi tutù.",
+       "gloss": "The food is hot; please wait a little for it to cool down."
+      }
+     ],
+     "clipsNeeded": [
+      "jọ̀wọ́ (natural take)",
+      "jọ̀wọ́ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "jọ̀wọ́ (natural take)",
+    "jọ̀wọ́ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Wife",
+   "slug": "family",
+   "demandRank": 10,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ìyàwó",
+     "role": "wife",
+     "source": "search-demand.md row 10",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "68995b7e-aff0-402d-be57-f2135921c963",
+       "display": "Ìyàwó náà fẹ́ràn ọkọ rẹ̀.",
+       "gloss": "The wife loves her husband."
+      }
+     ],
+     "clipsNeeded": [
+      "ìyàwó (natural take)",
+      "ìyàwó (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "aya",
+     "role": "wife",
+     "source": "search-demand.md row 10",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "aya (natural take)",
+      "aya (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ìyàwó (natural take)",
+    "ìyàwó (slow take, syllable by syllable)",
+    "aya (natural take)",
+    "aya (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Numbers 1 to 10",
+   "slug": "numbers",
+   "demandRank": 11,
+   "status": "RECORDING NEEDED: no page is generated",
+   "note": "The kit holds one (counting form) and twenty. Which forms to record (counting or naming) is an open decision, so the other nine are not listed as written forms here.",
+   "forms": [
+    {
+     "display": "oókan",
+     "role": "one, when counting",
+     "source": "kit",
+     "status": "held in the kit",
+     "inKit": true,
+     "dictionaryEntry": "in the kit",
+     "clipsNeeded": []
+    },
+    {
+     "display": "ẹẹ́wàá",
+     "role": "ten, when counting",
+     "source": "search-demand.md row 11",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ẹẹ́wàá (natural take)",
+      "ẹẹ́wàá (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ẹẹ́wàá (natural take)",
+    "ẹẹ́wàá (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Sorry: don't be angry",
+   "slug": "sorry",
+   "demandRank": 12,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "má bínú",
+     "role": "sorry, don't be angry",
+     "source": "search-demand.md row 12",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "má bínú (natural take)",
+      "má bínú (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "má bínú (natural take)",
+    "má bínú (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "No",
+   "slug": "yes-and-no",
+   "demandRank": 14,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "rárá",
+     "role": "no",
+     "source": "search-demand.md row 14",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "rárá (natural take)",
+      "rárá (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "rárá (natural take)",
+    "rárá (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Yes",
+   "slug": "yes-and-no",
+   "demandRank": 15,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "bẹ́ẹ̀ni",
+     "role": "yes",
+     "source": "search-demand.md row 15",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "bẹ́ẹ̀ni (natural take)",
+      "bẹ́ẹ̀ni (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "bẹ́ẹ̀ni (natural take)",
+    "bẹ́ẹ̀ni (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Good afternoon",
+   "slug": "good-afternoon",
+   "demandRank": 16,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ẹ káàsán",
+     "role": "good afternoon, to an elder or several people",
+     "source": "search-demand.md row 16",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ẹ káàsán (natural take)",
+      "ẹ káàsán (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "ọ̀sán",
+     "role": "afternoon",
+     "source": "serp-quality.md section 9",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "in the database, unrecorded",
+     "clipsNeeded": [
+      "ọ̀sán (natural take)",
+      "ọ̀sán (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ẹ káàsán (natural take)",
+    "ẹ káàsán (slow take, syllable by syllable)",
+    "ọ̀sán (natural take)",
+    "ọ̀sán (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Good evening",
+   "slug": "good-evening",
+   "demandRank": 17,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ẹ káalẹ́",
+     "role": "good evening, to an elder or several people",
+     "source": "search-demand.md row 17",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ẹ káalẹ́ (natural take)",
+      "ẹ káalẹ́ (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "alẹ́",
+     "role": "night, evening",
+     "source": "serp-quality.md section 9",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "in the database, unrecorded",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "a8d2c7a3-b09f-4962-915f-090c0186e49e",
+       "display": "Ajá náà máa ń gbó ní alẹ́.",
+       "gloss": "The dog is always barking at night."
+      },
+      {
+       "id": "e5e8300a-010d-45bf-9a84-bddf8129fb24",
+       "display": "Bàbá dé ilé ní alẹ́.",
+       "gloss": "Father arrived home at night."
+      }
+     ],
+     "clipsNeeded": [
+      "alẹ́ (natural take)",
+      "alẹ́ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ẹ káalẹ́ (natural take)",
+    "ẹ káalẹ́ (slow take, syllable by syllable)",
+    "alẹ́ (natural take)",
+    "alẹ́ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Welcome",
+   "slug": "welcome",
+   "demandRank": 25,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ẹ káàbọ̀",
+     "role": "welcome, to an elder or several people",
+     "source": "search-demand.md row 25",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ẹ káàbọ̀ (natural take)",
+      "ẹ káàbọ̀ (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "káàbọ̀",
+     "role": "welcome, to a friend",
+     "source": "search-demand.md row 25",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "káàbọ̀ (natural take)",
+      "káàbọ̀ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ẹ káàbọ̀ (natural take)",
+    "ẹ káàbọ̀ (slow take, syllable by syllable)",
+    "káàbọ̀ (natural take)",
+    "káàbọ̀ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Goodbye",
+   "slug": "goodbye",
+   "demandRank": 26,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ó dàbọ̀",
+     "role": "goodbye",
+     "source": "search-demand.md row 26",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ó dàbọ̀ (natural take)",
+      "ó dàbọ̀ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ó dàbọ̀ (natural take)",
+    "ó dàbọ̀ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Good night",
+   "slug": "good-night",
+   "demandRank": 27,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ó dàárọ̀",
+     "role": "good night",
+     "source": "search-demand.md row 27",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ó dàárọ̀ (natural take)",
+      "ó dàárọ̀ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ó dàárọ̀ (natural take)",
+    "ó dàárọ̀ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Friend",
+   "slug": "family",
+   "demandRank": 28,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ọ̀rẹ́",
+     "role": "friend",
+     "source": "search-demand.md row 28",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "bbab8a7d-98b2-4f69-96e6-e30644e6678e",
+       "display": "Àwọn ọ̀rẹ́ Fẹ́mi ń sọ̀rọ̀ kẹ́lẹ́kẹ́lẹ́ kí ẹlòmíràn má ba lè gbọ́ wọn.",
+       "gloss": "Femi's friends were talking quietly so that others will not hear them."
+      },
+      {
+       "id": "bb0d55f9-0274-45a1-a52d-d551a72f5a55",
+       "display": "Ọmọ náà ń sọ̀rọ̀ kẹ́lẹ́ sí ọ̀rẹ́ rẹ̀",
+       "gloss": "The child is speaking softly to their friend."
+      },
+      {
+       "id": "0b4ad213-f5f6-46f5-a305-18c7e42e318f",
+       "display": "Bàbá rán lẹ́tà sí ọ̀rẹ́ rẹ̀.",
+       "gloss": "Father sent a letter to his friend."
+      }
+     ],
+     "clipsNeeded": [
+      "ọ̀rẹ́ (natural take)",
+      "ọ̀rẹ́ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ọ̀rẹ́ (natural take)",
+    "ọ̀rẹ́ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "What is your name",
+   "slug": "my-name-is",
+   "demandRank": 31,
+   "status": "RECORDING NEEDED: no page is generated",
+   "note": "A recorded example sentence uses the answer frame with a speaker's own name; a page needs the frame recorded on its own.",
+   "forms": [
+    {
+     "display": "kí ni orúkọ rẹ?",
+     "role": "what is your name",
+     "source": "search-demand.md row 31",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "kí ni orúkọ rẹ? (natural take)",
+      "kí ni orúkọ rẹ? (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "orúkọ mi ni",
+     "role": "my name is ...",
+     "source": "search-demand.md row 31",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "9f8f124b-1907-4fcb-8c80-623911503bd4",
+       "display": "Orúkọ mi ni Fẹ́mi.",
+       "gloss": "My name is Femi"
+      }
+     ],
+     "clipsNeeded": [
+      "orúkọ mi ni (natural take)",
+      "orúkọ mi ni (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "orúkọ",
+     "role": "name",
+     "source": "search-demand.md row 31",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "in the database, recorded, not in the kit",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "9f8f124b-1907-4fcb-8c80-623911503bd4",
+       "display": "Orúkọ mi ni Fẹ́mi.",
+       "gloss": "My name is Femi"
+      },
+      {
+       "id": "143f5b4c-6d32-4d2d-a35a-5ad00a6e86c3",
+       "display": "Mo kọ orúkọ mi sí àtẹ́lẹwọ́ mi.",
+       "gloss": "I wrote my name on my palm."
+      },
+      {
+       "id": "ed5c97b7-75c4-4959-af85-fd34e314a722",
+       "display": "Sọ orúkọ rẹ fún mi.",
+       "gloss": "Tell me your name."
+      }
+     ],
+     "clipsNeeded": [
+      "orúkọ (natural take)",
+      "orúkọ (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "kí ni orúkọ rẹ? (natural take)",
+    "kí ni orúkọ rẹ? (slow take, syllable by syllable)",
+    "orúkọ mi ni (natural take)",
+    "orúkọ mi ni (slow take, syllable by syllable)",
+    "orúkọ (natural take)",
+    "orúkọ (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Happy birthday",
+   "slug": "happy-birthday",
+   "demandRank": 32,
+   "status": "RECORDING NEEDED: no page is generated",
+   "forms": [
+    {
+     "display": "ẹ kú ọjọ́ ìbí",
+     "role": "happy birthday, to an elder or several people",
+     "source": "search-demand.md row 32",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "ẹ kú ọjọ́ ìbí (natural take)",
+      "ẹ kú ọjọ́ ìbí (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "ìbí",
+     "role": "birth",
+     "source": "serp-quality.md section 5",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "58abe23a-1518-4c36-b468-2bcef01b580c",
+       "display": "Mo rántí ọjọ́ ìbí mi.",
+       "gloss": "I remember my birthday."
+      }
+     ],
+     "clipsNeeded": [
+      "ìbí (natural take)",
+      "ìbí (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "ẹ kú ọjọ́ ìbí (natural take)",
+    "ẹ kú ọjọ́ ìbí (slow take, syllable by syllable)",
+    "ìbí (natural take)",
+    "ìbí (slow take, syllable by syllable)"
+   ]
+  },
+  {
+   "intent": "Colours",
+   "slug": "colours",
+   "demandRank": null,
+   "status": "RECORDING NEEDED: no page is generated",
+   "note": "Not in the top 40 table; the kit holds no colour. The inventory beyond these three needs a decision.",
+   "forms": [
+    {
+     "display": "pupa",
+     "role": "red",
+     "source": "serp-quality.md section 5",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "clipsNeeded": [
+      "pupa (natural take)",
+      "pupa (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "dúdú",
+     "role": "black, dark",
+     "source": "serp-quality.md section 5",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "55280e75-09ec-4aea-b979-73e4a166c678",
+       "display": "Kẹ́tẹ́kẹ́tẹ́ abìlà ní àwọ̀ dúdú àti funfun.",
+       "gloss": "A zebra has black and white colours."
+      }
+     ],
+     "clipsNeeded": [
+      "dúdú (natural take)",
+      "dúdú (slow take, syllable by syllable)"
+     ]
+    },
+    {
+     "display": "funfun",
+     "role": "white",
+     "source": "serp-quality.md section 5",
+     "status": "recording needed",
+     "inKit": false,
+     "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "55280e75-09ec-4aea-b979-73e4a166c678",
+       "display": "Kẹ́tẹ́kẹ́tẹ́ abìlà ní àwọ̀ dúdú àti funfun.",
+       "gloss": "A zebra has black and white colours."
+      }
+     ],
+     "clipsNeeded": [
+      "funfun (natural take)",
+      "funfun (slow take, syllable by syllable)"
+     ]
+    }
+   ],
+   "clipsNeeded": [
+    "pupa (natural take)",
+    "pupa (slow take, syllable by syllable)",
+    "dúdú (natural take)",
+    "dúdú (slow take, syllable by syllable)",
+    "funfun (natural take)",
+    "funfun (slow take, syllable by syllable)"
+   ]
+  }
+ ]
+}

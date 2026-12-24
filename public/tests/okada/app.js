@@ -1,0 +1,60 @@
+// Okada Dash: a motorbike taxi. A passenger climbs on and says a whole sentence with one word in it that names a shop
+// ("Ọṣẹ ni mo lọ rà": it is soap I am going to buy). The shops come one at a time, on either side, each under a big
+// picture. The child weaves through the traffic holding that word in mind, and pulls into the lane beside the right one.
+//   Right     the passenger gets down, the word is said alone, and the next one climbs on.
+//   Not right the shop says its own word, the passenger shakes their head and says the sentence again; the ride goes on.
+//   Missed    the shop comes round again two shops later. Staying in the middle never answers anything.
+// Bumping into things only costs speed; at the second bump the passenger says "Ẹ rora sáré l'ójú ọ̀nà", go gently.
+// The world's speed is its own: clean rides make it faster, and no recording ever changes it.
+import { setPace, loadContent, path, createShell, audio, sfx, memory, progressStrip, finale, shuffle, pick, sleep } from '../engine/engine.js';
+import { createStreet, LANE } from './street.js';
+import { wind } from '../flyer/sound.js';
+import { fit } from './fit.js';
+import { media } from '../engine/media.js';
+setPace(1);
+const canvas = document.getElementById('c'); let R; try { R = createStreet(canvas); } catch (e) { console.warn('no 3D here', e); location.replace('../'); throw e; }
+const S = R.S, FARES = (['localhost', '127.0.0.1'].includes(location.hostname) && +new URLSearchParams(location.search).get('fares')) || path.pickLevel([4, 6, 7]), GAP = 3.0, imgs = new Map(), image = (w) => { if (!imgs.has(w.id)) { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = w.image; imgs.set(w.id, i); } return imgs.get(w.id); };
+let words = [], says = {}, gently = [], fare = null, phase = 'idle', run = [], nextShop = 0, nextCar = 0, strip, bumps = 0, streak = 0, done = 0, finish = null, talkId = 0, log = [], who = 'gran', rest = 0;
+const clip = (x) => media(`audio/${x.src}.mp3`);
+async function say(times = 1) { const id = ++talkId; for (let i = 0; i < times && id === talkId; i++) { S.talk = 1; await audio.play(clip(fare.line)); if (id !== talkId) return; S.talk = 0; if (i < times - 1) await sleep(500); } }
+const hush = () => { talkId++; S.talk = 0; audio.stop(); };
+/** Which shops pass, in order: a few others first, then the one asked for; never the same twice running. */
+function plan() { const n = done === 0 ? 1 : 1 + Math.floor(Math.random() * (path.level === 1 ? 2 : 3)), others = shuffle(words.filter((w) => w !== fare.w)); run = [...others.slice(0, n), fare.w, ...others.slice(n, n + 2), fare.w]; }
+async function ride(w, line, person) {
+  fare = { w, line, miss: 0, passed: 0 }; who = person; if (S.rider !== person) R.getOn(person); audio.preload([clip(line), w.audio]); plan(); sfx.pop(); await sleep(500); S.parked = false; phase = 'ride'; shell.unlock(); nextShop = S.s + S.want * 3.6; nextCar = S.s + S.want * 1.6; bumps = 0; const end = new Promise((r) => (finish = r)); say(2); return end;
+}
+/** The road ahead is filled as it comes: shops at even gaps, traffic between them, never in the lane a shop needs. */
+function ahead() {
+  if (phase !== 'ride') return; const far = S.s + 120;
+  if (nextShop < far && R.shops.some((h) => !h.on)) { if (!run.length) plan(); const w = run.shift(), side = Math.random() < 0.5 ? -1 : 1; if (R.shop(w, image(w), nextShop, side)) { for (const c of R.cars) if (c.on && c.lane === side && Math.abs(c.s + c.v * (nextShop - S.s) / S.want - nextShop) < 16) { c.on = false; c.m.visible = false; } nextShop += S.want * GAP; } }
+  if (nextCar < far) { const near = R.shops.filter((h) => h.on), lanes = [-1, 0, 1].filter((l) => !near.some((h) => h.side === l && Math.abs(h.s - nextCar) < 26)), kind = pick(['danfo', 'car', 'keke', 'car', 'danfo', 'goat']); if (lanes.length && !(kind === 'goat' && near.some((h) => Math.abs(h.s - nextCar) < 26))) { const v = kind === 'goat' ? 0 : 3 + Math.random() * 3; R.traffic(kind, pick(lanes), nextCar, v); } nextCar += S.want * (path.level === 1 ? 1.7 : 1.15) * (0.8 + Math.random() * 0.5); }
+}
+function watch() {
+  if (phase !== 'ride') return;
+  for (const h of R.shops) if (h.on && !h.state && h.s - S.s < 2.2) { if (S.lane === h.side && Math.abs(S.x - h.side * LANE) < 1.2) stopAt(h); else if (h.s < S.s - 1) { h.state = 'passed'; if (h.w === fare.w) { fare.passed++; hush(); say(1); if (fare.passed >= 2) h.pop = 1; } } }
+}
+async function stopAt(h) {
+  const yes = h.w === fare.w; phase = 'stop'; hush(); shell.lock(); S.parked = true; h.state = yes ? 'yes' : 'no'; h.pop = 1; navigator.vibrate?.(12);
+  if (yes) {
+    const clean = fare.miss === 0 && fare.passed === 0; S.joy = 1; sfx.cheer(); R.sparkle(h.side * 5, 3, h.s, 34); R.getOff(h); await sleep(430); await audio.play(h.w.audio); await sleep(260); memory.seen(h.w.id, clean); log.push(h.w.display + (clean ? '' : '*')); if (clean) strip.add(`<img src="${h.w.image}" alt="">`); streak = clean ? streak + 1 : 0; S.want = Math.min(29, Math.max(20, S.want + (clean ? 1.5 : -1))); done++; phase = 'between'; finish(); return;
+  }
+  fare.miss++; S.no = 1; sfx.soft(); await sleep(320); await audio.play(h.w.audio); await sleep(220); S.parked = false; phase = 'ride'; shell.unlock(); nextCar = Math.max(nextCar, S.s + S.want * 1.6); say(1);
+}
+R.onHit = (c) => { sfx.bump(); navigator.vibrate?.(30); bumps++; streak = 0; if (c.kind !== 'goat' && Math.random() < 0.6) sfx.honk?.(); if (bumps === 2 && gently.length && phase === 'ride') { hush(); const id = ++talkId; S.talk = 1; audio.play(clip(pick(gently))).then(() => { if (id === talkId) { S.talk = 0; setTimeout(() => { if (id === talkId && phase === 'ride') say(1); }, 500); } }); } };
+async function round() {
+  shell.progressEl.replaceChildren(); R.clearShops(); R.clearCars(); Object.assign(S, { parked: true, lane: 0, want: 20, v: 0 }); done = 0; streak = 0; log = []; const order = path.choose(words, words.length, memory.order(words)).slice(0, FARES), cast = shuffle(['gran', 'gramps', 'tot']); strip = progressStrip(shell, order.length, '🛵');
+  let i = 0; for (const w of order) { const lines = says[w.display.normalize('NFC')], L = pick(lines), person = L.voice === 'm' ? 'gramps' : i % 2 ? 'tot' : 'gran'; if (i === 0) { const p = R.people[person]; for (const q of Object.values(R.people)) q.g.visible = false; p.g.visible = true; p.g.position.set(4.6, 0, -S.s); } else { const h = R.shops.find((q) => q.state === 'yes'); if (person !== who && h) R.waitAt(person, h); else R.people[person].g.visible = true; await sleep(300); for (const q of R.shops) if (q.on && q.s > S.s + 6) { q.on = false; q.g.visible = q.sign.visible = q.pad.visible = false; } R.clearCars(); } await ride(w, L, person); i++; await sleep(250); }
+  phase = 'done'; S.rider = null; S.parked = false; S.want = 30; S.joy = 1; sfx.win(); await sleep(1100); finale(`<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:330px">${order.map((w) => `<img src="${w.image}" alt="" style="width:74px;height:74px;object-fit:contain;border-radius:16px;background:#fff6de">`).join('')}</div>`, round);
+}
+// ---------------------------------------------------------------- steering: touch a side of the road, slide, or use the arrows
+let down = null; const to = (l) => { l = Math.max(-1, Math.min(1, l)); if (l !== S.lane && phase !== 'stop') { S.lane = l; sfx.tap(); } };
+canvas.addEventListener('pointerdown', (e) => { shell.touched(); down = { x: e.clientX, lane: S.lane, moved: false }; const u = e.clientX / innerWidth; to(u < 0.36 ? S.lane - 1 : u > 0.64 ? S.lane + 1 : 0); down.lane = S.lane; });
+canvas.addEventListener('pointermove', (e) => { if (!down) return; const d = Math.round((e.clientX - down.x) / Math.max(54, innerWidth * 0.17)); if (d) { to(down.lane + d); down = { x: e.clientX, lane: S.lane }; } }); for (const up of ['pointerup', 'pointercancel']) canvas.addEventListener(up, () => { down = null; });
+addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && !document.querySelector('.start-overlay, .finale')) { e.preventDefault(); to(S.lane + d); } });
+const shell = createShell({
+  onStart: async () => { const [content, a] = await Promise.all([loadContent({ voices: 'any' }), fetch('sentences.json').then((r) => r.json())]); for (const x of a.sentences) if (x.ok !== false) (x.word === 'slow' ? gently : (says[x.word] ??= [])).push(x); words = content.words.filter((w) => fit.canUse(w) && says[w.display.normalize('NFC')]); words = words.filter((w, i) => words.findIndex((q) => q.display === w.display) === i); words.forEach(image); round(); },
+  replay: async () => { if (phase === 'ride') await say(1); }, answerable: true, onIdle: () => { if (phase === 'ride' && !S.talk) say(1); shell.armIdle(8000); },
+});
+shell.lock(); addEventListener('resize', R.resize); let last = performance.now(), frames = 0;
+requestAnimationFrame(function frame(t) { const dt = Math.min(0.05, Math.max(0.001, (t - last) / 1000)); last = t; ahead(); R.draw(dt); watch(); wind(phase === 'idle' || phase === 'done' ? 0 : S.v); frames++; requestAnimationFrame(frame); });
+window.__game = { S, get phase() { return phase; }, get fare() { return fare; }, get shops() { return R.shops; }, get cars() { return R.cars; }, get done() { return done; }, get fares() { return FARES; }, get bumps() { return bumps; }, get log() { return log; }, get frames() { return frames; }, get words() { return words.length; }, screenOf: R.screenOf, get info() { return R.info; } };

@@ -10,7 +10,7 @@
 // Listening test: the carriages look identical, so which one goes where is only in the audio.
 // From the learning path: the step's words, shortest first; level 1 is only Missing Carriage (4 turns), level 2 is
 // 2 Missing Carriage turns then the teaching turn and 2 to put in order, level 3 the full plan.
-import { loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, centre } from '../engine/engine.js';
+import { loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, realTime, el, centre } from '../engine/engine.js';
 import { fit, TWO, THREE, toneless, cleanSyl } from './fit.js';
 
 const READING = new URLSearchParams(location.search).has('read');
@@ -44,7 +44,7 @@ function horn(freqs, dur, vol = 0.09, slide = 1) {
     o.frequency.setValueAtTime(fr, t); if (slide !== 1) o.frequency.linearRampToValueAtTime(fr * slide, t + dur);
     o.connect(f); o.start(t); o.stop(t + dur + 0.02);
   }
-  return sleep(dur * 1000);
+  return realTime(dur * 1000);
 }
 const toot = (dur = 0.45) => horn([330, 415], Math.min(0.6, Math.max(0.3, dur)), 0.11);
 const whistle = async () => { await horn([880, 1109], 0.28, 0.06); await sleep(60); await horn([880, 1109], 0.5, 0.06, 0.97); };
@@ -138,6 +138,7 @@ function place() {
   Object.assign(trainEl.style, { left: L.trainX + 'px', top: (L.trackY - L.engH) + 'px' });
   if (!turn) return;
   const cloud = turn.cloud;
+  cloud.classList.toggle('beside', L.side); // its little bubbles lead to the engine, wherever the engine is
   if (L.side) Object.assign(cloud.style, { left: -(L.cloudW + 0.15 * L.U) + 'px', top: (L.engH - L.cloudH) * 0.35 + 'px' });
   else Object.assign(cloud.style, { left: (L.engW * 0.42 - L.cloudW / 2) + 'px', top: -(L.cloudH + 0.12 * L.U) + 'px' });
   turn.ghosts.forEach((g, i) => { g.style.left = slotX(i) + 'px'; });
@@ -242,7 +243,7 @@ async function rollIn() {
   turn.loose.forEach((c) => { c.el.style.opacity = 0; });
   trainEl.classList.add('rolling');
   chug(6, 230);
-  await animate(trainEl, [{ transform: `translateX(${L.W - L.trainX + 40}px)` }, { transform: 'translateX(0)' }], { duration: 1400, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'none' });
+  await animate(trainEl, [{ transform: `translateX(${L.W - L.trainX + 40}px)` }, { transform: 'translateX(0)' }], { duration: 1000, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'none' });
   trainEl.classList.remove('rolling');
   for (const c of turn.loose) {
     c.el.style.opacity = '';
@@ -259,8 +260,8 @@ async function speak(c) {
 }
 
 /** The train plays what is coupled, in order; an empty slot toots. */
-async function playTrain() {
-  for (let i = 0; i < turn.slots.length; i++) {
+async function playTrain(live = () => true) {
+  for (let i = 0; i < turn.slots.length && live(); i++) {
     const c = turn.slots[i];
     if (c) await speak(c);
     else {
@@ -279,14 +280,15 @@ async function sayWord() {
   turn.cloud.classList.remove('pulse');
 }
 
-async function promptTurn() {
-  await whistle();
+async function promptTurn(live = () => true) {
+  whistle(); // it whistles as it speaks: a sound to open on, not one to wait for
   puffs(3);
-  await sleep(150);
+  await sleep(500);
   await sayWord();
+  if (!live()) return;
   await sleep(450);
-  if (turn.level === 'missing') { await playTrain(); await sleep(450); }
-  for (const c of turn.loose) { await speak(c); await sleep(280); }
+  if (turn.level === 'missing') { await playTrain(live); await sleep(450); }
+  for (const c of [...turn.loose]) { if (!live()) return; await speak(c); await sleep(280); }
 }
 
 function puffs(n = 4) {
@@ -301,20 +303,29 @@ function puffs(n = 4) {
 const nextSlot = () => turn.level === 'missing' ? (turn.slots[turn.gap] ? -1 : turn.gap) : turn.slots.findIndex((s) => !s);
 const correctCar = () => { const s = nextSlot(); return turn.loose.find((c) => c.idx === s); };
 
+/** The word, whatever the train itself says, and the first loose carriage. */
+const heardEnough = () => shell.heard(turn.level === 'missing' ? turn.word.syllables.length + 1 : 2);
+/** Which carriage comes next? The last one left over is no question. */
+const asks = () => { turn.answer = shell.decision({ options: turn.loose.length, by: turn.level === 'coupled' ? 'none' : turn.level === 'missing' ? 'sound' : 'order' }); };
+
 async function startTurn() {
   shell.lock();
   await rollIn();
-  await shell.prompt(async () => {
-    await promptTurn();
+  asks();
+  await shell.prompt(async (live) => {
+    await promptTurn(live);
+    if (!live()) return;
     if (turn.level === 'missing' && teaching) await ghost.hoverEach(turn.loose.map((c) => c.el), 600);
     if (turn.level === 'coupled') await ghost.tap(turn.loose[0].el);
-  });
+  }, { answerable: true });
 }
 
 async function couple(c) {
   if (shell.locked || !turn || !turn.loose.includes(c)) return;
   const slot = nextSlot();
   if (slot < 0) return;
+  if (turn.level !== 'coupled') { if (!heardEnough()) queue.lucky(); } // the carriages look alike: a guess until one has spoken
+  turn.answer?.(c.idx === slot);
   shell.lock();
   sfx.tap();
   turn.loose = turn.loose.filter((x) => x !== c);
@@ -322,8 +333,8 @@ async function couple(c) {
   const said = audio.play(c.syl.audio);
   await moveCar(c, true, slot);
   sfx.bump();
+  if (nextSlot() >= 0) { asks(); shell.unlock(); return; } // the next car may go while this one is still speaking
   await said;
-  if (nextSlot() >= 0) { shell.unlock(); return; }
   await sleep(350);
   await judge();
 }
@@ -337,7 +348,7 @@ async function judge() {
   const right = turn.slots.every((c, i) => c.idx === i);
   if (right) return success();
   // wrong: comic wobble, then the first misplaced carriage pops off, with the ones behind it
-  queue.miss();
+  if (turn.level !== 'coupled') queue.miss(); // the shown turn is not in the queue
   turn.misses++;
   sfx.boing();
   await animate(trainEl, [{ transform: `translateX(${-0.25 * L.U}px) rotate(0)` }, { transform: `translateX(${-0.25 * L.U}px) rotate(-3deg)` },
@@ -354,28 +365,30 @@ async function judge() {
     return sleep(k * 120).then(() => moveCar(c, false, 0, { ms: k ? 600 : 750, hop: k ? 0.4 : 1.6 }));
   }));
   await sleep(300);
-  await shell.prompt(async () => {
+  asks();
+  await shell.prompt(async (live) => {
     await sayWord();
+    if (!live()) return;
     await sleep(400);
-    if (turn.level === 'missing') { await playTrain(); await sleep(400); }
-    for (const c of turn.loose) { await speak(c); await sleep(280); }
-    if (turn.misses >= 2) await ghost.tap(correctCar().el);
-  });
+    if (turn.level === 'missing') { await playTrain(live); await sleep(400); }
+    for (const c of [...turn.loose]) { if (!live()) return; await speak(c); await sleep(280); }
+    if (live() && turn.misses >= 2) await ghost.tap(correctCar().el);
+  }, { answerable: true });
 }
 
 async function success() {
   await sleep(200);
   await sayWord();
-  const clean = turn.level === 'coupled' ? null : queue.done();
-  if (turn.level !== 'coupled') memory.seen(turn.word.id, clean);
+  const counts = turn.level !== 'coupled' && queue.done();
+  if (turn.level !== 'coupled') queue.remember(turn.word.id);
   const c = centre(turn.cloud);
-  if (clean !== false) { sfx.cheer(); confetti(c.x, c.y); }
-  if (clean) strip.add(`<img src="${turn.word.image}" alt="">`);
-  await whistle();
+  if (!turn.misses) { sfx.cheer(); confetti(c.x, c.y); }
+  if (counts) strip.add(`<img src="${turn.word.image}" alt="">`);
+  whistle(); // it whistles as it goes
   trainEl.classList.add('rolling');
   chug(8, 200);
   puffs(5);
-  await animate(trainEl, [{ transform: `translateX(${-0.25 * L.U}px)` }, { transform: `translateX(${-(L.trainX + L.trainW + L.cloudW + 60)}px)` }], { duration: 1700, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'none' });
+  await animate(trainEl, [{ transform: `translateX(${-0.25 * L.U}px)` }, { transform: `translateX(${-(L.trainX + L.trainW + L.cloudW + 60)}px)` }], { duration: 1300, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'none' });
   trainEl.classList.remove('rolling');
   trainEl.style.transform = '';
   trainEl.innerHTML = '';
@@ -422,7 +435,7 @@ function startRound() {
   teachWord = take(TWO, 1)[0] ?? take(fit.curated, 1)[0];
   taughtOrder = !teachWord; // no spare word to teach with: go straight to ordering
   roundWords = items.map((it) => it.word.id);
-  queue = new Queue(items, { cleanToWin: Math.min(ROUND, items.length) });
+  queue = new Queue(items, { cleanToWin: Math.min(ROUND, items.length), key: (it) => it.word.id });
   strip = progressStrip(shell, Math.min(ROUND, items.length), '🚂');
   nextTurn();
 }
@@ -469,7 +482,9 @@ const shell = createShell({
     pool = clean.flatMap((w) => w.syllables).filter((s) => cleanSyl(s) && VOWELS.test(toneless(s.text)) && !/ /.test(s.text));
     startRound();
   },
-  replay: () => turn && promptTurn(),
+  // a repeat the child did not ask for must not make the carriages deaf: a touch cuts it off
+  answerable: true,
+  replay: (live) => turn && promptTurn(live),
 });
 
 buildScenery();
@@ -477,7 +492,7 @@ computeLayout();
 Object.assign(trainEl.style, { left: L.trainX + 'px', top: (L.trackY - L.engH) + 'px' });
 
 window.__game = {
-  get word() { return turn?.word; }, get level() { return turn?.level; }, get locked() { return shell.locked; },
+  get word() { return turn?.word; }, get level() { return turn?.level; }, get locked() { return shell.locked || !turn || (!turn.misses && !heardEnough()); },
   get clean() { return queue?.clean ?? 0; }, get words() { return roundWords; }, get finished() { return !!document.querySelector('.finale'); },
   get misses() { return turn?.misses ?? 0; }, get looseCount() { return turn?.loose.length ?? 0; },
   /** Tap the right (or a wrong) loose carriage for the next slot. */

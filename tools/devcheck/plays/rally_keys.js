@@ -21,7 +21,7 @@ await wait(500); g.pickMode('syllables');
 const log = [];
 for (let n = 0; n < 4; n++) {
   await until(() => g.phase === 'choose' && !g.locked);
-  const before = g.clean, gate = [...document.querySelectorAll('.gate')].find((e) => e.dataset.choice === g.answer);
+  const before = g.clean, gate = [...document.querySelectorAll('.choice')].find((e) => e.dataset.choice === g.answer);
   log.push(await pickByKeys(gate));
   await until(() => g.phase !== 'choose' && g.phase !== 'drive', 20000);
   if (g.clean !== before + 1) throw new Error('key steer did not score: ' + log.join(' '));

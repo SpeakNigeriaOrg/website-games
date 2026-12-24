@@ -1,0 +1,37 @@
+/* The picture is drawn on canvases; this file only dresses the engine's own buttons in the same ink and paint. The pictures (--go, --home, …)
+   are painted once by paint/bits.js and set by app.js. */
+body.game { background: #d9b45f; touch-action: none; }
+#stage { position: fixed; inset: 0; overflow: hidden; }
+.layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; transform-origin: 0 0; }
+#t { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+#b { opacity: 0; pointer-events: none; }
+#a { touch-action: none; }
+/* what a finger can land on: invisible, over the painted plates and windows */
+#hot button { position: absolute; border: 0; padding: 0; background: none; border-radius: 24px; }
+#hot button[hidden] { display: none; }
+.key-focus { outline: 5px solid #1b1210; outline-offset: -3px; box-shadow: inset 0 0 0 7px #dba02c; }
+
+.start-overlay { background: none; backdrop-filter: none; align-items: end; padding-bottom: 5vh; }
+.start-btn { width: min(38vmin, 170px); height: min(38vmin, 170px); background: var(--go) center / contain no-repeat; box-shadow: none; font-size: 0; }
+.home-btn { width: 56px; height: 56px; top: calc(4px + env(safe-area-inset-top, 0px)); left: calc(4px + env(safe-area-inset-left, 0px)); padding: 0; background: var(--home) center / 48px no-repeat; box-shadow: none; opacity: .92; }
+.home-btn svg { visibility: hidden; }
+.home-btn.armed { background: var(--home) center / 48px no-repeat; }
+/* the speech bubble is the replay button: drawn on the canvas, touched here (app.js places it) */
+.replay-btn { background: none; box-shadow: none; font-size: 0; bottom: auto; width: 84px; height: 84px; }
+.replay-btn:active { box-shadow: none; transform: none; }
+.ear { display: none; } /* the bubble's sound marks move while somebody speaks */
+
+.progress-strip { top: auto; bottom: calc(3px + env(safe-area-inset-bottom, 0px)); padding: 0; gap: 3px; background: none; box-shadow: none; pointer-events: none; }
+.progress-strip .slot, .progress-strip:has(.slot:nth-child(6)) .slot, .progress-strip:has(.slot:nth-child(7)) .slot { width: 27px; height: 27px; border-radius: 0; background: var(--slot) center / contain no-repeat; font-size: 0; }
+.progress-strip .slot.filled.filled.filled { background-image: var(--full); }
+@media (orientation: landscape) { .progress-strip { left: auto; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: auto; top: 8px; transform: none; flex-direction: column; } }
+
+.finale { background: rgba(27, 18, 16, .16); align-items: end; padding-bottom: max(5vh, 14px); } /* low, so the goat can be seen above it */
+.finale-card { background: #ece4d0; border: 4px solid #1b1210; border-radius: 6px 11px 5px 9px; box-shadow: 5px 6px 0 #1b1210; padding: 16px 18px; gap: 12px; }
+.fed { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 300px; }
+.fed img { width: 66px; height: 66px; }
+.fed img.later { opacity: .28; }
+.again-btn, .path-btn { background: var(--again) center / contain no-repeat; box-shadow: none; font-size: 0; }
+.path-btn { background-image: var(--on); }
+.confetti { display: none; } /* the goat is the celebration */
+@media (max-height: 480px) { .fed img { width: 54px; height: 54px; } .fed { max-width: 460px; } }

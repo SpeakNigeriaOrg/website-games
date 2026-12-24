@@ -1,0 +1,2670 @@
+{
+ "builtAt": "2026-12-23T06:15:58.662Z",
+ "note": "Candidates for a person to confirm. Nothing here is an answer. Set \"decision\" to the index of the right candidate, \"none\" (the word has no parts), or \"other\" with the parts written out. Shape-rule candidates are often wrong (see mining_report.json).",
+ "credit": "Candidates from \"wiktionary-template\" and \"wiktionary-prose\", and the glosses of their parts, come from Wiktionary (en.wiktionary.org) by way of kaikki.org: Creative Commons Attribution-ShareAlike 4.0. Keep this credit with them.",
+ "undecided": [
+  {
+   "id": "ata_pepper",
+   "display": "ata",
+   "gloss": "pepper, spice",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "a-",
+       "gloss": "agent prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ta",
+       "gloss": "to be peppery, to be spicy",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: pepper, spice",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oni-_owner",
+   "display": "oní-",
+   "gloss": "owner of",
+   "hasPicture": false,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ní",
+       "gloss": "to have; to own",
+       "bound": false,
+       "kitId": "ni_at",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "prefix: a prefix (added to nouns to detail ownership or association to the noun)",
+     "wiktionarySenseAgreesWithKitGloss": false,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ori_head",
+   "display": "orí",
+   "gloss": "head",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "agent prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "rí",
+       "gloss": "to see",
+       "bound": false,
+       "kitId": "ri_see",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "name: A Yoruba religious metaphysical concept referring to one's intuition, destiny, and consciousness in life.",
+     "wiktionarySenseAgreesWithKitGloss": false,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ikoko_pot",
+   "display": "ìkòkò",
+   "gloss": "pot, multipurpose pot traditionally made of clay.",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "abstract or instrument nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "kòkò",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: pot, multipurpose pot traditionally made of clay.",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "orun_neck",
+   "display": "ọrùn",
+   "gloss": "neck",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "rùn",
+       "gloss": "to smell; to stink",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "owo_hand",
+   "display": "ọwọ́",
+   "gloss": "hand",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "wọ́",
+       "gloss": "to pluck fruit or leaves (from a tree)",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "agemo_july",
+   "display": "Agẹmọ",
+   "gloss": "July, the second month of the traditional Yoruba calendar, the Kọ́jọ́dá; the Agẹmọ festival is held during this month",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "a-",
+       "gloss": "agent prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "gẹ̀",
+       "gloss": "to care for",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ọmọ",
+       "gloss": "children",
+       "bound": false,
+       "kitId": "omo_child",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: chameleon",
+     "wiktionarySenseAgreesWithKitGloss": false,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "wiktionary-template"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "alangba_lizard",
+   "display": "aláǹgbá",
+   "gloss": "lizard",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "oní-",
+       "gloss": "one who has",
+       "bound": true,
+       "kitId": "oni-_owner",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "à-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ǹ",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "gbá",
+       "gloss": "to sway, to strut while walking",
+       "bound": false,
+       "kitId": "gba_sweep",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: lizard",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ibusun_bed",
+   "display": "ibùsùn",
+   "gloss": "bed",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ibi",
+       "gloss": "place",
+       "bound": false,
+       "kitId": "ibi_place",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ì-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "sùn",
+       "gloss": "to sleep",
+       "bound": false,
+       "kitId": "sun_to_sleep",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: bed",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "sare_run",
+   "display": "sáré",
+   "gloss": "to run",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "sá",
+       "gloss": "to run, flee",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "eré",
+       "gloss": "race",
+       "bound": false,
+       "kitId": "ere_game",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "verb: to run",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "aya_chest",
+   "display": "àyà",
+   "gloss": "chest",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "à-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "yà",
+       "gloss": "to comb",
+       "bound": false,
+       "kitId": "ya_comb",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      }
+     ],
+     "note": "the verb is a kit word",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "erele_february",
+   "display": "Èrèlé",
+   "gloss": "February, the ninth month in the traditional Yoruba calendar, the Kọ́jọ́dá",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "èrè",
+       "gloss": "advantage, profit, reward, gain",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "lé",
+       "gloss": "to add on",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "name: February, the ninth month in the traditional Yoruba calendar, the Kọ́jọ́dá",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ewa_beans",
+   "display": "èwà",
+   "gloss": "A general name for beans, peas, and legumes, often specifically referring to the black-eyed pea",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "è-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "e-_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "wà",
+       "gloss": "to be (have a location in space)",
+       "bound": false,
+       "kitId": "wa_drive",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "irin_walk",
+   "display": "ìrìn",
+   "gloss": "walk; stroll",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "rìn",
+       "gloss": "to walk",
+       "bound": false,
+       "kitId": "rin_to_walk",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      }
+     ],
+     "note": "noun: walk; stroll",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ogun_august",
+   "display": "Ògún",
+   "gloss": "August, the third month of the traditional Yoruba calendar, the Kọ́jọ́dá; named in honor of Ògún. Many Ògún festivals are held during this month.",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ò-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "o-_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "gún",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "name: Ogun (orisha of war, iron, metallurgy, and technology), patron of warriors, hunters, blacksmiths, and ironworkers.",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ewa_beauty",
+   "display": "ẹwà",
+   "gloss": "beauty, attraction",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ẹ-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "e-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "wà",
+       "gloss": "to drive, to ride",
+       "bound": false,
+       "kitId": "wa_drive",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: beauty, attraction",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oba_king",
+   "display": "ọba",
+   "gloss": "king, queen, monarch",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "agent prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ba",
+       "gloss": "to watch over",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: king, queen, monarch",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ose_soap",
+   "display": "ọṣẹ",
+   "gloss": "soap",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ṣẹ",
+       "gloss": "to happen",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ookan_one",
+   "display": "oókan",
+   "gloss": "one (used when counting)",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "owó",
+       "gloss": "cowrie",
+       "bound": false,
+       "kitId": "owo_money",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ọ̀kan",
+       "gloss": "one",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "num: one (used when counting)",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "wiktionary-template"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ibepe_papaya",
+   "display": "ìbẹ́pẹ",
+   "gloss": "papaya",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "abstract or instrument nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "bẹ́pẹ",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: papaya",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ogbon_wisdom",
+   "display": "ọgbọ́n",
+   "gloss": "wisdom; sense",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "gbọ́n",
+       "gloss": "to be wise",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: wisdom; sense",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "osan_orange",
+   "display": "ọsàn",
+   "gloss": "orange (fruit)",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "sàn",
+       "gloss": "to be good; to be well",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ogun_twenty",
+   "display": "ogún",
+   "gloss": "twenty",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "gún",
+       "gloss": "to pound",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "osupa_moon",
+   "display": "òṣùpá",
+   "gloss": "moon",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ṣù",
+       "gloss": "to be round",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "pá",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: moon",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oja_market",
+   "display": "ọjà",
+   "gloss": "market",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "jà",
+       "gloss": "to fight, to wrestle, to struggle",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "obe_knife",
+   "display": "ọ̀bẹ",
+   "gloss": "knife, blade",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ọ̀-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "o-_dot_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "bẹ",
+       "gloss": "to cut",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: knife, blade",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ese_leg",
+   "display": "ẹsẹ̀",
+   "gloss": "foot, leg",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ẹ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "e-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "sẹ̀",
+       "gloss": "to condense",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "omo_child",
+   "display": "ọmọ",
+   "gloss": "child",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "mọ",
+       "gloss": "to mold, to shape",
+       "bound": false,
+       "kitId": "mo_to_mold",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a kit word",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "gbona_hot",
+   "display": "gbóná",
+   "gloss": "to be hot or heated (in temperature)",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "gbó",
+       "gloss": "to bark (like a dog)",
+       "bound": false,
+       "kitId": "gbo_to_bark",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "iná",
+       "gloss": "fire",
+       "bound": false,
+       "kitId": "ina_fire",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: to be hot or heated (in temperature)",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "verb+noun"
+     ]
+    },
+    {
+     "source": "verb+noun",
+     "parts": [
+      {
+       "form": "gbó",
+       "gloss": "to bark (like a dog)",
+       "bound": false,
+       "kitId": "gbo_to_bark",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ìná",
+       "gloss": "expenditure of money, the act of spending (money)",
+       "bound": false,
+       "kitId": "ina_spending_money",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the ì is dropped",
+     "lettersExplained": true
+    },
+    {
+     "source": "verb+noun",
+     "parts": [
+      {
+       "form": "gbó",
+       "gloss": "to bark (like a dog)",
+       "bound": false,
+       "kitId": "gbo_to_bark",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "àná",
+       "gloss": "yesterday",
+       "bound": false,
+       "kitId": "ana_yesterday",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the à is dropped",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "igbe_feces",
+   "display": "ìgbẹ́",
+   "gloss": "poop",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "gbẹ́",
+       "gloss": "to carve or sculpt; (in particular) to carve or sculpt something out of wood or stone",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "agba_adult",
+   "display": "àgbà",
+   "gloss": "adult, elder",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "à-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "gbà",
+       "gloss": "to take, accept",
+       "bound": false,
+       "kitId": "gba_to_take",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a kit word",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "elegede_pumpkin",
+   "display": "elégédé",
+   "gloss": "pumpkin, melon",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "oní-",
+       "gloss": "owner of",
+       "bound": true,
+       "kitId": "oni-_owner",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "egédé",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: pumpkin, melon",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ijapa_tortoise",
+   "display": "ìjàpá",
+   "gloss": "tortoise, turtle, beetle",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "jàpá",
+       "gloss": "the motion of one moving awkwardly",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: tortoise, turtle",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ilekun_door",
+   "display": "ilẹ̀kùn",
+   "gloss": "door",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ìlẹ̀",
+       "gloss": "ground",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ẹ̀kùn",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: door",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "alejo_guest",
+   "display": "àlejò",
+   "gloss": "guest, visitor, stranger",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "à-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ni",
+       "gloss": "to be (to have a quality or identification)",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ejò",
+       "gloss": "snake",
+       "bound": false,
+       "kitId": "ejo_snake",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: visitor; guest; stranger",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ero_machine",
+   "display": "ẹ̀rọ",
+   "gloss": "machine, technology, device",
+   "hasPicture": true,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ẹ̀-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "e-_dot_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "rọ",
+       "gloss": "to manufacture using metal",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: machine, technology, device",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "eni_person",
+   "display": "ẹni",
+   "gloss": "person, one",
+   "hasPicture": false,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ẹ-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "e-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ni",
+       "gloss": "to be",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: person, one",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  }
+ ],
+ "noPartsVoteButACandidateExists": [
+  {
+   "id": "alupupu_motorcycle",
+   "display": "alùpùpù",
+   "gloss": "motorcycle",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "a-",
+       "gloss": "agent prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "lù",
+       "gloss": "to beat",
+       "bound": false,
+       "kitId": "lu_beat",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "pùpù",
+       "gloss": "onomatopoeia",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: motorcycle",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ohun_thing",
+   "display": "ohun",
+   "gloss": "thing",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "hun",
+       "gloss": "to weave",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "aye_world",
+   "display": "ayé",
+   "gloss": "world",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "a-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "yé",
+       "gloss": "to understand",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oka_grain",
+   "display": "ọkà",
+   "gloss": "Grains (typically millet, sorghum, corn or maize)",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "kà",
+       "gloss": "to count",
+       "bound": false,
+       "kitId": "ka_read",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "olu-_non_productive_agent",
+   "display": "olù-",
+   "gloss": "non-productive agent prefix",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "lù",
+       "gloss": "to beat, strike",
+       "bound": false,
+       "kitId": "lu_beat",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a kit word",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ketekete_donkey",
+   "display": "kẹ́tẹ́kẹ́tẹ́",
+   "gloss": "ass, donkey",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "reduplication",
+     "parts": [
+      {
+       "form": "kẹ́tẹ́",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "kẹ́tẹ́",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the same piece twice",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "aja_dog",
+   "display": "ajá",
+   "gloss": "dog",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "a-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "já",
+       "gloss": "to pluck off (usually referring to fruit or leaves)",
+       "bound": false,
+       "kitId": "ja_to_pluck_off",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a kit word",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "jeun_eat",
+   "display": "jẹun",
+   "gloss": "to eat food",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "jẹ",
+       "gloss": "to eat",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ohun",
+       "gloss": "thing",
+       "bound": false,
+       "kitId": "ohun_thing",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "verb: to eat food",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "jokoo_sit",
+   "display": "jókòó",
+   "gloss": "to sit (down)",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "jó",
+       "gloss": "to dance",
+       "bound": false,
+       "kitId": "jo_dance",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "òkó",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "verb: to sit (down)",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": false
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "omi_water",
+   "display": "omi",
+   "gloss": "water",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "mi",
+       "gloss": "to shake",
+       "bound": false,
+       "kitId": "mi_my",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "patewo_clap",
+   "display": "pàtẹ́wọ́",
+   "gloss": "to clap, to applaud",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "pa",
+       "gloss": "to rub, to put together",
+       "bound": false,
+       "kitId": "pa_kill",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      },
+      {
+       "form": "àtẹ́",
+       "gloss": "that which is flat",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ọwọ́",
+       "gloss": "hand",
+       "bound": false,
+       "kitId": "owo_hand",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "verb: to clap, to applaud",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "egbon_older_sibling",
+   "display": "ẹ̀gbọ́n",
+   "gloss": "older sibling",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ẹ̀-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "e-_dot_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "gbọ́n",
+       "gloss": "to be smart, wise, intelligent",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "daadaa_good",
+   "display": "dáadáa",
+   "gloss": "well, good",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "dáa",
+       "gloss": "to be good",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "adv: well",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": false
+    },
+    {
+     "source": "reduplication",
+     "parts": [
+      {
+       "form": "dáa",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "dáa",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the same piece twice",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "aga_chair",
+   "display": "àga",
+   "gloss": "chair, stool",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "à-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ga",
+       "gloss": "to be tall",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "abo_plate",
+   "display": "abọ́",
+   "gloss": "Bowl, plate. Typically a durable, everyday material such as plastic, enamel, metal, or wood.",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "a-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "bọ́",
+       "gloss": "to fall, to drop, to slip off",
+       "bound": false,
+       "kitId": "bo_feed",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "okere_squirrel",
+   "display": "ọ̀kẹ́rẹ́",
+   "gloss": "A squirrel of any species",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ọ̀-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "o-_dot_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "kẹ́rẹ́",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: A squirrel of any species",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ekun_district",
+   "display": "ẹkùn",
+   "gloss": "boundary; district, region, neighbourhood",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ẹ-",
+       "gloss": "agent prefix",
+       "bound": true,
+       "kitId": "e-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "kùn",
+       "gloss": "to growl, grumble",
+       "bound": false,
+       "kitId": "kun_growl",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: leopard",
+     "wiktionarySenseAgreesWithKitGloss": false,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "tolotolo_turkey",
+   "display": "tòlótòló",
+   "gloss": "turkey",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "reduplication",
+     "parts": [
+      {
+       "form": "tòló",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "tòló",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the same piece twice",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "yara_room",
+   "display": "yàrá",
+   "gloss": "room",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "verb+noun",
+     "parts": [
+      {
+       "form": "yà",
+       "gloss": "to comb",
+       "bound": false,
+       "kitId": "ya_comb",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      },
+      {
+       "form": "ara",
+       "gloss": "body",
+       "bound": false,
+       "kitId": "ara_body",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the a is dropped; a tone differs",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ohun_voice",
+   "display": "ohùn",
+   "gloss": "voice, sound",
+   "hasPicture": true,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "hùn",
+       "gloss": "to sleep",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oro_word",
+   "display": "ọ̀rọ̀",
+   "gloss": "word",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ̀-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "rọ̀",
+       "gloss": "to fall (rain)",
+       "bound": false,
+       "kitId": "ro_soft",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "iya_mother",
+   "display": "ìyá",
+   "gloss": "mother, mom",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "yá",
+       "gloss": "to borrow",
+       "bound": false,
+       "kitId": "ya_ready",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oko_husband",
+   "display": "ọkọ",
+   "gloss": "husband, male",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "kọ",
+       "gloss": "to write",
+       "bound": false,
+       "kitId": "ko_recite",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "orin_song",
+   "display": "orin",
+   "gloss": "song",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "o-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "rin",
+       "gloss": "to grate",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ibu_a_fall",
+   "display": "ibú",
+   "gloss": "a fall; (especially) accidental; the act of accidentally falling",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "i-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "bú",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: considerable depth and expanse",
+     "wiktionarySenseAgreesWithKitGloss": false,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "odun_year",
+   "display": "ọdún",
+   "gloss": "year",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "dún",
+       "gloss": "to emit a sound",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oni_today",
+   "display": "òní",
+   "gloss": "today",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ò-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ní",
+       "gloss": "to have",
+       "bound": false,
+       "kitId": "ni_at",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  }
+ ],
+ "databaseDiffersFromWiktionary": [
+  {
+   "id": "oko_ayokele_car",
+   "display": "ọkọ̀ ayọ́kẹ́lẹ́",
+   "gloss": "car",
+   "hasPicture": true,
+   "databaseSays": "ọkọ̀ + ayọ̀ + kẹ́lẹ́",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ọkọ̀",
+       "gloss": "vehicle",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ayọ́kẹ́lẹ́",
+       "gloss": "",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: car",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "amotekun_cheetah",
+   "display": "àmọ̀tẹ́kùn",
+   "gloss": "cheetah",
+   "hasPicture": true,
+   "databaseSays": "à- + mọ̀ + tó + ẹkùn",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "à-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "mọ̀",
+       "gloss": "to know",
+       "bound": false,
+       "kitId": "mo_know",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "tó",
+       "gloss": "that",
+       "bound": false,
+       "kitId": "to_enough",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      },
+      {
+       "form": "tó",
+       "gloss": "is equal to, similar to",
+       "bound": false,
+       "kitId": "to_enough",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      },
+      {
+       "form": "ẹkùn",
+       "gloss": "leopard",
+       "bound": false,
+       "kitId": "ekun_leopard",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      }
+     ],
+     "note": "noun: cheetah",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ero_asoromagbesi_radio",
+   "display": "ẹ̀rọ asọ̀rọ̀mágbèsì",
+   "gloss": "radio (receiver)",
+   "hasPicture": true,
+   "databaseSays": "ẹ̀rọ + asọ̀rọ̀mágbèsì",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ẹ̀rọ",
+       "gloss": "machine",
+       "bound": false,
+       "kitId": "ero_machine",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "a",
+       "gloss": "one who",
+       "bound": false,
+       "kitId": "a_the_first_letter_of_the_yoruba_alphabet",
+       "hasAudio": true,
+       "sameSpellingInKit": 2
+      },
+      {
+       "form": "sọ̀rọ̀",
+       "gloss": "to talk",
+       "bound": false,
+       "kitId": "soro_talk",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "má",
+       "gloss": "do not",
+       "bound": false,
+       "kitId": "ma_not",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "gbà",
+       "gloss": "to receive",
+       "bound": false,
+       "kitId": "gba_to_take",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "èsì",
+       "gloss": "response",
+       "bound": false,
+       "kitId": "esi_answer",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: radio (receiver)",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "aworan_picture",
+   "display": "àwòrán",
+   "gloss": "picture, image, drawing",
+   "hasPicture": true,
+   "databaseSays": "à- + wò + rántí",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "à-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "wò",
+       "gloss": "to look at",
+       "bound": false,
+       "kitId": "wo_to_look",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "rán",
+       "gloss": "to stare",
+       "bound": false,
+       "kitId": "ran_send",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: the act of observing or watching to ponder",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ero_amohunmaworan_television",
+   "display": "ẹ̀rọ amóhùnmáwòrán",
+   "gloss": "television, TV",
+   "hasPicture": true,
+   "databaseSays": "ẹ̀rọ + amóhùnmáwòrán",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ẹ̀rọ",
+       "gloss": "machine",
+       "bound": false,
+       "kitId": "ero_machine",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "a-",
+       "gloss": "agent prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "mú",
+       "gloss": "bring",
+       "bound": false,
+       "kitId": "mu_take",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ohùn",
+       "gloss": "sound",
+       "bound": false,
+       "kitId": "ohun_voice",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "mú",
+       "gloss": "bring",
+       "bound": false,
+       "kitId": "mu_take",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "àwòrán",
+       "gloss": "image",
+       "bound": false,
+       "kitId": "aworan_picture",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: television, TV",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oyiya_comb",
+   "display": "òyìyà",
+   "gloss": "comb",
+   "hasPicture": true,
+   "databaseSays": "ò- + yà + yà",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ò-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": "o-_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "yíyà",
+       "gloss": "partial reduplication of yà \"to comb\"",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: comb",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ikole_dustpan",
+   "display": "ìkólẹ̀",
+   "gloss": "dustpan",
+   "hasPicture": false,
+   "databaseSays": "ì- + kó + ilé",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "kó",
+       "gloss": "to pack",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ilẹ̀",
+       "gloss": "rubbish, trash, dirt",
+       "bound": false,
+       "kitId": "ile_land",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: packer, dustpan",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ran_lowo_help",
+   "display": "ràn lọ́wọ́",
+   "gloss": "to help",
+   "hasPicture": false,
+   "databaseSays": "rán + -ní- + ọwọ́",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ràn",
+       "gloss": "to give",
+       "bound": false,
+       "kitId": "ran_shine",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ní",
+       "gloss": "to have, in",
+       "bound": false,
+       "kitId": "ni_at",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ọwọ́",
+       "gloss": "hand",
+       "bound": false,
+       "kitId": "owo_hand",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "verb: to help",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  }
+ ]
+}

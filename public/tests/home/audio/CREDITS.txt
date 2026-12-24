@@ -1,0 +1,33 @@
+# Recordings
+
+The sentences in this folder are from **OpenSLR 86, "Crowdsourced high-quality Yoruba speech data set"** (Google),
+https://www.openslr.org/86/, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Changed here: silence trimmed, loudness evened, converted to mp3. These changed files are shared under the same licence, CC BY-SA 4.0.
+The rest of the site is not covered by it. If the games go public, this credit has to be somewhere a visitor can find.
+
+| File | Original |
+|---|---|
+| key_f.mp3 | yof_02121_01849608506.wav |
+| key_m.mp3 | yom_03034_01245173600.wav |
+| mat_f.mp3 | yof_07508_00480139489.wav |
+| mat_m.mp3 | yom_04310_00158953253.wav |
+| book_f.mp3 | yof_02121_01763182985.wav |
+| clothup_f.mp3 | yof_07508_00536283870.wav |
+| spoonup_f.mp3 | yof_02121_00269127136.wav |
+| cover_f.mp3 | yof_00295_02142100233.wav |
+| cover_m.mp3 | yom_07049_01784945750.wav |
+| bed_f.mp3 | yof_03397_00984741297.wav |
+| nutspop_f.mp3 | yof_04310_01556491316.wav |
+| nutspop_m.mp3 | yom_00610_01434916828.wav |
+| meatfish_f.mp3 | yof_00610_01944045933.wav |
+| meatfish_m.mp3 | yom_03397_02082064921.wav |
+| breadbeans_f.mp3 | yof_08421_01031155147.wav |
+| fan_m.mp3 | yom_03397_00379284769.wav |
+| water_f.mp3 | yof_09334_00070222160.wav |
+| water_m.mp3 | yom_07505_00853197788.wav |
+| knock_f.mp3 | yof_02436_00656157829.wav |
+| garri_f.mp3 | yof_03034_00807477395.wav |
+| garri_m.mp3 | yom_02121_00290465209.wav |
+| leaf_f.mp3 | yof_07508_00761386400.wav |
+| leaf_m.mp3 | yom_02436_01543144546.wav |

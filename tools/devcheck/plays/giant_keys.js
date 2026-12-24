@@ -22,10 +22,11 @@ const log = [];
 await until(() => !g.locked);
 for (let n = 0; n < 5; n++) {
   await until(() => !g.locked && g.target);
-  const before = g.clean, target = g.target;
+  const target = g.target;
   const zone = [...document.querySelectorAll('.key-zone')].find((e) => e.dataset.choice === target);
   log.push(target + ':' + await pickByKeys(zone, inView));
-  await until(() => g.target !== target || g.clean !== before || g.finished, 15000);
+  // the turn is taken, then the next is open. (Not "the target changed": after the shown turn, which scores nothing, the same part may be asked first.)
+  await until(() => g.locked || g.finished, 3000); await until(() => !g.locked || g.finished, 15000);
   await wait(300);
 }
 if (g.clean < 3) throw new Error('keys did not score: ' + log.join(' '));

@@ -1,35 +1,10 @@
-// Path play-through for Fishing with Grandma: the targets include every usable focus word; the teaching turn plays itself; one wrong fish, then catch
-// each target to the finale, which must offer the way back to the path. Run with --query="path=..&focus=..&level=..".
-const g = window.__game;
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const until = async (f, ms = 60000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout; phase=' + g.phase); await wait(40); } };
-const tapReal = () => { const b = g.tapEl(); if (!b) return; const r = b.getBoundingClientRect(); const o = { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: true }; b.dispatchEvent(new PointerEvent('pointerdown', o)); b.dispatchEvent(new PointerEvent('pointerup', o)); };
-const q = new URLSearchParams(location.search), focus = (q.get('focus') || '').split(',').filter(Boolean);
-await until(() => g.words.length);
-const missing = focus.filter((id) => !g.words.includes(id));
-if (missing.length) throw new Error('focus words not in the round: ' + missing + ' (round: ' + g.words + ')');
-await until(() => g.phase === 'fish', 60000); // after the teaching turn
-const log = [];
-let wrongTapped = false, shot = false, blocks = 0;
-while (g.phase !== 'done') {
-  await until(() => g.fish || g.phase === 'done' || g.phase === 'between');
-  if (g.phase === 'done') break;
-  if (g.phase === 'between') { await until(() => g.phase === 'fish' || g.phase === 'done'); continue; }
-  const f = g.fish, fel = g.tapEl(), before = g.caught;
-  if (!shot) { window.__shot('fish'); shot = true; }
-  if (f.isTarget) {
-    const st = g.stats, blocked = !st.fair;
-    tapReal();
-    log.push(`${blocked ? 'blocked' : 'catch'}:${f.word}(${st.wrong}/${st.shown})`);
-    if (!blocked) await until(() => g.caught > before || g.phase === "done", 12000);
-    else { blocks++; await until(() => !fel.isConnected, 9000); await wait(300); if (g.caught !== before) throw new Error('blocked catch counted'); }
-  } else if (!wrongTapped) {
-    wrongTapped = true; tapReal(); log.push(`wrong:${f.word}`); await wait(300); window.__shot('wrong');
-  } else log.push(`skip:${f.word}`);
-  await until(() => !g.fish || g.tapEl() !== fel || g.phase !== 'fish', 8000);
-  await wait(100);
-}
-await wait(1500);
-window.__shot('finale');
-if (!document.querySelector('.path-btn')) throw new Error('no path button on the finale');
-return `level ${q.get('level')} targets ${g.words.join(',')} | caught ${g.caught} | ${log.join(' ')}`;
+// On a path step: every usable focus word is asked for; one wrong fish; then to the finale and the way back.
+// Each fish is listened to before it is sent up: since December 2026 one sent up unheard is caught but does not count.
+const g = window.__game, river = document.getElementById('river'), wait = (ms) => new Promise((r) => setTimeout(r, ms)), until = async (f, ms = 25000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout; phase=' + g.phase + ' ' + JSON.stringify(g.fish)); await wait(20); } };
+const ev = (type, x, y) => river.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 1, bubbles: true })), find = (t) => g.fish.find((f) => f.target === t);
+const touch = async (t) => { await until(() => g.phase === 'fish'); const f = find(t); ev('pointerdown', f.x, f.y); await wait(40); const st = g.fish.find((q) => q.word === f.word).state; ev('pointerup', f.x, f.y); return st; }; // listen
+const flick = async (t) => { await until(() => g.phase === 'fish'); const f = find(t); ev('pointerdown', f.x, f.y); for (let i = 1; i <= 5; i++) { await wait(16); ev('pointermove', f.x, f.y - i * 26); } ev('pointerup', f.x, f.y - 140); };
+const q = new URLSearchParams(location.search), focus = (q.get('focus') || '').split(',').filter(Boolean); await until(() => g.words.length); const missing = focus.filter((id) => !g.words.includes(id)); if (missing.length) throw new Error('focus words not in the round: ' + missing + ' (round: ' + g.words + ')');
+await until(() => g.phase === 'fish'); await wait(700); window.__shot('fish'); await flick(false); await wait(700); window.__shot('wrong'); await until(() => g.phase === 'fish');
+while (g.phase !== 'done') { await until(() => g.phase === 'fish' || g.phase === 'done', 15000); if (g.phase === 'done') break; const b = g.caught; await wait(300); await touch(true); await until(() => find(true).knew, 4000); await flick(true); await until(() => g.caught > b, 6000); await until(() => !['caught', 'fly'].includes(g.phase)); await wait(80); }
+await until(() => document.querySelector('.finale')); await wait(700); window.__shot('finale'); if (!document.querySelector('.path-btn')) throw new Error('no path button on the finale'); return `level ${q.get('level')} targets ${g.words.join(',')} | caught ${g.caught}`;

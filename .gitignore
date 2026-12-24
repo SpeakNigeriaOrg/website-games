@@ -27,3 +27,11 @@ tools/tone-compare/build/
 dev/games/art_candidates/
 tools/devcheck/out/
 __pycache__/
+
+# tone checker: trained models and feature caches
+tools/tonecheck/*.pt
+tools/tonecheck/*.pkl
+tools/tonecheck/.venv/
+# judgements about individual recordings: this repository is public
+tools/tonecheck/verdicts.json
+tools/kit/left_out.json

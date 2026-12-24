@@ -1,0 +1,103 @@
+{
+  "order": 6,
+  "slug": "food",
+  "kind": "topic",
+  "shelf": "topic",
+  "question": "Food in Yorùbá",
+  "crumb": "Food",
+  "teaser": "Rice, yam, bread, and how to say you are hungry",
+  "title": "Food in Yorùbá, with audio: oúnjẹ, iṣu, ìrẹsì, búrẹ́dì | Speak Nigeria",
+  "description": "Food words in Yorùbá in a native speaker's voice: oúnjẹ (food), iṣu (yam), ìrẹsì (rice), búrẹ́dì (bread). Hear \"I am hungry\" and play a one-minute game.",
+  "lede": "Tap any plate to hear it.",
+  "headline": "ounje_food",
+  "groups": [
+    {
+      "k": "On the table",
+      "title": "What is for dinner",
+      "ids": [
+        "ounje_food",
+        "iresi_rice",
+        "isu_yam",
+        "iyan_pounded_yam",
+        "amala_amala",
+        "buredi_bread",
+        "wara_milk",
+        "akara_oyinbo_cake"
+      ]
+    },
+    {
+      "k": "From the market",
+      "title": "Fruit, vegetables, grain",
+      "ids": [
+        "osan_orange",
+        "ibepe_papaya",
+        "ogede_agbagba_plantain",
+        "alubosa_onion",
+        "ewuro_bitterleaf",
+        "oka_grain",
+        "kasu_cashew"
+      ]
+    }
+  ],
+  "labels": {
+    "kasu_cashew": "cashew",
+    "oka_grain": "grain",
+    "wara_milk": "milk, cheese",
+    "amala_amala": "a thick paste made from yam or cassava flour",
+    "ogede_agbagba_plantain": "plantain",
+    "oyinbo_white_person": "a foreigner, a white person",
+    "akara_fried_beans": "a fried bean cake"
+  },
+  "built": {
+    "title": "Cake is a foreigner's bean cake",
+    "note": "A new food got a name from an old one.",
+    "ids": [
+      "akara_oyinbo_cake"
+    ]
+  },
+  "examples": [
+    "b52f48dd",
+    "0235b1d2",
+    "b92ba7e7",
+    "a2921261",
+    "7c099fec"
+  ],
+  "examplesTitle": "What a hungry child says",
+  "game": {
+    "find": [
+      "ounje_food",
+      "iresi_rice",
+      "isu_yam",
+      "buredi_bread",
+      "osan_orange",
+      "wara_milk",
+      "iyan_pounded_yam",
+      "ibepe_papaya"
+    ],
+    "say": [
+      "isu_yam",
+      "iresi_rice",
+      "buredi_bread"
+    ]
+  },
+  "parents": {
+    "title": "Try this at dinner",
+    "steps": [
+      "Before anyone eats, name one thing on the plate: {{iresi_rice}}, {{isu_yam}} or {{buredi_bread}}.",
+      "Ask \"more?\" by holding the spoon and saying only the food's name. Wait for the word back.",
+      "Play \"I am hungry\" from this page once, then say it yourself before the next meal.",
+      "Keep the same two foods for a week. Familiar words stick; lists do not."
+    ]
+  },
+  "next": {
+    "pages": [
+      "things-parents-say",
+      "animals",
+      "please"
+    ],
+    "games": [
+      "hungry",
+      "cook"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "order": 10,
+  "slug": "first-words",
+  "kind": "topic",
+  "shelf": "family",
+  "question": "First Yorùbá words for a baby or toddler",
+  "crumb": "First words",
+  "teaser": "Words a small child meets every day",
+  "title": "First Yorùbá words for babies and toddlers, with audio | Speak Nigeria",
+  "description": "First Yorùbá words for a baby or toddler, each spoken by a native speaker: màmá, wá (come), jẹun (eat), ajá (dog), bọ́ọ̀lù (ball).",
+  "lede": "Words for people, things and doing: the kinds of word small children say first in any language.",
+  "headline": "mama_mother",
+  "clips": {
+    "baba_father": [
+      3.54,
+      4.42
+    ]
+  },
+  "labels": {
+    "wa_come": "come",
+    "jeun_eat": "eat",
+    "mu_to_drink": "drink",
+    "sun_to_sleep": "sleep",
+    "ile_home": "home, house",
+    "omo_mi_my_baby": "my baby, my child",
+    "sere_play": "play",
+    "baba_father": "father, dad",
+    "mama_mother": "mother, mum"
+  },
+  "groups": [
+    {
+      "k": "People",
+      "title": "Who is here",
+      "ids": [
+        "mama_mother",
+        "baba_father",
+        "omo_mi_my_baby"
+      ]
+    },
+    {
+      "k": "Doing",
+      "title": "What we do all day",
+      "ids": [
+        "wa_come",
+        "jeun_eat",
+        "mu_to_drink",
+        "sun_to_sleep",
+        "sere_play"
+      ]
+    },
+    {
+      "k": "Things",
+      "title": "What we can point at",
+      "ids": [
+        "aja_dog",
+        "boolu_ball",
+        "bata_shoe",
+        "ile_home",
+        "ounje_food",
+        "wara_milk"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "at": "end",
+      "k": "For grown-ups",
+      "h": "Why these words",
+      "p": [
+        "Checklists of what toddlers say first, in many languages, are full of people, animals, food, things to hold and a few doing words. We chose from what we hold recorded in those groups. It is a starting set, not a syllabus.",
+        "A child learns a word by hearing it, in the moment it is about, from someone they love. The recordings are here so that you can say it yourself with more confidence."
+      ],
+      "src": "Word groups follow the MacArthur-Bates Communicative Development Inventory (Words and Gestures form)."
+    }
+  ],
+  "examples": [
+    "253c485a",
+    "f5d36db8",
+    "9f64e2e2",
+    "2c4d6718"
+  ],
+  "game": {
+    "find": [
+      "mama_mother",
+      "aja_dog",
+      "boolu_ball",
+      "bata_shoe",
+      "ile_home",
+      "jeun_eat",
+      "sun_to_sleep",
+      "wa_come"
+    ],
+    "say": [
+      "mama_mother",
+      "aja_dog",
+      "boolu_ball"
+    ]
+  },
+  "parents": {
+    "title": "Try this at dinner",
+    "steps": [
+      "Pick two words from this page that will come up tonight. {{jeun_eat}} and {{mu_to_drink}} are hard to avoid at a table.",
+      "Say each one alone, clearly, as the thing happens. No sentence around it yet.",
+      "When your child points at something on this page, say its word before they ask.",
+      "Come back in a few days and add one. That is the whole method."
+    ]
+  },
+  "next": {
+    "pages": [
+      "things-parents-say",
+      "body-parts",
+      "animals"
+    ],
+    "games": [
+      "house",
+      "baby"
+    ]
+  }
+}

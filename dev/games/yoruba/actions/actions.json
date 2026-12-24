@@ -1,0 +1,119 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "words": {
+  "come": {
+   "id": "wa_come",
+   "display": "wá",
+   "en": "come",
+   "audio": "../../content/audio/1d802d4e-4ff9-4cb8-8bcd-29697e2ee2cf.mp3",
+   "seconds": 0.68,
+   "sentence": {
+    "id": "1f46203b-f866-496f-886c-5c96fea04c4d",
+    "display": "Wá síbí.",
+    "en": "Come here.",
+    "audio": "../../content/audio/ex-1f46203b-f866-496f-886c-5c96fea04c4d.mp3",
+    "seconds": 1.63
+   }
+  },
+  "go": {
+   "id": "lo_go",
+   "display": "lọ",
+   "en": "go",
+   "audio": "../../content/audio/a50a12d6-00ef-49dd-bf90-ba5f49c2f43f.mp3",
+   "seconds": 0.99,
+   "sentence": {
+    "id": "463df2e7-0228-4f70-8a24-af791d957b8b",
+    "display": "Màá lọ sí ọjà lọ́la.",
+    "en": "I will go to the market tomorrow.",
+    "audio": "../../content/audio/ex-463df2e7-0228-4f70-8a24-af791d957b8b.mp3",
+    "seconds": 3.758
+   }
+  },
+  "sit": {
+   "id": "jokoo_sit",
+   "display": "jókòó",
+   "en": "sit down",
+   "audio": "../../content/audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3",
+   "seconds": 1.141,
+   "sentence": {
+    "id": "0199dff5-272d-4bad-a63f-ac5d01b06d59",
+    "display": "Ọmọ náà jókòó jẹ́ lórí àga.",
+    "en": "The child sat still on the chair.",
+    "audio": "../../content/audio/ex-0199dff5-272d-4bad-a63f-ac5d01b06d59.mp3",
+    "seconds": 2.168
+   }
+  },
+  "stand": {
+   "id": "dide_stand",
+   "display": "dìde",
+   "en": "stand up",
+   "audio": "../../content/audio/959848c7-f114-4fe9-8a83-9baad92ab78d.mp3",
+   "seconds": 0.92,
+   "sentence": {
+    "id": "9860504c-3478-412a-bfe9-15fd495e0aac",
+    "display": "Gbogbo àwọn ọmọ náà dìde.",
+    "en": "All the children stood up.",
+    "audio": "../../content/audio/ex-9860504c-3478-412a-bfe9-15fd495e0aac.mp3",
+    "seconds": 2.49
+   }
+  },
+  "eat": {
+   "id": "jeun_eat",
+   "display": "jẹun",
+   "en": "eat",
+   "audio": "../../content/audio/16c23405-11e0-40fc-b088-360c9575df7f.mp3",
+   "seconds": 0.88,
+   "sentence": {
+    "id": "7c099fec-3a22-4232-9054-7c6a996c6c69",
+    "display": "Mo ti jẹun.",
+    "en": "I have eaten.",
+    "audio": "../../content/audio/ex-7c099fec-3a22-4232-9054-7c6a996c6c69.mp3",
+    "seconds": 1.106
+   }
+  },
+  "sleep": {
+   "id": "sun_to_sleep",
+   "display": "sùn",
+   "en": "sleep",
+   "audio": "../../content/audio/549d88ca-3d3c-4e6f-950b-7812f0476e5e.mp3",
+   "seconds": 1.58,
+   "sentence": {
+    "id": "beb2832a-3cc6-4bae-a084-fa58bf9710bd",
+    "display": "Sùn dáadáa.",
+    "en": "Sleep well.",
+    "audio": "../../content/audio/ex-beb2832a-3cc6-4bae-a084-fa58bf9710bd.mp3",
+    "seconds": 1.56
+   }
+  },
+  "run": {
+   "id": "sare_run",
+   "display": "sáré",
+   "en": "run",
+   "audio": "../../content/audio/07d034c1-234f-49a4-8695-96bd9f594a93.mp3",
+   "seconds": 0.758
+  },
+  "dance": {
+   "id": "jo_dance",
+   "display": "jó",
+   "en": "dance",
+   "audio": "../../content/audio/c791fb0a-8ccc-4372-a012-cde2a6921433.mp3",
+   "seconds": 0.839,
+   "sentence": {
+    "id": "6fda7bb4-cdaf-452f-b178-0622d1c755f5",
+    "display": "Mo fẹ́ jó níbi ayẹyẹ náà.",
+    "en": "I want to dance at the party.",
+    "audio": "../../content/audio/ex-6fda7bb4-cdaf-452f-b178-0622d1c755f5.mp3",
+    "seconds": 2.237
+   }
+  }
+ },
+ "extra": {
+  "sitE": {
+   "id": "d19650a3-84b9-4b29-91c9-478f50df3bb8",
+   "display": "Ẹ jókòó.",
+   "en": "Please sit down.",
+   "audio": "../../content/audio/ex-d19650a3-84b9-4b29-91c9-478f50df3bb8.mp3",
+   "seconds": 1.831
+  }
+ }
+}

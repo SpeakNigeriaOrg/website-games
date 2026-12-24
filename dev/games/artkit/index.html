@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>The cast and their things</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root { --ink: #1b1210; --wall: #f0e4c4; }
+  * { box-sizing: border-box; } body { margin: 0; background: var(--wall); color: var(--ink); font: 400 16px/1.45 Andika, sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 16px 14px 60px; } h1 { font-size: 28px; line-height: 1.2; margin: 8px 0; } h2 { font-size: 21px; margin: 38px 0 6px; } h3 { font-size: 17px; margin: 18px 0 4px; } p { max-width: 62ch; margin: 4px 0 12px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--w, 130px), 1fr)); gap: 14px 10px; align-items: start; } .row > * { min-width: 0; } figure { margin: 0; text-align: center; } figure svg, figure canvas { max-width: 100%; height: auto; } figure .pic { cursor: default; } figure > svg { max-height: 330px; }
+  code { display: block; font: 12px/1.35 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; margin-top: 4px; } nav a { color: inherit; margin-right: 14px; } #moving figure { text-align: left; } button { font: 600 16px Andika, sans-serif; min-height: 44px; padding: 6px 16px; border: 3px solid var(--ink); border-radius: 6px; background: #dba02c; color: var(--ink); margin: 6px 6px 0 0; } button:focus-visible { outline: 3px solid #27609c; outline-offset: 2px; }
+</style>
+</head>
+<body><main>
+<h1>The cast and their things</h1>
+<p>Everything here is drawn by the shared kit in <b>artkit</b>. Under each picture is the call that draws it.</p>
+<nav><a href="#moving">Moving</a><a href="#people">People</a><a href="#poses">Poses</a><a href="#riders">Riders</a><a href="#animals">Animals</a><a href="#props">Things</a><a href="#patterns">Cloth</a></nav>
+<h2 id="moving">Moving</h2><div class="row" id="movingrow" style="--w: 300px"></div>
+<h2 id="people">People, each with every face</h2><div id="peoplerows"></div>
+<h2 id="poses">Poses</h2><div id="poserows"></div>
+<h2>Mixing</h2><p>Skin, hair, clothes and cloth can be changed one at a time.</p><div class="row" id="mix"></div>
+<h2 id="riders">Riders</h2><p>The riding pose puts the helmet on. Nothing in the kit draws a rider without one.</p><div class="row" id="riderrow" style="--w: 280px"></div>
+<h2 id="animals">Animals, resting and in every act</h2><div id="animalrows"></div>
+<h2 id="props">Things</h2><div class="row" id="proprow"></div><h3>Food</h3><div class="row" id="foodrow" style="--w: 110px"></div><h3>Signs</h3><div class="row" id="signrow" style="--w: 220px"></div>
+<h2 id="patterns">Cloth</h2><div class="row" id="clothrow" style="--w: 160px"></div>
+</main><script type="module" src="sheet.js"></script></body></html>

@@ -1,0 +1,33 @@
+{
+  "order": 1, "slug": "thank-you", "kind": "phrase", "shelf": "phrase",
+  "question": "How do you say thank you in Yorùbá?",
+  "crumb": "Thank you",
+  "teaser": "To a friend, and what changes for an elder",
+  "title": "Thank you in Yorùbá: o ṣé (hear it, say it, play it) | Speak Nigeria",
+  "description": "Thank you in Yorùbá is o ṣé (o se) to a friend and ẹ ṣé (e se) to an elder. Hear a native speaker, hear it slowly, see the tone melody, and play a one-minute game.",
+  "headline": "o_se_thank_you",
+  "headlineTo": "To a friend, a brother or sister, a child",
+  "headlineGloss": "thank you",
+  "typed": ["oshe", "ose"],
+  "who": {
+    "title": "It depends who you are thanking",
+    "cards": [
+      { "to": "One person your own age or younger", "id": "o_se_thank_you", "note": "A friend, a classmate, a younger cousin, your own child." },
+      { "to": "A parent, a grandparent, a teacher, any adult. Or more than one person", "form": "ẹ ṣé", "note": "The form a child owes every grown-up. We have not recorded it yet, so we will not pretend to play it.", "heardIn": "d19650a3", "heardWord": "ẹ" }
+    ],
+    "why": "In front of a verb, Yorùbá has two short words for \"you\". {{o_you}} is for one person who is your equal or younger. {{e_you}} is for an elder, and for any group. The same switch runs through greetings, requests and thanks. It does not change for a man or a woman: what matters is age and number.",
+    "review": "The two forms and the rule come from our dictionary entries for o and ẹ and from the groundwork survey; a speaker has not yet approved this wording."
+  },
+  "madeTitle": "Two small words",
+  "madeNote": "Said together they are written {{o_se_thank_you}}: notice the mark on the second word. Alone, the dictionary writes {{se_to_do}} with no mark.",
+  "madeReview": "The pieces are from the dictionary. The note about the tone mark only describes the two spellings; it does not explain them.",
+  "examples": [],
+  "game": { "find": ["o_se_thank_you", "e_joo_please", "pele_sorry", "omo_daadaa_good_child", "fun_mi_give_me"], "say": ["o_se_thank_you", "fun_mi_give_me", "omo_daadaa_good_child"], "title": "Thank you, please, sorry: hear it, find it", "text": "Five polite things a child can say. Listen and touch the picture that fits; then beat each one out on the drum and say it along." },
+  "parents": { "title": "Try this at dinner", "steps": [
+    "Pass something across the table and wait. When your child takes it, say {{o_se_thank_you}} for them, smiling, and let them echo it.",
+    "Swap roles: they pass, you thank them. Children say {{o_se_thank_you}} to each other and to younger ones.",
+    "On the next call with Grandma, point out that she gets a different word, with {{e_you}} in front. Ask her to say it: her voice is the best recording there is.",
+    "One word, every day, beats a long lesson once."
+  ] },
+  "next": { "pages": ["please", "sorry", "things-parents-say"], "games": ["say", "gangan"] }
+}

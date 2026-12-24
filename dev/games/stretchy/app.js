@@ -238,7 +238,7 @@ function collect() {
   if (demoing || collected.has(word.id)) return;
   collected.add(word.id);
   justCollected = true;
-  memory.seen(word.id, true);
+  memory.seen(word.id, true, { kind: 'shown' }); // pulling a word long answers no question
   const html = `<img src="${word.image}" alt="" style="box-shadow: 0 0 0 3px ${colour[0]}">`;
   setTimeout(() => { sfx.cheer(); const r = P.badgeRing.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, 18); flyToGallery(r, html); }, 200);
 }

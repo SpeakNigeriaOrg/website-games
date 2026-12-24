@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#c4cdc4}canvas{display:block;width:100vw;height:100vh}</style><canvas id=c></canvas>
+<script src="brush.js"></script><script src="cloth.js"></script><script src="heads.js"></script><script src="people.js"></script><script src="letters.js"></script><script src="street.js"></script><script src="folk.js"></script><script src="atlas.js"></script>
+<script type="module">
+// The same three people and the same taxi, twice: flat painted boards (left half), painted volumes (right half); seen square on (top) and from the side (bottom)
+import { THREE, Build, Fr, material, texture, U } from './kit.js'; import { vehicle, cutVehicle, volPerson } from './movers.js';
+const A = paintAtlas(), mat = material(texture(A)), canvas = document.getElementById('c'), gl = new THREE.WebGLRenderer({ canvas, context: canvas.getContext('webgl2', { alpha: false, antialias: true }) }); gl.outputColorSpace = 'srgb-linear'; gl.setPixelRatio(devicePixelRatio); gl.setSize(innerWidth, innerHeight, false); gl.setClearColor(new THREE.Color().setRGB(...hex(lt(T.grey, .42)).map(v => v / 255)), 1); gl.autoClear = false; gl.setScissorTest(true);
+const W = innerWidth, H = innerHeight, names = ['trader', 'father', 'boy'];
+for (let col = 0; col < 2; col++) for (let row = 0; row < 2; row++) { const s = new THREE.Scene(), b = new Build(), ang = row ? .85 : 0; b.q([-30, 0, 30], [30, 0, 30], [30, 0, -30], [-30, 0, -30], 'solid', T.earth);
+  names.forEach((n, i) => { const x = -2.5 + i * .85, k = CELLS[n]; if (col) volPerson(b, n, x, .4 - i * .3); else new Fr(b, [x, 0, .4 - i * .3], [Math.cos(ang * .8), 0, -Math.sin(ang * .8)], [0, 0, 1]).put(n, -k.ax * k.mw, -k.ay, k.mw, k.mh, { t: 0 }); });
+  s.add(b.mesh(mat)); const t = (col ? vehicle : cutVehicle)('taxi', true).mesh(mat); t.position.set(1.15, 0, -.6); t.rotation.y = col ? Math.PI : ang; s.add(t);
+  const cam = new THREE.PerspectiveCamera(22, W / H, .1, 100); cam.position.set(Math.sin(ang) * 9 - .4, 1.9, Math.cos(ang) * 9); cam.lookAt(-.35, .82, 0); gl.setViewport(col * W / 2, (1 - row) * H / 2, W / 2, H / 2); gl.setScissor(col * W / 2, (1 - row) * H / 2, W / 2, H / 2); gl.clear(); gl.render(s, cam); }
+window.DONE = 1;
+</script>

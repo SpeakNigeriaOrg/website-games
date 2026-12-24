@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Street, late afternoon</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2a2140; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: #f4c69a; }
+  #stage canvas { pointer-events: none; }
+  .sway { transform-origin: 50% 0; animation: sway 4.6s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: skewX(-3.2deg) scaleY(1); } to { transform: skewX(2.6deg) scaleY(1.02); } }
+  .breathe { transform-origin: 50% 100%; animation: breathe 3.8s ease-in-out infinite alternate; }
+  @keyframes breathe { from { transform: scaleY(1); } to { transform: scaleY(1.011) scaleX(0.997); } }
+  .blink { opacity: 0; animation: breathe 3.8s ease-in-out infinite alternate, blink 5.2s steps(1) infinite; }
+  @keyframes blink { 0%, 94% { opacity: 0; } 95%, 97.5% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  .peck { transform-origin: 40% 100%; animation: peck 2.6s ease-in-out infinite; }
+  @keyframes peck { 0%, 55%, 100% { transform: rotate(0); } 62%, 74% { transform: rotate(16deg); } 68% { transform: rotate(9deg); } }
+  .fly { animation: fly 17s linear infinite, flap .36s steps(1) infinite; }
+  .fly.flap { animation: fly 17s linear infinite, flap .36s steps(1) -.18s infinite; }
+  @keyframes fly { 0% { transform: translate(-30px, 40px); } 50% { transform: translate(calc(var(--vw) * .6), -14px); } 100% { transform: translate(calc(var(--vw) + 40px), 22px); } }
+  @keyframes flap { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .bulb { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 236, 170, .75), rgba(255, 200, 110, .28) 38%, rgba(255, 190, 100, 0)); animation: flick 6s steps(1) infinite; }
+  @keyframes flick { 0%, 100% { opacity: .9; } 41% { opacity: .55; } 42.5% { opacity: .95; } 44% { opacity: .6; } 45% { opacity: .9; } 78% { opacity: .7; } 79% { opacity: .9; } }
+  .mote { position: absolute; border-radius: 50%; background: rgba(255, 232, 170, .9); box-shadow: 0 0 4px 1px rgba(255, 210, 130, .6); opacity: 0; animation: mote 9s ease-in-out infinite; pointer-events: none; }
+  @keyframes mote { 0% { transform: translate(0, 0); opacity: 0; } 25% { opacity: .8; } 60% { opacity: .5; } 100% { transform: translate(18px, -46px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .sway, .breathe, .peck, .fly, .bulb, .mote { animation: none; } .blink { animation: none; opacity: 0; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script defer src="../../media-map.e11b8a78ea28.js"></script>
+<script>window.onerror = function (m, s, l, c) { var p = document.createElement('pre'); p.textContent = 'JSERR ' + m + ' @' + s + ':' + l + ':' + c; document.documentElement.appendChild(p); };</script>
+<script src="core.js"></script>
+<script src="cast.js"></script>
+<script src="world.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

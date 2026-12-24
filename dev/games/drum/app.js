@@ -1,6 +1,7 @@
 // Beat the Drum: hear a word, then drum it out, one beat per syllable, and the drum says the word back.
 // The word plays at normal speed, then slowly (its syllable clips in turn). Each tap on the drum plays the
-// next syllable, so the taps "say" the word. A pause of 1.5 s ends the turn. Right count: the word plays
+// next syllable, so the taps "say" the word. The child may start drumming while the word is still being said. A pause ends the
+// turn: a short one after the right count, a longer one while beats are missing. Right count: the word plays
 // whole and a dancer joins the party. Too few: the word hangs unfinished and the dancer waits. Too many:
 // the extra taps go "boing". After a miss a ghost hand drums it once and the child drums again.
 // Listening test: nothing on screen ever shows the number of syllables (no counter, no marks, and the
@@ -8,8 +9,9 @@
 // From the learning path: the step's words, shortest first; level 1 is 4 words, level 2 is 6.
 import { loadContent, path, createShell, audio, sfx, Queue, memory, animate, confetti, finale, sleep, el, centre } from '../engine/engine.js';
 import { fit, LEVELS, usable } from './fit.js';
+import { media } from '../engine/media.js';
 
-const END_PAUSE = 1500;
+const END_PAUSE = 1300, RIGHT_PAUSE = 700; // an extra beat within RIGHT_PAUSE still counts as one too many
 const ROUND = path.pickLevel([4, 6, fit.roundSize]);
 const DANCERS = 6;
 
@@ -17,6 +19,8 @@ const $ = (id) => document.getElementById(id);
 const drum = $('drum'), pic = $('pic'), waiter = $('waiter'), party = $('party');
 
 let content, roundWords = [], queue, word, taps = 0, endTimer = null, attempts = 0, joined = 0, teaching = true, playing = null;
+let hearing = false; // the prompt is playing and may be cut off by a beat
+let answer = () => {}, counts = 2; // counts: how many different numbers of beats this round has
 let phase = 'wait'; // 'turn' only while the child may drum
 
 // ------------------------------------------------------------ word choice
@@ -58,11 +62,12 @@ function beat(i) {
 
 // ------------------------------------------------------------ the turn
 
-async function prompt() {
+async function prompt(live = () => true) {
+  const w = word;
   pic.classList.add('pulse');
-  await audio.play(word.audio);
-  await sleep(500);
-  await audio.sequence(word.syllables.map((s) => s.audio), 280);
+  await audio.play(w.audio);
+  if (live()) await sleep(500);
+  for (const s of w.syllables) { if (!live()) break; await audio.play(s.audio); if (live()) await sleep(280); }
   pic.classList.remove('pulse');
 }
 
@@ -70,10 +75,12 @@ function onDrum(e) {
   e?.preventDefault?.();
   if (phase !== 'turn' || shell.locked || !word) return;
   clearTimeout(endTimer);
+  if (!taps) { if (!shell.heard()) queue.lucky(); } // drumming before the word has begun is not drumming the word
+  if (hearing) { hearing = false; shell.lock(); shell.unlock(); } // the first beat cuts the prompt off
   if (taps < word.syllables.length) beat(taps);
   else { sfx.drum(0.8); sfx.boing(); wobble(); }
   taps++;
-  endTimer = setTimeout(endTurn, END_PAUSE);
+  endTimer = setTimeout(endTurn, taps === word.syllables.length ? RIGHT_PAUSE : END_PAUSE);
 }
 
 async function endTurn() {
@@ -81,6 +88,7 @@ async function endTurn() {
   phase = 'wait';
   shell.lock();
   const n = word.syllables.length;
+  answer(taps === n);
   await playing;
   if (taps === n) return success();
   queue.miss();
@@ -130,9 +138,9 @@ async function success() {
   await audio.play(word.audio);
   drum.classList.remove('glow');
   const clean = queue.done();
-  memory.seen(word.id, clean);
-  if (clean) await joinParty();
-  else { sfx.pop(); await sleep(500); }
+  queue.remember(word.id);
+  if (clean) { joinParty(); await sleep(350); } // the dancer is still in the air when the next word begins
+  else { sfx.pop(); await sleep(300); }
   nextWord();
 }
 
@@ -141,7 +149,7 @@ async function joinParty() {
   sfx.cheer();
   const c = centre(waiter);
   confetti(c.x, c.y);
-  const slot = slotFor(joined);
+  const slot = slotFor(joined++);
   const d = party.appendChild(el('img', 'dancer'));
   d.src = waiter.src;
   d.style.setProperty('--flip', waiter.style.getPropertyValue('--flip') || 1);
@@ -154,8 +162,6 @@ async function joinParty() {
     { transform: `translate(${(from.left - to.left) / 2}px, ${(from.top - to.top) / 2 - 120}px) scale(${(from.height / to.height + 1) / 2}) scaleX(var(--flip))`, offset: 0.5 },
     { transform: 'translate(0,0) scale(1) scaleX(var(--flip))' }], { duration: 900, easing: 'ease-in-out', fill: 'none' });
   d.classList.add('dancing');
-  joined++;
-  await sleep(500);
 }
 
 /** Party places on the open ground behind the drum: a front row, then a smaller row further back. */
@@ -169,15 +175,17 @@ function slotFor(i) {
 }
 
 function setWaiter() {
-  waiter.src = `../art/dancer${joined % DANCERS}.png`;
+  waiter.src = media(`../art/dancer${joined % DANCERS}.png`);
   waiter.style.setProperty('--flip', Math.floor(joined / DANCERS) % 2 ? -1 : 1);
   waiter.style.visibility = '';
   animate(waiter, [{ opacity: 0, transform: 'translateY(30px) scaleX(var(--flip))' }, { opacity: 1, transform: 'translateY(0) scaleX(var(--flip))' }], { duration: 400, fill: 'none' });
 }
 
+/** One decision a word: how many beats? */
 function startTurn() {
   phase = 'turn';
   taps = 0;
+  answer = shell.decision({ options: counts, by: attempts ? 'none' : 'sound' }); // after a miss the hand has just shown it
   clearTimeout(endTimer);
   shell.unlock();
 }
@@ -187,7 +195,7 @@ async function nextWord() {
   if (!word || queue.finished) {
     party.classList.add('finale-dance');
     pic.style.visibility = 'hidden';
-    finale(`<div class="finale-dancers">${Array.from({ length: Math.min(joined, DANCERS) }, (_, i) => `<img src="../art/dancer${i}.png" alt="">`).join('')}</div>`, startRound);
+    finale(`<div class="finale-dancers">${Array.from({ length: Math.min(joined, DANCERS) }, (_, i) => `<img src="${media(`../art/dancer${i}.png`)}" alt="">`).join('')}</div>`, startRound);
     return;
   }
   phase = 'wait';
@@ -197,12 +205,21 @@ async function nextWord() {
   pic.style.visibility = word.image ? '' : 'hidden';
   setWaiter();
   audio.preload([word.audio, ...word.syllables.map((s) => s.audio)]);
-  await shell.prompt(async () => {
-    await sleep(300);
-    await prompt();
-    if (teaching) { await sleep(400); await model(); teaching = false; }
-  });
+  if (teaching) {
+    await shell.prompt(async () => { await sleep(300); await prompt(); await sleep(400); await model(); teaching = false; });
+    startTurn();
+    return;
+  }
   startTurn();
+  await hearIt();
+}
+
+/** The word, while the child is already free to drum. */
+async function hearIt() {
+  const w = word;
+  hearing = true;
+  await shell.prompt(async (live) => { await sleep(150); if (live()) await prompt(live); }, { answerable: true });
+  if (word === w) hearing = false;
 }
 
 function startRound() {
@@ -211,6 +228,7 @@ function startRound() {
   joined = 0;
   const words = chooseWords();
   roundWords = words.map((w) => w.id);
+  counts = new Set(words.map((w) => w.syllables.length)).size;
   queue = new Queue(words, { cleanToWin: Math.min(ROUND, words.length) });
   nextWord();
 }
@@ -222,12 +240,13 @@ const shell = createShell({
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     window.__game = {
-      drum: onDrum, get word() { return word; }, get taps() { return taps; }, get locked() { return shell.locked; },
+      drum: onDrum, get word() { return word; }, get taps() { return taps; }, get locked() { return shell.locked || !shell.heard(); },
       get joined() { return joined; }, get attempts() { return attempts; }, get queue() { return queue; },
       get finished() { return !!document.querySelector('.finale'); }, get words() { return roundWords; },
     };
     startRound();
   },
   // replay only between turns' beats: during feedback the game's own sequence is already speaking
-  replay: async () => { if (phase !== 'turn') return; clearTimeout(endTimer); taps = 0; await prompt(); },
+  replay: async () => { if (phase !== 'turn') return; clearTimeout(endTimer); taps = 0; hearing = true; await prompt(() => hearing); hearing = false; },
+  answerable: true,
 });

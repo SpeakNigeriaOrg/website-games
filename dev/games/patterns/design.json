@@ -1,0 +1,16 @@
+{
+  "game": "patterns",
+  "strand": "sentences",
+  "verb": "swap",
+  "child_goal": "See what one small word does to a person's dinner, then tell from the word alone which photograph is meant",
+  "loop": "Put a small word in, see the picture obey, hear it said; later, hear a sentence and find its photograph",
+  "decided_by": "meaning",
+  "modes": {"swap": "explore", "?": "be shown", "make": "build", "which": "practise"},
+  "feelings": ["discovery", "comedy", "challenge"],
+  "ear_dial": ["whole recordings of eating, two photographs", "actions never built in the lesson", "a third photograph, half way through"],
+  "hand_dial": ["none: photographs are 106 px wide or more"],
+  "beats": {"safe": "swap: nothing is wrong", "harder": "two photographs, one child, one action", "surprise": "the third photograph", "mastery": "six piles of four plates"},
+  "miss_costs_s": 1.65,
+  "persists": "sentences heard and the last sixty answers (yo-patterns-v1); the pattern nodes in the learner model",
+  "tests": {"sound_off": "not run: with no sound nothing on the screen names the photograph, so it is the random-touch figure", "random_touch_pct": {"want-done": 17, "dont": 17}, "echo": "no written or spoken copy of the sentence is on the photographs", "decisions_per_min": "25 at 0.9 s of thinking, 36 for a script that answers at once"}
+}

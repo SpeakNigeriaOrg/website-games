@@ -1,0 +1,33 @@
+{
+  "order": 2, "slug": "please", "kind": "phrase", "shelf": "phrase",
+  "question": "How do you say please in Yorùbá?",
+  "crumb": "Please",
+  "teaser": "The polite word, and how to hear it inside a sentence",
+  "title": "Please in Yorùbá: ẹ jọ̀ọ́ (hear it, say it, play it) | Speak Nigeria",
+  "description": "Please in Yorùbá is ẹ jọ̀ọ́ (e joo), built on jọ̀wọ́ (jowo). Hear a native speaker, hear it inside real sentences, see the tones drawn, and play a one-minute game.",
+  "headline": "e_joo_please",
+  "headlineTo": "To an elder, or to more than one person",
+  "headlineGloss": "please",
+  "typed": ["ejo", "e jowo", "jowo"],
+  "who": {
+    "title": "The first little word is doing a job",
+    "cards": [
+      { "to": "A parent, a grandparent, a teacher, any adult. Or more than one person", "id": "e_joo_please", "note": "It begins with {{e_you}}, the respectful \"you\"." },
+      { "to": "One person your own age or younger", "form": "jọ̀wọ́", "note": "The same word without {{e_you}} in front. We have no take of it alone yet.", "heardIn": "52f75069", "heardWord": "jọ̀wọ́" }
+    ],
+    "why": "{{e_you}} is the \"you\" for an elder and for any group; leave it off for a friend or a child. It does not change for a man or a woman.",
+    "review": "The forms are from our dictionary (ẹ jọ̀ọ́ is entered as ẹ + jọ̀wọ́) and from recorded sentences; a speaker has not yet approved this wording."
+  },
+  "madeTitle": "ẹ, and a word that got shorter",
+  "madeNote": "The dictionary records {{e_joo_please}} as these two pieces. The long form {{=jọ̀wọ́}} is the one you will hear in the sentences below.",
+  "examples": ["52f75069", "c7257e12", "d19650a3"],
+  "examplesTitle": "Please, inside real sentences",
+  "game": { "find": ["e_joo_please", "o_se_thank_you", "pele_sorry", "fun_mi_give_me", "omo_daadaa_good_child"], "say": ["e_joo_please", "fun_mi_give_me", "pele_sorry"], "title": "Please, thank you, sorry: hear it, find it", "text": "Five polite things a child can say. Listen and touch the picture that fits; then beat each one out on the drum and say it along." },
+  "parents": { "title": "Try this at dinner", "steps": [
+    "Pick one thing your child always asks for: more rice, water, the spoon. Tonight it costs one {{e_joo_please}}.",
+    "Say it yourself when you ask them for something. Children copy what they hear said to them.",
+    "Play the sentences above once each and let your child pick a favourite to repeat.",
+    "Praise the try, not the tones. The tune comes with hearing it often."
+  ] },
+  "next": { "pages": ["thank-you", "sorry", "things-parents-say"], "games": ["say", "home"] }
+}

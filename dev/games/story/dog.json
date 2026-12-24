@@ -1,0 +1,688 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "cutOff": 0.5,
+ "lines": [
+  {
+   "id": "3db20d05-be26-41a8-a241-265108d64b3e",
+   "text": [
+    "Mo",
+    "ní",
+    "ajá",
+    "kékeré",
+    "kan."
+   ],
+   "gloss": "I have a little dog.",
+   "audio": "audio/ex-3db20d05-be26-41a8-a241-265108d64b3e.mp3",
+   "seconds": 1.8,
+   "times": [
+    [
+     0.01,
+     0.18,
+     0.04
+    ],
+    [
+     0.18,
+     0.48,
+     0.61
+    ],
+    [
+     0.48,
+     0.93,
+     0.82
+    ],
+    [
+     0.93,
+     1.4,
+     0.67
+    ],
+    [
+     1.4,
+     1.64,
+     0.5
+    ]
+   ],
+   "links": [
+    null,
+    null,
+    "aja_dog",
+    "kekere_small",
+    null
+   ],
+   "shows": "kekere_small"
+  },
+  {
+   "id": "a8d2c7a3-b09f-4962-915f-090c0186e49e",
+   "text": [
+    "Ajá",
+    "náà",
+    "máa",
+    "ń",
+    "gbó",
+    "ní",
+    "alẹ́."
+   ],
+   "gloss": "The dog is always barking at night.",
+   "audio": "audio/ex-a8d2c7a3-b09f-4962-915f-090c0186e49e.mp3",
+   "seconds": 2.151,
+   "times": [
+    [
+     0.07,
+     0.5,
+     0.87
+    ],
+    [
+     0.5,
+     0.79,
+     0.1
+    ],
+    [
+     0.79,
+     1.11,
+     0.25
+    ],
+    [
+     1.11,
+     1.19,
+     0.4
+    ],
+    [
+     1.19,
+     1.42,
+     0.16
+    ],
+    [
+     1.42,
+     1.58,
+     0.13
+    ],
+    [
+     1.58,
+     2.01,
+     0.25
+    ]
+   ],
+   "links": [
+    "aja_dog",
+    null,
+    null,
+    null,
+    "gbo_to_bark",
+    null,
+    null
+   ],
+   "shows": "gbo_to_bark"
+  },
+  {
+   "id": "72ecaf6c-8234-468e-9293-fd1758d2cf86",
+   "text": [
+    "Má",
+    "ṣe",
+    "bẹ́ẹ̀."
+   ],
+   "gloss": "Don’t do that.",
+   "audio": "audio/ex-72ecaf6c-8234-468e-9293-fd1758d2cf86.mp3",
+   "seconds": 1.109,
+   "times": [
+    [
+     0.09,
+     0.37,
+     0.45
+    ],
+    [
+     0.37,
+     0.69,
+     0.08
+    ],
+    [
+     0.69,
+     0.95,
+     0.93
+    ]
+   ],
+   "links": [
+    null,
+    "se_to_do",
+    null
+   ],
+   "shows": "ma_se_bee_stop_that"
+  },
+  {
+   "id": "e5e8300a-010d-45bf-9a84-bddf8129fb24",
+   "text": [
+    "Bàbá",
+    "dé",
+    "ilé",
+    "ní",
+    "alẹ́."
+   ],
+   "gloss": "Father arrived home at night.",
+   "audio": "audio/ex-e5e8300a-010d-45bf-9a84-bddf8129fb24.mp3",
+   "seconds": 1.86,
+   "times": [
+    [
+     0.01,
+     0.3,
+     0.5
+    ],
+    [
+     0.3,
+     0.63,
+     0.25
+    ],
+    [
+     0.63,
+     0.95,
+     0.25
+    ],
+    [
+     0.95,
+     1.16,
+     0.96
+    ],
+    [
+     1.16,
+     1.68,
+     0.21
+    ]
+   ],
+   "links": [
+    "baba_father",
+    null,
+    "ile_home",
+    null,
+    null
+   ],
+   "shows": "ile_home"
+  },
+  {
+   "id": "514156b0-fbbc-456e-b2f0-d841c32665c3",
+   "text": [
+    "Jọ̀wọ́,",
+    "ṣí",
+    "ilẹ̀kùn",
+    "náà."
+   ],
+   "gloss": "Please, open the door.",
+   "audio": "audio/ex-514156b0-fbbc-456e-b2f0-d841c32665c3.mp3",
+   "seconds": 2.407,
+   "times": [
+    [
+     0.01,
+     0.41,
+     0.59
+    ],
+    [
+     0.41,
+     1.07,
+     0.86
+    ],
+    [
+     1.07,
+     1.58,
+     0
+    ],
+    [
+     1.58,
+     2.1,
+     0.07
+    ]
+   ],
+   "links": [
+    null,
+    "si_open",
+    "ilekun_door",
+    null
+   ],
+   "shows": "si_open",
+   "turn": "ilekun_door",
+   "turnAt": 2
+  },
+  {
+   "id": "821658f5-0313-4811-b2c7-20dd5dae2fcb",
+   "text": [
+    "Mo",
+    "ra",
+    "bàtà",
+    "tuntun."
+   ],
+   "gloss": "I bought new shoes.",
+   "audio": "audio/ex-821658f5-0313-4811-b2c7-20dd5dae2fcb.mp3",
+   "seconds": 1.632,
+   "times": [
+    [
+     0.09,
+     0.4,
+     0.79
+    ],
+    [
+     0.4,
+     0.62,
+     0.98
+    ],
+    [
+     0.62,
+     1.01,
+     0.96
+    ],
+    [
+     1.01,
+     1.44,
+     0.5
+    ]
+   ],
+   "links": [
+    null,
+    null,
+    "bata_shoe",
+    null
+   ],
+   "shows": "bata_shoe"
+  },
+  {
+   "id": "52170e02-cc16-49cb-84d4-042bab76b331",
+   "text": [
+    "Mú",
+    "bàtà",
+    "rẹ",
+    "wá."
+   ],
+   "gloss": "Bring your shoes",
+   "audio": "audio/ex-52170e02-cc16-49cb-84d4-042bab76b331.mp3",
+   "seconds": 2.21,
+   "times": [
+    [
+     0.48,
+     0.77,
+     0.85
+    ],
+    [
+     0.77,
+     1.19,
+     0.5
+    ],
+    [
+     1.19,
+     1.35,
+     0.71
+    ],
+    [
+     1.35,
+     1.59,
+     0.91
+    ]
+   ],
+   "links": [
+    "mu_take",
+    "bata_shoe",
+    null,
+    "wa_come"
+   ],
+   "shows": "wa_come"
+  },
+  {
+   "id": "95c7c037-fa38-4925-b9fb-16bdb71efc70",
+   "text": [
+    "Bàtà",
+    "mi",
+    "wà",
+    "ní",
+    "ìsàlẹ̀",
+    "ibùsùn."
+   ],
+   "gloss": "My shoes are under the bed.",
+   "audio": "audio/ex-95c7c037-fa38-4925-b9fb-16bdb71efc70.mp3",
+   "seconds": 3.607,
+   "times": [
+    [
+     0.02,
+     0.62,
+     0.98
+    ],
+    [
+     0.62,
+     0.81,
+     0.91
+    ],
+    [
+     0.81,
+     0.95,
+     0.4
+    ],
+    [
+     0.95,
+     1.63,
+     0.99
+    ],
+    [
+     1.63,
+     2.66,
+     0.99
+    ],
+    [
+     2.66,
+     3.25,
+     0.5
+    ]
+   ],
+   "links": [
+    "bata_shoe",
+    null,
+    null,
+    null,
+    null,
+    "ibusun_bed"
+   ],
+   "shows": "ibusun_bed",
+   "turn": "ibusun_bed",
+   "turnAt": 5
+  },
+  {
+   "id": "3ae3aaca-ef07-484d-883c-3296f6ac5d63",
+   "text": [
+    "Ajá",
+    "náà",
+    "ń",
+    "sùn"
+   ],
+   "gloss": "The dog is sleeping",
+   "audio": "audio/ex-3ae3aaca-ef07-484d-883c-3296f6ac5d63.mp3",
+   "seconds": 1.52,
+   "times": [
+    [
+     0.08,
+     0.57,
+     0.96
+    ],
+    [
+     0.57,
+     0.88,
+     0.14
+    ],
+    [
+     0.88,
+     0.97,
+     0.4
+    ],
+    [
+     0.97,
+     1.32,
+     0.5
+    ]
+   ],
+   "links": [
+    "aja_dog",
+    null,
+    null,
+    "sun_to_sleep"
+   ],
+   "shows": "aja_dog"
+  },
+  {
+   "id": "58d6752c-cb74-4e26-be77-04feaa0b8752",
+   "text": [
+    "Bàtà",
+    "náà",
+    "ti",
+    "fò",
+    "ẹ́"
+   ],
+   "gloss": "the shoe doesn't fit you anymore",
+   "audio": "audio/ex-58d6752c-cb74-4e26-be77-04feaa0b8752.mp3",
+   "seconds": 2.655,
+   "times": [
+    [
+     0.09,
+     0.6,
+     0.97
+    ],
+    [
+     0.6,
+     0.9,
+     0.5
+    ],
+    [
+     0.9,
+     1.13,
+     0.86
+    ],
+    [
+     1.13,
+     1.32,
+     0.1
+    ],
+    [
+     1.32,
+     1.66,
+     0.94
+    ]
+   ],
+   "links": [
+    "bata_shoe",
+    null,
+    null,
+    null,
+    null
+   ],
+   "shows": "e_you_underdot_high"
+  },
+  {
+   "id": "9b3a6517-a1d6-4b5a-a0a3-28918c0d5b28",
+   "text": [
+    "Mo",
+    "fẹ́",
+    "wọ̀",
+    "ọ́."
+   ],
+   "gloss": "I want to wear it.",
+   "audio": "audio/ex-9b3a6517-a1d6-4b5a-a0a3-28918c0d5b28.mp3",
+   "seconds": 3.119,
+   "times": [
+    [
+     0.47,
+     0.71,
+     0.61
+    ],
+    [
+     0.71,
+     1.05,
+     0.87
+    ],
+    [
+     1.05,
+     1.31,
+     0.25
+    ],
+    [
+     1.31,
+     1.45,
+     0.2
+    ]
+   ],
+   "links": [
+    null,
+    null,
+    "wo_wear",
+    null
+   ],
+   "shows": "wo_o_wear_it"
+  },
+  {
+   "id": "beb2832a-3cc6-4bae-a084-fa58bf9710bd",
+   "text": [
+    "Sùn",
+    "dáadáa."
+   ],
+   "gloss": "sleep well",
+   "audio": "audio/ex-beb2832a-3cc6-4bae-a084-fa58bf9710bd.mp3",
+   "seconds": 1.56,
+   "times": [
+    [
+     0.07,
+     0.59,
+     0.5
+    ],
+    [
+     0.59,
+     1.52,
+     0.73
+    ]
+   ],
+   "links": [
+    "sun_to_sleep",
+    "daadaa_good"
+   ],
+   "shows": "sun_to_sleep"
+  },
+  {
+   "id": "a8d2c7a3-b09f-4962-915f-090c0186e49e",
+   "text": [
+    "Ajá",
+    "náà",
+    "máa",
+    "ń",
+    "gbó",
+    "ní",
+    "alẹ́."
+   ],
+   "gloss": "The dog is always barking at night.",
+   "audio": "audio/ex-a8d2c7a3-b09f-4962-915f-090c0186e49e.mp3",
+   "seconds": 2.151,
+   "times": [
+    [
+     0.07,
+     0.5,
+     0.87
+    ],
+    [
+     0.5,
+     0.79,
+     0.1
+    ],
+    [
+     0.79,
+     1.11,
+     0.25
+    ],
+    [
+     1.11,
+     1.19,
+     0.4
+    ],
+    [
+     1.19,
+     1.42,
+     0.16
+    ],
+    [
+     1.42,
+     1.58,
+     0.13
+    ],
+    [
+     1.58,
+     2.01,
+     0.25
+    ]
+   ],
+   "links": [
+    "aja_dog",
+    null,
+    null,
+    null,
+    "gbo_to_bark",
+    null,
+    null
+   ],
+   "shows": "gbo_to_bark"
+  }
+ ],
+ "words": {
+  "kekere_small": {
+   "display": "kékeré",
+   "gloss": "small, little, young",
+   "image": "img/kekere_small.webp"
+  },
+  "aja_dog": {
+   "display": "ajá",
+   "gloss": "dog",
+   "image": "img/aja_dog.webp"
+  },
+  "gbo_to_bark": {
+   "display": "gbó",
+   "gloss": "to bark (like a dog)",
+   "image": "img/gbo_to_bark.webp"
+  },
+  "ma_se_bee_stop_that": {
+   "display": "má ṣe bẹ́ẹ̀",
+   "gloss": "don't do that",
+   "image": "img/ma_se_bee_stop_that.webp"
+  },
+  "se_to_do": {
+   "display": "ṣe",
+   "gloss": "to do",
+   "image": "img/se_to_do.webp"
+  },
+  "ile_home": {
+   "display": "ilé",
+   "gloss": "home, house, abode",
+   "image": "img/ile_home.webp"
+  },
+  "baba_father": {
+   "display": "bàbá",
+   "gloss": "father, dad",
+   "image": "img/baba_father.webp"
+  },
+  "si_open": {
+   "display": "ṣí",
+   "gloss": "to open"
+  },
+  "ilekun_door": {
+   "display": "ilẹ̀kùn",
+   "gloss": "door",
+   "image": "img/ilekun_door.webp"
+  },
+  "bata_shoe": {
+   "display": "bàtà",
+   "gloss": "shoe",
+   "image": "img/bata_shoe.webp"
+  },
+  "wa_come": {
+   "display": "wá",
+   "gloss": "come",
+   "image": "img/wa_come.webp"
+  },
+  "mu_take": {
+   "display": "mú",
+   "gloss": "to take, catch, or hold",
+   "image": "img/mu_take.webp"
+  },
+  "ibusun_bed": {
+   "display": "ibùsùn",
+   "gloss": "bed",
+   "image": "img/ibusun_bed.webp"
+  },
+  "sun_to_sleep": {
+   "display": "sùn",
+   "gloss": "to sleep",
+   "image": "img/sun_to_sleep.webp"
+  },
+  "e_you_underdot_high": {
+   "display": "ẹ́",
+   "gloss": "you (second-person singular non-honorific object pronoun following a low- or mid-tone monosyllabic verb)"
+  },
+  "wo_o_wear_it": {
+   "display": "wọ̀ ọ́",
+   "gloss": "Wear it",
+   "image": "img/wo_o_wear_it.webp"
+  },
+  "wo_wear": {
+   "display": "wọ̀",
+   "gloss": "to wear or put on clothing"
+  },
+  "daadaa_good": {
+   "display": "dáadáa",
+   "gloss": "well, good",
+   "image": "img/daadaa_good.webp"
+  }
+ }
+}

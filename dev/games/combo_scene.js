@@ -2,17 +2,18 @@
 // over its still, so a clip that is loading, missing or fails never leaves a blank: the still shows meanwhile and
 // gets a gentle motion of its own (combo_scene.css). The clips start from their still, so the switch is seamless.
 import { el } from './engine/engine.js';
+import { media } from './engine/media.js';
 
 const ART = new URL('./art/', import.meta.url).href;
-export const artUrl = (p) => ART + p;
+export const artUrl = (p) => media(ART + p);
 
 /** `loop`: the clip repeats (Windows); otherwise it plays once and holds its last frame (the theatre). */
 export function scene(c, { loop = false } = {}) {
-  const node = el('div', `scene motion-${c.motion}`, `<img class="still" src="${ART + c.still}" alt="">`);
+  const node = el('div', `scene motion-${c.motion}`, `<img class="still" src="${media(ART + c.still)}" alt="">`);
   let video = null, zzz = null;
   if (c.video) {
     video = document.createElement('video');
-    Object.assign(video, { muted: true, playsInline: true, preload: 'auto', loop, className: 'clip', src: ART + c.video });
+    Object.assign(video, { muted: true, playsInline: true, preload: 'auto', loop, className: 'clip', src: media(ART + c.video) });
     video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
     video.addEventListener('playing', () => node.classList.add('video-on'));
     video.addEventListener('error', () => { video.remove(); video = null; node.classList.remove('video-on'); });

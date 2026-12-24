@@ -1,0 +1,152 @@
+{
+ "version": 1,
+ "frozen": "2026-12-22",
+ "reason": "first frozen version",
+ "policy": {
+  "wrongAccepted": 0.01,
+  "goodStopped": 0.03
+ },
+ "enrolled": [
+  "main"
+ ],
+ "input": "recordings as captured; words up to 5 syllables in sentences",
+ "word": {
+  "confirm": 1.22,
+  "contradict": -3.84,
+  "recordings": 363,
+  "words": 363,
+  "plantedErrors": 1768,
+  "rates": {
+   "goodConfirmed": 0.532,
+   "goodContradicted": 0.03,
+   "recordingsContradicted": 0.03,
+   "wrongConfirmed": 0.01,
+   "wrongContradicted": 0.552,
+   "highLowSwapContradicted": 0.758
+  },
+  "otherHalf": {
+   "goodConfirmed": 0.529,
+   "goodContradicted": 0.036,
+   "recordingsContradicted": 0.036,
+   "wrongConfirmed": 0.011,
+   "wrongContradicted": 0.549,
+   "highLowSwapContradicted": 0.748
+  }
+ },
+ "wordWithSlow": {
+  "confirm": 1.93,
+  "contradict": -4.77,
+  "recordings": 363,
+  "words": 363,
+  "plantedErrors": 1768,
+  "rates": {
+   "goodConfirmed": 0.672,
+   "goodContradicted": 0.03,
+   "recordingsContradicted": 0.03,
+   "wrongConfirmed": 0.01,
+   "wrongContradicted": 0.79,
+   "highLowSwapContradicted": 0.931
+  },
+  "otherHalf": {
+   "goodConfirmed": 0.674,
+   "goodContradicted": 0.035,
+   "recordingsContradicted": 0.035,
+   "wrongConfirmed": 0.011,
+   "wrongContradicted": 0.788,
+   "highLowSwapContradicted": 0.927
+  }
+ },
+ "sentence": {
+  "confirm": 1.4,
+  "contradict": -2.83,
+  "recordings": 292,
+  "words": 1651,
+  "plantedErrors": 5620,
+  "rates": {
+   "goodConfirmed": 0.455,
+   "goodContradicted": 0.03,
+   "recordingsContradicted": 0.151,
+   "wrongConfirmed": 0.01,
+   "wrongContradicted": 0.497,
+   "highLowSwapContradicted": 0.637
+  },
+  "otherHalf": {
+   "goodConfirmed": 0.455,
+   "goodContradicted": 0.03,
+   "recordingsContradicted": 0.15,
+   "wrongConfirmed": 0.01,
+   "wrongContradicted": 0.496,
+   "highLowSwapContradicted": 0.632
+  }
+ },
+ "run": "words-2026-12-22",
+ "data": {
+  "raw.pkl": "419963e95d66504d2c2780f58ec8c956f7053c60ea58b862a60a21ebb9caf157",
+  "slow.pkl": "b4bc27c8939ce4790e7530cdcfaefbb5404c192109b554f41b335c82267b8dea",
+  "sentences.pkl": "f8dfdc457165c16de1c564d1043c46bca8114ebc8434213f27a0af94ba864fa3"
+ },
+ "models": {
+  "sentence": [
+   {
+    "file": "base/b1.pt",
+    "sha256": "5cfefe28ec15af8cb6355aec28db050ad6a6eb9360fd494e0d34a88ecce3eea0"
+   },
+   {
+    "file": "base/b2.pt",
+    "sha256": "fb81a8add08f7fc437c682791c725a035fe17abaa47e1b2d78ab29a3e87ad1bb"
+   }
+  ],
+  "word": [
+   {
+    "file": "adapted/words-2026-12-22/b1_fold0.pt",
+    "fold": 0,
+    "sha256": "71b0ff7ef593b04c3f7ce6e2472abdf3ea666360b7284780e17608218937948c"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b1_fold1.pt",
+    "fold": 1,
+    "sha256": "31b28ae7973852fcd036855555decff338d3ab295c175ac56b0b1ff2f7c6a36f"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b1_fold2.pt",
+    "fold": 2,
+    "sha256": "fe2ee3f215cf41a79700df4ca8de726f095736b145c9a4d6817a4ebbc57bea6c"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b1_fold3.pt",
+    "fold": 3,
+    "sha256": "a2ec18583b3873a458e42cedd3686574e9077eb6934e50fba6abb1d43c46224d"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b1_fold4.pt",
+    "fold": 4,
+    "sha256": "c99a4eb5dc81f6052c759663533d1208440e6117e328ed37743bb3b971d89b22"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b2_fold0.pt",
+    "fold": 0,
+    "sha256": "141f09e6a1d19678349cc6c53dfcbf2a7af454cbc622dc75adb57a1bcd6352f9"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b2_fold1.pt",
+    "fold": 1,
+    "sha256": "22ee36e89668316ca7c4b2622e8c5280dfc0526c06a9a56487bcebee2f2e1ace"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b2_fold2.pt",
+    "fold": 2,
+    "sha256": "732011c72d4a1f0789c4f2234ccc93e3eebd9f78f4f38083250d3544be6d7309"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b2_fold3.pt",
+    "fold": 3,
+    "sha256": "7685ce6b92bc95410f390e68e5bb1655199c85e738a49081095903ffa0e782b8"
+   },
+   {
+    "file": "adapted/words-2026-12-22/b2_fold4.pt",
+    "fold": 4,
+    "sha256": "f1b15dc71a24de9ffc4c8743c4f32adc20aba0b779d9f2106c34ea5462debd29"
+   }
+  ]
+ }
+}

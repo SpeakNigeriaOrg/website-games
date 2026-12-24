@@ -1,0 +1,133 @@
+{
+ "ounje": {
+  "text": "oúnjẹ",
+  "url": "../../content/audio/5cc6d501-e84e-4256-bfaf-6387bd9787cc.mp3",
+  "dur": 0.828
+ },
+ "jeun": {
+  "text": "jẹun",
+  "url": "../../content/audio/16c23405-11e0-40fc-b088-360c9575df7f.mp3",
+  "dur": 0.88
+ },
+ "rice": {
+  "text": "ìrẹsì",
+  "url": "../../content/audio/f1ded58d-e19c-4a07-b1d6-8f57ad3be801.mp3",
+  "dur": 0.8
+ },
+ "iyan": {
+  "text": "iyán",
+  "url": "../../content/audio/dd747264-f81c-4250-9038-ed0d32bb08d5.mp3",
+  "dur": 0.642
+ },
+ "amala": {
+  "text": "àmàlà",
+  "url": "../../content/audio/ebe36030-b638-4659-b141-3fb49e0bb6e0.mp3",
+  "dur": 1.161
+ },
+ "beans": {
+  "text": "èwà",
+  "url": "../../content/audio/72646732-7653-4eda-ae71-2f925f115b47.mp3",
+  "dur": 0.537
+ },
+ "yam": {
+  "text": "iṣu",
+  "url": "../../content/audio/fa447583-1d7d-4f9c-a701-b9cee7974952.mp3",
+  "dur": 0.869
+ },
+ "plantain": {
+  "text": "ọ̀gẹ̀dẹ̀ àgbagbà",
+  "url": "../../content/audio/836d6e23-a3d8-42c7-b515-2817bab3d231.mp3",
+  "dur": 1.22
+ },
+ "hungry": {
+  "text": "Ebi ń pa mí.",
+  "url": "../../content/audio/ex-b52f48dd-a8ea-49de-8e6d-312629993bbd.mp3",
+  "dur": 1.069,
+  "sentence": true,
+  "marks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "wantEat": {
+  "text": "Mo fẹ́ jẹun.",
+  "url": "../../content/audio/ex-0235b1d2-f098-484c-847d-6d5c32d4f0f2.mp3",
+  "dur": 1.511,
+  "sentence": true,
+  "marks": [
+   null,
+   null,
+   "jeun"
+  ]
+ },
+ "wantFood": {
+  "text": "Mo fẹ́ jẹ oúnjẹ.",
+  "url": "../../content/audio/ex-100dd84d-f51a-4949-8174-788f330d2741.mp3",
+  "dur": 1.45,
+  "sentence": true,
+  "marks": [
+   null,
+   null,
+   "jeun",
+   "ounje"
+  ]
+ },
+ "wantYam": {
+  "text": "Mo fẹ́ jẹ iṣu.",
+  "url": "../../content/audio/ex-b92ba7e7-1f0d-45cb-823c-164f0a264d29.mp3",
+  "dur": 1.22,
+  "sentence": true,
+  "marks": [
+   null,
+   null,
+   "jeun",
+   null
+  ]
+ },
+ "wantIyan": {
+  "text": "Mo fẹ́ jẹ Iyán àti ọbẹ̀ ẹ̀gúsí.",
+  "url": "../../content/audio/ex-6186640a-1066-46a0-b07d-f802a1ca1edc.mp3",
+  "dur": 2.141,
+  "sentence": true,
+  "marks": [
+   null,
+   null,
+   "jeun",
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "eaten": {
+  "text": "Mo ti jẹun.",
+  "url": "../../content/audio/ex-7c099fec-3a22-4232-9054-7c6a996c6c69.mp3",
+  "dur": 1.106,
+  "sentence": true,
+  "marks": [
+   null,
+   null,
+   "jeun"
+  ]
+ },
+ "hot": {
+  "text": "Oúnjẹ náà gbóná; jọ̀wọ́, dúró díẹ̀ kí ó fi tutù.",
+  "url": "../../content/audio/ex-a4bcd53e-247e-48e2-88c5-8824ca105f24.mp3",
+  "dur": 4.82,
+  "sentence": true,
+  "marks": [
+   "ounje",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

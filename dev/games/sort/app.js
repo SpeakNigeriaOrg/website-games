@@ -8,6 +8,7 @@
 // carried by the ghost hand; that thing stays as an example. Demand: meaning from the heard word alone (apply).
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
 import { fit, PLACES, PLACE_ORDER, placeOf } from './fit.js';
+import { media } from '../engine/media.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): places in the scene and parcels in the round.
 const N_PLACES = path.pickLevel([2, 3, 3]);
@@ -34,7 +35,7 @@ const misses = new Map(); // word id -> wrong placements this round (two: the gh
 /** Places on a grid that gives the smallest place the most room; the parcel waits at the bottom centre. */
 function layout() {
   const W = innerWidth, H = innerHeight, landscape = W > H;
-  bg.src = landscape ? '../art/bg_sort_wide.png' : '../art/bg_sort_tall.png';
+  bg.src = landscape ? media('../art/bg_sort_wide.png') : media('../art/bg_sort_tall.png');
   const B = landscape ? Math.min(H * 0.27, 124) : Math.min(W * 0.34, H * 0.15, 150);
   dock = { x: W / 2, y: H - (landscape ? 12 : 30) - B / 2, size: B };
   Object.assign(parcel.style, { left: dock.x - B / 2 + 'px', top: dock.y - B / 2 + 'px', width: B + 'px', height: B + 'px' });
@@ -105,7 +106,7 @@ function buildRound() {
   example = teachWord;
   placesEl.innerHTML = '';
   places = chosen.map((p) => {
-    const node = el('button', 'place', `<img src="../art/${p.art}" alt=""><div class="spots"></div>`);
+    const node = el('button', 'place', `<img src="${media(`../art/${p.art}`)}" alt=""><div class="spots"></div>`);
     node.setAttribute('aria-label', 'place');
     node.dataset.choice = ''; // keyboard: the places are the choices
     node.dataset.place = p.id;
@@ -197,6 +198,7 @@ async function right(p) {
   await animate(parcelImg, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.35) rotate(-6deg)', opacity: 0 }], { duration: 260, fill: 'none' });
   parcel.classList.add('gone');
   confetti(c.x, c.y, 22);
+  const old = p.things.indexOf(w); if (old >= 0) { p.things.splice(old, 1); p.spots.children[old].remove(); } // asked for again after a miss: one of each is enough
   const thing = p.spots.appendChild(card(w, 'thing'));
   thing.style.visibility = 'hidden';
   p.things.push(w);
@@ -214,8 +216,9 @@ async function right(p) {
   thing.classList.remove('speaking');
   sfx.cheer();
   if (!turn.teaching) {
-    const clean = queue.done() && !turn.helped;
-    memory.seen(w.id, clean);
+    if (turn.helped) { queue.shown(); misses.delete(w.id); } // the hand showed where: it comes again, and then without the hand
+    const clean = queue.done();
+    queue.remember(w.id);
     if (clean) strip.add(`<img src="${w.image}" alt="">`);
   }
   await sleep(500);
@@ -248,7 +251,7 @@ async function wrong(p) {
   if (!turn.teaching) {
     queue.miss();
     queue.done();
-    memory.seen(w.id, false);
+    queue.remember(w.id);
     misses.set(w.id, (misses.get(w.id) || 0) + 1);
   }
   endTurn();
@@ -282,8 +285,8 @@ async function nextTurn() {
     await drop(place, true);
     return;
   }
-  await shell.prompt(async () => { await sleep(150); await say(); });
-  if (turn?.helped) await ghost.tap(place.el); // after two misses of this word, the hand shows where it goes
+  const heard = await shell.prompt(async () => { await sleep(150); await say(); }, { answerable: true });
+  if (heard && turn?.helped) await ghost.tap(place.el); // after two misses of this word, the hand shows where it goes
 }
 
 /** The ghost hand presses the parcel and drags it to the place. */
@@ -313,7 +316,7 @@ async function endRound() {
   shell.clearIdle();
   const shown = places.map((p) => {
     const [x, y, w, h] = SPOTS[p.id];
-    return `<div class="fin-place" style="aspect-ratio:${p.aspect}"><img src="../art/${p.def.art}" alt="">
+    return `<div class="fin-place" style="aspect-ratio:${p.aspect}"><img src="${media(`../art/${p.def.art}`)}" alt="">
       <div class="fin-spots" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">${p.things.map((t) => `<img src="${t.image}" alt="">`).join('')}</div></div>`;
   }).join('');
   finale(`<div class="fin-places">${shown}</div>`, startRound);

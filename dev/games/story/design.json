@@ -1,0 +1,17 @@
+{
+  "game": "story",
+  "strand": "text",
+  "mode": "be shown, with two turns of practise",
+  "ages": null,
+  "verb": "listen",
+  "child_goal": "Find out what happens to the child who fell",
+  "loop": "Hear a line, watch it happen, turn the page; twice the story waits for you",
+  "decided_by": "meaning",
+  "feelings": ["narrative", "fellowship", "comedy"],
+  "ear_dial": ["none: one story, the same lines"],
+  "hand_dial": ["none"],
+  "beats": {"safe": "two pictures with nothing to do but touch", "harder": "three things on the plank; the line names one", "surprise": "nobody asked for food by name: the line says why the child is grumbling", "mastery": "the whole story straight through"},
+  "miss_costs_s": 1.25,
+  "persists": "the page you were on; the film, once you have been to the end",
+  "tests": {"sound_off": "by reasoning only: three things shuffled, nothing drawn differs, so one in three", "random_touch_pct": 0, "echo": "none: no word is matched to a sound", "decisions_per_min": 3.8}
+}

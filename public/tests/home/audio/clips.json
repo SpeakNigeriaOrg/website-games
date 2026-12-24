@@ -1,0 +1,57 @@
+{
+ "clips": {
+  "key": [
+   "f",
+   "m"
+  ],
+  "mat": [
+   "f",
+   "m"
+  ],
+  "book": [
+   "f"
+  ],
+  "clothup": [
+   "f"
+  ],
+  "spoonup": [
+   "f"
+  ],
+  "cover": [
+   "f",
+   "m"
+  ],
+  "bed": [
+   "f"
+  ],
+  "nutspop": [
+   "f",
+   "m"
+  ],
+  "meatfish": [
+   "f",
+   "m"
+  ],
+  "breadbeans": [
+   "f"
+  ],
+  "fan": [
+   "m"
+  ],
+  "water": [
+   "f",
+   "m"
+  ],
+  "knock": [
+   "f"
+  ],
+  "garri": [
+   "f",
+   "m"
+  ],
+  "leaf": [
+   "f",
+   "m"
+  ]
+ }
+}

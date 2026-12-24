@@ -1,0 +1,109 @@
+{
+  "order": 4,
+  "slug": "body-parts",
+  "kind": "topic",
+  "shelf": "topic",
+  "question": "Parts of the body in Yorùbá",
+  "crumb": "Parts of the body",
+  "teaser": "Head, eyes, ears, nose and more, each with its voice",
+  "title": "Body parts in Yorùbá, with audio: orí, ojú, etí, imú | Speak Nigeria",
+  "description": "Parts of the body in Yorùbá, each in a native speaker's voice with its tones drawn: orí (head), ojú (eye), etí (ear), imú (nose). With a one-minute game.",
+  "lede": "Start at the top. Tap any picture to hear it.",
+  "headline": "ori_head",
+  "groups": [
+    {
+      "k": "Head and face",
+      "title": "From the top",
+      "ids": [
+        "ori_head",
+        "oju_eye",
+        "eti_ear",
+        "imu_nose",
+        "enu_mouth",
+        "eyin_tooth",
+        "ete_lip",
+        "irun_hair"
+      ]
+    },
+    {
+      "k": "The rest of you",
+      "title": "Neck to toe",
+      "ids": [
+        "orun_neck",
+        "aya_chest",
+        "ikun_stomach",
+        "eyin_back",
+        "orunkun_knee",
+        "ese_leg",
+        "eekanna_nail",
+        "idodo_navel",
+        "itan_thigh"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "at": "end",
+      "k": "Listen for this",
+      "h": "Two words that look alike",
+      "p": [
+        "{{eyin_tooth}} is a tooth and {{eyin_back}} is your back. The letters are nearly the same; the dots and the tune are not. Play one after the other and hear the difference before you read it."
+      ],
+      "src": "Both spellings are from our dictionary."
+    }
+  ],
+  "built": {
+    "title": "A word with another inside it",
+    "note": "Some body words are built from smaller ones. Hear the whole, then the piece.",
+    "ids": [
+      "orunkun_knee"
+    ]
+  },
+  "examples": [
+    "b4b933f9",
+    "39a8fa75"
+  ],
+  "game": {
+    "find": [
+      "ori_head",
+      "oju_eye",
+      "eti_ear",
+      "imu_nose",
+      "enu_mouth",
+      "ese_leg",
+      "irun_hair",
+      "eyin_tooth"
+    ],
+    "say": [
+      "eti_ear",
+      "irun_hair",
+      "orunkun_knee"
+    ]
+  },
+  "parents": {
+    "title": "Try this at bath time",
+    "steps": [
+      "Name what you wash, one word each: {{ori_head}}, {{eti_ear}}, {{imu_nose}}, {{ese_leg}}.",
+      "Then ask without pointing. Say {{imu_nose}} and wait for a finger to find a nose.",
+      "Swap: your child says the word and you touch the wrong place on purpose. Being corrected by your child is the lesson.",
+      "Three words tonight, the same three tomorrow, one new one after that."
+    ]
+  },
+  "next": {
+    "pages": [
+      "first-words",
+      "animals",
+      "things-parents-say"
+    ],
+    "games": [
+      "giant",
+      "river"
+    ]
+  },
+  "labels": {
+    "ikun_stomach": "belly",
+    "ese_leg": "leg, foot",
+    "idodo_navel": "belly button",
+    "kun_kneel": "kneel"
+  }
+}

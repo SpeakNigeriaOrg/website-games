@@ -22,3 +22,5 @@ export const fit = {
   curated: LEVELS[3].map((k) => CMDS[k]),
   canUse(w) { return usable(w) && this.curated.includes(w.id); },
 };
+// One curriculum over two games (plan/spec/words-and-curriculum.md, 4.4).
+export { ladder } from '../helper/fit.js';

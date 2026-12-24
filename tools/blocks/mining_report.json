@@ -1,0 +1,236 @@
+{
+ "builtAt": "2026-12-23T06:15:58.662Z",
+ "kaikki": "6284 entries",
+ "key": {
+  "kitWords": 366,
+  "decomposed": 103,
+  "noParts": 175,
+  "undecided": 88
+ },
+ "score": {
+  "wiktionary-template": {
+   "proposedOnDecomposed": 31,
+   "right": 23,
+   "sharesAPart": 8,
+   "different": 0,
+   "proposedOnNoParts": 8,
+   "proposedOnUndecided": 25,
+   "precision": 0.59,
+   "precisionAmongDecomposed": 0.74,
+   "recall": 0.22
+  },
+  "wiktionary-prose": {
+   "proposedOnDecomposed": 1,
+   "right": 1,
+   "sharesAPart": 0,
+   "different": 0,
+   "proposedOnNoParts": 0,
+   "proposedOnUndecided": 0,
+   "precision": 1,
+   "precisionAmongDecomposed": 1,
+   "recall": 0.01
+  },
+  "phrase": {
+   "proposedOnDecomposed": 45,
+   "right": 37,
+   "sharesAPart": 7,
+   "different": 1,
+   "proposedOnNoParts": 0,
+   "proposedOnUndecided": 0,
+   "precision": 0.82,
+   "precisionAmongDecomposed": 0.82,
+   "recall": 0.36
+  },
+  "prefix+verb": {
+   "proposedOnDecomposed": 9,
+   "right": 6,
+   "sharesAPart": 3,
+   "different": 0,
+   "proposedOnNoParts": 17,
+   "proposedOnUndecided": 22,
+   "precision": 0.23,
+   "precisionAmongDecomposed": 0.67,
+   "recall": 0.06
+  },
+  "verb+noun": {
+   "proposedOnDecomposed": 13,
+   "right": 6,
+   "sharesAPart": 6,
+   "different": 1,
+   "proposedOnNoParts": 1,
+   "proposedOnUndecided": 1,
+   "precision": 0.43,
+   "precisionAmongDecomposed": 0.46,
+   "recall": 0.06
+  },
+  "ní+noun": {
+   "proposedOnDecomposed": 1,
+   "right": 1,
+   "sharesAPart": 0,
+   "different": 0,
+   "proposedOnNoParts": 0,
+   "proposedOnUndecided": 0,
+   "precision": 1,
+   "precisionAmongDecomposed": 1,
+   "recall": 0.01
+  },
+  "reduplication": {
+   "proposedOnDecomposed": 1,
+   "right": 1,
+   "sharesAPart": 0,
+   "different": 0,
+   "proposedOnNoParts": 3,
+   "proposedOnUndecided": 0,
+   "precision": 0.25,
+   "precisionAmongDecomposed": 1,
+   "recall": 0.01
+  }
+ },
+ "wiktionaryTemplateWhereSenseAgrees": {
+  "proposed": 31,
+  "right": 23,
+  "onNoParts": 6,
+  "precision": 0.62
+ },
+ "undecided": {
+  "undecidedWithACandidate": 37,
+  "undecidedWithAWiktionaryCandidate": 25,
+  "undecidedWithOnlyShapeCandidates": 12,
+  "everyFreePartRecorded": 10
+ },
+ "examples": {
+  "wiktionary-template": {
+   "right": [
+    "sunkún",
+    "àkàrà òyìnbó",
+    "pẹja",
+    "orúnkún",
+    "ẹlẹ́dẹ̀",
+    "ṣeré",
+    "rẹ́rìn-ín",
+    "paná"
+   ],
+   "different": [
+    "ọkọ̀ ayọ́kẹ́lẹ́: proposed ọkọ̀ + ayọ́kẹ́lẹ́; database ọkọ̀ + ayọ̀ + kẹ́lẹ́",
+    "àmọ̀tẹ́kùn: proposed à- + mọ̀ + tó + tó + ẹkùn; database à- + mọ̀ + tó + ẹkùn",
+    "ẹ̀rọ asọ̀rọ̀mágbèsì: proposed ẹ̀rọ + a + sọ̀rọ̀ + má + gbà + èsì; database ẹ̀rọ + asọ̀rọ̀mágbèsì",
+    "àwòrán: proposed à- + wò + rán; database à- + wò + rántí",
+    "ẹ̀rọ amóhùnmáwòrán: proposed ẹ̀rọ + a- + mú + ohùn + mú + àwòrán; database ẹ̀rọ + amóhùnmáwòrán",
+    "òyìyà: proposed ò- + yíyà; database ò- + yà + yà",
+    "ìkólẹ̀: proposed ì- + kó + ilẹ̀; database ì- + kó + ilé",
+    "ràn lọ́wọ́: proposed ràn + ní + ọwọ́; database rán + -ní- + ọwọ́"
+   ],
+   "onNoParts": [
+    "alùpùpù (motorcycle): a- + lù + pùpù",
+    "jẹun (to eat food): jẹ + ohun",
+    "jókòó (to sit (down)): jó + òkó",
+    "pàtẹ́wọ́ (to clap, to applaud): pa + àtẹ́ + ọwọ́",
+    "dáadáa (well, good): dáa",
+    "ọ̀kẹ́rẹ́ (A squirrel of any species): ọ̀- + kẹ́rẹ́",
+    "ẹkùn (boundary; district, region, ne): ẹ- + kùn",
+    "ibú (a fall; (especially) accidenta): i- + bú"
+   ]
+  },
+  "wiktionary-prose": {
+   "right": [
+    "sọ̀rọ̀"
+   ],
+   "different": [],
+   "onNoParts": []
+  },
+  "phrase": {
+   "right": [
+    "ọkọ̀ panápaná",
+    "àkàrà òyìnbó",
+    "ìka ọwọ́",
+    "ọ̀dọ́ àgùtàn",
+    "fi sílẹ̀",
+    "má ṣe bẹ́ẹ̀",
+    "fún mi",
+    "sọ ọ́ nù"
+   ],
+   "different": [
+    "ọ̀gẹ̀dẹ̀ àgbagbà: proposed ọ̀gẹ̀dẹ̀ + àgbagbà; database ọ̀gẹ̀dè + àgbagbà",
+    "o ṣé: proposed o + ṣé; database o + ṣeun",
+    "dìí mú: proposed dìí + mú; database dì + í + mú",
+    "ọkọ̀ ayọ́kẹ́lẹ́: proposed ọkọ̀ + ayọ́kẹ́lẹ́; database ọkọ̀ + ayọ̀ + kẹ́lẹ́",
+    "ẹ jọ̀ọ́: proposed ẹ + jọ̀ọ́; database ẹ + jọ̀wọ́",
+    "àbúrò lọ́kùnrin: proposed àbúrò + lọ́kùnrin; database àbúrò + -ní- + ọkùnrin",
+    "ràn lọ́wọ́: proposed ràn + lọ́wọ́; database rán + -ní- + ọwọ́",
+    "rìn lára: proposed rìn + lára; database rìn + ní + ara"
+   ],
+   "onNoParts": []
+  },
+  "prefix+verb": {
+   "right": [
+    "ẹkùn",
+    "ìdáná",
+    "ìfẹ́",
+    "ẹ̀rín",
+    "ìná",
+    "àná"
+   ],
+   "different": [
+    "ìṣeré: proposed ì- + ṣeré; database ṣeré",
+    "ìkólẹ̀: proposed ì- + kólẹ̀; database ì- + kó + ilé",
+    "èyí: proposed è- + yí; database è- + yìí"
+   ],
+   "onNoParts": [
+    "ohun (thing): o- + hun",
+    "ayé (world): a- + yé",
+    "ọkà (Grains (typically millet, sorg): ọ- + kà",
+    "olù- (non-productive agent prefix): o- + lù",
+    "ajá (dog): a- + já",
+    "omi (water): o- + mi",
+    "ẹ̀gbọ́n (older sibling): ẹ̀- + gbọ́n",
+    "àga (chair, stool): à- + ga",
+    "abọ́ (Bowl, plate. Typically a durab): a- + bọ́",
+    "ẹkùn (boundary; district, region, ne): ẹ- + kùn",
+    "ohùn (voice, sound): o- + hùn",
+    "ọ̀rọ̀ (word): ọ̀- + rọ̀",
+    "ìyá (mother, mom): ì- + yá",
+    "ọkọ (husband, male): ọ- + kọ"
+   ]
+  },
+  "verb+noun": {
+   "right": [
+    "ṣeré",
+    "paná",
+    "rántí",
+    "sọ̀rọ̀",
+    "wòran",
+    "parí"
+   ],
+   "different": [
+    "sunkún: proposed sun + ikùn; database sun + ẹkún",
+    "sílẹ̀: proposed sọ + ilẹ̀; database sí + ilẹ̀",
+    "dáná: proposed dì + àná; database dá + iná",
+    "dìmú: proposed dì + imú; database dì + mú",
+    "dìmọ́: proposed dì + ọmọ; database dì + mọ́",
+    "yára: proposed yà + ara; database yá + ara",
+    "lọ́dún: proposed lọ + ọdún; database ní + ọdún"
+   ],
+   "onNoParts": [
+    "yàrá (room): yà + ara"
+   ]
+  },
+  "ní+noun": {
+   "right": [
+    "lọ́dún"
+   ],
+   "different": [],
+   "onNoParts": []
+  },
+  "reduplication": {
+   "right": [
+    "kẹ́lẹ́kẹ́lẹ́"
+   ],
+   "different": [],
+   "onNoParts": [
+    "kẹ́tẹ́kẹ́tẹ́ (ass, donkey): kẹ́tẹ́ + kẹ́tẹ́",
+    "dáadáa (well, good): dáa + dáa",
+    "tòlótòló (turkey): tòló + tòló"
+   ]
+  }
+ }
+}

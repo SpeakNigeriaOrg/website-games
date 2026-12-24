@@ -1,0 +1,118 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "sentences": {
+  "boy": {
+   "id": "e7625d0c-07cf-4c1e-9953-d74ce69ef0e4",
+   "time": "morning",
+   "words": [
+    "Mo",
+    "wẹ̀",
+    "ní",
+    "òwúrọ̀."
+   ],
+   "gloss": "I bathed in the morning.",
+   "audio": "audio/ex-e7625d0c-07cf-4c1e-9953-d74ce69ef0e4.mp3",
+   "seconds": 1.438,
+   "times": [
+    [
+     0.09,
+     0.41
+    ],
+    [
+     0.41,
+     0.59
+    ],
+    [
+     0.59,
+     0.82
+    ],
+    [
+     0.82,
+     1.3
+    ]
+   ]
+  },
+  "dad": {
+   "id": "e5e8300a-010d-45bf-9a84-bddf8129fb24",
+   "time": "night",
+   "words": [
+    "Bàbá",
+    "dé",
+    "ilé",
+    "ní",
+    "alẹ́."
+   ],
+   "gloss": "Father arrived home at night.",
+   "audio": "audio/ex-e5e8300a-010d-45bf-9a84-bddf8129fb24.mp3",
+   "seconds": 1.86,
+   "times": [
+    [
+     0.01,
+     0.3
+    ],
+    [
+     0.3,
+     0.63
+    ],
+    [
+     0.63,
+     0.95
+    ],
+    [
+     0.95,
+     1.16
+    ],
+    [
+     1.16,
+     1.68
+    ]
+   ]
+  },
+  "dog": {
+   "id": "a8d2c7a3-b09f-4962-915f-090c0186e49e",
+   "time": "night",
+   "words": [
+    "Ajá",
+    "náà",
+    "máa",
+    "ń",
+    "gbó",
+    "ní",
+    "alẹ́."
+   ],
+   "gloss": "The dog is always barking at night.",
+   "audio": "audio/ex-a8d2c7a3-b09f-4962-915f-090c0186e49e.mp3",
+   "seconds": 2.151,
+   "times": [
+    [
+     0.07,
+     0.5
+    ],
+    [
+     0.5,
+     0.79
+    ],
+    [
+     0.79,
+     1.11
+    ],
+    [
+     1.11,
+     1.19
+    ],
+    [
+     1.19,
+     1.42
+    ],
+    [
+     1.42,
+     1.58
+    ],
+    [
+     1.58,
+     2.01
+    ]
+   ]
+  }
+ }
+}

@@ -42,6 +42,8 @@
 .pic-cloud::before, .pic-cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
 .pic-cloud::before { width: 22%; height: 22%; left: 18%; bottom: -14%; }
 .pic-cloud::after { width: 12%; height: 12%; left: 12%; bottom: -27%; }
+.pic-cloud.beside::before { left: auto; right: -5%; bottom: 3%; }
+.pic-cloud.beside::after { left: auto; right: -15%; bottom: -3%; }
 .pic-cloud img { width: 84%; height: 84%; object-fit: contain; position: relative; z-index: 1; }
 .pic-cloud.pulse { animation: cloudpulse .8s ease-in-out infinite; }
 @keyframes cloudpulse { 50% { transform: scale(1.08); } }
@@ -58,6 +60,7 @@
   transform: rotate(var(--rot, 0deg)); touch-action: none; z-index: 4;
   filter: drop-shadow(0 4px 0 rgba(0,0,0,.15));
 }
+.car::after { content: ''; position: absolute; inset: -8px; } /* a finger's width, however small the carriage is drawn */
 .car .body { fill: var(--car); }
 .car .dark { fill: color-mix(in srgb, var(--car) 68%, #2b2118); }
 .car.speaking { filter: drop-shadow(0 0 10px #fff6a8) drop-shadow(0 0 5px #ffd23f); animation: hopc .35s ease-in-out infinite; }

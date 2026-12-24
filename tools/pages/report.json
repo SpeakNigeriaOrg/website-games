@@ -1,0 +1,555 @@
+{
+ "builtAt": "2026-12-22",
+ "pages": [
+  {
+   "page": "yoruba/thank-you/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/thank-you/",
+   "recordings": 1,
+   "sentences": 0,
+   "game": true,
+   "bytes": {
+    "html": 15724,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 49833,
+    "htmlCssJsGzip": 16298,
+    "htmlCssJsBrotli": 13993,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 9836,
+    "allAudioIfEveryButtonIsPlayed": 51536,
+    "allPicturesIfScrolledToTheEnd": 60064
+   },
+   "files": {
+    "audio": 4,
+    "pictures": 6
+   }
+  },
+  {
+   "page": "yoruba/please/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/please/",
+   "recordings": 1,
+   "sentences": 3,
+   "game": true,
+   "bytes": {
+    "html": 15951,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 50060,
+    "htmlCssJsGzip": 16082,
+    "htmlCssJsBrotli": 13789,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 8972,
+    "allAudioIfEveryButtonIsPlayed": 81748,
+    "allPicturesIfScrolledToTheEnd": 55676
+   },
+   "files": {
+    "audio": 5,
+    "pictures": 6
+   }
+  },
+  {
+   "page": "yoruba/sorry/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/sorry/",
+   "recordings": 1,
+   "sentences": 1,
+   "game": true,
+   "bytes": {
+    "html": 13602,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 47711,
+    "htmlCssJsGzip": 15600,
+    "htmlCssJsBrotli": 13461,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 7820,
+    "allAudioIfEveryButtonIsPlayed": 28336,
+    "allPicturesIfScrolledToTheEnd": 56294
+   },
+   "files": {
+    "audio": 2,
+    "pictures": 6
+   }
+  },
+  {
+   "page": "yoruba/body-parts/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/body-parts/",
+   "recordings": 17,
+   "sentences": 2,
+   "game": true,
+   "bytes": {
+    "html": 22468,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 56577,
+    "htmlCssJsGzip": 16301,
+    "htmlCssJsBrotli": 13999,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 13580,
+    "allAudioIfEveryButtonIsPlayed": 250628,
+    "allPicturesIfScrolledToTheEnd": 187876
+   },
+   "files": {
+    "audio": 19,
+    "pictures": 22
+   }
+  },
+  {
+   "page": "yoruba/animals/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/animals/",
+   "recordings": 17,
+   "sentences": 3,
+   "game": true,
+   "bytes": {
+    "html": 24259,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 58368,
+    "htmlCssJsGzip": 16487,
+    "htmlCssJsBrotli": 14178,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 11276,
+    "allAudioIfEveryButtonIsPlayed": 329236,
+    "allPicturesIfScrolledToTheEnd": 218688
+   },
+   "files": {
+    "audio": 23,
+    "pictures": 21
+   }
+  },
+  {
+   "page": "yoruba/food/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/food/",
+   "recordings": 15,
+   "sentences": 5,
+   "game": true,
+   "bytes": {
+    "html": 22542,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 56651,
+    "htmlCssJsGzip": 16312,
+    "htmlCssJsBrotli": 14069,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 10700,
+    "allAudioIfEveryButtonIsPlayed": 247792,
+    "allPicturesIfScrolledToTheEnd": 201186
+   },
+   "files": {
+    "audio": 20,
+    "pictures": 20
+   }
+  },
+  {
+   "page": "yoruba/family/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/family/",
+   "recordings": 8,
+   "sentences": 2,
+   "game": true,
+   "bytes": {
+    "html": 23698,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 57807,
+    "htmlCssJsGzip": 16909,
+    "htmlCssJsBrotli": 14497,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 11564,
+    "allAudioIfEveryButtonIsPlayed": 292692,
+    "allPicturesIfScrolledToTheEnd": 92727
+   },
+   "files": {
+    "audio": 15,
+    "pictures": 13
+   }
+  },
+  {
+   "page": "yoruba/months/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/months/",
+   "recordings": 12,
+   "sentences": 0,
+   "game": true,
+   "bytes": {
+    "html": 20192,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 54301,
+    "htmlCssJsGzip": 15843,
+    "htmlCssJsBrotli": 13570,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 9548,
+    "allAudioIfEveryButtonIsPlayed": 111696,
+    "allPicturesIfScrolledToTheEnd": 129882
+   },
+   "files": {
+    "audio": 12,
+    "pictures": 17
+   }
+  },
+  {
+   "page": "yoruba/things-parents-say/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/things-parents-say/",
+   "recordings": 22,
+   "sentences": 8,
+   "game": true,
+   "bytes": {
+    "html": 27160,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 61269,
+    "htmlCssJsGzip": 17161,
+    "htmlCssJsBrotli": 14742,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 8972,
+    "allAudioIfEveryButtonIsPlayed": 571264,
+    "allPicturesIfScrolledToTheEnd": 247798
+   },
+   "files": {
+    "audio": 32,
+    "pictures": 28
+   }
+  },
+  {
+   "page": "yoruba/first-words/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/first-words/",
+   "recordings": 14,
+   "sentences": 4,
+   "game": true,
+   "bytes": {
+    "html": 21138,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 55247,
+    "htmlCssJsGzip": 16201,
+    "htmlCssJsBrotli": 13950,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 11564,
+    "allAudioIfEveryButtonIsPlayed": 295704,
+    "allPicturesIfScrolledToTheEnd": 176588
+   },
+   "files": {
+    "audio": 18,
+    "pictures": 17
+   }
+  },
+  {
+   "page": "yoruba/kids/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/kids/",
+   "recordings": 10,
+   "sentences": 0,
+   "game": true,
+   "bytes": {
+    "html": 20002,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 54111,
+    "htmlCssJsGzip": 15923,
+    "htmlCssJsBrotli": 13695,
+    "engineOnGameTap": 76355,
+    "engineOnGameTapGzip": 28117,
+    "fonts": 34264,
+    "headlineAudio": 11276,
+    "allAudioIfEveryButtonIsPlayed": 113912,
+    "allPicturesIfScrolledToTheEnd": 208638
+   },
+   "files": {
+    "audio": 10,
+    "pictures": 23
+   }
+  },
+  {
+   "page": "index.html",
+   "url": "https://games.speaknigeria.org/learn/",
+   "recordings": 0,
+   "sentences": 0,
+   "game": false,
+   "bytes": {
+    "html": 10113,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 44222,
+    "htmlCssJsGzip": 13793,
+    "htmlCssJsBrotli": 11894,
+    "engineOnGameTap": 0,
+    "engineOnGameTapGzip": 0,
+    "fonts": 34264,
+    "headlineAudio": 0,
+    "allAudioIfEveryButtonIsPlayed": 0,
+    "allPicturesIfScrolledToTheEnd": 163222
+   },
+   "files": {
+    "audio": 0,
+    "pictures": 15
+   }
+  }
+ ],
+ "notPlayed": {
+  "o_you": {
+   "display": "o",
+   "why": "the kit's automatic gates do not pass this take: capture (clipping)",
+   "pages": [
+    "thank-you"
+   ]
+  },
+  "omo_child": {
+   "display": "ọmọ",
+   "why": "the kit's automatic gates do not pass this take: capture (clipping)",
+   "pages": [
+    "animals"
+   ]
+  }
+ },
+ "speakerCheck": {
+  "ẹ ṣé": [
+   "thank-you"
+  ],
+  "jọ̀wọ́": [
+   "please"
+  ],
+  "ẹ̀gbọ́n bàbá obìnrin": [
+   "family (composed from three kit words; not in the kit)"
+  ],
+  "ẹ̀gbọ́n ìyá obìnrin": [
+   "family (composed from three kit words; not in the kit)"
+  ],
+  "àbúrò ìyá ọkùnrin": [
+   "family (composed from three kit words; not in the kit)"
+  ]
+ },
+ "dictionaryForms": {
+  "ṣeun": [
+   "thank-you"
+  ],
+  "jọ̀wọ́": [
+   "please"
+  ],
+  "kún": [
+   "body-parts"
+  ],
+  "ọ̀dọ́": [
+   "animals"
+  ],
+  "àgùtàn": [
+   "animals"
+  ],
+  "àkàrà": [
+   "food"
+  ],
+  "Òyìnbó": [
+   "food"
+  ]
+ },
+ "examplesUsed": [
+  {
+   "id": "d19650a3-84b9-4b29-91c9-478f50df3bb8",
+   "display": "Ẹ jókòó.",
+   "gloss": "Please sit down.",
+   "page": "thank-you"
+  },
+  {
+   "id": "52f75069-aadf-47a5-a27a-af485c4ebd35",
+   "display": "Jọ̀wọ́, wò mí.",
+   "gloss": "Please, look at me.",
+   "page": "please"
+  },
+  {
+   "id": "c7257e12-a95a-4c52-a6fa-3769e68f3022",
+   "display": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "gloss": "Please, help me.",
+   "page": "please"
+  },
+  {
+   "id": "d19650a3-84b9-4b29-91c9-478f50df3bb8",
+   "display": "Ẹ jókòó.",
+   "gloss": "Please sit down.",
+   "page": "please"
+  },
+  {
+   "id": "b739ecf5-724b-4421-9fa5-259424742724",
+   "display": "Jọ̀wọ́, ṣe é pẹ̀lẹ́.",
+   "gloss": "Please, do it gently.",
+   "page": "sorry"
+  },
+  {
+   "id": "b4b933f9-b6ed-45d3-a505-e5911a3cf85d",
+   "display": "Orúnkún mi ń dùn mí.",
+   "gloss": "My knee hurts.",
+   "page": "body-parts"
+  },
+  {
+   "id": "39a8fa75-b221-4f95-ab97-700fa15298c0",
+   "display": "Erin ni etí ńlá",
+   "gloss": "Elephants have big ears",
+   "page": "body-parts"
+  },
+  {
+   "id": "3ae3aaca-ef07-484d-883c-3296f6ac5d63",
+   "display": "Ajá náà ń sùn",
+   "gloss": "The dog is sleeping",
+   "page": "animals"
+  },
+  {
+   "id": "63697bc8-d3fb-4b69-90df-407f52ebbf31",
+   "display": "Ẹyẹ náà fò lọ sí orí igi.",
+   "gloss": "The bird flew to the top of the tree.",
+   "page": "animals"
+  },
+  {
+   "id": "39a8fa75-b221-4f95-ab97-700fa15298c0",
+   "display": "Erin ni etí ńlá",
+   "gloss": "Elephants have big ears",
+   "page": "animals"
+  },
+  {
+   "id": "b52f48dd-a8ea-49de-8e6d-312629993bbd",
+   "display": "Ebi ń pa mí.",
+   "gloss": "I am hungry.",
+   "page": "food"
+  },
+  {
+   "id": "0235b1d2-f098-484c-847d-6d5c32d4f0f2",
+   "display": "Mo fẹ́ jẹun.",
+   "gloss": "I want to eat.",
+   "page": "food"
+  },
+  {
+   "id": "b92ba7e7-1f0d-45cb-823c-164f0a264d29",
+   "display": "Mo fẹ́ jẹ iṣu.",
+   "gloss": "I want to eat yam.",
+   "page": "food"
+  },
+  {
+   "id": "a2921261-9a83-4eee-9e8e-8de75b6b558d",
+   "display": "Mo fẹ́ mu omi.",
+   "gloss": "I want to drink water.",
+   "page": "food"
+  },
+  {
+   "id": "7c099fec-3a22-4232-9054-7c6a996c6c69",
+   "display": "Mo ti jẹun.",
+   "gloss": "I have eaten.",
+   "page": "food"
+  },
+  {
+   "id": "8efa3cc3-b4b9-458c-8ca2-1195b5048613",
+   "display": "ẹ̀gbọ́n mi ga",
+   "gloss": "my older sibling is tall",
+   "page": "family"
+  },
+  {
+   "id": "c23b8dfb-4b4b-4405-9763-b0e67a1e14b6",
+   "display": "Bàbá mi wà ní ilé.",
+   "gloss": "My father is at home.",
+   "page": "family"
+  },
+  {
+   "id": "a30541f7-11da-48d5-873a-7e0f7ff29e30",
+   "display": "Ẹ̀gbọ́n bàbá obìnrin mi ń gbé ní Èkó.",
+   "gloss": "My father's older sister lives in Lagos.",
+   "page": "family"
+  },
+  {
+   "id": "2cb65ce6-f36f-4f14-bebc-3a2ce99b8600",
+   "display": "Ẹ̀gbọ́n ìyá obìnrin mi fún mi ní ẹ̀bùn.",
+   "gloss": "My mother's older sister gave me a gift.",
+   "page": "family"
+  },
+  {
+   "id": "1f46203b-f866-496f-886c-5c96fea04c4d",
+   "display": "Wá síbí.",
+   "gloss": "Come here.",
+   "page": "things-parents-say"
+  },
+  {
+   "id": "dba39001-39ff-4a39-8348-438f26cac1e1",
+   "display": "Yára wá síbí.",
+   "gloss": "Hurry up and come here.",
+   "page": "things-parents-say"
+  },
+  {
+   "id": "beb2832a-3cc6-4bae-a084-fa58bf9710bd",
+   "display": "Sùn dáadáa.",
+   "gloss": "sleep well",
+   "page": "things-parents-say"
+  },
+  {
+   "id": "52170e02-cc16-49cb-84d4-042bab76b331",
+   "display": "Mú bàtà rẹ wá.",
+   "gloss": "Bring your shoes",
+   "page": "things-parents-say"
+  },
+  {
+   "id": "c5bd4df9-a1cc-4c74-b301-ae2e94e57137",
+   "display": "Mú omi wá fún mi.",
+   "gloss": "Bring water for me.",
+   "page": "things-parents-say"
+  },
+  {
+   "id": "3cb41c38-c483-430a-b9ce-f8c1a3136fa4",
+   "display": "Má ṣe bẹ̀rù.",
+   "gloss": "Don’t be afraid.",
+   "page": "things-parents-say"
+  },
+  {
+   "id": "80e67e5f-8e25-4781-9878-bae19b6cc34d",
+   "display": "Rìn díẹ̀díẹ̀.",
+   "gloss": "Walk slowly.",
+   "page": "things-parents-say"
+  },
+  {
+   "id": "f5d36db8-6d7f-4cbb-bdf0-bd59ab205940",
+   "display": "Mo fẹ́ ṣeré.",
+   "gloss": "I want to play.",
+   "page": "things-parents-say"
+  },
+  {
+   "id": "253c485a-a63e-4a7e-b702-3138c04b4be3",
+   "display": "Ọmọ náà ń ṣeré.",
+   "gloss": "The child is playing",
+   "page": "first-words"
+  },
+  {
+   "id": "f5d36db8-6d7f-4cbb-bdf0-bd59ab205940",
+   "display": "Mo fẹ́ ṣeré.",
+   "gloss": "I want to play.",
+   "page": "first-words"
+  },
+  {
+   "id": "9f64e2e2-e84a-4d80-a3e4-cce9f635ed13",
+   "display": "Mo ra bọ́ọ̀lù tuntun.",
+   "gloss": "I bought a new ball.",
+   "page": "first-words"
+  },
+  {
+   "id": "2c4d6718-7254-461c-8e05-9fa0e52b1fc8",
+   "display": "Màmá ra wàrà fún mi.",
+   "gloss": "Mum bought cheese for me.",
+   "page": "first-words"
+  }
+ ],
+ "warnings": [],
+ "guarded": 534,
+ "syllabifier": {
+  "kitWordsWithSlowTakes": 283,
+  "sameSyllablesAsTheKit": 283
+ }
+}

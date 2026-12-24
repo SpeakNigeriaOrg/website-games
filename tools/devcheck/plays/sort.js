@@ -1,6 +1,7 @@
 // Play-through for Sort It with real pointer drags: the ghost hand's teaching parcel, then every parcel dragged to
 // its place, one dragged to a wrong place first (it must not fill that place and must come back two parcels later),
-// one drag let go over nothing (slides home, no turn spent), to the finale with every place filled.
+// one drag let go over nothing (slides home, no turn spent), to the finale with every place filled. The missed parcel
+// fills its star when it is placed right.
 const g = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (f, ms = 40000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout'); await wait(80); } };
 const ready = () => until(() => g.finished || (!g.locked && g.want));
@@ -39,12 +40,14 @@ for (let i = 0; i < 30 && !g.finished; i++) {
     log.push(`wrong: ${missed} to ${wrong}`);
     continue;
   }
-  const place = g.wantPlace, n = g.filled[place].length;
+  const place = g.wantPlace, want = g.want, again = g.filled[place].includes(want), n = g.filled[place].length, stars = document.querySelectorAll('.progress-strip .slot.filled').length;
   await dragToPlace(place);
-  await until(() => g.filled[place].length === n + 1, 8000);
+  if (again) { await wait(300); await until(() => g.finished || g.want !== want, 8000); } else await until(() => g.filled[place].length === n + 1, 8000);
+  if (want === missed && !again) { await until(() => g.finished || g.want !== want, 8000); if (document.querySelectorAll('.progress-strip .slot.filled').length !== stars + 1) throw new Error('right after a miss, and no place filled on the strip'); }
   if (i === 0) { await wait(600); window.__shot('right'); }
 }
 await until(() => g.finished, 20000);
+if (seen.filter((w) => w === missed).length !== 2) throw new Error('the missed parcel was asked ' + seen.filter((w) => w === missed).length + ' times, not 2');
 const back = seen.indexOf(missed, missedAt + 1);
 if (back - missedAt !== 3) throw new Error(`missed parcel came back ${back - missedAt - 1} parcels later (order ${seen.join(',')})`);
 const placed = Object.values(g.filled).flat().length;

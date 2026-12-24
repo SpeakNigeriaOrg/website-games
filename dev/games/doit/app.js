@@ -63,6 +63,7 @@ async function tween(node, frames, opts) {
 const pct = (x, y) => { const r = room.getBoundingClientRect(); return { x: (x - r.left) / r.width * 100, y: (y - r.top) / r.height * 100 }; };
 const inside = (node, x, y) => { const r = node.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
 const place = (t, x, y) => { t.el.style.left = x + '%'; t.el.style.top = y + '%'; t.pos = { x, y }; };
+const newQueue = (items, opts) => new Queue(items, { ...opts, key: (it) => it.key }); // a command is the same word whichever thing it is said of
 const say = () => audio.play(turn.cmd.audio);
 
 function sparkle(x, y, char = '✨') {
@@ -255,6 +256,7 @@ async function complete(action, at) {
   await demo(turn.key, t);
   await say();
   await home(t);
+  queue.done();
   endTurn();
 }
 
@@ -264,7 +266,7 @@ async function success(t) {
   confetti(c.x, c.y);
   await sleep(250);
   await say(); // the command replays over the action's result
-  addStar();
+  if (queue.done()) addStar();
   await sleep(300);
   await home(t);
   endTurn();
@@ -272,8 +274,7 @@ async function success(t) {
 
 async function endTurn() {
   t_off();
-  const clean = queue.done();
-  memory.seen(turn.cmd.id, clean);
+  queue.remember(turn.cmd.id);
   if (stars >= goal) {
     phase = 'idle';
     if (!path.active) store.set(Math.min(3, level + 1));
@@ -380,7 +381,7 @@ function balancedTurns(keys, cycles = 3) {
 
 async function nextTurn() {
   let item = queue.next();
-  if (!item) { queue = new Queue(balancedTurns(keys)); item = queue.next(); }
+  if (!item) { queue = newQueue(balancedTurns(keys), { owed: queue.owed }); item = queue.next(); }
   turn = { ...item, cmd: content.byId[CMDS[item.key]] };
   attempts = 0;
   phase = 'listen';
@@ -411,7 +412,7 @@ async function startRound() {
   const teach = keys.filter((k) => !taught.has(k));
   teach.forEach((k) => taught.add(k));
   const lessons = teach.map((key, i) => ({ thing: things[i % things.length], key, teach: true }));
-  queue = new Queue([...lessons, ...balancedTurns(keys)]);
+  queue = newQueue([...lessons, ...balancedTurns(keys)]);
   for (const t of things) home(t);
   nextTurn();
 }
@@ -428,7 +429,7 @@ function pathKeys() {
 
 function buildThings() {
   things = THINGS.map((d) => {
-    const w = content.byId[d.id];
+    const w = content.props[d.id]; // props, not words of the round: byId holds banana or plantain, never both
     const node = el('div', 'thing', `<div class="halo"></div><div class="thing-inner"><img src="${w.image}" alt=""></div>
       <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="win" cx="50" cy="50" r="46" pathLength="100"/><circle class="hold" cx="50" cy="50" r="38" pathLength="100"/></svg>`);
     thingsEl.appendChild(node);
@@ -441,7 +442,7 @@ function buildThings() {
 
 const shell = createShell({
   onStart: async () => {
-    content = await loadContent({ voices: fit.voices });
+    content = await loadContent({ voices: fit.voices, props: THINGS.map((d) => d.id) });
     buildThings();
     startRound();
   },

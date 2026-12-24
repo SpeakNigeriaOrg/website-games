@@ -1,0 +1,110 @@
+{
+ "house": {
+  "text": "ilé",
+  "url": "../../content/audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3",
+  "dur": 0.67,
+  "sentence": {
+   "text": "Ilé yẹn tóbi gan-an.",
+   "gloss": "That house is very big.",
+   "url": "../../content/audio/ex-f7b3af1c-70c8-43b9-9929-d5b714c7c0f3.mp3",
+   "dur": 1.904
+  }
+ },
+ "door": {
+  "text": "ilẹ̀kùn",
+  "mute": true,
+  "sentence": {
+   "text": "Ilẹ̀kùn náà tì pa",
+   "gloss": "The door is firmly shut.",
+   "url": "../../content/audio/ex-560582cc-dc5d-4d43-a263-6d32b300c1ce.mp3",
+   "dur": 1.91
+  }
+ },
+ "window": {
+  "text": "fèrèsé",
+  "url": "../../content/audio/c0292846-b42d-4f2b-93cf-64044e2e5449.mp3",
+  "dur": 0.87,
+  "sentence": {
+   "text": "Jọ̀wọ́, ṣí fèrèsé náà.",
+   "gloss": "Please, open the window.",
+   "url": "../../content/audio/ex-29a6a649-d9a9-4add-832b-d7ba49845e4c.mp3",
+   "dur": 1.79
+  }
+ },
+ "bed": {
+  "text": "ibùsùn",
+  "url": "../../content/audio/02b47a84-2202-4429-8ae0-9e9868c8eca5.mp3",
+  "dur": 0.779,
+  "sentence": {
+   "text": "Bàtà mi wà ní ìsàlẹ̀ ibùsùn.",
+   "gloss": "My shoes are under the bed.",
+   "url": "../../content/audio/ex-95c7c037-fa38-4925-b9fb-16bdb71efc70.mp3",
+   "dur": 3.607
+  }
+ },
+ "clothes": {
+  "text": "aṣọ",
+  "url": "../../content/audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3",
+  "dur": 0.832,
+  "sentence": {
+   "text": "Aṣọ náà lẹ́wà.",
+   "gloss": "The clothes are beautiful.",
+   "url": "../../content/audio/ex-294fcdac-fafd-4f55-96e1-ddc30456e17c.mp3",
+   "dur": 1.75
+  }
+ },
+ "television": {
+  "text": "ẹ̀rọ amóhùnmáwòrán",
+  "url": "../../content/audio/17fadb46-992d-401e-91a9-68f5569a56c9.mp3",
+  "dur": 1.628,
+  "sentence": {
+   "text": "Ẹ̀rọ amóhùnmáwòrán wà nínú yàrá ìgbàlejò.",
+   "gloss": "The television set is in the sitting room.",
+   "url": "../../content/audio/ex-bcfe573d-20cc-4949-9f38-b0686a6c04f5.mp3",
+   "dur": 3.74
+  }
+ },
+ "clock": {
+  "text": "aago",
+  "url": "../../content/audio/cfd94be1-6e85-42a2-b4e8-7f6201517f55.mp3",
+  "dur": 1.32,
+  "sentence": {
+   "text": "Aago náà ń ṣiṣẹ́ dáadáa.",
+   "gloss": "The clock is working properly.",
+   "url": "../../content/audio/ex-49e3656e-3205-4d71-9673-69c5693890df.mp3",
+   "dur": 2.45
+  }
+ },
+ "chair": {
+  "text": "àga",
+  "url": "../../content/audio/0b0a4784-72d0-478f-88cf-ab7c12f5dfa2.mp3",
+  "dur": 0.941,
+  "sentence": {
+   "text": "Mo jókòó sórí àga.",
+   "gloss": "I sat on the chair.",
+   "url": "../../content/audio/ex-7671e05a-531b-4e95-b73e-109f2d6eddb6.mp3",
+   "dur": 2.22
+  }
+ },
+ "table": {
+  "text": "tábìlì",
+  "url": "../../content/audio/c5410e76-66a8-4b27-8cd0-b75800b27b34.mp3",
+  "dur": 0.798,
+  "sentence": {
+   "text": "Ìwé mi wà lórí tábìlì.",
+   "gloss": "My book is on the table.",
+   "url": "../../content/audio/ex-8eeb00ae-ec8b-47c0-870e-45105c728b82.mp3",
+   "dur": 1.599
+  }
+ },
+ "water": {
+  "text": "omi",
+  "mute": true,
+  "sentence": {
+   "text": "omi náà ti gbóná",
+   "gloss": "the water is already hot",
+   "url": "../../content/audio/ex-fd59f124-f5a2-476d-b027-e3c90a71bc59.mp3",
+   "dur": 1.339
+  }
+ }
+}

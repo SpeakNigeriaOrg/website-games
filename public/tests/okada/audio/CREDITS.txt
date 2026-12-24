@@ -1,0 +1,9 @@
+# Recordings
+
+The sentences in this folder are from **OpenSLR 86, "Crowdsourced high-quality Yoruba speech data set"** (Google),
+https://www.openslr.org/86/, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Changed here: silence trimmed, loudness evened, converted to mp3. These changed files are shared under the same licence, CC BY-SA 4.0.
+The rest of the site is not covered by it. If the games go public, this credit has to be somewhere a visitor can find.
+
+Each file keeps its original name; the words are in `../sentences.json`.

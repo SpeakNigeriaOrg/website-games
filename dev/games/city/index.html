@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Street</title>
+<meta name="description" content="A street in a Nigerian city at golden hour. Every place is something to learn in Yorùbá, and a window lights for every word a child knows.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div id="sky" aria-hidden="true"><div id="night"></div><div id="stars"></div><div id="sun"></div></div>
+<div id="far" aria-hidden="true"></div>
+<main id="street" aria-label="The street. Every place is something to learn."><div id="strip"></div></main>
+<header><a class="home" href="../" aria-label="All games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.4 12 3.6l8.8 7.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.8 10.6V20h4.4v-5h3.6v5h4.4v-9.4" fill="currentColor"/></svg></a><span id="count" aria-live="polite"></span><button id="grown" aria-expanded="false" aria-controls="about"><i></i><span>Grown-ups: hold</span></button></header>
+<button class="nudge" id="go-left" hidden aria-label="Go to the lit place on the left"></button>
+<button class="nudge" id="go-right" hidden aria-label="Go to the lit place on the right"></button>
+<section id="inside" hidden aria-label="Inside this place"></section>
+<div id="word" hidden><img alt=""><b lang="yo"></b><span class="stars"></span></div>
+<section id="about" hidden aria-label="For grown-ups"></section>
+<div id="play" hidden><iframe title="Game" allow="microphone; autoplay; fullscreen"></iframe><button id="leave" hidden aria-label="Back to the street">←</button></div>
+<noscript><p style="position:fixed;inset:auto 0 0 0;padding:16px;background:#fff8ec;color:#2b2118">My Street needs JavaScript to draw the street and play the recordings.</p></noscript>
+<script type="module" src="app.js?v=2"></script>
+</body>
+</html>

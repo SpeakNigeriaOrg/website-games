@@ -1,0 +1,65 @@
+{
+  "order": 3,
+  "slug": "sorry",
+  "kind": "phrase",
+  "shelf": "phrase",
+  "question": "How do you say sorry in Yorùbá? And what does pẹ̀lẹ́ mean?",
+  "crumb": "Sorry (pẹ̀lẹ́)",
+  "teaser": "One word for sorry, for comfort, and for gently",
+  "title": "Sorry in Yorùbá: pẹ̀lẹ́ and what it means (hear it, play it) | Speak Nigeria",
+  "description": "Sorry in Yorùbá is pẹ̀lẹ́ (pele). It comforts someone hurt or sad as well as apologising. Hear a native speaker, see the tones, play a one-minute game.",
+  "headline": "pele_sorry",
+  "headlineGloss": "sorry",
+  "typed": [],
+  "blocks": [
+    {
+      "k": "When to say it",
+      "h": "A word of sympathy first",
+      "p": [
+        "Our dictionary gives {{pele_sorry}} as the word \"used to apologize or express condolence\". A child falls over: {{pele_sorry}}. Someone is tired, ill or upset: {{pele_sorry}}. You bump into somebody: {{pele_sorry}}.",
+        "In the recorded sentence below the same word means \"gently\": do it {{pele_sorry}}, do it with care."
+      ],
+      "review": "The meanings are from the dictionary entry and one recorded sentence. How the word changes for an elder, and other ways to apologise, are not on this page because we hold no source or recording for them."
+    }
+  ],
+  "examples": [
+    "b739ecf5"
+  ],
+  "examplesTitle": "The same word, meaning gently",
+  "game": {
+    "find": [
+      "pele_sorry",
+      "o_se_thank_you",
+      "e_joo_please",
+      "ma_sunkun_not_cry",
+      "omo_daadaa_good_child"
+    ],
+    "say": [
+      "pele_sorry",
+      "ma_sunkun_not_cry",
+      "o_se_thank_you"
+    ],
+    "title": "Sorry, please, thank you: hear it, find it",
+    "text": "Five kind things to say. Listen and touch the picture that fits; then beat each one out on the drum and say it along."
+  },
+  "parents": {
+    "title": "Try this at dinner",
+    "steps": [
+      "The next small bump or spilled drink is your moment: say {{pele_sorry}} softly, the way you would say \"oh, sorry, love\".",
+      "Add {{ma_sunkun_not_cry}} when there are tears. Both are on the page about things parents say.",
+      "Let your child say {{pele_sorry}} to a doll, a pet or a little brother who is sad.",
+      "It is a comforting word. Say it kindly and the meaning teaches itself."
+    ]
+  },
+  "next": {
+    "pages": [
+      "thank-you",
+      "please",
+      "things-parents-say"
+    ],
+    "games": [
+      "say",
+      "helper"
+    ]
+  }
+}

@@ -4,15 +4,15 @@
 // Tapping the frog that said the word turns it into the thing (one of 3 slots fills). A wrong frog says
 // its word again, blinks and sinks, with no penalty. A missed target comes back.
 // Spam-tapping can't win: a catch counts only if there was at most one wrong tap since the target was announced
-// (one honest mistake is forgiven) or fewer than half the frogs in the round were tapped, and the round never
-// opens with the target. A blocked catch still turns into the thing and says its word (the child was right), but
+// or fewer than half the frogs in the round were tapped, and the round never opens with the target. A blocked catch still turns into the thing and says its word (the child was right), but
 // no slot fills and the ear pulses: a gentle "listen", no progress.
 // Targets are 1 in 3 at first, then 1 in 4, then 1 in 5; foils move from another category, to the same
 // category, to words sharing a syllable. Demand: recognising the heard word.
-import { loadContent, createShell, audio, sfx, onTap, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, onTap, Owed, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, path } from '../engine/engine.js';
 // fit.legacy.js (was fit.js): renamed so the path builder, which picks games by their fit.js, uses Fishing with
 // Grandma (fish/) instead of this game. Frog Pond itself still plays from its own URL.
 import { fit, croakable } from './fit.legacy.js';
+import { media } from '../engine/media.js';
 
 const ROUNDS = [ // per round (one target each): one target in `block` frogs, how long a frog stays, which foils
   { block: 3, life: 3100, kind: 'other' },
@@ -42,6 +42,7 @@ const pond = $('pond'), frogsEl = $('frogs'), card = $('card'), guide = $('guide
 const toneless = (s) => s.normalize('NFD').replace(/[̀́̄]/g, '').normalize('NFC').toLowerCase();
 
 let content, strip, plan = [], round = null, roundNo = 0, frog = null, paused = false, wantReplay = false, phase = 'idle', lastPad = -1, playing = 0;
+const owed = new Owed();
 
 // ---------------------------------------------------------------- choosing words
 const sylSet = (w) => new Set(w.syllables.map((s) => toneless(s.text)));
@@ -157,7 +158,7 @@ async function showFrog(word) {
   let p; do { p = Math.floor(Math.random() * PADS.length); } while (p === lastPad);
   lastPad = p;
   const [x, y] = padSpot(p);
-  const b = el('button', 'frog', `<img src="../art/frog.png" alt="">`);
+  const b = el('button', 'frog', `<img src="${media('../art/frog.png')}" alt="">`);
   b.setAttribute('aria-label', 'frog');
   b.dataset.choice = ''; // keyboard: the frog that is up is the choice
   b.style.left = x * 100 + '%'; b.style.top = y * 100 + '%';
@@ -199,7 +200,8 @@ async function tapFrog(f) {
   sfx.tap();
   audio.stop();
   if (f.isTarget) {
-    if (fair()) return catchTarget(f);
+    // the engine's rule (Owed): the right frog counts, unless every frog in sight was being tapped
+    owed.right(round.target.id); if (fair()) return catchTarget(f);
     // too many taps this round: it was the right frog, so it still turns into the thing and says its word, but
     // no slot fills; a gentle "listen", the thing slips away, the round starts afresh
     splashAt(f);
@@ -210,7 +212,7 @@ async function tapFrog(f) {
     wantReplay = true;
     return;
   }
-  round.wrong++; round.wrongAll++; round.streak++;
+  owed.miss(round.target.id); round.wrong++; round.wrongAll++; round.streak++;
   if (round.streak >= 2 || !fair()) nudgeEar(); // the ear pulses once a catch would no longer count
   playing++;
   const say = audio.play(f.word.audio);
@@ -252,7 +254,7 @@ async function catchTarget(f) {
   await animate(thing, [{ transform: 'translate(-50%,-50%) scale(1)' },
     { transform: `translate(calc(-50% + ${slot.left + slot.width / 2 - t.left - t.width / 2}px), calc(-50% + ${slot.top + slot.height / 2 - t.top - t.height / 2}px)) scale(${slot.width / t.width})` }], { duration: 700, easing: 'ease-in-out' });
   strip.add(`<img src="${round.target.image}" alt="">`);
-  memory.seen(round.target.id, true);
+  memory.seen(round.target.id, round.wrongAll === 0 && round.missed === 0, { kind: 'chosen', choices: round.block }); // right only if no other frog was touched and the right one was not let go
   f.el.remove();
   f.finished = true;
 }
@@ -268,7 +270,7 @@ async function playRound() {
       const w = round.queue.shift();
       const f = await showFrog(w);
       if (!f.tapped) round.streak = 0;
-      if (f.isTarget && !f.tapped) round.missed++;
+      if (f.isTarget && !f.tapped) { round.missed++; owed.miss(round.target.id); }
       frog = null;
       if (!round.caught) await wait(650);
     }
@@ -306,7 +308,7 @@ window.__game = {
   get target() { return round?.target.display; },
   get words() { return plan.map((r) => r.target.id); },
   get frog() { return frog && !frog.done && frog.ready ? { word: frog.word.display, isTarget: frog.isTarget } : null; },
-  get stats() { return round ? { shown: round.shown, wrong: round.wrong, wrongAll: round.wrongAll, fair: fair() } : null; },
+  get stats() { return round ? { shown: round.shown, wrong: round.wrong, wrongAll: round.wrongAll, fair: fair(), owes: owed.has(round.target.id) } : null; },
   tap: () => { if (frog) tapFrog(frog); },
   tapEl: () => frog?.el,
 };

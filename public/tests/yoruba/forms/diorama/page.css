@@ -1,0 +1,22 @@
+html, body { margin: 0; background: #ebd8ac; color: #211c1b; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.5 Andika, sans-serif; }
+h1 { font: 400 1.4rem/1.25 Andika, sans-serif; margin: 0 auto; padding: 10px 16px 8px; max-width: 60rem; box-sizing: border-box; }
+.stage { position: relative; overflow: hidden; background: #c8ccc1; height: calc(100svh - 304px); min-height: 330px; max-height: 760px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; border-block: 3px solid #211c1b; }
+.stage:active { cursor: grabbing; }
+canvas { display: block; width: 100%; height: 100%; opacity: 0; }
+.ready canvas { opacity: 1; }
+.stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.stage button { position: absolute; margin: 0; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y; cursor: pointer; }
+.stage button:focus-visible, a:focus-visible, #be:focus-visible { outline: 3px dashed #211c1b; outline-offset: 1px; }
+.say, .answer, .more, footer { box-sizing: border-box; max-width: 60rem; margin: 0 auto; padding: 0 16px; }
+.say { min-height: 84px; padding-top: 8px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.live { margin: 0; line-height: 1.4; }
+.live b { font-weight: 700; } .egbon, a[data-k=egbon] { color: #8f241c; } .aburo, a[data-k=aburo], a[data-k=love] { color: #1f4f86; } a[data-k=bro] { color: #23523a; }
+#be { flex: none; max-width: 7.4rem; min-height: 48px; font: inherit; line-height: 1.2; color: #211c1b; background: #dba02c; border: 2.5px solid #211c1b; border-radius: 0; padding: 4px 12px; cursor: pointer; }
+.answer { padding-top: 8px; }
+.answer p, .more p { margin: 0 0 .5em; }
+.answer a, .more a { text-decoration-thickness: 1px; text-underline-offset: .28em; padding: 11px 5px; margin: 0 -5px; }
+.answer + .more { padding-top: 14px; }
+footer { padding: 8px 16px 40px; display: flex; flex-wrap: wrap; gap: 4px 28px; } footer a { color: #211c1b; padding: 12px 0; }
+html:not(.js) .say, .flat .say { display: none; }
+@media (max-height: 520px) { h1 { font-size: 1.2rem; padding: 5px 16px; } .stage { height: calc(100svh - 104px); min-height: 250px; } }

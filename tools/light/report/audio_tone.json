@@ -1,0 +1,403 @@
+{
+ "words": 182,
+ "summary": {
+  "control": {
+   "syllables": 403,
+   "unvoicedAfter": 0,
+   "level_median": 0.0,
+   "level_p95": 0.4,
+   "level_p99": 5.8,
+   "level_max": 2031.3,
+   "level_over50": 1,
+   "level_over100": 1,
+   "steps": 221,
+   "step_median": 0.0,
+   "step_p95": 1.2,
+   "step_p99": 27.7,
+   "step_over50": 2,
+   "step_over100": 2
+  },
+  "opus12": {
+   "syllables": 402,
+   "unvoicedAfter": 1,
+   "level_median": 2.2,
+   "level_p95": 31.6,
+   "level_p99": 78.4,
+   "level_max": 2040.9,
+   "level_over50": 10,
+   "level_over100": 4,
+   "steps": 220,
+   "step_median": 4.4,
+   "step_p95": 49.7,
+   "step_p99": 1448.3,
+   "step_over50": 11,
+   "step_over100": 5
+  },
+  "opus16": {
+   "syllables": 403,
+   "unvoicedAfter": 0,
+   "level_median": 2.1,
+   "level_p95": 25.7,
+   "level_p99": 56.8,
+   "level_max": 2125.3,
+   "level_over50": 6,
+   "level_over100": 3,
+   "steps": 221,
+   "step_median": 3.9,
+   "step_p95": 36.5,
+   "step_p99": 102.2,
+   "step_over50": 6,
+   "step_over100": 3
+  },
+  "opus24": {
+   "syllables": 403,
+   "unvoicedAfter": 0,
+   "level_median": 1.4,
+   "level_p95": 16.7,
+   "level_p99": 76.1,
+   "level_max": 2029.0,
+   "level_over50": 8,
+   "level_over100": 4,
+   "steps": 221,
+   "step_median": 2.7,
+   "step_p95": 40.1,
+   "step_p99": 1447.9,
+   "step_over50": 9,
+   "step_over100": 5
+  },
+  "opus32": {
+   "syllables": 403,
+   "unvoicedAfter": 0,
+   "level_median": 1.1,
+   "level_p95": 12.8,
+   "level_p99": 52.2,
+   "level_max": 2028.8,
+   "level_over50": 5,
+   "level_over100": 3,
+   "steps": 221,
+   "step_median": 2.0,
+   "step_p95": 23.6,
+   "step_p99": 1422.5,
+   "step_over50": 7,
+   "step_over100": 4
+  },
+  "mp348": {
+   "syllables": 403,
+   "unvoicedAfter": 0,
+   "level_median": 0.6,
+   "level_p95": 6.5,
+   "level_p99": 34.0,
+   "level_max": 2030.8,
+   "level_over50": 3,
+   "level_over100": 2,
+   "steps": 221,
+   "step_median": 1.1,
+   "step_p95": 10.8,
+   "step_p99": 161.4,
+   "step_over50": 4,
+   "step_over100": 3
+  },
+  "shipped:control": {
+   "syllables": 334,
+   "unvoicedAfter": 0,
+   "level_median": 0.0,
+   "level_p95": 0.4,
+   "level_p99": 4.6,
+   "level_max": 32.0,
+   "level_over50": 0,
+   "level_over100": 0,
+   "steps": 180,
+   "step_median": 0.0,
+   "step_p95": 1.0,
+   "step_p99": 9.9,
+   "step_over50": 0,
+   "step_over100": 0
+  },
+  "shipped:opus24": {
+   "syllables": 334,
+   "unvoicedAfter": 0,
+   "level_median": 1.3,
+   "level_p95": 11.9,
+   "level_p99": 27.9,
+   "level_max": 40.5,
+   "level_over50": 0,
+   "level_over100": 0,
+   "steps": 180,
+   "step_median": 2.7,
+   "step_p95": 15.6,
+   "step_p99": 40.1,
+   "step_over50": 0,
+   "step_over100": 0
+  }
+ },
+ "sylCents": 50,
+ "syllableMoved": {
+  "opus12": {
+   "content/audio/e144afd0-07d5-4ad8-814f-779336c92d88.mp3": {
+    "cents": [
+     1748,
+     22,
+     -14
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/91f99ebc-ab38-43c9-b9d6-dbfd111a9eb4.mp3": {
+    "cents": [
+     69
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/9f8f73a8-2500-492d-8733-3d4368b8f9cd.mp3": {
+    "cents": [
+     null,
+     2
+    ],
+    "lostVoicing": true
+   },
+   "content/audio/f997f288-9d46-40e1-9672-0bd71121f0f4.mp3": {
+    "cents": [
+     -23,
+     27,
+     -11,
+     1,
+     20
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/35c91e22-7974-45fb-a656-aac182d4dbb7.mp3": {
+    "cents": [
+     2,
+     1,
+     72
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/14ff4522-571e-4600-8095-79d7c55ec5f0.mp3": {
+    "cents": [
+     -3,
+     262
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/e9f379e5-9a74-4a92-8472-3b5e24ea49ea.mp3": {
+    "cents": [
+     0,
+     -113
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/bc1686a4-e799-40f7-b09c-4864745d2839.mp3": {
+    "cents": [
+     5,
+     4,
+     59
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/96a4e7d7-0ec5-479a-92f9-fd2b71c16940.mp3": {
+    "cents": [
+     -1,
+     4,
+     0,
+     0,
+     8,
+     -2041,
+     2
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/de184c42-796b-4119-949b-ac27b1ddbb0d.mp3": {
+    "cents": [
+     2,
+     62
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/52a8b336-7673-4424-b3f2-206291caf125.mp3": {
+    "cents": [
+     53,
+     0,
+     0
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/c0292846-b42d-4f2b-93cf-64044e2e5449.mp3": {
+    "cents": [
+     -1,
+     -1,
+     78
+    ],
+    "lostVoicing": false
+   }
+  },
+  "opus16": {
+   "content/audio/e144afd0-07d5-4ad8-814f-779336c92d88.mp3": {
+    "cents": [
+     1764,
+     21,
+     -17
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/35c91e22-7974-45fb-a656-aac182d4dbb7.mp3": {
+    "cents": [
+     -1,
+     1,
+     67
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/e9f379e5-9a74-4a92-8472-3b5e24ea49ea.mp3": {
+    "cents": [
+     2,
+     -109
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/bc1686a4-e799-40f7-b09c-4864745d2839.mp3": {
+    "cents": [
+     -1,
+     2,
+     57
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/96a4e7d7-0ec5-479a-92f9-fd2b71c16940.mp3": {
+    "cents": [
+     -1,
+     -1,
+     4,
+     1,
+     5,
+     2,
+     2125
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/c5410e76-66a8-4b27-8cd0-b75800b27b34.mp3": {
+    "cents": [
+     2,
+     -1,
+     51
+    ],
+    "lostVoicing": false
+   }
+  },
+  "opus24": {
+   "content/audio/e144afd0-07d5-4ad8-814f-779336c92d88.mp3": {
+    "cents": [
+     1747,
+     -7,
+     -4
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/91f99ebc-ab38-43c9-b9d6-dbfd111a9eb4.mp3": {
+    "cents": [
+     76
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/35c91e22-7974-45fb-a656-aac182d4dbb7.mp3": {
+    "cents": [
+     -1,
+     -2,
+     68
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/652f8f1b-fbc1-4948-986f-9aaed19b3660.mp3": {
+    "cents": [
+     9,
+     -53
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/e9f379e5-9a74-4a92-8472-3b5e24ea49ea.mp3": {
+    "cents": [
+     -1,
+     -162
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/bc1686a4-e799-40f7-b09c-4864745d2839.mp3": {
+    "cents": [
+     -2,
+     1,
+     66
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/96a4e7d7-0ec5-479a-92f9-fd2b71c16940.mp3": {
+    "cents": [
+     -1,
+     -2,
+     5,
+     28,
+     -23,
+     -2029,
+     -1
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/41a449e4-2f4e-4a0f-bf31-0d9d26e62e15.mp3": {
+    "cents": [
+     31,
+     -1,
+     -3,
+     -2,
+     -7,
+     213
+    ],
+    "lostVoicing": false
+   }
+  },
+  "opus32": {
+   "content/audio/e144afd0-07d5-4ad8-814f-779336c92d88.mp3": {
+    "cents": [
+     1749,
+     -3,
+     1
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/3a8e371c-d105-4776-a14c-c93df2832a6e.mp3": {
+    "cents": [
+     6,
+     -52
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/0863aadd-f0ea-4a9e-b0e1-a8aae4acecee.mp3": {
+    "cents": [
+     3,
+     -1,
+     1,
+     -7,
+     -74,
+     -1
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/e9f379e5-9a74-4a92-8472-3b5e24ea49ea.mp3": {
+    "cents": [
+     0,
+     -105
+    ],
+    "lostVoicing": false
+   },
+   "content/audio/96a4e7d7-0ec5-479a-92f9-fd2b71c16940.mp3": {
+    "cents": [
+     1,
+     0,
+     -2,
+     1,
+     2,
+     -2029,
+     2
+    ],
+    "lostVoicing": false
+   }
+  }
+ }
+}

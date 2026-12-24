@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yorùbá Games Lab</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --ink: #2b2118; --paper: #fff8ec; --card: #ffffff; --muted: #6b5d4f; --accent: #b93d17; --line: #eadcc4; --sand: #f7ead2; --shadow: 0 6px 0 rgba(0,0,0,.14); color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Andika", system-ui, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.45;
+    padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  header, main, footer { max-width: 1140px; margin: 0 auto; }
+  header { padding-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; }
+  .hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); display: block; }
+  h1 { margin: 0 0 12px; font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1.15; text-wrap: balance; }
+  header p { margin: 0 0 10px; max-width: 52ch; font-size: 1.08rem; }
+  header p + p { color: var(--muted); font-size: 1rem; }
+  main { margin-top: 36px; }
+  h2 { margin: 0; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; }
+  h2 + p { margin: 6px 0 0; color: var(--muted); max-width: 65ch; }
+  .part { margin-top: 48px; }
+
+  /* the ways in */
+  #jump { display: none; }
+  #ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+  .way { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 18px 14px 12px; scroll-margin-top: 12px; }
+  .way h3 { margin: 0 6px; font-size: 1.25rem; line-height: 1.25; }
+  .way > p { margin: 4px 6px 10px; color: var(--muted); font-size: .95rem; }
+  .way ol { list-style: none; margin: 0; padding: 0; }
+  .way li + li { border-top: 1px solid var(--line); }
+  .pick { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 6px; min-height: 56px; text-decoration: none; border-radius: 12px; }
+  .pick:hover { background: var(--sand); }
+  .pick img { width: 92px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--sand); display: block; }
+  .pick b { display: block; line-height: 1.25; }
+  .pick span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.35; margin-top: 2px; }
+
+  #play { grid-column: 1 / -1; } /* four across, where there is room */
+  #play ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 12px; }
+  #play li { border: 0; }
+  #jump a:first-child { grid-column: 1 / -1; }
+
+  /* one thing after another, for whoever would rather not choose */
+  #trail { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; gap: 18px; align-items: center; margin-top: 18px; padding: 12px 20px 12px 12px; background: var(--accent); color: #fff; border-radius: 22px; box-shadow: var(--shadow); text-decoration: none; }
+  #trail:hover b { text-decoration: underline; }
+  #trail img { width: 148px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; }
+  #trail b { display: block; font-size: 1.3rem; line-height: 1.25; margin-bottom: 2px; }
+  #trail i { font-style: normal; font-size: 32px; }
+
+  /* helping somebody else */
+  #helping { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+
+  /* kinds and state */
+  .kind { font-size: .82rem; font-weight: 700; color: var(--accent); line-height: 1.35; }
+  .mark { font-size: .78rem; color: var(--ink); background: var(--sand); border-radius: 6px; padding: 1px 7px; line-height: 1.5; }
+  .tile .marks, .pick .marks { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: center; margin: 0; }
+  .pick .marks { margin-top: 3px; }
+  .pick .marks > * { display: inline; margin: 0; font-size: .8rem; }
+  .pick .kind { color: var(--accent); }
+  .pick .mark { color: var(--ink); }
+
+  /* everything */
+  #kinds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 18px 0 14px; }
+  #kinds button { font: inherit; color: inherit; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 14px; min-height: 60px; padding: 7px 12px; cursor: pointer; line-height: 1.25; }
+  #kinds button b { display: block; }
+  #kinds button span { font-size: .8rem; color: var(--muted); }
+  #kinds button:hover { background: var(--sand); }
+  #kinds button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  #kinds button[aria-pressed=true] span { color: #f1e6d3; }
+  .key { margin: 0 0 18px; color: var(--muted); font-size: .92rem; max-width: 75ch; }
+  .shelf { border-top: 2px solid var(--line); }
+  .shelf:last-child { border-bottom: 2px solid var(--line); }
+  .shelf summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 12px 6px; min-height: 64px; }
+  .shelf summary::-webkit-details-marker { display: none; }
+  .shelf summary:hover { background: var(--sand); }
+  .shelf summary b { font-size: 1.15rem; }
+  .shelf summary span { grid-column: 1; color: var(--muted); font-size: .95rem; }
+  .shelf summary i { grid-column: 2; grid-row: 1 / span 2; font-style: normal; color: var(--muted); font-size: .95rem; white-space: nowrap; }
+  .shelf summary i::after { content: ""; display: inline-block; width: 9px; height: 9px; margin: 0 4px 3px 12px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .shelf[open] summary i::after { transform: rotate(-135deg); margin-bottom: -2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; padding: 8px 0 26px; }
+  .tile { display: grid; grid-template-rows: auto 1fr; background: var(--card); border-radius: 20px; overflow: hidden; text-decoration: none; box-shadow: var(--shadow); min-width: 0; }
+  .tile:hover b { text-decoration: underline; }
+  .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--sand); display: block; }
+  .tile > div { padding: 11px 14px 14px; display: grid; gap: 5px; align-content: start; }
+  .tile b { font-size: 1.12rem; line-height: 1.25; }
+  .tile p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+  [hidden] { display: none !important; }
+  footer { margin-top: 44px; color: var(--muted); font-size: .92rem; }
+  footer p { margin: 0 0 8px; max-width: 75ch; }
+
+  @media (max-width: 1020px) { #ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } #helping { grid-template-columns: repeat(2, minmax(0, 1fr)); } #kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 680px) {
+    header { grid-template-columns: 1fr; gap: 16px; padding-top: 14px; }
+    .hero { aspect-ratio: 2 / 1; border-radius: 18px; }
+    main { margin-top: 26px; }
+    #jump { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 4px; }
+    #jump a { display: flex; align-items: center; min-height: 58px; padding: 6px 12px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; text-decoration: none; font-weight: 700; line-height: 1.2; }
+    #trail { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px; }
+    #trail img { width: 92px; }
+    #trail i { display: none; }
+    #ways, #helping { grid-template-columns: 1fr; }
+    #kinds { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .tile { grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto; border-radius: 16px; }
+    .tile img { height: 100%; min-height: 100px; aspect-ratio: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Yorùbá Games Lab</h1>
+    <p>This is where we try out Yorùbá games and lessons while we build them. The words and sentences are spoken by real people, most of them by one fluent speaker.</p>
+    <p>Some things here work well and some are first attempts. Each one says which it is.</p>
+  </div>
+  <img class="hero" src="https://gamemedia.speaknigeria.org/suite/fb962d1a/art/hero_landing.png" alt="Children playing in a village square with a frog, a parrot, a goat and a drum">
+</header>
+<main>
+  <section>
+    <h2>Start here: what would you like to do?</h2>
+    <p>Pick one. The things in it are in a good order, but nothing is locked.</p>
+    <a id="trail" href="bundle/?b=eat"><img src="https://gamemedia.speaknigeria.org/suite/b8e41aeb/bundle/thumb.jpg" alt=""><span><b>Start with a word trail: Hunger Is Killing Me</b>That is how you say you are hungry in Yorùbá. A girl says it in front of an empty plate, a fisherman turns out to have something to do with it, and you end up in the kitchen with Father.</span><i aria-hidden="true">➜</i></a>
+    <nav id="jump" aria-label="Ways to start"></nav>
+    <div id="ways"></div>
+  </section>
+  <section class="part">
+    <h2>Helping somebody else learn?</h2>
+    <p>For parents, relatives and teachers.</p>
+    <div id="helping"></div>
+  </section>
+  <section class="part" id="all">
+    <h2>Everything in the lab</h2>
+    <p>Open a shelf, or choose what you feel like doing and see only that.</p>
+    <div id="kinds" role="group" aria-label="Show only"></div>
+    <p class="key"><span class="mark">Trying out</span> means it is new: it may change, confuse you or go wrong. <span class="mark">Waiting for recordings</span> means its main words cannot be heard yet. No label means it has been here longest and plays from start to finish.</p>
+    <div id="shelves"></div>
+  </section>
+</main>
+<footer>
+  <p>Nobody has tried these with children yet, and a fluent speaker has not checked every page. If something looks or sounds wrong to you, it may well be.</p>
+  <p>Some pictures are stand-ins until better ones are chosen.</p>
+</footer>
+<script defer src="media-map.e11b8a78ea28.js"></script>
+<script>
+// The list of everything. One line each, always { href, img, name, tag, text }: tools/packsheets/build.mjs reads the names from it.
+// Where a thing stands on the page, what kind it is and how finished it is are in SHELVES below. A line added here and not
+// there still shows, on the first shelf ("Just added"). The section names here are only for whoever edits this list.
+const GAMES = [
+  { section: 'Games to play for fun, December 2026', items: [
+    { href: 'rush/', img: 'https://gamemedia.speaknigeria.org/suite/e1bc059b/rush/thumb.jpg', name: 'Lunch Rush', tag: 'whole sentences · food · against the clock', text: 'Somebody comes to the counter and says Mo fẹ́ jẹ iṣu: “I want to eat yam.” Hand it over before the lid lifts off the picture, and they pay double.' },
+    { href: 'tonerun/', img: 'https://gamemedia.speaknigeria.org/suite/4fb5c5ac/tonerun/thumb.jpg', name: 'Run the Tune', tag: 'tone · running', text: 'Hear a word and run its tune: the wall top when the voice is high, the pavement in the middle, the road when it is low. A high mú is “take”; a middle mu is “drink”.' },
+    { href: 'sandbox/', img: 'https://gamemedia.speaknigeria.org/suite/7ccc1f2f/sandbox/thumb.jpg', name: 'The Yard', tag: 'words built from words · nothing to lose', text: 'Bring in the word for fire and there is a fire. Then join two: pa is “kill”, iná is “fire”, and paná puts the fire out. A few words have no voice yet.' },
+    { href: 'stack/', img: 'https://gamemedia.speaknigeria.org/suite/16d2a437/stack/thumb.jpg', name: 'Stack the Cloth', tag: 'syllables · tone · falling pieces', text: 'A voice says a word and its pieces come down as folded cloth. Lay them side by side before the pile reaches the top. Some pieces are whole words: ilé, “house”, beside ìdáná, “cooking”, makes a kitchen.' },
+    { href: 'dundun/', img: 'https://gamemedia.speaknigeria.org/suite/e6043bfd/dundun/thumb.jpg', name: 'Talking Drum', tag: 'tone · rhythm', text: 'A drum can say a word with only its tune. Hear kẹ̀kẹ́, “bicycle”, and play it: low, then high. People come out to dance as you go, and then the drum speaks and you say which word it was.' },
+    { href: 'climb/', img: 'https://gamemedia.speaknigeria.org/suite/07aa4d42/climb/thumb.jpg', name: 'Up, Goat!', tag: 'syllables · tone · jumping', text: 'A voice says ajá, “dog”, and your goat jumps up it: a, then já, with the water rising behind. Higher up there may be a jà next to the já, and your ear has to tell them apart.' },
+  ] },
+  { section: 'Prototypes for the plan (unreviewed; several wait for recordings)', items: [
+    { href: 'window/', img: 'https://gamemedia.speaknigeria.org/suite/54acdebb/window/thumb.png', name: 'At the Window', tag: 'meaning · animals and food', text: 'A hen, a tortoise or a goat at the kitchen window: who is it, and what does it want?' },
+    { href: 'city/', img: 'https://gamemedia.speaknigeria.org/suite/49f334eb/art/proto_city.png', name: 'My Street', tag: 'home screen · topics', text: 'A city street where each place is a topic, and every word you meet lights a window.' },
+    { href: 'greetings/', img: 'https://gamemedia.speaknigeria.org/suite/a2197c75/art/proto_greetings.png', name: 'Ẹ kú', tag: 'greetings · building blocks · no recordings yet', text: 'Change who and change when: kú stays. A greeting builder and a day of people to greet.' },
+    { href: 'colours/', img: 'https://gamemedia.speaknigeria.org/suite/4c7f49be/art/proto_colours.png', name: 'Colour Shop', tag: 'colours · no recordings yet', text: 'Sort, dye and name cloth the Yorùbá way: pupa, dúdú, funfun.' },
+    { href: 'blocks/', img: 'https://gamemedia.speaknigeria.org/suite/f6a89161/art/proto_blocks.png', name: 'Word Bricks', tag: 'words built from words', text: 'Tap a word and hear each piece inside it, including pieces with no picture.' },
+    { href: 'studio/', img: 'https://gamemedia.speaknigeria.org/suite/bccf775c/art/proto_studio.png', name: 'Sticker Studio', tag: 'sentences · 380 combinations', text: 'Give anyone any action and hear the sentence; then pick the scene for a sentence never heard before.' },
+    { href: 'actor/', img: 'https://gamemedia.speaknigeria.org/suite/1b6a27fa/art/proto_actor.png', name: 'The Actor', tag: 'code-drawn 3D · verbs', text: 'One family acts out twenty doing words. Touch an action, see it and hear it.' },
+    { href: 'forehead/', img: 'https://gamemedia.speaknigeria.org/suite/382de59b/art/proto_forehead.png', name: 'Orí!', tag: 'party game · child and grown-up', text: 'Hold the phone to your forehead; the others act the word; the phone says it.' },
+    { href: 'story/', img: 'https://gamemedia.speaknigeria.org/suite/674a5b4c/story/thumb.png', name: 'Get Up, the Ground Is Dirty', tag: 'first story · recorded sentences', text: 'A child falls in the road, and goes home: fifteen recorded sentences that make one story, with two things to do, and then the film.' },
+    { href: 'story/?s=dog', img: 'https://gamemedia.speaknigeria.org/suite/6ec9eed1/story/thumb-dog.jpg', name: 'The Little Dog', tag: 'second story · recorded sentences', text: 'A dog that barks at night, a father at the door, and new shoes: thirteen recorded sentences and two turns.' },
+    { href: 'sentences/', img: 'https://gamemedia.speaknigeria.org/suite/acbe273f/sentences/thumb.jpg', name: 'Sentences', tag: 'recorded sentences · explore · listen', text: 'Pick a picture and hear a whole sentence with that word in it. Touch any word in the sentence to hear it alone.' },
+    { href: 'yoruba/brother-sister/', img: 'https://gamemedia.speaknigeria.org/suite/974a3614/yoruba/brother-sister/thumb.jpg', name: 'Brother or sister?', tag: 'answer page · painted wall', text: 'Four children in the order they were born. Walk along the line and their names turn over.' },
+    { href: 'yoruba/forms/card/', img: 'https://gamemedia.speaknigeria.org/suite/b6210095/yoruba/forms/card/thumb.jpg', name: 'Brother or sister: full word cards', tag: 'answer page form · for adult learners', text: 'Everything we have on the two words: their tones, their parts, and every recorded sentence.' },
+    { href: 'yoruba/forms/play/', img: 'https://gamemedia.speaknigeria.org/suite/67a2eb25/yoruba/forms/play/thumb.jpg', name: 'Brother or sister: play first', tag: 'answer page form · thirty-second game', text: 'Who is her older sibling? Five quick turns where the answer depends on whose sibling you ask about.' },
+    { href: 'yoruba/forms/film/', img: 'https://gamemedia.speaknigeria.org/suite/4764fa39/yoruba/forms/film/thumb.jpg', name: 'Brother or sister? The film', tag: 'answer page form · film first', text: 'A baby arrives, then another, and the last one grows tallest.' },
+    { href: 'yoruba/forms/comic/', img: 'https://gamemedia.speaknigeria.org/suite/2dbec7ce/yoruba/forms/comic/thumb.jpg', name: 'Brother or sister, as a comic', tag: 'answer page form · comic strip', text: 'Photo day in six panels. Touch a speech balloon to hear it.' },
+    { href: 'yoruba/forms/diorama/', img: 'https://gamemedia.speaknigeria.org/suite/0769e324/yoruba/forms/diorama/thumb.jpg', name: 'Brother or sister: the 3D yard', tag: 'answer page form · 3D', text: 'Touch a child. The older ones walk one way, the younger the other.' },
+    { href: 'films/tones/', img: 'https://gamemedia.speaknigeria.org/suite/7fefb42d/films/tones/thumb.png', name: 'Same Letters, Another Word', tag: 'film · tone', text: 'An old man wants a drink and gets a ball: a one-minute film about what tone does.' },
+    { href: 'films/tones/?f=come', img: 'https://gamemedia.speaknigeria.org/suite/61c3303c/films/tones/thumb-come.png', name: 'Come Back, Car!', tag: 'film · tone', text: 'A mother calls a car to her and it drives away: a short film about one change of voice.' },
+    { href: 'films/tones/?f=smile', img: 'https://gamemedia.speaknigeria.org/suite/27162495/films/tones/thumb-smile.png', name: 'Smile, Please!', tag: 'film · tone', text: 'A child asks her father to smile for a photo and he walks out of it: a short film about tone.' },
+    { href: 'films/tones/?f=room', img: 'https://gamemedia.speaknigeria.org/suite/6f90a807/films/tones/thumb-room.png', name: 'Where Does the Bed Go?', tag: 'film · tone', text: 'A boy with a mattress on his head, a mother pointing at the room, and the word that sends him round in circles.' },
+    { href: 'films/words/', img: 'https://gamemedia.speaknigeria.org/suite/bfbf0558/films/words/thumbs/jo_dance.jpg', name: 'Word Films', tag: '30 short films · recorded sentences', text: 'One word, seen, done, and said in a whole sentence.' },
+    { href: 'films/drum/', img: 'https://gamemedia.speaknigeria.org/suite/2be3e463/films/drum/thumb.png', name: 'The drum says it', tag: 'short film · recorded words', text: 'A child says a word and a drum plays its tune. Then the drum goes first, and you guess.' },
+    { href: 'space-story/', img: 'https://gamemedia.speaknigeria.org/suite/a743e4ec/space-story/thumb.jpg', name: 'The Little Dog, on Stage', tag: '3D · recorded sentences', text: 'Watch the story happen in one small compound, then make it happen again yourself.' },
+    { href: 'space-change/', img: 'https://gamemedia.speaknigeria.org/suite/0e3c7157/space-change/thumb.jpg', name: 'Change One Thing', tag: '3D · grammar by hand', text: 'Move one thing in a small room and hear the sentence change with it.' },
+    { href: 'space-kitchen/', img: 'https://gamemedia.speaknigeria.org/suite/c7c8731f/space-kitchen/thumb.jpg', name: 'The Kitchen', tag: '3D · help Father cook', text: 'Listen to Father, pick up the right thing and take it where it goes.' },
+    { href: 'space-play/', img: 'https://gamemedia.speaknigeria.org/suite/4ac5387c/space-play/thumb.jpg', name: 'The Playroom', tag: '3D · just play', text: 'Touch anything and hear what you made happen.' },
+    { href: 'space-words/', img: 'https://gamemedia.speaknigeria.org/suite/3fbdc3ac/space-words/thumb.jpg', name: 'The House of Words', tag: '3D · how words are built', text: 'Each room is a word family. Walk through a door to the family of one of its parts.' },
+    { href: 'space-class/', img: 'https://gamemedia.speaknigeria.org/suite/ace29a69/space-class/thumb.jpg', name: 'The Classroom', tag: '3D · word families', text: 'Touch a thing, see its name come apart, and find everything that shares a part of it.' },
+    { href: 'space-where/', img: 'https://gamemedia.speaknigeria.org/suite/02c586cc/space-where/thumb.jpg', name: 'Where Is It?', tag: '3D · place words', text: 'Turn the bedroom, touch things to hear them, then put each one where you hear.' },
+    { href: 'space-day/', img: 'https://gamemedia.speaknigeria.org/suite/e9222bc4/space-day/thumb.jpg', name: 'A Day at Home', tag: '3D · look and listen', text: 'Turn the house, touch anyone, and hear what they are doing, from morning to night.' },
+    { href: 'space-tour/', img: 'https://gamemedia.speaknigeria.org/suite/f139bd08/space-tour/thumb.jpg', name: 'Come In', tag: '3D · be shown round', text: 'A grandmother shows you her home, one thing at a time.' },
+    { href: 'space-street/', img: 'https://gamemedia.speaknigeria.org/suite/aff1e565/space-street/thumb.jpg', name: 'The Street', tag: '3D · look and listen', text: 'Watch the street go by, touch a thing to hear it, then find what Grandpa talks about.' },
+    { href: 'room3d/', img: 'https://gamemedia.speaknigeria.org/suite/2e170a0f/room3d/thumb.jpg', name: 'The Room', tag: '3D · do what you hear', text: 'Turn the room, touch a thing to hear it, then find what Father asks for.' },
+    { href: 'ayo/', img: 'https://gamemedia.speaknigeria.org/suite/deac7d6e/ayo/thumb.png', name: 'Sowing Board', tag: 'real game · counting · one or two players', text: 'Sow seeds round the board, count them, take twos and threes. First to 25 wins.' },
+    { href: 'packs/', img: 'https://gamemedia.speaknigeria.org/suite/029cbf2b/packs/thumb.jpg', name: 'Word sheets', tag: 'for grown-ups · print', text: 'The words in the order we teach them, a few to a sheet, with pictures and voice. Touch to hear, or print.' },
+    { href: 'artkit/', img: 'https://gamemedia.speaknigeria.org/suite/8c8708ca/artkit/thumb.jpg', name: 'The drawing kit', tag: 'cast · animals · props · cloth', text: 'For volunteers: every person, animal, thing and cloth pattern the drawings are made from, on one sheet.' },
+    { href: 'yoruba/body/', img: 'https://gamemedia.speaknigeria.org/suite/e4aa0a78/yoruba/body/thumb.jpg', name: 'Body parts', tag: 'answer page · painted wall', text: 'Touch a part of the boy. He moves it and you hear its name.' },
+    { href: 'yoruba/colours/', img: 'https://gamemedia.speaknigeria.org/suite/8921d9f2/yoruba/colours/tile.jpg', name: 'Colours', tag: 'answer page · painted wall', text: 'Paint a zebra from four tins. Three of them say the same word.' },
+    { href: 'yoruba/numbers/', img: 'https://gamemedia.speaknigeria.org/suite/ea6a3aef/yoruba/numbers/tile.jpg', name: 'Counting', tag: 'answer page · painted wall', text: 'Six eggs and two turkeys. Touch them one by one, then hear how many.' },
+    { href: 'yoruba/animals/', img: 'https://gamemedia.speaknigeria.org/suite/7d06154a/yoruba/animals/tile.jpg', name: 'Animals', tag: 'answer page · painted wall', text: 'Four animals at a yard wall. Touch one to hear its name.' },
+    { href: 'yoruba/mother-father/', img: 'https://gamemedia.speaknigeria.org/suite/e8c00f4c/yoruba/mother-father/tile.jpg', name: 'Mother or father?', tag: 'answer page · painted wall', text: 'Touch your mother or your father and hear the word. Then give him his new cap.' },
+    { href: 'yoruba/thank-you/', img: 'https://gamemedia.speaknigeria.org/suite/e38e3866/yoruba/thank-you/thumb.jpg', name: 'Thank you', tag: 'answer page · painted wall', text: 'Touch the boy, then grandma. The first word changes with who you are thanking.' },
+    { href: 'yoruba/how-are-you/', img: 'https://gamemedia.speaknigeria.org/suite/0a3c9fee/yoruba/how-are-you/thumb.jpg', name: 'Meeting somebody new', tag: 'answer page · greetings not yet recorded', text: 'A girl at a door, a boy inside. Touch their speech bubbles to hear four recorded lines.' },
+    { href: 'yoruba/food/', img: 'https://gamemedia.speaknigeria.org/suite/b8aa41a2/yoruba/food/thumb.jpg', name: 'Food and eat', tag: 'answer page · painted wall', text: 'Touch six dishes, then make the boy eat one.' },
+    { href: 'yoruba/actions/', img: 'https://gamemedia.speaknigeria.org/suite/4f26e17a/yoruba/actions/tile.jpg', name: 'Come, go, sit and eat', tag: 'answer page · painted wall', text: 'Touch a word and the boy does it. Touch it again for a sentence.' },
+    { href: 'yoruba/home/', img: 'https://gamemedia.speaknigeria.org/suite/909c3190/yoruba/home/thumb.jpg', name: 'House, door, water', tag: 'answer page · painted wall', text: 'Touch ten things in a house. Touch again for a sentence.' },
+    { href: 'yoruba/good-morning/', img: 'https://gamemedia.speaknigeria.org/suite/e300df91/yoruba/good-morning/thumb.jpg', name: 'Morning and night', tag: 'answer page · greetings not yet recorded', text: 'Touch the sun and it becomes night. Three recorded sentences about morning and night.' },
+    { href: 'soundslesson/', img: 'https://gamemedia.speaknigeria.org/suite/c2ef300d/soundslesson/thumb.jpg', name: 'Letters that surprise you', tag: 'reading · sounds and letters', text: 'Hear two words, see the letter that changes, then choose the spelling you heard.' },
+    { href: 'tonelesson/', img: 'https://gamemedia.speaknigeria.org/suite/f12eee15/tonelesson/thumb.jpg', name: 'Low, Middle, High', tag: 'tone · first lesson', text: 'Same letters, another tune, another word. Hear it, see the mark, then sort three sounds by ear.' },
+    { href: 'verbtone/', img: 'https://gamemedia.speaknigeria.org/suite/596de5b7/verbtone/thumb.jpg', name: 'The Verb That Goes Up', tag: 'tone · verbs in sentences', text: 'A low verb rises to the middle when a noun follows it. Hear it alone, hear it in a sentence, then guess before you listen.' },
+    { href: 'patterns/', img: 'https://gamemedia.speaknigeria.org/suite/5a466f96/art/proto_patterns.png', name: 'The Small Word', tag: 'grammar by contrast · sentences', text: 'Full plate, empty plate: one small word changes the sentence and the picture. Swap it, build with it, then pick the photograph.' },
+    { href: 'learn/', img: 'https://gamemedia.speaknigeria.org/suite/f56c7aad/art/proto_learn.png', name: 'Answer pages', tag: 'how do you say · search', text: 'Thank you, please, sorry, and seven topics: a real voice first, then the tune drawn and a small game.' },
+  ] },
+  { section: 'New, December 2026', items: [
+    { href: 'bundle/?b=eat', img: 'https://gamemedia.speaknigeria.org/suite/b8e41aeb/bundle/thumb.jpg', name: 'Hunger Is Killing Me', tag: 'word trail · food, eating and hunger', text: 'That is how Yorùbá says “I am hungry”. Meet a girl with an empty plate, find out what food is made of, go fishing, and cook with Father.' },
+    { href: 'home/', img: 'https://gamemedia.speaknigeria.org/suite/26ffa750/art/game_home.png', name: 'Help at Home', tag: 'sentences · 3D', text: 'Grandma and Grandpa ask in whole sentences. Listen, then do it: fetch, cover, tidy, give.' },
+    { href: 'okada/', img: 'https://gamemedia.speaknigeria.org/suite/4ee52b7c/art/game_okada.png', name: 'Okada Dash', tag: 'sentences · speed · 3D', text: 'Catch the word in what your passenger says, dodge the traffic, and pull in at the right shop.' },
+    { href: 'cook/', img: 'https://gamemedia.speaknigeria.org/suite/371e7382/art/game_cook.png', name: 'Syllable Kitchen', tag: 'phonics · tone · 3D', text: 'Cook a syllable from a consonant and a vowel, then set the fire for its tone.' },
+    { href: 'baby/', img: 'https://gamemedia.speaknigeria.org/suite/9437bb10/art/game_baby.png', name: 'Teach the Baby', tag: 'meaning · 3D', text: 'The chick believes whatever you teach it. Then Grandma asks it to show what it knows.' },
+    { href: 'flyer/', img: 'https://gamemedia.speaknigeria.org/suite/ba87d567/art/game_flyer.png', name: 'Ẹyẹ', tag: 'tone · 3D · prototype', text: 'Fly the bird up the river through a word\'s high, middle and low rings. Steer by finger or with your voice.' },
+    { href: 'gangan/', img: 'https://gamemedia.speaknigeria.org/suite/ab2db645/art/game_gangan.png', name: 'Gángan', tag: 'tone · voice', text: 'Make the talking drum say the word, and light its lantern. Tap the microphone to join in with your voice.' },
+    { href: 'magic/', img: 'https://gamemedia.speaknigeria.org/suite/1b660cff/art/game_magic.png', name: 'Word Magic', tag: 'sentences', text: 'Give an animal an action: the sentence is said, and it comes true.' },
+    { href: 'family/', img: 'https://gamemedia.speaknigeria.org/suite/62ee0cb4/art/game_family.png', name: 'Family Photo', tag: 'words built from words', text: 'Older or younger, father’s side or mother’s, man or woman: work out who is being called.' },
+    { href: 'rally/', img: 'https://gamemedia.speaknigeria.org/suite/58f79442/art/game_rally.png', name: 'Gate Rally, rebuilt', tag: 'hearing · meaning', text: 'Real speed, big choices, five places to drive through.' },
+  ] },
+  { section: 'Sounds and syllables', items: [
+    { href: 'river/', img: 'https://gamemedia.speaknigeria.org/suite/f848ddf5/art/game_river.png', name: 'River Crossing', tag: 'hearing', text: 'Hop across the river, one stone per syllable of the word.' },
+    { href: 'rally/', img: 'https://gamemedia.speaknigeria.org/suite/58f79442/art/game_rally.png', name: 'Gate Rally', tag: 'hearing · meaning', text: 'Steer through the gate that matches what you heard.' },
+    { href: 'drum/', img: 'https://gamemedia.speaknigeria.org/suite/b22d1de1/art/game_drum.png', name: 'Beat the Drum', tag: 'hearing', text: 'Drum the word out, one beat for each syllable.' },
+    { href: 'stretchy/', img: 'https://gamemedia.speaknigeria.org/suite/2425ce29/art/game_stretchy.png', name: 'Stretchy Word', tag: 'explore', text: 'Stretch a word creature and it says itself slowly.' },
+    { href: 'train/', img: 'https://gamemedia.speaknigeria.org/suite/a65faad6/art/game_train.png', name: 'Word Train', tag: 'hearing', text: 'Couple the carriages in order and the train says the word.' },
+  ] },
+  { section: 'Words and meanings', items: [
+    { href: 'giant/', img: 'https://gamemedia.speaknigeria.org/suite/adec8b4c/art/game_giant.png', name: 'Tickle the Giant', tag: 'meaning', text: 'The giant names a body part: tickle him there.' },
+    { href: 'hungry/', img: 'https://gamemedia.speaknigeria.org/suite/ca691c87/art/game_hungry.png', name: "You're Hungry!", tag: 'meaning', text: 'Feed your friend the food they ask for.' },
+    { href: 'yard/', img: 'https://gamemedia.speaknigeria.org/suite/315cb29d/art/game_yard.png', name: 'Hide and Seek', tag: 'meaning', text: 'Find the animal that was called.' },
+    { href: 'fish/', img: 'https://gamemedia.speaknigeria.org/suite/95b01c57/art/game_fish.png', name: 'Fishing with Grandma', tag: 'hearing · meaning', text: 'Grandma asks for something: catch the fish that calls its name.' },
+    { href: 'parrot/', img: 'https://gamemedia.speaknigeria.org/suite/50edce63/art/game_parrot.png', name: 'Silly Parrot', tag: 'meaning', text: 'Is the parrot right, or silly?' },
+    { href: 'house/', img: 'https://gamemedia.speaknigeria.org/suite/98307261/art/game_house.png', name: 'Wake the House', tag: 'explore', text: 'Wake each sleepy thing and hear its name.' },
+    { href: 'visit/', img: 'https://gamemedia.speaknigeria.org/suite/a940be1f/art/game_visit.png', name: 'Who Came to Visit?', tag: 'meaning', text: 'Let in the guest whose name you hear, even a new one.' },
+    { href: 'together/', img: 'https://gamemedia.speaknigeria.org/suite/6f925f46/art/game_together.png', name: 'Put It Together', tag: 'meaning', text: 'Two words you know go into the pot: which picture comes out?' },
+  ] },
+  { section: 'Do what the words say', items: [
+    { href: 'helper/', img: 'https://gamemedia.speaknigeria.org/suite/6d4ff44d/art/game_helper.png', name: 'Help Grandma', tag: 'meaning', text: 'Grandma asks: wipe it, throw it away, hold it, put it down, don’t touch it. Tap what she means.' },
+    { href: 'say/', img: 'https://gamemedia.speaknigeria.org/suite/42f91f04/art/game_say.png', name: 'Say the Right Thing', tag: 'meaning', text: 'Please, thank you, sorry: pick what fits the moment.' },
+  ] },
+  { section: 'Show you understand', items: [
+    { href: 'errand/', img: 'https://gamemedia.speaknigeria.org/suite/1ca7ca2b/art/game_errand.png', name: "Grandma's Errand", tag: 'meaning', text: 'Grandma asks for something: find it in the busy room and bring it to her.' },
+    { href: 'sort/', img: 'https://gamemedia.speaknigeria.org/suite/f1e18f73/art/game_sort.png', name: 'Sort It', tag: 'meaning', text: 'A closed box says what is inside: put it where it belongs.' },
+  ] },
+  { section: 'Where things happen', items: [
+    { href: 'where/', img: 'https://gamemedia.speaknigeria.org/suite/18c00179/art/game_where.png', name: 'Where It Happens', tag: 'meaning', text: 'Hear a doing word, then take the boy to where it happens: bed, plate, cup, basin, chair or gate.' },
+  ] },
+  { section: 'Who does what', items: [
+    { href: 'theatre/', img: 'https://gamemedia.speaknigeria.org/suite/518b08cc/art/game_theatre.png', name: 'Puppet Theatre', tag: 'meaning', text: 'Hear two words, an animal and an action, then set them up: the curtain opens on the dog asleep.' },
+    { href: 'windows/', img: 'https://gamemedia.speaknigeria.org/suite/1ce6604d/art/game_windows.png', name: 'Windows', tag: 'meaning', text: 'Hear an animal and an action: tap the window where that animal is doing it.' },
+  ] },
+];
+// What each thing asks of the learner. Not everything is a test.
+const KINDS = { Explore: 'no wrong answers', Watch: 'sit back', 'Be shown': 'step by step', Practise: 'you are asked', Game: 'you can miss', 'Look up': 'a quick answer' };
+const TRY = 'Trying out', WAIT = 'Waiting for recordings', PART = 'Some words not recorded yet';
+// Every thing on its shelf: href: [kinds, then its state; no state means settled]. Kinds come from playing it and from its code.
+const SHELVES = [
+  { name: 'Follow a word trail', text: 'One scene, a handful of words, and everything they lead to', items: { 'bundle/?b=eat': ['Watch, Explore, Build, Play', TRY] } },
+  { name: 'Hear the sounds and tones', text: 'Syllables, spelling, and the high, middle and low voice', items: {
+    'tonelesson/': ['Be shown, Practise', TRY], 'soundslesson/': ['Be shown, Practise', TRY], 'verbtone/': ['Be shown', TRY], 'train/': ['Game'], 'river/': ['Game'], 'drum/': ['Game'],
+    'stretchy/': ['Explore'], 'rally/': ['Game'], 'gangan/': ['Game', TRY], 'flyer/': ['Game', TRY], 'cook/': ['Game', TRY],
+    'dundun/': ['Game', TRY], 'tonerun/': ['Game', TRY], 'climb/': ['Game', TRY], 'stack/': ['Game', TRY] } },
+  { name: 'Learn words', text: 'Animals, food, the body, the house, and doing words', items: {
+    'house/': ['Explore'], 'hungry/': ['Game'], 'giant/': ['Game'], 'yard/': ['Game'], 'fish/': ['Game'], 'parrot/': ['Game'], 'visit/': ['Game'], 'errand/': ['Game', TRY], 'sort/': ['Game'], 'helper/': ['Game'], 'where/': ['Game'],
+    'window/': ['Game', TRY], 'baby/': ['Game', TRY], 'actor/': ['Explore', PART], 'colours/': ['Practise', WAIT], 'rush/': ['Game', TRY] } },
+  { name: 'Explore a place', text: 'Rooms and streets to turn, touch and listen to', items: {
+    'room3d/': ['Explore, Practise', TRY], 'space-day/': ['Explore', TRY], 'space-play/': ['Explore', TRY], 'space-tour/': ['Be shown', TRY], 'space-street/': ['Explore, Practise', TRY], 'space-kitchen/': ['Explore, Practise', TRY],
+    'space-where/': ['Explore, Practise', TRY], 'space-class/': ['Explore, Practise', TRY], 'city/': ['Explore', TRY] } },
+  { name: 'Put words together', text: 'From two words to whole sentences', items: {
+    'theatre/': ['Game'], 'windows/': ['Game'], 'magic/': ['Explore', TRY], 'patterns/': ['Explore, Practise', TRY], 'space-change/': ['Explore', TRY], 'studio/': ['Explore, Practise', TRY], 'sentences/': ['Explore', TRY],
+    'home/': ['Be shown, Practise', TRY], 'okada/': ['Game', TRY] } },
+  { name: 'See how words are built', text: 'Big words made from small ones', items: {
+    'together/': ['Game'], 'blocks/': ['Be shown, Practise', TRY], 'space-words/': ['Explore', TRY], 'sandbox/': ['Explore', TRY] } },
+  { name: 'Greetings, manners and family', text: 'What to say, and what to call people', items: {
+    'say/': ['Game'], 'family/': ['Game', TRY], 'greetings/': ['Explore', WAIT] } },
+  { name: 'Stories and films', text: 'Things to watch and follow', items: {
+    'story/': ['Be shown', TRY], 'story/?s=dog': ['Be shown', TRY], 'space-story/': ['Be shown, Practise', TRY], 'films/tones/': ['Watch', TRY], 'films/tones/?f=come': ['Watch', TRY], 'films/tones/?f=smile': ['Watch', TRY], 'films/tones/?f=room': ['Watch', TRY],
+    'films/drum/': ['Watch', TRY], 'films/words/': ['Watch', TRY], 'yoruba/forms/film/': ['Watch', TRY] } },
+  { name: 'Look something up', text: 'How do you say it? The answer first, then something to touch', items: {
+    'learn/': ['Look up', TRY], 'packs/': ['Look up', TRY], 'yoruba/brother-sister/': ['Look up', TRY], 'yoruba/mother-father/': ['Look up', TRY], 'yoruba/thank-you/': ['Look up', PART], 'yoruba/how-are-you/': ['Look up', PART], 'yoruba/good-morning/': ['Look up', PART],
+    'yoruba/body/': ['Look up', TRY], 'yoruba/animals/': ['Look up', TRY], 'yoruba/food/': ['Look up', TRY], 'yoruba/home/': ['Look up', TRY], 'yoruba/actions/': ['Look up', TRY], 'yoruba/colours/': ['Look up', TRY], 'yoruba/numbers/': ['Look up', TRY],
+    'yoruba/forms/card/': ['Look up', TRY], 'yoruba/forms/comic/': ['Look up', TRY], 'yoruba/forms/play/': ['Game', TRY], 'yoruba/forms/diorama/': ['Explore', TRY] } },
+  { name: 'Play with other people', text: 'Best with somebody beside you', items: { 'ayo/': ['Game', TRY], 'forehead/': ['Game', TRY] } },
+  { name: 'For volunteers', text: 'What we draw with', items: { 'artkit/': ['Look up', TRY] } },
+];
+// The ways in: a few things each, best first step first. Only what works today and can be heard.
+const WAYS = [
+  { id: 'play', short: 'Just play', name: 'I just want to play', text: 'Games to play for fun. The more Yorùbá you catch, the better you do.', picks: [['rush/', 'Lunch orders in Yorùbá. Hear “yam”, grab the yam'], ['climb/', 'Jump a goat up a word, sound by sound'], ['dundun/', 'Play a word on a drum, by its tune alone'], ['sandbox/', 'No clock. “Kill” and “fire” join up, and the fire goes out']] },
+  { id: 'sounds', short: 'Hear the sounds', name: 'I’m new. Let me hear it first', text: 'In Yorùbá, the same letters said higher or lower make another word.', picks: [['films/tones/', 'See why the tune matters'], ['tonelesson/', 'Hear the three heights of the voice'], ['soundslesson/', 'Six letters that English readers get wrong'], ['verbtone/', 'Then hear how a tune can change in a sentence']] },
+  { id: 'words', short: 'Learn first words', name: 'Teach me some first words', text: 'Short games. Listen, then choose.', picks: [['hungry/', 'Hear a food and hand it over'], ['train/', 'Build the word, piece by piece'], ['rally/', 'Steer at speed for the word you heard'], ['packs/', 'The words we teach, in order, to hear or print']] },
+  { id: 'explore', short: 'Explore a room', name: 'Let me look around a room', text: 'Turn it, touch things, hear their names. Touch again for a sentence.', picks: [['room3d/', 'A sitting room and kitchen to turn round'], ['space-play/', 'Move things and hear what you did'], ['space-day/', 'A family from morning to night'], ['space-tour/', 'Or let Grandma show you her home']] },
+  { id: 'together', short: 'Make sentences', name: 'Help me put words together', text: 'Two words first, then sentences, then a story.', picks: [['windows/', 'Which animal is doing what?'], ['theatre/', 'Set up the scene you hear'], ['patterns/', 'One small word changes the sentence'], ['story/', 'Fifteen sentences that make a story']] },
+  { id: 'watch', short: 'Watch something', name: 'I’d rather watch', text: 'Short films, about a minute or less.', picks: [['films/tones/?f=smile', 'A photo goes wrong because of a tune'], ['films/drum/', 'A drum plays the tune of a word'], ['films/words/', 'Thirty very short films, one word each']] },
+  { id: 'lookup', short: 'Look something up', name: 'How do you say…?', text: 'The answer first, with a voice, then something to touch.', picks: [['yoruba/brother-sister/', 'It depends on who was born first'], ['yoruba/body/', 'Touch a part and hear its name'], ['yoruba/food/', 'Six dishes, and the word for eating'], ['yoruba/animals/', 'Four animals at a yard wall']] },
+];
+// Two pages that lead to the games and are not in the list above.
+const MORE = [
+  { name: 'My Village', href: 'village/', img: 'https://gamemedia.speaknigeria.org/suite/fb962d1a/art/hero_landing.png', text: 'Picks two or three games for one learner, and hangs a lantern for each word they have met.', info: ['Explore', TRY] },
+  { name: 'The older course', href: 'path/', img: 'https://gamemedia.speaknigeria.org/suite/74a6d046/art/unit_day.webp', text: 'The games in one fixed order, through a day at home. We are moving away from this.', info: ['Game'] },
+];
+const HELPING = ['packs/', 'forehead/', 'village/', 'path/'];
+
+const things = new Map([...GAMES.flatMap((s) => s.items), ...MORE].map((g) => [g.href, g])); // a page listed twice is shown once
+const placed = new Map(SHELVES.flatMap((s) => Object.entries(s.items)));
+const fresh = [...things.keys()].filter((h) => !placed.has(h) && !MORE.some((m) => m.href === h));
+if (fresh.length) SHELVES.unshift({ name: 'Just added', text: 'Not sorted yet', items: Object.fromEntries(fresh.map((h) => [h, [h.startsWith('films/') ? 'Watch' : h.startsWith('yoruba/') ? 'Look up' : 'Explore', TRY]])) });
+const info = (g) => { const [kinds, state] = g.info ?? placed.get(g.href) ?? SHELVES[0].items[g.href]; return { kinds: kinds.split(', '), state }; };
+
+const make = (tag, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+function picture(g) {
+  const i = make('img'); i.alt = ''; i.loading = 'lazy';
+  i.onerror = () => { i.onerror = null; i.src = 'https://gamemedia.speaknigeria.org/suite/fb962d1a/art/hero_landing.png'; }; i.src = g.img; return i;
+}
+function marks(g) {
+  const { kinds, state } = info(g), m = make('span', 'marks'); m.append(make('span', 'kind', kinds.join(', then ').replace(/, then (\w)/, (_, c) => ', then ' + c.toLowerCase())));
+  if (state) m.append(make('span', 'mark', state)); return m;
+}
+function tile(g) { const a = make('a', 'tile'), d = make('div'); a.href = g.href; d.append(make('b', '', g.name), marks(g), make('p', '', g.text)); a.append(picture(g), d); return a; }
+function pick(g, line) { const a = make('a', 'pick'), d = make('div'); a.href = g.href; d.append(make('b', '', g.name), make('span', '', line), marks(g)); a.append(picture(g), d); return a; }
+const $ = (id) => document.getElementById(id);
+
+for (const w of WAYS) {
+  const j = make('a', '', w.short); j.href = '#' + w.id; $('jump').append(j);
+  const c = make('section', 'way'), ol = make('ol'); c.id = w.id; c.append(make('h3', '', w.name), make('p', '', w.text), ol);
+  for (const [h, line] of w.picks) if (things.has(h)) { const li = make('li'); li.append(pick(things.get(h), line)); ol.append(li); }
+  $('ways').append(c);
+}
+for (const h of HELPING) if (things.has(h)) $('helping').append(tile(things.get(h)));
+
+const shelves = SHELVES.map((s) => {
+  const el = make('details', 'shelf'), sum = make('summary'), grid = make('div', 'grid'), n = make('i');
+  sum.append(make('b', '', s.name), make('span', '', s.text), n); el.append(sum, grid);
+  const tiles = Object.keys(s.items).filter((h) => things.has(h)).map((h) => { const g = things.get(h), a = tile(g); grid.append(a); return { a, kinds: info(g).kinds }; });
+  $('shelves').append(el); return { el, n, tiles };
+});
+function show(kind) {
+  for (const b of $('kinds').children) b.setAttribute('aria-pressed', b.dataset.kind === kind);
+  for (const s of shelves) {
+    let n = 0; for (const t of s.tiles) { const on = !kind || t.kinds.includes(kind); t.a.hidden = !on; n += on; }
+    s.el.hidden = !n; s.n.textContent = n; s.el.open = !!kind;
+  }
+}
+for (const [k, what] of [['', 'the whole lab'], ...Object.entries(KINDS)]) {
+  const b = make('button'); b.type = 'button'; b.dataset.kind = k; b.append(make('b', '', k || 'All'), make('span', '', what)); b.onclick = () => show(k); $('kinds').append(b);
+}
+show('');
+</script>
+</body>
+</html>

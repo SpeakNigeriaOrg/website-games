@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art lab b3d: street, late afternoon</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4d2ae; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  /* grade: warm light leak from the sun side, cool vignette opposite */
+  .leak { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(120% 90% at 0% 8%, rgba(255, 190, 110, .30), rgba(255, 190, 110, 0) 60%); }
+  .vig { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+    background: radial-gradient(120% 120% at 45% 42%, rgba(255, 255, 255, 1) 45%, rgba(196, 160, 205, 1) 100%); }
+  #err { position: fixed; left: 4px; bottom: 4px; font: 12px monospace; color: #a00; background: #fff; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="leak"></div><div class="vig"></div>
+<div id="err"></div>
+<script>addEventListener('error', (e) => { document.getElementById('err').textContent += (e.message || e) + ' ' + (e.filename || '').split('/').pop() + ':' + e.lineno + '\n'; });
+addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent += e.reason + '\n'; });</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

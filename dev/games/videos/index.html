@@ -18,14 +18,15 @@
 <p><b>Mode:</b> <label><input type="radio" name="m" value="orig" checked> the clips as generated</label>
   <label><input type="radio" name="m" value="loop"> loop versions for Windows (cut between two near-identical frames, so the loop has no jump back; 2.5 to 4.7 s)</label></p>
 <table id="t"></table>
-<script>
+<script type="module">
+  import { media } from '../engine/media.js';
   const animals = ['dog', 'chicken', 'cow', 'rabbit'], actions = ['sleep', 'eat', 'run', 'walk', 'drink'];
   const t = document.getElementById('t');
-  const src = (n) => (document.querySelector('input[name=m]:checked').value === 'loop' ? '../art_candidates/combo_loops/' : '../art/combo/') + n + '.mp4';
+  const src = (n) => media((document.querySelector('input[name=m]:checked').value === 'loop' ? '../art_candidates/combo_loops/' : '../art/combo/') + n + '.mp4');
   function draw() {
   t.innerHTML = '<tr><th></th>' + actions.map((a) => `<th>${a}</th>`).join('') + '</tr>' +
     animals.map((an) => `<tr><th>${an}</th>` + actions.map((a) =>
-      `<td><video src="${src(an + '_' + a)}" poster="../art/combo/${an}_${a}.png" autoplay muted loop playsinline></video><div class="name">${an}_${a}</div></td>`).join('') + '</tr>').join('');
+      `<td><video src="${src(an + '_' + a)}" poster="${media(`../art/combo/${an}_${a}.png`)}" autoplay muted loop playsinline></video><div class="name">${an}_${a}</div></td>`).join('') + '</tr>').join('');
   }
   draw();
   document.querySelectorAll('input[name=m]').forEach((r) => r.onchange = draw);

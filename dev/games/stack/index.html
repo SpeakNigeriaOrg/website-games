@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stack the Cloth</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css?v=3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A market stall where folded cloths are being stacked. Each cloth has a piece of a Yorùbá word on it."></canvas>
+<div id="hud" hidden><div id="count"><b>0</b><small>points</small></div><div id="next"><small>next</small><canvas></canvas></div></div>
+<div id="sun" hidden aria-hidden="true"><i></i></div>
+<div id="orders" hidden></div>
+<svg id="hand" viewBox="0 0 60 70" aria-hidden="true"><path d="M22 40V13c0-7 10-7 10 0v18l14 4c5 1 7 5 6 10l-3 14c-1 5-4 8-9 8H29c-4 0-7-2-9-5L8 44c-3-5 4-10 8-6z" fill="#8a5636" stroke="#1b1210" stroke-width="3" stroke-linejoin="round"/></svg>
+<p id="tip" aria-live="polite"></p>
+<div id="bloom" aria-hidden="true"></div>
+<div id="card"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

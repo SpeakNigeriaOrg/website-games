@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word pictures</title><link rel="icon" href="data:,">
+<style>body{margin:0;background:#d9cfb8;color:#211c1b;font:15px/1.35 system-ui,sans-serif;padding:14px}h2{font-size:16px;margin:16px 0 8px}.r{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:760px}figure{margin:0}figure div{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}figcaption{font-size:13px}canvas{display:block}@media(max-width:700px){.r{grid-template-columns:repeat(3,1fr)}}@media(max-width:480px){.r{grid-template-columns:repeat(2,1fr)}}</style></head>
+<body><main id="m"></main>
+<script defer src="../../media-map.e11b8a78ea28.js"></script>
+<script type="module">
+import { WORDS, card } from './pictures.js';
+const t = performance.now(), q = new URLSearchParams(location.search), only = q.get('only'), big = +q.get('px') || 0;
+const names = { object: 'Things', animal: 'Animals', action: 'Actions', hard: 'Hard ones' };
+for (const kind in names) { const L = Object.keys(WORDS).filter(n => WORDS[n][0] === kind && (!only || only.split(',').includes(n) || only === kind)); if (!L.length) continue;
+  const h = document.createElement('h2'), r = document.createElement('div'); h.textContent = names[kind]; r.className = 'r'; m.append(h, r); if (big) { r.style.maxWidth = 'none'; r.style.gridTemplateColumns = `repeat(auto-fill,${big}px)`; }
+  for (const n of L) { const f = document.createElement('figure'), d = document.createElement('div'), c = document.createElement('figcaption'); for (const px of big ? [big] : [96, 48]) { const cv = card(n, px); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', n); d.append(cv); } c.textContent = n; f.append(d, c); r.append(f); } }
+window.DONE = Math.round(performance.now() - t);
+</script></body></html>

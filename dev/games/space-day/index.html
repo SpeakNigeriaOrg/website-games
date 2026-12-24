@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="yo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Day at Home</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css?v=3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view"><canvas id="c" role="img" aria-label="A family's house and yard, which you can turn"></canvas><div id="hot"></div></div>
+<div id="balloon" lang="yo" aria-live="polite"><button id="again" aria-label="Hear it again"></button><p class="say"></p><p class="en" lang="en"></p><p class="one"></p><i class="tail"></i></div>
+<div id="bar">
+  <button id="heard"><i aria-hidden="true"><svg viewBox="0 0 48 40"><path d="M4 6h40v26H22l-9 7v-7H4z" fill="#fff" stroke="#211c1b" stroke-width="3" stroke-linejoin="round"/><path d="M13 23v-6M20 26V14M27 23v-7M34 21v-3" stroke="#9c2f1d" stroke-width="4" stroke-linecap="round"/></svg></i>I heard</button>
+  <div id="ribbon" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="6" aria-valuemax="22"><div class="band"></div><div class="marks"></div><div class="knob" aria-hidden="true"></div></div>
+  <button id="english" aria-pressed="false"><i aria-hidden="true">Aa</i>English</button>
+</div>
+<div id="shelf" hidden><header><h1 lang="en">Today I heard</h1><button id="close"><i aria-hidden="true">✕</i>Close</button></header><div class="grid"></div></div>
+<div id="swipe" aria-hidden="true">👆</div>
+<script src="paint/brush.js"></script><script src="paint/cloth.js"></script><script src="paint/heads.js"></script><script src="paint/people.js"></script><script src="paint/sheet.js"></script><script src="paint/home.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

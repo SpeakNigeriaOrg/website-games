@@ -1,0 +1,38 @@
+/* A painted screen; under it (beside it on its side) a strip of cream paper: the caption, the buttons, and the reel. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #ece4d0; color: #211c1b; font: 400 18px/1.35 'Andika', sans-serif; }
+#reel { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+#picture { position: relative; overflow: hidden; border-bottom: 4px solid #1b1210; min-width: 0; }
+#a { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#sheet { position: absolute; inset: -4px; background: #a33a2a; border: 4px solid #1b1210; translate: 104% 0; }
+#sheet.over { translate: 0; transition: translate .24s cubic-bezier(.3, .8, .4, 1); }
+#sheet.off { translate: -104% 0; transition: translate .28s cubic-bezier(.5, 0, .8, .4); }
+#panel { padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+#caption { height: 124px; display: grid; align-content: center; justify-items: center; text-align: center; }
+#caption .word { font-size: 46px; font-weight: 700; line-height: 1.35; }
+#caption .say { font-size: 27px; line-height: 1.5; margin: 0; text-wrap: balance; }
+#caption .say.long { font-size: 21px; }
+#caption .say span { padding: 1px 4px; border-radius: 5px 8px 4px 7px; }
+#caption .say .key { border-bottom: 4px solid #a33a2a; }
+#caption .say .lit { background: #dba02c; }
+#caption .en { font-size: 18px; color: #4d4640; }
+body.silent #caption > * { visibility: hidden; }
+#bar { height: 8px; border: 2px solid #1b1210; border-radius: 4px 6px 5px 3px; overflow: hidden; }
+#fill { display: block; height: 100%; width: 100%; background: #a33a2a; transform-origin: 0 0; scale: 0 1; }
+#keys { display: flex; justify-content: space-between; align-items: center; }
+#keys > * { width: 54px; height: 54px; border: 0; padding: 0; background: none center / contain no-repeat; cursor: pointer; touch-action: manipulation; }
+#home { background-image: var(--home) !important; } #prev { background-image: var(--back) !important; } #next { background-image: var(--fwd) !important; } #again { background-image: var(--again) !important; }
+#play { width: 70px !important; height: 70px !important; background-image: var(--go) !important; } body.playing #play { background-image: var(--pause) !important; }
+#words { border: 3px solid #1b1210 !important; border-radius: 6px 10px 5px 9px; font: 700 20px/1 'Andika', sans-serif; color: #1b1210; height: 46px !important; }
+#words[aria-pressed='true'] { background: #dba02c; }
+#pick { font-size: 16px; display: flex; gap: 8px; align-items: center; }
+#pack { flex: 1; min-width: 0; height: 40px; font: 400 16px 'Andika', sans-serif; color: inherit; background: #f7f1e0; border: 2.5px solid #1b1210; border-radius: 5px 8px 4px 7px; padding: 0 8px; }
+#strip { display: flex; gap: 8px; overflow-x: auto; padding: 3px 3px 6px; }
+#strip button { flex: none; width: 88px; border: 3px solid #1b1210; border-radius: 5px 8px 4px 7px; padding: 0; background: #f7f1e0; cursor: pointer; overflow: hidden; font: 400 15px/1.5 'Andika', sans-serif; color: inherit; }
+#strip img { display: block; width: 100%; height: 66px; object-fit: cover; }
+#strip button[aria-current='true'] { background: #dba02c; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 4px dashed #1b1210; outline-offset: 2px; }
+.start-btn { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(38vmin, 170px); height: min(38vmin, 170px); border: 0; background: var(--go) center / contain no-repeat; cursor: pointer; }
+.start-btn[hidden] { display: none; }
+@media (orientation: landscape) { #reel { grid-template: 100% / minmax(0, 1fr) min(38vw, 420px); } #picture { border: 0; border-right: 4px solid #1b1210; } #panel { overflow: hidden auto; justify-content: center; }
+  @media (max-height: 520px) { #caption { height: 104px; } #caption .word { font-size: 36px; } #caption .say { font-size: 21px; } #caption .say.long { font-size: 17px; } #keys > * { width: 44px; height: 44px; } #play { width: 56px !important; height: 56px !important; } } }

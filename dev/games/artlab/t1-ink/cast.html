@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ink trial: cast</title>
+<style>html,body{margin:0;background:#efe5cd}canvas{display:block;width:100vw}</style><canvas id="c"></canvas>
+<script src="ink.js"></script><script src="people.js"></script><script>
+function draw(){ const W=innerWidth,narrow=W<700,D=narrow?[430,1180]:[1200,560],dpr=Math.min(3,Math.max(devicePixelRatio||1,1)),cv=document.getElementById('c');
+  cv.width=W*dpr;cv.height=W*dpr*D[1]/D[0];ctx=cv.getContext('2d');K=cv.width/D[0];ctx.scale(K,K);reseed(11);
+  ctx.fillStyle=PAPER;ctx.fillRect(0,0,...D);T.w=1.0;
+  const F=[gran,girl,father,shopkeeper,boy,driver];
+  F.forEach((f,i)=>{const x=narrow?(i===0?128:i===1?257:[112,310][i%2]):[124,292,486,704,892,1076][i],y=narrow?[30,400,775][i>>1]:62,s=narrow?.86:1.12; const z=i===3?.9:1;push(x+[0,0,-8,0,-10,-26][i],y+(1-z)*400*s+[0,0,4,0,5,12][i],s*z,{rot:[0,0,-.022,0,-.03,-.06][i]}); f(); pop();});
+}
+draw();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw()}});
+</script></html>

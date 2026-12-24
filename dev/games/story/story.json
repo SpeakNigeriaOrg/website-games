@@ -1,0 +1,930 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "cutOff": 0.5,
+ "lines": [
+  {
+   "id": "253c485a-a63e-4a7e-b702-3138c04b4be3",
+   "text": [
+    "Ọmọ",
+    "náà",
+    "ń",
+    "ṣeré."
+   ],
+   "gloss": "The child is playing",
+   "audio": "audio/ex-253c485a-a63e-4a7e-b702-3138c04b4be3.mp3",
+   "seconds": 1.458,
+   "times": [
+    [
+     0.09,
+     0.51,
+     0.12
+    ],
+    [
+     0.51,
+     0.79,
+     0.02
+    ],
+    [
+     0.79,
+     0.8,
+     0.4
+    ],
+    [
+     0.8,
+     1.3,
+     0
+    ]
+   ],
+   "links": [
+    "omo_child",
+    null,
+    null,
+    "sere_play"
+   ],
+   "shows": "omo_child"
+  },
+  {
+   "id": "4474a7c2-6588-4000-841e-3446f90bc398",
+   "text": [
+    "Àgbà",
+    "náà",
+    "jókòó",
+    "ní",
+    "abẹ́",
+    "igi."
+   ],
+   "gloss": "The elderly person sat under the tree.",
+   "audio": "audio/ex-4474a7c2-6588-4000-841e-3446f90bc398.mp3",
+   "seconds": 2.381,
+   "times": [
+    [
+     0.07,
+     0.45,
+     0.97
+    ],
+    [
+     0.45,
+     0.82,
+     0.62
+    ],
+    [
+     0.82,
+     1.26,
+     0.95
+    ],
+    [
+     1.26,
+     1.71,
+     0.89
+    ],
+    [
+     1.71,
+     2.15,
+     0.67
+    ],
+    [
+     2.15,
+     2.36,
+     0.18
+    ]
+   ],
+   "links": [
+    "agba_adult",
+    null,
+    "jokoo_sit",
+    null,
+    null,
+    null
+   ],
+   "shows": "agba_adult"
+  },
+  {
+   "id": "54b5586c-a213-4d77-a21a-d0de40e1d73d",
+   "text": [
+    "Ọmọ",
+    "náà",
+    "yá",
+    "ní",
+    "sísáré."
+   ],
+   "gloss": "The child is fast at running.",
+   "audio": "audio/ex-54b5586c-a213-4d77-a21a-d0de40e1d73d.mp3",
+   "seconds": 2.053,
+   "times": [
+    [
+     0.07,
+     0.4,
+     0.7
+    ],
+    [
+     0.4,
+     0.66,
+     0.54
+    ],
+    [
+     0.66,
+     1.09,
+     0.8
+    ],
+    [
+     1.09,
+     1.22,
+     0.2
+    ],
+    [
+     1.22,
+     1.85,
+     0.37
+    ]
+   ],
+   "links": [
+    "omo_child",
+    null,
+    "ya_ready",
+    null,
+    null
+   ],
+   "shows": "ya_ready"
+  },
+  {
+   "id": "b310d1cb-f018-4aaf-adbc-43497975852a",
+   "text": [
+    "Ọmọ",
+    "náà",
+    "ṣubú",
+    "lójú",
+    "ọ̀nà."
+   ],
+   "gloss": "The child fell on the road.",
+   "audio": "audio/ex-b310d1cb-f018-4aaf-adbc-43497975852a.mp3",
+   "seconds": 2.06,
+   "times": [
+    [
+     0.01,
+     0.34,
+     0.96
+    ],
+    [
+     0.34,
+     0.63,
+     0.31
+    ],
+    [
+     0.63,
+     1.05,
+     0.29
+    ],
+    [
+     1.05,
+     1.31,
+     0.43
+    ],
+    [
+     1.31,
+     1.65,
+     0.02
+    ]
+   ],
+   "links": [
+    "omo_child",
+    null,
+    "subu_to_fall",
+    null,
+    null
+   ],
+   "shows": "subu_to_fall"
+  },
+  {
+   "id": "08a5ef78-5697-427f-81e5-927827f99a53",
+   "text": [
+    "Má",
+    "sunkún,",
+    "ohun",
+    "gbogbo",
+    "máa",
+    "dára."
+   ],
+   "gloss": "Don’t cry, everything will be fine.",
+   "audio": "audio/ex-08a5ef78-5697-427f-81e5-927827f99a53.mp3",
+   "seconds": 2.781,
+   "times": [
+    [
+     0.09,
+     0.42,
+     0.98
+    ],
+    [
+     0.42,
+     1.17,
+     0
+    ],
+    [
+     1.17,
+     1.53,
+     0.5
+    ],
+    [
+     1.53,
+     1.88,
+     0.82
+    ],
+    [
+     1.88,
+     2.13,
+     0
+    ],
+    [
+     2.13,
+     2.47,
+     0.25
+    ]
+   ],
+   "links": [
+    null,
+    "sunkun_weep",
+    "ohun_thing",
+    null,
+    null,
+    null
+   ],
+   "shows": "ma_sunkun_not_cry"
+  },
+  {
+   "id": "01f0c670-c00e-4d83-8577-e39c0e97eadf",
+   "text": [
+    "Dìde",
+    "kúrò",
+    "nílẹ̀;",
+    "ilẹ̀",
+    "náà",
+    "dọ̀tí."
+   ],
+   "gloss": "Get up from the floor; the floor is dirty.",
+   "audio": "audio/ex-01f0c670-c00e-4d83-8577-e39c0e97eadf.mp3",
+   "seconds": 2.969,
+   "times": [
+    [
+     0.01,
+     0.37,
+     0.5
+    ],
+    [
+     0.37,
+     0.73,
+     0.58
+    ],
+    [
+     0.73,
+     1.5,
+     0.86
+    ],
+    [
+     1.5,
+     1.84,
+     0.91
+    ],
+    [
+     1.84,
+     2.29,
+     0.91
+    ],
+    [
+     2.29,
+     2.84,
+     0.96
+    ]
+   ],
+   "links": [
+    "dide_stand",
+    null,
+    null,
+    "ile_land",
+    null,
+    "doti_dirty"
+   ],
+   "shows": "dide_stand"
+  },
+  {
+   "id": "16aa1e2b-2ea9-4d19-9ea3-bfa07537380f",
+   "text": [
+    "Ó",
+    "dìmọ́",
+    "màmá",
+    "rẹ̀",
+    "nígbà",
+    "tí",
+    "ó",
+    "dé",
+    "ilé."
+   ],
+   "gloss": "He hugged his mother when he arrived home.",
+   "audio": "audio/ex-16aa1e2b-2ea9-4d19-9ea3-bfa07537380f.mp3",
+   "seconds": 2.55,
+   "times": [
+    [
+     0.17,
+     0.25,
+     0.4
+    ],
+    [
+     0.25,
+     0.65,
+     0.7
+    ],
+    [
+     0.65,
+     1.09,
+     0.68
+    ],
+    [
+     1.09,
+     1.22,
+     0.4
+    ],
+    [
+     1.22,
+     1.58,
+     0.92
+    ],
+    [
+     1.58,
+     1.67,
+     0.4
+    ],
+    [
+     1.67,
+     1.89,
+     0.98
+    ],
+    [
+     1.89,
+     1.99,
+     0.4
+    ],
+    [
+     1.99,
+     2.36,
+     0.48
+    ]
+   ],
+   "links": [
+    null,
+    "dimo_hug",
+    "mama_mother",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "ile_home"
+   ],
+   "shows": "dimo_hug"
+  },
+  {
+   "id": "dc7d1ecc-7755-4b55-b26b-c9457a0c6aee",
+   "text": [
+    "Aṣọ",
+    "náà",
+    "dọ̀tí"
+   ],
+   "gloss": "the cloth is dirty",
+   "audio": "audio/ex-dc7d1ecc-7755-4b55-b26b-c9457a0c6aee.mp3",
+   "seconds": 2.909,
+   "times": [
+    [
+     1.27,
+     1.75,
+     0.5
+    ],
+    [
+     1.75,
+     2.17,
+     0.52
+    ],
+    [
+     2.17,
+     2.66,
+     0.7
+    ]
+   ],
+   "links": [
+    "aso_cloth",
+    null,
+    "doti_dirty"
+   ],
+   "shows": "doti_dirty",
+   "turn": "aso_cloth",
+   "turnAt": 0
+  },
+  {
+   "id": "3c756096-6e0c-4fe0-a375-1d504dcb16f6",
+   "text": [
+    "Ọmọ",
+    "náà",
+    "ń",
+    "lùwẹ̀."
+   ],
+   "gloss": "The child is taking a bath.",
+   "audio": "audio/ex-3c756096-6e0c-4fe0-a375-1d504dcb16f6.mp3",
+   "seconds": 1.31,
+   "times": [
+    [
+     0.17,
+     0.53,
+     0.73
+    ],
+    [
+     0.53,
+     0.77,
+     0.08
+    ],
+    [
+     0.77,
+     0.9,
+     0.4
+    ],
+    [
+     0.9,
+     1.18,
+     0.5
+    ]
+   ],
+   "links": [
+    "omo_child",
+    null,
+    null,
+    "luwe_swim"
+   ],
+   "shows": "luwe_swim"
+  },
+  {
+   "id": "0bd13b75-872a-4213-93cb-efaa653b9cbe",
+   "text": [
+    "Ọmọ",
+    "náà",
+    "ń",
+    "kùn",
+    "nítorí",
+    "ebi",
+    "ń",
+    "pa",
+    "á."
+   ],
+   "gloss": "The child is grunting because he or she is hungry.",
+   "audio": "audio/ex-0bd13b75-872a-4213-93cb-efaa653b9cbe.mp3",
+   "seconds": 2.98,
+   "times": [
+    [
+     0.08,
+     0.38,
+     0.81
+    ],
+    [
+     0.38,
+     0.61,
+     0.01
+    ],
+    [
+     0.61,
+     0.75,
+     0.4
+    ],
+    [
+     0.75,
+     1.03,
+     0.5
+    ],
+    [
+     1.03,
+     1.86,
+     0.66
+    ],
+    [
+     1.86,
+     2.24,
+     0.5
+    ],
+    [
+     2.24,
+     2.56,
+     0.83
+    ],
+    [
+     2.56,
+     2.71,
+     0.4
+    ],
+    [
+     2.71,
+     2.89,
+     0.54
+    ]
+   ],
+   "links": [
+    "omo_child",
+    null,
+    null,
+    "kun_growl",
+    null,
+    "ebi_hunger",
+    null,
+    null,
+    null
+   ],
+   "shows": "kun_growl",
+   "turn": "ebi_hunger",
+   "turnAt": 5
+  },
+  {
+   "id": "aacd1edd-eb65-4111-b61e-c73645fb2ee0",
+   "text": [
+    "Mo",
+    "rí",
+    "i",
+    "pé",
+    "ebi",
+    "ń",
+    "pa",
+    "ẹ́."
+   ],
+   "gloss": "I can see that you are hungry.",
+   "audio": "audio/ex-aacd1edd-eb65-4111-b61e-c73645fb2ee0.mp3",
+   "seconds": 2.129,
+   "times": [
+    [
+     0.08,
+     0.39,
+     0.83
+    ],
+    [
+     0.39,
+     0.47,
+     0.4
+    ],
+    [
+     0.47,
+     0.74,
+     0.87
+    ],
+    [
+     0.74,
+     0.95,
+     0.25
+    ],
+    [
+     0.95,
+     1.33,
+     0.25
+    ],
+    [
+     1.33,
+     1.62,
+     0.62
+    ],
+    [
+     1.62,
+     1.93,
+     0.9
+    ],
+    [
+     1.93,
+     2.08,
+     0.67
+    ]
+   ],
+   "links": [
+    null,
+    "ri_see",
+    null,
+    null,
+    "ebi_hunger",
+    null,
+    null,
+    null
+   ],
+   "shows": "ebi_n_pa_e_you_hungry"
+  },
+  {
+   "id": "a4bcd53e-247e-48e2-88c5-8824ca105f24",
+   "text": [
+    "Oúnjẹ",
+    "náà",
+    "gbóná;",
+    "jọ̀wọ́,",
+    "dúró",
+    "díẹ̀",
+    "kí",
+    "ó",
+    "fi",
+    "tutù."
+   ],
+   "gloss": "The food is hot; please wait a little for it to cool down.",
+   "audio": "audio/ex-a4bcd53e-247e-48e2-88c5-8824ca105f24.mp3",
+   "seconds": 4.82,
+   "times": [
+    [
+     0.16,
+     0.56,
+     0
+    ],
+    [
+     0.56,
+     0.87,
+     0.62
+    ],
+    [
+     0.87,
+     1.71,
+     0.05
+    ],
+    [
+     1.71,
+     2.39,
+     0.94
+    ],
+    [
+     2.39,
+     2.75,
+     0.5
+    ],
+    [
+     2.75,
+     3.31,
+     0.96
+    ],
+    [
+     3.31,
+     3.71,
+     0.88
+    ],
+    [
+     3.71,
+     3.93,
+     0.56
+    ],
+    [
+     3.93,
+     4.09,
+     0.87
+    ],
+    [
+     4.09,
+     4.46,
+     0.92
+    ]
+   ],
+   "links": [
+    "ounje_food",
+    null,
+    "gbona_hot",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "shows": "gbona_hot"
+  },
+  {
+   "id": "7c099fec-3a22-4232-9054-7c6a996c6c69",
+   "text": [
+    "Mo",
+    "ti",
+    "jẹun."
+   ],
+   "gloss": "I have eaten.",
+   "audio": "audio/ex-7c099fec-3a22-4232-9054-7c6a996c6c69.mp3",
+   "seconds": 1.106,
+   "times": [
+    [
+     0.09,
+     0.34,
+     0.5
+    ],
+    [
+     0.34,
+     0.57,
+     0.5
+    ],
+    [
+     0.57,
+     0.94,
+     0.5
+    ]
+   ],
+   "links": [
+    null,
+    null,
+    "jeun_eat"
+   ],
+   "shows": "ti_have"
+  },
+  {
+   "id": "beb2832a-3cc6-4bae-a084-fa58bf9710bd",
+   "text": [
+    "Sùn",
+    "dáadáa."
+   ],
+   "gloss": "sleep well",
+   "audio": "audio/ex-beb2832a-3cc6-4bae-a084-fa58bf9710bd.mp3",
+   "seconds": 1.56,
+   "times": [
+    [
+     0.07,
+     0.59,
+     0.5
+    ],
+    [
+     0.59,
+     1.52,
+     0.73
+    ]
+   ],
+   "links": [
+    "sun_to_sleep",
+    "daadaa_good"
+   ],
+   "shows": "sun_to_sleep"
+  },
+  {
+   "id": "3ae3aaca-ef07-484d-883c-3296f6ac5d63",
+   "text": [
+    "Ajá",
+    "náà",
+    "ń",
+    "sùn"
+   ],
+   "gloss": "The dog is sleeping",
+   "audio": "audio/ex-3ae3aaca-ef07-484d-883c-3296f6ac5d63.mp3",
+   "seconds": 1.52,
+   "times": [
+    [
+     0.08,
+     0.57,
+     0.96
+    ],
+    [
+     0.57,
+     0.88,
+     0.14
+    ],
+    [
+     0.88,
+     0.97,
+     0.4
+    ],
+    [
+     0.97,
+     1.32,
+     0.5
+    ]
+   ],
+   "links": [
+    "aja_dog",
+    null,
+    null,
+    "sun_to_sleep"
+   ],
+   "shows": "aja_dog"
+  }
+ ],
+ "words": {
+  "omo_child": {
+   "display": "ọmọ",
+   "gloss": "child",
+   "image": "img/omo_child.webp"
+  },
+  "sere_play": {
+   "display": "ṣeré",
+   "gloss": "to play, to play a game",
+   "image": "img/sere_play.webp"
+  },
+  "agba_adult": {
+   "display": "àgbà",
+   "gloss": "adult, elder",
+   "image": "img/agba_adult.webp"
+  },
+  "jokoo_sit": {
+   "display": "jókòó",
+   "gloss": "to sit (down)",
+   "image": "img/jokoo_sit.webp"
+  },
+  "ya_ready": {
+   "display": "yá",
+   "gloss": "to be fast; to be ready; to be healthy"
+  },
+  "subu_to_fall": {
+   "display": "ṣubú",
+   "gloss": "to fall, to fall down"
+  },
+  "ma_sunkun_not_cry": {
+   "display": "má sunkún",
+   "gloss": "Don't cry",
+   "image": "img/ma_sunkun_not_cry.webp"
+  },
+  "sunkun_weep": {
+   "display": "sunkún",
+   "gloss": "to weep, to cry",
+   "image": "img/sunkun_weep.webp"
+  },
+  "ohun_thing": {
+   "display": "ohun",
+   "gloss": "thing",
+   "image": "img/ohun_thing.webp"
+  },
+  "dide_stand": {
+   "display": "dìde",
+   "gloss": "to stand, get up, rise",
+   "image": "img/dide_stand.webp"
+  },
+  "ile_land": {
+   "display": "ilẹ̀",
+   "gloss": "land, earth, soil, ground, base",
+   "image": "img/ile_land.webp"
+  },
+  "doti_dirty": {
+   "display": "dọ̀tí",
+   "gloss": "to be dirty",
+   "image": "img/doti_dirty.webp"
+  },
+  "dimo_hug": {
+   "display": "dìmọ́",
+   "gloss": "to embrace, to hug"
+  },
+  "mama_mother": {
+   "display": "màmá",
+   "gloss": "mother",
+   "image": "img/mama_mother.webp"
+  },
+  "ile_home": {
+   "display": "ilé",
+   "gloss": "home, house, abode",
+   "image": "img/ile_home.webp"
+  },
+  "aso_cloth": {
+   "display": "aṣọ",
+   "gloss": "any cloth, fabric, textile",
+   "image": "img/aso_cloth.webp"
+  },
+  "luwe_swim": {
+   "display": "lùwẹ̀",
+   "gloss": "To swim, to bathe",
+   "image": "img/luwe_swim.webp"
+  },
+  "kun_growl": {
+   "display": "kùn",
+   "gloss": "to growl, grumble",
+   "image": "img/kun_growl.webp"
+  },
+  "ebi_hunger": {
+   "display": "ebi",
+   "gloss": "Hunger",
+   "image": "img/ebi_hunger.webp"
+  },
+  "ebi_n_pa_e_you_hungry": {
+   "display": "ebi ń pa ẹ́",
+   "gloss": "You are hungry",
+   "image": "img/ebi_n_pa_e_you_hungry.webp"
+  },
+  "ri_see": {
+   "display": "rí",
+   "gloss": "to see, to find; to look like."
+  },
+  "gbona_hot": {
+   "display": "gbóná",
+   "gloss": "to be hot or heated (in temperature)",
+   "image": "img/gbona_hot.webp"
+  },
+  "ounje_food": {
+   "display": "oúnjẹ",
+   "gloss": "food",
+   "image": "img/ounje_food.webp"
+  },
+  "ti_have": {
+   "display": "ti",
+   "gloss": "Has or have (verb for completed action)"
+  },
+  "jeun_eat": {
+   "display": "jẹun",
+   "gloss": "to eat food",
+   "image": "img/jeun_eat.webp"
+  },
+  "sun_to_sleep": {
+   "display": "sùn",
+   "gloss": "to sleep",
+   "image": "img/sun_to_sleep.webp"
+  },
+  "daadaa_good": {
+   "display": "dáadáa",
+   "gloss": "well, good",
+   "image": "img/daadaa_good.webp"
+  },
+  "aja_dog": {
+   "display": "ajá",
+   "gloss": "dog",
+   "image": "img/aja_dog.webp"
+  }
+ }
+}

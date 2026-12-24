@@ -8,7 +8,7 @@ await wait(1200); __shot('prompt'); await wait(800);
 await turn(); __shot('turn'); await wait(500);
 // 1: right
 let w = g.word; await drumN(w.syllables.length); await wait(300); __shot('drumming');
-await until(() => g.joined === 1); await wait(400); __shot('joined'); await wait(600);
+await until(() => g.joined === 1 && g.word !== w); await wait(400); __shot('joined'); await wait(600);
 log.push(`${w.display}:${w.syllables.length} joined=${g.joined}`);
 // 2: too few, then right
 await turn(); w = g.word; await drumN(w.syllables.length - 1);

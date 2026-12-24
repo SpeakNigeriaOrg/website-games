@@ -25,3 +25,13 @@ export const fit = {
     return w.category === 'food' && !w.imageCheck && !NOT_ON_A_PLATE.has(w.id);
   },
 };
+// The game's own curriculum (plan/spec/words-and-curriculum.md, 4.3). Data only: the game does not play by it yet; the planner and
+// why() (engine/fits.js) read it. words: new on this rung; waits: what is missing before it can be played.
+export const ladder = [
+  { rung: 1, en: 'Two foods that look nothing alike', words: ['ogede_banana', 'iresi_rice', 'buredi_bread', 'isu_yam'], teaches: [] },
+  { rung: 2, en: 'Three plates', words: ['osan_orange', 'ibepe_papaya', 'iyan_pounded_yam', 'ewa_beans'], teaches: [] },
+  { rung: 3, en: 'Four plates', words: ['alubosa_onion', 'amala_amala', 'kasu_cashew', 'ewuro_bitterleaf'], teaches: [] },
+  { rung: 4, en: 'Two foods in one breath', words: [], teaches: [] }, // any pair from rungs 1 to 3
+  { rung: 5, en: 'The second word decides', words: ['ogede_banana', 'ogede_agbagba_plantain', 'oka_grain', 'oka_baba_sorghum'], teaches: [], waits: { for: 'picture', what: 'a clear picture for each, and an exception to APART' } },
+  { rung: 6, en: 'How many', words: ['osan_orange', 'isu_yam'], teaches: ['set:one-to-five'], waits: { for: 'recording', what: 'two to five, and whole phrases', lines: ['S1-054', 'S1-055', 'S1-056', 'S1-057'] } },
+];

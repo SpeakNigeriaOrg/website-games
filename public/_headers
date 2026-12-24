@@ -14,3 +14,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# The trial games: keep them out of search results. (The password and the microphone
+# permission for this folder are set in functions/tests/_middleware.js.)
+/tests/*
+  X-Robots-Tag: noindex, nofollow, noarchive

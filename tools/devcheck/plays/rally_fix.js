@@ -4,7 +4,7 @@
 const g = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (f, t = 40000) => { const s = Date.now(); while (!f()) { if (Date.now() - s > t) throw new Error('timeout ' + g.phase); await wait(50); } };
 const mode = new URLSearchParams(location.search).get('fix') || 'syllables';
-const right = () => document.querySelector('.gate.speaking');
+const right = () => document.querySelector('.choice.speaking');
 const log = [];
 await until(() => document.querySelector('.mode-btn'));
 g.pickMode(mode);

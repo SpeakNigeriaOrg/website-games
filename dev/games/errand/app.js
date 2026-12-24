@@ -7,6 +7,7 @@
 // Demand: meaning, among many known things at once (no picture to match, no small set of choices).
 import { loadContent, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
+import { media } from '../engine/media.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): things in the room, requests in the round (clean
 // ones fill the strip), and how many of those requests are for two things at once (the last ones).
@@ -26,14 +27,14 @@ let content, things = [], queue, strip, turn = null, firstTurn = true, geo = nul
 // ---------------------------------------------------------------- the room
 
 const img = (src) => { const i = new Image(); i.src = src; return i; };
-const SHELF = img('../art/errand_shelf.png'), TABLE = img('../art/errand_table.png');
+const SHELF = img(media('../art/errand_shelf.png')), TABLE = img(media('../art/errand_table.png'));
 const aspect = (i) => (i.naturalWidth || 3) / (i.naturalHeight || 1);
 
 /** Surfaces (lines things stand on) for this screen: shelves on the wall, the table, the floor. Grandma sits at the
  * right (the replay button is bottom-left): beside the room in landscape, in the bottom-right corner in portrait. */
 function layout() {
   const W = innerWidth, H = innerHeight, landscape = W > H;
-  bg.src = landscape ? '../art/bg_errand_wide.png' : '../art/bg_errand_tall.png';
+  bg.src = landscape ? media('../art/bg_errand_wide.png') : media('../art/bg_errand_tall.png');
   const gImg = grandma.querySelector('img'), gA = aspect(gImg) || 0.75;
   let gH = landscape ? H * 0.8 : Math.min(H * 0.32, (W * 0.5) / gA);
   const gW = gH * gA;
@@ -76,6 +77,7 @@ function layout() {
   const fill = surfaces.map(() => 0), which = things.map(() => {
     let best = -1;
     surfaces.forEach((f, i) => { if (fill[i] < f.cap && (best < 0 || fill[i] / f.cap < fill[best] / surfaces[best].cap)) best = i; });
+    if (best < 0) surfaces.forEach((f, i) => { if (best < 0 || fill[i] / f.cap < fill[best] / surfaces[best].cap) best = i; }); // more things than places (4:3 screens): the emptiest surface takes one more, closer together
     fill[best]++;
     return best;
   });
@@ -215,9 +217,9 @@ async function talk(url) {
 }
 
 /** The request: the thing(s) still wanted, in the order asked. */
-async function ask() {
+async function ask(live = () => true) {
   const left = turn.wants.filter((w) => !turn.got.includes(w));
-  for (let i = 0; i < left.length; i++) { await talk(left[i].audio); if (i < left.length - 1) await sleep(600); }
+  for (let i = 0; i < left.length && live(); i++) { await talk(left[i].audio); if (i < left.length - 1) await sleep(600); }
 }
 
 function heart() {
@@ -250,7 +252,7 @@ async function bring(t, dragged) {
     if (turn.got.length < turn.wants.length) {
       await sleep(350);
       turn.busy = false;
-      await shell.prompt(ask);
+      await shell.prompt(ask, { answerable: true });
       return;
     }
     await finishTurn();
@@ -268,8 +270,8 @@ async function bring(t, dragged) {
     turn.missed = true; turn.misses++;
     await sleep(250);
     turn.busy = false;
-    await shell.prompt(ask);
-    if (turn.misses >= 2) showDrag(things.find((x) => turn.wants.includes(x.word) && !turn.got.includes(x.word)));
+    const heard = await shell.prompt(ask, { answerable: true });
+    if (heard && turn.misses >= 2) showDrag(things.find((x) => turn.wants.includes(x.word) && !turn.got.includes(x.word)));
   }
 }
 
@@ -316,11 +318,10 @@ async function showDrag(t) {
 
 async function finishTurn() {
   sfx.cheer();
-  const clean = !turn.missed;
   if (turn.teaching) firstTurn = false;
   else {
-    queue.done();
-    for (const w of turn.wants) memory.seen(w.id, clean);
+    const clean = queue.done();
+    for (const w of turn.wants) queue.remember(w.id);
     if (clean) {
       strip.add(`<span class="slot-pics">${turn.wants.map((w) => `<img src="${w.image}" alt="">`).join('')}</span>`);
       bagSize();
@@ -343,13 +344,13 @@ async function nextTurn() {
   const req = queue.next();
   if (!req || queue.finished) {
     turn = null;
-    finale(`<div class="finale-errand"><img class="fg" src="../art/grandma_sit.png" alt=""><div class="fbag"><img src="../art/errand_bag.png" alt=""><div class="bag-peek">${peek.innerHTML}</div><img class="front" src="../art/errand_bag.png" alt=""></div></div>`,
+    finale(`<div class="finale-errand"><img class="fg" src="${media('../art/grandma_sit.png')}" alt=""><div class="fbag"><img src="${media('../art/errand_bag.png')}" alt=""><div class="bag-peek">${peek.innerHTML}</div><img class="front" src="${media('../art/errand_bag.png')}" alt=""></div></div>`,
       () => startRound());
     return;
   }
   turn = { wants: req, got: [], missed: false, misses: 0, teaching: false };
   await sleep(500);
-  await shell.prompt(ask);
+  await shell.prompt(ask, { answerable: true });
 }
 
 let teachWord = null, roundWords = [];
@@ -362,7 +363,7 @@ async function startRound() {
     teachWord = requests[0][0];
     requests.splice(REQUESTS - DOUBLES - 1, 0, requests.shift());
   }
-  queue = new Queue(requests, { cleanToWin: REQUESTS });
+  queue = new Queue(requests, { cleanToWin: REQUESTS, key: (r) => r.map((w) => w.id).sort().join() });
   strip = progressStrip(shell, REQUESTS, '👜');
   peek.innerHTML = ''; bagged = 0; bagSize();
   nextTurn();

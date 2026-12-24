@@ -1,0 +1,100 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "lines": {
+  "high": 1.87,
+  "mid": 0.05,
+  "low": -2.08
+ },
+ "words": {
+  "wa_come": {
+   "display": "wá",
+   "bare": "wa",
+   "gloss": "come",
+   "english": "come",
+   "audio": "audio/1d802d4e-4ff9-4cb8-8bcd-29697e2ee2cf.mp3",
+   "seconds": 0.68,
+   "from": 0.1,
+   "to": 0.58,
+   "tone": "high",
+   "pitch": [
+    [
+     0.28,
+     1.85
+    ],
+    [
+     0.3,
+     1.967
+    ],
+    [
+     0.32,
+     2.2
+    ],
+    [
+     0.34,
+     2.4
+    ],
+    [
+     0.36,
+     2.6
+    ],
+    [
+     0.38,
+     2.767
+    ],
+    [
+     0.4,
+     2.933
+    ],
+    [
+     0.42,
+     3
+    ]
+   ]
+  },
+  "wa_drive": {
+   "display": "wà",
+   "bare": "wa",
+   "gloss": "to drive, to ride",
+   "english": "drive",
+   "audio": "audio/9020fb63-1108-4b36-b684-1d527bce5131.mp3",
+   "seconds": 1.02,
+   "from": 0.16,
+   "to": 0.54,
+   "tone": "low",
+   "pitch": [
+    [
+     0.26,
+     -3.2
+    ],
+    [
+     0.28,
+     -3
+    ],
+    [
+     0.3,
+     -2.633
+    ],
+    [
+     0.32,
+     -2.3
+    ],
+    [
+     0.34,
+     -2.2
+    ],
+    [
+     0.36,
+     -2.5
+    ],
+    [
+     0.38,
+     -2.933
+    ],
+    [
+     0.4,
+     -3.25
+    ]
+   ]
+  }
+ }
+}

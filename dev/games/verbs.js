@@ -9,7 +9,6 @@
 //   No picture: mo_know, nu_away, wo_wear (wọ̀ has no picture in the kit; its entry stays here for when it does).
 export const REJECTED = {
   wa_come: 'a man holding out an open hand (reads as "give" or "hand"; looked at again 2026-11-20, unchanged)',
-  fun_give: 'a man walking with a gift box (reads as "carry"; looked at again 2026-11-20, unchanged)',
   dide_stand: 'a man standing next to a chair (just standing there, not getting up; looked at again 2026-11-20, unchanged)',
   sere_play: 'a man behind a big die (looked at again 2026-11-20, unchanged)',
   te_press: 'a finger on a phone (the phone, not pressing)',
@@ -61,10 +60,13 @@ export const MOTION = {
   gba_sweep: 'wipe',              // a woman sweeping dust with a straw broom
   so_say: 'nod',                  // a man speaking, one speech bubble
   soro_talk: 'nod',               // two women talking at a market stall, two speech bubbles
+  // the kit's picture has changed since it was rejected (then a man with a gift box); looked at 2026-12-23
+  fun_give: 'nod',                // a girl holding out a mango to a boy, who takes hold of it
 };
 export const VERBS = Object.keys(MOTION);
 /** Verbs never shown together (their pictures or meanings are too close). gbà and mú are both "take" (a cup
  * handed over, an orange picked up); lọ's boy walks away up a path, rìn's legs walk in a park; sọ and sọ̀rọ̀ are both
- * speaking. */
+ * speaking; fún and gbà are the two ends of one scene, and so is fún mi. */
 export const VERB_APART = [['sare_run', 'rin_to_walk'], ['jeun_eat', 'dana_cook'], ['we_to_bathe', 'wo_wear'], ['pa_kill', 'pana_extinguish_fire'],
-  ['gba_to_take', 'mu_take'], ['lo_go', 'rin_to_walk'], ['so_say', 'soro_talk']];
+  ['gba_to_take', 'mu_take'], ['lo_go', 'rin_to_walk'], ['so_say', 'soro_talk'],
+  ['fun_give', 'gba_to_take'], ['fun_give', 'fun_mi_give_me']];

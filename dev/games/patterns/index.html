@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Small Word</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css?v=3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<main id="lesson" hidden>
+  <button id="say" type="button"><span id="who" aria-hidden="true"></span><span id="words" lang="yo"></span></button>
+  <div id="under" aria-live="polite"></div>
+  <div id="scene"><canvas id="stage" role="img" aria-label="A child at a table"></canvas><div id="mark" lang="yo" hidden></div></div>
+  <h1 id="title"></h1><p id="ask"></p>
+  <div id="photos"></div>
+  <div id="pile" aria-hidden="true"></div>
+  <div id="boards"></div>
+  <div id="shelf"></div>
+</main>
+<nav id="ways"><button id="back" type="button" aria-label="Back"></button><button id="why" type="button" aria-label="What does the small word do?">?</button><button id="next" type="button" aria-label="Go on"></button></nav>
+<section id="note" hidden><div class="sheet"><h2>For a parent</h2><div id="notetext"></div><button id="noteclose" type="button">Close</button></div></section>
+<script src="paint/brush.js"></script><script src="paint/kit.js"></script><script src="paint/rig.js"></script>
+<script src="paint/child.js"></script><script src="paint/kids.js"></script><script src="paint/food.js"></script><script src="scene.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

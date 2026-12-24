@@ -8,6 +8,7 @@
 // ignores the audio is left guessing among two or three bushes.
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, centre, path } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
+import { media } from '../engine/media.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): clean finds to win, animals in the yard.
 const ROUND = path.pickLevel([4, 5, 6]);
@@ -86,7 +87,7 @@ async function go(a, state, ms = 350, easing = 'ease-out') {
 function buildYard() {
   bushesEl.innerHTML = ''; animalsEl.innerHTML = '';
   bushes = BUSHES.map((box, i) => {
-    const b = el('button', 'bush', `<img src="../art/yard_bush${i}.png" alt="">`);
+    const b = el('button', 'bush', `<img src="${media(`../art/yard_bush${i}.png`)}" alt="">`);
     b.setAttribute('aria-label', 'bush'); b.dataset.choice = '';
     Object.assign(b.style, px(rects[i]));
     bushesEl.appendChild(b);
@@ -169,16 +170,19 @@ async function peekAll(ms = 1300) {
 
 // ---------------------------------------------------------------- turns
 
-async function promptTurn() {
+async function promptTurn(live = () => true) {
   await sleep(250);
   await audio.play(current.target.word.audio);
+  if (!live()) return;
   await sleep(250);
-  await peekAll();
+  if (live()) await peekAll();
 }
 
 async function tapBush(bush) {
   if (shell.locked || !current || current.busy) return;
   current.busy = true;
+  if (!current.teaching && !shell.heard()) queue.lucky(); // a bush touched before the name was called
+  current.answer?.(bush.animal === current.target);
   shell.lock();
   sfx.tap();
   const a = bush.animal;
@@ -192,10 +196,9 @@ async function tapBush(bush) {
     await audio.play(a.word.audio);
     await sleep(500);
     a.el.classList.remove('joy');
-    const clean = !current.missed;
     if (!current.teaching) {
-      queue.done();
-      memory.seen(a.word.id, clean);
+      const clean = queue.done();
+      queue.remember(a.word.id);
       if (clean) strip.add(`<img src="${a.word.image}" alt="">`);
     }
     // then hides somewhere else, in full view
@@ -228,11 +231,12 @@ async function tapBush(bush) {
     }
     await sleep(300);
     // the target is named again and its bush rustles
-    await shell.prompt(async () => {
-      await audio.play(current.target.word.audio);
-      await rustle(bushes[current.target.bush], true);
-    });
     current.busy = false;
+    current.answer = shell.decision({ options: bushes.length, by: 'none' }); // its bush rustles: shown, not asked
+    await shell.prompt(async (live) => {
+      await audio.play(current.target.word.audio);
+      if (live()) await rustle(bushes[current.target.bush], true);
+    }, { answerable: true });
   }
 }
 
@@ -254,7 +258,8 @@ async function nextTurn() {
   shell.lock();
   while (residents < want) { await arrive(cast[residents]); residents++; await sleep(200); }
   current = { target: cast.find((a) => a.word === word), missed: false };
-  await shell.prompt(promptTurn);
+  current.answer = shell.decision({ options: bushes.length });
+  await shell.prompt(promptTurn, { answerable: true });
 }
 
 async function goodbye() {
@@ -305,7 +310,7 @@ layout();
 
 // for scripted play-throughs (tools/devcheck)
 window.__game = {
-  get locked() { return shell.locked || !current || !!current.busy; },
+  get locked() { return shell.locked || !current || !!current.busy || !shell.heard(); },
   get finished() { return !!document.querySelector('.finale'); },
   get teaching() { return !!current?.teaching; },
   get target() { return current?.target.bush ?? null; },

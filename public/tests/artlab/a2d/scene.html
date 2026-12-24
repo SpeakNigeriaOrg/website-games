@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Going home</title>
+<style>
+html,body{margin:0;height:100%;background:linear-gradient(#8fa6c4,#ffcf9a 45%,#8d5f7c 70%,#5a3f68);overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden}
+#stage canvas,.bird{position:absolute;display:block}
+.breathe{animation:br 3.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.nodg{animation:ng 5.2s ease-in-out infinite alternate}.nodk{animation:nk 3.1s ease-in-out infinite alternate}
+.nodg.blink{animation:ng 5.2s ease-in-out infinite alternate,bl 4.9s step-end infinite}.nodk.blink{animation:nk 3.1s ease-in-out infinite alternate,bl 3.7s step-end infinite}
+.idle{animation:id .34s ease-in-out infinite alternate}.sway{animation:sw 4.6s ease-in-out infinite alternate}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff0b8;opacity:0;animation:mt 9s ease-in-out infinite}.lamp{animation:lp 2.7s steps(1) infinite}
+@keyframes mt{50%{opacity:.75}100%{transform:translate(34px,-46px)}}@keyframes lp{0%{opacity:.85}41%{opacity:1}44%{opacity:.6}47%{opacity:.95}78%{opacity:.8}}
+.bird{animation:fly 26s linear infinite}.wing{animation:wg .32s ease-in-out infinite alternate;transform-origin:0 0}
+@keyframes br{to{transform:scaleY(1.006)}}@keyframes ng{from{transform:rotate(-.8deg)}to{transform:translateY(-1.5px) rotate(1deg)}}@keyframes nk{from{transform:rotate(-1.2deg)}to{transform:translateY(-1.5px) rotate(1.6deg)}}
+@keyframes bl{0%,95.5%{opacity:0}96%,100%{opacity:1}}@keyframes id{to{transform:translateY(-.7px)}}@keyframes sw{from{transform:rotate(-1deg)}to{transform:rotate(1.8deg)}}
+@keyframes wg{to{transform:scaleY(-.35)}}@keyframes fly{from{transform:translate(-22vw,3vh) scale(var(--k))}to{transform:translate(95vw,-9vh) scale(var(--k))}}
+@media (prefers-reduced-motion:reduce){#stage *{animation:none!important}.blink,.mote{opacity:0}}
+</style></head>
+<body><div id="stage" role="img" aria-label="A girl in school uniform walks home holding her grandmother's hand along a sunny city street."></div>
+<script defer src="../../media-map.e11b8a78ea28.js"></script>
+<script src="paint.js"></script><script src="faces.js"></script><script src="people.js"></script><script src="world.js"></script><script src="scene.js"></script><script>
+const go=()=>{const t=performance.now();stage(document.getElementById('stage'),innerHeight>innerWidth?LAY.tall:LAY.wide);console.log('painted in',Math.round(performance.now()-t),'ms')};
+go();let q,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(q);q=setTimeout(go,150)});
+</script></body></html>

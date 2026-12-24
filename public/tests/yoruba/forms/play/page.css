@@ -1,0 +1,20 @@
+@font-face { font-family: Andika; font-display: block; src: url("../../../fonts/Andika-Regular-c4d067fb25.woff2") format("woff2"); }
+html, body { margin: 0; background: #ebd8ac; color: #211c1b; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.6 Andika; }
+main { display: flex; flex-direction: column; }
+h1 { font: 400 1.75rem/1.25 Andika; box-sizing: border-box; width: 100%; max-width: 37rem; margin: 0 auto; padding: 14px 16px 6px; }
+.answer, footer { box-sizing: border-box; width: 100%; max-width: 37rem; margin: 0 auto; padding: 10px 16px; }
+.answer p { margin: 0 0 .8em; }
+.answer a { color: #8f241c; text-decoration-thickness: 1px; text-underline-offset: .28em; padding: 10px 0; }
+.answer a[data-k=aburo] { color: #1f4f86; }
+.js:not(.painted) .answer a { font-size: 3.4rem; line-height: 1.5; display: block; }
+footer { padding-bottom: 40px; }
+footer a { color: #211c1b; display: inline-block; padding: 10px 0; }
+.painted.ended footer a { font-size: 1.3rem; }
+a:focus-visible, .wall [data-n]:focus-visible { outline: 3px dashed #211c1b; outline-offset: -2px; }
+.wall { display: none; position: relative; overflow: hidden; }
+.painted .wall { display: block; order: -1; }
+.painted h1, .live, .wall [data-n] span { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+canvas { display: block; width: 100%; }
+.wall [data-n] { position: absolute; display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.wall [data-n][hidden] { display: none; }

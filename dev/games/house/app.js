@@ -4,6 +4,7 @@
 // things say their names in a round. No wrong answer: this introduces home words.
 import { loadContent, createShell, audio, sfx, onTap, memory, animate, confetti, ghost, finale, sleep, el, centre, path } from '../engine/engine.js';
 import { fit, ROOMS, usable } from './fit.js';
+import { media } from '../engine/media.js';
 
 const $ = (id) => document.getElementById(id);
 const thingsEl = $('things'), bg = $('bg'), room = $('room');
@@ -19,7 +20,7 @@ function layout() {
   const cols = landscape ? Math.ceil(n / 2) : 2;
   const rows = Math.ceil(n / cols);
   // keep clear of the replay button (bottom-left): a margin below in portrait, to the left in landscape
-  const top = landscape ? 30 : 60, bottom = landscape ? 26 : 100, left = landscape ? 100 : 12, right = 12;
+  const top = landscape ? 30 : 66, bottom = landscape ? 26 : 100, left = landscape ? 100 : 12, right = 12;
   const size = Math.min((W - left - right) / cols * 0.8, (H - top - bottom) / rows * 0.84, 260);
   things.forEach((t, i) => {
     const r = Math.floor(i / cols), c = i % cols;
@@ -48,7 +49,7 @@ function pathRoom() {
 
 function buildRoom() {
   const words = path.active ? pathRoom() : ROOMS[roomIndex % ROOMS.length].words.map((id) => content.byId[id]).filter(usable);
-  bg.src = ROOMS[roomIndex % ROOMS.length].bg;
+  bg.src = media(ROOMS[roomIndex % ROOMS.length].bg);
   thingsEl.innerHTML = '';
   lastWoken = null; tasks = []; celebrating = false;
   things = words.map((word, i) => {
@@ -101,7 +102,7 @@ async function wake(t) {
   confetti(c.x, c.y, 14);
   t.awake = true;
   lastWoken = t;
-  memory.seen(t.word.id, true);
+  memory.seen(t.word.id, true, { kind: 'shown' }); // touching a sleeping thing answers no question
   bounce(t.el, 40, 600);
   await audio.play(t.word.audio);
   t.el.classList.remove('waking');

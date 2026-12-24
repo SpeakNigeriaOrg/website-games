@@ -1,0 +1,12 @@
+// The Room as a first visitor meets it: nothing in the browser's memory, the mode button never touched. Touches things that are in view; Father must take his turn by
+// himself, step out, open his balloon, and be heard asking; then one answer is given.
+const g = window.__game, pause = (ms) => new Promise((r) => setTimeout(r, ms)), view = document.getElementById('view'), t0 = Date.now(), log = [], say = (s) => log.push(((Date.now() - t0) / 1000).toFixed(1) + ' s ' + s);
+const until = async (f, ms, why) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout ' + why); await pause(30); } };
+const pe = (type, x, y) => view.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId: 5, pointerType: 'touch', isPrimary: true, button: 0 }));
+document.getElementById('mode').addEventListener('click', () => { throw new Error('the mode button was used'); });
+async function tap(id) { const r = g.room.rectOf(id); for (const [u, v] of [[.5, .5], [.3, .4], [.7, .4], [.3, .7], [.7, .7], [.1, .5], [.9, .5]]) { const x = r.x + r.w * u, y = r.y + r.h * v; if (g.room.pick(x, y, g.seen) === id) { pe('pointerdown', x, y); await pause(40); pe('pointerup', x, y); return true; } } return false; }
+await until(() => g.started, 30000, 'start'); if (g.mode !== 'explore') throw new Error('did not open looking around'); await pause(2200); const met = new Set();
+for (let i = 0; g.mode === 'explore'; i++) { if (i > 40) throw new Error('Father never took his turn'); const id = g.seen.find((x) => !met.has(x) && g.names[x].url); if (!id || met.size >= 5) { await pause(500); continue; } met.add(id); if (await tap(id)) { say('touched ' + id); await pause(1700); } }
+say('Father takes his turn after ' + met.size + ' things'); await until(() => g.want && document.getElementById('balloon').classList.contains('talk') && g.LOG.at(-1) === g.line, 5000, 'his first question'); say('asks: ' + g.line);
+if (!document.getElementById('hint').classList.contains('on')) throw new Error('no line of English the first time'); await until(() => g.heard, 3000, 'heard'); window.__shot('asks'); await pause(900); const id = g.want; if (!g.seen.includes(id)) throw new Error('the first thing is out of sight'); if (!await tap(id)) throw new Error('no touch reaches ' + id); await until(() => g.phase === 'found', 1500, 'found'); say('found'); await until(() => document.getElementById('balloon').classList.contains('text'), 5000, 'his words'); await pause(500); window.__shot('found');
+return log.join(' | ');

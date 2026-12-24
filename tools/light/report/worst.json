@@ -1,0 +1,218 @@
+[
+ {
+  "file": "art/game_baby.png",
+  "png": 78798,
+  "webp": {
+   "q": 94,
+   "bytes": 24018,
+   "ssim": 0.96125,
+   "p5": 0.82406
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 11308,
+   "ssim": 0.98576,
+   "p5": 0.94003,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_home.png",
+  "png": 74200,
+  "webp": {
+   "q": 94,
+   "bytes": 21132,
+   "ssim": 0.96523,
+   "p5": 0.85832
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 10977,
+   "ssim": 0.98569,
+   "p5": 0.94334,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_rally.png",
+  "png": 59951,
+  "webp": {
+   "q": 94,
+   "bytes": 14366,
+   "ssim": 0.972,
+   "p5": 0.86258
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 7494,
+   "ssim": 0.98814,
+   "p5": 0.95021,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_flyer.png",
+  "png": 80871,
+  "webp": {
+   "q": 94,
+   "bytes": 18626,
+   "ssim": 0.95996,
+   "p5": 0.86309
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 11620,
+   "ssim": 0.9855,
+   "p5": 0.94636,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_fish.png",
+  "png": 233723,
+  "webp": {
+   "q": 94,
+   "bytes": 45436,
+   "ssim": 0.9649,
+   "p5": 0.87178
+  },
+  "avif": {
+   "q": 75,
+   "bytes": 28616,
+   "ssim": 0.98203,
+   "p5": 0.94693,
+   "file": "s100q75x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_errand.png",
+  "png": 167133,
+  "webp": {
+   "q": 94,
+   "bytes": 29760,
+   "ssim": 0.97351,
+   "p5": 0.88022
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 13906,
+   "ssim": 0.98286,
+   "p5": 0.93872,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_family.png",
+  "png": 107738,
+  "webp": {
+   "q": 94,
+   "bytes": 30266,
+   "ssim": 0.97657,
+   "p5": 0.90397
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 13331,
+   "ssim": 0.98537,
+   "p5": 0.94836,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_windows.png",
+  "png": 162398,
+  "webp": {
+   "q": 94,
+   "bytes": 25880,
+   "ssim": 0.97301,
+   "p5": 0.90616
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 13322,
+   "ssim": 0.98369,
+   "p5": 0.94865,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_helper.png",
+  "png": 216004,
+  "webp": {
+   "q": 94,
+   "bytes": 31574,
+   "ssim": 0.97587,
+   "p5": 0.9098
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 14800,
+   "ssim": 0.98097,
+   "p5": 0.93686,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/game_together.png",
+  "png": 150562,
+  "webp": {
+   "q": 94,
+   "bytes": 24020,
+   "ssim": 0.97627,
+   "p5": 0.9103
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 11349,
+   "ssim": 0.98655,
+   "p5": 0.95924,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/kart.png",
+  "png": 161850,
+  "webp": {
+   "q": 94,
+   "bytes": 18170,
+   "ssim": 0.97781,
+   "p5": 0.91079
+  },
+  "avif": {
+   "q": 65,
+   "bytes": 8731,
+   "ssim": 0.98367,
+   "p5": 0.94129,
+   "file": "s100q65x444.avif",
+   "sub": "444"
+  }
+ },
+ {
+  "file": "art/yard_bush3.png",
+  "png": 56952,
+  "webp": {
+   "q": 75,
+   "bytes": 3144,
+   "ssim": 0.98163,
+   "p5": 0.92019
+  },
+  "avif": {
+   "q": 45,
+   "bytes": 2308,
+   "ssim": 0.98354,
+   "p5": 0.92888,
+   "file": "s100q45.avif",
+   "sub": "420"
+  }
+ }
+]

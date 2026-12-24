@@ -1,0 +1,1432 @@
+{
+ "note": "Made by build.mjs: kit words with a recording and a recorded sentence but no film yet, and why.",
+ "counts": {
+  "qualify": 301,
+  "films": 30,
+  "needTemplate": 153,
+  "noTruePicture": 118
+ },
+ "unlock": [
+  [
+   "animal of the farm or the wild (one body each)",
+   25
+  ],
+  [
+   "cooking pot and stove (a grown-up cooks, serves)",
+   20
+  ],
+  [
+   "a caress, a tickle, a push between two people",
+   19
+  ],
+  [
+   "touch your own body (point to it, use it)",
+   15
+  ],
+  [
+   "market stall (buying, selling, a vendor)",
+   13
+  ],
+  [
+   "thing on a table (put it down, take it up)",
+   11
+  ],
+  [
+   "wipe, sweep, tidy",
+   11
+  ],
+  [
+   "reading and writing (book, letter, school)",
+   9
+  ],
+  [
+   "farm or garden (plant, pick, leaf)",
+   6
+  ],
+  [
+   "sitting-room visitor (greet, sit, watch television)",
+   6
+  ],
+  [
+   "dressing (put it on, too small)",
+   6
+  ],
+  [
+   "car, bicycle or fire engine moving on the road",
+   4
+  ],
+  [
+   "going home",
+   3
+  ],
+  [
+   "lamp or fire put out",
+   2
+  ],
+  [
+   "singing",
+   2
+  ],
+  [
+   "window (daylight, opens)",
+   1
+  ]
+ ],
+ "words": {
+  "sun_to_cry": {
+   "display": "sun",
+   "gloss": "to cry",
+   "never": "the sentence is about bad news"
+  },
+  "sunkun_weep": {
+   "display": "sunkún",
+   "gloss": "to weep, to cry",
+   "never": "its own recording runs long or carries another sound"
+  },
+  "kelekele_gently": {
+   "display": "kẹ́lẹ́kẹ́lẹ́",
+   "gloss": "Quietly, softly, gently",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "alupupu_motorcycle": {
+   "display": "alùpùpù",
+   "gloss": "motorcycle",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "keru_carry_load": {
+   "display": "kẹ́rù",
+   "gloss": "to carry a load",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "oko_panapana_firetruck": {
+   "display": "ọkọ̀ panápaná",
+   "gloss": "Firetruck",
+   "needs": "car, bicycle or fire engine moving on the road"
+  },
+  "kele_quietly": {
+   "display": "kẹ́lẹ́",
+   "gloss": "quietly, secretly, stealthily",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "gege_pencil": {
+   "display": "gègé",
+   "gloss": "pen, pencil",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "akara_oyinbo_cake": {
+   "display": "àkàrà òyìnbó",
+   "gloss": "cake",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "ohun_thing": {
+   "display": "ohun",
+   "gloss": "thing",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "peja_to_fish": {
+   "display": "pẹja",
+   "gloss": "to fish",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "ogede_agbagba_plantain": {
+   "display": "ọ̀gẹ̀dẹ̀ àgbagbà",
+   "gloss": "plantain banana",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "wara_milk": {
+   "display": "wàrà",
+   "gloss": "milk, cheese",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "aye_world": {
+   "display": "ayé",
+   "gloss": "world",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "iyan_pounded_yam": {
+   "display": "iyán",
+   "gloss": "pounded yam",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "oka_grain": {
+   "display": "ọkà",
+   "gloss": "Grains (typically millet, sorghum, corn or maize)",
+   "needs": "farm or garden (plant, pick, leaf)"
+  },
+  "ata_pepper": {
+   "display": "ata",
+   "gloss": "pepper, spice",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "sokoto_pants": {
+   "display": "ṣòkòtò",
+   "gloss": "pants, trousers",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "te_press": {
+   "display": "tẹ̀",
+   "gloss": "to press, push, click, type",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "atelese_sole": {
+   "display": "àtẹ́lẹsẹ̀",
+   "gloss": "sole of foot",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "ika_owo_finger": {
+   "display": "ìka ọwọ́",
+   "gloss": "finger",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "orunkun_knee": {
+   "display": "orúnkún",
+   "gloss": "knee",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "ehoro_rabbit": {
+   "display": "ehoro",
+   "gloss": "rabbit, hare; (in particular) African savanna hare",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "elede_pig": {
+   "display": "ẹlẹ́dẹ̀",
+   "gloss": "pig, swine",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "olongbo_cat": {
+   "display": "ológbò",
+   "gloss": "cat",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "odo_agutan_lamb": {
+   "display": "ọ̀dọ́ àgùtàn",
+   "gloss": "lamb",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "abila_striped": {
+   "display": "abìlà",
+   "gloss": "owner of stripes",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "oni-_owner": {
+   "display": "oní-",
+   "gloss": "owner of",
+   "needs": "sitting-room visitor (greet, sit, watch television)"
+  },
+  "a-_agent_prefix": {
+   "display": "a-",
+   "gloss": "agent prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "o-_low_nominalizing_prefix": {
+   "display": "ò-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "e-_dot_low_nominalizing_prefix": {
+   "display": "ẹ̀-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "o-_dot_low_nominalizing_prefix": {
+   "display": "ọ̀-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "e-_low_nominalizing_prefix": {
+   "display": "è-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "to_urinate": {
+   "display": "tọ̀",
+   "gloss": "to pee",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "o-_dot_nominalizing_prefix": {
+   "display": "ọ-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "o-_nominalizing_prefix": {
+   "display": "o-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "e-_dot_nominalizing_prefix": {
+   "display": "ẹ-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "e-_nominalizing_prefix": {
+   "display": "e-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "olu-_non_productive_agent": {
+   "display": "olù-",
+   "gloss": "non-productive agent prefix",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "u-_dot_low_nominalizing_prefix": {
+   "display": "ụ̀-",
+   "gloss": "nominalizing prefix",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "ketekete_donkey": {
+   "display": "kẹ́tẹ́kẹ́tẹ́",
+   "gloss": "ass, donkey",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "ra_buy": {
+   "display": "rà",
+   "gloss": "to buy",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "eti_ear": {
+   "display": "etí",
+   "gloss": "ear",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "imu_nose": {
+   "display": "imú",
+   "gloss": "nose",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "oju_eye": {
+   "display": "ojú",
+   "gloss": "eye",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "ori_head": {
+   "display": "orí",
+   "gloss": "head",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "awo_plate": {
+   "display": "àwo",
+   "gloss": "dish, plate",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "ikoko_pot": {
+   "display": "ìkòkò",
+   "gloss": "pot, multipurpose pot traditionally made of clay.",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "owo_hand": {
+   "display": "ọwọ́",
+   "gloss": "hand",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "ewe_leaf": {
+   "display": "ewé",
+   "gloss": "leaf, foliage",
+   "needs": "farm or garden (plant, pick, leaf)"
+  },
+  "ibusun_bed": {
+   "display": "ibùsùn",
+   "gloss": "bed",
+   "never": "already shown by another film"
+  },
+  "igbo_forest": {
+   "display": "igbó",
+   "gloss": "forest, bush, grove",
+   "needs": "farm or garden (plant, pick, leaf)"
+  },
+  "pele_sorry": {
+   "display": "pẹ̀lẹ́",
+   "gloss": "sorry (used to apologize or express condolence)",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "eye_bird": {
+   "display": "ẹyẹ",
+   "gloss": "bird",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "eyin_back": {
+   "display": "ẹ̀yìn",
+   "gloss": "back",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "ojo_day": {
+   "display": "ọjọ́",
+   "gloss": "day",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ile_home": {
+   "display": "ilé",
+   "gloss": "home, house, abode",
+   "needs": "going home"
+  },
+  "mo_to_mold": {
+   "display": "mọ",
+   "gloss": "to mold, to shape",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "a_the_first_letter_of_the_yoruba_alphabet": {
+   "display": "a",
+   "gloss": "The first letter of the Yoruba alphabet, called á and writte",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "a_we": {
+   "display": "a",
+   "gloss": "we (first-person plural personal subject pronoun)",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "ofuurufu_sky": {
+   "display": "òfuurufú",
+   "gloss": "sky, atmosphere",
+   "needs": "farm or garden (plant, pick, leaf)"
+  },
+  "ina_fire": {
+   "display": "iná",
+   "gloss": "fire, light",
+   "needs": "lamp or fire put out"
+  },
+  "oja_market": {
+   "display": "ọjà",
+   "gloss": "market",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "fi_to_use_something_to_do_something_else": {
+   "display": "fi",
+   "gloss": "to use something to do something else (must be used with ano",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "fi_sile_leave_it": {
+   "display": "fi sílẹ̀",
+   "gloss": "Leave it / Put it down.",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "woo_look": {
+   "display": "wòó",
+   "gloss": "Look (at it)",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "omo_child": {
+   "display": "ọmọ",
+   "gloss": "child",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "mi_my": {
+   "display": "mi",
+   "gloss": "my",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "omi_water": {
+   "display": "omi",
+   "gloss": "water",
+   "needs": "wipe, sweep, tidy"
+  },
+  "rin_to_walk": {
+   "display": "rìn",
+   "gloss": "to walk",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "e_you": {
+   "display": "ẹ",
+   "gloss": "you (second-person plural or honorific personal pronoun)",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "o_you": {
+   "display": "o",
+   "gloss": "you (second-person singular non-honorific personal pronoun)",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "se_to_do": {
+   "display": "ṣe",
+   "gloss": "to do",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "sile_downward": {
+   "display": "sílẹ̀",
+   "gloss": "downward, to the ground",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "ma_not": {
+   "display": "má",
+   "gloss": "Do not",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "bee_like_that": {
+   "display": "bẹ́ẹ̀",
+   "gloss": "like that",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "maluu_cow": {
+   "display": "màlúù",
+   "gloss": "cow, ox, cattle; (in particular) zebu cow",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "moto_automobile": {
+   "display": "mọ́tò",
+   "gloss": "car",
+   "needs": "car, bicycle or fire engine moving on the road"
+  },
+  "ma_se_bee_stop_that": {
+   "display": "má ṣe bẹ́ẹ̀",
+   "gloss": "don't do that",
+   "never": "already shown by another film"
+  },
+  "gba_to_take": {
+   "display": "gbà",
+   "gloss": "to take, accept",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "fun_mi_give_me": {
+   "display": "fún mi",
+   "gloss": "give me",
+   "never": "already shown by another film"
+  },
+  "wo_to_look": {
+   "display": "wò",
+   "gloss": "to look",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "o_himherit": {
+   "display": "ó",
+   "gloss": "him, her, it (third-person singular object pronoun following",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "baba_father": {
+   "display": "bàbá",
+   "gloss": "father, dad",
+   "needs": "going home"
+  },
+  "so_throw": {
+   "display": "sọ",
+   "gloss": "To throw",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "o_himherit_underdot": {
+   "display": "ọ́",
+   "gloss": "him, her, it (third-person singular non-honorific object pro",
+   "needs": "wipe, sweep, tidy"
+  },
+  "nu_clean": {
+   "display": "nù",
+   "gloss": "to wipe, clean",
+   "needs": "wipe, sweep, tidy"
+  },
+  "u_himherit": {
+   "display": "ú",
+   "gloss": "him, her, it (third-person singular object pronoun following",
+   "needs": "wipe, sweep, tidy"
+  },
+  "nu_u_cleanit": {
+   "display": "nù ú",
+   "gloss": "to clean something",
+   "needs": "wipe, sweep, tidy"
+  },
+  "patewo_clap": {
+   "display": "pàtẹ́wọ́",
+   "gloss": "to clap, to applaud",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "mu_take": {
+   "display": "mú",
+   "gloss": "to take, catch, or hold",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "egbon_older_sibling": {
+   "display": "ẹ̀gbọ́n",
+   "gloss": "older sibling",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "o_doti_dirty": {
+   "display": "ó dọ̀tí",
+   "gloss": "It's dirty",
+   "needs": "dressing (put it on, too small)"
+  },
+  "wo_wear": {
+   "display": "wọ̀",
+   "gloss": "to wear or put on clothing",
+   "needs": "dressing (put it on, too small)"
+  },
+  "wo_o_wear_it": {
+   "display": "wọ̀ ọ́",
+   "gloss": "Wear it",
+   "needs": "dressing (put it on, too small)"
+  },
+  "daadaa_good": {
+   "display": "dáadáa",
+   "gloss": "well, good",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "omo_daadaa_good_child": {
+   "display": "ọmọ dáadáa",
+   "gloss": "Good Boy/Girl",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ti_have": {
+   "display": "ti",
+   "gloss": "Has or have (verb for completed action)",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "o_ti_to_enough": {
+   "display": "ó ti tó",
+   "gloss": "It is enough; it is okay.",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ebi_hunger": {
+   "display": "ebi",
+   "gloss": "Hunger",
+   "never": "already shown by another film"
+  },
+  "n_is": {
+   "display": "ń",
+   "gloss": "Is / Am / Are (placed before verbs to indicate an ongoing, c",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "pa_kill": {
+   "display": "pa",
+   "gloss": "to kill",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "e_you_underdot_high": {
+   "display": "ẹ́",
+   "gloss": "you (second-person singular non-honorific object pronoun fol",
+   "needs": "dressing (put it on, too small)"
+  },
+  "ebi_n_pa_e_you_hungry": {
+   "display": "ebi ń pa ẹ́",
+   "gloss": "You are hungry",
+   "never": "already shown by another film"
+  },
+  "fowo_with_hand": {
+   "display": "fọwọ́",
+   "gloss": "with hand or using hands",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "kan_touch": {
+   "display": "kàn",
+   "gloss": "to touch",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "an_himherit": {
+   "display": "án",
+   "gloss": "him, her, it (third-person singular non-honorific object pro",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "ma_fowo_kan_an_no_touch": {
+   "display": "má fọwọ́ kàn án",
+   "gloss": "Do not touch it",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "ni_at": {
+   "display": "ní",
+   "gloss": "at, in (used when no movement is implied)",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "isere_toy": {
+   "display": "ìṣeré",
+   "gloss": "toy",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "omo_mi_my_baby": {
+   "display": "ọmọ mi",
+   "gloss": "My baby",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "to_enough": {
+   "display": "tó",
+   "gloss": "to be enough; to be equal or comparable to",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "doti_dirty": {
+   "display": "dọ̀tí",
+   "gloss": "to be dirty",
+   "needs": "dressing (put it on, too small)"
+  },
+  "mama_mother": {
+   "display": "màmá",
+   "gloss": "mother",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "mu_omi_drink_water": {
+   "display": "mu omi",
+   "gloss": "Drink water",
+   "never": "already shown by another film"
+  },
+  "ibi_place": {
+   "display": "ibi",
+   "gloss": "place, locus, location",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "igbe_feces": {
+   "display": "ìgbẹ́",
+   "gloss": "poop",
+   "needs": "wipe, sweep, tidy"
+  },
+  "di_bind": {
+   "display": "dì",
+   "gloss": "to bind, to tie up, to make tight",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "i_himherit": {
+   "display": "í",
+   "gloss": "him, her, it (third-person singular non-honorific object pro",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "dii_mu_hold": {
+   "display": "dìí mú",
+   "gloss": "Hold it",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "lu_beat": {
+   "display": "lù",
+   "gloss": "to beat, strike",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "je_to_be": {
+   "display": "jẹ́",
+   "gloss": "to be",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "jokoo_je_sit_still": {
+   "display": "jókòó jẹ́",
+   "gloss": "Sit still",
+   "never": "already shown by another film"
+  },
+  "ile_land": {
+   "display": "ilẹ̀",
+   "gloss": "land, earth, soil, ground, base",
+   "never": "already shown by another film"
+  },
+  "nle_on_ground": {
+   "display": "ńlẹ̀",
+   "gloss": "on the ground, on the floor",
+   "never": "already shown by another film"
+  },
+  "dide_nle_get_up": {
+   "display": "dìde ńlẹ̀",
+   "gloss": "Get up",
+   "never": "already shown by another film"
+  },
+  "nle_at_home": {
+   "display": "ńlé",
+   "gloss": "at home",
+   "needs": "going home"
+  },
+  "abo_plate": {
+   "display": "abọ́",
+   "gloss": "Bowl, plate. Typically a durable, everyday material such as ",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "o_gbona_hot": {
+   "display": "ó gbóná",
+   "gloss": "it's hot",
+   "never": "already shown by another film"
+  },
+  "ja_to_pluck_off": {
+   "display": "já",
+   "gloss": "to pluck off (usually referring to fruit or leaves)",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "keke_bicycle": {
+   "display": "kẹ̀kẹ́",
+   "gloss": "bicycle, cart, carriage",
+   "needs": "car, bicycle or fire engine moving on the road"
+  },
+  "pana_extinguish_fire": {
+   "display": "paná",
+   "gloss": "to extinguish a fire",
+   "needs": "lamp or fire put out"
+  },
+  "ru_carry": {
+   "display": "rù",
+   "gloss": "To carry a load",
+   "never": "the sentence spells it differently (a low-tone verb before its object)"
+  },
+  "akeru_carries_loads": {
+   "display": "akẹrù",
+   "gloss": "one who carries loads",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "ro_think": {
+   "display": "rò",
+   "gloss": "to think",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "oko_ayokele_car": {
+   "display": "ọkọ̀ ayọ́kẹ́lẹ́",
+   "gloss": "car",
+   "needs": "car, bicycle or fire engine moving on the road"
+  },
+  "ere_game": {
+   "display": "eré",
+   "gloss": "physical play",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ogi_pap_raw": {
+   "display": "ògì",
+   "gloss": "pap",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "ounje_food": {
+   "display": "oúnjẹ",
+   "gloss": "food",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "agba_adult": {
+   "display": "àgbà",
+   "gloss": "adult, elder",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "isu_yam": {
+   "display": "iṣu",
+   "gloss": "yam",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "ewuro_bitterleaf": {
+   "display": "ewúro",
+   "gloss": "bitterleaf",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "atete_first": {
+   "display": "àtètè",
+   "gloss": "the first",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "amala_amala": {
+   "display": "àmàlà",
+   "gloss": "amala (thick paste made from yam or cassava flour)",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "oka_baba_sorghum": {
+   "display": "ọkà bàbà",
+   "gloss": "Millet or sorghum",
+   "needs": "farm or garden (plant, pick, leaf)"
+  },
+  "elegede_pumpkin": {
+   "display": "elégédé",
+   "gloss": "pumpkin, melon",
+   "needs": "farm or garden (plant, pick, leaf)"
+  },
+  "ileke_beads": {
+   "display": "ìlẹ̀kẹ̀",
+   "gloss": "beads, usually worn as necklaces and bracelets by royalty or",
+   "needs": "dressing (put it on, too small)"
+  },
+  "mo_against": {
+   "display": "mọ́",
+   "gloss": "against, onto, attached",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "atelewo_palm": {
+   "display": "àtẹ́lẹwọ́",
+   "gloss": "palm (of hand)",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "irun_hair": {
+   "display": "irun",
+   "gloss": "hair",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "eyin_tooth": {
+   "display": "eyín",
+   "gloss": "tooth; teeth",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "omo_ehoro_baby_bunny": {
+   "display": "ọmọ ehoro",
+   "gloss": "baby bunny",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "erin_elephant": {
+   "display": "erin",
+   "gloss": "elephant",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "omo_ologbo_kitten": {
+   "display": "ọmọ ológbò",
+   "gloss": "kitten",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "kiniun_lion": {
+   "display": "kìnìún",
+   "gloss": "lion",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "ketekete_abila_zebra": {
+   "display": "kẹ́tẹ́kẹ́tẹ́ abìlà",
+   "gloss": "zebra",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "iresi_rice": {
+   "display": "ìrẹsì",
+   "gloss": "rice",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "okere_squirrel": {
+   "display": "ọ̀kẹ́rẹ́",
+   "gloss": "A squirrel of any species",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "kun_growl": {
+   "display": "kùn",
+   "gloss": "to growl, grumble",
+   "never": "already shown by another film"
+  },
+  "ekun_leopard": {
+   "display": "ẹkùn",
+   "gloss": "leopard",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "mo_know": {
+   "display": "mọ̀",
+   "gloss": "to know",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "amotekun_cheetah": {
+   "display": "àmọ̀tẹ́kùn",
+   "gloss": "cheetah",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "ijapa_tortoise": {
+   "display": "ìjàpá",
+   "gloss": "tortoise, turtle, beetle",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "ijapa_inu_omi_aquatic_turtle": {
+   "display": "ìjàpá inú omi",
+   "gloss": "A turtle that lives in the water, such as a river, lake, or ",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "ile-iwe_school": {
+   "display": "ilé-ìwé",
+   "gloss": "school",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "dana_cook": {
+   "display": "dáná",
+   "gloss": "to cook",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "ile_idana_kitchen": {
+   "display": "ilé ìdáná",
+   "gloss": "kitchen",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "ero_asoromagbesi_radio": {
+   "display": "ẹ̀rọ asọ̀rọ̀mágbèsì",
+   "gloss": "radio (receiver)",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "idana_cooking": {
+   "display": "ìdáná",
+   "gloss": "the act of cooking, making a fire",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "ekun_district": {
+   "display": "ẹkùn",
+   "gloss": "boundary; district, region, neighbourhood",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "fila_hat": {
+   "display": "fìlà",
+   "gloss": "hat, cap (in particular) the traditional Yoruba caps worn by",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "tolotolo_turkey": {
+   "display": "tòlótòló",
+   "gloss": "turkey",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "poo_potty": {
+   "display": "póò",
+   "gloss": "potty chair",
+   "needs": "wipe, sweep, tidy"
+  },
+  "yara_room": {
+   "display": "yàrá",
+   "gloss": "room",
+   "needs": "wipe, sweep, tidy"
+  },
+  "alejo_guest": {
+   "display": "àlejò",
+   "gloss": "guest, visitor, stranger",
+   "needs": "sitting-room visitor (greet, sit, watch television)"
+  },
+  "igbalejo_hospitality": {
+   "display": "ìgbàlejò",
+   "gloss": "hospitality",
+   "needs": "sitting-room visitor (greet, sit, watch television)"
+  },
+  "yara_igbalejo_living_room": {
+   "display": "yàrá ìgbàlejò",
+   "gloss": "living room, parlor",
+   "needs": "sitting-room visitor (greet, sit, watch television)"
+  },
+  "ohun_voice": {
+   "display": "ohùn",
+   "gloss": "voice, sound",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ran_send": {
+   "display": "rán",
+   "gloss": "to send",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "ranti_remember": {
+   "display": "rántí",
+   "gloss": "to remember",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "aworan_picture": {
+   "display": "àwòrán",
+   "gloss": "picture, image, drawing",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "ero_machine": {
+   "display": "ẹ̀rọ",
+   "gloss": "machine, technology, device",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ero_amohunmaworan_television": {
+   "display": "ẹ̀rọ amóhùnmáwòrán",
+   "gloss": "television, TV",
+   "needs": "sitting-room visitor (greet, sit, watch television)"
+  },
+  "so_say": {
+   "display": "sọ",
+   "gloss": "to say, to speak",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "oro_word": {
+   "display": "ọ̀rọ̀",
+   "gloss": "word",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "esi_answer": {
+   "display": "èsì",
+   "gloss": "a reply, answer",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ferese_window": {
+   "display": "fèrèsé",
+   "gloss": "window",
+   "needs": "window (daylight, opens)"
+  },
+  "tabili_table": {
+   "display": "tábìlì",
+   "gloss": "table",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "gba_sweep": {
+   "display": "gbá",
+   "gloss": "to sweep; hit, kick, slap, to play",
+   "needs": "wipe, sweep, tidy"
+  },
+  "aago_clock": {
+   "display": "aago",
+   "gloss": "clock, watch",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "agogo_bell": {
+   "display": "agogo",
+   "gloss": "bell, gong",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "ya_comb": {
+   "display": "yà",
+   "gloss": "to comb",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "oyiya_comb": {
+   "display": "òyìyà",
+   "gloss": "comb",
+   "needs": "market stall (buying, selling, a vendor)"
+  },
+  "ooya_comb": {
+   "display": "òòyà",
+   "gloss": "comb",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "kokoro_key": {
+   "display": "kọ́kọ́rọ́",
+   "gloss": "key",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "oogun_medicine": {
+   "display": "oògùn",
+   "gloss": "medicine, herbal medicine",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "owo_money": {
+   "display": "owó",
+   "gloss": "money, cash",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ro_soft": {
+   "display": "rọ̀",
+   "gloss": "to be soft or tender",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "ikole_dustpan": {
+   "display": "ìkólẹ̀",
+   "gloss": "dustpan",
+   "needs": "wipe, sweep, tidy"
+  },
+  "aburo_younger_sibling": {
+   "display": "àbúrò",
+   "gloss": "younger sibling",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "abo_female": {
+   "display": "abo",
+   "gloss": "female, feminine",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "eni_person": {
+   "display": "ẹni",
+   "gloss": "person, one",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "iya_mother": {
+   "display": "ìyá",
+   "gloss": "mother, mom",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "aburo_baba_obinrin_younger_paternal_aunt": {
+   "display": "àbúrò bàbá obìnrin",
+   "gloss": "father's younger female sibling",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "aburo_iya_obinrin_younger_maternal_aunt": {
+   "display": "àbúrò ìyá obìnrin",
+   "gloss": "mother's younger female sibling",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "oko_husband": {
+   "display": "ọkọ",
+   "gloss": "husband, male",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "okunrin_man": {
+   "display": "ọkùnrin",
+   "gloss": "man, male",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "aburo_baba_okunrin_younger_paternal_uncle": {
+   "display": "àbúrò bàbá ọkùnrin",
+   "gloss": "father's younger male sibling",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "egbon_baba_okunrin_older_paternal_uncle": {
+   "display": "ẹ̀gbọ́n bàbá ọkùnrin",
+   "gloss": "father's older male sibling",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "egbon_iya_okunrin_older_maternal_uncle": {
+   "display": "ẹ̀gbọ́n ìyá ọkùnrin",
+   "gloss": "mother's older male sibling",
+   "never": "relations: a picture cannot say whose sister or uncle somebody is"
+  },
+  "aburo_lokunrin_younger_brother": {
+   "display": "àbúrò lọ́kùnrin",
+   "gloss": "younger brother",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "ge_cut": {
+   "display": "gé",
+   "gloss": "to cut something; especially using a tool",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "fe_blow": {
+   "display": "fẹ́",
+   "gloss": "to blow",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "ran_lowo_help": {
+   "display": "ràn lọ́wọ́",
+   "gloss": "to help",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "mo_clean": {
+   "display": "mọ́",
+   "gloss": "to be clean",
+   "needs": "wipe, sweep, tidy"
+  },
+  "pa_tight": {
+   "display": "pa",
+   "gloss": "To be tight, secured, shut or locked. Firmly, securely.",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "de_cover": {
+   "display": "dé",
+   "gloss": "to cover, to wear a hat",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "pade_shut": {
+   "display": "padé",
+   "gloss": "to shut or be shut firmly",
+   "needs": "cooking pot and stove (a grown-up cooks, serves)"
+  },
+  "fe_want": {
+   "display": "fẹ́",
+   "gloss": "to want, to desire, to love",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ife_love": {
+   "display": "ìfẹ́",
+   "gloss": "love",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ya_draw": {
+   "display": "yà",
+   "gloss": "to depict; to draw; to take (picture)",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "fa_to_pull": {
+   "display": "fà",
+   "gloss": "to pull; to suck; to subside, to reduce; to draw, to sketch;",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "wa_drive": {
+   "display": "wà",
+   "gloss": "to drive, to ride",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "ri_see": {
+   "display": "rí",
+   "gloss": "to see, to find; to look like.",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ran_shine": {
+   "display": "ràn",
+   "gloss": "to shine; to spread; to catch or ignite",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "iran_sight": {
+   "display": "ìran",
+   "gloss": "A vision, sight or spectacle",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "woran_watch": {
+   "display": "wòran",
+   "gloss": "To look, to watch something closely",
+   "needs": "sitting-room visitor (greet, sit, watch television)"
+  },
+  "han_show": {
+   "display": "hàn",
+   "gloss": "to appear, show; to be visible",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "fi_han_reveal": {
+   "display": "fi hàn",
+   "gloss": "to reveal, to demonstrate to someone; to show",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "ko_recite": {
+   "display": "kọ",
+   "gloss": "to recite",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "orin_song": {
+   "display": "orin",
+   "gloss": "song",
+   "needs": "singing"
+  },
+  "korin_sing": {
+   "display": "kọrin",
+   "gloss": "to sing",
+   "needs": "singing"
+  },
+  "ibu_a_fall": {
+   "display": "ibú",
+   "gloss": "a fall; (especially) accidental; the act of accidentally fal",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "bo_feed": {
+   "display": "bọ́",
+   "gloss": "to feed",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "pari_finish": {
+   "display": "parí",
+   "gloss": "to finish, to end",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "rin_tickle": {
+   "display": "rìn",
+   "gloss": "to tickle",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "ara_body": {
+   "display": "ara",
+   "gloss": "body",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "rin_lara_tickle": {
+   "display": "rìn lára",
+   "gloss": "tickle",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "fowokan_touch": {
+   "display": "fọwọ́kàn",
+   "gloss": "To touch (with hand)",
+   "needs": "touch your own body (point to it, use it)"
+  },
+  "dimu_hold": {
+   "display": "dìmú",
+   "gloss": "to hold",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "dimora_hug": {
+   "display": "dìmọ́ra",
+   "gloss": "to hug (against body)",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "ya_ready": {
+   "display": "yá",
+   "gloss": "to be fast; to be ready; to be healthy",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "fo_jump": {
+   "display": "fò",
+   "gloss": "to jump, or leap in an upwards direction",
+   "needs": "animal of the farm or the wild (one body each)"
+  },
+  "ti_push": {
+   "display": "tì",
+   "gloss": "to push; to lean on",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "gbe_put": {
+   "display": "gbé",
+   "gloss": "to carry; to lift; to put",
+   "needs": "thing on a table (put it down, take it up)"
+  },
+  "ka_read": {
+   "display": "kà",
+   "gloss": "to count; to read",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "rin_laugh": {
+   "display": "rín",
+   "gloss": "to smile; to laugh",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "erin_smile": {
+   "display": "ẹ̀rín",
+   "gloss": "smile; grin",
+   "needs": "a caress, a tickle, a push between two people"
+  },
+  "ko_meet": {
+   "display": "kò",
+   "gloss": "to touch, to meet",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "yi_swing": {
+   "display": "yí",
+   "gloss": "to swing, to rotate",
+   "never": "the sentence uses another word of the same letters, or another sense"
+  },
+  "fo_wash": {
+   "display": "fọ̀",
+   "gloss": "to wash",
+   "never": "the sentence spells it differently (a low-tone verb before its object)"
+  },
+  "ko_write": {
+   "display": "kọ",
+   "gloss": "to write",
+   "needs": "reading and writing (book, letter, school)"
+  },
+  "ti_when": {
+   "display": "tí",
+   "gloss": "if, when",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "to_when_it": {
+   "display": "tó",
+   "gloss": "That he/she/it, which he/she/it, or when/if it.",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "ba_conditional": {
+   "display": "bá",
+   "gloss": "Happen to, or should. (Used to form conditional \"if/when\" cl",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "yii_this": {
+   "display": "yìí",
+   "gloss": "this",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "eyi_this_thing_person": {
+   "display": "èyí",
+   "gloss": "this thing/person",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "nisinyii_now": {
+   "display": "nísìnyìí",
+   "gloss": "Now, at this moment, currently, or presently",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "odun_year": {
+   "display": "ọdún",
+   "gloss": "year",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "lodun_in_year": {
+   "display": "lọ́dún",
+   "gloss": "In the year",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "lale_at_night": {
+   "display": "lálẹ́",
+   "gloss": "At night, in the night",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "lale_yii_tonight": {
+   "display": "lálẹ́ yìí",
+   "gloss": "tonight",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "oni_today": {
+   "display": "òní",
+   "gloss": "today",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "na_spend": {
+   "display": "ná",
+   "gloss": "to spend",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ina_spending_money": {
+   "display": "ìná",
+   "gloss": "expenditure of money, the act of spending (money)",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "ana_yesterday": {
+   "display": "àná",
+   "gloss": "yesterday",
+   "never": "an idea, a time or a feeling: nothing to draw that could not be taken for something else"
+  },
+  "mo_i": {
+   "display": "mo",
+   "gloss": "I (first-person singular personal pronoun)",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "ti_ownership": {
+   "display": "ti",
+   "gloss": "Of, belonging to, or from",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "yen_that": {
+   "display": "yẹn",
+   "gloss": "that",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "iyen_that_thing_person": {
+   "display": "ìyẹn",
+   "gloss": "that thing/person",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  },
+  "iwo_you": {
+   "display": "ìwọ",
+   "gloss": "you (emphatic second-person singular personal pronoun)",
+   "never": "small grammar word or part of a word: a picture would show the sentence, not the word"
+  }
+ }
+}

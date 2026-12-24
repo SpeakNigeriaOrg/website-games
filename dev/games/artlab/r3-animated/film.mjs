@@ -1,0 +1,13 @@
+// node film.mjs outdir w h scale "js to run first" t0 t1 step   -> stills of one reaction on a hand-cranked clock
+import { spawn } from 'node:child_process'; import { writeFileSync, mkdtempSync, mkdirSync, readFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
+const [out, w, h, sc, js, t0, t1, st, page = 'index.html?manual=1'] = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), 'sp-')); mkdirSync(out, { recursive: true });
+const p = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
+const wait = ms => new Promise(r => setTimeout(r, ms)); let t; for (let i = 0; i < 60 && !t; i++) { await wait(150); try { const port = readFileSync(join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page'); } catch {} }
+const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r); let id = 0; const pend = {};
+ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) pend[m.id](m.result); else if (m.method === 'Runtime.exceptionThrown') console.log('ERR', m.params.exceptionDetails.exception?.description); else if (m.method === 'Runtime.consoleAPICalled') console.log(...m.params.args.map(a => a.value)); };
+const send = (method, params = {}) => new Promise(r => { pend[++id] = r; ws.send(JSON.stringify({ id, method, params })); }), ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true }); if (r.exceptionDetails) console.log('ERR', r.exceptionDetails.exception?.description); return r.result?.value; };
+await send('Runtime.enable'); await send('Page.enable'); await send('Network.enable'); await send('Network.setCacheDisabled', { cacheDisabled: true }); await send('Emulation.setDeviceMetricsOverride', { width: +w, height: +h, deviceScaleFactor: +sc, mobile: false });
+await send('Page.navigate', { url: 'http://localhost:8000/artlab/r3-animated/' + page }); for (let i = 0; i < 100; i++) { await wait(100); if (await ev('window.DONE||0')) break; }
+console.log(await ev(js)); if (+t0) await ev(`for(let i=0;i<${t0}/16;i++)__mock.step(16)`);
+for (let a = +t0, n = 0; a <= +t1; a += +st, n++) { writeFileSync(join(out, String(n).padStart(3, '0') + '.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64')); await ev(`__mock.step(${st})`); }
+ws.close(); p.kill(); process.exit(0);
