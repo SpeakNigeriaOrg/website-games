@@ -1,24 +1,20 @@
-// Every Yorùbá form this lesson speaks, copied by a script from its source and never typed. ex: a recorded sentence (content/examples.json);
-// kit: a word or phrase of the kit (content/content.json); cur: a line of path/curriculum.json, not recorded yet. r: a letter for each word of a
-// sentence: d the one doing it, m the one it happens to. time: where each word lies in the recording (content/timings.json), for lighting it only.
+// Every Yorùbá form this lesson speaks, copied by a script from its source and never typed. ex: a recorded sentence (content/examples.json), from: only its end is
+// played, from that second on; kit: a word or phrase of the kit (content/content.json); cur: a line of path/curriculum.json, not recorded yet. r: a letter for each
+// word: d goes first, v what it does, m the one it happens to. time: where each word lies in the recording (content/timings.json), for lighting it only.
+// sense: which word is meant where one spelling is several (../describing/gloss.js). lit: the English, word by word.
 export const L = {
-  ebi_mi: {"t": "Ebi ń pa mí.", "en": "I am hungry.", "r": "d..m", "ex": "b52f48dd-a8ea-49de-8e6d-312629993bbd", "time": [[0.09, 0.45], [0.45, 0.56], [0.56, 0.75], [0.75, 0.93]]},
-  ebi_mi2: {"t": "Ebi ń pa mí.", "en": "I am hungry.", "r": "d..m", "ex": "cb7b3dde-c641-4172-89e0-d3d548908302", "time": [[0.09, 0.45], [0.45, 0.63], [0.63, 0.77], [0.77, 1.07]]},
-  ri_ebi: {"t": "Mo rí i pé ebi ń pa ẹ́.", "en": "I can see that you are hungry.", "r": "....d..m", "ex": "aacd1edd-eb65-4111-b61e-c73645fb2ee0", "time": [[0.08, 0.39], [0.39, 0.47], [0.47, 0.74], [0.74, 0.95], [0.95, 1.33], [1.33, 1.62], [1.62, 1.93], [1.93, 2.08]]},
-  kun: {"t": "Ọmọ náà ń kùn nítorí ebi ń pa á.", "en": "The child is grunting because he or she is hungry.", "r": ".....d..m", "ex": "0bd13b75-872a-4213-93cb-efaa653b9cbe", "time": [[0.08, 0.38], [0.38, 0.61], [0.61, 0.75], [0.75, 1.03], [1.03, 1.86], [1.86, 2.24], [2.24, 2.56], [2.56, 2.71], [2.71, 2.89]]},
-  knee: {"t": "Orúnkún mi ń dùn mí.", "en": "My knee hurts.", "r": "dd..m", "ex": "b4b933f9-b6ed-45d3-a505-e5911a3cf85d", "time": [[0.4, 1.05], [1.05, 1.19], [1.19, 1.27], [1.27, 1.51], [1.51, 1.56]]},
-  well: {"t": "Ara mi yá dáadáa.", "en": "I am feeling well.", "r": "dd..", "ex": "d2447a76-dc33-471e-ad6c-7a9552e1874a", "time": [[0.01, 0.48], [0.48, 0.73], [0.73, 0.93], [0.93, 2]]},
-  behaviour: {"t": "Ìhùwàsí rẹ̀ yà mí lẹ́nu.", "en": "His/Her behaviour surprised me.", "r": "dd.m.", "ex": "6d063874-0081-40fa-8fa3-07d58a3945ec", "time": [[0.29, 1.01], [1.01, 1.39], [1.39, 1.63], [1.63, 1.73], [1.73, 2.09]]},
-  laugh: {"t": "Ẹ̀rín ọmọ náà dùn mọ́ mi.", "en": "The child's laughter pleases me.", "r": "ddd..m", "ex": "c34969d1-d2f0-43f6-b6f7-645315110199", "time": [[0.07, 0.63], [0.63, 0.81], [0.81, 1.25], [1.25, 1.49], [1.49, 1.71], [1.71, 1.92]]},
-  mum: {"t": "Ìyá mi ń dáná ìrẹsì fún wa.", "en": "My mother is cooking rice for us.", "r": "dd.....", "ex": "d81ce32f-a1e3-46e4-88d2-bb92a68f1279", "time": [[0.61, 0.97], [0.97, 1.17], [1.17, 1.27], [1.27, 1.9], [1.9, 2.59], [2.59, 2.85], [2.85, 2.96]]},
-  eaten: {"t": "Mo ti jẹun.", "en": "I have eaten.", "r": "d..", "ex": "7c099fec-3a22-4232-9054-7c6a996c6c69", "time": [[0.09, 0.34], [0.34, 0.57], [0.57, 0.94]]},
-  want: {"t": "Mo fẹ́ jẹun.", "en": "I want to eat.", "r": "d..", "ex": "0235b1d2-f098-484c-847d-6d5c32d4f0f2", "time": [[0.15, 0.64], [0.64, 0.94], [0.94, 1.29]]},
-  water: {"t": "Mo fẹ́ mu omi.", "en": "I want to drink water.", "r": "d...", "ex": "a2921261-9a83-4eee-9e8e-8de75b6b558d", "time": [[0.34, 0.63], [0.63, 0.87], [0.87, 0.95], [0.95, 1.32]]},
-  cake: {"t": "Àkàrà òyìnbó yìí dùn gan-an.", "en": "This cake is very delicious.", "r": "ddd..", "ex": "c798d25d-62cf-45d3-9b39-4a0bb66d0755", "time": [[0.07, 0.63], [0.63, 1.09], [1.09, 1.32], [1.32, 1.61], [1.61, 2.12]]},
-  look: {"t": "Jọ̀wọ́, wò mí.", "en": "Please, look at me.", "r": "..m", "ex": "52f75069-aadf-47a5-a27a-af485c4ebd35", "time": [[0.01, 0.63], [0.63, 0.85], [0.85, 0.96]]},
-  hit: {"t": "Ó lù mí.", "en": "He/she hit me.", "r": "d.m", "ex": "72d01a73-4f68-495a-be6c-0b43c58379e8", "time": [[0.11, 0.37], [0.37, 0.61], [0.61, 0.76]]},
-  ebi_e: {"t": "ebi ń pa ẹ́", "en": "You are hungry", "r": "d..m", "kit": "ebi_n_pa_e_you_hungry"},
-  fun_mi: {"t": "fún mi", "en": "give me", "r": ".m", "kit": "fun_mi_give_me"},
+  ebi_mi: {"t": "Ebi ń pa mí.", "en": "I am hungry.", "r": "d.vm", "ex": "b52f48dd-a8ea-49de-8e6d-312629993bbd", "time": [[0.09, 0.45], [0.45, 0.56], [0.56, 0.75], [0.75, 0.93]], "sense": {"pa": "kill"}, "lit": "Hunger <b>is-killing</b> me."},
+  ebi_mi2: {"t": "Ebi ń pa mí.", "en": "I am hungry.", "r": "d.vm", "ex": "cb7b3dde-c641-4172-89e0-d3d548908302", "time": [[0.09, 0.45], [0.45, 0.63], [0.63, 0.77], [0.77, 1.07]], "sense": {"pa": "kill"}, "lit": "Hunger <b>is-killing</b> me."},
+  knee: {"t": "Orúnkún mi ń dùn mí.", "en": "My knee hurts.", "r": "dd.vm", "ex": "b4b933f9-b6ed-45d3-a505-e5911a3cf85d", "time": [[0.4, 1.05], [1.05, 1.19], [1.19, 1.27], [1.27, 1.51], [1.51, 1.56]], "sense": {"mi": "my", "dùn": "hurt"}, "lit": "Knee my <b>is-hurting</b> me."},
+  well: {"t": "Ara mi yá dáadáa.", "en": "I am feeling well.", "r": "ddv.", "ex": "d2447a76-dc33-471e-ad6c-7a9552e1874a", "time": [[0.01, 0.48], [0.48, 0.73], [0.73, 0.93], [0.93, 2]], "sense": {"mi": "my", "yá": "healthy"}, "lit": "Body my <b>is-healthy</b> well."},
+  laugh: {"t": "Ẹ̀rín ọmọ náà dùn mọ́ mi.", "en": "The child's laughter pleases me.", "r": "dddv.m", "ex": "c34969d1-d2f0-43f6-b6f7-645315110199", "time": [[0.07, 0.63], [0.63, 0.81], [0.81, 1.25], [1.25, 1.49], [1.49, 1.71], [1.71, 1.92]], "sense": {"dùn": "sweet", "mọ́": "against", "mi": "me"}, "lit": "Laughter child the <b>is-sweet</b> onto me."},
+  eaten: {"t": "Mo ti jẹun.", "en": "I have eaten.", "r": "d.v", "ex": "7c099fec-3a22-4232-9054-7c6a996c6c69", "time": [[0.09, 0.34], [0.34, 0.57], [0.57, 0.94]], "sense": {"ti": "already"}, "lit": "I already <b>eat</b>."},
+  want: {"t": "Mo fẹ́ jẹun.", "en": "I want to eat.", "r": "dvv", "ex": "0235b1d2-f098-484c-847d-6d5c32d4f0f2", "time": [[0.15, 0.64], [0.64, 0.94], [0.94, 1.29]], "sense": {"fẹ́": "want"}, "lit": "I <b>want</b> <b>eat</b>."},
+  look: {"t": "Jọ̀wọ́, wò mí.", "en": "Please, look at me.", "r": ".vm", "ex": "52f75069-aadf-47a5-a27a-af485c4ebd35", "time": [[0.01, 0.63], [0.63, 0.85], [0.85, 0.96]], "lit": "Please, <b>look-at</b> me."},
+  hit: {"t": "Ó lù mí.", "en": "He/she hit me.", "r": "dvm", "ex": "72d01a73-4f68-495a-be6c-0b43c58379e8", "time": [[0.11, 0.37], [0.37, 0.61], [0.61, 0.76]], "sense": {"ó": "they"}, "lit": "He-or-she <b>hit</b> me."},
+  ebi_a: {"t": "ebi ń pa á.", "en": "He or she is hungry.", "r": "d.vm", "ex": "0bd13b75-872a-4213-93cb-efaa653b9cbe", "from": 1.88, "time": [[1.86, 2.24], [2.24, 2.56], [2.56, 2.71], [2.71, 2.89]], "sense": {"pa": "kill"}, "lit": "Hunger <b>is-killing</b> him or her."},
+  ebi_e: {"t": "ebi ń pa ẹ́", "en": "You are hungry", "r": "d.vm", "kit": "ebi_n_pa_e_you_hungry", "sense": {"pa": "kill"}, "lit": "Hunger <b>is-killing</b> you."},
+  fun_mi: {"t": "fún mi", "en": "give me", "r": "vm", "kit": "fun_mi_give_me", "sense": {"mi": "me"}, "lit": "<b>Give</b> me."},
   ebi: {"t": "ebi", "en": "Hunger", "r": "", "kit": "ebi_hunger"},
   n: {"t": "ń", "en": "Is / Am / Are (placed before verbs to indicate an ongoing, continuous action)", "r": "", "kit": "n_is"},
   pa: {"t": "pa", "en": "to kill", "r": "", "kit": "pa_kill"},
@@ -28,44 +24,85 @@ export const L = {
   mo: {"t": "mo", "en": "I (first-person singular personal pronoun)", "r": "", "kit": "mo_i"},
   fe: {"t": "fẹ́", "en": "to want, to desire, to love", "r": "", "kit": "fe_want"},
   jeun: {"t": "jẹun", "en": "to eat food", "r": "", "kit": "jeun_eat"},
-  ya: {"t": "yá", "en": "to be fast; to be ready; to be healthy", "r": "", "kit": "ya_ready"},
   orunkun: {"t": "orúnkún", "en": "knee", "r": "", "kit": "orunkun_knee"},
-  iya: {"t": "ìyá", "en": "mother, mom", "r": "", "kit": "iya_mother"},
-  iresi: {"t": "ìrẹsì", "en": "rice", "r": "", "kit": "iresi_rice"},
   fun: {"t": "fún", "en": "give", "r": "", "kit": "fun_give"},
   lu: {"t": "lù", "en": "to beat, strike", "r": "", "kit": "lu_beat"},
-  daadaa: {"t": "dáadáa", "en": "well, good", "r": "", "kit": "daadaa_good"},
-  happy: {"t": "Inú mi dùn", "en": "I'm happy (my inside is sweet)", "r": "dd.", "cur": 1},
-  unhappy: {"t": "Inú mi ò dùn", "en": "I'm not happy, I'm sad", "r": "dd..", "cur": 1},
-  angry: {"t": "Inú ń bí mi", "en": "I'm angry — the whole sentence, with the `bí` and the `inú` of `bínú` in it", "r": "d..m", "cur": 1},
-  scared: {"t": "Ẹ̀rù ń bà mí", "en": "I'm scared — the whole sentence", "r": "d..m", "cur": 1},
-  tired: {"t": "Ó rẹ̀ mí", "en": "I'm tired — the whole sentence", "r": "d.m", "cur": 1},
+  happy: {"t": "Inú mi dùn", "en": "I'm happy (my inside is sweet)", "r": "ddv", "cur": 1, "sense": {"mi": "my", "dùn": "sweet"}, "lit": "Inside my <b>is-sweet</b>."},
+  unhappy: {"t": "Inú mi ò dùn", "en": "I'm not happy, I'm sad", "r": "dd.v", "cur": 1, "sense": {"mi": "my", "dùn": "sweet"}, "lit": "Inside my not <b>is-sweet</b>."},
+  angry: {"t": "Inú ń bí mi", "en": "I'm angry — the whole sentence, with the `bí` and the `inú` of `bínú` in it", "r": "d.vm", "cur": 1, "sense": {"bí": "anger", "mi": "me"}, "lit": "Inside <b>is-angering</b> me."},
+  scared: {"t": "Ẹ̀rù ń bà mí", "en": "I'm scared — the whole sentence", "r": "d.vm", "cur": 1, "sense": {"bà": "hit"}, "lit": "Fear <b>is-hitting</b> me."},
+  tired: {"t": "Ó rẹ̀ mí", "en": "I'm tired — the whole sentence", "r": "dvm", "cur": 1, "sense": {"ó": "they", "rẹ̀": "tire"}, "lit": "It <b>tires</b> me."},
   inu: {"t": "inú", "en": "the inside, the tummy", "r": "", "cur": 1},
   mi_high: {"t": "mí", "en": "me — after a low or mid doing word: `dùn mí`, `pa mí`", "r": "", "cur": 1},
   dun: {"t": "dùn", "en": "to taste nice, to be sweet", "r": "", "cur": 1},
 };
-// Words and stretches that stand inside those sentences, cut from their spelling, and ẹ̀rù and yín from the plan (plan/lessons/feelings.md says where).
-export const W = {
-  "a_high": "á",
-  "wo": "wò",
-  "ti": "ti",
-  "bi": "bí",
-  "eru": "ẹ̀rù",
-  "o_it": "Ó",
-  "re_low": "rẹ̀",
-  "Inu": "Inú",
-  "Ebi": "Ebi",
-  "behav": "Ìhùwàsí rẹ̀",
-  "erin": "Ẹ̀rín ọmọ náà",
-  "Ara": "Ara",
-  "Orunkun": "Orúnkún",
-  "o_not": "ò",
-  "ri": "Mo rí i pé",
-  "iya_mi": "Ìyá mi",
-  "n_dana": "ń dáná",
-  "fun_wa": "fún wa",
-  "Mo": "Mo",
-  "ebi_n_pa": "ebi ń pa",
-  "omo_naa": "Ọmọ náà",
-  "yin": "yín"
+/** Which words are new at each place, in the order of the page: each gets its meaning written out there, once. */
+export const NEW = {
+  "opening ebi_mi": [
+    "ebi",
+    "ń",
+    "pa",
+    "mí"
+  ],
+  "pass ebi_e": [
+    "ẹ́"
+  ],
+  "pass ebi_a": [
+    "á"
+  ],
+  "knee knee": [
+    "orúnkún",
+    "mi",
+    "dùn"
+  ],
+  "knee well": [
+    "ara",
+    "yá",
+    "dáadáa"
+  ],
+  "ends want": [
+    "mo",
+    "fẹ́",
+    "jẹun"
+  ],
+  "ends eaten": [
+    "ti"
+  ],
+  "saw look": [
+    "jọ̀wọ́",
+    "wò"
+  ],
+  "saw hit": [
+    "ó",
+    "lù"
+  ],
+  "saw fun_mi": [
+    "fún",
+    "mi"
+  ],
+  "saw angry": [
+    "inú",
+    "bí"
+  ],
+  "inside happy": [
+    "dùn"
+  ],
+  "inside unhappy": [
+    "ò"
+  ],
+  "inside laugh": [
+    "ẹ̀rín",
+    "ọmọ",
+    "náà",
+    "mọ́"
+  ],
+  "shutters scared": [
+    "ẹ̀rù",
+    "bà"
+  ],
+  "shutters tired": [
+    "rẹ̀"
+  ]
 };
+// Single words cut from the spelling of those sentences.
+export const W = {"a_high": "á", "wo": "wò", "bi": "bí", "o_not": "ò", "eru": "ẹ̀rù", "ti": "ti", "o_it": "Ó", "Mo": "Mo", "laughter": "ẹ̀rín"};

@@ -1,6 +1,7 @@
 // Everything heard. A voice here is always a recording: a whole one, one syllable of it, or words cut out of a recorded sentence where content/timings.json allows it.
 // The drum is a plain pitched note that shows how high a syllable is. It never stands in for a voice, and a form with no recording stays silent.
 import { media } from '../../engine/media.js';
+import { quiet } from '../describing/gloss.js';
 const KIT = new URL('../../content/', import.meta.url).href;
 /** What was asked for, in order: the check script reads it. */ export const said = [];
 let ac = null, live = [];
@@ -9,7 +10,7 @@ export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const bufs = new Map(), load = (file) => { if (!bufs.has(file)) bufs.set(file, fetch(media(KIT + file)).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => ctx().decodeAudioData(b)).catch((e) => { bufs.delete(file); throw e; })); return bufs.get(file); };
 let turn = 0;
 /** Silence, now. Whatever was waiting to be heard is dropped too. */
-export function hush() { turn++; for (const n of live) try { n.stop(); } catch { /* already over */ } live = []; }
+export function hush() { turn++; quiet(); for (const n of live) try { n.stop(); } catch { /* already over */ } live = []; }
 const keep = (n) => { live.push(n); n.onended = () => { live = live.filter((x) => x !== n); }; return n; };
 /** Plays a recording and resolves when it is over: true if it was heard to the end, false if something else began or there was no sound. cut: [from, to] in seconds. */
 export async function say(file, { cut = null, began } = {}) {

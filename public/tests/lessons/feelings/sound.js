@@ -16,7 +16,7 @@ export const ready = Promise.all([get('content.json'), get('examples.json')]).th
 }, () => false);
 /** What the page should say of a form before the kit has been read: whether a recording is meant to exist. */
 export const recorded = (k) => !!NEEDS(L[k]);
-export const playable = (k) => !!url[k.replace('cut:', '')];
+export const playable = (k) => !!url[k];
 export const said = []; // for scripted play-throughs
 
 let one = null, stopOne = null, turn = 0;
@@ -25,7 +25,7 @@ export function hush() { turn++; stopOne?.(); }
  * false when something else took over or there is nothing to play. */
 export async function say(k, spans = [], button = null) {
   hush(); const mine = turn; await ready; if (mine !== turn) return false;
-  said.push(k); if (!url[k]) return false;
+  said.push(k); if (!url[k]) return false; if (L[k].from) return end(k, spans, button, mine);
   one ??= new Audio(); const a = one, time = L[k].time ?? [];
   return new Promise((done) => {
     let raf = 0, over = false;
@@ -38,15 +38,17 @@ export async function say(k, spans = [], button = null) {
   });
 }
 
-/** The end of a recorded sentence, from a silence before a word to its last sound: nothing is joined to it. from: seconds. */
+/** The end of a recorded sentence, from a silence before a word to its last sound: nothing is joined to it. */
 const cuts = {};
-export async function sayFrom(k, from, button = null) {
-  hush(); const mine = turn; await ready; if (mine !== turn || !url[k]) return false;
-  const c = on(); if (!c) return false; said.push('cut:' + k); button?.classList.add('on'); const off = () => button?.classList.remove('on');
+async function end(k, spans, button, mine) {
+  const c = on(), { from, time } = L[k]; if (!c) return false; button?.classList.add('on'); const off = () => { button?.classList.remove('on'); for (const s of spans) s.classList.remove('now'); };
   let buf; try { buf = await (cuts[k] ??= fetch(url[k]).then((r) => r.arrayBuffer()).then((b) => c.decodeAudioData(b))); } catch { delete cuts[k]; off(); return false; }
   if (mine !== turn) { off(); return false; }
-  return new Promise((done) => { const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime; let over = false; const end = (whole) => { if (over) return; over = true; stopOne = null; clearTimeout(cap); off(); done(whole); }, cap = setTimeout(() => end(false), 8000);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .02); s.buffer = buf; s.connect(g).connect(c.destination); s.onended = () => end(true); stopOne = () => { try { s.stop(); } catch { /* not begun */ } end(false); }; s.start(0, from); });
+  return new Promise((done) => {
+    const s = c.createBufferSource(), g = c.createGain(), t0 = c.currentTime; let raf = 0, over = false;
+    const stop = (whole) => { if (over) return; over = true; stopOne = null; cancelAnimationFrame(raf); clearTimeout(cap); off(); done(whole); }, cap = setTimeout(() => stop(false), 8000), light = () => { const t = c.currentTime - t0 + from; spans.forEach((x, i) => x.classList.toggle('now', !!time[i] && t >= time[i][0] && t < time[i][1])); raf = requestAnimationFrame(light); };
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + .02); s.buffer = buf; s.connect(g).connect(c.destination); s.onended = () => stop(true); stopOne = () => { try { s.stop(); } catch { /* not begun */ } stop(false); }; s.start(0, from); if (spans.length === time.length) light();
+  });
 }
 
 // ---- small noises, made here

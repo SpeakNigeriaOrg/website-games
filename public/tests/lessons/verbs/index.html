@@ -10,6 +10,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../learn/_page.css">
 <link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../describing/gloss.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="../../media-map.b533954ada98.js"></script>
 <script type="importmap">{"imports":{"../../engine/analytics.js":"../../learn/_quiet.js"}}</script>
@@ -22,12 +23,13 @@
 <div class="hero"><div class="w">
   <h1>Yorùbá verbs never change. So how do you say when?</h1>
   <div class="answer"><canvas id="heropic" class="hero-pic" aria-hidden="true"></canvas>
-    <p class="short">English changes the verb: eat, ate, eating, eaten. Yorùbá says <b class="yo" lang="yo">jẹun</b> for all of them, and puts a small word in front to tell you the rest.</p>
+    <p class="short"><b>A Yorùbá verb never changes shape. You say more by standing another small word beside it.</b> A verb is the word for what somebody does, like “eat”. English changes it: eat, ate, eating, eaten. Yorùbá says <b class="yo" lang="yo">jẹun</b> for all four.</p>
     <ul class="words-row" id="herolines"></ul>
-    <p class="voice">Every voice on this page is a real person. <span class="flag">Preview</span> A fluent reader has not yet checked this page.</p>
+    <p class="voice">Every voice on this page is a real person. This page is new: a fluent reader has not yet checked it.</p>
   </div>
 </div></div>
 <div class="after-hero"></div>
+<div class="help"><p><b>Touch any Yorùbá word with a dotted line under it</b> and it tells you what it means. New words are also written out the first time you meet them.</p><p>The marks over the letters are heights for your voice: ´ is high, ` is low, and no mark is in the middle. A dot under a letter makes it a different sound: <b class="yo" lang="yo">ẹ</b> is the e in “bed”, <b class="yo" lang="yo">ọ</b> is near the o in “off”, and <b class="yo" lang="yo">ṣ</b> is “sh”.</p></div>
 
 <section class="beat" id="pull"><div class="say">
   <h2>Pull on a verb</h2>
@@ -37,8 +39,9 @@
     <div class="yard" id="yard-en"><span class="tongue">English</span><div class="washing" aria-live="polite"></div><button class="dough" type="button"></button><p class="count"></p></div>
     <div class="yard" id="yard-yo"><span class="tongue">Yorùbá</span><div class="washing"></div><button class="dough" type="button" lang="yo"></button><p class="count"></p></div>
   </div></div>
+  <p class="new" id="pullnew"></p>
   <div class="chips" id="pullwords" role="group" aria-label="Choose a verb"></div>
-  <div class="try"><h3>One of these is “went”. Which?</h3><div class="picks" id="went"></div><p class="told" aria-live="polite"></p></div>
+  <div class="try"><h3><b class="yo" lang="yo">lọ</b> is “go”. Which of these is “went”?</h3><div class="picks" id="went"></div><p class="told" aria-live="polite"></p></div>
 </div></section>
 
 <section class="beat" id="plate"><div class="say">
@@ -52,9 +55,11 @@
 
 <section class="beat" id="bare"><div class="say">
   <h2>Nothing in front</h2>
-  <p>This is the one that catches English speakers. If the verb is something you <em>do</em>, and nothing is in front, it has happened.</p>
-  <ul class="pair"><li><b class="yo" lang="yo">Mo jẹun</b> I ate <small>(not “I eat”)</small></li><li><b class="yo" lang="yo">Mo ti jẹun</b> I have eaten <small>(already)</small></li></ul>
+  <p>This is the one that catches English speakers. If the verb is something you <em>do</em>, and nothing is in front of it but who did it, it has happened.</p>
+  <ul class="pair"><li><span id="pair-ate"></span> I ate <small>(not “I eat”. Not recorded yet)</small></li><li><span id="pair-have"></span> I have eaten</li></ul>
+  <p>Both are over. <b class="yo" lang="yo">ti</b> adds “already”.</p>
   <p>If the verb says what something is <em>like</em>, and nothing is in front, it is true now. Rub each card to uncover the English.</p>
+  <p>You will see <b class="yo" lang="yo">náà</b> a lot from here on. It is “the” or “that”, and it comes after its word: <b class="yo" lang="yo">aṣọ</b> is cloth, and <b class="yo" lang="yo">aṣọ náà</b> is “cloth the”.</p>
 </div><div class="do">
   <div class="rubs" id="rubs"></div>
   <div class="try" id="sorting"><h3>Did it happen, or is it so?</h3><p>Drag each card to one side, or touch the side you want. The verb is marked for you.</p></div>
@@ -62,7 +67,7 @@
 
 <section class="beat" id="going"><div class="say">
   <h2><b class="yo t-n" lang="yo">ń</b>: it is going on</h2>
-  <p>Put <b class="yo" lang="yo">ń</b> in front and the thing is happening now, or happens often. It has no vowel: hum it through your nose, on a high tone, and give it a beat of its own.</p>
+  <p>Put <b class="yo" lang="yo">ń</b> in front and the thing is happening now, as “-ing” does in English. It is one letter and a whole word: hum it through your nose, with your voice high. It is the word that was missing when the girl’s plate was half empty.</p>
   <p>Everything in this yard has stopped. Press on something and hold it, and it goes for as long as you hold.</p>
 </div><div class="do">
   <div class="stage yardscene" id="yardscene"></div>
@@ -72,7 +77,7 @@
 
 <section class="beat" id="dip"><div class="say">
   <h2><b class="yo" lang="yo">mo</b> dips before <b class="yo t-n" lang="yo">ń</b></h2>
-  <p>The verb stays as it is, but the word for “I” gives way a little. Yorùbá has three levels: a mark rising to the right is high, one falling to the right is low, and no mark is middle. <b class="yo" lang="yo">mo</b> sits in the middle. Next to <b class="yo" lang="yo">ń</b> it drops to low, and is written <b class="yo" lang="yo">mò</b>. Bring each small word up to <b class="yo" lang="yo">mo</b> and see which one pushes it down.</p>
+  <p>The verb stays as it is, but the word for “I” gives way a little. <b class="yo" lang="yo">mo</b> has no mark, so your voice is in the middle. Next to <b class="yo" lang="yo">ń</b> it drops low, and is written <b class="yo" lang="yo">mò</b>. Bring each small word up to <b class="yo" lang="yo">mo</b> and see which one pushes it down.</p>
 </div><div class="do">
   <div class="stage staff" id="staff"><span class="lab" style="--y:.14">high</span><span class="lab" style="--y:.5">middle</span><span class="lab" style="--y:.86">low</span><b class="yo" id="mo" lang="yo">Mo</b></div>
   <div class="speech" id="dipsay"></div>
@@ -81,32 +86,32 @@
 
 <section class="beat" id="dont"><div class="say">
   <h2><b class="yo t-ma" lang="yo">má</b>: don’t</h2>
-  <p>To tell one person not to do something, put <b class="yo" lang="yo">má</b> in front of the verb. This pot is hot. Touch it and see what you are told.</p>
+  <p>To tell one person to do something, say the verb by itself, with nobody named in front: “Eat!” is just <b class="yo" lang="yo">jẹun</b>. To tell one person not to do something, put <b class="yo" lang="yo">má</b> in front of the verb. This pot is hot. Touch it and see what you are told.</p>
 </div><div class="do">
   <div class="stage kitchen"><button class="canvasbtn" id="pot" type="button" aria-label="The pot"></button><ul class="shouts" id="shouts" aria-live="polite"></ul></div>
   <div class="flick"><div class="frame"><canvas id="crypic" aria-hidden="true"></canvas></div><div><p>Now put <b class="yo" lang="yo">má</b> in front of <b class="yo" lang="yo">sunkún</b> (cry), and take it away again.</p><button id="flick" type="button" aria-pressed="false" lang="yo"></button><p class="told" id="flicktold" aria-live="polite"></p></div></div>
-  <div class="try" id="hearma"><h3>Is somebody saying don’t?</h3><p>Only listen. The words come up after you choose.</p></div>
+  <div class="try" id="hearma"><h3>Is somebody saying don’t?</h3><p>Only listen. The words come up after you choose. One sentence has a word that sounds a lot like <b class="yo" lang="yo">má</b> but is longer.</p></div>
 </div></section>
 
 <section class="beat" id="bus"><div class="say">
   <h2>One <b class="yo" lang="yo">lọ</b>, from last year to tomorrow</h2>
   <p><b class="yo" lang="yo">lọ</b> is “go”. Drive the bus along the road. The time changes, and so do the words in front, but <b class="yo" lang="yo">lọ</b> is the same at every stop.</p>
-  <p>On the way you will meet “will” and “not”. The line under each sentence tells you which words they are. You only need to recognise them for now.</p>
+  <p>On the way you will meet “will” and “not”. The line under each sentence tells you which words they are. You only need to recognise them for now. “I” looks different at some stops, because it runs together with the word after it.</p>
 </div><div class="do">
   <div class="stage road" id="road" role="slider" tabindex="0" aria-label="The bus" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
   <div class="still" id="still"><span class="front" lang="yo"></span><b lang="yo">lọ</b><span class="rest" lang="yo"></span></div>
-  <p class="en" id="busen" aria-live="polite"></p>
+  <p class="en" id="busen" aria-live="polite"></p><div id="busnew"></div>
   <div class="try" id="busjobs"><h3>Three journeys</h3><p class="job"></p><p class="told" aria-live="polite"></p></div>
 </div></section>
 
 <section class="beat" id="bench"><div class="say">
   <h2>Build your own</h2>
-  <p>Choose who, a small word, and something to do. The picture does what you say. If nobody has recorded your sentence, the other tiles move to one we have.</p>
+  <p>Choose who, a small word, and something to do. The picture does what you say. With nobody named, you are telling someone to do it. If nobody has recorded your sentence, the other tiles move to one we have.</p>
   <ul class="key"><li><i class="ic radio"></i>somebody said the whole sentence</li><li><i class="ic tortoise"></i>two recordings joined, slower than people talk</li><li><i class="ic mic"></i>not recorded yet</li></ul>
 </div><div class="do">
   <div class="stage benchtop">
     <div class="frame"><canvas id="benchpic" aria-hidden="true"></canvas></div>
-    <div class="made"><button id="made" type="button"></button><p class="en" id="madeen" aria-live="polite"></p></div>
+    <div class="made"><div id="made"></div><p class="en" id="madeen" aria-live="polite"></p></div>
     <div class="reels"><div class="reel" id="r-who" role="group" aria-label="Who"></div><div class="reel" id="r-small" role="group" aria-label="Small word"></div><div class="reel" id="r-act" role="group" aria-label="Action"></div></div>
   </div>
   <div class="chips"><button class="go" id="spin" type="button">Surprise me</button></div>
@@ -122,10 +127,13 @@
 
 <section class="beat wide" id="end"><div class="say"><h2>The small words, together</h2></div><div class="do">
   <ul class="words-row" id="recap"></ul>
-  <details><summary>Does the verb really never change?</summary><p>It never changes to say <em>when</em>. Some verbs do shift their tone for the word that follows: “buy” is <b class="yo" lang="yo">rà</b> on its own, on a low tone, and <b class="yo" lang="yo">ra</b> before a noun, as in <b class="yo" lang="yo">Mo ra bàtà tuntun</b>, “I bought new shoes”.</p></details>
+  <details><summary>Does the verb really never change?</summary><p>Not to say <em>when</em>. Another thing can move it: some verbs are said higher when a word follows them. “Buy” is <b class="yo" lang="yo">rà</b>, low, by itself, and <b class="yo" lang="yo">ra</b>, in the middle, when you name the thing you buy, as in <b class="yo" lang="yo">Mo ra bàtà tuntun</b>, “I bought new shoes”.</p></details>
+  <details><summary><span>Is <b class="yo" lang="yo">ń</b> only for now?</span></summary><p>No. It is also used for what somebody usually does, a little like “she sings on Sundays”. All the sentences on this page are about now.</p></details>
   <details><summary>What about saying “not”?</summary><p>“Did not” and “is not” use <b class="yo" lang="yo">kò</b>, which you heard on the bus. It is a different word from <b class="yo" lang="yo">má</b>, which is only for telling somebody not to. We will give it a lesson when more of it is recorded.</p></details>
   <div class="next"><a class="play" href="../../patterns/">Play The Small Word</a><a class="play alt" href="../../patterns/?lesson=dont">Do it, or don’t?</a></div>
   <p class="src">Both games use the same painted family and take you further with <b class="yo" lang="yo">fẹ́</b>, <b class="yo" lang="yo">ti</b> and <b class="yo" lang="yo">má</b>.</p>
+  <h3 class="more">Other lessons</h3>
+  <ul class="sibs"><li><a href="../describing/"><b>Don’t look for “is”</b><span>The same idea again: describing words take the same small words. The water is <em>already</em> hot.</span></a></li><li><a href="../feelings/"><b>How do you say “I’m hungry”?</b><span>Hunger is a thing that does something to you.</span></a></li><li><a href="../questions/"><b>How do you ask a question?</b><span>With a word at the front, not with your voice.</span></a></li><li><a href="../thank-you/"><b>How do you say thank you?</b><span>It depends who you are thanking.</span></a></li></ul>
 </div></section>
 </main>
 <footer><img src="../../learn/_street.svg" alt="" width="720" height="150" loading="lazy"><div class="w"><p>Speak Nigeria is a nonprofit making Nigerian languages playable for children and families. Found a mistake? <a href="https://speaknigeria.org/get-involved.html">Tell us</a>.</p></div></footer>

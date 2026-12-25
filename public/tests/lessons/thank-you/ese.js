@@ -10,7 +10,7 @@ export const bind = (words) => { W = words; };
 export const sayEse = (o = {}) => { const { audio, cut } = ese(); return say(audio, { cut, ...o }); };
 /** The button, and the mark for as long as it is true. */
 export function eseSound(before) {
-  const box = el('span', { class: 'ese' }), fill = () => box.replaceChildren(btn('hear', { onclick: () => { before?.(); sayEse(); } }, 'Hear it'), ...(W.ese.audio ? [] : [el('span', { class: 'mute' }, 'not recorded by itself yet')]));
+  const box = el('span', { class: 'ese' }), fill = () => box.replaceChildren(btn('hear', { onclick: () => { before?.(); sayEse(); } }, 'Hear it'), ...(W.ese.audio ? [] : [el('span', { class: 'mute' }, 'cut from a sentence for now')]));
   all.add(fill); fill(); return box;
 }
 /** A real take has come. */ export function arrived(audio) { W.ese.audio = audio; for (const f of all) f(); }

@@ -84,20 +84,15 @@
    "en": "thank you",
    "audio": null
   },
-  "eseun": {
-   "yo": "ẹ ṣeun",
-   "en": "thank you",
-   "audio": null
-  },
   "seun": {
    "yo": "ṣeun",
    "en": "to act kindly, to do a good deed",
-   "audio": null
-  },
-  "jowo": {
-   "yo": "jọ̀wọ́",
-   "en": "please",
-   "audio": null
+   "id": "seun_do_well",
+   "gloss": "To do something. Typically: to do something well, to act kindly, or to do a good deed.",
+   "person": "Femi",
+   "audio": "audio/c6f56353-0352-42b5-a13c-5e6e0402ff1b.mp3",
+   "ms": 850,
+   "img": null
   },
   "adupe": {
    "yo": "a dúpẹ́",
@@ -107,11 +102,6 @@
   "kotope": {
    "yo": "kò tọ́pẹ́",
    "en": "you’re welcome, don’t mention it",
-   "audio": null
-  },
-  "oluwaseun": {
-   "yo": "Olúwaṣeun",
-   "en": "thanks be to the Lord",
    "audio": null
   },
   "o": {
@@ -159,14 +149,14 @@
    "ms": 1141,
    "img": "img/jokoo_sit.webp"
   },
-  "please": {
-   "id": "e_joo_please",
-   "yo": "ẹ jọ̀ọ́",
-   "gloss": "Please",
-   "person": "Tolani",
-   "audio": "audio/edf544b9-6434-4c95-979b-74fb2bc7a9c1.mp3",
-   "ms": 673,
-   "img": "img/e_joo_please.webp"
+  "nle": {
+   "id": "nle_hi",
+   "yo": "ǹlẹ́",
+   "gloss": "Hello / Hi: A casual greeting used to acknowledge the presence of a peer, a friend, or someone younger.",
+   "person": "Femi",
+   "audio": "audio/ee23a65f-dac8-452f-a4e7-71355e35e9b4.mp3",
+   "ms": 1210,
+   "img": null
   },
   "soap": {
    "id": "ose_soap",
@@ -292,39 +282,6 @@
     ]
    }
   },
-  "kindly": {
-   "id": "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0",
-   "yo": "Ó ṣeun fún mi.",
-   "gloss": "He/she did something good for me.",
-   "person": "Femi",
-   "audio": "audio/ex-03cba6f1-9a88-4958-b7cf-27b6fdb36fa0.mp3",
-   "ms": 2143,
-   "tokens": [
-    "Ó",
-    "ṣeun",
-    "fún",
-    "mi"
-   ],
-   "times": [
-    [
-     0.3,
-     0.83
-    ],
-    [
-     0.83,
-     1.29
-    ],
-    [
-     1.29,
-     1.53
-    ],
-    [
-     1.53,
-     2.12
-    ]
-   ],
-   "cuts": {}
-  },
   "morning": {
    "id": "04063ede-0956-4301-b221-c49b4cabc225",
    "yo": "Ẹ káàárọ̀, bàbá.",
@@ -391,44 +348,6 @@
    ],
    "cuts": {}
   },
-  "welcome": {
-   "id": "2f890221-7265-4fd5-84ee-ade6d23a7271",
-   "yo": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
-   "gloss": "You are welcome to our school.",
-   "person": "Femi",
-   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
-   "ms": 3359,
-   "tokens": [
-    "Ẹ",
-    "káàbọ̀",
-    "sí",
-    "ilé-ẹ̀kọ́",
-    "wa"
-   ],
-   "times": [
-    [
-     0.01,
-     0.32
-    ],
-    [
-     0.32,
-     1.01
-    ],
-    [
-     1.01,
-     1.77
-    ],
-    [
-     1.77,
-     2.56
-    ],
-    [
-     2.56,
-     3.24
-    ]
-   ],
-   "cuts": {}
-  },
   "sitdown": {
    "id": "d19650a3-84b9-4b29-91c9-478f50df3bb8",
    "yo": "Ẹ jókòó.",
@@ -490,44 +409,6 @@
    ],
    "cuts": {}
   },
-  "helpme": {
-   "id": "8b04425c-450a-470b-9bf1-702cd36eec7e",
-   "yo": "Jọ̀wọ́, ràn mí lọ́wọ́.",
-   "gloss": "Please, help me.",
-   "person": "Femi",
-   "audio": "audio/ex-8b04425c-450a-470b-9bf1-702cd36eec7e.mp3",
-   "ms": 2214,
-   "tokens": [
-    "Jọ̀wọ́",
-    "ràn",
-    "mí",
-    "lọ́wọ́"
-   ],
-   "times": [
-    [
-     0.01,
-     0.9
-    ],
-    [
-     0.9,
-     1.27
-    ],
-    [
-     1.27,
-     1.53
-    ],
-    [
-     1.53,
-     1.94
-    ]
-   ],
-   "cuts": {
-    "jowo": [
-     0.01,
-     0.9
-    ]
-   }
-  },
   "newyear": {
    "id": "45414134-d88a-42aa-82e2-8e083a563ace",
    "yo": "A dúpẹ́ lọ́wọ́ Ọlọ́run fún ọdún tuntun.",
@@ -587,18 +468,197 @@
      0.25,
      0.63
     ],
-    "odun": [
-     2.36,
-     2.85
-    ],
-    "tuntun": [
-     2.85,
-     3.64
-    ],
     "odun_tuntun": [
      2.36,
      3.64
     ]
+   }
+  },
+  "gloss": {
+   "o": {
+    "g": "you, one person",
+    "from": "entry o_you",
+    "audio": null
+   },
+   "ẹ": {
+    "g": "you, an elder or a group",
+    "from": "entry e_you",
+    "audio": "audio/a11ed9b6-f34c-4bfd-9d43-0e4091b9ba3f.mp3"
+   },
+   "ṣé": {
+    "g": "acted kindly",
+    "from": "Wiktionary, o ṣé: “Clipping of o ṣeun”; entry seun_do_well",
+    "audio": null
+   },
+   "ṣeun": {
+    "g": "act kindly, do a good deed",
+    "from": "entry seun_do_well",
+    "audio": "audio/c6f56353-0352-42b5-a13c-5e6e0402ff1b.mp3"
+   },
+   "ṣe": {
+    "g": "do",
+    "from": "entry se_to_do",
+    "audio": "audio/16edee46-ac41-4410-b92a-669e2d57bf57.mp3"
+   },
+   "ohun": {
+    "g": "thing",
+    "from": "entry ohun_thing",
+    "audio": null
+   },
+   "fún": {
+    "g": "for",
+    "from": "Wiktionary, fún (preposition)",
+    "audio": null
+   },
+   "ìrànlọ́wọ́": {
+    "g": "help",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "yín": {
+    "g": "your, to an elder or a group",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "yín:you": {
+    "g": "you, a group or an elder",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "fìlà": {
+    "g": "cap",
+    "from": "entry fila_hat",
+    "audio": "audio/c8041709-66ce-4fc5-94bb-3002794078de.mp3"
+   },
+   "àga": {
+    "g": "chair",
+    "from": "entry aga_chair",
+    "audio": "audio/0b0a4784-72d0-478f-88cf-ab7c12f5dfa2.mp3"
+   },
+   "kẹ̀kẹ́": {
+    "g": "bicycle",
+    "from": "entry keke_bicycle",
+    "audio": "audio/652f8f1b-fbc1-4948-986f-9aaed19b3660.mp3"
+   },
+   "ẹkùn": {
+    "g": "leopard",
+    "from": "entry ekun_leopard",
+    "audio": "audio/de184c42-796b-4119-949b-ac27b1ddbb0d.mp3"
+   },
+   "erin": {
+    "g": "elephant",
+    "from": "entry erin_elephant",
+    "audio": "audio/c0db8072-8961-4614-b332-b5bf60d8f7c8.mp3"
+   },
+   "kẹ́rù": {
+    "g": "carry a load",
+    "from": "entry keru_carry_load",
+    "audio": "audio/42cf15f0-e6f9-4fc7-ac7b-9605c10421e0.mp3"
+   },
+   "fún:give": {
+    "g": "give",
+    "from": "entry fun_give",
+    "audio": "audio/9e296bf1-e50c-450e-9f07-3ba19e9fd485.mp3"
+   },
+   "mi": {
+    "g": "me",
+    "from": "entry fun_mi_give_me",
+    "audio": null
+   },
+   "kẹ́lẹ́": {
+    "g": "quietly",
+    "from": "entry kele_quietly",
+    "audio": "audio/e5df44c5-4986-4c0e-b9c3-fa4d78e5408b.mp3"
+   },
+   "iṣẹ́": {
+    "g": "work, a job",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "tó": {
+    "g": "that is",
+    "from": "entry to_when_it",
+    "audio": "audio/c0969f0e-27f3-4002-b686-fe0e6d550573.mp3"
+   },
+   "dára": {
+    "g": "good",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "jókòó": {
+    "g": "sit down",
+    "from": "entry jokoo_sit",
+    "audio": "audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3"
+   },
+   "ǹlẹ́": {
+    "g": "hello",
+    "from": "entry nle_hi",
+    "audio": "audio/ee23a65f-dac8-452f-a4e7-71355e35e9b4.mp3"
+   },
+   "gbogbo": {
+    "g": "all",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "káàárọ̀": {
+    "g": "good morning",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "bàbá": {
+    "g": "father; here, “sir”",
+    "from": "entry baba_father; “sir” is the sentence’s own English",
+    "audio": null
+   },
+   "ọṣẹ": {
+    "g": "soap",
+    "from": "entry ose_soap",
+    "audio": "audio/902b9708-21f2-4844-9175-651efd88b420.mp3"
+   },
+   "ẹsẹ̀": {
+    "g": "foot, leg",
+    "from": "entry ese_leg",
+    "audio": "audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3"
+   },
+   "a": {
+    "g": "we",
+    "from": "entry a_we",
+    "audio": "audio/960659c3-8d48-43f7-b9fb-60d5a1250c8a.mp3"
+   },
+   "dúpẹ́": {
+    "g": "give thanks",
+    "from": "Wiktionary, a dúpẹ́",
+    "audio": null
+   },
+   "lọ́wọ́": {
+    "g": "to, when you thank somebody",
+    "from": "plan/etymology-queue/lọ́wọ́.md; no entry",
+    "audio": null
+   },
+   "ọlọ́run": {
+    "g": "God",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "ọdún": {
+    "g": "year",
+    "from": "entry odun_year",
+    "audio": "audio/ccedb473-8e37-40c5-85e1-58d95df4665f.mp3"
+   },
+   "tuntun": {
+    "g": "new",
+    "from": "Wiktionary",
+    "audio": null
+   },
+   "kò": {
+    "g": "not",
+    "from": "entry ko_not",
+    "audio": null
+   },
+   "tọ́pẹ́": {
+    "g": "worth thanks",
+    "from": "Wiktionary, kò tọ́pẹ́: tó, be worthy of, and ọpẹ́, thanks",
+    "audio": null
    }
   }
  },

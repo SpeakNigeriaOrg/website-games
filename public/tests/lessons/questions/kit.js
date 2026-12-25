@@ -3,14 +3,18 @@
 import { audio, sfx, confetti as burst, reducedMotion } from '../../engine/engine.js';
 import { media } from '../../engine/media.js';
 import { usable } from '../../engine/recording.js';
-export { sfx, reducedMotion };
+import { touchable, fresh, NEW } from './words.js';
+import { setBefore, quiet, close } from '../describing/gloss.js';
+export { sfx, reducedMotion, touchable, fresh };
 const HERE = new URL('../../content/', import.meta.url).href, get = (f) => fetch(HERE + f).then((r) => { if (!r.ok) throw new Error(`${f} ${r.status}`); return r.json(); });
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export const G = (window.__game = { said: [], done: {}, beats: {} }); // what the check script reads
 
 /** node('button.tile', { onclick }, 'text', child, …) */
 export function node(what, props = {}, ...kids) { const [tag, ...cls] = what.split('.'), n = document.createElement(tag || 'div'); if (cls.length) n.className = cls.join(' '); if (tag === 'button') n.type = 'button'; for (const [k, v] of Object.entries(props)) k in n && k !== 'lang' && k !== 'role' ? (n[k] = v) : n.setAttribute(k, v); n.append(...kids.filter((x) => x != null)); return n; }
-export const yo = (text, tag = 'b') => node(tag + '.yo', { lang: 'yo' }, text);
+/** Yorùbá in running text. Two words or more are a sentence, so each can be touched. first: this is where the page says what it means. */
+export const yo = (text, tag = 'b') => { const n = node(tag + '.yo', { lang: 'yo' }, text); if (tag === 'b' && text.trim().includes(' ')) { n.replaceChildren(); touchable(n, text); } return n; };
+export const first = (text, tag = 'b') => { const n = node(tag + '.yo.first', { lang: 'yo' }, text); return n; };
 export const nfc = (s) => s.normalize('NFC');
 
 let words = {}, lines = {};
@@ -28,18 +32,23 @@ export const ear = (w) => (w ? node('span.ear', { 'aria-hidden': 'true' }) : mut
 export function line(id) { const k = Object.keys(lines).find((x) => x.startsWith(id)), x = lines[k]; if (!x) return null; const ok = x.audio && x.releaseOk && !x.captureFault; return { id: k, text: nfc(x.display), en: x.gloss, tokens: x.tokens.map((q) => nfc(q.text)), at: x.at, ms: x.durationS * 1000, url: ok ? media(HERE + x.audio) : null }; }
 
 let turn = 0;
-export const hush = () => { turn++; audio.stop(); document.querySelectorAll('.lit').forEach((e) => e.classList.remove('lit')); };
+setBefore(() => hush());
+export const hush = () => { turn++; audio.stop(); quiet(); document.querySelectorAll('.lit').forEach((e) => e.classList.remove('lit')); };
 /** Play a word or a sentence. spans: one element for each of its words, lit while that word is said. Never waits longer than the recording: a device with no sound still goes on. True if nothing cut it short. */
 export async function say(it, spans = [], actor = null) {
   hush(); const mine = turn; if (!it?.url) return false; G.said.push(it.id); const t0 = performance.now(); actor?.say(it.ms);
   const id = setInterval(() => { if (mine !== turn) return clearInterval(id); const q = (performance.now() - t0) / 1000; spans.forEach((s, i) => s?.classList.toggle('lit', !!it.at?.[i] && q >= it.at[i][0] && q < it.at[i][1])); }, 40);
   audio.ctx.resume?.(); await Promise.race([audio.play(it.url).catch(() => {}), wait(it.ms + 500)]); clearInterval(id); if (mine === turn) spans.forEach((s) => s?.classList.remove('lit')); return mine === turn;
 }
-/** A recorded sentence on a board you can press to hear it. */
-export function board(it, { en = true, actor = null, mark = [] } = {}) {
-  const spans = it.tokens.map((t) => node('span.wd', {}, t)), end = /[.?!]$/.test(it.text) ? it.text.slice(-1) : '.', b = node('button.board', { 'aria-label': 'Hear: ' + it.text });
-  const row = node('span.yo.words', { lang: 'yo' }); let at = 0; const before = it.tokens.map((t) => { const k = it.text.indexOf(t, at), gap = k < 0 ? ' ' : it.text.slice(at, k); if (k >= 0) at = k + t.length; return gap; }); /* the commas between the words are the sentence's own */ spans.slice(0, -1).forEach((s, i) => row.append(before[i], s)); row.append(before.at(-1), node('span.last', {}, spans.at(-1), end)); b.append(row, en ? node('span.en', {}, typeof en === 'string' ? en : it.en) : ''); b.play = () => say(it, spans, typeof actor === 'function' ? actor() : actor); b.onclick = b.play; b.spans = spans; mark.forEach((i) => spans[i].classList.add('found')); return b;
+/** A sentence on a board: a button that plays it, its words, each to be touched, its English, and the words that are new in it. it.url null: nobody has recorded it. */
+export function board(it, { en = true, actor = null, mark = [], news = true } = {}) {
+  const row = node('div.yo.words', { lang: 'yo' }), spans = touchable(row, it.text, it.id?.slice(0, it.tokens.length > 1 ? 8 : 99)), b = node('div.board' + (it.url ? '' : '.unsaid')), text = node('div', {}, row, en ? node('span.en', {}, typeof en === 'string' ? en : it.en, it.url ? null : ' ', it.url ? null : mute()) : null, (news && it.url && fresh(NEW[it.id] ? it.id : it.id.slice(0, 8))) || null);
+  b.play = () => say(it, spans, typeof actor === 'function' ? actor() : actor); if (it.url) b.append(node('button.playit', { 'aria-label': 'Hear: ' + it.text, onclick: () => { close(); b.play(); } })); b.append(text); b.spans = spans; b.dataset.id = it.id ?? ''; mark.forEach((i) => spans[i].classList.add('found')); return b;
 }
+/** A question nobody has recorded, written out. */
+export const written = (text, en) => board({ text, en, tokens: text.split(' '), url: null }, {});
+/** One recorded word as an answer. */
+export const answer = (id, en) => { const w = word(id); return { ...w, text: w.text[0].toUpperCase() + w.text.slice(1) + '.', en, tokens: [w.text] }; };
 export const mute = (long) => node('span.mute' + (long ? '.long' : ''), { title: 'not recorded yet' }, long ? 'not recorded yet' : node('span.sr', {}, ' (not recorded yet)'));
 /** Pressed, and there is nothing to play: say so on the tile itself, for a moment. */
 export function silent(tile) { hush(); sfx.tick(); if (tile.querySelector('.nope')) return; const n = node('span.nope', { 'aria-hidden': 'true' }, 'not recorded yet'); tile.append(n); setTimeout(() => n.remove(), 1500); }

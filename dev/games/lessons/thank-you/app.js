@@ -2,11 +2,12 @@
 import { $, bump } from './ui.js';
 import { say, wait } from './sound.js';
 import * as E from './ese.js';
+import { bindWords, thanksWords, words } from './words.js';
 import { person, scene, carry, thing, plateFrame } from './stage.js';
 const { words: W, tunes: T } = await (await fetch(new URL('words.json', import.meta.url))).json();
 export const G = window.__lesson = { W, T, made: [], done: new Set(), said: (await import('./sound.js')).said };
 
-let hero = null; E.bind(W); G.ese = E; $('#heroEse').replaceWith(E.eseSound(() => hero?.nod(1)));
+let hero = null; bindWords(W); E.bind(W); G.ese = E; for (const [id, w] of [['#heroO', W.ose], ['#heroE', W.ese]]) $(id).replaceChildren(words(w.yo)); void thanksWords; $('#heroEse').replaceWith(E.eseSound(() => hero?.nod(1)));
 
 // ---- the answer. Its button works before anything else on the page is ready
 const h = $('#hear'), s = $('#slow');

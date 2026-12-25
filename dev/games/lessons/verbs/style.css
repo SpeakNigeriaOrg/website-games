@@ -188,3 +188,18 @@ details{background:#fff;border:2px solid var(--line);border-radius:16px;margin:1
 .pair{list-style:none;margin:0 0 12px;padding:0}.pair li{background:#fff;border-left:5px solid var(--sun);padding:6px 12px;margin-bottom:6px}.pair .yo{font-size:20px;margin-right:6px}.pair small{color:var(--soft)}
 .days{font-size:clamp(12px,3vw,17px)!important}.days span{transition:opacity .3s;line-height:1.05;padding:0 5px}.covered .days span{opacity:0}.covered .days{background:repeating-linear-gradient(-45deg,#d9935a 0 9px,#c98a4b 9px 18px)}
 @media(max-width:400px){.days{font-size:12.5px}}
+
+.help{max-width:1060px;margin:0 auto;padding:22px 16px 0}.help p{margin:0 0 8px;max-width:44em}
+.new{display:block;font-size:15px;line-height:1.55;color:var(--ink);margin-top:5px}.new>i{font-style:normal;font-weight:700;font-size:13px;background:var(--sun);border-radius:5px;padding:1px 6px}.new>span{margin:0 7px 0 2px;color:var(--soft)}.new span{font-size:inherit!important;display:inline!important;color:var(--soft)}.new .yo{display:inline!important;font-size:17px!important;line-height:inherit!important;color:var(--ink)}
+#pullnew{margin:-6px 0 12px}#busnew{margin:-12px 4px 16px}
+.line .gw{padding:0 3px;min-width:44px;font-weight:700}.line .gw.t-fe{color:var(--fe)}.line .gw.t-ti{color:var(--ti)}.line .gw.t-n{color:var(--n)}.line .gw.t-ma{color:var(--ma)}.gw.verb{background:linear-gradient(transparent 72%,var(--sun) 72% 88%,transparent 88%);text-decoration:underline dotted #8d8aa0 2px;text-underline-offset:9px}.sent .line .gap{vertical-align:-.2em}
+.still .gw,.tail .gw{font-weight:700;padding:0 3px}.still .gw.t-n{color:var(--n)}
+.hear{border:0;background:none;padding:0;min-width:44px;display:grid;place-items:center;cursor:pointer}
+.find .sent{border:0;padding:0;background:none}
+.told .line{display:block;font-size:22px}
+.sibs{list-style:none;margin:0;padding:0;display:grid;gap:10px}.sibs a{display:block;background:#fff;border:2px solid var(--line);border-radius:16px;padding:11px 14px;text-decoration:none;color:var(--ink)}.sibs a:hover{border-color:var(--ink)}.sibs b,.sibs span{display:block;line-height:1.35}.sibs span{font-size:15px;color:var(--soft)}.more{margin:24px 0 10px}
+@media(min-width:620px){.sibs{grid-template-columns:1fr 1fr}}
+
+.moved{display:block;font-size:14px;margin-top:3px}
+.pair .line{font-size:21px;white-space:nowrap}.help .yo{font-size:1.1em}
+@media(max-width:560px){.still{grid-template-columns:146px auto 1fr;row-gap:2px}.still .rest{grid-column:1/-1}}

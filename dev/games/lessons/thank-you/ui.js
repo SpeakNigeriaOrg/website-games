@@ -6,10 +6,11 @@ export const el = (tag, props = {}, ...kids) => { const e = document.createEleme
 export const btn = (cls, props, ...kids) => el('button', { type: 'button', class: cls, ...props }, ...kids);
 export const yo = (t, cls = '') => el('b', { lang: 'yo', class: ('yo ' + cls).trim() }, t);
 /** English with {Yorùbá} in it. */
-export const text = (e, s) => { e.replaceChildren(...s.split(/(\{[^}]+\})/).filter(Boolean).map((p) => (p[0] === '{' ? yo(p.slice(1, -1)) : p))); return e; };
+export const text = (e, s, isNew = '') => { if (isNew) e.dataset.new = isNew; else delete e.dataset.new; return fill(e, s); };
+const fill = (e, s) => { e.replaceChildren(...s.split(/(\{[^}]+\})/).filter(Boolean).map((p) => (p[0] === '{' ? yo(p.slice(1, -1)) : p))); return e; };
 export const mute = (long = true) => el('span', { class: 'mute' }, long ? 'not recorded yet' : 'no recording');
 /** The same mark, naming the form that is silent. */
-export const muteOf = (t) => el('span', { class: 'mute' }, yo(t), ' not recorded by itself yet');
+export const muteOf = (t) => el('span', { class: 'mute' }, yo(t), ' not recorded yet');
 /** The thanks as two tiles, its first word in the colour of its "you". */
 export const thanks = (w, cls = '') => { const [a, b] = w.yo.split(' '); return el('span', { class: 'thanks ' + cls, lang: 'yo' }, el('i', { class: a === 'o' ? 't-o' : 't-e' }, a), ' ', el('i', { class: 't-se' }, b)); };
 export const bump = (e, frames = [{ transform: 'scale(.8)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], ms = 260) => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) e.animate(frames, { duration: ms, easing: 'ease-out' }); };
