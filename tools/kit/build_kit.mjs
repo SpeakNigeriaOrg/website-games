@@ -177,7 +177,7 @@ try {
   const kit = { ...old, builtAt: rowsMoved ? new Date().toISOString() : old.builtAt, builtBy: 'tools/kit/build_kit.mjs', words }, syllables = read(at('syllables.json')), melodies = read(at('melodies.json'));
   write(at('content.json'), kit);
   if (changes.relabelled.length) { relabelOthers(syllables, melodies); write(at('syllables.json'), syllables); write(at('melodies.json'), melodies, 0); }
-  node('tools/kit/export_unused.mjs', `--platform=${PLATFORM}`, `--kit=${KIT}`, ...(arg('settings') ? [`--settings=${arg('settings')}`] : []));
+  node('tools/kit/export_unused.mjs', `--platform=${PLATFORM}`, `--kit=${KIT}`, ...(arg('settings') ? [`--settings=${arg('settings')}`] : []), ...(arg('recut') ? [`--recut=${arg('recut')}`] : []));
   if (!rowsMoved && made() !== was) { kit.builtAt = new Date().toISOString(); for (const f of ['parts.json', 'examples.json']) write(at(f), { ...read(at(f)), kitBuiltAt: kit.builtAt }); }
   const { byWord, examples } = read(at('examples.json')), own = new Map(); for (const e of examples) if (e.audio && e.wordInKit) (own.get(e.wordId) ?? own.set(e.wordId, []).get(e.wordId)).push(e.id);
   // The three best sentences of each word, its own always among them; the whole list is byWord in examples.json.

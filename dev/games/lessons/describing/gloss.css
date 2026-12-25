@@ -1,0 +1,7 @@
+/* The touchable words of gloss.js and their one bubble. A page may colour a word by adding a class of its own to it. */
+.gw{font:inherit;color:inherit;border:0;background:none;border-radius:8px;margin:0;padding:0 5px;min-width:44px;min-height:44px;line-height:inherit;display:inline-block;cursor:pointer;text-align:center;white-space:nowrap;text-decoration:underline dotted #8d8aa0 2px;text-underline-offset:9px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.gw.asked{box-shadow:0 0 0 3px #4a7dff}
+.gw-bubble{position:absolute;z-index:20;width:max-content;max-width:min(300px,calc(100vw - 16px));background:#1b1a2e;color:#fff;border-radius:16px;padding:10px 14px 12px;font:400 17px/1.4 Andika,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)}.gw-bubble[hidden]{display:none}
+.gw-bubble:after{content:"";position:absolute;left:var(--at);bottom:-8px;width:18px;height:18px;margin-left:-9px;background:inherit;transform:rotate(45deg);border-radius:3px;z-index:-1}.gw-bubble.below:after{bottom:auto;top:-8px}
+.gw-bubble b{display:flex;align-items:center;gap:12px;font-size:22px;color:#f7c61e}.gw-bubble p{margin:0;font-weight:700}.gw-bubble small{display:block;font-size:14px;line-height:1.35;margin-top:4px;color:#d9d6e8}
+.gw-play{width:44px;height:44px;border:0;border-radius:50%;background:#f7c61e;padding:0;cursor:pointer;flex:none}.gw-play svg{width:26px;display:block;margin:0 auto;fill:#1b1a2e}

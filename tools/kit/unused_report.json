@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-25T18:37:32.423Z",
+ "builtAt": "2026-12-25T19:57:07.191Z",
  "note": "Counts only. Made by tools/kit/export_unused.mjs from a read-only session.",
  "examples": {
   "inDatabase": 378,
@@ -45,7 +45,7 @@
   "tokens": 2097,
   "tokensInKit": 1194,
   "distinctTokensNotInKit": 310,
-  "seconds": 952.9,
+  "seconds": 954.9,
   "byPerson": {
    "Tolani": 2,
    "Femi": 375

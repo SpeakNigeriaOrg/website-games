@@ -1,6 +1,7 @@
 // Exports what the dictionary platform already holds and the games kit does not carry, read-only.
 //
 //   node tools/kit/export_unused.mjs [--platform=<dir>] [--kit=dev/games/content] [--no-audio] [--no-repair] [--remeasure] [--limit=N]
+//                                    [--recut=<id>,<id>]   cuts these examples from their raw takes again (their audio files are replaced)
 //                                    [--parts-only]   parts.json and roles.js alone: seconds, and no audio or examples touched
 //
 // Run by tools/kit/build_kit.mjs, the one command that rebuilds the kit; on its own it refreshes only the files below.
@@ -138,7 +139,7 @@ const syllableCount = (text) => { const m = lower(text).normalize('NFD').match(/
 
 let processor = null; // opened by the first example that has no audio yet (tools/kit/audio.mjs)
 const KIND = { usage_phrase: 'sentence', derived_term: 'derived term', derived_phrase: 'derived phrase' }, examples = [], leftOut = [], prior = fs.existsSync(path.join(KIT, 'examples.json')) ? new Map(read(path.join(KIT, 'examples.json')).examples.map((e) => [e.id, e])) : new Map();
-let made = 0, kept = 0;
+const recut = new Set(arg('recut', '').split(',').filter(Boolean)); let made = 0, kept = 0;
 for (const [i, e] of exRows.entries()) {
   const person = PERSON[e.voice], why = e.excluded ? 'excluded by a curator' : e.text_rights !== 'agreed' || e.voice_rights !== 'agreed' ? 'release not agreed' : !person ? 'a voice the kit does not label' : !dict.has(e.word_id) ? 'its word is no longer in the dictionary' : null;
   if (why) { leftOut.push(why); continue; }
@@ -152,12 +153,12 @@ for (const [i, e] of exRows.entries()) {
     voice: e.voice, person, releaseOk: true, recordedAt: e.submitted_at.toISOString().slice(0, 10) };
   if (!flag('no-audio')) {
     const old = prior.get(e.id);
-    if (fs.existsSync(to) && old?.audio === rel && !flag('remeasure')) { Object.assign(row, { audio: rel, durationS: old.durationS, flags: old.flags, repair: old.repair, lufs: old.lufs, longestPauseS: old.longestPauseS }); kept++; }
+    if (fs.existsSync(to) && old?.audio === rel && !flag('remeasure') && !recut.has(e.id)) { Object.assign(row, { audio: rel, durationS: old.durationS, flags: old.flags, repair: old.repair, lufs: old.lufs, longestPauseS: old.longestPauseS }); kept++; }
     else {
       const bytes = (await q('select audio_data from word_examples where example_id = $1', [e.id]))[0].audio_data;
       processor ??= await openProcessor(PLATFORM, { repair: !flag('no-repair') }); // no processor, no export: better than a file of silent examples
       try {
-        const a = await processor.sentence(e.id, bytes); if (toMp3(a.wav, to)) made++; else kept++;
+        const a = await processor.sentence(e.id, bytes); if (recut.has(e.id)) fs.rmSync(to, { force: true }); if (toMp3(a.wav, to)) made++; else kept++;
         fs.rmSync(a.wav, { force: true });
         Object.assign(row, { audio: rel, durationS: +a.durationS.toFixed(3), flags: a.flags, repair: a.repair, lufs: a.lufs === null ? null : +a.lufs.toFixed(1), longestPauseS: +a.longestPauseS.toFixed(2) });
       } catch (err) { Object.assign(row, { audio: null, durationS: null, flags: ['processing_failed'], error: scrub(err).slice(0, 200) }); }

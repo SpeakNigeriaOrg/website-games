@@ -40,6 +40,7 @@ $V tools/aligner/timings.py            # 20 seconds
 $V tools/aligner/examples_timings.py   # 40 seconds
 $V tools/aligner/examples_check.py     # a minute; needs only ~/Dev/tonecheck-models/base, not the word aligner
 node tools/kit/timings.mjs             # dev/games/content/timings.json; build_kit.mjs runs this one by itself
+node tools/kit/link_sentences.mjs      # lets new sentences into play: until they are measured they are held (tools/kit/opening.mjs)
 node tools/aligner/selftest.mjs [width height]   # two separate numbers; SHOTS=<folder> keeps the screenshots
 ```
 

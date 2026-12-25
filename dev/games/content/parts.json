@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-25T18:37:32.423Z",
- "kitBuiltAt": "2026-12-25T18:37:32.848Z",
+ "builtAt": "2026-12-25T19:57:07.191Z",
+ "kitBuiltAt": "2026-12-25T19:57:22.732Z",
  "note": "The database's present answer to \"what is this word made of\", for every kit word, and part -> words. Made by tools/kit/export_unused.mjs; content.json is not changed. hasAudio and hasImage mean the kit can play or show the part today; recordedInDatabase and pictureInDatabase mean a rebuild could.",
  "counts": {
   "kitWords": 391,

@@ -13,9 +13,10 @@ import fs from 'node:fs';
 import { openDictionary, scrub } from './db.mjs';
 import { plain } from './roles.mjs';
 import { SMALL, NAMES, DOUBTS, HOLD, frameOf, inFrame } from './sentence_senses.mjs';
+import { openingFault } from './opening.mjs';
 
 const ROOT = new URL('../../', import.meta.url), at = (f) => new URL(`dev/games/content/${f}`, ROOT), read = (f) => JSON.parse(fs.readFileSync(at(f), 'utf8'));
-const { examples } = read('examples.json'), kit = read('content.json').words, byId = new Map(kit.map((w) => [w.id, w])), OUT = at('sentence-links.json');
+const { examples } = read('examples.json'), timed = read('timings.json').sentences, kit = read('content.json').words, byId = new Map(kit.map((w) => [w.id, w])), OUT = at('sentence-links.json');
 const nfc = (s) => (s ?? '').normalize('NFC'), low = (s) => nfc(s).toLowerCase(), group = (rows, key) => { const m = new Map(); for (const r of rows) (m.get(key(r)) ?? m.set(key(r), []).get(key(r))).push(r); return m; };
 /** Letters without tone marks, underdots kept; and with every mark gone. */
 const noTone = (s) => nfc(low(s).normalize('NFD').replace(/[\u0300\u0301\u0304]/g, '')), bare = (s) => low(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
@@ -71,10 +72,10 @@ for (const e of examples) {
   // kit entries of several words that stand in the sentence as they are spelled, longest first and never overlapping
   const phrases = [], taken = new Set(), lows = words.map(low);
   for (const p of e.kitPhrases.filter((id) => !DOUBTS.some((d) => d.unless && !d.unless.test(e.gloss) && byId.get(id)?.components?.includes(d.kit))).map((id) => ({ id, w: low(byId.get(id)?.display ?? '').split(/\s+/) })).sort((a, b) => b.w.length - a.w.length)) for (let i = 0; i + p.w.length <= lows.length; i++) { const span = p.w.map((_, k) => i + k); if (span.every((k) => lows[k] === p.w[k] && !taken.has(k))) { span.forEach((k) => taken.add(k)); phrases.push({ id: p.id, from: i, to: i + p.w.length - 1 }); break; } }
-  const hold = HOLD.filter((h) => h.text === e.display).map(({ kind, why }) => ({ kind, why })); if (e.captureFault) hold.push({ kind: 'sound', why: 'the recording check raised a fault' });
+  const hold = HOLD.filter((h) => h.text === e.display).map(({ kind, why }) => ({ kind, why })); if (e.captureFault) hold.push({ kind: 'sound', why: 'the recording check raised a fault' }); const opening = openingFault(timed[e.id]); if (opening) hold.push({ kind: 'sound', why: opening });
   sentences[e.id] = { tokens, ...(phrases.length ? { phrases } : {}), ...(hold.length ? { hold } : {}) };
 }
-counts.held = Object.values(sentences).filter((s) => s.hold).length;
+counts.held = Object.values(sentences).filter((s) => s.hold).length; const cut = examples.filter((e) => openingFault(timed[e.id])); if (cut.length) console.log(`held from play, ${cut.length}:\n  ${cut.map((e) => `${e.id} ${e.display}: ${openingFault(timed[e.id])}`).join('\n  ')}`);
 if (process.argv.includes('--check')) for (const e of examples) sentences[e.id].tokens.forEach((o, i) => { if (o.kind === 'content' && o.by === 'kit' && o.id !== e.wordId && !fits(byId.get(o.id).gloss, e.gloss)) console.log(`${e.tokens[i].text} -> ${o.id}: ${byId.get(o.id).gloss} | ${e.display} = ${e.gloss}`); });
 const out = { note: 'Made by tools/kit/link_sentences.mjs from examples.json, the kit, the dictionary and tools/kit/sentence_senses.mjs. by: "kit" is the kit\'s own exact match; "machine" is UNCONFIRMED (exact spelling, one entry in the dictionary, checked by nobody). propose: guesses for a volunteer, never used by a game. kind: content, small (grammar) or name. frame: the pattern that explains a small word here. hold: not shown to children until answered.',
   counts, dictionary: Object.fromEntries([...used].map(([id, d]) => [id, { display: d.display, gloss: d.gloss }])), sentences };

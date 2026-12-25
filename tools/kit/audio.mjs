@@ -46,6 +46,23 @@ function voiceLike(s, a, b) {
   return best >= 0.7 && lag >= RATE / 400 && lag <= RATE / 70;
 }
 
+/** Is there a first word the cut would lose? Returns the bounds with an earlier start, or null when the cut is right.
+ * The platform's findSpeechBounds takes the 20th percentile of a recording's level for its noise. In a take with little silence that level is
+ * speech, so the threshold sits above a soft first word: "Ṣé" of "Ṣé o ti jẹun?" was cut whole (2026-12-25). It mends this at the end of such
+ * a take, not at the start. So only there (under 30 dB between quiet and loud, its own figure): when a voice is heard before the detected
+ * start, the clip starts where that sound does. A button thump set aside stays out, unless it is a voice itself. A doubtful start is kept, and the
+ * recording is flagged quiet_first_word_kept. */
+export function keepFirstWord(raw, b) {
+  if (b.trimAbstained) return null;
+  const H = 480, W = 960, level = []; for (let i = 0; i + W <= raw.length; i += H) { let e = 0; for (let k = i; k < i + W; k++) e += raw[k] ** 2; level.push(Math.sqrt(e / W)); }
+  const order = [...level].sort((x, y) => x - y), at = (p) => order[Math.floor((order.length - 1) * p)]; if (20 * Math.log10(at(0.95) / Math.max(at(0.2), 1e-9)) >= 30) return null;
+  const floor = order.at(-1) * 10 ** (-35 / 20), burst = b.startTransient, from = burst && !voiceLike(raw, ...burst) ? burst[1] : 0, voiced = []; // 50 ms windows, 10 ms apart, with a voice in them
+  for (let i = Math.ceil(from / H); i * H < b.cutStart; i++) if (level[i] >= floor && voiceLike(raw, i * H, i * H + 2400)) voiced.push(i);
+  if (voiced.length < 2) return null; // 60 ms of voice; every first word that was lost had it, and about ten good takes too, which gain a moment of room sound
+  const first = voiced[0]; let i = first; while (i > 0 && (i - 1) * H >= from && first - i < 25 && level[i - 1] >= floor) i--; // back over the consonant, 250 ms at most
+  const detectedStart = Math.max(from, i * H), cutStart = Math.max(from, detectedStart - 0.08 * RATE); return cutStart < b.cutStart - 0.02 * RATE ? { ...b, detectedStart, cutStart } : null;
+}
+
 /** Opens the processor. repair: false exports without the whole-take repair (a listening comparison, never the kit). */
 export async function openProcessor(platform, { repair: wantRepair = true } = {}) {
   const root = processorFiles(platform), c = await import(pathToFileURL(path.join(root, 'shared/dist/audioConditioning.js')).href);
@@ -56,6 +73,11 @@ export async function openProcessor(platform, { repair: wantRepair = true } = {}
   const repaired = async (id, bytes) => { const { wav, raw } = decode(id, bytes); let samples = raw, report = null;
     if (repair) { const fixed = path.join(tmp, `${id}.repaired.wav`), r = await repair.repair(wav, fixed), got = c.decodePcm16Wav(new Uint8Array(fs.readFileSync(fixed))).samples; if (got.length === raw.length) { samples = got; report = r; } }
     return { raw, samples, report }; };
+  /** The platform's delivery, with the start mended when it would lose a first word. (conditionSyllableCut is its one way in with bounds of our own.) */
+  const deliver = (samples, P, boundsFrom, raw) => {
+    const r = c.conditionForDelivery(samples, RATE, P, boundsFrom), kept = keepFirstWord(raw, r.bounds); if (!kept) return r;
+    return c.conditionSyllableCut(samples, RATE, { interval: [kept.cutStart, kept.cutEnd], limits: [0, samples.length], bounds: kept, soundLeftOutMs: 0, flags: [...(kept.startTransient ? ['start_transient_set_aside'] : []), ...(kept.endTransient ? ['end_transient_set_aside'] : []), 'quiet_first_word_kept'] }, P);
+  };
   const save = (id, samples) => { const out = path.join(tmp, `${id}.out.wav`); fs.writeFileSync(out, Buffer.from(c.encodePcm16Wav(samples, RATE))); return out; };
   const moved = (a, b) => Math.max(Math.abs(a.cutStart - b.cutStart), Math.abs(a.cutEnd - b.cutEnd)) / RATE * 1000 > CUT_MOVED_FLAG_MS;
   const repairFlags = (report, far) => (!report ? [] : [...(report.applied === null ? ['repair_rejected'] : report.applied !== repair.chain[0] ? ['repair_reduced'] : []), ...(far ? ['repair_moved_cut'] : [])]);
@@ -63,7 +85,7 @@ export async function openProcessor(platform, { repair: wantRepair = true } = {}
     repairing: !!repair,
     /** One natural take of a word. -> { wav, durationS, flags, repair } */
     async take(id, bytes) {
-      const P = c.CONDITIONING_PROFILES.word, { raw, samples, report } = await repaired(id, bytes), r = c.conditionForDelivery(samples, RATE, P, raw);
+      const P = c.CONDITIONING_PROFILES.word, { raw, samples, report } = await repaired(id, bytes), r = deliver(samples, P, raw, raw);
       const cap = c.checkCapture(raw, RATE, P, { singleUtterance: true, maxDurationS: 8 }), far = report && moved(c.findSpeechBounds(samples, RATE, P), r.bounds);
       return { wav: save(id, r.samples), durationS: r.samples.length / RATE, flags: [...new Set([...r.flags, ...repairFlags(report, far), ...cap.issues])], repair: report?.applied ?? null };
     },
@@ -89,7 +111,7 @@ export async function openProcessor(platform, { repair: wantRepair = true } = {}
         boundsFrom = Float32Array.from(raw); const [a, z] = b0.startTransient; for (let k = a; k < b0.detectedStart; k++) boundsFrom[k] = raw[b0.detectedStart + (k - a)];
         if (c.findSpeechBounds(boundsFrom, RATE, P).cutStart > a) { boundsFrom = raw; extra.push('soft_first_sound_may_be_cut'); } else extra.push('soft_first_sound_kept');
       }
-      const r = c.conditionForDelivery(samples, RATE, P, boundsFrom), cap = c.checkCapture(raw, RATE, P, { maxDurationS: 20 });
+      const r = deliver(samples, P, boundsFrom, raw), cap = c.checkCapture(raw, RATE, P, { maxDurationS: 20 });
       return { wav: save(id, r.samples), durationS: r.samples.length / RATE, flags: [...new Set([...r.flags, ...cap.issues, ...extra])], repair: report?.applied ?? null, lufs: r.loudnessAfter?.lufs ?? null, longestPauseS: cap.longestPauseS };
     },
     close() { repair?.close(); fs.rmSync(tmp, { recursive: true, force: true }); },
