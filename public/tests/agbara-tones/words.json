@@ -1,0 +1,87 @@
+{
+ "about": "Copied by script from the Wiktionary extract kaikki-yoruba/data/dictionary-Yoruba.jsonl (forms tagged canonical, glosses, etymology, example). Not typed by hand. names: what the extract calls the three tones.",
+ "words": [
+  {
+   "key": "fence",
+   "display": "agbàrà",
+   "tune": "MLL",
+   "syllables": [
+    "a",
+    "gbà",
+    "rà"
+   ],
+   "glosses": [
+    "wooden fence"
+   ],
+   "etymology": null
+  },
+  {
+   "key": "rod",
+   "display": "agbàrá",
+   "tune": "MLH",
+   "syllables": [
+    "a",
+    "gbà",
+    "rá"
+   ],
+   "glosses": [
+    "lightning rod, something that deflects lightning"
+   ],
+   "etymology": "a- (“agent prefix”) + gba (“to knock away”) + àrá (“thunder”)"
+  },
+  {
+   "key": "strong",
+   "display": "agbára",
+   "tune": "MHM",
+   "syllables": [
+    "a",
+    "gbá",
+    "ra"
+   ],
+   "glosses": [
+    "physical strength",
+    "capacity",
+    "energy, voltage",
+    "authority, power"
+   ],
+   "etymology": "a- (“agent prefix”) + gbé (“to carry”) + ara (“body”), literally “that which powers the body”"
+  },
+  {
+   "key": "outbid",
+   "display": "àgbàrà",
+   "tune": "LLL",
+   "syllables": [
+    "à",
+    "gbà",
+    "rà"
+   ],
+   "glosses": [
+    "outbidding, getting outbid, outbidder"
+   ],
+   "etymology": "à- (“nominalizing prefix”) + gbàrà (“to outbid”)"
+  },
+  {
+   "key": "flood",
+   "display": "àgbàrá",
+   "tune": "LLH",
+   "syllables": [
+    "à",
+    "gbà",
+    "rá"
+   ],
+   "glosses": [
+    "flood, torrent, erosion"
+   ],
+   "etymology": null,
+   "example": {
+    "text": "Àgbàrá kò fo kòtò, ire ilé ayé kò níí fò wá",
+    "translation": "The torrent did not jump over the gutter, and as such, may the goodness of the world not jump over us"
+   }
+  }
+ ],
+ "names": {
+  "H": "mí",
+  "M": "re",
+  "L": "dò"
+ }
+}

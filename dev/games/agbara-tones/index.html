@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sing Up a Storm</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+<main id="place">
+  <canvas id="c" role="img" aria-label="A family yard with a house, a yellow bus and three goats. Whatever word you sing happens here."></canvas>
+  <div id="banner" aria-live="polite"></div>
+  <button id="day" hidden></button><button id="again" hidden>Hear it again</button>
+  <button id="book" hidden aria-label="Your album"><svg viewBox="0 0 34 28" aria-hidden="true"><rect x="2" y="2" width="30" height="24" rx="3" fill="#fffaf0"/><rect x="6" y="6" width="22" height="13" fill="#8fc0d6"/><path d="M6 19l7-7 5 5 4-3 6 5z" fill="#23523a"/></svg><b></b></button>
+  <figure id="photo" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
+</main>
+<section id="panel">
+  <div id="say" aria-live="polite"><p></p><i id="time" hidden><b></b></i></div>
+  <div id="cards"></div>
+  <div id="stave" role="group" aria-label="Three notes on three lines: high, middle and low">
+    <div class="names" aria-hidden="true"></div>
+    <div class="field"><i class="l h"></i><i class="l m"></i><i class="l o"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="ghostline"/><polyline id="tuneline"/></svg></div>
+  </div>
+  <div id="foot"><button id="sing"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3 4h28L22 20l9 16H3l9-16z" fill="#dba02c"/><path d="M3 4h28v5H3zM3 31h28v5H3z" fill="#ece4d0"/><path d="M7 9l7 11-7 11M17 9v22M27 9l-7 11 7 11" fill="none"/><path d="M3 4h28L22 20l9 16H3l9-16z" fill="none"/></svg><span>Sing it</span></button><p id="keys" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> pick a note &nbsp; <kbd>↑</kbd> <kbd>↓</kbd> move it &nbsp; <kbd>Space</kbd> sing</p></div>
+</section>
+<div id="album" role="dialog" aria-label="Album" hidden></div>
+<div id="card"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

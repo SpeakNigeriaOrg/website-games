@@ -155,7 +155,12 @@ async function tickle(part, x, y, big) {
 
 const wordOf = (part) => words[part];
 
-async function ask() { await audio.play(wordOf(turn.part).audio); }
+/** On a word trail (?bundle=) his words are written as well: what he asks for, with its English the first time, and the name of whatever was touched instead. */
+const told = path.bundle ? (document.body.classList.add('writes'), document.body.appendChild(el('div', 'giant-says'))) : null, introduced = new Set(); let english = null; if (told) path.trail().then((t) => { english = t; });
+const short = (w) => english?.en(w.id) || w.gloss.split(/[;(]/)[0].trim();
+function write(part, touched = false) { if (!told) return; const w = wordOf(part); if (!w) return void (told.textContent = ''); const first = !introduced.has(part); introduced.add(part); told.innerHTML = `${touched ? '<i>that is</i>' : ''}<b lang="yo">${w.display}</b>${touched || first ? `<i>${short(w)}</i>` : ''}`; told.classList.toggle('touched', touched); }
+
+async function ask() { write(turn.part); await audio.play(wordOf(turn.part).audio); }
 
 async function onGiantTap(e) {
   if (shell.locked || !turn || turn.busy) return;
@@ -179,9 +184,9 @@ async function onGiantTap(e) {
   if (!speed && !turn.missed && !turn.teaching) queue.miss();
   turn.missed = true;
   const t = tickle(h.part, h.x, h.y, false);
-  if (wordOf(h.part)) { await sleep(200); await audio.play(wordOf(h.part).audio); }
+  if (wordOf(h.part)) { write(h.part, true); await sleep(200); await audio.play(wordOf(h.part).audio); }
   await t;
-  await sleep(350);
+  await sleep(told ? 1300 : 350); // on a trail there is something to read
   turn.busy = false;
   await shell.prompt(ask, { answerable: !turn.teaching });
 }

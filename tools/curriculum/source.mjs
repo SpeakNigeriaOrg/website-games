@@ -154,6 +154,17 @@ export const PACKS = [
   { id: 'where-is-it', kind: 'session1', strand: 'sentences', en: 'Where is it?', canDo: 'say where somebody is and where they are going', opens: [{ min: 2, of: ['ile_home', 'oja_market', 'ile-iwe_school', 'igbo_forest'] }], items: ['frame:wa_ni', 'frame:lo_si', 'S1-115', 'yara_room', 'ibi_place'] },
   { id: 'not', kind: 'session1', strand: 'sentences', en: 'It is not happening', canDo: 'tell "is" from "is not"', opens: [{ min: 2, of: ['sun_to_sleep', 'jeun_eat', 'sare_run', 'sunkun_weep'] }], items: ['frame:ko_verb', 'sun_to_sleep', 'jeun_eat', 'sare_run', 'sunkun_weep'] },
 ];
+// Words the owner asked for that nobody has recorded yet. They are not in a pack's items, so no learner is offered them; when a line below is in the
+// kit, move its kit id into the pack's items, after its parts. made: its parts, as dictionary ids, each to be met first (check.mjs holds
+// dev/games/path/curriculum.json to that order). say: what the parts say together, told only after the learner has guessed.
+export const COMING = [
+  { line: 'S5-108', packs: ['feeling'], made: ['i-_abstract_or_instrument', 'mo_know', 'ni_at', 'ara_body'], say: 'knowing in the body' },
+  { line: 'S5-109', packs: ['feeling'], made: ['i-_abstract_or_instrument', 'pa_kill', 'ni_at', 'ara_body'], say: 'damage on the body' },
+  // first at the end of the kitchen, where fire and eating are; again with the feelings, beside the plain way to say it (S5-111)
+  { line: 'S5-110', packs: ['kitchen', 'feeling'], made: ['gba_to_take', 'ina_fire', 'je_eat'], say: 'to grab fire and eat it' },
+  { line: 'S5-112', packs: ['my-face'], made: ['omo_child', 'ni_at', 'eti_ear'], say: 'the child in the ear' },
+  { line: 'S5-111', packs: ['feeling'], made: ['inu_inside', 'n_is'], say: 'my inside is angry' },
+];
 // Which pack each answer page opens (3.7), by the page's slug.
 export const VISITS = { animals: 'yard-animals', kids: 'yard-animals', 'body-parts': 'my-face', family: 'family', 'first-words': 'family', food: 'mealtime', please: 'kind-words', sorry: 'kind-words', 'thank-you': 'kind-words', 'things-parents-say': 'grandma-says', months: 'morning' };
 // Ready, let in by the votes, and in no pack on purpose: the reason, for check.mjs.

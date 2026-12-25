@@ -17,7 +17,7 @@ const apart = (a, b) => B.apart.some((g) => g.includes(a) && g.includes(b)), eng
 
 /** Missed on the way first, then the longest unmet or least sure; a word never answered counts as unsure. */
 function plan() {
-  const p = progress.of(B.id), m = memory.read(), now = Date.now(), owed = (id) => (p.missed[id] ?? 0) + (m[id]?.missed ? 1 : 0), sure = (id) => (m[id]?.n ? recall(m[id], now) : 0), ids = shuffle(B.words.filter((id) => content.byId[id])).sort((a, b) => owed(b) - owed(a) || sure(a) - sure(b));
+  const p = progress.of(B.id), m = memory.read(), now = Date.now(), owed = (id) => (p.missed[id] ?? 0) + (m[id]?.missed ? 1 : 0), sure = (id) => (m[id]?.n ? recall(m[id], now) : 0), ids = shuffle(B.words.filter((id) => content.byId[id])).sort((a, b) => owed(b) - owed(a) || !!B.core?.includes(b) - !!B.core?.includes(a) || sure(a) - sure(b));
   const n = Math.max(WORDS, Math.min(WORDS + 2, ids.filter(owed).length)), first = ids.slice(0, n), lines = shuffle(B.sentences.filter((s) => sentence(s.ex))).sort((a, b) => owed(b.word) - owed(a.word) || first.includes(a.word) - first.includes(b.word));
   const w = first.map((id) => ({ id, word: id })), s = lines.slice(0, LINES).map((x) => ({ id: x.ex, ex: x.ex, word: x.word })), out = [];
   // two words, then a sentence, and never a sentence straight after its own word
@@ -54,6 +54,6 @@ async function play() {
   const mine = ++round, items = (G.items = plan()); G.finished = false; queue = new Queue(items); strip = progressStrip(shell, items.length); preloadSentences(items.filter((i) => i.ex).map((i) => i.ex));
   while (!queue.finished && mine === round) { const item = queue.next(); if (!item) break; await ask(item); }
   G.finished = true; G.turn = null; askEl.textContent = ''; lineEl.className = 'gone'; picks.replaceChildren(); shell.unlock(); shell.clearIdle();
-  finale(`<div class="fin">${B.words.slice(0, 8).map((id) => `<img src="${content.byId[id]?.image}" alt="">`).join('')}</div><p class="fin-say">You can follow all of this in Yorùbá now: a girl who is hungry, what she wants, and that she has eaten. Come back in a few days and see how much has stayed.</p>`, () => play(), { best: false });
+  finale(`<div class="fin">${B.words.slice(0, 8).map((id) => `<img src="${content.byId[id]?.image}" alt="">`).join('')}</div><p class="fin-say">${B.mixed}</p>`, () => play(), { best: false });
 }
 async function start() { content = await loadContent(); await loadSentences(content); play(); }

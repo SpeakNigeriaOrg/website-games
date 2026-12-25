@@ -36,3 +36,7 @@ body.speedy .giant { --amp: calc(1.5 + var(--wobble, 0) * 2); }
 .finale-pic img { height: min(40vh, 260px); display: block; transform: rotate(-8deg); }
 /* Keyboard targets: invisible boxes over the parts, outlined only while the keyboard highlight is on one. */
 .key-zone { position: absolute; }
+
+/* on a word trail: his words, written */
+.giant-says { position: fixed; z-index: 30; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; display: flex; align-items: baseline; gap: 10px; background: #fff; border-radius: 18px; padding: 6px 20px; box-shadow: 0 5px 0 rgba(0, 0, 0, .18); pointer-events: none; font-size: 18px; white-space: nowrap; } .giant-says:empty { display: none; } .giant-says b { font-size: 30px; line-height: 1.35; } .giant-says i { font-style: normal; color: #54483c; } .giant-says.touched { background: #f7ead2; }
+.writes .ear { display: none; } /* an ear beside his words would answer for one of them */

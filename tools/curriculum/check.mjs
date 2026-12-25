@@ -6,6 +6,7 @@ import { may, roleOf } from '../../dev/games/engine/roles.js';
 import { loadFits, loadLadders, why, clash } from '../../dev/games/engine/fits.js';
 import { plan, after, finish, unmet, isOpen, layOut } from '../../dev/games/engine/learner.js';
 import { reach, wordOrder, TOTAL } from './reach.mjs';
+import { COMING } from './source.mjs';
 import { PACKS, VISITS, FIRST, UNPLACED } from '../../dev/games/curriculum/packs.js';
 const ROOT = new URL('../../', import.meta.url), read = (f) => JSON.parse(fs.readFileSync(new URL(f, ROOT), 'utf8'));
 const content = read('dev/games/content/content.json'), file = read('dev/games/curriculum/nodes.json'), lines = new Set(read('plan/recording_script.json').lines.map((l) => l.line)), row = Object.fromEntries(read('dev/games/content/parts.json').words.map((w) => [w.id, w]));
@@ -23,6 +24,12 @@ none(PACKS.flatMap((p) => [...p.items.filter((id) => bad(id) || !nodes[id]), ...
 none([...Object.values(VISITS), ...FIRST].filter((id) => !PACKS.some((p) => p.id === id && !['waiting', 'hidden'].includes(p.state))), 'a page or a new child is sent to a pack that cannot open');
 none(all.filter((n) => !n.why.length).map((n) => n.id), 'a node nothing speaks for');
 none(all.flatMap((n) => Object.keys(n)).filter((k) => ['display', 'gloss'].includes(k)), 'a spelling or a gloss was copied from the kit');
+
+// ---- words waiting to be recorded (source.mjs, COMING): never offered, and never written before their parts
+{ const text = Object.fromEntries(read('plan/recording_script.json').lines.map((l) => [l.line, l.text.replace(/\.$/, '')])), course = read('dev/games/path/curriculum.json').flatMap((u) => u.items), at = (f) => course.findIndex(f);
+  none(COMING.filter((c) => !lines.has(c.line) || c.packs.some((p) => !PACKS.some((x) => x.id === p))).map((c) => c.line), 'a word to come has no line in the recording script, or no pack');
+  none(COMING.filter((c) => PACKS.some((p) => p.items.includes(c.line))).map((c) => c.line), 'a word nobody has recorded is in a pack');
+  none(COMING.flatMap((c) => { const here = at((i) => i.yo === text[c.line]); return here < 0 ? [`${c.line} (not in the course)`] : c.made.filter((id) => { const k = at((i) => i.wordIds.includes(id)); return k < 0 || k > here; }).map((id) => `${c.line} > ${id}`); }), 'a word to come is written before one of its parts'); }
 
 // ---- edges (3.3)
 const packsOf = (id) => PACKS.filter((p) => p.items.includes(id));

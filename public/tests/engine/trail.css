@@ -16,7 +16,8 @@ header a.trail-own { width: auto; min-width: 92px; min-height: 56px; padding: 0 
 @keyframes trailgot { 40% { scale: 1.35; } }
 .trail-bar { position: fixed; z-index: 60; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: max-content; max-width: 94vw; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; background: #fff; color: #2b2118; border-radius: 22px; padding: 12px 16px; box-shadow: 0 6px 0 rgba(0, 0, 0, .14), 0 6px 26px rgba(0, 0, 0, .3); font-family: Andika, system-ui, sans-serif; animation: trailup .35s ease-out; }
 .trail-bar.high { bottom: auto; top: calc(8px + env(safe-area-inset-top, 0px)); left: auto; right: calc(8px + env(safe-area-inset-right, 0px)); translate: none; max-width: calc(100vw - 84px); animation: none; }
-.on-trail .home-btn::after { content: 'Trail'; position: absolute; left: 50%; top: calc(100% - 6px); translate: -50% 0; background: #fff; border-radius: 999px; padding: 1px 9px; font: 700 14px/1.4 Andika, system-ui, sans-serif; color: #2b2118; box-shadow: 0 2px 0 rgba(0, 0, 0, .16); }
+.on-trail .home-btn::after { content: 'Trail'; position: absolute; left: 50%; top: calc(100% - 20px); translate: -50% 0; background: #fff; border-radius: 999px; padding: 1px 9px; font: 700 14px/1.4 Andika, system-ui, sans-serif; color: #2b2118; box-shadow: 0 2px 0 rgba(0, 0, 0, .16); }
+.on-trail .home-btn svg { translate: 0 -7px; }
 .trail-bar p { margin: 0; font-size: 18px; flex: 1 0 100%; text-align: center; }
 .trail-go { background: #b93d17; color: #fff; }
 .trail-stay { background: #f7ead2; color: #2b2118; }
@@ -29,6 +30,7 @@ header a.trail-own { width: auto; min-width: 92px; min-height: 56px; padding: 0 
   .trail-bar p { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .trail-bar, .trail-find img.got { animation: none; } }
-.trail-learned { text-align: center; font: 400 18px/1.45 Andika, system-ui, sans-serif; color: #2b2118; margin: 6px auto 14px; max-width: 19em; text-wrap: balance; } .trail-learned .word { font-weight: 700; color: #a33a2a; }
+.trail-learned { text-align: center; font: 400 18px/1.45 Andika, system-ui, sans-serif; color: #2b2118; margin: 6px auto 14px; max-width: 19em; text-wrap: balance; } .trail-learned .word { all: unset; font-weight: 700; color: #a33a2a; }
 .trail-top.over .trail-find { display: none; } .trail-top .trail-go { margin: 0 0 0 auto; min-height: 54px; padding: 4px 24px; border-radius: 14px; align-self: center; animation: trailgot .5s ease-out; }
 .on-trail .turns button.there { background: #ece4d0; animation: none; } /* nothing a trail asks for is out of sight */
+.trail-name { position: fixed; z-index: 45; left: 50%; top: 44%; translate: -50% 0; background: #fff; color: #54483c; border-radius: 16px; padding: 5px 18px; font: 400 18px/1.4 Andika, system-ui, sans-serif; box-shadow: 0 5px 0 rgba(0, 0, 0, .18); pointer-events: none; white-space: nowrap; } .trail-name b { font-size: 26px; color: #2b2118; }

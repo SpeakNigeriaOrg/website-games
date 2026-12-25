@@ -151,11 +151,14 @@
 // there still shows, on the first shelf ("Just added"). The section names here are only for whoever edits this list.
 const GAMES = [
   { section: 'Games to play for fun, December 2026', items: [
+    { href: 'lift/', img: 'lift/thumb.jpg', name: 'Lift!', tag: 'words built from words · one verb', text: 'Lift a girl, and she sets off. Lift her higher, and she is proud. Take her foot, her heart or a dish, and watch gbé, “carry, lift”, turn into a new word each time, until she is strong enough for an elephant. The new words have no voice yet.' },
+    { href: 'wordweb/', img: 'wordweb/thumb.jpg', name: 'The Word Web', tag: 'words built from words · nothing to get wrong', text: 'Pull agbára, “strength”, apart and follow its pieces along the threads, to a hug, a waiter, a newspaper and the power of a horse. Most of the big words have no voice yet, and the small ones do.' },
     { href: 'rush/', img: 'rush/thumb.jpg', name: 'Lunch Rush', tag: 'whole sentences · food · against the clock', text: 'Somebody comes to the counter and says Mo fẹ́ jẹ iṣu: “I want to eat yam.” Hand it over before the lid lifts off the picture, and they pay double.' },
     { href: 'tonerun/', img: 'tonerun/thumb.jpg', name: 'Run the Tune', tag: 'tone · running', text: 'Hear a word and run its tune: the wall top when the voice is high, the pavement in the middle, the road when it is low. A high mú is “take”; a middle mu is “drink”.' },
     { href: 'sandbox/', img: 'sandbox/thumb.jpg', name: 'The Yard', tag: 'words built from words · nothing to lose', text: 'Bring in the word for fire and there is a fire. Then join two: pa is “kill”, iná is “fire”, and paná puts the fire out. A few words have no voice yet.' },
     { href: 'stack/', img: 'stack/thumb.jpg', name: 'Stack the Cloth', tag: 'syllables · tone · falling pieces', text: 'A voice says a word and its pieces come down as folded cloth. Lay them side by side before the pile reaches the top. Some pieces are whole words: ilé, “house”, beside ìdáná, “cooking”, makes a kitchen.' },
     { href: 'dundun/', img: 'dundun/thumb.jpg', name: 'Talking Drum', tag: 'tone · rhythm', text: 'A drum can say a word with only its tune. Hear kẹ̀kẹ́, “bicycle”, and play it: low, then high. People come out to dance as you go, and then the drum speaks and you say which word it was.' },
+    { href: 'agbara-tones/', img: 'agbara-tones/thumb.jpg', name: 'Sing Up a Storm', tag: 'tone · one spelling, five words', text: 'Three notes, and you choose how high each one sits. Sing them one way and it is agbára, “strength”. Move a note and the same letters are àgbàrá, “a flood”, and the goats need their swimming rings.' },
     { href: 'climb/', img: 'climb/thumb.jpg', name: 'Up, Goat!', tag: 'syllables · tone · jumping', text: 'A voice says ajá, “dog”, and your goat jumps up it: a, then já, with the water rising behind. Higher up there may be a jà next to the já, and your ear has to tell them apart.' },
   ] },
   { section: 'Prototypes for the plan (unreviewed; several wait for recordings)', items: [
@@ -214,6 +217,7 @@ const GAMES = [
     { href: 'learn/', img: 'art/proto_learn.png', name: 'Answer pages', tag: 'how do you say · search', text: 'Thank you, please, sorry, and seven topics: a real voice first, then the tune drawn and a small game.' },
   ] },
   { section: 'New, December 2026', items: [
+    { href: 'bundle/?b=strength', img: 'bundle/thumb_strength.jpg', name: 'The Girl Who Lifted an Elephant', tag: 'word trail · strength, and lifting things', text: 'Meet a strong leopard, tickle a giant, lift a girl off the ground to see what happens, and help her find her strength. The word for it, agbára, is waiting for a recording, and so are most of the words made from it.' },
     { href: 'bundle/?b=eat', img: 'bundle/thumb.jpg', name: 'Hunger Is Killing Me', tag: 'word trail · food, eating and hunger', text: 'That is how Yorùbá says “I am hungry”. Meet a girl with an empty plate, find out what food is made of, go fishing, and cook with Father.' },
     { href: 'home/', img: 'art/game_home.png', name: 'Help at Home', tag: 'sentences · 3D', text: 'Grandma and Grandpa ask in whole sentences. Listen, then do it: fetch, cover, tidy, give.' },
     { href: 'okada/', img: 'art/game_okada.png', name: 'Okada Dash', tag: 'sentences · speed · 3D', text: 'Catch the word in what your passenger says, dodge the traffic, and pull in at the right shop.' },
@@ -263,11 +267,11 @@ const KINDS = { Explore: 'no wrong answers', Watch: 'sit back', 'Be shown': 'ste
 const TRY = 'Trying out', WAIT = 'Waiting for recordings', PART = 'Some words not recorded yet';
 // Every thing on its shelf: href: [kinds, then its state; no state means settled]. Kinds come from playing it and from its code.
 const SHELVES = [
-  { name: 'Follow a word trail', text: 'One scene, a handful of words, and everything they lead to', items: { 'bundle/?b=eat': ['Watch, Explore, Build, Play', TRY] } },
+  { name: 'Follow a word trail', text: 'One scene, a handful of words, and everything they lead to', items: { 'bundle/?b=eat': ['Watch, Explore, Build, Play', TRY], 'bundle/?b=strength': ['Watch, Explore, Build, Play', WAIT] } },
   { name: 'Hear the sounds and tones', text: 'Syllables, spelling, and the high, middle and low voice', items: {
     'tonelesson/': ['Be shown, Practise', TRY], 'soundslesson/': ['Be shown, Practise', TRY], 'verbtone/': ['Be shown', TRY], 'train/': ['Game'], 'river/': ['Game'], 'drum/': ['Game'],
     'stretchy/': ['Explore'], 'rally/': ['Game'], 'gangan/': ['Game', TRY], 'flyer/': ['Game', TRY], 'cook/': ['Game', TRY],
-    'dundun/': ['Game', TRY], 'tonerun/': ['Game', TRY], 'climb/': ['Game', TRY], 'stack/': ['Game', TRY] } },
+    'dundun/': ['Game', TRY], 'tonerun/': ['Game', TRY], 'climb/': ['Game', TRY], 'stack/': ['Game', TRY], 'agbara-tones/': ['Explore, Game', WAIT] } },
   { name: 'Learn words', text: 'Animals, food, the body, the house, and doing words', items: {
     'house/': ['Explore'], 'hungry/': ['Game'], 'giant/': ['Game'], 'yard/': ['Game'], 'fish/': ['Game'], 'parrot/': ['Game'], 'visit/': ['Game'], 'errand/': ['Game', TRY], 'sort/': ['Game'], 'helper/': ['Game'], 'where/': ['Game'],
     'window/': ['Game', TRY], 'baby/': ['Game', TRY], 'actor/': ['Explore', PART], 'colours/': ['Practise', WAIT], 'rush/': ['Game', TRY] } },
@@ -278,7 +282,7 @@ const SHELVES = [
     'theatre/': ['Game'], 'windows/': ['Game'], 'magic/': ['Explore', TRY], 'patterns/': ['Explore, Practise', TRY], 'space-change/': ['Explore', TRY], 'studio/': ['Explore, Practise', TRY], 'sentences/': ['Explore', TRY],
     'home/': ['Be shown, Practise', TRY], 'okada/': ['Game', TRY] } },
   { name: 'See how words are built', text: 'Big words made from small ones', items: {
-    'together/': ['Game'], 'blocks/': ['Be shown, Practise', TRY], 'space-words/': ['Explore', TRY], 'sandbox/': ['Explore', TRY] } },
+    'lift/': ['Explore, Game', WAIT], 'wordweb/': ['Explore', WAIT], 'together/': ['Game'], 'blocks/': ['Be shown, Practise', TRY], 'space-words/': ['Explore', TRY], 'sandbox/': ['Explore', TRY] } },
   { name: 'Greetings, manners and family', text: 'What to say, and what to call people', items: {
     'say/': ['Game'], 'family/': ['Game', TRY], 'greetings/': ['Explore', WAIT] } },
   { name: 'Stories and films', text: 'Things to watch and follow', items: {

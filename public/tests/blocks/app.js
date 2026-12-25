@@ -274,7 +274,7 @@ function planRound() {
 async function round() {
   finished = false; streak = 0; const { D, list } = planRound(); turns = list; strip = progressStrip(shell, list.length, '🧱'); famEl.hidden = !!trail; // the lists of families hold words a trail has not come to
   for (const t of list) { if (t.type === 'meet') await meetPiece(t.p); else if (t.type === 'explore') await explore(t.w); else if (t.type === 'build') await build(t.w, t.extra); else await decode(t.w, t.foils, t.taught); }
-  if (trail) { finished = true; turn = { type: 'end', state: 'end' }; finale(D ? `<div class="fin">${D.img ? `<img src="${D.img}" alt="">` : ''}<div class="word fin-word">${wordEl.innerHTML}</div></div>` : `<img class="fin-pic" src="${trail.picture('ate')}" alt="">`, () => round(), { best: false }); return; }
+  if (trail) { finished = true; turn = { type: 'end', state: 'end' }; finale(D ? `<div class="fin">${D.img ? `<img src="${D.img}" alt="">` : ''}<div class="word fin-word">${wordEl.innerHTML}</div></div>` : `<img class="fin-pic" src="${trail.picture(trail.step.builds?.at(-1)?.pic ?? 'ate')}" alt="">`, () => round(), { best: false }); return; }
   // the end: the family of the busiest piece of the last word, with the new word in it
   const star = [...D.parts].sort((a, b) => famPlay(b.id) - famPlay(a.id) || famSize(b.id) - famSize(a.id))[0]; turn = { type: 'family', id: star.id, state: 'family' };
   await family(star.id, { child: true }); finished = true; turn = { type: 'end', state: 'end' };

@@ -1,0 +1,2654 @@
+{
+ "made": "node tools/curriculum/strength_words.mjs",
+ "words": {
+  "agbara": {
+   "text": "agbára",
+   "en": "strength, power",
+   "parts": [
+    "a",
+    "gbe",
+    "ara"
+   ],
+   "lit": "what carries the body",
+   "source": {
+    "wiktionary": "en-agbara-yo-noun-Legi43cl",
+    "says": "physical strength",
+    "made": "a- (“agent prefix”) + gbé (“to carry”) + ara (“body”), literally “that which powers the body”"
+   },
+   "will": "agbara_strength",
+   "how": "said"
+  },
+  "a": {
+   "text": "a-",
+   "en": "the one that",
+   "parts": [],
+   "kit": "a-_agent_prefix",
+   "bound": true,
+   "source": {
+    "dictionary": "a-_agent_prefix",
+    "says": "agent prefix"
+   }
+  },
+  "gbe": {
+   "text": "gbé",
+   "en": "carry, lift",
+   "parts": [],
+   "kit": "gbe_put",
+   "source": {
+    "dictionary": "gbe_put",
+    "says": "to carry; to lift; to put"
+   }
+  },
+  "ara": {
+   "text": "ara",
+   "en": "body",
+   "parts": [],
+   "kit": "ara_body",
+   "source": {
+    "dictionary": "ara_body",
+    "says": "body"
+   }
+  },
+  "oni": {
+   "text": "oní-",
+   "en": "the one who has",
+   "parts": [],
+   "kit": "oni-_owner",
+   "bound": true,
+   "source": {
+    "dictionary": "oni-_owner",
+    "says": "owner of"
+   }
+  },
+  "i": {
+   "text": "ì-",
+   "en": "the act of",
+   "parts": [],
+   "kit": "i-_abstract_or_instrument",
+   "bound": true,
+   "source": {
+    "dictionary": "i-_abstract_or_instrument",
+    "says": "abstract or instrument nominalizing prefix"
+   }
+  },
+  "ni": {
+   "text": "ní",
+   "en": "in, on",
+   "parts": [],
+   "kit": "ni_at",
+   "source": {
+    "dictionary": "ni_at",
+    "says": "at, in (used when no movement is implied)"
+   }
+  },
+  "ni_have": {
+   "text": "ní",
+   "en": "have",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-ni-yo-verb-11K4IPdV",
+    "says": "to have"
+   },
+   "will": "ni_to_have"
+  },
+  "gbera": {
+   "text": "gbéra",
+   "en": "set off, take off",
+   "parts": [
+    "gbe",
+    "ara"
+   ],
+   "lit": "lift the body",
+   "source": {
+    "wiktionary": "en-gbera-yo-verb-6cmZBR1k",
+    "says": "to take off; to depart; to leave",
+    "made": "From gbé (“to lift”) + ara (“body”)."
+   },
+   "will": "gbera_to_take_off",
+   "how": "said"
+  },
+  "ga": {
+   "text": "ga",
+   "en": "high",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-ga-yo-verb-lfyLYT4c",
+    "says": "to be tall"
+   },
+   "will": "ga_to_be_tall"
+  },
+  "gbera_ga": {
+   "text": "gbéra ga",
+   "en": "be proud, too proud",
+   "parts": [
+    "gbe",
+    "ara",
+    "ga"
+   ],
+   "lit": "carry yourself high",
+   "source": {
+    "wiktionary": "en-gbera_ga-yo-verb-UviW8JOn",
+    "says": "to be haughty; to be proud; to be arrogant",
+    "made": "From gbé (“to carry”) + ara (“body”) + ga (“to be high”), literally “to carry oneself high”."
+   },
+   "will": "gbera_ga_to_be_proud",
+   "how": "said"
+  },
+  "igberaga": {
+   "text": "ìgbéraga",
+   "en": "pride",
+   "parts": [
+    "i",
+    "gbe",
+    "ara",
+    "ga"
+   ],
+   "lit": "carrying the body high",
+   "source": {
+    "wiktionary": "en-igberaga-yo-noun-OYZdRCcI",
+    "says": "pride, arrogance",
+    "made": "ì- (“nominalizing prefix”) + gbé (“to carry”) + ara (“body”) + ga (“high”)"
+   },
+   "will": "igberaga_pride",
+   "how": "said"
+  },
+  "ese": {
+   "text": "ẹsẹ̀",
+   "en": "foot",
+   "parts": [],
+   "kit": "ese_leg",
+   "source": {
+    "dictionary": "ese_leg",
+    "says": "foot, leg"
+   }
+  },
+  "okan": {
+   "text": "ọkàn",
+   "en": "heart",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-ọkan-yo-noun-OowwC5zp",
+    "says": "physical heart",
+    "made": "Likely a Proto-Yoruba innovation that displaced ẹ̀dọ̀ (“chest, heart, emotion”), which served as the term for the organ for the seat of emotion (heart). In Northwest Yoruba and Standard Yoruba, this term semantically shifted to \"liver,\" while certain Yoruba dialects maintain the semantic meaning of ẹ̀dọ̀ \"emotion, feeling.\" However, almost all Yoruba dialects refer to the heart organ as \"ọkàn,\" suggesting that it was a Proto-Yoruba innovation, see Proto-Yoruba *ɔ-kã̀, with it likely not existing in Proto-Edekiri. Yoruba dialects like Southeast Yoruba not descended from Proto-Yoruba likely thus borrowed the word from nearby Proto-Yoruba speakers. Evidence of pre-Yoruba roots may be found in a possible cognate, Olukumi akan (“kidney”), suggesting the term may have been a general root for internal organs, in a similar fashion to the word fùkù."
+   },
+   "will": "okan_heart"
+  },
+  "awo": {
+   "text": "àwo",
+   "en": "dish",
+   "parts": [],
+   "kit": "awo_plate",
+   "source": {
+    "dictionary": "awo_plate",
+    "says": "dish, plate"
+   }
+  },
+  "le": {
+   "text": "lé",
+   "en": "on, upon",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-le-yo-prep-rAVAJ2Wx",
+    "says": "on, on top of, after"
+   },
+   "will": "le_upon"
+  },
+  "adun": {
+   "text": "adùn",
+   "en": "sweetness",
+   "parts": [
+    "a",
+    "dun_to_be_sweet"
+   ],
+   "source": {
+    "wiktionary": "en-adun-yo-noun-~b6MwB3e",
+    "says": "sweetness, pleasure",
+    "made": "From a- (“agent prefix”) + dùn (“to be sweet”)."
+   },
+   "will": "adun_sweetness",
+   "lit": "what is sweet",
+   "tell": "Carry it, and you are enjoying yourself.",
+   "how": "said"
+  },
+  "igbese": {
+   "text": "ìgbésẹ̀",
+   "en": "a step",
+   "parts": [
+    "i",
+    "gbe",
+    "ese"
+   ],
+   "lit": "the act of lifting your foot",
+   "source": {
+    "wiktionary": "en-igbesẹ-yo-noun-n-uia8Zy",
+    "says": "the act of taking steps",
+    "made": "From ì- (“nominalizing prefix”) + gbésẹ̀, ultimately from gbé (“to lift”) + ẹsẹ̀ (“foot”), literally “the act of lifting one's foot”."
+   },
+   "will": "igbese_step",
+   "how": "said"
+  },
+  "gbadun": {
+   "text": "gbádùn",
+   "en": "enjoy",
+   "parts": [
+    "gbe",
+    "adun"
+   ],
+   "lit": "carry sweetness",
+   "source": {
+    "wiktionary": "en-gbadun-yo-verb-6UtvX9tY",
+    "says": "to enjoy",
+    "made": "From gbé (“to carry”) + adùn (“sweetness”)."
+   },
+   "will": "gbadun_to_enjoy",
+   "how": "said"
+  },
+  "igbadun": {
+   "text": "ìgbádùn",
+   "en": "enjoyment",
+   "parts": [
+    "i",
+    "gbadun"
+   ],
+   "lit": "carrying sweetness",
+   "source": {
+    "wiktionary": "en-igbadun-yo-noun-3m-BLxlh",
+    "says": "enjoyment",
+    "made": "From ì- (“nominalizing prefix”) + gbádùn (“to enjoy”), ultimately from gbé (“to carry”) + adùn (“sweetness”), literally “To carry enjoyment”."
+   },
+   "will": "igbadun_enjoyment",
+   "how": "said"
+  },
+  "gbokan_le": {
+   "text": "gbọ́kàn lé",
+   "en": "trust, count on",
+   "parts": [
+    "gbe",
+    "okan",
+    "le"
+   ],
+   "lit": "carry the heart upon",
+   "source": {
+    "wiktionary": "en-gbọkan_le-yo-verb-ejfn-VMX",
+    "says": "to trust; to count on; to rely on",
+    "made": "From gbé (“to carry”) + ọkàn (“heart”) + lé (“upon”), literally “to carry the heart upon”."
+   },
+   "will": "gbokan_le_to_trust",
+   "how": "said"
+  },
+  "gbese_le": {
+   "text": "gbẹ́sẹ̀ lé",
+   "en": "ban",
+   "parts": [
+    "gbe",
+    "ese",
+    "le"
+   ],
+   "lit": "put the foot on",
+   "source": {
+    "wiktionary": "en-gbẹsẹ_le-yo-verb-pdZ4fhnb",
+    "says": "to ban",
+    "made": "From gbé (“to carry”) + ẹsẹ̀ (“leg; foot”) + lé (“upon”), literally “to put the foot on”."
+   },
+   "will": "gbese_le_to_ban",
+   "how": "said"
+  },
+  "agbawo": {
+   "text": "agbáwo",
+   "en": "waiter, waitress",
+   "parts": [
+    "a",
+    "gbe",
+    "awo"
+   ],
+   "lit": "dish carrier",
+   "source": {
+    "wiktionary": "en-agbawo-yo-noun-7qIK7b2~",
+    "says": "waiter; waitress",
+    "made": "From a- (“agent prefix”) + gbé (“to carry”) + àwo (“dish”), literally “dish carrier”."
+   },
+   "will": "agbawo_waiter",
+   "how": "said"
+  },
+  "ero": {
+   "text": "ẹ̀rọ",
+   "en": "machine",
+   "parts": [],
+   "kit": "ero_machine",
+   "source": {
+    "dictionary": "ero_machine",
+    "says": "machine, technology, device"
+   }
+  },
+  "eni": {
+   "text": "ẹni",
+   "en": "person",
+   "parts": [],
+   "kit": "eni_person",
+   "source": {
+    "dictionary": "eni_person",
+    "says": "person, one"
+   }
+  },
+  "re": {
+   "text": "rè",
+   "en": "go",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-ẹrọ_agbeniroke-yo-noun-WIY4LyGR",
+    "named": "in its breakdown",
+    "says": "to go"
+   }
+  },
+  "oke": {
+   "text": "òkè",
+   "en": "the top",
+   "parts": [],
+   "kit": "oke_mountain",
+   "source": {
+    "dictionary": "oke_mountain",
+    "says": "mountain, hill; top, topmost"
+   }
+  },
+  "elevator": {
+   "text": "ẹ̀rọ agbéniròkè",
+   "en": "lift, escalator",
+   "parts": [
+    "ero",
+    "a",
+    "gbe",
+    "eni",
+    "re",
+    "oke"
+   ],
+   "lit": "a machine that carries a person to the top",
+   "source": {
+    "wiktionary": "en-ẹrọ_agbeniroke-yo-noun-WIY4LyGR",
+    "says": "escalator, elevator",
+    "made": "From ẹ̀rọ (“machine”) + a- (“agent prefix”) + gbé (“to carry”) + ẹni (“person”) + rè (“to go”) + òkè (“top”), literally “Machine that carries a person to the top”."
+   },
+   "will": "ero_agbeniroke_elevator",
+   "how": "said"
+  },
+  "iwe": {
+   "text": "ìwé",
+   "en": "paper, book",
+   "parts": [],
+   "kit": "iwe_book",
+   "source": {
+    "dictionary": "iwe_book",
+    "says": "book"
+   }
+  },
+  "iroyin": {
+   "text": "ìròyìn",
+   "en": "news",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-iwe_agberoyinjade-yo-noun-8pxFEWcv",
+    "named": "in its breakdown",
+    "says": "news, storytelling, report"
+   },
+   "will": "iroyin_news"
+  },
+  "jade": {
+   "text": "jáde",
+   "en": "out",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-iwe_agberoyinjade-yo-noun-8pxFEWcv",
+    "named": "in its breakdown",
+    "says": "out"
+   },
+   "will": "jade_to_go_out"
+  },
+  "newspaper": {
+   "text": "ìwé agbéròyìnjáde",
+   "en": "newspaper",
+   "parts": [
+    "iwe",
+    "a",
+    "gbe",
+    "iroyin",
+    "jade"
+   ],
+   "lit": "paper that carries the news out",
+   "source": {
+    "wiktionary": "en-iwe_agberoyinjade-yo-noun-8pxFEWcv",
+    "says": "newspaper",
+    "made": "ìwé (“paper”) + a (“agent prefix”) + gbé (“to carry”) + ìròyìn (“news, storytelling, report”) + jáde (“out”)"
+   },
+   "will": "iwe_agberoyinjade_newspaper",
+   "how": "said"
+  },
+  "rock": {
+   "text": "òkúta",
+   "en": "rock",
+   "parts": [],
+   "kit": "okuta_stone",
+   "source": {
+    "dictionary": "okuta_stone",
+    "says": "rock, stone"
+   }
+  },
+  "leopard": {
+   "text": "ẹkùn",
+   "en": "leopard",
+   "parts": [],
+   "kit": "ekun_leopard",
+   "source": {
+    "dictionary": "ekun_leopard",
+    "says": "leopard"
+   }
+  },
+  "elephant": {
+   "text": "erin",
+   "en": "elephant",
+   "parts": [],
+   "kit": "erin_elephant",
+   "source": {
+    "dictionary": "erin_elephant",
+    "says": "elephant"
+   }
+  },
+  "radio": {
+   "text": "rédíò",
+   "en": "radio",
+   "parts": [],
+   "kit": "redio_radio",
+   "source": {
+    "dictionary": "redio_radio",
+    "says": null
+   }
+  },
+  "father": {
+   "text": "bàbá",
+   "en": "father",
+   "parts": [],
+   "kit": "baba_father",
+   "source": {
+    "dictionary": "baba_father",
+    "says": "father, dad"
+   }
+  },
+  "di": {
+   "text": "dì",
+   "en": "tie",
+   "parts": [],
+   "kit": "di_bind",
+   "source": {
+    "dictionary": "di_bind",
+    "says": "to bind, to tie up, to make tight"
+   }
+  },
+  "mo_against": {
+   "text": "mọ́",
+   "en": "against",
+   "parts": [],
+   "kit": "mo_against",
+   "source": {
+    "dictionary": "mo_against",
+    "says": "against, onto, attached"
+   }
+  },
+  "dimora": {
+   "text": "dìmọ́ra",
+   "en": "hug",
+   "parts": [
+    "di",
+    "mo_against",
+    "ara"
+   ],
+   "kit": "dimora_hug",
+   "lit": "tie yourself against a body",
+   "source": {
+    "dictionary": "dimora_hug",
+    "says": "to hug (against body)"
+   },
+   "how": "said"
+  },
+  "rin": {
+   "text": "rìn",
+   "en": "tickle",
+   "parts": [],
+   "kit": "rin_tickle",
+   "source": {
+    "dictionary": "rin_tickle",
+    "says": "to tickle"
+   }
+  },
+  "rinlara": {
+   "text": "rìn lára",
+   "en": "tickle",
+   "parts": [
+    "rin",
+    "ni",
+    "ara"
+   ],
+   "kit": "rin_lara_tickle",
+   "lit": "tickle on the body",
+   "source": {
+    "dictionary": "rin_lara_tickle",
+    "says": "tickle"
+   },
+   "how": "said"
+  },
+  "ya": {
+   "text": "yá",
+   "en": "be quick, be ready",
+   "parts": [],
+   "kit": "ya_ready",
+   "source": {
+    "dictionary": "ya_ready",
+    "says": "to be fast; to be ready; to be healthy"
+   }
+  },
+  "yara": {
+   "text": "yára",
+   "en": "hurry",
+   "parts": [
+    "ya",
+    "ara"
+   ],
+   "kit": "yara_hurry",
+   "lit": "quick body",
+   "source": {
+    "dictionary": "yara_hurry",
+    "says": "to hurry"
+   },
+   "how": "said"
+  },
+  "le_firm": {
+   "text": "le",
+   "en": "be firm",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-ilera-yo-noun-YkhOIqal",
+    "named": "in its breakdown",
+    "says": "to be firm"
+   },
+   "will": "le_to_be_hard"
+  },
+  "ilera": {
+   "text": "ìlera",
+   "en": "health",
+   "parts": [
+    "i",
+    "le_firm",
+    "ara"
+   ],
+   "lit": "the body being firm",
+   "source": {
+    "wiktionary": "en-ilera-yo-noun-YkhOIqal",
+    "says": "health",
+    "made": "From ì- (“nominalizing prefix”) + le (“to be firm”) + ara (“body”)."
+   },
+   "will": "ilera_health",
+   "how": "said"
+  },
+  "mo_know": {
+   "text": "mọ̀",
+   "en": "know",
+   "parts": [],
+   "kit": "mo_know",
+   "source": {
+    "dictionary": "mo_know",
+    "says": "to know"
+   }
+  },
+  "imolara": {
+   "text": "ìmọ̀lára",
+   "en": "feeling",
+   "parts": [
+    "i",
+    "mo_know",
+    "ni",
+    "ara"
+   ],
+   "lit": "knowing in the body",
+   "source": {
+    "wiktionary": "en-imọlara-yo-noun-b9B0iXDA",
+    "says": "feeling, emotion",
+    "made": "From ì- (“nominalizing prefix”) + mọ̀ (“to know”) + ní (“in”) + ara (“body”)."
+   },
+   "will": "imolara_feeling",
+   "how": "said"
+  },
+  "alagbara": {
+   "text": "alágbára",
+   "en": "a strong person",
+   "parts": [
+    "oni",
+    "agbara"
+   ],
+   "how": "ours",
+   "lit": "the one who has strength",
+   "cut": [
+    2
+   ],
+   "source": {
+    "wiktionary": "en-agbara-yo-noun-Legi43cl",
+    "listed": "derived terms",
+    "says": "a powerful person, someone who is strong"
+   },
+   "will": "alagbara_strong_person"
+  },
+  "lagbara": {
+   "text": "lágbára",
+   "en": "strong",
+   "parts": [
+    "ni_have",
+    "agbara"
+   ],
+   "ex": "f36094d5-cc68-490e-9d77-79676652e020",
+   "i": 4,
+   "lit": "have strength",
+   "how": "ours",
+   "source": {
+    "sentence": "f36094d5-cc68-490e-9d77-79676652e020",
+    "says": "A leopard is a strong animal."
+   },
+   "will": "lagbara_to_be_strong"
+  },
+  "esin": {
+   "text": "ẹṣin",
+   "en": "horse",
+   "parts": [],
+   "kit": "esin_horse",
+   "source": {
+    "dictionary": "esin_horse",
+    "says": "horse"
+   }
+  },
+  "osupa": {
+   "text": "òṣùpá",
+   "en": "moon",
+   "parts": [],
+   "kit": "osupa_moon",
+   "source": {
+    "dictionary": "osupa_moon",
+    "says": "moon"
+   }
+  },
+  "oorun": {
+   "text": "oòrùn",
+   "en": "sun",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-oorun-yo-noun--Z-Zba9F",
+    "says": "the sun",
+    "made": "Possibly from Proto-Yoruboid *ó-lũ̀ or Proto-Yoruboid *ó-lìlũ̀, cognate with Olukumi òrùn, Igala ólù"
+   },
+   "will": "oorun_the_sun"
+  },
+  "ooru": {
+   "text": "ooru",
+   "en": "heat",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-mooru-yo-verb-wk81sVCO",
+    "named": "in its breakdown",
+    "says": "heat"
+   },
+   "will": "ooru_heat"
+  },
+  "fe": {
+   "text": "fẹ́",
+   "en": "blow",
+   "parts": [],
+   "kit": "fe_blow",
+   "source": {
+    "dictionary": "fe_blow",
+    "says": "to blow"
+   }
+  },
+  "afefe": {
+   "text": "afẹ́fẹ́",
+   "en": "wind",
+   "parts": [
+    "a",
+    "fe",
+    "fe"
+   ],
+   "lit": "the one that blows",
+   "source": {
+    "wiktionary": "en-afẹfẹ-yo-noun-~3ZHPhiY",
+    "says": "air, wind, breeze",
+    "made": "From a- (“agent prefix”) + fẹ́ (“to blow”) + fẹ́ (“to blow”), literally “That which blows”."
+   },
+   "will": "afefe_wind",
+   "how": "said"
+  },
+  "horsepower": {
+   "text": "agbára-ẹṣin",
+   "en": "horsepower",
+   "parts": [
+    "agbara",
+    "esin"
+   ],
+   "how": "seen",
+   "lit": "the strength of a horse",
+   "source": {
+    "wiktionary": "en-agbara-yo-noun-Legi43cl",
+    "listed": "derived terms",
+    "says": "horsepower"
+   },
+   "will": "agbara_esin_horsepower"
+  },
+  "moonpower": {
+   "text": "agbára òṣùpá",
+   "en": "power from the moon",
+   "parts": [
+    "agbara",
+    "osupa"
+   ],
+   "how": "seen",
+   "lit": "the strength of the moon",
+   "source": {
+    "wiktionary": "en-agbara-yo-noun-Legi43cl",
+    "listed": "derived terms",
+    "says": "lunar energy"
+   },
+   "will": "agbara_osupa_lunar_energy"
+  },
+  "windpower": {
+   "text": "agbára afẹ́fẹ́",
+   "en": "wind power",
+   "parts": [
+    "agbara",
+    "afefe"
+   ],
+   "how": "seen",
+   "lit": "the strength of the wind",
+   "source": {
+    "wiktionary": "en-agbara-yo-noun-Legi43cl",
+    "listed": "derived terms",
+    "says": "wind energy"
+   },
+   "will": "agbara_afefe_wind_energy"
+  },
+  "heatpower": {
+   "text": "agbára ooru",
+   "en": "steam power, heat",
+   "parts": [
+    "agbara",
+    "ooru"
+   ],
+   "how": "seen",
+   "lit": "the strength of heat",
+   "source": {
+    "wiktionary": "en-agbara-yo-noun-Legi43cl",
+    "listed": "derived terms",
+    "says": "steam"
+   },
+   "will": "agbara_ooru_steam"
+  },
+  "electric": {
+   "text": "agbára ẹ̀lẹ́ńtíríìkì",
+   "en": "electric power",
+   "parts": [
+    "agbara",
+    "electricity"
+   ],
+   "how": "seen",
+   "lit": "strength, and a word you already know",
+   "source": {
+    "wiktionary": "en-agbara-yo-noun-Legi43cl",
+    "listed": "derived terms",
+    "says": "electric power, current"
+   },
+   "will": "agbara_electric_electric_power"
+  },
+  "electricity": {
+   "text": "ẹ̀lẹ́ńtíríìkì",
+   "en": "electric",
+   "parts": [],
+   "source": {
+    "wiktionary": "en-agbara-yo-noun-Legi43cl",
+    "listed": "second word of the derived term",
+    "says": "electric power, current"
+   }
+  },
+  "sunpower": {
+   "text": "agbára oòrùn",
+   "en": "sun power, solar energy",
+   "parts": [
+    "agbara",
+    "oorun"
+   ],
+   "lit": "the strength of the sun",
+   "how": "seen",
+   "source": {
+    "wikipedia": "yo.wikipedia.org, “Solar Energy as a Sustainable Solution”, first words",
+    "says": "the power we get from sunlight and the heat of the sun",
+    "alsoWritten": [
+     "agbára àtinú-òòrun-wá",
+     "agbára òòrùn"
+    ]
+   },
+   "will": "agbara_oorun_solar_energy"
+  },
+  "pa_kill": {
+   "text": "pa",
+   "kit": "pa_kill",
+   "source": {
+    "dictionary": "pa_kill",
+    "says": "to kill"
+   },
+   "en": "kill, damage",
+   "parts": []
+  },
+  "ina_fire": {
+   "text": "iná",
+   "kit": "ina_fire",
+   "source": {
+    "dictionary": "ina_fire",
+    "says": "fire, light"
+   },
+   "en": "fire",
+   "parts": []
+  },
+  "da_create": {
+   "text": "dá",
+   "kit": "da_create",
+   "source": {
+    "dictionary": "da_create",
+    "says": "to create, to make, to initiate, to establish"
+   },
+   "en": "make",
+   "parts": []
+  },
+  "eja_fish": {
+   "text": "ẹja",
+   "kit": "eja_fish",
+   "source": {
+    "dictionary": "eja_fish",
+    "says": "fish"
+   },
+   "en": "fish",
+   "parts": []
+  },
+  "ile_home": {
+   "text": "ilé",
+   "kit": "ile_home",
+   "source": {
+    "dictionary": "ile_home",
+    "says": "home, house, abode"
+   },
+   "en": "house",
+   "parts": []
+  },
+  "igi_tree": {
+   "text": "igi",
+   "will": "igi_tree",
+   "source": {
+    "draft": "plan/etymology-queue/igi.json",
+    "class": "WIKTIONARY",
+    "says": "tree; wood, stick",
+    "wiktionary": "en-igi-yo-noun-3Jxe24st"
+   },
+   "en": "tree, wood",
+   "parts": []
+  },
+  "gba_to_take": {
+   "text": "gbà",
+   "kit": "gba_to_take",
+   "source": {
+    "dictionary": "gba_to_take",
+    "says": "to take, accept"
+   },
+   "en": "take",
+   "parts": []
+  },
+  "je_eat": {
+   "text": "jẹ",
+   "kit": "je_eat",
+   "source": {
+    "dictionary": "je_eat",
+    "says": "to eat, to consume"
+   },
+   "en": "eat",
+   "parts": []
+  },
+  "ebi_hunger": {
+   "text": "ebi",
+   "kit": "ebi_hunger",
+   "source": {
+    "dictionary": "ebi_hunger",
+    "says": "Hunger"
+   },
+   "en": "hunger",
+   "parts": []
+  },
+  "n_is": {
+   "text": "ń",
+   "kit": "n_is",
+   "source": {
+    "dictionary": "n_is",
+    "says": "Is / Am / Are (placed before verbs to indicate an ongoing, continuous action)"
+   },
+   "en": "is, now",
+   "parts": []
+  },
+  "e_you_underdot_high": {
+   "text": "ẹ́",
+   "kit": "e_you_underdot_high",
+   "source": {
+    "dictionary": "e_you_underdot_high",
+    "says": "you (second-person singular non-honorific object pronoun following a low- or mid-tone monosyllabic verb)"
+   },
+   "en": "you",
+   "parts": []
+  },
+  "ro_soft": {
+   "text": "rọ̀",
+   "kit": "ro_soft",
+   "source": {
+    "dictionary": "ro_soft",
+    "says": "to be soft or tender"
+   },
+   "en": "soft",
+   "parts": []
+  },
+  "ori_head": {
+   "text": "orí",
+   "kit": "ori_head",
+   "source": {
+    "dictionary": "ori_head",
+    "says": "head"
+   },
+   "en": "head",
+   "parts": []
+  },
+  "orun_neck": {
+   "text": "ọrùn",
+   "kit": "orun_neck",
+   "source": {
+    "dictionary": "orun_neck",
+    "says": "neck"
+   },
+   "en": "neck",
+   "parts": []
+  },
+  "ran_send": {
+   "text": "rán",
+   "kit": "ran_send",
+   "source": {
+    "dictionary": "ran_send",
+    "says": "to send"
+   },
+   "en": "send",
+   "parts": []
+  },
+  "eti_ear": {
+   "text": "etí",
+   "kit": "eti_ear",
+   "source": {
+    "dictionary": "eti_ear",
+    "says": "ear"
+   },
+   "en": "ear",
+   "parts": []
+  },
+  "ye_to_be_fit": {
+   "text": "yẹ",
+   "will": "ye_to_be_fit",
+   "source": {
+    "draft": "plan/etymology-queue/yẹ.json",
+    "class": "PUBLISHED",
+    "says": "to be fit, proper, worthy; to befit (someone)",
+    "published": "Dictionary of the Yoruba Language, Church Missionary Society Bookshop, Lagos, 1913; archive.org full text (OCR; tones not reliably marked), Yoruba-English part p. 257: \"Ye, adj. or v. to be fit, lawful, right, becoming decent; meet; suitable; worthy; proper; available.\" (the scan loses the underdot and prints \"tit\" for \"fit\")"
+   },
+   "en": "suit",
+   "parts": []
+  },
+  "omo_child": {
+   "text": "ọmọ",
+   "kit": "omo_child",
+   "source": {
+    "dictionary": "omo_child",
+    "says": "child"
+   },
+   "en": "child",
+   "parts": []
+  },
+  "odo_mortar": {
+   "text": "odó",
+   "will": "odo_mortar",
+   "source": {
+    "draft": "plan/etymology-queue/ọmọlétí.json",
+    "class": "WIKTIONARY",
+    "says": "mortar (for pounding)",
+    "wiktionary": "en-odo-yo-noun-LeATR1z1"
+   },
+   "en": "mortar",
+   "parts": []
+  },
+  "ehoro_rabbit": {
+   "text": "ehoro",
+   "kit": "ehoro_rabbit",
+   "source": {
+    "dictionary": "ehoro_rabbit",
+    "says": "rabbit, hare; (in particular) African savanna hare"
+   },
+   "en": "rabbit",
+   "parts": []
+  },
+  "olongbo_cat": {
+   "text": "ológbò",
+   "kit": "olongbo_cat",
+   "source": {
+    "dictionary": "olongbo_cat",
+    "says": "cat"
+   },
+   "en": "cat",
+   "parts": []
+  },
+  "oko_vehicle": {
+   "text": "ọkọ̀",
+   "kit": "oko_vehicle",
+   "source": {
+    "dictionary": "oko_vehicle",
+    "says": "vehicle"
+   },
+   "en": "vehicle",
+   "parts": []
+  },
+  "oju_eye": {
+   "text": "ojú",
+   "kit": "oju_eye",
+   "source": {
+    "dictionary": "oju_eye",
+    "says": "eye"
+   },
+   "en": "eye, face",
+   "parts": []
+  },
+  "omi_water": {
+   "text": "omi",
+   "kit": "omi_water",
+   "source": {
+    "dictionary": "omi_water",
+    "says": "water"
+   },
+   "en": "water",
+   "parts": []
+  },
+  "orun_heaven": {
+   "text": "ọ̀run",
+   "will": "orun_heaven",
+   "source": {
+    "draft": "plan/etymology-queue/ọlọ́run.json",
+    "class": "WIKTIONARY",
+    "says": "heaven; sky",
+    "wiktionary": "en-ọrun-yo-noun-JgimvVyS"
+   },
+   "en": "heaven",
+   "parts": []
+  },
+  "wo_to_enter": {
+   "text": "wọ̀",
+   "will": "wo_to_enter",
+   "source": {
+    "draft": "plan/etymology-queue/everyday-verbs.json",
+    "class": "WIKTIONARY",
+    "says": "to enter",
+    "wiktionary": "en-wọ-yo-verb-K4opAeCO"
+   },
+   "en": "enter",
+   "parts": []
+  },
+  "oja_market": {
+   "text": "ọjà",
+   "kit": "oja_market",
+   "source": {
+    "dictionary": "oja_market",
+    "says": "market"
+   },
+   "en": "market",
+   "parts": []
+  },
+  "ko_write": {
+   "text": "kọ",
+   "kit": "ko_write",
+   "source": {
+    "dictionary": "ko_write",
+    "says": "to write"
+   },
+   "en": "write",
+   "parts": []
+  },
+  "ge_cut": {
+   "text": "gé",
+   "kit": "ge_cut",
+   "source": {
+    "dictionary": "ge_cut",
+    "says": "to cut something; especially using a tool"
+   },
+   "en": "cut",
+   "parts": []
+  },
+  "irin_iron": {
+   "text": "irin",
+   "kit": "irin_iron",
+   "source": {
+    "dictionary": "irin_iron",
+    "says": "metal (in particular) iron"
+   },
+   "en": "iron",
+   "parts": []
+  },
+  "ise_work": {
+   "text": "iṣẹ́",
+   "will": "ise_work",
+   "source": {
+    "draft": "plan/etymology-queue/iṣẹ́.json",
+    "class": "WIKTIONARY",
+    "says": "work",
+    "wiktionary": "en-iṣẹ-yo-noun-AOE-169V"
+   },
+   "en": "work",
+   "parts": []
+  },
+  "ku_greetings": {
+   "text": "kú",
+   "kit": "ku_greetings",
+   "source": {
+    "dictionary": "ku_greetings",
+    "says": "A specialized verb used to form greetings based on a person's current action, state, or the time of day. Usually translates to \"greetings on...\" or \"wishes for...\""
+   },
+   "en": "greetings for",
+   "parts": []
+  },
+  "bi_to_be_angry": {
+   "text": "bí",
+   "will": "bi_to_be_angry",
+   "source": {
+    "draft": "plan/etymology-queue/gbaná jẹ.json",
+    "class": "WIKTIONARY",
+    "says": "to be angry (said with inú)",
+    "wiktionary": "en-bi-yo-verb-wA-9hOUV"
+   },
+   "en": "be angry",
+   "parts": []
+  },
+  "inu_inside": {
+   "text": "inú",
+   "kit": "inu_inside",
+   "source": {
+    "dictionary": "inu_inside",
+    "says": null
+   },
+   "en": "inside",
+   "parts": []
+  },
+  "dun_to_be_sweet": {
+   "text": "dùn",
+   "will": "dun_to_be_sweet",
+   "source": {
+    "draft": "plan/etymology-queue/dùn.json",
+    "class": "WIKTIONARY",
+    "says": "to be sweet, to be pleasant",
+    "wiktionary": "en-dun-yo-verb-dMbDKp6W"
+   },
+   "en": "be sweet",
+   "parts": []
+  },
+  "-ni-_to_have": {
+   "text": "-ní-",
+   "kit": "-ni-_to_have",
+   "source": {
+    "dictionary": "-ni-_to_have",
+    "says": "to have"
+   },
+   "en": "have",
+   "parts": [],
+   "bound": true
+  },
+  "owo_hand": {
+   "text": "ọwọ́",
+   "kit": "owo_hand",
+   "source": {
+    "dictionary": "owo_hand",
+    "says": "hand"
+   },
+   "en": "hand",
+   "parts": []
+  },
+  "atele-_underside": {
+   "text": "àtẹ́lẹ̀-",
+   "kit": "atele-_underside",
+   "source": {
+    "dictionary": "atele-_underside",
+    "says": "Flat underside or base"
+   },
+   "en": "the flat underside of",
+   "parts": [],
+   "bound": true
+  },
+  "ko_to_learn": {
+   "text": "kọ́",
+   "will": "ko_to_learn",
+   "source": {
+    "draft": "plan/etymology-pilot/akẹ́kọ̀ọ́.json",
+    "class": "WIKTIONARY",
+    "says": "to learn, to teach",
+    "wiktionary": "en-kọ-yo-verb-LIho60Gm"
+   },
+   "en": "learn",
+   "parts": []
+  },
+  "e-_dot_low_nominalizing_prefix": {
+   "text": "ẹ̀-",
+   "kit": "e-_dot_low_nominalizing_prefix",
+   "source": {
+    "dictionary": "e-_dot_low_nominalizing_prefix",
+    "says": "nominalizing prefix"
+   },
+   "en": "the thing of",
+   "parts": [],
+   "bound": true
+  },
+  "fe_want": {
+   "text": "fẹ́",
+   "kit": "fe_want",
+   "source": {
+    "dictionary": "fe_want",
+    "says": "to want, to desire, to love"
+   },
+   "en": "want",
+   "parts": []
+  },
+  "mu_to_drink": {
+   "text": "mu",
+   "kit": "mu_to_drink",
+   "source": {
+    "dictionary": "mu_to_drink",
+    "says": "to drink"
+   },
+   "en": "drink",
+   "parts": []
+  },
+  "ijapa_tortoise": {
+   "text": "ìjàpá",
+   "kit": "ijapa_tortoise",
+   "source": {
+    "dictionary": "ijapa_tortoise",
+    "says": "tortoise, turtle, beetle"
+   },
+   "en": "tortoise",
+   "parts": []
+  },
+  "da_to_be_good": {
+   "text": "dá",
+   "will": "da_to_be_good",
+   "source": {
+    "draft": "plan/etymology-pilot/dára.json",
+    "class": "WIKTIONARY",
+    "says": "to be good",
+    "published": "Wiktionary, dára: \"From dá (“to be good”) + ara (“body”).\""
+   },
+   "en": "be good",
+   "parts": []
+  },
+  "ere_game": {
+   "text": "eré",
+   "kit": "ere_game",
+   "source": {
+    "dictionary": "ere_game",
+    "says": "physical play"
+   },
+   "en": "play",
+   "parts": []
+  },
+  "se_to_do": {
+   "text": "ṣe",
+   "kit": "se_to_do",
+   "source": {
+    "dictionary": "se_to_do",
+    "says": "to do"
+   },
+   "en": "do",
+   "parts": []
+  },
+  "ojo_day": {
+   "text": "ọjọ́",
+   "kit": "ojo_day",
+   "source": {
+    "dictionary": "ojo_day",
+    "says": "day"
+   },
+   "en": "day",
+   "parts": []
+  },
+  "bi_to_give_birth": {
+   "text": "bí",
+   "will": "bi_to_give_birth",
+   "source": {
+    "draft": "plan/etymology-queue/family-and-people.json",
+    "class": "WIKTIONARY",
+    "says": "to give birth to",
+    "wiktionary": "en-bi-yo-verb-lvCUO4a5"
+   },
+   "en": "give birth",
+   "parts": []
+  },
+  "so_say": {
+   "text": "sọ",
+   "kit": "so_say",
+   "source": {
+    "dictionary": "so_say",
+    "says": "to say, to speak"
+   },
+   "en": "say",
+   "parts": []
+  },
+  "oro_word": {
+   "text": "ọ̀rọ̀",
+   "kit": "oro_word",
+   "source": {
+    "dictionary": "oro_word",
+    "says": "word"
+   },
+   "en": "word",
+   "parts": []
+  },
+  "ma_not": {
+   "text": "má",
+   "kit": "ma_not",
+   "source": {
+    "dictionary": "ma_not",
+    "says": "Do not"
+   },
+   "en": "not",
+   "parts": []
+  },
+  "esi_answer": {
+   "text": "èsì",
+   "kit": "esi_answer",
+   "source": {
+    "dictionary": "esi_answer",
+    "says": "a reply, answer"
+   },
+   "en": "answer",
+   "parts": []
+  },
+  "mu_take": {
+   "text": "mú",
+   "kit": "mu_take",
+   "source": {
+    "dictionary": "mu_take",
+    "says": "to take, catch, or hold"
+   },
+   "en": "catch",
+   "parts": []
+  },
+  "ohun_voice": {
+   "text": "ohùn",
+   "kit": "ohun_voice",
+   "source": {
+    "dictionary": "ohun_voice",
+    "says": "voice, sound"
+   },
+   "en": "voice",
+   "parts": []
+  },
+  "aworan_picture": {
+   "text": "àwòrán",
+   "kit": "aworan_picture",
+   "source": {
+    "dictionary": "aworan_picture",
+    "says": "picture, image, drawing"
+   },
+   "en": "picture",
+   "parts": []
+  },
+  "yo_to_sneak": {
+   "text": "yọ́",
+   "will": "yo_to_sneak",
+   "source": {
+    "draft": "plan/etymology-queue/ayọ́kẹ́lẹ́.json",
+    "class": "WIKTIONARY",
+    "says": "to sneak around, to do something stealthily",
+    "wiktionary": "en-yọ-yo-verb-lKzxxhi7"
+   },
+   "en": "slip along",
+   "parts": []
+  },
+  "kele_quietly": {
+   "text": "kẹ́lẹ́",
+   "kit": "kele_quietly",
+   "source": {
+    "dictionary": "kele_quietly",
+    "says": "quietly, secretly, stealthily"
+   },
+   "en": "quietly",
+   "parts": []
+  },
+  "iyawo_wife": {
+   "text": "ìyàwó",
+   "will": "iyawo_wife",
+   "source": {
+    "draft": "plan/etymology-queue/family-and-people.json",
+    "class": "WIKTIONARY",
+    "says": "wife",
+    "wiktionary": "en-iyawo-yo-noun-RfsmVPAG"
+   },
+   "en": "wife",
+   "parts": []
+  },
+  "alejo_guest": {
+   "text": "àlejò",
+   "kit": "alejo_guest",
+   "source": {
+    "dictionary": "alejo_guest",
+    "says": "guest, visitor, stranger"
+   },
+   "en": "guest",
+   "parts": []
+  },
+  "yara_room": {
+   "text": "yàrá",
+   "kit": "yara_room",
+   "source": {
+    "dictionary": "yara_room",
+    "says": "room"
+   },
+   "en": "room",
+   "parts": []
+  },
+  "iya_suffering": {
+   "text": "ìyà",
+   "will": "iya_suffering",
+   "source": {
+    "draft": "plan/etymology-queue/gbaná jẹ.json",
+    "class": "WIKTIONARY",
+    "says": "punishment, suffering",
+    "wiktionary": "en-iya-yo-noun-yhOgipS9"
+   },
+   "en": "suffering",
+   "parts": []
+  },
+  "ohun_thing": {
+   "text": "ohun",
+   "kit": "ohun_thing",
+   "source": {
+    "dictionary": "ohun_thing",
+    "says": "thing"
+   },
+   "en": "thing",
+   "parts": []
+  },
+  "fi_to_use_something_to_do_something_else": {
+   "text": "fi",
+   "kit": "fi_to_use_something_to_do_something_else",
+   "source": {
+    "dictionary": "fi_to_use_something_to_do_something_else",
+    "says": "to use something to do something else (must be used with another verb)"
+   },
+   "en": "use",
+   "parts": []
+  },
+  "kan_touch": {
+   "text": "kàn",
+   "kit": "kan_touch",
+   "source": {
+    "dictionary": "kan_touch",
+    "says": "to touch"
+   },
+   "en": "touch",
+   "parts": []
+  },
+  "ejo_case": {
+   "text": "ẹjọ́",
+   "will": "ejo_case",
+   "source": {
+    "draft": "plan/etymology-queue/agbára.json",
+    "class": "WIKTIONARY",
+    "says": "case (in court)",
+    "wiktionary": "en-ẹjọ-yo-noun-u~zUFgoe"
+   },
+   "en": "case",
+   "parts": []
+  },
+  "ro_think": {
+   "text": "rò",
+   "kit": "ro_think",
+   "source": {
+    "dictionary": "ro_think",
+    "says": "to think"
+   },
+   "en": "think",
+   "parts": []
+  },
+  "ale_evening": {
+   "text": "alẹ́",
+   "kit": "ale_evening",
+   "source": {
+    "dictionary": "ale_evening",
+    "says": "evening, night (7pm to 10pm)"
+   },
+   "en": "night",
+   "parts": []
+  },
+  "de_soft": {
+   "text": "dẹ̀",
+   "kit": "de_soft",
+   "source": {
+    "dictionary": "de_soft",
+    "says": "to be soft or tender in texture"
+   },
+   "en": "be tender",
+   "parts": []
+  },
+  "pana_extinguish_fire": {
+   "text": "paná",
+   "kit": "pana_extinguish_fire",
+   "source": {
+    "dictionary": "pana_extinguish_fire",
+    "says": "to extinguish a fire"
+   },
+   "en": "put out a fire",
+   "lit": "kill the fire",
+   "tell": "A fire has a life in it, and you can end it.",
+   "parts": [
+    "pa_kill",
+    "ina_fire"
+   ],
+   "how": "said"
+  },
+  "dana_cook": {
+   "text": "dáná",
+   "kit": "dana_cook",
+   "source": {
+    "dictionary": "dana_cook",
+    "says": "to cook"
+   },
+   "en": "cook",
+   "lit": "make a fire",
+   "tell": "No fire, no dinner.",
+   "parts": [
+    "da_create",
+    "ina_fire"
+   ],
+   "how": "said"
+  },
+  "idana_cooking": {
+   "text": "ìdáná",
+   "kit": "idana_cooking",
+   "source": {
+    "dictionary": "idana_cooking",
+    "says": "the act of cooking, making a fire"
+   },
+   "en": "the cooking",
+   "lit": "the making of a fire",
+   "tell": "{i} in front turns the doing into a thing.",
+   "parts": [
+    "i",
+    "dana_cook"
+   ],
+   "how": "said"
+  },
+  "ile_idana_kitchen": {
+   "text": "ilé ìdáná",
+   "kit": "ile_idana_kitchen",
+   "source": {
+    "dictionary": "ile_idana_kitchen",
+    "says": "kitchen"
+   },
+   "en": "kitchen",
+   "lit": "the house of the cooking",
+   "tell": "The fire is still in there: look for it in the middle.",
+   "parts": [
+    "ile_home",
+    "idana_cooking"
+   ],
+   "how": "said"
+  },
+  "igi_idana_firewood": {
+   "text": "igi ìdáná",
+   "will": "igi_idana_firewood",
+   "source": {
+    "draft": "plan/etymology-queue/igi.json",
+    "class": "WIKTIONARY",
+    "says": "firewood",
+    "published": "Wiktionary, \"igi\", derived terms: \"igi ìdáná: firewood\" (listed there; no page of its own in the data)"
+   },
+   "en": "firewood",
+   "lit": "wood for the cooking",
+   "tell": "The same cooking that has a house of its own in the kitchen.",
+   "parts": [
+    "igi_tree",
+    "idana_cooking"
+   ],
+   "how": "said"
+  },
+  "igi_iwe_bookworm": {
+   "text": "igi ìwé",
+   "will": "igi_iwe_bookworm",
+   "source": {
+    "draft": "plan/etymology-queue/igi.json",
+    "class": "WIKTIONARY",
+    "says": "bookworm; keen reader",
+    "wiktionary": "en-igi_iwe-yo-noun-3zQHvbxh"
+   },
+   "en": "bookworm",
+   "lit": "a tree of books",
+   "tell": "For somebody who never puts the book down.",
+   "parts": [
+    "igi_tree",
+    "iwe"
+   ],
+   "how": "said"
+  },
+  "gbana_je_to_be_furious": {
+   "text": "gbaná jẹ",
+   "will": "gbana_je_to_be_furious",
+   "source": {
+    "draft": "plan/etymology-queue/gbaná jẹ.json",
+    "class": "WIKTIONARY",
+    "says": "to get heated up; to be furious (word for word: to grab fire and eat it)",
+    "wiktionary": "en-gbana_jẹ-yo-verb-MqvqJjNo"
+   },
+   "en": "be furious",
+   "lit": "grab fire and eat it",
+   "tell": "That angry.",
+   "parts": [
+    "gba_to_take",
+    "ina_fire",
+    "je_eat"
+   ],
+   "how": "said"
+  },
+  "peja_to_fish": {
+   "text": "pẹja",
+   "kit": "peja_to_fish",
+   "source": {
+    "dictionary": "peja_to_fish",
+    "says": "to fish"
+   },
+   "en": "go fishing",
+   "lit": "kill fish",
+   "tell": "Two small words, one letter lost, and you are at the river.",
+   "parts": [
+    "pa_kill",
+    "eja_fish"
+   ],
+   "how": "said"
+  },
+  "apeja_fisherman": {
+   "text": "apẹja",
+   "will": "apeja_fisherman",
+   "source": {
+    "draft": "plan/etymology-pilot/akẹ́kọ̀ọ́.json",
+    "class": "WIKTIONARY",
+    "says": "fisherman",
+    "wiktionary": "en-apẹja-yo-noun-2ozHkJBV"
+   },
+   "en": "fisherman",
+   "lit": "the one that kills fish",
+   "tell": "The same {a} that made strength out of carrying.",
+   "parts": [
+    "a",
+    "peja_to_fish"
+   ],
+   "how": "said"
+  },
+  "ebi_n_pa_e_you_hungry": {
+   "text": "ebi ń pa ẹ́",
+   "kit": "ebi_n_pa_e_you_hungry",
+   "source": {
+    "dictionary": "ebi_n_pa_e_you_hungry",
+    "says": "You are hungry"
+   },
+   "en": "you are hungry",
+   "lit": "hunger is killing you",
+   "tell": "It is not as bad as it sounds. It is what everybody says before dinner.",
+   "parts": [
+    "ebi_hunger",
+    "n_is",
+    "pa_kill",
+    "e_you_underdot_high"
+   ],
+   "how": "said"
+  },
+  "ipalara_injury": {
+   "text": "ìpalára",
+   "will": "ipalara_injury",
+   "source": {
+    "draft": "plan/etymology-queue/ìpalára.json",
+    "class": "WIKTIONARY",
+    "says": "injury; harm; negative side effect",
+    "wiktionary": "en-ipalara-yo-noun-zuykGdav"
+   },
+   "en": "injury, harm",
+   "lit": "damage on the body",
+   "tell": "Put it beside {imolara}: only one piece is different.",
+   "parts": [
+    "i",
+    "pa_kill",
+    "ni",
+    "ara"
+   ],
+   "how": "said"
+  },
+  "irori_pillow": {
+   "text": "ìrọ̀rí",
+   "kit": "irori_pillow",
+   "source": {
+    "dictionary": "irori_pillow",
+    "says": "pillow, cushion"
+   },
+   "en": "pillow",
+   "lit": "something soft for the head",
+   "tell": "What else would you call it?",
+   "parts": [
+    "i",
+    "ro_soft",
+    "ori_head"
+   ],
+   "how": "said"
+  },
+  "rorun_to_be_easy": {
+   "text": "rọrùn",
+   "will": "rorun_to_be_easy",
+   "source": {
+    "draft": "plan/etymology-queue/describing-words.json",
+    "class": "PUBLISHED",
+    "says": "to be easy",
+    "published": "Yorùbá Yé Mi (textbook), COERLL, The University of Texas at Austin, 2012, p. 285, https://coerll.utexas.edu/yemi/pdfs/YorubaYeMi-textbook.pdf (font-coded text, re-spelled in standard letters): \"kò rọrùn not easy\""
+   },
+   "en": "be easy",
+   "lit": "soft neck",
+   "tell": "Nothing heavy to carry on it today.",
+   "parts": [
+    "ro_soft",
+    "orun_neck"
+   ],
+   "how": "said"
+  },
+  "rora_to_be_careful": {
+   "text": "rọra",
+   "will": "rora_to_be_careful",
+   "source": {
+    "draft": "plan/etymology-queue/everyday-verbs.json",
+    "class": "WIKTIONARY",
+    "says": "to be careful, to do gently",
+    "wiktionary": "en-rọra-yo-verb-2enfBmUF"
+   },
+   "en": "be gentle, be careful",
+   "lit": "soft body",
+   "tell": "Go softly, with all of you.",
+   "parts": [
+    "ro_soft",
+    "ara"
+   ],
+   "how": "said"
+  },
+  "ranti_remember": {
+   "text": "rántí",
+   "kit": "ranti_remember",
+   "source": {
+    "dictionary": "ranti_remember",
+    "says": "to remember"
+   },
+   "en": "remember",
+   "lit": "send to the ear",
+   "tell": "Something from long ago has just been sent to your ear.",
+   "parts": [
+    "ran_send",
+    "eti_ear"
+   ],
+   "how": "said"
+  },
+  "yeti_earring": {
+   "text": "yẹtí",
+   "will": "yeti_earring",
+   "source": {
+    "draft": "plan/etymology-queue/yẹ.json",
+    "class": "WIKTIONARY",
+    "says": "earring",
+    "wiktionary": "en-yẹti-yo-noun-UzaL0WkQ"
+   },
+   "en": "earring",
+   "lit": "it suits the ear",
+   "tell": "A compliment that became the thing itself.",
+   "parts": [
+    "ye_to_be_fit",
+    "eti_ear"
+   ],
+   "how": "said"
+  },
+  "omoleti_eardrum": {
+   "text": "ọmọlétí",
+   "will": "omoleti_eardrum",
+   "source": {
+    "draft": "plan/etymology-queue/ọmọlétí.json",
+    "class": "WIKTIONARY",
+    "says": "eardrum",
+    "wiktionary": "en-ọmọleti-yo-noun-rKe1wTi0"
+   },
+   "en": "eardrum",
+   "lit": "the child in the ear",
+   "tell": "Somebody small lives in there, and hears everything.",
+   "parts": [
+    "omo_child",
+    "ni",
+    "eti_ear"
+   ],
+   "how": "said"
+  },
+  "omonile_wall_gecko": {
+   "text": "ọmọnílé",
+   "will": "omonile_wall_gecko",
+   "source": {
+    "draft": "plan/etymology-queue/ọmọlétí.json",
+    "class": "WIKTIONARY",
+    "says": "wall gecko",
+    "wiktionary": "en-ọmọnile-yo-noun-QT3JbZBI"
+   },
+   "en": "wall gecko",
+   "lit": "the child in the house",
+   "tell": "You did not invite it, and it has always lived there.",
+   "parts": [
+    "omo_child",
+    "ni",
+    "ile_home"
+   ],
+   "how": "said"
+  },
+  "omodo_pestle": {
+   "text": "ọmọdó",
+   "will": "omodo_pestle",
+   "source": {
+    "draft": "plan/etymology-queue/ọmọlétí.json",
+    "class": "WIKTIONARY",
+    "says": "pestle",
+    "wiktionary": "en-ọmọdo-yo-noun-Nxs9u24w"
+   },
+   "en": "pestle",
+   "lit": "the child of the mortar",
+   "tell": "The small one that belongs to the big one.",
+   "parts": [
+    "omo_child",
+    "odo_mortar"
+   ],
+   "how": "said"
+  },
+  "omo_ehoro_baby_bunny": {
+   "text": "ọmọ ehoro",
+   "kit": "omo_ehoro_baby_bunny",
+   "source": {
+    "dictionary": "omo_ehoro_baby_bunny",
+    "says": "baby bunny"
+   },
+   "en": "baby rabbit",
+   "lit": "the rabbit’s child",
+   "tell": "Any animal’s young can be made like this.",
+   "parts": [
+    "omo_child",
+    "ehoro_rabbit"
+   ],
+   "how": "said"
+  },
+  "omo_ologbo_kitten": {
+   "text": "ọmọ ológbò",
+   "kit": "omo_ologbo_kitten",
+   "source": {
+    "dictionary": "omo_ologbo_kitten",
+    "says": "kitten"
+   },
+   "en": "kitten",
+   "lit": "the cat’s child",
+   "tell": "Like the rabbit’s child, and the dog’s.",
+   "parts": [
+    "omo_child",
+    "olongbo_cat"
+   ],
+   "how": "said"
+  },
+  "oko_oju_omi_boat": {
+   "text": "ọkọ̀ ojú omi",
+   "will": "oko_oju_omi_boat",
+   "source": {
+    "draft": "plan/etymology-queue/first-things.json",
+    "class": "WIKTIONARY",
+    "says": "boat, ship",
+    "published": "Wiktionary, page \"boat\", translations into Yorùbá (read 24 December 2026): \"ọkọ̀, ọkọ̀ ojú-omi\""
+   },
+   "en": "boat, ship",
+   "lit": "a vehicle for the face of the water",
+   "tell": "Water has a face, and this is what drives on it.",
+   "parts": [
+    "oko_vehicle",
+    "oju_eye",
+    "omi_water"
+   ],
+   "how": "said"
+  },
+  "oju_orun_sky": {
+   "text": "ojú ọ̀run",
+   "will": "oju_orun_sky",
+   "source": {
+    "draft": "plan/etymology-queue/ọlọ́run.json",
+    "class": "WIKTIONARY",
+    "says": "sky",
+    "wiktionary": "en-oju_ọrun-yo-noun-BfUU-ufK"
+   },
+   "en": "sky",
+   "lit": "the face of heaven",
+   "tell": "The side of it that we can see.",
+   "parts": [
+    "oju_eye",
+    "orun_heaven"
+   ],
+   "how": "said"
+  },
+  "ile-iwe_school": {
+   "text": "ilé-ìwé",
+   "kit": "ile-iwe_school",
+   "source": {
+    "dictionary": "ile-iwe_school",
+    "says": "school"
+   },
+   "en": "school",
+   "lit": "the house of books",
+   "tell": "Every house in this web has something different in it.",
+   "parts": [
+    "ile_home",
+    "iwe"
+   ],
+   "how": "said"
+  },
+  "wole_to_enter": {
+   "text": "wọlé",
+   "will": "wole_to_enter",
+   "source": {
+    "draft": "plan/etymology-queue/how-are-you.json",
+    "class": "WIKTIONARY",
+    "says": "to enter, to come in",
+    "wiktionary": "en-wọle-yo-verb-MmNXgE7R"
+   },
+   "en": "come in",
+   "lit": "enter the house",
+   "tell": "What you hope to hear when you knock.",
+   "parts": [
+    "wo_to_enter",
+    "ile_home"
+   ],
+   "how": "said"
+  },
+  "oloja_market_seller": {
+   "text": "ọlọ́jà",
+   "will": "oloja_market_seller",
+   "source": {
+    "draft": "plan/etymology-queue/ọlọ́run.json",
+    "class": "WIKTIONARY",
+    "says": "market seller",
+    "wiktionary": "en-ọlọja-yo-noun-8mHjMaqM"
+   },
+   "en": "market seller",
+   "lit": "the one who has the market",
+   "tell": "Watch the front: {oni} changes its sound to match what follows.",
+   "parts": [
+    "oni",
+    "oja_market"
+   ],
+   "how": "said"
+  },
+  "akowe_secretary": {
+   "text": "akọ̀wé",
+   "will": "akowe_secretary",
+   "source": {
+    "draft": "plan/etymology-queue/lẹ́tà.json",
+    "class": "PUBLISHED",
+    "says": "writer, clerk, secretary",
+    "published": "YorubaWord.com, entry \"akọ̀wé\", https://www.yorubaword.com/entries/akọ̀wé: \"Writer, Clerk, Secretary\""
+   },
+   "en": "clerk, writer",
+   "lit": "the one that writes books",
+   "tell": "Whoever holds the pen.",
+   "parts": [
+    "a",
+    "ko_write",
+    "iwe"
+   ],
+   "how": "said"
+  },
+  "agegi_woodcutter": {
+   "text": "agégi",
+   "will": "agegi_woodcutter",
+   "source": {
+    "draft": "plan/etymology-queue/igi.json",
+    "class": "WIKTIONARY",
+    "says": "woodcutter; logger",
+    "wiktionary": "en-agegi-yo-noun-brY4RYKy"
+   },
+   "en": "woodcutter",
+   "lit": "the one that cuts trees",
+   "tell": "You know what to call the firewood when it gets home.",
+   "parts": [
+    "a",
+    "ge_cut",
+    "igi_tree"
+   ],
+   "how": "said"
+  },
+  "irinse_tool": {
+   "text": "irinṣẹ́",
+   "will": "irinse_tool",
+   "source": {
+    "draft": "plan/etymology-queue/iṣẹ́.json",
+    "class": "WIKTIONARY",
+    "says": "tool",
+    "wiktionary": "en-irinṣẹ-yo-noun-fJu-Xsmz"
+   },
+   "en": "tool",
+   "lit": "iron for work",
+   "tell": "A hammer, a spanner, a hoe.",
+   "parts": [
+    "irin_iron",
+    "ise_work"
+   ],
+   "how": "said"
+  },
+  "kuuse_well_done": {
+   "text": "kúuṣẹ́",
+   "will": "kuuse_well_done",
+   "source": {
+    "draft": "plan/etymology-queue/ṣiṣẹ́.json",
+    "class": "WIKTIONARY",
+    "says": "well done! (to someone who is working or has just finished)",
+    "wiktionary": "en-kuuṣẹ-yo-intj-cagWv-jg"
+   },
+   "en": "well done!",
+   "lit": "greetings for your work",
+   "tell": "Say it to anybody you pass who is working. It costs nothing, and they will thank you.",
+   "parts": [
+    "ku_greetings",
+    "ise_work"
+   ],
+   "how": "said"
+  },
+  "ileese_company": {
+   "text": "iléeṣẹ́",
+   "will": "ileese_company",
+   "source": {
+    "draft": "plan/etymology-queue/iṣẹ́.json",
+    "class": "WIKTIONARY",
+    "says": "company, firm; factory, workshop",
+    "wiktionary": "en-ileeṣẹ-yo-noun-5wfPhLrg"
+   },
+   "en": "company, factory",
+   "lit": "a house of work",
+   "tell": "Another house.",
+   "parts": [
+    "ile_home",
+    "ise_work"
+   ],
+   "how": "said"
+  },
+  "ranse_send_message": {
+   "text": "ránṣẹ́",
+   "will": "ranse_send_message",
+   "source": {
+    "draft": "plan/etymology-queue/iṣẹ́.json",
+    "class": "WIKTIONARY",
+    "says": "to send or dispatch a message or errand",
+    "wiktionary": "en-ranṣẹ-yo-verb-ik-EKe49"
+   },
+   "en": "send a message",
+   "lit": "send work",
+   "tell": "The message is an errand, and somebody has to run it.",
+   "parts": [
+    "ran_send",
+    "ise_work"
+   ],
+   "how": "said"
+  },
+  "binu_to_be_angry": {
+   "text": "bínú",
+   "will": "binu_to_be_angry",
+   "source": {
+    "draft": "plan/etymology-queue/gbaná jẹ.json",
+    "class": "PUBLISHED",
+    "says": "to get angry",
+    "published": "University of Georgia Yoruba lessons, unit 4 glossary, https://africa.uga.edu/Yoruba/unit_04/glossary.html: \"Bínú: To get angry\""
+   },
+   "en": "be angry",
+   "lit": "angry inside",
+   "tell": "The feelings live in {inu_inside}, inside.",
+   "parts": [
+    "bi_to_be_angry",
+    "inu_inside"
+   ],
+   "how": "said"
+  },
+  "idunnu_happiness": {
+   "text": "ìdùnnú",
+   "will": "idunnu_happiness",
+   "source": {
+    "draft": "plan/etymology-queue/dùn.json",
+    "class": "PUBLISHED",
+    "says": "happiness, gladness",
+    "published": "YorubaWord.com, entry \"ìdùnnú\", https://www.yorubaword.com/entries/%C3%ACd%C3%B9nn%C3%BA: \"Gladness, happiness.\""
+   },
+   "en": "happiness",
+   "lit": "sweetness inside",
+   "tell": "The same sweetness that you carry when you enjoy yourself.",
+   "parts": [
+    "i",
+    "dun_to_be_sweet",
+    "inu_inside"
+   ],
+   "how": "said"
+  },
+  "ran_lowo_help": {
+   "text": "ràn lọ́wọ́",
+   "kit": "ran_lowo_help",
+   "source": {
+    "dictionary": "ran_lowo_help",
+    "says": "to help"
+   },
+   "en": "help",
+   "lit": "send, and have a hand",
+   "tell": "Lend a hand, says English. It is not far off.",
+   "parts": [
+    "ran_send",
+    "-ni-_to_have",
+    "owo_hand"
+   ],
+   "how": "said"
+  },
+  "atelewo_palm": {
+   "text": "àtẹ́lẹwọ́",
+   "kit": "atelewo_palm",
+   "source": {
+    "dictionary": "atelewo_palm",
+    "says": "palm (of hand)"
+   },
+   "en": "palm of the hand",
+   "lit": "the flat underside of the hand",
+   "tell": "Turn your hand over, and there it is.",
+   "parts": [
+    "atele-_underside",
+    "owo_hand"
+   ],
+   "how": "said"
+  },
+  "atelese_sole": {
+   "text": "àtẹ́lẹsẹ̀",
+   "kit": "atelese_sole",
+   "source": {
+    "dictionary": "atelese_sole",
+    "says": "sole of foot"
+   },
+   "en": "sole of the foot",
+   "lit": "the flat underside of the foot",
+   "tell": "The palm of the hand is made in the same way.",
+   "parts": [
+    "atele-_underside",
+    "ese"
+   ],
+   "how": "said"
+  },
+  "imo_knowledge": {
+   "text": "ìmọ̀",
+   "will": "imo_knowledge",
+   "source": {
+    "draft": "plan/etymology-queue/ìmọ̀lára.json",
+    "class": "WIKTIONARY",
+    "says": "knowledge",
+    "wiktionary": "en-imọ-yo-noun-4PiVhy1l"
+   },
+   "en": "knowledge",
+   "lit": "the knowing",
+   "tell": "Give it a body, and it turns into a feeling.",
+   "parts": [
+    "i",
+    "mo_know"
+   ],
+   "how": "said"
+  },
+  "eko_lesson": {
+   "text": "ẹ̀kọ́",
+   "will": "eko_lesson",
+   "source": {
+    "draft": "plan/etymology-pilot/akẹ́kọ̀ọ́.json",
+    "class": "WIKTIONARY",
+    "says": "lesson; education",
+    "wiktionary": "en-ẹkọ-yo-noun-t45YdQ1P"
+   },
+   "en": "lesson, education",
+   "lit": "the thing of learning",
+   "tell": "Then somebody has to go and learn it.",
+   "parts": [
+    "e-_dot_low_nominalizing_prefix",
+    "ko_to_learn"
+   ],
+   "how": "said"
+  },
+  "akekoo_student": {
+   "text": "akẹ́kọ̀ọ́",
+   "will": "akekoo_student",
+   "source": {
+    "draft": "plan/etymology-pilot/akẹ́kọ̀ọ́.json",
+    "class": "WIKTIONARY",
+    "says": "student, learner",
+    "wiktionary": "en-akẹkọọ-yo-noun-Q38pJtif"
+   },
+   "en": "student",
+   "lit": "the one that learns the lesson",
+   "tell": "The learning is in there twice, and any student will tell you why.",
+   "parts": [
+    "a",
+    "ko_to_learn",
+    "eko_lesson"
+   ],
+   "how": "said"
+  },
+  "ife_love": {
+   "text": "ìfẹ́",
+   "kit": "ife_love",
+   "source": {
+    "dictionary": "ife_love",
+    "says": "love"
+   },
+   "en": "love",
+   "lit": "the wanting",
+   "tell": "To want and to love are one word here.",
+   "parts": [
+    "i",
+    "fe_want"
+   ],
+   "how": "said"
+  },
+  "mu_omi_drink_water": {
+   "text": "mu omi",
+   "kit": "mu_omi_drink_water",
+   "source": {
+    "dictionary": "mu_omi_drink_water",
+    "says": "Drink water"
+   },
+   "en": "drink water",
+   "lit": "drink water",
+   "tell": "Nothing hidden this time. The words only hold hands.",
+   "parts": [
+    "mu_to_drink",
+    "omi_water"
+   ],
+   "how": "said"
+  },
+  "ijapa_inu_omi_aquatic_turtle": {
+   "text": "ìjàpá inú omi",
+   "kit": "ijapa_inu_omi_aquatic_turtle",
+   "source": {
+    "dictionary": "ijapa_inu_omi_aquatic_turtle",
+    "says": "A turtle that lives in the water, such as a river, lake, or the ocean; an aquatic turtle"
+   },
+   "en": "turtle",
+   "lit": "a tortoise inside the water",
+   "tell": "Pick up a tortoise, put it in the river, and change its name.",
+   "parts": [
+    "ijapa_tortoise",
+    "inu_inside",
+    "omi_water"
+   ],
+   "how": "said"
+  },
+  "dara_to_be_good": {
+   "text": "dára",
+   "will": "dara_to_be_good",
+   "source": {
+    "draft": "plan/etymology-pilot/dára.json",
+    "class": "WIKTIONARY",
+    "says": "to be good, fine, fair",
+    "wiktionary": "en-dara-yo-verb-ped67Ub9"
+   },
+   "en": "be good, be fine",
+   "lit": "a good body",
+   "tell": "When things are well, the body is good.",
+   "parts": [
+    "da_to_be_good",
+    "ara"
+   ],
+   "how": "said"
+  },
+  "ere_idaraya_sport": {
+   "text": "eré ìdárayá",
+   "will": "ere_idaraya_sport",
+   "source": {
+    "draft": "plan/etymology-queue/agbára.json",
+    "class": "WIKTIONARY",
+    "says": "game, sport, exercise",
+    "wiktionary": "en-ere_idaraya-yo-noun-6uyUxASV"
+   },
+   "en": "sport, exercise",
+   "lit": "play that makes the body lively",
+   "tell": "Everything a sports teacher wants to say, in one go.",
+   "parts": [
+    "ere_game",
+    "i",
+    "da_create",
+    "ara",
+    "ya"
+   ],
+   "how": "said"
+  },
+  "sere_play": {
+   "text": "ṣeré",
+   "kit": "sere_play",
+   "source": {
+    "dictionary": "sere_play",
+    "says": "to play, to play a game"
+   },
+   "en": "play",
+   "lit": "do play",
+   "tell": "You do it, as you do work.",
+   "parts": [
+    "se_to_do",
+    "ere_game"
+   ],
+   "how": "said"
+  },
+  "ibi_birth": {
+   "text": "ìbí",
+   "will": "ibi_birth",
+   "source": {
+    "draft": "plan/etymology-queue/kú.json",
+    "class": "WIKTIONARY",
+    "says": "birth",
+    "wiktionary": "en-ibi-yo-noun-96GGEfQu"
+   },
+   "en": "birth",
+   "lit": "the giving birth",
+   "tell": "Add a day, and there will be cake.",
+   "parts": [
+    "i",
+    "bi_to_give_birth"
+   ],
+   "how": "said"
+  },
+  "ojo-ibi_birthday": {
+   "text": "ọjọ́-ìbí",
+   "will": "ojo-ibi_birthday",
+   "source": {
+    "draft": "plan/etymology-queue/kú.json",
+    "class": "WIKTIONARY",
+    "says": "birthday",
+    "wiktionary": "en-ọjọ-ibi-yo-noun-BCLULGib"
+   },
+   "en": "birthday",
+   "lit": "the day of the birth",
+   "tell": "Just as in English.",
+   "parts": [
+    "ojo_day",
+    "ibi_birth"
+   ],
+   "how": "said"
+  },
+  "soro_talk": {
+   "text": "sọ̀rọ̀",
+   "kit": "soro_talk",
+   "source": {
+    "dictionary": "soro_talk",
+    "says": "to talk"
+   },
+   "en": "talk",
+   "lit": "say words",
+   "tell": "The two of them run into one.",
+   "parts": [
+    "so_say",
+    "oro_word"
+   ],
+   "how": "said"
+  },
+  "asoromagbesi_radio": {
+   "text": "asọ̀rọ̀mágbèsì",
+   "kit": "asoromagbesi_radio",
+   "source": {
+    "dictionary": "asoromagbesi_radio",
+    "says": "radio"
+   },
+   "en": "radio",
+   "lit": "the one that talks and takes no answer",
+   "tell": "Try arguing with it.",
+   "parts": [
+    "a",
+    "soro_talk",
+    "ma_not",
+    "gba_to_take",
+    "esi_answer"
+   ],
+   "how": "said"
+  },
+  "amohunmaworan_television": {
+   "text": "amóhùnmáwòrán",
+   "kit": "amohunmaworan_television",
+   "source": {
+    "dictionary": "amohunmaworan_television",
+    "says": "Television, TV; literally a thing that catches sound and picture"
+   },
+   "en": "television",
+   "lit": "the one that catches voices and pictures",
+   "tell": "Imagine being asked to name the first one you ever saw.",
+   "parts": [
+    "a",
+    "mu_take",
+    "ohun_voice",
+    "mo_against",
+    "aworan_picture"
+   ],
+   "how": "said"
+  },
+  "ayokele_car": {
+   "text": "ayọ́kẹ́lẹ́",
+   "will": "ayokele_car",
+   "source": {
+    "draft": "plan/etymology-queue/ayọ́kẹ́lẹ́.json",
+    "class": "PUBLISHED",
+    "says": "a private car; literally, that which slips along quietly",
+    "published": "YorubaWord.com, entry \"ayọ́kẹ́lé\", https://www.yorubaword.com/entries/ayọ́kẹ́lé (Noun, \"A private vehicle associated with comfort and quiet movement\", updated 21 Dec 2026); the literal meaning is put together from its Gloss lines \"a - that which\", \"yọ́ - sneak, tiptoe\", \"kẹ́lẹ́ - quietly\""
+   },
+   "en": "car",
+   "lit": "the one that slips along quietly",
+   "tell": "It must have been a very good car.",
+   "parts": [
+    "a",
+    "yo_to_sneak",
+    "kele_quietly"
+   ],
+   "how": "said"
+  },
+  "igbeyawo_wedding": {
+   "text": "ìgbéyàwó",
+   "will": "igbeyawo_wedding",
+   "source": {
+    "draft": "plan/etymology-queue/agbára.json",
+    "class": "WIKTIONARY",
+    "says": "wedding; marriage",
+    "wiktionary": "en-igbeyawo-yo-noun-Ei39fzxW"
+   },
+   "en": "wedding, marriage",
+   "lit": "taking a wife",
+   "tell": "{gbe} once more. Here it is said of a bride.",
+   "parts": [
+    "i",
+    "gbe",
+    "iyawo_wife"
+   ],
+   "how": "said"
+  },
+  "igbalejo_hospitality": {
+   "text": "ìgbàlejò",
+   "kit": "igbalejo_hospitality",
+   "source": {
+    "dictionary": "igbalejo_hospitality",
+    "says": "hospitality"
+   },
+   "en": "hospitality",
+   "lit": "taking in guests",
+   "tell": "There is a room for it.",
+   "parts": [
+    "i",
+    "gba_to_take",
+    "alejo_guest"
+   ],
+   "how": "said"
+  },
+  "yara_igbalejo_living_room": {
+   "text": "yàrá ìgbàlejò",
+   "kit": "yara_igbalejo_living_room",
+   "source": {
+    "dictionary": "yara_igbalejo_living_room",
+    "says": "living room, parlor"
+   },
+   "en": "living room",
+   "lit": "the room for taking in guests",
+   "tell": "The best chairs are in here.",
+   "parts": [
+    "yara_room",
+    "igbalejo_hospitality"
+   ],
+   "how": "said"
+  },
+  "elede_pig": {
+   "text": "ẹlẹ́dẹ̀",
+   "kit": "elede_pig",
+   "source": {
+    "dictionary": "elede_pig",
+    "says": "pig, swine"
+   },
+   "en": "pig",
+   "lit": "the one who has softness",
+   "tell": "Kindly put.",
+   "parts": [
+    "oni",
+    "e-_dot_low_nominalizing_prefix",
+    "de_soft"
+   ],
+   "how": "said"
+  },
+  "jiya_to_suffer": {
+   "text": "jìyà",
+   "will": "jiya_to_suffer",
+   "source": {
+    "draft": "plan/etymology-queue/gbaná jẹ.json",
+    "class": "WIKTIONARY",
+    "says": "to suffer",
+    "wiktionary": "en-jiya-yo-verb-Crk7pLfN"
+   },
+   "en": "suffer",
+   "lit": "eat suffering",
+   "tell": "You eat it, whether you are hungry or not.",
+   "parts": [
+    "je_eat",
+    "iya_suffering"
+   ],
+   "how": "said"
+  },
+  "jije_eating": {
+   "text": "jíjẹ",
+   "kit": "jije_eating",
+   "source": {
+    "dictionary": "jije_eating",
+    "says": "eating; the act of eating"
+   },
+   "en": "eating",
+   "lit": "eat, eat",
+   "tell": "Said twice, the doing becomes a thing.",
+   "parts": [
+    "je_eat",
+    "je_eat"
+   ],
+   "how": "said"
+  },
+  "ounje_food": {
+   "text": "oúnjẹ",
+   "kit": "ounje_food",
+   "source": {
+    "dictionary": "ounje_food",
+    "says": "food"
+   },
+   "en": "food",
+   "lit": "a thing for eating",
+   "tell": "Two letters went missing on the way to the table.",
+   "parts": [
+    "ohun_thing",
+    "jije_eating"
+   ],
+   "how": "said"
+  },
+  "fowokan_touch": {
+   "text": "fọwọ́kàn",
+   "kit": "fowokan_touch",
+   "source": {
+    "dictionary": "fowokan_touch",
+    "says": "To touch (with hand)"
+   },
+   "en": "touch",
+   "lit": "use the hand to touch",
+   "tell": "Usually said to somebody who should not.",
+   "parts": [
+    "fi_to_use_something_to_do_something_else",
+    "owo_hand",
+    "kan_touch"
+   ],
+   "how": "said"
+  },
+  "agbejoro_lawyer": {
+   "text": "agbẹjọ́rò",
+   "will": "agbejoro_lawyer",
+   "source": {
+    "draft": "plan/etymology-queue/agbára.json",
+    "class": "WIKTIONARY",
+    "says": "lawyer",
+    "wiktionary": "en-agbẹjọro-yo-noun-H~Uh3Zmo"
+   },
+   "en": "lawyer",
+   "lit": "the one that takes the case and thinks",
+   "tell": "You would hope so.",
+   "parts": [
+    "a",
+    "gba_to_take",
+    "ejo_case",
+    "ro_think"
+   ],
+   "how": "said"
+  },
+  "sise_to_work": {
+   "text": "ṣiṣẹ́",
+   "will": "sise_to_work",
+   "source": {
+    "draft": "plan/etymology-queue/takuntakun.json",
+    "class": "WIKTIONARY",
+    "says": "to work, to do work",
+    "wiktionary": "en-ṣiṣẹ-yo-verb-5qTsaA0x"
+   },
+   "en": "work",
+   "lit": "do work",
+   "tell": "Beside {sere_play}, do play. The choice is yours.",
+   "parts": [
+    "se_to_do",
+    "ise_work"
+   ],
+   "how": "said"
+  },
+  "lale_at_night": {
+   "text": "lálẹ́",
+   "kit": "lale_at_night",
+   "source": {
+    "dictionary": "lale_at_night",
+    "says": "At night, in the night"
+   },
+   "en": "at night",
+   "lit": "in the night",
+   "tell": "In front of a vowel, {ni} is said with an l.",
+   "parts": [
+    "ni",
+    "ale_evening"
+   ],
+   "how": "said"
+  }
+ }
+}

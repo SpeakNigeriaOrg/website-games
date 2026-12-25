@@ -5,9 +5,11 @@
 //
 //   words      kit ids with a picture: what the games and the review ask about
 //   small      the other words the trail teaches, and the ones built from them: keys of vocab
-//   vocab      words with no picture, or none of their own in the kit, and shorter English for some: see words.js. bound: a piece that is never said alone
+//   vocab      words with no picture, or none of their own in the kit, and shorter English for some: see words.js. bound: a piece that is never said alone. { web: key }: a word the kit does not have, with its source, from wordweb/words.json
 //   art        { kit id: name of a picture in bundle/art/ }
 //   apart      groups of words whose pictures could each be a right answer for the other: never two of a group in one question of the review
+//   core       words the mix always asks for
+//   ends, takes, mixed   the heading over its sentences before the end; how long it takes; what the last card of the mix says
 //   steps      id     never reuse or rename: progress is kept under it
 //              kind   what the learner does: Listen, Watch, Explore, Take apart, Build, Play, Use, Check
 //              page   the folder that opens, from dev/games/;  query: what else it is opened with;  focus, review, level, job: as for any game (engine.js, path)
@@ -16,9 +18,10 @@
 //              note   for whoever edits the trail: why the step is here. Never shown
 //              teaches   the words that are new in this step, and explained in it
 //              learned   one line on the end card: what the learner has got out of the step
+//              names  true: a word that has been answered is written for a moment, with its English (engine/trail.js)
 //              optional  true: never recommended before the rest, and marked so
 //              find   words to find there: small pictures that light up as each is heard
-//              done   'finished' the page says when its round, lesson or film is over;  { found: n } n of the words in `find` have been heard
+//              done   'finished' the page says when its round, lesson or film is over;  { found: n } n of the words in `find` have been heard;  { kept, field, count } a page that knows nothing of trails has `count` things in the list `field` of its own localStorage key `kept`
 //              says      a line the page shows about one of its words or sentences, by kit id or example id, once that has been done or heard
 //              builds    page blocks/: sentences to build, [{ ex, keys: its words in order, extra: words that do not belong, pic: a picture in bundle/art/ }]
 //              words     page patterns/ with bare: what each word of a sentence is, for whoever touches it: { ex: [keys] }
@@ -27,9 +30,12 @@
 //   later      trails that are planned, not built, and what of this one they would bring back: [{ title, words }]
 const HUNGRY = 'b52f48dd-a8ea-49de-8e6d-312629993bbd', WANT_EAT = '0235b1d2-f098-484c-847d-6d5c32d4f0f2', EATEN = '7c099fec-3a22-4232-9054-7c6a996c6c69', WANT_FOOD = '100dd84d-f51a-4949-8174-788f330d2741',
   WANT_YAM = 'b92ba7e7-1f0d-45cb-823c-164f0a264d29', WANT_DRINK = 'a2921261-9a83-4eee-9e8e-8de75b6b558d', RAT = 'a72f1951-e984-4cc4-acf2-f1ffdd3796f2', FISHERMEN = 'b30695a5-53c2-4933-8895-98d6ffc2deec';
+const LEOPARD = 'f36094d5-cc68-490e-9d77-79676652e020', BOOK = '76006ca9-fffc-42d6-8806-204a1d1fb08c', PILLOW = 'b07dd0d0-6855-42b7-b6ae-0dd1d9db4a2d', PORTER = '463564ef-308e-4f07-b12d-485db28bd509', WATER = 'b7c3a3fd-055b-47dd-b089-dc1c55d21b98';
+const web = (...keys) => Object.fromEntries(keys.map((k) => [k, { web: k }]));
 export const BUNDLES = [
   {
     id: 'eat', title: 'Hunger Is Killing Me', img: 'bundle/art/cover.webp',
+    ends: 'What the girl and Father say', takes: 'half an hour', mixed: 'You can follow all of this in Yorùbá now: a girl who is hungry, what she wants, and that she has eaten. Come back in a few days and see how much has stayed.',
     lead: 'That is how you say you are hungry in Yorùbá: {ex:' + HUNGRY + '}. A girl says it in front of an empty plate, a fisherman turns out to have something to do with it, and by the time Father says it in the kitchen you will know every word.',
     words: ['iresi_rice', 'isu_yam', 'iyan_pounded_yam', 'ewa_beans', 'ounje_food', 'jeun_eat', 'mu_to_drink', 'mu_omi_drink_water', 'ebi_hunger', 'pa_kill', 'peja_to_fish', 'ile_idana_kitchen'],
     small: ['je', 'omi', 'mo', 'fe', 'ti', 'n', 'mi', 'e', 'mu_take', 'gba_sweep', 'gba_to_take', 'eja', 'apeja', 'ina_fire', 'dana_cook', 'idana_cooking'],
@@ -126,6 +132,85 @@ export const BUNDLES = [
     sentences: [
       { ex: HUNGRY, word: 'ebi_hunger' }, { ex: WANT_EAT, word: 'jeun_eat' }, { ex: EATEN, word: 'jeun_eat' }, { ex: WANT_FOOD, word: 'ounje_food' }, { ex: WANT_YAM, word: 'isu_yam' }, { ex: WANT_DRINK, word: 'mu_to_drink' },
     ],
+    revisits: [],
+    later: [],
+  },
+  {
+    id: 'strength', title: 'The Girl Who Lifted an Elephant', img: 'bundle/art/cover_lift.webp',
+    ends: 'What you will hear on the way', takes: 'half an hour', mixed: 'A leopard, a rock, a pillow and a hug, and somebody carrying things. Come back in a few days and see how much has stayed.',
+    lead: 'Everybody agrees that a leopard is strong. This girl is not, yet. You will help her find her strength in her father’s yard, and you will find out what is inside the Yorùbá word for it. By the end there is very little that she cannot lift.',
+    core: ['gbe_put', 'ara_body', 'ese_leg'],
+    words: ['ekun_leopard', 'gbe_put', 'ara_body', 'ese_leg', 'rin_lara_tickle', 'dimora_hug', 'awo_plate', 'okuta_stone', 'eti_ear', 'irun_hair', 'irori_pillow', 'erin_elephant'],
+    small: ['agbara', 'lagbara', 'alagbara', 'gbera', 'gbera_ga', 'igberaga', 'igbese', 'gbadun', 'agbawo', 'gbokan_le', 'gbese_le', 'a', 'oni', 'okan', 'adun', 'ga', 'le', 'mo', 'iwe', 'my', 'si', 'ori_head', 'tabili_table'],
+    vocab: {
+      ...web('agbara', 'alagbara', 'gbera', 'gbera_ga', 'igberaga', 'igbese', 'gbadun', 'agbawo', 'gbokan_le', 'gbese_le', 'a', 'oni', 'i', 'okan', 'adun', 'ga', 'le'), lagbara: { ex: LEOPARD, i: 4, en: 'strong' },
+      ekun_leopard: { kit: 'ekun_leopard', en: 'leopard' }, is: { kit: 'je_to_be', en: 'is' }, eranko: { ex: LEOPARD, i: 2, en: 'animal' }, to: { ex: LEOPARD, i: 3, en: 'that' },
+      gbe_put: { kit: 'gbe_put', en: 'carry, lift' }, mo: { kit: 'mo_i', en: 'I' }, iwe: { ex: BOOK, i: 2, en: 'book' }, my: { kit: 'mi_my', en: 'my' }, si: { ex: BOOK, i: 4, en: 'to' }, ori_head: { kit: 'ori_head', en: 'head, the top' }, tabili_table: { kit: 'tabili_table', en: 'table' },
+      baba: { kit: 'baba_father', en: 'father' }, irori_pillow: { kit: 'irori_pillow', en: 'pillow' }, ibusun_bed: { kit: 'ibusun_bed', en: 'bed' }, porter: { ex: PORTER, i: 0, en: 'porter' }, naa: { ex: PORTER, i: 1, en: 'the' }, load: { ex: PORTER, i: 3, en: 'load' }, lo_go: { kit: 'lo_go', en: 'go' }, oja_market: { kit: 'oja_market', en: 'market' },
+      child: { kit: 'omo_child', en: 'child' }, water: { kit: 'omi_water', en: 'water' }, ru_carry: { kit: 'ru_carry', en: 'carry on the head' },
+      ara_body: { kit: 'ara_body', en: 'body' }, rin_tickle: { kit: 'rin_tickle', en: 'tickle' }, ni_at: { kit: 'ni_at', en: 'on, in' }, rin_lara_tickle: { kit: 'rin_lara_tickle', en: 'tickle' }, di_bind: { kit: 'di_bind', en: 'tie' }, mo_against: { kit: 'mo_against', en: 'against' }, dimora_hug: { kit: 'dimora_hug', en: 'hug' },
+      ese_leg: { kit: 'ese_leg', en: 'foot, leg' }, eti_ear: { kit: 'eti_ear', en: 'ear' }, irun_hair: { kit: 'irun_hair', en: 'hair' }, awo_plate: { kit: 'awo_plate', en: 'dish' }, okuta_stone: { kit: 'okuta_stone', en: 'rock' }, erin_elephant: { kit: 'erin_elephant', en: 'elephant' },
+    },
+    art: { ekun_leopard: 'leopard', gbe_put: 'lift', ara_body: 'body', dimora_hug: 'hug', rin_lara_tickle: 'tickle', rin_tickle: 'feather', ese_leg: 'foot', awo_plate: 'dish', okuta_stone: 'rock', di_bind: 'tie' },
+    apart: [['ara_body', 'gbe_put'], ['ara_body', 'dimora_hug'], ['ara_body', 'rin_lara_tickle'], ['ara_body', 'ese_leg']],
+    near: [['gbe_put', 'dimora_hug', 'rin_lara_tickle'], ['ekun_leopard', 'erin_elephant', 'okuta_stone'], ['awo_plate', 'okuta_stone', 'irori_pillow'], ['ese_leg', 'eti_ear', 'irun_hair'], ['ara_body', 'eti_ear', 'erin_elephant']],
+    steps: [
+      { id: 'leopard', kind: 'Watch', title: 'The leopard on the rock', page: 'wordweb/', query: { scene: 'leopard' }, focus: ['ekun_leopard'], teaches: ['ekun_leopard', 'is', 'eranko', 'to', 'lagbara', 'agbara'], img: 'bundle/thumbs/s_leopard.jpg', done: 'finished',
+        about: 'Somebody has something to say about {ekun_leopard}, the leopard. Listen to the last word most of all. You will meet it again.',
+        todo: 'Listen to what is said about the leopard. Then touch each word to find out what it means. If it goes by too fast, press “Slowly”.',
+        note: 'The one recorded sentence with agbára in it: tó lágbára, that has strength. It opens the trail with its English and closes it without. The word for strength cannot be heard any other way yet.' },
+      { id: 'carry', kind: 'Explore', title: 'Four people carry something', page: 'lift/', query: { part: 'things' }, focus: ['gbe_put'], teaches: ['gbe_put', 'mo', 'iwe', 'my', 'si', 'ori_head', 'tabili_table', 'baba', 'irori_pillow', 'ibusun_bed', 'porter', 'naa', 'load', 'lo_go', 'oja_market', 'child', 'water', 'ru_carry'], img: 'bundle/thumbs/s_carry.jpg', done: 'finished',
+        about: 'Before anybody can be strong, there has to be something to carry. A book, a pillow, a heavy load and a bucket of water are waiting for you to pick them up.',
+        todo: 'Take hold of a thing and lift it. Somebody will carry it where it belongs, and you will hear them say so.',
+        learned: '{gbe_put} is what you do when you lift a thing, carry it, or put it somewhere.',
+        note: 'gbé four times in whole recordings, with four people and four things, so that it is the only word that stays. Every word of each sentence can be touched for its English. Two of the sentences come back in “Say who carried what”.' },
+      { id: 'body', kind: 'Take apart', title: 'There is a body in a hug', page: 'blocks/', focus: ['rin_lara_tickle', 'dimora_hug'], teaches: ['rin_tickle', 'ni_at', 'ara_body', 'rin_lara_tickle', 'di_bind', 'mo_against', 'dimora_hug'], job: 'teach', img: 'bundle/thumbs/s_body.jpg', done: 'finished',
+        about: 'You cannot tickle or hug anybody without a body, and in Yorùbá the body is in the word as well. Open up {rin_lara_tickle}, tickle, and {dimora_hug}, hug. The body is {ara_body}, and in one of them it has lost a letter.',
+        todo: 'Touch a brick to pull it out of the word. When they are all out, touch the green button to put the word back together.',
+        says: { rin_lara_tickle: '{rin_tickle} is tickle, {ni_at} is on, and {ara_body} is the body. In front of {ara_body}, {ni_at} is said with an l, and the two of them run together.', dimora_hug: 'Tie yourself against somebody’s body, and that is a hug: {di_bind}, {mo_against}, {ara_body}.' },
+        learned: 'The body is {ara_body}, and it likes to hide at the end of a word.',
+        note: 'ara by way of two warm words that are both recorded, both approved to be taught, and easy to picture. It loses its first letter in dìmọ́ra as it will in gbéra, so the learner has seen that once before it matters.' },
+      { id: 'giant', kind: 'Play', title: 'Tickle the giant', page: 'giant/', focus: ['ese_leg', 'eti_ear', 'irun_hair'], teaches: ['ese_leg', 'eti_ear', 'irun_hair'], level: 1, job: 'practice', img: 'bundle/thumbs/s_giant.jpg', done: 'finished',
+        about: 'You know how to say tickle, and here is somebody very large to tickle. Listen for {ese_leg}, his foot, because you are going to need that word in a minute.',
+        todo: 'Listen for a part of the giant’s body, and touch him there. If you are not sure, touch him anyway, and he will tell you what that is called, if he knows.',
+        learned: '{ese_leg} is a foot, and the whole leg too.',
+        note: 'A burst of play with the body straight after ara and tickle. ẹsẹ̀ is the one that matters: a step and a ban are both made with it. The ear and the hair are only company. On a trail he writes what he asks for, with its English the first time, and names whatever was touched instead (giant/app.js, write).' },
+      { id: 'lift', kind: 'Play', title: 'Lift her, and see what happens', page: 'lift/', focus: ['gbe_put', 'ara_body', 'ese_leg', 'awo_plate'], teaches: ['a', 'i', 'oni', 'okan', 'adun', 'ga', 'le', 'awo_plate', 'okuta_stone', 'erin_elephant', 'gbera', 'gbera_ga', 'igberaga', 'igbese', 'gbadun', 'agbawo', 'gbokan_le', 'gbese_le', 'alagbara'], img: 'bundle/thumbs/s_lift.jpg', done: 'finished',
+        about: 'You can lift a book and a pillow. What happens if you lift the girl herself, or only her foot? Yorùbá has a word for nearly all of it, and she will show you what each one means.',
+        todo: 'Take hold of anything and lift it: her body, her foot, her heart, the dish. Every word you find makes her stronger, and there is a rock waiting.',
+        learned: 'What carries the body is strength, {agbara}. You made that word, and you saw her find it.',
+        note: 'The heart of the trail, and the game that only this family of words could have. gbé and ara, ẹsẹ̀ and àwo are known and heard; the words they make are guessed from what happens to her. agbára is made when she can lift the rock.' },
+      { id: 'web', kind: 'Explore', title: 'Follow the threads', page: 'wordweb/', query: { from: 'agbara', enough: 6 }, focus: [], teaches: [], img: 'bundle/thumbs/s_web.jpg', done: 'finished',
+        about: '{agbara} hangs in a web with ninety other words, and they are all joined. Follow a piece out of one word and see where it comes up again: there is a way from the newspaper to a hug, and from the radio to a terrible temper.',
+        todo: 'Pull the word apart, and follow whatever you like. “Find the way” sends you from one word to another, and “Loose pieces” lets you make words yourself.',
+        note: 'Three things to do with one web (wordweb/): wander, find the way between two words, put loose pieces together. The step is done after six words opened or made, or one way found. The pieces and what they say together come before the meaning, so there is always something to guess from. The first word is pulled apart by hand, and after that a word opens when it is touched. Words made in the lifting game say what they mean straight away; the rest wait for “Show me”.' },
+      { id: 'tones', kind: 'Play', title: 'Sing up a storm', page: 'agbara-tones/', focus: [], teaches: [], img: 'agbara-tones/thumb.jpg', done: { kept: 'yo-agbara-tones-v1', field: 'found', count: 5 },
+        about: '{agbara} has the same letters as a fence, a flood and two other things, and only the tune of your voice tells them apart. Sing one, and it happens in the yard, so be a little careful with the flood.',
+        todo: 'Move the three notes up or down, press “Sing it”, and see what comes. There are five words to find.',
+        note: 'The five words spelled a-gba-ra. It comes when agbára is an old friend and before the car, and it is the one step where the tune of the word can be met without a recording. The page is another agent’s and says nothing to the trail: see done.kept.' },
+      { id: 'race', kind: 'Play', title: 'Out for a drive', page: 'rally/', query: { mode: 'pictures', only: 1 }, focus: ['ekun_leopard', 'erin_elephant', 'ese_leg', 'okuta_stone', 'awo_plate', 'eti_ear'], teaches: [], names: true, level: 2, job: 'practice', img: 'bundle/thumbs/s_race.jpg', done: 'finished',
+        about: 'You have earned a drive, so take the car out. The leopard, the elephant, the rock and somebody’s ear are all hanging over the road, and somebody is calling out where to go.',
+        todo: 'Listen for the word, then touch the left or the right side of the road to drive through its gate.',
+        learned: 'A leopard, an elephant, a foot, an ear, a rock and a dish. You have met every one of them on this trail.',
+        note: 'Only words with recordings that pass, and only words nobody can have missed. names: each is written once it has been answered. It comes after two steps full of words without one.' },
+      { id: 'say', kind: 'Build', title: 'Say who carried what', page: 'blocks/', focus: ['ekun_leopard', 'gbe_put', 'irori_pillow'], teaches: [], job: 'apply', img: 'bundle/thumbs/s_say.jpg', done: 'finished',
+        about: 'Now you do the talking. Tell somebody about the leopard first. Then say where you put your book, and what Father did with the pillow. In both of those, {si} {ori_head} is how you say onto: to the top of.',
+        todo: 'Read what you want to say, and touch the words in the order you would say them. If you are stuck, the speaker will say it for you.',
+        builds: [{ ex: LEOPARD, keys: ['ekun_leopard', 'is', 'eranko', 'to', 'lagbara'], extra: ['gbe_put'], pic: 'leopardwide' }, { ex: BOOK, keys: ['mo', 'gbe_put', 'iwe', 'my', 'si', 'ori_head', 'tabili_table'], extra: [], pic: 'bookput' }, { ex: PILLOW, keys: ['baba', 'gbe_put', 'irori_pillow', 'si', 'ori_head', 'ibusun_bed'], extra: ['tabili_table'], pic: 'pillowput' }],
+        learned: 'The book and the pillow are both where they belong, and {gbe_put} put them there.',
+        note: 'The last two sentences are one pattern with other words in it, and only the second and third have gbé. Only whole recordings.' },
+      { id: 'again', kind: 'Listen', title: 'The leopard again', page: 'wordweb/', query: { scene: 'leopard', bare: 1 }, focus: ['ekun_leopard'], teaches: [], job: 'apply', img: 'bundle/thumbs/s_again.jpg', done: 'finished',
+        about: 'She is still on her rock, and they are still saying the same thing about her. The first time, you were told what the last word means. Now you can open it yourself.',
+        todo: 'Listen first. Then touch the words, and open the last one until there is nothing left to open.',
+        words: { [LEOPARD]: ['ekun_leopard', 'is', 'eranko', 'to', 'lagbara'] },
+        learned: 'The leopard has {agbara}: {a}, the one that, {gbe_put}, carries, {ara_body}, the body.',
+        note: 'The opening without its English. The end of the trail.' },
+      { id: 'review', kind: 'Check', title: 'For another day', page: 'bundle/review/', focus: ['ekun_leopard', 'gbe_put', 'ara_body', 'ese_leg', 'rin_lara_tickle', 'dimora_hug', 'awo_plate', 'okuta_stone', 'eti_ear', 'irun_hair', 'irori_pillow', 'erin_elephant'], teaches: [], level: 1, job: 'check', optional: true, img: 'bundle/review/thumb.jpg', done: 'finished',
+        about: 'Come back tomorrow, or later in the week, and see how much has stayed. The leopard, the elephant, the hug and the pillow come in any order, and so do the pieces of strength.',
+        todo: 'Listen, and touch the picture or the English that matches.',
+        note: 'Only words that can be heard are asked.' },
+    ],
+    sentences: [{ ex: LEOPARD, word: 'ekun_leopard' }, { ex: BOOK, word: 'gbe_put' }, { ex: PILLOW, word: 'irori_pillow' }],
     revisits: [],
     later: [],
   },

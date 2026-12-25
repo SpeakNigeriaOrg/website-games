@@ -28,9 +28,11 @@ for (const w of words) {
 // the others have no picture here. One without a good recording of its own is heard in a sentence of the trail that has it, or only written
 const bare = (t) => t.toLowerCase().replace(/[.,!?]/g, ''), inSentence = (w) => K.sentence(B.vocab[w.key]?.ex) ?? lines.find((l) => l.words.some((t) => bare(t) === w.text));
 for (const w of small) {
-  const s = w.url ? null : inSentence(w), b = make(w.url || s ? 'button' : 'div', 'chip'); b.dataset.key = w.key; b.append(yo('b', w.text), make('span', '', w.en), ...(w.url ? [] : [make('small', '', s ? '' : 'not recorded yet')]));
+  const s = w.url ? null : inSentence(w), b = make(w.url || s ? 'button' : 'div', 'chip'); b.dataset.key = w.key; b.append(yo('b', w.text), make('span', '', w.en), ...(w.url ? [] : [make('small', '', s ? '' : '🔇')]));
   if (w.url || s) { b.type = 'button'; b.addEventListener('click', () => say(w.url ?? s.url, b)); } $('small').append(b);
 }
+
+if (small.some((w) => !w.url && !inSentence(w))) $('small').after(make('p', 'under', 'Nobody has recorded the words with 🔇 yet. You will see them, and hear the pieces they are made of.'));
 
 // ---- the trail
 const DOT = { Watch: '#7a4fa3', Listen: '#2f6fb7', 'Take apart': '#1f7f78', Explore: '#2e7d3c', Play: '#c2410c', Build: '#8a5a12', Use: '#b03060', Check: '#4a4a86' };
@@ -40,6 +42,7 @@ const nodes = B.steps.map((s, i) => {
 });
 /** The road runs through the middle of every disc, in order. */
 function road() {
+  if (!$('map')) return; // the page is being left
   // rows of four, every other one from right to left; a phone has one column (style.css)
   const cols = innerWidth <= 700 ? 1 : 4; nodes.forEach((li, i) => { const r = Math.floor(i / cols), c = i % cols; li.style.gridArea = cols === 1 ? 'auto' : `${r + 1} / ${r % 2 ? cols - c : c + 1}`; });
   const box = $('map').getBoundingClientRect(), at = nodes.map((li) => { const r = li.querySelector('.disc').getBoundingClientRect(); return [r.x - box.x + r.width / 2, r.y - box.y + r.height / 2]; }), svg = $('road');
@@ -53,7 +56,7 @@ function road() {
 function state() {
   const p = progress.of(B.id), next = progress.nextStep(B, p), n = B.steps.filter((s) => !s.optional && p.steps[s.id]?.done).length, all = !next, must = B.steps.filter((s) => !s.optional), checked = all, checkedAt = +(p.steps[B.steps.at(-1).id]?.done || 0), just = Q.get('done'), seen = progress.words(), now = Date.now();
   nodes.forEach((li, i) => { const s = B.steps[i], q = p.steps[s.id]; li.classList.toggle('done', !!q?.done); li.classList.toggle('begun', !!q?.opened && !q.done); li.classList.toggle('next', s === next); li.classList.toggle('just', s.id === just && !!q?.done); const a = li.querySelector('a'); a.setAttribute('aria-label', `Step ${i + 1}, ${s.kind}: ${s.title}.${q?.done ? ' Done.' : s === next ? ' This is the next step.' : ''} ${li.querySelector('.why').textContent}`); });
-  $('state').textContent = !n ? `There are ${must.length} steps, and they take about half an hour in all. Stop whenever you like, and this device will remember where you were.` : all ? `You have finished all ${must.length} steps.` : `You have finished ${n} of ${must.length} steps.`;
+  $('state').textContent = !n ? `There are ${must.length} steps, and they take about ${B.takes} in all. Stop whenever you like, and this device will remember where you were.` : all ? `You have finished all ${must.length} steps.` : `You have finished ${n} of ${must.length} steps.`;
   const owed = words.filter((w) => p.missed[w.kit] || seen[w.kit]?.missed), fading = words.filter((w) => seen[w.kit]?.n && !owed.includes(w) && now - seen[w.kit].t > 72e5 && recall(seen[w.kit], now) < .7);
   // the one thing to do now
   const box = $('now'), go = make('a', 'go'), s = next ?? B.steps.at(-1), done = B.steps.find((x) => x.id === just), line = make('div'); box.replaceChildren();
@@ -63,7 +66,7 @@ function state() {
   go.append(img, line, make('span', 'arrow', '➜')); box.append(go); const lately = checkedAt && Date.now() - checkedAt < 72e5 * 6; // the mix was done today: nothing more is asked of anybody
   if (all && lately) box.replaceChildren(Object.assign(make('p', 'rest', 'That is the whole trail. Come back in a day or two, and the mix will begin with whatever you have not heard for longest.'), { id: 'rest' }));
   // what can be understood, from the start: it says where the trail leads
-  $('h-end').textContent = checked ? 'What you can say now' : 'What the girl and Father say'; $('end').classList.toggle('reached', checked);
+  $('h-end').textContent = checked ? 'What you can say now' : B.ends; $('end').classList.toggle('reached', checked);
   $('end-lead').textContent = checked ? 'Touch one, and see whether you know it before the English comes.' : 'Touch one to hear it now. By the end you will know every word.';
   $('sentences').classList.toggle('ask', checked); for (const b of $('sentences').querySelectorAll('button')) b.classList.remove('told');
   // coming back

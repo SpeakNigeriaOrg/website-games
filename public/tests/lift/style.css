@@ -1,0 +1,32 @@
+body.game { background: #f3e6cb; color: #2b2118; }
+.replay-btn, .ear { display: none; }
+#card { position: fixed; left: 0; right: 0; top: 0; height: 236px; padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 6px 78px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #fff8ec; box-shadow: 0 4px 0 rgba(0, 0, 0, .12); z-index: 3; }
+#card p { margin: 0; line-height: 1.3; text-wrap: balance; } #lit { font-size: 17px; color: #6b5d4f; } #means { font-size: 22px; font-weight: 700; } #tell { font-size: 16.5px; } #more { font-size: 15px; font-weight: 700; color: #b5452a; margin-top: 3px !important; } #card p:empty { display: none; }
+#bricks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: flex-start; min-height: 0; }
+.brick { display: grid; justify-items: center; font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+.brick b { font-size: 30px; line-height: 1.35; color: #fff; background: var(--k); border-radius: 12px; padding: 0 12px; box-shadow: 0 4px 0 rgba(0, 0, 0, .18); white-space: nowrap; }
+.brick span { font-size: 15px; line-height: 1.2; margin-top: 6px; color: #54483c; } .brick.new b { animation: pop .3s ease-out; }
+.brick i { font-style: normal; display: inline-block; } .brick.going .gone { animation: fall .55s ease-in forwards; }
+.k0 { --k: #b5452a; } .k1 { --k: #27609c; } .k2 { --k: #2e7d3c; } .k3 { --k: #7a4fa3; } .k4 { --k: #8a5a12; } .k5 { --k: #a3366b; }
+/* gbé is always the same colour, whatever it is joined to */
+[data-w=gbe] { --k: #b5452a; } [data-w=a], [data-w=i], [data-w=oni] { --k: #7a4fa3; }
+.whole { font-size: 38px; font-weight: 700; line-height: 1.35; animation: join .4s ease-out; white-space: nowrap; } .whole i { font-style: normal; color: var(--k); }
+.silent { font-size: 13.5px; color: #6b5d4f; display: block; font-weight: 400; line-height: 1.2; }
+.line { text-wrap: balance; font-size: 25px; font-weight: 700; line-height: 1.5; } .line button { font: inherit; border: 0; background: none; color: inherit; padding: 6px 4px; border-radius: 8px; cursor: pointer; } .line button.on { background: #f2b33d; } .line button.gbe { color: #b5452a; text-decoration: underline 3px; text-underline-offset: 5px; } .line button.asked { background: #f7ead2; }
+@keyframes pop { from { transform: scale(.4); } 70% { transform: scale(1.12); } } @keyframes fall { to { transform: translateY(70px) rotate(80deg); opacity: 0; } } @keyframes join { from { transform: scale(1.35); opacity: .2; } }
+#stage { position: fixed; left: 0; right: 0; top: 236px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } #c { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } #c.held { cursor: grabbing; }
+#found { position: fixed; left: 0; right: 0; bottom: 0; height: calc(76px + env(safe-area-inset-bottom, 0px)); padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; overflow-x: auto; align-items: center; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); background: #fff8ec; z-index: 3; touch-action: pan-x; }
+#found:empty::before { content: attr(data-empty); color: #6b5d4f; font-size: 16px; margin: auto; } #found button { flex: none; min-height: 58px; font: inherit; color: inherit; background: #fff; border: 3px solid #eadcc4; border-radius: 14px; padding: 2px 12px; display: grid; justify-items: center; line-height: 1.2; cursor: pointer; } #found b { font-size: 19px; white-space: nowrap; } #found span { font-size: 13.5px; color: #6b5d4f; white-space: nowrap; } #found .new { border-color: #f2b33d; animation: pop .4s ease-out; }
+#ask { position: absolute; right: 10px; top: 10px; max-width: min(300px, 66%); background: #fff; border-radius: 18px; padding: 10px 14px; font-size: 17px; line-height: 1.3; box-shadow: 0 4px 0 rgba(0, 0, 0, .14); pointer-events: none; animation: pop .3s ease-out; } #ask::after { content: ''; position: absolute; right: 54px; bottom: -15px; border: 8px solid transparent; border-top-color: #fff; } #ask.done { background: #e4f1d6; } #ask.done::after { border-top-color: #e4f1d6; }
+#hand { position: fixed; left: 0; top: 0; font-size: 52px; pointer-events: none; opacity: 0; transition: opacity .25s; z-index: 6; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+.fin { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } .fin span { background: #f7ead2; border-radius: 10px; padding: 2px 10px; font-size: 17px; } .fin span { display: grid; justify-items: center; line-height: 1.25; } .fin small { font-size: 13px; color: #6b5d4f; } .fin-say { margin: 0; font-size: 18px; text-align: center; }
+@media (max-height: 740px) and (orientation: portrait) { #card { height: 200px; } #stage { top: 200px; } .brick b { font-size: 25px; } .whole { font-size: 32px; } #tell { font-size: 15.5px; } .line { font-size: 21px; } }
+@media (orientation: landscape) {
+  #card { right: auto; bottom: 0; width: 40vw; max-width: 420px; height: auto; padding: 66px 14px calc(76px + 6px); box-shadow: 4px 0 0 rgba(0, 0, 0, .12); } #stage { left: min(40vw, 420px); top: 0; bottom: 0; }
+  #ask { right: auto; left: 10px; max-width: 48%; } #ask::after { right: -15px; bottom: 16px; border-color: transparent transparent transparent #fff; } #ask.done::after { border-color: transparent transparent transparent #e4f1d6; }
+  #found { right: auto; width: min(40vw, 420px); z-index: 4; } .brick b { font-size: 24px; } .whole { font-size: 32px; } #tell { font-size: 15.5px; } .line { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .brick.new b, .whole, #found .new, #ask { animation: none; } .brick.going .gone { animation: none; opacity: 0; } }
+.things #stage { bottom: 0; } @media (orientation: landscape) { .things #card { padding-bottom: 14px; } }
+.hear { font: 400 15px/1.2 Andika, system-ui, sans-serif; color: #2b2118; min-height: 44px; border: 0; border-radius: 13px; background: #f7ead2; padding: 4px 14px; cursor: pointer; }
+.start-overlay:has(.about) { align-content: center; gap: 26px; } .about { background: #fff; color: #2b2118; border-radius: 20px; padding: 14px 22px 16px; max-width: min(86vw, 380px); text-align: center; font-size: 18px; line-height: 1.4; box-shadow: 0 6px 0 rgba(0, 0, 0, .14); } .about b { font-size: 27px; } .about p { margin: 2px 0 0; text-wrap: balance; }

@@ -54,8 +54,11 @@ function begin() {
     }, step.find ? 2600 : 350); // the last word found is still being said
   }
   if (step.done === 'finished') addEventListener('trail:done', done);
+  // a page that says nothing to a trail, but keeps what the learner has found: the step is done when its own store holds so many. All of it there from before: after a while
+  if (step.done.kept) { const has = () => { try { return JSON.parse(localStorage.getItem(step.done.kept))?.[step.done.field]?.length ?? 0; } catch { return 0; } }, full = has() >= step.done.count, t0 = Date.now(), id = setInterval(() => { if (has() >= step.done.count && (!full || Date.now() - t0 > 40000)) { clearInterval(id); setTimeout(done, 15000); } }, 1000); }
   addEventListener('trail:met', ({ detail: { id, right, kind } }) => {
     if (kind !== 'shown' && !right && bundle.words.includes(id)) progress.missed(bundle.id, id);
+    if (step.names && kind !== 'shown') import('../bundle/words.js').then((m) => m.load(bundle)).then((k) => { document.querySelector('.trail-name')?.remove(); const w = k.word(Object.keys(bundle.vocab).find((q) => bundle.vocab[q].kit === id) ?? id), n = make('div', 'trail-name'), b = make('b', '', w.text); b.lang = 'yo'; n.append(b, ` ${w.en}`); document.body.append(n); setTimeout(() => n.remove(), 1700); }); // written once it has been answered
     if (!step.find?.includes(id) || found.has(id)) return;
     found.add(id); tray.querySelector(`[data-id="${id}"]`).classList.add('got'); label(); if (step.done.found && found.size >= step.done.found) done();
   });

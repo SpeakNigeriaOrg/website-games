@@ -98,7 +98,7 @@ The curriculum's own tone sets, for reference: ẹyin / eyín / ẹ̀yìn (egg, 
 - wà (to be — somewhere, tier 1) — needs a dictionary entry first
 - jáde (to go out, tier 1) — needs a dictionary entry first
 - bò (to cover — `bo` before what you cover, tier 1) — needs a dictionary entry first
-- lù (to beat, to hit — `lu` before a noun, tier 1) — needs a dictionary entry first
+- lù (to beat, to hit — `lu` before a noun, tier 1) — in the dictionary now (`lu_beat`)
 - bàjẹ́ (to spoil, to stop working, tier 1) — needs a dictionary entry first
 - jà (to fight, tier 1) — needs a dictionary entry first
 - sá (to run away, to flee, tier 1) — needs a dictionary entry first
@@ -147,19 +147,19 @@ The curriculum's own tone sets, for reference: ẹyin / eyín / ẹ̀yìn (egg, 
 - àárọ̀ (morning)
 - alẹ́ (evening, night)
 - jí (to wake up) — not in the dictionary yet
-- ẹ (you — to a grown-up, or to everyone) — not in the dictionary yet
+- ẹ (you — to a grown-up, or to everyone)
 - olùkọ́ (teacher) — not in the dictionary yet
 - ìyá (mother)
 - bàbá (father) — re-record
 - ọ̀sán (afternoon)
-- ni (it is — the word that ends a naming) — not in the dictionary yet
+- ni (it is — the word that ends a naming)
 - bẹ́ẹ̀ni (yes)
 - rárá (no)
 - ọmọ (child) — re-record
 - ojú (eye, face) — re-record
 - ṣí (to open)
 - dijú (to close your eyes) — not in the dictionary yet
-- ọwọ́ (hand) — not in the dictionary yet
+- ọwọ́ (hand)
 - fọ (to wash) — not in the dictionary yet
 - rẹ (your) — not in the dictionary yet
 - jẹ (to eat)
@@ -222,3 +222,31 @@ The curriculum's own tone sets, for reference: ẹyin / eyín / ẹ̀yìn (egg, 
 - ohun: clipping
 
 For reference, `COVERAGE.md` maps every item of the curriculum draft's Ìpele 1 and 2 to our recordings; it is a draft for one course, not a target for the games.
+
+## Added by hand, 24 December 2026: words the owner asked for
+
+Not part of the generated ranking above. None is in the dictionary yet. Each is a compound whose parts the curriculum already teaches.
+
+- **ìmọ̀lára (feeling)** = ì- + mọ̀ + ní + ara — no picture yet
+- **ìpalára (injury, harm)** = ì- + pa + ní + ara — no picture yet
+- **gbaná jẹ (to be furious)** = gbà + iná + jẹ — no picture yet; record it whole
+- **Inú ń bí mi. (I am angry)** — the sentence gbaná jẹ stands beside
+- **ọmọlétí (eardrum)** = ọmọ + ní + etí — no picture yet; ọmọ itself needs a new take first
+
+Script lines S5-108 to S5-112; the reasons are in `plan/recording-gaps.md`, section 8.
+
+## Added by hand, 25 December 2026: agbára and its family
+
+For the word trail "The Girl Who Lifted an Elephant". The owner asked for it. None of these is in the dictionary yet; their small pieces gbé, ara, ẹsẹ̀, àwo, ẹṣin and òṣùpá are recorded.
+
+- **agbára (strength)** = a- + gbé + ara — first of all: the trail, the lifting game, the word web and the tone game all turn on it
+- **gbéra (to set off)** = gbé + ara, and **gbéra ga (to be proud)** = gbé + ara + ga — in one sitting
+- **alágbára (a strong person)** = oní- + agbára
+- **agbáwo (waiter)** = a- + gbé + àwo
+- **gbádùn (to enjoy)** = gbé + adùn
+- **ìgbésẹ̀ (a step)** = ì- + gbé + ẹsẹ̀, and **gbẹ́sẹ̀ lé (to ban)** = gbé + ẹsẹ̀ + lé
+- **gbọ́kàn lé (to trust)** = gbé + ọkàn + lé
+- **ọkàn (heart), adùn (sweetness), ga (high), lé (upon)** — the pieces of these that nobody can hear yet
+- **agbára-ẹṣin (horsepower)** = agbára + ẹṣin
+
+Script lines S5-113 to S5-132; the reasons are in `plan/recording-gaps.md`, section 9.

@@ -61,7 +61,9 @@
    {
     "yo": "ẹ",
     "en": "you — to a grown-up, or to everyone",
-    "wordIds": []
+    "wordIds": [
+     "e_you"
+    ]
    },
    {
     "yo": "olùkọ́",
@@ -118,7 +120,9 @@
    {
     "yo": "ni",
     "en": "it is — the word that ends a naming",
-    "wordIds": []
+    "wordIds": [
+     "ni_to_be"
+    ]
    },
    {
     "yo": "ó",
@@ -196,7 +200,9 @@
    {
     "yo": "ọwọ́",
     "en": "hand",
-    "wordIds": []
+    "wordIds": [
+     "owo_hand"
+    ]
    },
    {
     "yo": "fọ",
@@ -515,7 +521,9 @@
    {
     "yo": "ọmọ ọwọ́",
     "en": "baby (child of the hand)",
-    "wordIds": []
+    "wordIds": [
+     "omo_owo_baby"
+    ]
    },
    {
     "yo": "ẹsẹ̀",
@@ -679,7 +687,9 @@
    {
     "yo": "ìka ọwọ́",
     "en": "finger",
-    "wordIds": []
+    "wordIds": [
+     "ika_owo_finger"
+    ]
    },
    {
     "yo": "ìka ẹsẹ̀",
@@ -722,6 +732,18 @@
     "wordIds": [
      "iho_eti_ear_canal"
     ]
+   },
+   {
+    "yo": "ní",
+    "en": "at, in — it comes here first because `ọmọlétí` is made of it. Before `etí` it turns to `l`, and the two are said together: `létí`, in the ear. Again in I1.U4 and I1.U7",
+    "wordIds": [
+     "ni_at"
+    ]
+   },
+   {
+    "yo": "ọmọlétí",
+    "en": "eardrum — ask before telling: they have the child, `ọmọ`, and the ear, `etí`. It is the child in the ear",
+    "wordIds": []
    },
    {
     "yo": "irun",
@@ -943,6 +965,11 @@
     "wordIds": []
    },
    {
+    "yo": "Inú ń bí mi",
+    "en": "I'm angry — the whole sentence, with the `bí` and the `inú` of `bínú` in it",
+    "wordIds": []
+   },
+   {
     "yo": "Ẹ̀rù ń bà mí",
     "en": "I'm scared — the whole sentence",
     "wordIds": []
@@ -950,6 +977,37 @@
    {
     "yo": "Má bínú",
     "en": "sorry (don't be cross)",
+    "wordIds": []
+   },
+   {
+    "yo": "mọ̀",
+    "en": "to know — it comes here first because `ìmọ̀lára` is made of it, and again in I2.U2",
+    "wordIds": [
+     "mo_know"
+    ]
+   },
+   {
+    "yo": "ní",
+    "en": "at, in — back from `ọmọlétí`: `ní` and `ara` are said together too, `lára`, in the body, on the body. Again in I1.U7",
+    "wordIds": [
+     "ni_at"
+    ]
+   },
+   {
+    "yo": "ìmọ̀lára",
+    "en": "a feeling — ask before telling: `ì-`, then `mọ̀`, then `lára`. A feeling is something your body knows",
+    "wordIds": []
+   },
+   {
+    "yo": "pa",
+    "en": "to kill, to hurt — they have said it since `Ebi ń pa mí`. Again in I2.U4",
+    "wordIds": [
+     "pa_kill"
+    ]
+   },
+   {
+    "yo": "ìpalára",
+    "en": "a hurt, an injury — ask before telling: like `ìmọ̀lára`, with `pa` where `mọ̀` was. Harm on the body",
     "wordIds": []
    }
   ]
@@ -1118,7 +1176,9 @@
    {
     "yo": "ní",
     "en": "at, in",
-    "wordIds": []
+    "wordIds": [
+     "ni_at"
+    ]
    },
    {
     "yo": "nílé",
@@ -1372,7 +1432,9 @@
    {
     "yo": "lù",
     "en": "to beat, to hit — `lu` before a noun",
-    "wordIds": []
+    "wordIds": [
+     "lu_beat"
+    ]
    },
    {
     "yo": "ìlù",
@@ -1689,7 +1751,9 @@
    {
     "yo": "o",
     "en": "you — one friend",
-    "wordIds": []
+    "wordIds": [
+     "o_you"
+    ]
    },
    {
     "yo": "bẹ́ẹ̀",
@@ -2173,6 +2237,11 @@
     "wordIds": [
      "peja_to_fish"
     ]
+   },
+   {
+    "yo": "gbaná jẹ",
+    "en": "to be furious — ask before telling. They have `gbà`, `iná` and `jẹ`, and they have heard `iná` lose its `i` in `paná`: you grab fire and eat it",
+    "wordIds": []
    }
   ]
  },
@@ -2742,6 +2811,11 @@
    {
     "yo": "Inú mi bàjẹ́",
     "en": "I'm upset",
+    "wordIds": []
+   },
+   {
+    "yo": "gbaná jẹ",
+    "en": "to be furious, met again beside `Inú ń bí mi`: one says you are angry, the other lets people see it",
     "wordIds": []
    },
    {
