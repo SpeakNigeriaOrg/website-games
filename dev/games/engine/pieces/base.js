@@ -14,8 +14,8 @@ export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 export const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); e.append(...kids.filter((x) => x != null)); return e; };
 export const btn = (cls, props, ...kids) => el('button', { type: 'button', class: cls, ...props }, ...kids);
 export const yo = (t, cls = '') => el('b', { lang: 'yo', class: ('yo ' + cls).trim() }, t);
-/** English with {Yorùbá} in it, written into e. */
-export const text = (e, s) => { e.replaceChildren(...String(s ?? '').split(/(\{[^}]+\})/).filter(Boolean).map((p) => (p[0] === '{' ? yo(p.slice(1, -1)) : p))); return e; };
+/** English with {Yorùbá} in it, written into e; or a function that returns a node. */
+export const text = (e, s) => { if (typeof s === 'function') { e.replaceChildren(s()); return e; } e.replaceChildren(...String(s ?? '').split(/(\{[^}]+\})/).filter(Boolean).map((p) => (p[0] === '{' ? yo(p.slice(1, -1)) : p))); return e; };
 export const bump = (e, frames = [{ transform: 'scale(.85)' }, { transform: 'scale(1.06)' }, { transform: 'none' }], ms = 260) => { if (!calm() && e.isConnected) e.animate(frames, { duration: ms, easing: 'ease-out' }); };
 export const shake = (e) => bump(e, [{ transform: 'none' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'none' }], 420);
 /** Moves e from where it was (a rectangle) to where it now is. */

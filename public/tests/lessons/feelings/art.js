@@ -29,7 +29,10 @@ export const hunger = () => `<svg class="hunger" viewBox="0 0 120 110" aria-hidd
 <g class="maw"><path d="M32 56q28-8 56 0-1 33-28 33T32 56z" fill="#3a1330"/><path d="M44 79q16-11 32 0-6 9-16 9t-16-9z" fill="#d0607a"/></g></g>
 <g class="paw l"><path d="M17 60Q2 64 4 78" stroke="#7d4a78" stroke-width="9" fill="none" stroke-linecap="round"/></g><g class="paw r"><path d="M103 60q15 4 13 18" stroke="#7d4a78" stroke-width="9" fill="none" stroke-linecap="round"/></g></svg>`;
 
-/** A child with a window in the tummy, 320 by 330. The dial's knob is placed by app.js on the ring (centre 160 214, radius 92). */
+/** Fear, 120 by 110: hunger's cousin, thin, pale and wide-eyed. */
+export const fear = () => `<svg class="fear" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="104" rx="30" ry="5" fill="#000" opacity=".2"/><g class="body"><path d="M28 100C22 60 28 8 60 8s38 52 32 92l-11-9-10 9-11-9-11 9-10-9z" fill="#a9c9d8"/><path d="M60 8c32 0 38 52 32 92l-7-6c3-36-6-72-36-84q5-2 11-2z" fill="#c6dfe9"/><circle cx="46" cy="42" r="10" fill="#fff"/><circle cx="74" cy="42" r="10" fill="#fff"/><circle cx="47" cy="44" r="4" fill="#2a1a14"/><circle cx="73" cy="44" r="4" fill="#2a1a14"/><path d="M36 27q8-7 15-4M84 27q-8-7-15-4" fill="none" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"/><path d="M46 70q4-8 9 0t9 0 9 0" fill="none" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"/></g></svg>`;
+
+/** A child with a window in the tummy, 320 by 330. The window is a circle at 160 214, radius 66. */
 export const inside = () => `<svg id="in-svg" class="kid" data-mood="happy" viewBox="0 0 320 330" aria-hidden="true"><defs><clipPath id="tum"><circle cx="160" cy="214" r="66"/></clipPath><radialGradient id="honey" cx=".4" cy=".35"><stop offset="0" stop-color="#ffe98a"/><stop offset=".6" stop-color="#f9b934"/><stop offset="1" stop-color="#e08a1a"/></radialGradient></defs>
 <path d="M88 150Q40 190 44 262" stroke="${SKIN}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M232 150Q280 190 276 262" stroke="${SKIN}" stroke-width="24" fill="none" stroke-linecap="round"/>
 <rect x="144" y="100" width="32" height="34" fill="${SKIN2}"/><path d="M116 122q44 20 88 0 42 8 54 60l-26 12 6 136H82l6-136-26-12q12-52 54-60z" fill="#3b9d6b"/>

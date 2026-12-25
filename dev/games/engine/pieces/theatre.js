@@ -2,6 +2,7 @@
 // stage is said to them. Different from the game: a choice stays chosen, so that one thing can be changed at a time, and the people are the art kit's and can be anybody.
 //   rows    one or two of { id, label, plain (the label is not written, because the page has just said it), picks: [{ id, en, people: ['gran'] } | { id, en, show: () => node }] }; the first row is who stands on the stage
 //   cell    (first, second) => { yo, audio, cut, why, act: 'joy' | 'sit' | 'wave', show, hear, extra }   isNew: the words that why explains. show, hear, extra: nodes in place of the plain ones, or added
+//           face: how the people look as the curtain opens (default a smile). act may also be a function (people, stage) of the lesson's own
 //   start   the ids chosen to begin with (nothing is played until something is touched); a start with only one of two leaves the curtain closed
 //   tasks   [{ text, ok: (first, second) => bool, no: (first, second) => text }]: the half of the game where the theatre asks. Any choice still plays, so a mistake is seen
 //   done    what is said when every task has been done
@@ -39,14 +40,14 @@ export function mount(container, o) {
   }
   let folk = [];
   /** Whoever is chosen, standing on the stage. */
-  function set() { S?.stop(); hold.replaceChildren(); folk = []; const w = open.clientWidth, h = open.clientHeight; if (!w || !P.alive) return; const all = people().map((id) => person(id)), vh = Math.max(560, ...all.map((a) => (a.t.p.base + 210) * a.c.small)), vw = vh * w / h; S = stage(hold, { view: [-vw / 2, 45 - vh, vw, vh], title: rows[0].picks.find((p) => p.id === chosen[0])?.en ?? 'An empty stage' }); hold.firstChild.style.width = w + 'px'; const ids = people(), gap = Math.min(230, (vw - 330) / Math.max(1, ids.length - 1)); folk = ids.map((id, i) => { const a = person(id, { x: ids.length > 1 ? (i - (ids.length - 1) / 2) * gap : 0 }); return S.add(a); }); }
+  function set() { S?.stop(); hold.replaceChildren(); folk = []; const w = open.clientWidth, h = open.clientHeight; if (!w || !P.alive) return; const all = people().map((id) => person(id)), vh = Math.max(560, ...all.map((a) => (a.t.p.base + 210) * a.c.small)), vw = vh * w / h; S = stage(hold, { view: [-vw / 2, 45 - vh, vw, vh], title: rows[0].picks.find((p) => p.id === chosen[0])?.en ?? 'An empty stage' }); hold.firstChild.style.width = w + 'px'; const ids = people(), gap = Math.min(230, (vw - 330) / Math.max(1, ids.length - 1)); folk = ids.map((id, i) => { const a = person(id, { ...(cell()?.face ? { face: cell().face } : {}), x: ids.length > 1 ? (i - (ids.length - 1) / 2) * gap : 0 }); return S.add(a); }); }
   const cell = () => (chosen.every(Boolean) ? o.cell(...chosen) : null); let turn = 0;
   function write() {
     for (const [k, b] of picks.entries()) for (const e of b.querySelectorAll('.pt-pick')) e.setAttribute('aria-pressed', e.dataset.id === chosen[k]);
     const c = cell(); if (!c) { more.replaceChildren(); why.replaceChildren(); line.replaceChildren(el('p', { class: 'pc-tell' }, o.empty ?? 'The curtain is closed. Choose, and it opens.')); return; }
     c.isNew ? (P.root.dataset.new = c.isNew) : delete P.root.dataset.new; const big = c.show?.() ?? el('span', { class: 'big' }, P.words(c.yo)); line.replaceChildren(el('div', { class: 'pt-say' }, big, c.hear?.() ?? P.hear(c))); text(why, c.why); more.replaceChildren(c.extra?.() ?? ''); bump(big);
   }
-  function act(kind) { folk.forEach((a, i) => { a.t.hold(i * 90); if (kind === 'sit') { const child = a.c.build === 'child', q = thing(child ? 'smallChair' : 'chair', { x: a.x + 6, y: 0, s: child ? .8 : 1.08 }); S.cast.unshift(q); a.pose('sit', 380); } else if (kind === 'wave') a.wave(2).face('smile'); else a.face('joy').hop(1, 24).nod(1); }); }
+  function act(kind) { if (typeof kind === 'function') return kind(folk, S); folk.forEach((a, i) => { a.t.hold(i * 90); if (kind === 'sit') { const child = a.c.build === 'child', q = thing(child ? 'smallChair' : 'chair', { x: a.x + 6, y: 0, s: child ? .8 : 1.08 }); S.cast.unshift(q); a.pose('sit', 380); } else if (kind === 'wave') a.wave(2).face('smile'); else a.face('joy').hop(1, 24).nod(1); }); }
   async function choose(k, id) {
     chosen[k] = id; const mine = ++turn; sound.pop(); write(); const c = cell(), was = open.classList.contains('open'), quick = calm(); if (!c) return; sound.hush();
     if (was && !quick) { open.classList.remove('open'); await sound.wait(330); if (mine !== turn || !P.alive) return; } set(); sound.whoosh(); open.classList.add('open'); if (!quick) await sound.wait(260); if (mine !== turn || !P.alive) return; const spoken = sound.say(c); P.later(() => mine === turn && act(c.act ?? 'joy'), 250); judge(); await spoken;

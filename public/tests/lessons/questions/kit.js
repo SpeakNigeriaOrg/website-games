@@ -5,10 +5,11 @@ import { media } from '../../engine/media.js';
 import { usable } from '../../engine/recording.js';
 import { touchable, fresh, NEW } from './words.js';
 import { setBefore, quiet, close } from '../describing/gloss.js';
+import { hush as hushPieces, onHush } from '../../engine/pieces/sound.js';
 export { sfx, reducedMotion, touchable, fresh };
 const HERE = new URL('../../content/', import.meta.url).href, get = (f) => fetch(HERE + f).then((r) => { if (!r.ok) throw new Error(`${f} ${r.status}`); return r.json(); });
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-export const G = (window.__game = { said: [], done: {}, beats: {} }); // what the check script reads
+export const G = (window.__game = { said: [], done: {}, beats: {}, pieces: {} }); // what the check script reads
 
 /** node('button.tile', { onclick }, 'text', child, …) */
 export function node(what, props = {}, ...kids) { const [tag, ...cls] = what.split('.'), n = document.createElement(tag || 'div'); if (cls.length) n.className = cls.join(' '); if (tag === 'button') n.type = 'button'; for (const [k, v] of Object.entries(props)) k in n && k !== 'lang' && k !== 'role' ? (n[k] = v) : n.setAttribute(k, v); n.append(...kids.filter((x) => x != null)); return n; }
@@ -17,11 +18,13 @@ export const yo = (text, tag = 'b') => { const n = node(tag + '.yo', { lang: 'yo
 export const first = (text, tag = 'b') => { const n = node(tag + '.yo.first', { lang: 'yo' }, text); return n; };
 export const nfc = (s) => s.normalize('NFC');
 
-let words = {}, lines = {};
+let words = {}, lines = {}, tunes = {};
 export async function load() {
-  const [c, e, t] = await Promise.all([get('content.json'), get('examples.json'), get('timings.json')]);
+  const [c, e, t, m] = await Promise.all([get('content.json'), get('examples.json'), get('timings.json'), get('melodies.json')]); tunes = m.words;
   words = Object.fromEntries(c.words.map((w) => [w.id, w])); lines = Object.fromEntries(e.examples.map((x) => [x.id, { ...x, at: t.sentences[x.id] ?? [] }]));
 }
+/** The measured voice of a kit word, for the staff, only where the measurement is sure of itself. */
+export const pitchOf = (id) => (tunes[id]?.clear ? { spans: tunes[id].syl.map((x) => [x[2], x[3]]), pitch: tunes[id].pitch } : {});
 export const picture = (id) => media(HERE + words[id].image);
 /** A kit word: { text, url or null, ms }. use 'tone' where the height of the voice is the lesson. */
 export function word(id, use = 'hear') { const w = words[id]; if (!w) throw new Error('not in the kit: ' + id); return { id, raw: w, text: nfc(w.display), url: usable(w, use) ? media(HERE + w.audio) : null, ms: w.durationS * 1000 }; }
@@ -29,11 +32,13 @@ export function word(id, use = 'hear') { const w = words[id]; if (!w) throw new 
 export const spoken = (id) => (words[id] && word(id).url ? word(id) : null);
 export const ear = (w) => (w ? node('span.ear', { 'aria-hidden': 'true' }) : mute());
 /** A recorded sentence by the start of its id, or null when the export does not hold it (yet). */
-export function line(id) { const k = Object.keys(lines).find((x) => x.startsWith(id)), x = lines[k]; if (!x) return null; const ok = x.audio && x.releaseOk && !x.captureFault; return { id: k, text: nfc(x.display), en: x.gloss, tokens: x.tokens.map((q) => nfc(q.text)), at: x.at, ms: x.durationS * 1000, url: ok ? media(HERE + x.audio) : null }; }
+export function line(id) { const k = Object.keys(lines).find((x) => x.startsWith(id)), x = lines[k]; if (!x) return null; const ok = x.audio && x.releaseOk && !x.captureFault; return { id: k, audio: ok ? x.audio : null, text: nfc(x.display), en: x.gloss, tokens: x.tokens.map((q) => nfc(q.text)), at: x.at, ms: x.durationS * 1000, url: ok ? media(HERE + x.audio) : null }; }
 
 let turn = 0;
-setBefore(() => hush());
-export const hush = () => { turn++; audio.stop(); quiet(); document.querySelectorAll('.lit').forEach((e) => e.classList.remove('lit')); };
+// Two players on one page, this one and the pieces' own: whichever begins silences the other.
+const still = () => { turn++; audio.stop(); quiet(); document.querySelectorAll('.board .lit').forEach((e) => e.classList.remove('lit')); };
+onHush(() => still()); setBefore(() => hush());
+export const hush = () => { hushPieces(); document.querySelectorAll('.lit').forEach((e) => e.classList.remove('lit')); };
 /** Play a word or a sentence. spans: one element for each of its words, lit while that word is said. Never waits longer than the recording: a device with no sound still goes on. True if nothing cut it short. */
 export async function say(it, spans = [], actor = null) {
   hush(); const mine = turn; if (!it?.url) return false; G.said.push(it.id); const t0 = performance.now(); actor?.say(it.ms);
@@ -46,7 +51,7 @@ export function board(it, { en = true, actor = null, mark = [], news = true } = 
   b.play = () => say(it, spans, typeof actor === 'function' ? actor() : actor); if (it.url) b.append(node('button.playit', { 'aria-label': 'Hear: ' + it.text, onclick: () => { close(); b.play(); } })); b.append(text); b.spans = spans; b.dataset.id = it.id ?? ''; mark.forEach((i) => spans[i].classList.add('found')); return b;
 }
 /** A question nobody has recorded, written out. */
-export const written = (text, en) => board({ text, en, tokens: text.split(' '), url: null }, {});
+export const written = (text, en, news = null) => { const b = board({ text, en, tokens: text.split(' '), url: null }, {}); if (news) b.lastChild.append(fresh('', news)); return b; };
 /** One recorded word as an answer. */
 export const answer = (id, en) => { const w = word(id); return { ...w, text: w.text[0].toUpperCase() + w.text.slice(1) + '.', en, tokens: [w.text] }; };
 export const mute = (long) => node('span.mute' + (long ? '.long' : ''), { title: 'not recorded yet' }, long ? 'not recorded yet' : node('span.sr', {}, ' (not recorded yet)'));
@@ -81,4 +86,4 @@ export function chips(items, choose, label) {
 }
 const beads = new Set();
 /** The beat has been done: its bead on the top bar fills. */
-export function finished(n) { G.done[n] = true; if (beads.has(n)) return; beads.add(n); const b = document.querySelector(`#beads i:nth-child(${n})`); b?.classList.add('ok'); document.getElementById('beads').setAttribute('aria-label', `${beads.size} of 9 parts done`); }
+export function finished(n) { G.done[n] = true; if (beads.has(n)) return; beads.add(n); const b = document.querySelector(`#beads i:nth-child(${n})`); b?.classList.add('ok'); document.getElementById('beads').setAttribute('aria-label', `${beads.size} of 6 parts done`); }

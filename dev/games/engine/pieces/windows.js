@@ -2,7 +2,8 @@
 // says what would have been said to it, the right one glows, and the recording is heard again. Nothing is written until it is answered: this one is for the ears.
 //   asks   [{ line: { audio, cut }, right: <pane id>, panes: [{ id, people: ['gran'], en, own: { audio, cut } }], yes: text, no: text, after: () => node }]
 //          own: what would have been said to them instead (optional). after: what is shown once it is answered, such as the sentence written out
-//   lead   the line above, before the first touch
+//          art: () => node, in place of people: anything that fits the window, a picture of a thing or an animal
+//   lead   the line above, before the first touch      ask: the line above, for the asks after the first
 import { btn, begin, bump, el, rules, text } from './base.js';
 import { media } from '../media.js';
 import { group } from './people.js';
@@ -12,6 +13,7 @@ rules('windows', `
 .pw-wall::before{content:"";position:absolute;left:0;right:0;top:0;height:38px;background:repeating-linear-gradient(90deg,#c92f2f 0 34px,#a92323 34px 37px);border-bottom:7px solid #4a1a14}
 .pw-win{color:var(--pi);border:0;background:none;padding:0;display:block;min-width:0;transform-origin:50% 100%}.pw-frame{position:relative;display:block;aspect-ratio:823/622}.pw-frame>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 4px rgba(0,0,0,.2))}
 .pw-pane{position:absolute;left:18%;top:8.2%;width:64%;height:84.3%;overflow:hidden;background:#bfe3f2}.pw-pane canvas{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.pw-art{position:absolute;inset:0;display:grid;place-items:center}.pw-art>*{width:100%;height:100%}.pw-win.yes .pw-art{animation:pw-joy .45s 3}
 .pw-win b{display:block;font-size:16px;line-height:1.25;text-align:center;margin-top:4px}
 .pw-win.no{animation:pw-no .45s}@keyframes pw-no{20%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}80%{transform:rotate(-2deg)}}
 .pw-win.glow .pw-frame{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #ffd23f) drop-shadow(0 0 18px #ffb000)}.pw-win.yes .pw-pane canvas{animation:pw-joy .45s 3}@keyframes pw-joy{40%{transform:translateY(-9%) scale(1.05)}}
@@ -23,8 +25,8 @@ export function mount(container, o) {
   let n = 0, heard = false, over = false, turn = 0, wins = [];
   const listen = async () => { const mine = ++turn; heard = true; hear.classList.add('on'); await sound.say(o.asks[n].line); if (mine === turn || !P.alive) hear.classList.remove('on'); };
   function ask(play) {
-    const q = o.asks[n]; heard = over = false; next.hidden = true; out.replaceChildren(); count.textContent = `${n + 1} of ${o.asks.length}`; text(tell, n || play ? 'Whose window is it said to?' : o.lead ?? 'Press Listen. Then touch the window it is said to.'); wall.style.setProperty('--n', q.panes.length);
-    wins = q.panes.map((p) => { const b = btn('pw-win', { 'data-id': p.id, 'aria-label': 'window: ' + p.en, onclick: () => touch(p, b) }, el('span', { class: 'pw-frame' }, el('span', { class: 'pw-pane' }, group(p.people, { w: 190, h: 189 })), el('img', { src: art('window_frame.png'), alt: '' })), el('b', {}, p.en)); return b; }); wall.replaceChildren(...wins); if (play) { for (const w of wins) bump(w); listen(); }
+    const q = o.asks[n]; heard = over = false; next.hidden = true; out.replaceChildren(); count.textContent = `${n + 1} of ${o.asks.length}`; text(tell, n || play ? (o.ask ?? 'Whose window is it said to?') : o.lead ?? 'Press Listen. Then touch the window it is said to.'); wall.style.setProperty('--n', q.panes.length);
+    wins = q.panes.map((p) => { const b = btn('pw-win', { 'data-id': p.id, 'aria-label': 'window: ' + p.en, onclick: () => touch(p, b) }, el('span', { class: 'pw-frame' }, el('span', { class: 'pw-pane' }, p.art ? el('span', { class: 'pw-art' }, p.art()) : group(p.people, { w: 190, h: 189 })), el('img', { src: art('window_frame.png'), alt: '' })), el('b', {}, p.en)); return b; }); wall.replaceChildren(...wins); if (play) { for (const w of wins) bump(w); listen(); }
   }
   async function touch(p, b) {
     const q = o.asks[n]; if (over) { bump(b); return; } if (!heard) { text(tell, 'Listen first. Here it is.'); listen(); return; }
