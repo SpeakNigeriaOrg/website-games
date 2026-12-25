@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-23T05:13:17.548Z",
+ "builtAt": "2026-12-25T18:37:32.848Z",
  "voice": "Femi (femi.o + legacy speaker3); Tolani (Tolani + legacy speaker2) or Dapo (legacy speaker1) where Femi lacks a usable take",
  "processor": "v5 (local export, not yet applied to the database)",
  "words": [
@@ -5433,6 +5433,8 @@
    "role": "word",
    "labels": [],
    "examples": [
+    "67699348-5b10-4ba1-be96-2d6ed5227207",
+    "cb58e3eb-ded8-4728-862c-77713b848cba",
     "67c26e7c-ce17-4ce6-a191-4f4ac695f4a5"
    ]
   },
@@ -6358,7 +6360,8 @@
    "labels": [],
    "examples": [
     "b07dd0d0-6855-42b7-b6ae-0dd1d9db4a2d",
-    "95c7c037-fa38-4925-b9fb-16bdb71efc70"
+    "95c7c037-fa38-4925-b9fb-16bdb71efc70",
+    "28db1796-522b-4f5d-b7f0-af48acc892b5"
    ]
   },
   {
@@ -7761,7 +7764,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "63697bc8-d3fb-4b69-90df-407f52ebbf31"
+    "63697bc8-d3fb-4b69-90df-407f52ebbf31",
+    "67699348-5b10-4ba1-be96-2d6ed5227207"
    ]
   },
   {
@@ -11614,7 +11618,7 @@
    "examples": [
     "d19650a3-84b9-4b29-91c9-478f50df3bb8",
     "babf408f-6fc1-4390-991c-6b13559e565c",
-    "82cd34a5-d7b4-4f8a-a7c8-3d5b6cc64016"
+    "062106bc-2700-4a63-964a-e8870d9f1a12"
    ]
   },
   {
@@ -13495,8 +13499,8 @@
    "labels": [],
    "examples": [
     "db3ef95e-ef22-4452-8198-4e39fbcdfced",
-    "2be53cc1-1518-4c0b-b2c1-81b580957686",
-    "9b3a6517-a1d6-4b5a-a0a3-28918c0d5b28"
+    "5f1d993d-62f8-4ea2-9188-31dac66a7216",
+    "2be53cc1-1518-4c0b-b2c1-81b580957686"
    ]
   },
   {
@@ -14707,7 +14711,8 @@
    "labels": [],
    "examples": [
     "fd59f124-f5a2-476d-b027-e3c90a71bc59",
-    "a4bcd53e-247e-48e2-88c5-8824ca105f24"
+    "a4bcd53e-247e-48e2-88c5-8824ca105f24",
+    "b2cc02bb-496f-4c62-a68b-1e1cb3382a7d"
    ]
   },
   {
@@ -16593,7 +16598,8 @@
    "labels": [],
    "examples": [
     "efe374e5-042b-404a-a9df-c454ef0af5a9",
-    "2ad44fca-5551-4304-9046-93aea9033937"
+    "2ad44fca-5551-4304-9046-93aea9033937",
+    "8f6268a1-0db7-4d4e-bd74-4dc8b1104e92"
    ]
   },
   {
@@ -22194,7 +22200,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "465d0445-ca6a-49c3-953d-6fd8adecded2"
+    "465d0445-ca6a-49c3-953d-6fd8adecded2",
+    "b61f085b-0a48-4481-8918-1ff2ad970d1f"
    ]
   },
   {
@@ -28037,7 +28044,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "d9d6e3d5-28d9-4348-8ca1-07d9431b6d4d"
+    "d9d6e3d5-28d9-4348-8ca1-07d9431b6d4d",
+    "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec"
    ]
   },
   {
@@ -28484,7 +28492,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "51f55bc5-2e04-4bb2-b34b-c442f77c68b3"
+    "51f55bc5-2e04-4bb2-b34b-c442f77c68b3",
+    "710fcc2a-d495-4826-9956-a6200c5abc16"
    ]
   },
   {
@@ -31814,7 +31823,8 @@
    "labels": [],
    "examples": [
     "8b04425c-450a-470b-9bf1-702cd36eec7e",
-    "c7257e12-a95a-4c52-a6fa-3769e68f3022"
+    "c7257e12-a95a-4c52-a6fa-3769e68f3022",
+    "5f1d993d-62f8-4ea2-9188-31dac66a7216"
    ]
   },
   {
@@ -33559,7 +33569,8 @@
    "labels": [],
    "examples": [
     "63697bc8-d3fb-4b69-90df-407f52ebbf31",
-    "58d6752c-cb74-4e26-be77-04feaa0b8752"
+    "58d6752c-cb74-4e26-be77-04feaa0b8752",
+    "67699348-5b10-4ba1-be96-2d6ed5227207"
    ]
   },
   {
@@ -35900,6 +35911,2242 @@
     "86f628a4-d55e-4b7d-96f3-c3d953a020dd",
     "a21057a8-31a9-48e8-8008-3441bc67f129",
     "4e346a8e-f23d-492c-aee3-4f6b316a1e13"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "ku_greetings",
+   "display": "kú",
+   "gloss": "A specialized verb used to form greetings based on a person's current action, state, or the time of day. Usually translates to \"greetings on...\" or \"wishes for...\"",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/00fbadc6-0829-48a6-9826-60c642f799e8.mp3",
+   "durationS": 0.806,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "kú",
+     "audio": "audio/f7b87f32-5423-4c62-8587-60f0ca167650.mp3",
+     "durationS": 0.52,
+     "flags": [
+      "trim_skipped_no_context",
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "kú",
+      "written": "high",
+      "pWritten": 0.998
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 6.51,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "d8291a6b-9f35-4e14-a6d9-f4e235c87930"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "iho_eti_ear_canal",
+   "display": "ihò etí",
+   "gloss": "ear canal",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/c77ddd90-3749-4039-9296-8eb6a1b1bc89.mp3",
+   "durationS": 1.72,
+   "flags": [
+    "repair_reduced",
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "denoise",
+   "syllables": [
+    {
+     "text": "i",
+     "audio": "audio/573edcbd-d442-40f5-a5a7-45600b1385f1.mp3",
+     "durationS": 0.367,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_moved_cut"
+     ]
+    },
+    {
+     "text": "hò",
+     "audio": "audio/0f3c5926-7971-40e7-90b1-a7f889a56bd0.mp3",
+     "durationS": 0.407,
+     "flags": [
+      "repair_moved_cut"
+     ]
+    },
+    {
+     "text": "e",
+     "audio": "audio/4949fb95-cdc9-47f1-bcc5-cbf4cde51c26.mp3",
+     "durationS": 0.652,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "tí",
+     "audio": "audio/86e09508-c812-422f-aa73-9d6353bb0e63.mp3",
+     "durationS": 0.389,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "i",
+      "written": "mid",
+      "pWritten": 0.917
+     },
+     {
+      "text": "hò",
+      "written": "low",
+      "pWritten": 0.999
+     },
+     {
+      "text": "e",
+      "written": "mid",
+      "pWritten": 0.892
+     },
+     {
+      "text": "tí",
+      "written": "high",
+      "pWritten": 1
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "mid",
+      "low",
+      "mid",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 2.4,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "iho_hole",
+    "eti_ear"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "word",
+   "labels": [],
+   "examples": [
+    "babf408f-6fc1-4390-991c-6b13559e565c"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "ninu_inside",
+   "display": "nínú",
+   "gloss": "inside, within",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/60adf871-d2bf-4c2b-8ff0-8118473be554.mp3",
+   "durationS": 2.549,
+   "flags": [
+    "repair_rejected",
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": null,
+   "syllables": [
+    {
+     "text": "ní",
+     "audio": "audio/f3d18811-078c-433e-b16a-d9fa4da5293d.mp3",
+     "durationS": 0.578,
+     "flags": [
+      "repair_moved_cut"
+     ]
+    },
+    {
+     "text": "nú",
+     "audio": "audio/59aa0771-2548-4c46-b7cb-7f3f43034dd6.mp3",
+     "durationS": 0.532,
+     "flags": []
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ní",
+      "written": "high",
+      "pWritten": 0.99
+     },
+     {
+      "text": "nú",
+      "written": "high",
+      "pWritten": 0.998
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 4.57,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "ni_at",
+    "inu_inside"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "b7eadad9-e480-4117-bde1-c5b8ebeb7e90",
+    "733a49a1-e30b-4ee1-89a4-c9f4bd7209ea",
+    "058f2c13-7ddc-4f9a-a62a-f33d612e2fc2"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "lori_atop",
+   "display": "lórí",
+   "gloss": "atop; on top of",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/0a67a677-5f37-449b-95bb-de6f06511cdb.mp3",
+   "durationS": 1.218,
+   "flags": [
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "ló",
+     "audio": "audio/826212b5-a88a-4bfc-802f-79958ad3e537.mp3",
+     "durationS": 0.49,
+     "flags": [
+      "repair_reduced",
+      "repair_moved_cut"
+     ]
+    },
+    {
+     "text": "rí",
+     "audio": "audio/80a1f44e-e2ce-4833-9f6a-3cf7fee0ae17.mp3",
+     "durationS": 0.51,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_reduced"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ló",
+      "written": "high",
+      "pWritten": 0.975
+     },
+     {
+      "text": "rí",
+      "written": "high",
+      "pWritten": 0.905
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 2.25,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "ni_at",
+    "ori_head"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "ee6f2df5-8ba2-4d45-8063-c99aee8f4baf",
+    "48d0c825-5a2c-436a-8abc-f863586d0a6c",
+    "3b19f118-1886-43c9-a714-96c752b2f43c"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "si_toward",
+   "display": "sí",
+   "gloss": "to, at, toward (used when movement is implied)",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/b9603acb-3dfb-42a8-b827-0ed2dcffa4b1.mp3",
+   "durationS": 1.289,
+   "flags": [
+    "repair_reduced",
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "syllables": [
+    {
+     "text": "sí",
+     "audio": "audio/38931ff8-3643-40d5-91d0-41716c375dd4.mp3",
+     "durationS": 0.49,
+     "flags": [
+      "trim_skipped_no_context",
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "sí",
+      "written": "high",
+      "pWritten": 0.998
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 6.36,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "c566c795-7718-4867-924b-a4583e080fc2",
+    "6bb825ad-3a7c-454a-8485-6dd7cb7f5f44",
+    "82c4b438-dbd6-4e28-b2a7-130579458e3c"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "oke_mountain",
+   "display": "òkè",
+   "gloss": "mountain, hill; top, topmost",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/c3d365d9-4009-451e-bc53-74e190a3a881.mp3",
+   "durationS": 1.3,
+   "flags": [
+    "repair_rejected",
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": null,
+   "syllables": [
+    {
+     "text": "ò",
+     "audio": "audio/a95c7461-df45-4695-8c52-78decfc2d603.mp3",
+     "durationS": 0.41,
+     "flags": [
+      "trim_skipped_no_context",
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "kè",
+     "audio": "audio/b8f43a07-ad5f-4858-98a7-7970b2af745b.mp3",
+     "durationS": 0.18,
+     "flags": [
+      "trim_skipped_no_context",
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ò",
+      "written": "low",
+      "pWritten": 1
+     },
+     {
+      "text": "kè",
+      "written": "low",
+      "pWritten": 0.959
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "low",
+      "low"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 3.18,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "word",
+   "labels": [],
+   "examples": [
+    "1b3efc73-041c-42c3-bed1-89ee34e9b494"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "sinu_into",
+   "display": "sínú",
+   "gloss": "into; in",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/8548cb46-dacd-422e-a4a6-914a64ea99fa.mp3",
+   "durationS": 1.028,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "sí",
+     "audio": "audio/5be16855-ffa5-410b-8cdc-426e8368a196.mp3",
+     "durationS": 0.44,
+     "flags": [
+      "trim_skipped_no_context",
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "nú",
+     "audio": "audio/c4a98751-c53c-436e-889f-6f20ed51197d.mp3",
+     "durationS": 0.449,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "sí",
+      "written": "high",
+      "pWritten": 1
+     },
+     {
+      "text": "nú",
+      "written": "high",
+      "pWritten": 0.976
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 3.73,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "si_toward",
+    "inu_inside"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "710fcc2a-d495-4826-9956-a6200c5abc16",
+    "ef745362-4c0c-4acb-ab8a-411b648d76e1",
+    "62b8ba8b-2e99-4d2b-812b-b1463b3cbe58"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "labe_under",
+   "display": "lábẹ́",
+   "gloss": "under",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/532dfe69-e872-4228-8730-7cffe09f1669.mp3",
+   "durationS": 1.244,
+   "flags": [
+    "repair_reduced",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "syllables": [
+    {
+     "text": "lá",
+     "audio": "audio/b17fa1b6-1193-4d5e-b6a8-5f5c23caa21d.mp3",
+     "durationS": 0.55,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_reduced"
+     ]
+    },
+    {
+     "text": "bẹ́",
+     "audio": "audio/6b01b13b-ee5e-4ed1-9d9d-62f133ebfc54.mp3",
+     "durationS": 0.444,
+     "flags": [
+      "repair_reduced"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "lá",
+      "written": "high",
+      "pWritten": 0.999
+     },
+     {
+      "text": "bẹ́",
+      "written": "high",
+      "pWritten": 0.987
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 4.36,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "ni_at",
+    "abe_under"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "48164e64-5307-4d8c-9331-bc89f9d2f87b",
+    "100e892b-ad6f-4583-bd0b-2f0480747c35"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "sabe_beneath",
+   "display": "sábẹ́",
+   "gloss": "Under, underneath, or beneath (indicating active motion toward the underside of something)",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/0fd731e6-fa9b-48bf-b3bb-f96f27497846.mp3",
+   "durationS": 1.159,
+   "flags": [
+    "repair_rejected",
+    "repair_moved_cut",
+    "sound_at_end_of_recording"
+   ],
+   "repair": null,
+   "syllables": [
+    {
+     "text": "sá",
+     "audio": "audio/66720630-d3f4-4580-8e98-86f63a61e78a.mp3",
+     "durationS": 0.287,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_moved_cut"
+     ]
+    },
+    {
+     "text": "bẹ́",
+     "audio": "audio/b34c91fd-51f2-4f4a-bbc7-fe37a27826ce.mp3",
+     "durationS": 0.495,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "sá",
+      "written": "high",
+      "pWritten": 0.94
+     },
+     {
+      "text": "bẹ́",
+      "written": "high",
+      "pWritten": 0.999
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 2.76,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "si_toward",
+    "abe_under"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "28db1796-522b-4f5d-b7f0-af48acc892b5"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "ita_outside",
+   "display": "ìta",
+   "gloss": "outside",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/29d32d79-54db-4e3d-b084-c428ecdff49c.mp3",
+   "durationS": 1.062,
+   "flags": [
+    "repair_reduced",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "syllables": [
+    {
+     "text": "ì",
+     "audio": "audio/2d6a3c97-7614-44a4-915d-1a05d8ceacb0.mp3",
+     "durationS": 0.309,
+     "flags": [
+      "repair_reduced",
+      "repair_moved_cut"
+     ]
+    },
+    {
+     "text": "ta",
+     "audio": "audio/56301953-a072-4402-971f-9515c53a6145.mp3",
+     "durationS": 0.525,
+     "flags": [
+      "repair_reduced"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ì",
+      "written": "low",
+      "pWritten": 0.992
+     },
+     {
+      "text": "ta",
+      "written": "mid",
+      "pWritten": 0.991
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "low",
+      "mid"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 4.82,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "word",
+   "labels": [],
+   "examples": [
+    "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "nita_outside",
+   "display": "níta",
+   "gloss": "outside; out",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/55554181-0858-475a-956e-e455cea8cd8f.mp3",
+   "durationS": 1.657,
+   "flags": [
+    "gain_limited_by_peak",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "ní",
+     "audio": "audio/b20696d0-6740-40de-a506-39a62ac59d24.mp3",
+     "durationS": 0.83,
+     "flags": [
+      "trim_skipped_no_context"
+     ]
+    },
+    {
+     "text": "ta",
+     "audio": "audio/c39ca15b-ace1-4891-835a-17cee9dbdba0.mp3",
+     "durationS": 0.4,
+     "flags": [
+      "trim_skipped_no_context"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ní",
+      "written": "high",
+      "pWritten": 1
+     },
+     {
+      "text": "ta",
+      "written": "mid",
+      "pWritten": 0.885
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "mid"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 2.04,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "ni_at",
+    "ita_outside"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "word",
+   "labels": [],
+   "examples": [
+    "062106bc-2700-4a63-964a-e8870d9f1a12",
+    "b3a566bf-c259-4e49-a485-9d96770cdb21",
+    "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "ibe_there",
+   "display": "ibẹ̀",
+   "gloss": "there, that place",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/42752ed8-ec9b-4d34-9794-2af8718f587d.mp3",
+   "durationS": 1.148,
+   "flags": [
+    "gain_limited_low_level_source",
+    "repair_reduced",
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "syllables": [
+    {
+     "text": "i",
+     "audio": "audio/8b86d6d7-30d9-4ceb-a2b2-5cd21ef949df.mp3",
+     "durationS": 0.426,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_reduced"
+     ]
+    },
+    {
+     "text": "bẹ̀",
+     "audio": "audio/fcd90690-fcfd-4cf4-a725-18508eab13ef.mp3",
+     "durationS": 0.434,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_reduced"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "i",
+      "written": "mid",
+      "pWritten": 0.986
+     },
+     {
+      "text": "bẹ̀",
+      "written": "low",
+      "pWritten": 1
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "mid",
+      "low"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 4.41,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "word",
+   "labels": [],
+   "examples": [
+    "c6a3c779-28e3-442a-91da-9127bfefcecc"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "nibe_there",
+   "display": "níbẹ̀",
+   "gloss": "There (state of rest)",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/200944c9-48e2-4d20-8788-8f8273a2a5e7.mp3",
+   "durationS": 1.081,
+   "flags": [
+    "end_transient_set_aside",
+    "repair_reduced",
+    "repair_moved_cut"
+   ],
+   "repair": "denoise",
+   "syllables": [
+    {
+     "text": "ní",
+     "audio": "audio/ef5dd73f-5841-4efb-a892-6004e6423660.mp3",
+     "durationS": 0.492,
+     "flags": []
+    },
+    {
+     "text": "bẹ̀",
+     "audio": "audio/4f63ebb9-9964-4300-860f-c1fe6c2a08ee.mp3",
+     "durationS": 0.38,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ní",
+      "written": "high",
+      "pWritten": 1
+     },
+     {
+      "text": "bẹ̀",
+      "written": "low",
+      "pWritten": 0.979
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "low"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 4,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "ni_at",
+    "ibe_there"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "966f91b7-3acc-4c74-ac24-fec37dd9c482"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "nibeyen_right_there",
+   "display": "níbẹ̀yẹn",
+   "gloss": "Right over there (state of rest)",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/b5474dad-3632-4acf-847c-53167d6b296e.mp3",
+   "durationS": 1.848,
+   "flags": [
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "ní",
+     "audio": "audio/df1038e8-5103-45ad-bfe3-7362f7473e86.mp3",
+     "durationS": 0.487,
+     "flags": []
+    },
+    {
+     "text": "bẹ̀",
+     "audio": "audio/d22493f1-a18c-4dca-829f-e7f3fd59904e.mp3",
+     "durationS": 0.403,
+     "flags": [
+      "repair_moved_cut"
+     ]
+    },
+    {
+     "text": "yẹn",
+     "audio": "audio/6ce97af6-5be5-4771-87b7-46d3f905b7b3.mp3",
+     "durationS": 0.465,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ní",
+      "written": "high",
+      "pWritten": 0.999
+     },
+     {
+      "text": "bẹ̀",
+      "written": "low",
+      "pWritten": 0.995
+     },
+     {
+      "text": "yẹn",
+      "written": "mid",
+      "pWritten": 0.918
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "low",
+      "mid"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 2.56,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "nibe_there",
+    "yen_that"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "cd8ecac7-88fc-43a3-a004-6e0e1a9e1cdb"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "sibeyen_to_right_there",
+   "display": "síbẹ̀yẹn",
+   "gloss": "To right there (state of action)",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/ed2d95fa-3cd5-4d31-9f31-f2fdcbfedf40.mp3",
+   "durationS": 1.676,
+   "flags": [
+    "gain_limited_low_level_source",
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "sí",
+     "audio": "audio/c5c88a48-9a9b-4980-9bb5-9f8ae822b965.mp3",
+     "durationS": 0.4,
+     "flags": [
+      "trim_skipped_no_context",
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "bẹ̀",
+     "audio": "audio/3fb235d7-a4f7-4d13-86d6-559a84e1d301.mp3",
+     "durationS": 0.82,
+     "flags": [
+      "trim_skipped_no_context"
+     ]
+    },
+    {
+     "text": "yẹn",
+     "audio": "audio/c7e0bd68-ad15-4a60-b93c-3b30922c6463.mp3",
+     "durationS": 0.444,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_reduced"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "sí",
+      "written": "high",
+      "pWritten": 0.994
+     },
+     {
+      "text": "bẹ̀",
+      "written": "low",
+      "pWritten": 0.946
+     },
+     {
+      "text": "yẹn",
+      "written": "mid",
+      "pWritten": 0.99
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "low",
+      "mid"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 3.08,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "sibe_to_there",
+    "yen_that"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "bo_return",
+   "display": "bọ̀",
+   "gloss": "to return, to come here, to arrive",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/e726fdc0-d46b-4b07-a984-9d88d8bfc929.mp3",
+   "durationS": 1.289,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "bọ̀",
+     "audio": "audio/ca42e548-060f-49d1-86f2-868616d693a5.mp3",
+     "durationS": 0.465,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "bọ̀",
+      "written": "low",
+      "pWritten": 1
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "low"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 8.33,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "word",
+   "labels": [],
+   "examples": [
+    "734fb10b-6eb7-4548-bb26-a8d8d58dbd96"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "beeni_yes",
+   "display": "bẹ́ẹ̀ni",
+   "gloss": "Yes; it is like that",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/84196d2b-ea8f-4a4b-8a17-13fde6089926.mp3",
+   "durationS": 0.999,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "bẹ́",
+     "audio": "audio/bbff4641-36af-4088-a5a3-aa5e58396f49.mp3",
+     "durationS": 0.95,
+     "flags": [
+      "trim_skipped_no_context",
+      "gain_limited_by_peak"
+     ]
+    },
+    {
+     "text": "ẹ̀",
+     "audio": "audio/dd5edba2-2ff1-47b6-8bde-f702245f44e9.mp3",
+     "durationS": 0.275,
+     "flags": [
+      "repair_moved_cut"
+     ]
+    },
+    {
+     "text": "ni",
+     "audio": "audio/ec36fff3-4c1a-4998-9d2a-84eb7b889c67.mp3",
+     "durationS": 0.613,
+     "flags": []
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "bẹ́",
+      "written": "high",
+      "pWritten": 0.988
+     },
+     {
+      "text": "ẹ̀",
+      "written": "low",
+      "pWritten": 0.999
+     },
+     {
+      "text": "ni",
+      "written": "mid",
+      "pWritten": 0.976
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "low",
+      "mid"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 4.11,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "bee_like_that",
+    "ni_to_be"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "chunk",
+   "labels": [],
+   "examples": [
+    "6fa48926-e2a9-45b9-9fb6-cd65106e0567"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "abo_arrival",
+   "display": "àbọ̀",
+   "gloss": "Arrival, returning, or coming back.",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/72f18d4a-64be-4d83-80dd-6ce0854d018c.mp3",
+   "durationS": 1.01,
+   "flags": [
+    "gain_limited_low_level_source",
+    "gain_limited_by_peak",
+    "repair_rejected",
+    "sound_at_end_of_recording"
+   ],
+   "repair": null,
+   "syllables": [
+    {
+     "text": "à",
+     "audio": "audio/9ee02f75-f04f-439b-87eb-1db1c25f4680.mp3",
+     "durationS": 0.354,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "bọ̀",
+     "audio": "audio/81aeea3d-dbb4-47fe-a7e3-a0d66fdad939.mp3",
+     "durationS": 0.367,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "à",
+      "written": "low",
+      "pWritten": 0.997
+     },
+     {
+      "text": "bọ̀",
+      "written": "low",
+      "pWritten": 0.999
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "low",
+      "low"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 5.91,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "a-_nominalizing_prefix",
+    "bo_return"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "word",
+   "labels": [],
+   "boundParts": [
+    {
+     "id": "a-_nominalizing_prefix",
+     "display": "à-"
+    }
+   ],
+   "examples": [
+    "94e4037d-6f6b-42bd-a436-feb46cec5ffc"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "dabo_until_return",
+   "display": "dàbọ̀",
+   "gloss": "Literally: until the return; until [we] arrive back. Typically seen in phrases saying goodbye (ó dàbọ̀).",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "half: not a prompt on its own",
+   "audio": "audio/28146dd7-503a-44b3-abe5-141599f30d4f.mp3",
+   "durationS": 1.442,
+   "flags": [
+    "gain_limited_by_peak",
+    "repair_rejected",
+    "repair_moved_cut",
+    "sound_at_start_of_recording"
+   ],
+   "repair": null,
+   "syllables": [
+    {
+     "text": "dà",
+     "audio": "audio/2a9fc171-484a-45af-a08c-416ec968d048.mp3",
+     "durationS": 0.487,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "bọ̀",
+     "audio": "audio/3510d3da-d3c9-4bd4-bb13-0581b9084697.mp3",
+     "durationS": 0.357,
+     "flags": [
+      "repair_moved_cut"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "dà",
+      "written": "low",
+      "pWritten": 0.997
+     },
+     {
+      "text": "bọ̀",
+      "written": "low",
+      "pWritten": 1
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "low",
+      "low"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 6.06,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "di_become",
+    "abo_arrival"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "half",
+   "labels": [],
+   "examples": [
+    "b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca",
+    "73b87b1d-63e0-45a6-aaed-4cd208d4160b"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "mo_fe_i_want",
+   "display": "mo fẹ́",
+   "gloss": "I want",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/73cecd0a-5cec-45e5-97b5-8916822bb56e.mp3",
+   "durationS": 1.48,
+   "flags": [
+    "end_transient_set_aside",
+    "gain_limited_low_level_source",
+    "repair_reduced",
+    "repair_moved_cut",
+    "sound_at_start_of_recording"
+   ],
+   "repair": "dereverb",
+   "syllables": [
+    {
+     "text": "mo",
+     "audio": "audio/74df8da9-a896-4fa0-b79a-d1a43f29df9b.mp3",
+     "durationS": 0.48,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "fẹ́",
+     "audio": "audio/4e1ecfd4-660a-45f4-b93a-f897739354d7.mp3",
+     "durationS": 0.43,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_moved_cut"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "mo",
+      "written": "mid",
+      "pWritten": 0.992
+     },
+     {
+      "text": "fẹ́",
+      "written": "high",
+      "pWritten": 0.996
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "mid",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 5.03,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "mo_i",
+    "fe_want"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "879fc3b6-e7ab-4506-9020-1304c050f2b3",
+    "a2921261-9a83-4eee-9e8e-8de75b6b558d",
+    "f5d36db8-6d7f-4cbb-bdf0-bd59ab205940"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "seun_do_well",
+   "display": "ṣeun",
+   "gloss": "To do something. Typically: to do something well, to act kindly, or to do a good deed.",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/c6f56353-0352-42b5-a13c-5e6e0402ff1b.mp3",
+   "durationS": 0.85,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "ṣe",
+     "audio": "audio/7ec53cfd-d903-49da-bcab-17fd20228f67.mp3",
+     "durationS": 0.55,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "un",
+     "audio": "audio/7d28a123-37ed-4785-a261-fe6e32fb425c.mp3",
+     "durationS": 0.427,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ṣe",
+      "written": "mid",
+      "pWritten": 1
+     },
+     {
+      "text": "un",
+      "written": "mid",
+      "pWritten": 1
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "mid",
+      "mid"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 7.8,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "se_to_do",
+    "ohun_thing"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "word",
+   "labels": [],
+   "examples": [
+    "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "ni_to_be",
+   "display": "ni",
+   "gloss": "to be (to have a quality or identification)",
+   "category": null,
+   "standalone": false,
+   "notStandalone": "grammar: not a prompt on its own",
+   "audio": "audio/788e9071-df8c-4ad5-be5d-bfdbc086117e.mp3",
+   "durationS": 1.15,
+   "flags": [
+    "end_transient_set_aside",
+    "gain_limited_low_level_source",
+    "repair_moved_cut",
+    "sound_at_start_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "ni",
+     "audio": "audio/61845dec-a1eb-4daa-bb3b-7cc9033af02c.mp3",
+     "durationS": 0.593,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ni",
+      "written": "mid",
+      "pWritten": 1
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "mid"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 11.7,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "grammar",
+   "labels": [],
+   "examples": [
+    "524a5451-60ef-4533-b37a-4508ae60cf16",
+    "9f8f124b-1907-4fcb-8c80-623911503bd4",
+    "a21057a8-31a9-48e8-8008-3441bc67f129"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "ma_se_do_not",
+   "display": "má ṣe",
+   "gloss": "Don't! Can be used as a command on its own, or in a more complete sentence.",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/166b6ca8-7675-403b-b8b1-f9124cb35141.mp3",
+   "durationS": 1.188,
+   "flags": [
+    "gain_limited_low_level_source",
+    "repair_reduced",
+    "repair_moved_cut",
+    "sound_at_start_of_recording"
+   ],
+   "repair": "denoise",
+   "syllables": [
+    {
+     "text": "má",
+     "audio": "audio/3d9b3b0d-cb57-48d3-9a42-319ea91b634d.mp3",
+     "durationS": 0.608,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_reduced"
+     ]
+    },
+    {
+     "text": "ṣe",
+     "audio": "audio/547e1681-fcf8-4c1a-a6ec-832efa5ee52f.mp3",
+     "durationS": 0.43,
+     "flags": [
+      "trim_skipped_no_context",
+      "gain_limited_low_level_source"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "má",
+      "written": "high",
+      "pWritten": 0.999
+     },
+     {
+      "text": "ṣe",
+      "written": "mid",
+      "pWritten": 0.959
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "high",
+      "mid"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 3.15,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "ma_not",
+    "se_to_do"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "chunk",
+   "labels": [],
+   "examples": [
+    "190ef0a5-a6b1-40ae-b147-0efbacf90621",
+    "3cb41c38-c483-430a-b9ce-f8c1a3136fa4",
+    "72ecaf6c-8234-468e-9293-fd1758d2cf86"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "nle_hi",
+   "display": "ǹlẹ́",
+   "gloss": "Hello / Hi: A casual greeting used to acknowledge the presence of a peer, a friend, or someone younger.",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/ee23a65f-dac8-452f-a4e7-71355e35e9b4.mp3",
+   "durationS": 1.21,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "syllables": [
+    {
+     "text": "ǹ",
+     "audio": "audio/7bcd382f-8424-485e-a435-8e2afe6d8976.mp3",
+     "durationS": 0.09,
+     "flags": [
+      "no_sound_in_segmenter_interval",
+      "trim_abstained_invalid_bounds",
+      "gain_limited_low_level_source",
+      "repair_reduced"
+     ]
+    },
+    {
+     "text": "lẹ́",
+     "audio": "audio/649e2035-7bc8-439f-888d-51212cce1385.mp3",
+     "durationS": 0.421,
+     "flags": [
+      "gain_limited_low_level_source",
+      "repair_reduced"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ǹ",
+      "written": "low",
+      "pWritten": 0.993
+     },
+     {
+      "text": "lẹ́",
+      "written": "high",
+      "pWritten": 1
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "low",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 4.95,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "chunk",
+   "labels": [],
+   "examples": [
+    "5c310a40-4fc6-46a1-9fd8-db5591c3b568",
+    "1fa4b96d-adc2-4938-9059-52762a5d24fb"
+   ]
+  },
+  {
+   "voice": "femi.o",
+   "person": "Femi",
+   "id": "e_nle_hello",
+   "display": "ẹ ǹlẹ́",
+   "gloss": "Hello / Greetings: The respectful or plural form of the greeting. Used when addressing an elder, a superior, a stranger, or a group of people",
+   "category": null,
+   "standalone": true,
+   "audio": "audio/753e950d-611a-4a5e-965a-dc031807a316.mp3",
+   "durationS": 1.282,
+   "flags": [
+    "gain_limited_low_level_source",
+    "repair_reduced",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "syllables": [
+    {
+     "text": "ẹ",
+     "audio": "audio/0e052755-aec7-48df-b4ec-42e177811a14.mp3",
+     "durationS": 0.543,
+     "flags": []
+    },
+    {
+     "text": "ǹ",
+     "audio": "audio/aabc6ce5-4b77-49cd-b35b-923a625491ac.mp3",
+     "durationS": 0.41,
+     "flags": [
+      "gain_limited_low_level_source"
+     ]
+    },
+    {
+     "text": "lẹ́",
+     "audio": "audio/adc5d857-3d62-4945-97aa-ba9bf023a8c4.mp3",
+     "durationS": 0.49,
+     "flags": [
+      "repair_moved_cut"
+     ]
+    }
+   ],
+   "naturalSyllables": null,
+   "alignStatus": null,
+   "tone": {
+    "pSequence": null,
+    "perSyllable": [
+     {
+      "text": "ẹ",
+      "written": "mid",
+      "pWritten": 0.999
+     },
+     {
+      "text": "ǹ",
+      "written": "low",
+      "pWritten": 0.99
+     },
+     {
+      "text": "lẹ́",
+      "written": "high",
+      "pWritten": 0.998
+     }
+    ],
+    "alternative": null,
+    "learner": {
+     "matchesWritten": true,
+     "pWrittenSequence": null,
+     "heard": [
+      "mid",
+      "low",
+      "high"
+     ],
+     "disagreements": [],
+     "highLowSwaps": 0
+    },
+    "checker": {
+     "name": "tonecheck",
+     "margin": 4.6,
+     "slowTake": true
+    }
+   },
+   "image": null,
+   "imageSource": null,
+   "imageCheck": null,
+   "components": [
+    "e_you",
+    "nle_hi"
+   ],
+   "gates": null,
+   "inclusion": {
+    "words": "included",
+    "tone": "included",
+    "path": "included",
+    "pathTone": "included"
+   },
+   "role": "chunk",
+   "labels": [],
+   "examples": [
+    "1fa4b96d-adc2-4938-9059-52762a5d24fb"
    ]
   }
  ],

@@ -38,5 +38,15 @@
  "owawa_october": {"role":"name","why":"a month of the traditional calendar, like the nine the dictionary tags as names; this one has no part of speech"},
  "beelu_november": {"role":"name","why":"a month of the traditional calendar, like the nine the dictionary tags as names; this one has no part of speech"},
  "kele_quietly": {"role":"word","why":"an ordinary manner word (quietly); the dictionary says particle"},
- "lodun_in_year": {"role":"word","why":"an ordinary time phrase (in the year); the dictionary says preposition"}
+ "lodun_in_year": {"role":"word","why":"an ordinary time phrase (in the year); the dictionary says preposition"},
+ "beeni_yes": {"role":"chunk","why":"said whole to somebody (an answer; the dictionary says interjection)"},
+ "nle_hi": {"role":"chunk","why":"said whole to somebody (a greeting; the dictionary says interjection)"},
+ "e_nle_hello": {"role":"chunk","why":"said whole to somebody (a greeting; the dictionary says interjection)"},
+ "ma_se_do_not": {"role":"chunk","why":"said whole to somebody (a command on its own, says the definition)"},
+ "ni_to_be": {"role":"grammar","why":"to be: only works in a sentence, like je_to_be; the dictionary says verb"},
+ "ku_greetings": {"role":"grammar","why":"definition: used to form greetings, so only works with what follows it; the dictionary says verb"},
+ "lori_atop": {"role":"grammar","why":"on top of: only works in a sentence, like labe_under; the dictionary says adverb"},
+ "sinu_into": {"role":"grammar","why":"into: only works in a sentence, like sabe_beneath; the dictionary says adverb"},
+ "mo_fe_i_want": {"role":"grammar","why":"I want: needs what is wanted after it, and is taught as frame:mo_fe; the dictionary says phrase"},
+ "dabo_until_return": {"role":"half","why":"second half of a set phrase, says the definition (o_dabo_goodbye)"}
 }

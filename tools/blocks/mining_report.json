@@ -1,78 +1,78 @@
 {
- "builtAt": "2026-12-23T06:15:58.662Z",
+ "builtAt": "2026-12-25T18:37:37.098Z",
  "kaikki": "6284 entries",
  "key": {
-  "kitWords": 366,
-  "decomposed": 103,
-  "noParts": 175,
+  "kitWords": 391,
+  "decomposed": 120,
+  "noParts": 183,
   "undecided": 88
  },
  "score": {
   "wiktionary-template": {
-   "proposedOnDecomposed": 31,
-   "right": 23,
+   "proposedOnDecomposed": 33,
+   "right": 25,
    "sharesAPart": 8,
    "different": 0,
    "proposedOnNoParts": 8,
    "proposedOnUndecided": 25,
-   "precision": 0.59,
-   "precisionAmongDecomposed": 0.74,
-   "recall": 0.22
+   "precision": 0.61,
+   "precisionAmongDecomposed": 0.76,
+   "recall": 0.21
   },
   "wiktionary-prose": {
-   "proposedOnDecomposed": 1,
-   "right": 1,
+   "proposedOnDecomposed": 4,
+   "right": 4,
    "sharesAPart": 0,
    "different": 0,
    "proposedOnNoParts": 0,
    "proposedOnUndecided": 0,
    "precision": 1,
    "precisionAmongDecomposed": 1,
-   "recall": 0.01
+   "recall": 0.03
   },
   "phrase": {
-   "proposedOnDecomposed": 45,
-   "right": 37,
+   "proposedOnDecomposed": 49,
+   "right": 41,
    "sharesAPart": 7,
    "different": 1,
    "proposedOnNoParts": 0,
    "proposedOnUndecided": 0,
-   "precision": 0.82,
-   "precisionAmongDecomposed": 0.82,
-   "recall": 0.36
+   "precision": 0.84,
+   "precisionAmongDecomposed": 0.84,
+   "recall": 0.34
   },
   "prefix+verb": {
-   "proposedOnDecomposed": 9,
-   "right": 6,
+   "proposedOnDecomposed": 10,
+   "right": 7,
    "sharesAPart": 3,
    "different": 0,
-   "proposedOnNoParts": 17,
+   "proposedOnNoParts": 18,
    "proposedOnUndecided": 22,
-   "precision": 0.23,
-   "precisionAmongDecomposed": 0.67,
+   "precision": 0.25,
+   "precisionAmongDecomposed": 0.7,
    "recall": 0.06
   },
   "verb+noun": {
-   "proposedOnDecomposed": 13,
+   "proposedOnDecomposed": 17,
    "right": 6,
-   "sharesAPart": 6,
+   "sharesAPart": 10,
    "different": 1,
    "proposedOnNoParts": 1,
    "proposedOnUndecided": 1,
-   "precision": 0.43,
-   "precisionAmongDecomposed": 0.46,
-   "recall": 0.06
+   "precision": 0.33,
+   "precisionAmongDecomposed": 0.35,
+   "recall": 0.05
   },
   "ní+noun": {
-   "proposedOnDecomposed": 1,
-   "right": 1,
+   "proposedOnDecomposed": 4,
+   "right": 4,
    "sharesAPart": 0,
    "different": 0,
    "proposedOnNoParts": 0,
    "proposedOnUndecided": 0,
    "precision": 1,
    "precisionAmongDecomposed": 1,
-   "recall": 0.01
+   "recall": 0.03
   },
   "reduplication": {
    "proposedOnDecomposed": 1,
@@ -87,16 +87,16 @@
   }
  },
  "wiktionaryTemplateWhereSenseAgrees": {
-  "proposed": 31,
-  "right": 23,
+  "proposed": 33,
+  "right": 25,
   "onNoParts": 6,
-  "precision": 0.62
+  "precision": 0.64
  },
  "undecided": {
   "undecidedWithACandidate": 37,
   "undecidedWithAWiktionaryCandidate": 25,
   "undecidedWithOnlyShapeCandidates": 12,
-  "everyFreePartRecorded": 10
+  "everyFreePartRecorded": 12
  },
  "examples": {
   "wiktionary-template": {
@@ -133,7 +133,10 @@
   },
   "wiktionary-prose": {
    "right": [
-    "sọ̀rọ̀"
+    "sọ̀rọ̀",
+    "lórí",
+    "sínú",
+    "níta"
    ],
    "different": [],
    "onNoParts": []
@@ -168,7 +171,8 @@
     "ìfẹ́",
     "ẹ̀rín",
     "ìná",
-    "àná"
+    "àná",
+    "àbọ̀"
    ],
    "different": [
     "ìṣeré: proposed ì- + ṣeré; database ṣeré",
@@ -208,7 +212,11 @@
     "dìmú: proposed dì + imú; database dì + mú",
     "dìmọ́: proposed dì + ọmọ; database dì + mọ́",
     "yára: proposed yà + ara; database yá + ara",
-    "lọ́dún: proposed lọ + ọdún; database ní + ọdún"
+    "lọ́dún: proposed lọ + ọdún; database ní + ọdún",
+    "lórí: proposed lọ + orí; database ní + orí",
+    "níta: proposed nù + ìta; database ní + ìta",
+    "níbẹ̀: proposed nù + ibẹ̀; database ní + ibẹ̀",
+    "dàbọ̀: proposed dì + àbọ̀; database di + àbọ̀"
    ],
    "onNoParts": [
     "yàrá (room): yà + ara"
@@ -216,7 +224,10 @@
   },
   "ní+noun": {
    "right": [
-    "lọ́dún"
+    "lọ́dún",
+    "lórí",
+    "níta",
+    "níbẹ̀"
    ],
    "different": [],
    "onNoParts": []

@@ -1,85 +1,89 @@
 {
- "builtAt": "2026-12-23T06:15:42.877Z",
- "kitBuiltAt": "2026-12-23T05:13:17.548Z",
+ "builtAt": "2026-12-25T18:37:32.423Z",
+ "kitBuiltAt": "2026-12-25T18:37:32.848Z",
  "processor": "ffmpeg decode + audio-repair + shared audioConditioning (word profile, -20 LUFS); mp3 q2 mono 48 kHz",
  "note": "Whole example recordings from the dictionary platform (word_examples), one per contributor per word. They are sentences and derived terms, never a word's pronunciation: play them whole. tokens[].kitId is an exact-spelling match to a kit word and is null where the kit has no such word (a low-tone verb before its object is written mid and will not match; see sameLettersOtherTones). captureFault is set by measurement alone; nobody has listened to these files. byWord: kit word -> example ids, best first (the word is in the sentence as spelled, no check raised, written for this word).",
  "counts": {
-  "inDatabase": 328,
+  "inDatabase": 378,
   "byKindInDatabase": {
-   "sentence": 320,
+   "sentence": 370,
    "derived term": 7,
    "derived phrase": 1
   },
-  "exported": 327,
+  "exported": 377,
   "byKind": {
-   "sentence": 319,
+   "sentence": 369,
    "derived term": 7,
    "derived phrase": 1
   },
   "leftOut": {
    "a voice the kit does not label": 1
   },
-  "withAudio": 327,
+  "withAudio": 377,
   "captureFault": {
-   "clipping": 3,
+   "clipping": 4,
    "speech_starts_from_silence": 3
   },
-  "headwordInKit": 288,
-  "noCheckRaised": 303,
+  "headwordInKit": 313,
+  "noCheckRaised": 349,
   "checks": {
-   "slow for its length: perhaps more than one attempt, or noise kept": 12,
-   "a pause over 1 s: perhaps more than one attempt": 3,
-   "capture: clipping": 3,
+   "slow for its length: perhaps more than one attempt, or noise kept": 14,
+   "a pause over 1 s: perhaps more than one attempt": 4,
+   "capture: clipping": 4,
    "gloss differs from the entry's": 4,
    "a soft first sound may be cut": 1,
-   "its word has been respelled since": 3,
+   "its word has been respelled since": 5,
    "capture: speech_starts_from_silence": 3,
    "fast for its length: perhaps cut short": 1
   },
   "wordInText": {
-   "exact": 291,
-   "no": 30,
-   "other tones": 6
+   "exact": 335,
+   "no": 34,
+   "other tones": 8
   },
-  "headwordRespelledSince": 7,
-  "allTokensInKit": 21,
-  "allTokensSpelledInKit": 29,
-  "tokens": 1815,
-  "tokensInKit": 971,
-  "distinctTokensNotInKit": 284,
-  "seconds": 808.4,
+  "headwordRespelledSince": 9,
+  "allTokensInKit": 33,
+  "allTokensSpelledInKit": 43,
+  "tokens": 2097,
+  "tokensInKit": 1194,
+  "distinctTokensNotInKit": 310,
+  "seconds": 952.9,
   "byPerson": {
    "Tolani": 2,
-   "Femi": 325
+   "Femi": 375
   }
  },
  "glueWords": [
   {
    "text": "náà",
-   "n": 83
-  },
-  {
-   "text": "sí",
-   "n": 36
+   "n": 92
   },
   {
    "text": "àwọn",
-   "n": 22
+   "n": 26
+  },
+  {
+   "text": "ti",
+   "n": 21
   },
   {
    "text": "ra",
    "n": 19
   },
   {
+   "text": "rẹ̀",
+   "n": 19
+  },
+  {
+   "text": "fẹ́",
+   "n": 18
+  },
+  {
    "text": "tuntun",
    "n": 17
   },
   {
-   "text": "rẹ̀",
-   "n": 16
-  },
-  {
-   "text": "ti",
+   "text": "mí",
    "n": 15
   },
   {
@@ -87,44 +91,32 @@
    "n": 15
   },
   {
-   "text": "mí",
+   "text": "láti",
    "n": 14
   },
   {
-   "text": "fẹ́",
-   "n": 13
+   "text": "máa",
+   "n": 14
+  },
+  {
+   "text": "kan",
+   "n": 14
+  },
+  {
+   "text": "wa",
+   "n": 14
   },
   {
    "text": "fẹ́ràn",
    "n": 13
   },
   {
-   "text": "láti",
-   "n": 13
-  },
-  {
-   "text": "kan",
-   "n": 13
-  },
-  {
-   "text": "máa",
+   "text": "ìwé",
    "n": 12
-  },
-  {
-   "text": "lórí",
-   "n": 11
   },
   {
    "text": "jọ̀wọ́",
    "n": 11
-  },
-  {
-   "text": "wa",
-   "n": 11
-  },
-  {
-   "text": "ìwé",
-   "n": 10
   },
   {
    "text": "tó",
@@ -135,19 +127,27 @@
    "n": 10
   },
   {
-   "text": "ni",
-   "n": 8
+   "text": "gbogbo",
+   "n": 9
   },
   {
    "text": "kí",
+   "n": 9
+  },
+  {
+   "text": "rẹ",
    "n": 8
   },
   {
-   "text": "gbogbo",
+   "text": "gbọ́",
    "n": 7
   },
   {
-   "text": "gbọ́",
+   "text": "ọ̀rẹ́",
+   "n": 7
+  },
+  {
+   "text": "jẹ",
    "n": 7
   },
   {
@@ -163,10 +163,6 @@
    "n": 6
   },
   {
-   "text": "ọ̀rẹ́",
-   "n": 6
-  },
-  {
    "text": "àti",
    "n": 6
   },
@@ -179,11 +175,23 @@
    "n": 5
   },
   {
+   "text": "ṣé",
+   "n": 5
+  },
+  {
    "text": "orúkọ",
    "n": 5
   },
   {
-   "text": "rẹ",
+   "text": "dúró",
+   "n": 5
+  },
+  {
+   "text": "i",
+   "n": 5
+  },
+  {
+   "text": "lè",
    "n": 5
   },
   {
@@ -191,7 +199,11 @@
    "n": 5
   },
   {
-   "text": "jẹ",
+   "text": "dùn",
+   "n": 5
+  },
+  {
+   "text": "olùkọ́",
    "n": 5
   },
   {
@@ -215,11 +227,15 @@
    "n": 5
   },
   {
-   "text": "nù",
+   "text": "lọ́wọ́",
+   "n": 5
+  },
+  {
+   "text": "síbí",
    "n": 4
   },
   {
-   "text": "dúró",
+   "text": "nù",
    "n": 4
   },
   {
@@ -227,19 +243,11 @@
    "n": 4
   },
   {
-   "text": "i",
-   "n": 4
-  },
-  {
-   "text": "lè",
+   "text": "iṣẹ́",
    "n": 4
   },
   {
    "text": "kọjá",
-   "n": 4
-  },
-  {
-   "text": "dùn",
    "n": 4
   },
   {
@@ -251,14 +259,6 @@
    "n": 4
   },
   {
-   "text": "nínú",
-   "n": 4
-  },
-  {
-   "text": "olùkọ́",
-   "n": 4
-  },
-  {
    "text": "igi",
    "n": 4
   },
@@ -267,12 +267,8 @@
    "n": 4
   },
   {
-   "text": "lọ́wọ́",
+   "text": "ihò",
    "n": 4
-  },
-  {
-   "text": "síbí",
-   "n": 3
   },
   {
    "text": "lẹ́wà",
@@ -287,11 +283,15 @@
    "n": 3
   },
   {
-   "text": "iṣẹ́",
+   "text": "ka",
    "n": 3
   },
   {
-   "text": "ka",
+   "text": "mò",
+   "n": 3
+  },
+  {
+   "text": "méjì",
    "n": 3
   }
  ],
@@ -311,6 +311,9 @@
   "abila_striped": [
    "831653a3-40ba-4a17-af21-c242e3ba227e",
    "55280e75-09ec-4aea-b979-73e4a166c678"
+  ],
+  "abo_arrival": [
+   "94e4037d-6f6b-42bd-a436-feb46cec5ffc"
   ],
   "abo_female": [
    "86431366-9c07-43d1-a83a-f1db1d3336e2"
@@ -341,18 +344,22 @@
   "aga_chair": [
    "7671e05a-531b-4e95-b73e-109f2d6eddb6",
    "48d0c825-5a2c-436a-8abc-f863586d0a6c",
-   "0199dff5-272d-4bad-a63f-ac5d01b06d59"
+   "0199dff5-272d-4bad-a63f-ac5d01b06d59",
+   "c566c795-7718-4867-924b-a4583e080fc2",
+   "48164e64-5307-4d8c-9331-bc89f9d2f87b"
   ],
   "agba_adult": [
    "4474a7c2-6588-4000-841e-3446f90bc398"
   ],
   "agogo_bell": [
-   "d9d6e3d5-28d9-4348-8ca1-07d9431b6d4d"
+   "d9d6e3d5-28d9-4348-8ca1-07d9431b6d4d",
+   "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec"
   ],
   "aja_dog": [
    "3ae3aaca-ef07-484d-883c-3296f6ac5d63",
    "a8d2c7a3-b09f-4962-915f-090c0186e49e",
-   "3db20d05-be26-41a8-a241-265108d64b3e"
+   "3db20d05-be26-41a8-a241-265108d64b3e",
+   "100e892b-ad6f-4583-bd0b-2f0480747c35"
   ],
   "akara_oyinbo_cake": [
    "c798d25d-62cf-45d3-9b39-4a0bb66d0755"
@@ -376,7 +383,8 @@
   ],
   "an_himherit": [
    "efe374e5-042b-404a-a9df-c454ef0af5a9",
-   "2ad44fca-5551-4304-9046-93aea9033937"
+   "2ad44fca-5551-4304-9046-93aea9033937",
+   "8f6268a1-0db7-4d4e-bd74-4dc8b1104e92"
   ],
   "ana_yesterday": [
    "1d0cfb91-18c2-4a1b-a82f-ecf76ea2f163"
@@ -425,7 +433,8 @@
    "625663d8-32c0-41a8-8d57-e60074e0238d",
    "a21057a8-31a9-48e8-8008-3441bc67f129",
    "2d1be7b3-bc1d-49c5-861d-db68a5fcf585",
-   "fdc5ba52-19be-4bbd-a979-6d1792d017b9"
+   "fdc5ba52-19be-4bbd-a979-6d1792d017b9",
+   "190ef0a5-a6b1-40ae-b147-0efbacf90621"
   ],
   "baba_father": [
    "c23b8dfb-4b4b-4405-9763-b0e67a1e14b6",
@@ -442,27 +451,37 @@
    "5eeb1d72-86c5-4ea9-a5ee-39db7fb65bab",
    "b8075795-3c99-4ade-9359-8362bdecc9b0",
    "e5e8300a-010d-45bf-9a84-bddf8129fb24",
-   "32b23033-c113-4c76-8086-d3bb85574aae"
+   "32b23033-c113-4c76-8086-d3bb85574aae",
+   "04063ede-0956-4301-b221-c49b4cabc225"
   ],
   "bata_shoe": [
    "821658f5-0313-4811-b2c7-20dd5dae2fcb",
    "52170e02-cc16-49cb-84d4-042bab76b331",
    "58d6752c-cb74-4e26-be77-04feaa0b8752",
    "10cd8a61-48e7-4d1d-a7bf-8aebcbc5b975",
-   "95c7c037-fa38-4925-b9fb-16bdb71efc70"
+   "95c7c037-fa38-4925-b9fb-16bdb71efc70",
+   "28db1796-522b-4f5d-b7f0-af48acc892b5",
+   "2a73cd08-ac56-40e5-8d29-1beace8662d6"
   ],
   "bee_like_that": [
    "72ecaf6c-8234-468e-9293-fd1758d2cf86",
    "df2abc0e-7cfb-4a4b-b616-5708b3c24c17"
   ],
+  "beeni_yes": [
+   "6fa48926-e2a9-45b9-9fb6-cd65106e0567"
+  ],
   "bo_feed": [
    "c3379631-c32a-4714-b474-ac3ecc83425d"
+  ],
+  "bo_return": [
+   "734fb10b-6eb7-4548-bb26-a8d8d58dbd96"
   ],
   "boolu_ball": [
    "9f64e2e2-e84a-4d80-a3e4-cce9f635ed13",
    "8a654ab0-4314-4b88-82b1-f39ebc782c62",
    "50ac55e8-8219-4ed8-a650-9ca96a887053",
-   "7f5304b0-d4cf-4fe2-bf6d-5f22a6a959cd"
+   "7f5304b0-d4cf-4fe2-bf6d-5f22a6a959cd",
+   "48164e64-5307-4d8c-9331-bc89f9d2f87b"
   ],
   "daadaa_good": [
    "2f0e13b9-044d-403b-9210-4ec1f716d297",
@@ -475,6 +494,10 @@
    "49e3656e-3205-4d71-9673-69c5693890df",
    "ea00e935-0506-4dd7-b5ce-f84ae042c934",
    "d2447a76-dc33-471e-ad6c-7a9552e1874a"
+  ],
+  "dabo_until_return": [
+   "b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca",
+   "73b87b1d-63e0-45a6-aaed-4cd208d4160b"
   ],
   "dana_cook": [
    "d81ce32f-a1e3-46e4-88d2-bb92a68f1279"
@@ -528,10 +551,20 @@
   "e-_nominalizing_prefix": [
    "792b7414-68c0-48cf-a890-64303f97afa4"
   ],
+  "e_nle_hello": [
+   "1fa4b96d-adc2-4938-9059-52762a5d24fb"
+  ],
   "e_you": [
    "d19650a3-84b9-4b29-91c9-478f50df3bb8",
    "babf408f-6fc1-4390-991c-6b13559e565c",
-   "82cd34a5-d7b4-4f8a-a7c8-3d5b6cc64016"
+   "062106bc-2700-4a63-964a-e8870d9f1a12",
+   "2f890221-7265-4fd5-84ee-ade6d23a7271",
+   "ab91a955-c12a-4d20-a023-8862f45018a7",
+   "554f914f-9cfe-4619-947f-b152ec218868",
+   "73b87b1d-63e0-45a6-aaed-4cd208d4160b",
+   "1fa4b96d-adc2-4938-9059-52762a5d24fb",
+   "82cd34a5-d7b4-4f8a-a7c8-3d5b6cc64016",
+   "04063ede-0956-4301-b221-c49b4cabc225"
   ],
   "e_you_underdot_high": [
    "58d6752c-cb74-4e26-be77-04feaa0b8752",
@@ -619,18 +652,21 @@
    "eeb8687d-7f1b-4cf1-ab01-4e3378cd392b"
   ],
   "eye_bird": [
-   "63697bc8-d3fb-4b69-90df-407f52ebbf31"
+   "63697bc8-d3fb-4b69-90df-407f52ebbf31",
+   "67699348-5b10-4ba1-be96-2d6ed5227207"
   ],
   "eyi_this_thing_person": [
    "7c6596b4-09f4-4b45-b2fc-7acfcd112921",
    "6128c040-533a-4c4a-934b-8f069cb2a52d",
-   "8e31612c-c932-49bb-9cd7-60e7888d1fea"
+   "8e31612c-c932-49bb-9cd7-60e7888d1fea",
+   "524a5451-60ef-4533-b37a-4508ae60cf16"
   ],
   "eyin_back": [
    "c3379631-c32a-4714-b474-ac3ecc83425d"
   ],
   "eyin_tooth": [
-   "465d0445-ca6a-49c3-953d-6fd8adecded2"
+   "465d0445-ca6a-49c3-953d-6fd8adecded2",
+   "b61f085b-0a48-4481-8918-1ff2ad970d1f"
   ],
   "fa_to_pull": [
    "b7fcb153-57c7-4b57-8775-995d1643c46a"
@@ -662,14 +698,18 @@
    "78aee224-8e17-4fc6-a746-5a4fac0c4284",
    "50374b2f-6eea-42ab-8f96-ff282b2a2996",
    "8950a487-169c-4209-a22c-a76e674d0012",
-   "babf408f-6fc1-4390-991c-6b13559e565c"
+   "babf408f-6fc1-4390-991c-6b13559e565c",
+   "28db1796-522b-4f5d-b7f0-af48acc892b5",
+   "2a73cd08-ac56-40e5-8d29-1beace8662d6",
+   "8f6268a1-0db7-4d4e-bd74-4dc8b1104e92"
   ],
   "fila_hat": [
    "69695a0a-c107-4ebf-ac25-3c4101e299b9"
   ],
   "fo_jump": [
    "63697bc8-d3fb-4b69-90df-407f52ebbf31",
-   "58d6752c-cb74-4e26-be77-04feaa0b8752"
+   "58d6752c-cb74-4e26-be77-04feaa0b8752",
+   "67699348-5b10-4ba1-be96-2d6ed5227207"
   ],
   "fo_wash": [
    "7ea40986-071c-4e9e-a996-8af8043413dc"
@@ -704,6 +744,10 @@
    "2f772d19-31d4-410e-9cb2-ce9bdfbc940b",
    "45414134-d88a-42aa-82e2-8e083a563ace",
    "5acd6221-66ae-4cd4-9d04-3e514da95823",
+   "ab91a955-c12a-4d20-a023-8862f45018a7",
+   "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0",
+   "554f914f-9cfe-4619-947f-b152ec218868",
+   "73b87b1d-63e0-45a6-aaed-4cd208d4160b",
    "1a325b70-1334-4be1-bf71-6422858fc624",
    "333eb711-dc7c-43d9-8a17-c6069458b9a9"
   ],
@@ -719,6 +763,8 @@
    "c5bd4df9-a1cc-4c74-b301-ae2e94e57137",
    "d7ae95fd-415d-4987-946a-317e1ad0df57",
    "2f772d19-31d4-410e-9cb2-ce9bdfbc940b",
+   "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0",
+   "73b87b1d-63e0-45a6-aaed-4cd208d4160b",
    "1a325b70-1334-4be1-bf71-6422858fc624",
    "333eb711-dc7c-43d9-8a17-c6069458b9a9"
   ],
@@ -734,14 +780,18 @@
    "b7c3a3fd-055b-47dd-b089-dc1c55d21b98",
    "463564ef-308e-4f07-b12d-485db28bd509",
    "b07dd0d0-6855-42b7-b6ae-0dd1d9db4a2d",
-   "a30541f7-11da-48d5-873a-7e0f7ff29e30"
+   "a30541f7-11da-48d5-873a-7e0f7ff29e30",
+   "c566c795-7718-4867-924b-a4583e080fc2",
+   "ed5dea1a-66e9-465c-88b3-1339a0b99c0b",
+   "8028d52a-328a-4c7e-b215-4dc68afd5b41"
   ],
   "gbo_to_bark": [
    "a8d2c7a3-b09f-4962-915f-090c0186e49e"
   ],
   "gbona_hot": [
    "fd59f124-f5a2-476d-b027-e3c90a71bc59",
-   "a4bcd53e-247e-48e2-88c5-8824ca105f24"
+   "a4bcd53e-247e-48e2-88c5-8824ca105f24",
+   "b2cc02bb-496f-4c62-a68b-1e1cb3382a7d"
   ],
   "ge_cut": [
    "6807f06a-4007-48cc-aaf9-ba35ce90515e",
@@ -760,6 +810,9 @@
    "5b168451-5d40-4ca8-a682-5df659209ca0",
    "06a91ce9-a568-4c49-9a15-6c4859d00995"
   ],
+  "ibe_there": [
+   "c6a3c779-28e3-442a-91da-9127bfefcecc"
+  ],
   "ibi_place": [
    "d3e616cd-f2b6-450e-842e-b6b2cd1ad1d6"
   ],
@@ -768,14 +821,16 @@
   ],
   "ibusun_bed": [
    "b07dd0d0-6855-42b7-b6ae-0dd1d9db4a2d",
-   "95c7c037-fa38-4925-b9fb-16bdb71efc70"
+   "95c7c037-fa38-4925-b9fb-16bdb71efc70",
+   "28db1796-522b-4f5d-b7f0-af48acc892b5"
   ],
   "idana_cooking": [
    "b8ee4984-09d1-432c-9a30-7a7de9a45826",
    "a57f0451-1bc7-40bf-b2fc-0427a266a7ff"
   ],
   "ife_cup": [
-   "51f55bc5-2e04-4bb2-b34b-c442f77c68b3"
+   "51f55bc5-2e04-4bb2-b34b-c442f77c68b3",
+   "710fcc2a-d495-4826-9956-a6200c5abc16"
   ],
   "ife_love": [
    "aab1b437-0f64-4b95-af4d-57a70e681555"
@@ -791,6 +846,9 @@
   "igbo_forest": [
    "733a49a1-e30b-4ee1-89a4-c9f4bd7209ea",
    "6a3bebd6-640c-4633-a705-1d2cb5cfc02b"
+  ],
+  "iho_eti_ear_canal": [
+   "babf408f-6fc1-4390-991c-6b13559e565c"
   ],
   "ijapa_inu_omi_aquatic_turtle": [
    "8bf8b9b1-5a7b-4748-8753-d8401d60a761"
@@ -829,6 +887,9 @@
    "16aa1e2b-2ea9-4d19-9ea3-bfa07537380f",
    "d5a91f65-c451-4d80-aba9-94d31ce5e8fa",
    "f7b3af1c-70c8-43b9-9929-d5b714c7c0f3",
+   "062106bc-2700-4a63-964a-e8870d9f1a12",
+   "73b87b1d-63e0-45a6-aaed-4cd208d4160b",
+   "524a5451-60ef-4533-b37a-4508ae60cf16",
    "e28f1eaa-567f-47c9-a030-bdbcdf9d1560"
   ],
   "ile_idana_kitchen": [
@@ -878,6 +939,9 @@
   "isu_yam": [
    "b92ba7e7-1f0d-45cb-823c-164f0a264d29"
   ],
+  "ita_outside": [
+   "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83"
+  ],
   "iwo_you": [
    "86f628a4-d55e-4b7d-96f3-c3d953a020dd",
    "a21057a8-31a9-48e8-8008-3441bc67f129",
@@ -920,13 +984,15 @@
    "f104986c-5020-425a-b861-0fd6ccfc2db7",
    "81d1845f-a632-4f42-8128-d0d1471d224c",
    "2cbb7d01-9651-40d6-989b-999cd26c05d5",
-   "fd3c0c84-652c-4661-b040-f513aa6b50f6"
+   "fd3c0c84-652c-4661-b040-f513aa6b50f6",
+   "062106bc-2700-4a63-964a-e8870d9f1a12"
   ],
   "jeun_eat": [
    "378a40ec-19ed-40fb-94ad-59083c067222",
    "7c099fec-3a22-4232-9054-7c6a996c6c69",
    "0235b1d2-f098-484c-847d-6d5c32d4f0f2",
-   "b8b44dcc-6b08-4add-9d47-b00b642fb088"
+   "b8b44dcc-6b08-4add-9d47-b00b642fb088",
+   "6fa48926-e2a9-45b9-9fb6-cd65106e0567"
   ],
   "jo_dance": [
    "6fda7bb4-cdaf-452f-b178-0622d1c755f5"
@@ -950,7 +1016,8 @@
   "kan_touch": [
    "6ab5c21b-c6cf-48aa-aa12-17a2be1dec57",
    "efe374e5-042b-404a-a9df-c454ef0af5a9",
-   "2ad44fca-5551-4304-9046-93aea9033937"
+   "2ad44fca-5551-4304-9046-93aea9033937",
+   "8f6268a1-0db7-4d4e-bd74-4dc8b1104e92"
   ],
   "keke_bicycle": [
    "87b32524-0cc1-4b10-9155-bcb29c5e9112"
@@ -995,8 +1062,15 @@
   "korin_sing": [
    "48e26061-1248-4f2a-bab6-aa1f18f56cbc"
   ],
+  "ku_greetings": [
+   "d8291a6b-9f35-4e14-a6d9-f4e235c87930"
+  ],
   "kun_growl": [
    "0bd13b75-872a-4213-93cb-efaa653b9cbe"
+  ],
+  "labe_under": [
+   "48164e64-5307-4d8c-9331-bc89f9d2f87b",
+   "100e892b-ad6f-4583-bd0b-2f0480747c35"
   ],
   "lale_at_night": [
    "b2cf8d30-6444-466f-a46c-abcfdfce6bb7",
@@ -1025,11 +1099,33 @@
    "2f772d19-31d4-410e-9cb2-ce9bdfbc940b",
    "c0c11331-16a4-40b6-8fa4-ce25375c3f7e",
    "463df2e7-0228-4f70-8a24-af791d957b8b",
-   "5c1bae08-ea66-418c-8ade-3f627e588521"
+   "5c1bae08-ea66-418c-8ade-3f627e588521",
+   "7767624c-1f8d-4963-8f98-49036d148c01",
+   "67699348-5b10-4ba1-be96-2d6ed5227207",
+   "d7567a22-5558-4ffd-9e0d-2fdee97a2f55",
+   "c6a3c779-28e3-442a-91da-9127bfefcecc",
+   "99a3f8d0-b342-4a87-9649-5cb47dc85453",
+   "3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c",
+   "879fc3b6-e7ab-4506-9020-1304c050f2b3",
+   "38166aa1-c6af-497d-8760-7dff771ae84e"
   ],
   "lodun_in_year": [
    "c0c11331-16a4-40b6-8fa4-ce25375c3f7e",
    "5acd6221-66ae-4cd4-9d04-3e514da95823"
+  ],
+  "lori_atop": [
+   "ee6f2df5-8ba2-4d45-8063-c99aee8f4baf",
+   "48d0c825-5a2c-436a-8abc-f863586d0a6c",
+   "3b19f118-1886-43c9-a714-96c752b2f43c",
+   "0199dff5-272d-4bad-a63f-ac5d01b06d59",
+   "02c6d235-1bae-4ef9-a207-1504cd07bf2f",
+   "1537d26e-80ed-4348-b26c-97293ffc417b",
+   "cc0a18a6-a200-48bb-b264-6efe70dc165a",
+   "c068018d-c403-4fe6-b10c-30d40943433e",
+   "8eeb00ae-ec8b-47c0-870e-45105c728b82",
+   "09b8d3c4-d518-444e-ac10-acb8cce5bec3",
+   "2955f874-8779-4d32-b362-d56687a861f2",
+   "b5247c47-4894-4318-a6c5-1e393fb1d31d"
   ],
   "lu_beat": [
    "72d01a73-4f68-495a-be6c-0b43c58379e8"
@@ -1054,10 +1150,25 @@
    "2955f874-8779-4d32-b362-d56687a861f2",
    "5b168451-5d40-4ca8-a682-5df659209ca0",
    "babf408f-6fc1-4390-991c-6b13559e565c",
+   "2a73cd08-ac56-40e5-8d29-1beace8662d6",
+   "190ef0a5-a6b1-40ae-b147-0efbacf90621",
    "df2abc0e-7cfb-4a4b-b616-5708b3c24c17"
   ],
   "ma_se_bee_stop_that": [
    "72ecaf6c-8234-468e-9293-fd1758d2cf86",
+   "df2abc0e-7cfb-4a4b-b616-5708b3c24c17"
+  ],
+  "ma_se_do_not": [
+   "190ef0a5-a6b1-40ae-b147-0efbacf90621",
+   "3cb41c38-c483-430a-b9ce-f8c1a3136fa4",
+   "72ecaf6c-8234-468e-9293-fd1758d2cf86",
+   "62b8ba8b-2e99-4d2b-812b-b1463b3cbe58",
+   "17545874-f2b8-49a0-852f-6c24d1635d8f",
+   "18acb36c-b284-4b33-b396-1b3401852dec",
+   "2955f874-8779-4d32-b362-d56687a861f2",
+   "5b168451-5d40-4ca8-a682-5df659209ca0",
+   "babf408f-6fc1-4390-991c-6b13559e565c",
+   "2a73cd08-ac56-40e5-8d29-1beace8662d6",
    "df2abc0e-7cfb-4a4b-b616-5708b3c24c17"
   ],
   "ma_sunkun_not_cry": [
@@ -1074,6 +1185,8 @@
    "a7b2c7f0-eaf9-42c9-90b0-619ffa4c16ef",
    "9d3b25e0-6929-471c-9a67-c0cb5de7d76f",
    "16aa1e2b-2ea9-4d19-9ea3-bfa07537380f",
+   "63c7eb11-37e5-4fe6-9bfb-9c9dded7c999",
+   "b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca",
    "5d8d6cbf-7635-4ae5-8165-84a913d4f976"
   ],
   "mi_my": [
@@ -1135,6 +1248,11 @@
    "5c1bae08-ea66-418c-8ade-3f627e588521",
    "1d0cfb91-18c2-4a1b-a82f-ecf76ea2f163",
    "95c7c037-fa38-4925-b9fb-16bdb71efc70",
+   "b61f085b-0a48-4481-8918-1ff2ad970d1f",
+   "898088a5-1574-4057-afe1-ffe61f4993b2",
+   "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0",
+   "73b87b1d-63e0-45a6-aaed-4cd208d4160b",
+   "524a5451-60ef-4533-b37a-4508ae60cf16",
    "67c26e7c-ce17-4ce6-a191-4f4ac695f4a5",
    "1a325b70-1334-4be1-bf71-6422858fc624",
    "5d8d6cbf-7635-4ae5-8165-84a913d4f976",
@@ -1145,6 +1263,24 @@
   ],
   "mo_clean": [
    "0625c53f-ac7a-412c-bf5c-aa33c5f0c831"
+  ],
+  "mo_fe_i_want": [
+   "879fc3b6-e7ab-4506-9020-1304c050f2b3",
+   "a2921261-9a83-4eee-9e8e-8de75b6b558d",
+   "f5d36db8-6d7f-4cbb-bdf0-bd59ab205940",
+   "6ab5c21b-c6cf-48aa-aa12-17a2be1dec57",
+   "b6e6ad15-d3d1-417a-a235-7c588bc32bf2",
+   "6186640a-1066-46a0-b07d-f802a1ca1edc",
+   "100dd84d-f51a-4949-8174-788f330d2741",
+   "b92ba7e7-1f0d-45cb-823c-164f0a264d29",
+   "0235b1d2-f098-484c-847d-6d5c32d4f0f2",
+   "6fda7bb4-cdaf-452f-b178-0622d1c755f5",
+   "f751b38f-7d2a-43f2-8883-3cea2392f10a",
+   "b8b44dcc-6b08-4add-9d47-b00b642fb088",
+   "8e31612c-c932-49bb-9cd7-60e7888d1fea",
+   "99a3f8d0-b342-4a87-9649-5cb47dc85453",
+   "3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c",
+   "9b3a6517-a1d6-4b5a-a0a3-28918c0d5b28"
   ],
   "mo_i": [
    "83ede680-984d-420a-bdd0-aa2f17631ad2",
@@ -1219,6 +1355,15 @@
    "1d0cfb91-18c2-4a1b-a82f-ecf76ea2f163",
    "c2e96ee8-53c5-4eda-a609-ce0ee66f4b55",
    "8e31612c-c932-49bb-9cd7-60e7888d1fea",
+   "1b3efc73-041c-42c3-bed1-89ee34e9b494",
+   "c6a3c779-28e3-442a-91da-9127bfefcecc",
+   "99a3f8d0-b342-4a87-9649-5cb47dc85453",
+   "cd8ecac7-88fc-43a3-a004-6e0e1a9e1cdb",
+   "3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c",
+   "898088a5-1574-4057-afe1-ffe61f4993b2",
+   "6fa48926-e2a9-45b9-9fb6-cd65106e0567",
+   "879fc3b6-e7ab-4506-9020-1304c050f2b3",
+   "5f1d993d-62f8-4ea2-9188-31dac66a7216",
    "67c26e7c-ce17-4ce6-a191-4f4ac695f4a5",
    "6a7430df-87bc-49d4-8f24-d4877dde7614",
    "86384fcb-60e3-4fb6-8ec4-142fd7a3829c",
@@ -1228,7 +1373,9 @@
    "5d8d6cbf-7635-4ae5-8165-84a913d4f976",
    "fdb31038-6ba4-460b-be8c-3ba242a89944",
    "82cd34a5-d7b4-4f8a-a7c8-3d5b6cc64016",
-   "e28f1eaa-567f-47c9-a030-bdbcdf9d1560"
+   "e28f1eaa-567f-47c9-a030-bdbcdf9d1560",
+   "6c75c7e2-f8e1-43f3-82dd-aa92a07d67d7",
+   "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec"
   ],
   "mo_know": [
    "d708b80d-63c8-475a-ac23-a266232caebf"
@@ -1295,8 +1442,15 @@
    "47cfd9a3-ef70-44d2-a751-ecf0c0679d02",
    "7ea40986-071c-4e9e-a996-8af8043413dc",
    "b2cf8d30-6444-466f-a46c-abcfdfce6bb7",
+   "c909cec1-84d3-4998-9e51-6f47f6b45739",
+   "d7567a22-5558-4ffd-9e0d-2fdee97a2f55",
+   "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83",
+   "966f91b7-3acc-4c74-ac24-fec37dd9c482",
+   "b2cc02bb-496f-4c62-a68b-1e1cb3382a7d",
+   "38166aa1-c6af-497d-8760-7dff771ae84e",
    "dc327244-a9fb-4b67-9056-58ee0975bfc7",
-   "333eb711-dc7c-43d9-8a17-c6069458b9a9"
+   "333eb711-dc7c-43d9-8a17-c6069458b9a9",
+   "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec"
   ],
   "na_spend": [
    "2955f874-8779-4d32-b362-d56687a861f2"
@@ -1355,13 +1509,53 @@
    "1d0cfb91-18c2-4a1b-a82f-ecf76ea2f163",
    "86f628a4-d55e-4b7d-96f3-c3d953a020dd",
    "95c7c037-fa38-4925-b9fb-16bdb71efc70",
-   "7ac77a40-39c3-494a-8b7e-66e39028a16f"
+   "1b3efc73-041c-42c3-bed1-89ee34e9b494",
+   "cb58e3eb-ded8-4728-862c-77713b848cba",
+   "b2cc02bb-496f-4c62-a68b-1e1cb3382a7d",
+   "7ac77a40-39c3-494a-8b7e-66e39028a16f",
+   "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec"
+  ],
+  "ni_to_be": [
+   "524a5451-60ef-4533-b37a-4508ae60cf16",
+   "9f8f124b-1907-4fcb-8c80-623911503bd4",
+   "a21057a8-31a9-48e8-8008-3441bc67f129",
+   "ca9cba18-e601-460c-9b93-e83fb2cf8665",
+   "6128c040-533a-4c4a-934b-8f069cb2a52d",
+   "fd574be3-b6ed-4c3e-af57-bd947137ff16",
+   "c2e96ee8-53c5-4eda-a609-ce0ee66f4b55",
+   "c22866b2-c582-4f7f-9cc4-1c05fa12fc77",
+   "5f1d993d-62f8-4ea2-9188-31dac66a7216",
+   "38166aa1-c6af-497d-8760-7dff771ae84e",
+   "5c310a40-4fc6-46a1-9fd8-db5591c3b568",
+   "e28f1eaa-567f-47c9-a030-bdbcdf9d1560"
+  ],
+  "nibe_there": [
+   "966f91b7-3acc-4c74-ac24-fec37dd9c482"
+  ],
+  "nibeyen_right_there": [
+   "cd8ecac7-88fc-43a3-a004-6e0e1a9e1cdb"
+  ],
+  "ninu_inside": [
+   "b7eadad9-e480-4117-bde1-c5b8ebeb7e90",
+   "733a49a1-e30b-4ee1-89a4-c9f4bd7209ea",
+   "058f2c13-7ddc-4f9a-a62a-f33d612e2fc2",
+   "bcfe573d-20cc-4949-9f38-b0686a6c04f5",
+   "6a3bebd6-640c-4633-a705-1d2cb5cfc02b"
   ],
   "nisinyii_now": [
    "b8b44dcc-6b08-4add-9d47-b00b642fb088"
   ],
+  "nita_outside": [
+   "062106bc-2700-4a63-964a-e8870d9f1a12",
+   "b3a566bf-c259-4e49-a485-9d96770cdb21",
+   "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83"
+  ],
   "nle_at_home": [
    "625663d8-32c0-41a8-8d57-e60074e0238d"
+  ],
+  "nle_hi": [
+   "5c310a40-4fc6-46a1-9fd8-db5591c3b568",
+   "1fa4b96d-adc2-4938-9059-52762a5d24fb"
   ],
   "nle_on_ground": [
    "23814c9d-ec86-4a49-8860-6291f3d41cb8"
@@ -1419,10 +1613,19 @@
    "2f772d19-31d4-410e-9cb2-ce9bdfbc940b",
    "5acd6221-66ae-4cd4-9d04-3e514da95823",
    "1ae239e8-ce91-4e80-a3fc-6ef242f37562",
-   "8950a487-169c-4209-a22c-a76e674d0012"
+   "8950a487-169c-4209-a22c-a76e674d0012",
+   "8028d52a-328a-4c7e-b215-4dc68afd5b41",
+   "710fcc2a-d495-4826-9956-a6200c5abc16",
+   "28db1796-522b-4f5d-b7f0-af48acc892b5",
+   "41760cd7-fa18-487b-801c-0fa4ffa4d723",
+   "b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca",
+   "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0",
+   "73b87b1d-63e0-45a6-aaed-4cd208d4160b",
+   "8f6268a1-0db7-4d4e-bd74-4dc8b1104e92"
   ],
   "o_himherit_underdot": [
    "db3ef95e-ef22-4452-8198-4e39fbcdfced",
+   "5f1d993d-62f8-4ea2-9188-31dac66a7216",
    "2be53cc1-1518-4c0b-b2c1-81b580957686",
    "9b3a6517-a1d6-4b5a-a0a3-28918c0d5b28"
   ],
@@ -1439,6 +1642,8 @@
    "3c74ac1d-b914-4c44-9885-0b0cbb486bb8",
    "fdc5ba52-19be-4bbd-a979-6d1792d017b9",
    "cedf6861-a53f-4a98-ba80-cfc2c0003725",
+   "6fa48926-e2a9-45b9-9fb6-cd65106e0567",
+   "c22866b2-c582-4f7f-9cc4-1c05fa12fc77",
    "a14bace2-ba3d-4e0a-9c38-46ae5a8aadce",
    "d7588207-2167-429a-83fb-d5e6e6a84c6f",
    "fdb31038-6ba4-460b-be8c-3ba242a89944"
@@ -1482,7 +1687,8 @@
    "3f41fec5-5dfc-42ae-b9e0-4e1eb7584fff",
    "6370fa6d-f24b-43a7-a7b9-e78eec778120",
    "4c9f0815-8857-423d-81c8-b713471f80ec",
-   "463df2e7-0228-4f70-8a24-af791d957b8b"
+   "463df2e7-0228-4f70-8a24-af791d957b8b",
+   "879fc3b6-e7ab-4506-9020-1304c050f2b3"
   ],
   "ojo_day": [
    "58abe23a-1518-4c36-b468-2bcef01b580c",
@@ -1490,6 +1696,8 @@
    "33997675-f542-4d89-a565-5ba60b3ec66a"
   ],
   "oju_eye": [
+   "67699348-5b10-4ba1-be96-2d6ed5227207",
+   "cb58e3eb-ded8-4728-862c-77713b848cba",
    "67c26e7c-ce17-4ce6-a191-4f4ac695f4a5"
   ],
   "oka_baba_sorghum": [
@@ -1498,6 +1706,9 @@
   "oka_grain": [
    "393ebc3b-7bf9-4056-9593-def2e5c345ee",
    "788a8b8c-99d5-4cff-861d-221287b48b86"
+  ],
+  "oke_mountain": [
+   "1b3efc73-041c-42c3-bed1-89ee34e9b494"
   ],
   "okere_squirrel": [
    "1537d26e-80ed-4348-b26c-97293ffc417b"
@@ -1535,7 +1746,9 @@
    "8bf8b9b1-5a7b-4748-8753-d8401d60a761",
    "3b3d3208-bf9f-47e4-91c2-e85f5adf5707",
    "c5bd4df9-a1cc-4c74-b301-ae2e94e57137",
-   "85967268-fb18-49ee-bb04-5de1f26e005b"
+   "85967268-fb18-49ee-bb04-5de1f26e005b",
+   "710fcc2a-d495-4826-9956-a6200c5abc16",
+   "d7567a22-5558-4ffd-9e0d-2fdee97a2f55"
   ],
   "omo_child": [
    "253c485a-a63e-4a7e-b702-3138c04b4be3",
@@ -1576,6 +1789,10 @@
    "7ea40986-071c-4e9e-a996-8af8043413dc",
    "6a3bebd6-640c-4633-a705-1d2cb5cfc02b",
    "babf408f-6fc1-4390-991c-6b13559e565c",
+   "7767624c-1f8d-4963-8f98-49036d148c01",
+   "ed5dea1a-66e9-465c-88b3-1339a0b99c0b",
+   "c909cec1-84d3-4998-9e51-6f47f6b45739",
+   "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83",
    "593b4533-4b87-4673-a5cc-974be2a2ef8b",
    "dc327244-a9fb-4b67-9056-58ee0975bfc7"
   ],
@@ -1624,13 +1841,19 @@
    "e0f62829-2044-4085-8500-46203ff8cfb3",
    "ef745362-4c0c-4acb-ab8a-411b648d76e1",
    "a4bcd53e-247e-48e2-88c5-8824ca105f24",
-   "62b8ba8b-2e99-4d2b-812b-b1463b3cbe58"
+   "62b8ba8b-2e99-4d2b-812b-b1463b3cbe58",
+   "b61f085b-0a48-4481-8918-1ff2ad970d1f",
+   "898088a5-1574-4057-afe1-ffe61f4993b2",
+   "63c7eb11-37e5-4fe6-9bfb-9c9dded7c999",
+   "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec"
   ],
   "owo_hand": [
    "6bb825ad-3a7c-454a-8485-6dd7cb7f5f44",
    "17545874-f2b8-49a0-852f-6c24d1635d8f",
    "9707499d-a330-4b29-8fdf-905ffcf08501",
-   "8950a487-169c-4209-a22c-a76e674d0012"
+   "8950a487-169c-4209-a22c-a76e674d0012",
+   "ed5dea1a-66e9-465c-88b3-1339a0b99c0b",
+   "8f6268a1-0db7-4d4e-bd74-4dc8b1104e92"
   ],
   "owo_money": [
    "78aee224-8e17-4fc6-a746-5a4fac0c4284",
@@ -1682,7 +1905,8 @@
   ],
   "ran_shine": [
    "8b04425c-450a-470b-9bf1-702cd36eec7e",
-   "c7257e12-a95a-4c52-a6fa-3769e68f3022"
+   "c7257e12-a95a-4c52-a6fa-3769e68f3022",
+   "5f1d993d-62f8-4ea2-9188-31dac66a7216"
   ],
   "ranti_remember": [
    "58abe23a-1518-4c36-b468-2bcef01b580c"
@@ -1708,7 +1932,10 @@
    "fa065f6c-d614-4206-b243-627ea9f757b2",
    "5745d946-fd71-43a5-af60-e210932fbafb",
    "cedf6861-a53f-4a98-ba80-cfc2c0003725",
-   "6a3bebd6-640c-4633-a705-1d2cb5cfc02b"
+   "6a3bebd6-640c-4633-a705-1d2cb5cfc02b",
+   "1b3efc73-041c-42c3-bed1-89ee34e9b494",
+   "cd8ecac7-88fc-43a3-a004-6e0e1a9e1cdb",
+   "b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca"
   ],
   "rin_lara_tickle": [
    "16aabe79-7b91-471e-9f11-95d57c9c2785"
@@ -1731,6 +1958,9 @@
   "ru_carry": [
    "b7c3a3fd-055b-47dd-b089-dc1c55d21b98"
   ],
+  "sabe_beneath": [
+   "28db1796-522b-4f5d-b7f0-af48acc892b5"
+  ],
   "se_to_do": [
    "5450f549-6e2a-4d65-95e8-5483e963739a",
    "b739ecf5-724b-4421-9fa5-259424742724",
@@ -1750,6 +1980,11 @@
    "8e31612c-c932-49bb-9cd7-60e7888d1fea",
    "5b168451-5d40-4ca8-a682-5df659209ca0",
    "babf408f-6fc1-4390-991c-6b13559e565c",
+   "2a73cd08-ac56-40e5-8d29-1beace8662d6",
+   "ab91a955-c12a-4d20-a023-8862f45018a7",
+   "190ef0a5-a6b1-40ae-b147-0efbacf90621",
+   "5f1d993d-62f8-4ea2-9188-31dac66a7216",
+   "38166aa1-c6af-497d-8760-7dff771ae84e",
    "df2abc0e-7cfb-4a4b-b616-5708b3c24c17"
   ],
   "sere_play": [
@@ -1758,15 +1993,73 @@
    "ca9cba18-e601-460c-9b93-e83fb2cf8665",
    "32259ff9-ba6e-428f-9aec-9149f0214dd5",
    "af14b21e-dd7c-4af3-95c6-fda614a7e889",
-   "b3a566bf-c259-4e49-a485-9d96770cdb21"
+   "b3a566bf-c259-4e49-a485-9d96770cdb21",
+   "c909cec1-84d3-4998-9e51-6f47f6b45739",
+   "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83"
+  ],
+  "seun_do_well": [
+   "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0"
   ],
   "si_open": [
    "514156b0-fbbc-456e-b2f0-d841c32665c3",
    "29a6a649-d9a9-4add-832b-d7ba49845e4c"
   ],
+  "si_toward": [
+   "c566c795-7718-4867-924b-a4583e080fc2",
+   "6bb825ad-3a7c-454a-8485-6dd7cb7f5f44",
+   "82c4b438-dbd6-4e28-b2a7-130579458e3c",
+   "252ea183-1af6-4c0b-a5c2-44e98b74fecf",
+   "6ab5c21b-c6cf-48aa-aa12-17a2be1dec57",
+   "d3e616cd-f2b6-450e-842e-b6b2cd1ad1d6",
+   "87762c96-907e-46fa-9536-3b59e75a4419",
+   "bb0d55f9-0274-45a1-a52d-d551a72f5a55",
+   "393ebc3b-7bf9-4056-9593-def2e5c345ee",
+   "17545874-f2b8-49a0-852f-6c24d1635d8f",
+   "e01b39cc-43e0-44d4-b9c2-cbc1966c3712",
+   "ceade3a9-aa04-4d21-9301-9de208230925",
+   "463564ef-308e-4f07-b12d-485db28bd509",
+   "3f41fec5-5dfc-42ae-b9e0-4e1eb7584fff",
+   "788a8b8c-99d5-4cff-861d-221287b48b86",
+   "6e643cd5-7f5b-4c94-b048-06c2be527a23",
+   "143f5b4c-6d32-4d2d-a35a-5ad00a6e86c3",
+   "6bd1161f-aea2-4083-a9dc-6d20ccca132e",
+   "0b4ad213-f5f6-46f5-a305-18c7e42e318f",
+   "a1a3a9bf-7766-4985-8a02-74f8faf38eda",
+   "0005b2fd-8a9e-4054-a6ce-a185506ee9f4",
+   "b07dd0d0-6855-42b7-b6ae-0dd1d9db4a2d",
+   "7cc1c3b4-9f1f-42b2-b861-957145182ea8",
+   "d7a79b11-8690-49db-be88-aaa92142595f",
+   "b8075795-3c99-4ade-9359-8362bdecc9b0",
+   "63697bc8-d3fb-4b69-90df-407f52ebbf31",
+   "d5a91f65-c451-4d80-aba9-94d31ce5e8fa",
+   "3c9d3432-62e4-4557-bdbf-93f545b759f9",
+   "76006ca9-fffc-42d6-8806-204a1d1fb08c",
+   "a5172df1-b65e-45d7-b8a2-97b505c2102e",
+   "2a12f378-d926-46fd-812a-6219afcc77a4",
+   "85967268-fb18-49ee-bb04-5de1f26e005b",
+   "277d2fbe-8c5f-4bf4-9639-4d8a696ff6a6",
+   "f751b38f-7d2a-43f2-8883-3cea2392f10a",
+   "c0c11331-16a4-40b6-8fa4-ce25375c3f7e",
+   "463df2e7-0228-4f70-8a24-af791d957b8b",
+   "1ae239e8-ce91-4e80-a3fc-6ef242f37562",
+   "7767624c-1f8d-4963-8f98-49036d148c01",
+   "67699348-5b10-4ba1-be96-2d6ed5227207",
+   "c6a3c779-28e3-442a-91da-9127bfefcecc",
+   "2f890221-7265-4fd5-84ee-ade6d23a7271",
+   "879fc3b6-e7ab-4506-9020-1304c050f2b3"
+  ],
+  "sibeyen_to_right_there": [
+   "3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c"
+  ],
   "sile_downward": [
    "6b5ce0af-7965-4f9a-a494-96300dab708a",
    "5bf920a9-1e43-4191-807d-914c18fc74bc"
+  ],
+  "sinu_into": [
+   "710fcc2a-d495-4826-9956-a6200c5abc16",
+   "ef745362-4c0c-4acb-ab8a-411b648d76e1",
+   "62b8ba8b-2e99-4d2b-812b-b1463b3cbe58",
+   "babf408f-6fc1-4390-991c-6b13559e565c"
   ],
   "so_o_nu_throw_away": [
    "db3ef95e-ef22-4452-8198-4e39fbcdfced"
@@ -1806,6 +2099,9 @@
    "c068018d-c403-4fe6-b10c-30d40943433e",
    "09b8d3c4-d518-444e-ac10-acb8cce5bec3",
    "76006ca9-fffc-42d6-8806-204a1d1fb08c",
+   "ee6f2df5-8ba2-4d45-8063-c99aee8f4baf",
+   "8028d52a-328a-4c7e-b215-4dc68afd5b41",
+   "100e892b-ad6f-4583-bd0b-2f0480747c35",
    "b5247c47-4894-4318-a6c5-1e393fb1d31d"
   ],
   "te_press": [
@@ -1861,7 +2157,8 @@
    "d7a79b11-8690-49db-be88-aaa92142595f",
    "c5bd4df9-a1cc-4c74-b301-ae2e94e57137",
    "b7fcb153-57c7-4b57-8775-995d1643c46a",
-   "dba39001-39ff-4a39-8348-438f26cac1e1"
+   "dba39001-39ff-4a39-8348-438f26cac1e1",
+   "1fa85f54-2e8e-4c75-ac59-366e0bb9e909"
   ],
   "wa_drive": [
    "0b420c3f-e886-4321-b91a-f02f103663e1",
@@ -1879,7 +2176,11 @@
    "09b8d3c4-d518-444e-ac10-acb8cce5bec3",
    "ef58a011-b71f-4988-9c4a-4eebc5b61b03",
    "95c7c037-fa38-4925-b9fb-16bdb71efc70",
-   "b5247c47-4894-4318-a6c5-1e393fb1d31d"
+   "b7eadad9-e480-4117-bde1-c5b8ebeb7e90",
+   "ee6f2df5-8ba2-4d45-8063-c99aee8f4baf",
+   "48164e64-5307-4d8c-9331-bc89f9d2f87b",
+   "b5247c47-4894-4318-a6c5-1e393fb1d31d",
+   "6c75c7e2-f8e1-43f3-82dd-aa92a07d67d7"
   ],
   "wara_milk": [
    "2c4d6718-7254-461c-8e05-9fa0e52b1fc8"
@@ -1924,7 +2225,9 @@
    "763eacc0-6849-45c7-8b39-b5ac6ad3d3b7",
    "89d0495e-57b7-4627-a676-df56ccf4d8aa",
    "bcfe573d-20cc-4949-9f38-b0686a6c04f5",
-   "0625c53f-ac7a-412c-bf5c-aa33c5f0c831"
+   "0625c53f-ac7a-412c-bf5c-aa33c5f0c831",
+   "c566c795-7718-4867-924b-a4583e080fc2",
+   "7767624c-1f8d-4963-8f98-49036d148c01"
   ],
   "yen_that": [
    "f7b3af1c-70c8-43b9-9929-d5b714c7c0f3"
@@ -1949,7 +2252,7 @@
   {
    "id": "39a8fa75-b221-4f95-ab97-700fa15298c0",
    "kind": "sentence",
-   "display": "Erin ni etí ńlá",
+   "display": "Erin ní etí ńlá",
    "gloss": "Elephants have big ears",
    "wordId": "eti_ear",
    "wordIds": [
@@ -1963,11 +2266,12 @@
      "kitId": "erin_elephant"
     },
     {
-     "text": "ni",
+     "text": "ní",
      "kitId": null,
-     "sameLettersOtherTones": [
-      "ni_at"
-     ]
+     "unlinked": {
+      "id": "ni_at",
+      "why": "this one means to have; the kit entry is \"at, in\", and the dictionary has no entry for \"to have\""
+     }
     },
     {
      "text": "etí",
@@ -2171,6 +2475,7 @@
    "wordIds": [
     "awo_plate",
     "wa_drive",
+    "lori_atop",
     "tabili_table"
    ],
    "wordInKit": true,
@@ -2189,7 +2494,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "tábìlì",
@@ -2482,6 +2787,7 @@
    "wordIds": [
     "jokoo_sit",
     "mo_i",
+    "lori_atop",
     "aga_chair"
    ],
    "wordInKit": true,
@@ -2496,7 +2802,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "àga",
@@ -2521,8 +2827,8 @@
    "syllablesPerSecond": 4.62,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "6a7430df-87bc-49d4-8f24-d4877dde7614",
@@ -2631,6 +2937,7 @@
    "wordIds": [
     "fi_to_use_something_to_do_something_else",
     "owo_hand",
+    "si_toward",
     "ori_head"
    ],
    "wordInKit": true,
@@ -2645,7 +2952,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "orí",
@@ -2672,8 +2979,8 @@
    "syllablesPerSecond": 3.37,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "5bf920a9-1e43-4191-807d-914c18fc74bc",
@@ -2736,6 +3043,7 @@
    "wordIds": [
     "woo_look",
     "wa_drive",
+    "lori_atop",
     "tabili_table"
    ],
    "wordInKit": true,
@@ -2754,7 +3062,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "tábìlì",
@@ -2889,7 +3197,8 @@
    "gloss": "My name is Femi",
    "wordId": "mi_my",
    "wordIds": [
-    "mi_my"
+    "mi_my",
+    "ni_to_be"
    ],
    "wordInKit": true,
    "tokens": [
@@ -2903,10 +3212,7 @@
     },
     {
      "text": "ni",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ni_at"
-     ]
+     "kitId": "ni_to_be"
     },
     {
      "text": "Fẹ́mi",
@@ -3025,7 +3331,8 @@
    ],
    "wordInText": "exact",
    "kitPhrases": [
-    "mu_omi_drink_water"
+    "mu_omi_drink_water",
+    "mo_fe_i_want"
    ],
    "syllables": 5,
    "voice": "femi.o",
@@ -3400,7 +3707,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "ma_se_do_not"
+   ],
    "syllables": 4,
    "voice": "femi.o",
    "person": "Femi",
@@ -3448,7 +3757,8 @@
    ],
    "wordInText": "exact",
    "kitPhrases": [
-    "ma_se_bee_stop_that"
+    "ma_se_bee_stop_that",
+    "ma_se_do_not"
    ],
    "syllables": 4,
    "voice": "femi.o",
@@ -3473,7 +3783,7 @@
    "id": "df2abc0e-7cfb-4a4b-b616-5708b3c24c17",
    "kind": "derived term",
    "display": "má ṣe bẹ́ẹ̀",
-   "gloss": "do not be afraid",
+   "gloss": "Don't do that.",
    "wordId": "ma_se_bee_stop_that",
    "wordIds": [
     "ma_se_bee_stop_that",
@@ -3498,7 +3808,8 @@
    ],
    "wordInText": "exact",
    "kitPhrases": [
-    "ma_se_bee_stop_that"
+    "ma_se_bee_stop_that",
+    "ma_se_do_not"
    ],
    "syllables": 4,
    "voice": "femi.o",
@@ -3745,6 +4056,7 @@
    "wordIds": [
     "o_himherit",
     "wa_come",
+    "si_toward",
     "ile_home"
    ],
    "wordInKit": true,
@@ -3759,7 +4071,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ilé",
@@ -3785,8 +4097,8 @@
    "syllablesPerSecond": 4.46,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "c23b8dfb-4b4b-4405-9763-b0e67a1e14b6",
@@ -4253,7 +4565,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 4,
    "voice": "femi.o",
    "person": "Femi",
@@ -4280,6 +4594,7 @@
    "wordIds": [
     "rerin-in_laugh",
     "o_himherit",
+    "si_toward",
     "mi_my"
    ],
    "wordInKit": true,
@@ -4294,7 +4609,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "mi",
@@ -4319,8 +4634,8 @@
    "syllablesPerSecond": 4.69,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "ce6ca3a5-046b-4af1-94e4-dfa11c6bbfa8",
@@ -4912,7 +5227,8 @@
    ],
    "wordInText": "exact",
    "kitPhrases": [
-    "wo_o_wear_it"
+    "wo_o_wear_it",
+    "mo_fe_i_want"
    ],
    "syllables": 4,
    "voice": "femi.o",
@@ -5713,7 +6029,8 @@
    "wordId": "kan_touch",
    "wordIds": [
     "kan_touch",
-    "mo_i"
+    "mo_i",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -5735,7 +6052,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọ",
@@ -5746,7 +6063,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 5,
    "voice": "femi.o",
    "person": "Femi",
@@ -6209,6 +6528,7 @@
     "ibi_place",
     "n_is",
     "lo_go",
+    "si_toward",
     "ni_at"
    ],
    "wordInKit": true,
@@ -6230,7 +6550,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ibìkan",
@@ -6651,6 +6971,7 @@
     "omo_child",
     "jokoo_sit",
     "je_to_be",
+    "lori_atop",
     "aga_chair"
    ],
    "wordInKit": true,
@@ -6673,7 +6994,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "àga",
@@ -6710,7 +7031,8 @@
    "wordIds": [
     "ile_land",
     "mo_i",
-    "jokoo_sit"
+    "jokoo_sit",
+    "lori_atop"
    ],
    "wordInKit": true,
    "tokens": [
@@ -6724,7 +7046,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "ilẹ̀",
@@ -6749,8 +7071,8 @@
    "syllablesPerSecond": 6.25,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "23814c9d-ec86-4a49-8860-6291f3d41cb8",
@@ -6930,7 +7252,8 @@
    "wordIds": [
     "abo_plate",
     "omo_child",
-    "ounje_food"
+    "ounje_food",
+    "sinu_into"
    ],
    "wordInKit": true,
    "tokens": [
@@ -6956,7 +7279,7 @@
     },
     {
      "text": "sínú",
-     "kitId": null
+     "kitId": "sinu_into"
     },
     {
      "text": "abọ́",
@@ -7386,6 +7709,7 @@
     "keru_carry_load",
     "n_is",
     "lo_go",
+    "si_toward",
     "oja_market"
    ],
    "wordInKit": true,
@@ -7412,7 +7736,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọjà",
@@ -7537,7 +7861,8 @@
     "kele_quietly",
     "omo_child",
     "n_is",
-    "soro_talk"
+    "soro_talk",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -7563,7 +7888,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọ̀rẹ́",
@@ -7821,7 +8146,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 7,
    "voice": "femi.o",
    "person": "Femi",
@@ -8148,7 +8475,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 12,
    "voice": "femi.o",
    "person": "Femi",
@@ -8177,7 +8506,8 @@
    "wordId": "oka_grain",
    "wordIds": [
     "oka_grain",
-    "n_is"
+    "n_is",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -8203,7 +8533,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "oko",
@@ -8244,6 +8574,7 @@
     "ma_not",
     "se_to_do",
     "fi_to_use_something_to_do_something_else",
+    "sinu_into",
     "ounje_food"
    ],
    "wordInKit": true,
@@ -8270,7 +8601,7 @@
     },
     {
      "text": "sínú",
-     "kitId": null
+     "kitId": "sinu_into"
     },
     {
      "text": "oúnjẹ",
@@ -8282,7 +8613,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "ma_se_do_not"
+   ],
    "syllables": 14,
    "voice": "femi.o",
    "person": "Femi",
@@ -8499,6 +8832,7 @@
     "ika_owo_finger",
     "ma_not",
     "se_to_do",
+    "si_toward",
     "owo_hand"
    ],
    "wordInKit": true,
@@ -8517,7 +8851,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "àwọn",
@@ -8546,7 +8880,8 @@
    ],
    "wordInText": "exact",
    "kitPhrases": [
-    "ika_owo_finger"
+    "ika_owo_finger",
+    "ma_se_do_not"
    ],
    "syllables": 17,
    "voice": "femi.o",
@@ -8638,6 +8973,7 @@
     "ehoro_rabbit",
     "mo_i",
     "ri_see",
+    "ninu_inside",
     "igbo_forest"
    ],
    "wordInKit": true,
@@ -8663,7 +8999,7 @@
     },
     {
      "text": "nínú",
-     "kitId": null
+     "kitId": "ninu_inside"
     },
     {
      "text": "igbó",
@@ -9016,6 +9352,7 @@
     "mi_my",
     "ni_at",
     "lo_go",
+    "si_toward",
     "oja_market"
    ],
    "wordInKit": true,
@@ -9042,7 +9379,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọjà",
@@ -9090,6 +9427,7 @@
    "wordIds": [
     "e-_dot_low_nominalizing_prefix",
     "iwo_you",
+    "ni_to_be",
     "n_is",
     "ba_conditional"
    ],
@@ -9113,10 +9451,7 @@
     },
     {
      "text": "ni",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ni_at"
-     ]
+     "kitId": "ni_to_be"
     },
     {
      "text": "mò",
@@ -9168,6 +9503,7 @@
    "wordId": "o-_dot_low_nominalizing_prefix",
    "wordIds": [
     "o-_dot_low_nominalizing_prefix",
+    "ni_to_be",
     "lo_go",
     "sere_play"
    ],
@@ -9179,10 +9515,7 @@
     },
     {
      "text": "ni",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ni_at"
-     ]
+     "kitId": "ni_to_be"
     },
     {
      "text": "ka",
@@ -9230,6 +9563,7 @@
    "wordIds": [
     "e-_low_nominalizing_prefix",
     "eyi_this_thing_person",
+    "ni_to_be",
     "mi_my"
    ],
    "wordInKit": true,
@@ -9240,10 +9574,7 @@
     },
     {
      "text": "ni",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ni_at"
-     ]
+     "kitId": "ni_to_be"
     },
     {
      "text": "ìwé",
@@ -9981,7 +10312,8 @@
    "wordId": "ja_to_pluck_off",
    "wordIds": [
     "ja_to_pluck_off",
-    "awo_plate"
+    "awo_plate",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -9999,7 +10331,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "wẹ́wẹ́",
@@ -10195,6 +10527,7 @@
     "akeru_carries_loads",
     "gbe_put",
     "lo_go",
+    "si_toward",
     "oja_market"
    ],
    "wordInKit": true,
@@ -10224,7 +10557,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọjà",
@@ -10532,7 +10865,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 6,
    "voice": "femi.o",
    "person": "Femi",
@@ -10651,7 +10986,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 5,
    "voice": "femi.o",
    "person": "Femi",
@@ -10736,6 +11073,7 @@
     "mi_my",
     "ni_at",
     "lo_go",
+    "si_toward",
     "oja_market"
    ],
    "wordInKit": true,
@@ -10762,7 +11100,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọjà",
@@ -10789,8 +11127,8 @@
    "syllablesPerSecond": 2.58,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "2a0e25c5-f719-47db-9a24-c6eca5a65846",
@@ -10862,7 +11200,8 @@
    "wordId": "oka_baba_sorghum",
    "wordIds": [
     "oka_baba_sorghum",
-    "oka_grain"
+    "oka_grain",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -10887,7 +11226,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "oko",
@@ -10924,7 +11263,8 @@
    "gloss": "We planted pumpkin in our garden",
    "wordId": "elegede_pumpkin",
    "wordIds": [
-    "elegede_pumpkin"
+    "elegede_pumpkin",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -10946,7 +11286,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọgbà",
@@ -11102,7 +11442,8 @@
    "wordIds": [
     "atelewo_palm",
     "mo_i",
-    "mi_my"
+    "mi_my",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -11128,7 +11469,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "àtẹ́lẹwọ́",
@@ -11501,7 +11842,8 @@
     "omo_child",
     "olongbo_cat",
     "n_is",
-    "sere_play"
+    "sere_play",
+    "nita_outside"
    ],
    "wordInKit": true,
    "tokens": [
@@ -11523,7 +11865,7 @@
     },
     {
      "text": "níta",
-     "kitId": null
+     "kitId": "nita_outside"
     }
    ],
    "wordInText": "exact",
@@ -11547,8 +11889,8 @@
    "syllablesPerSecond": 6.32,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "0445b04e-d1c9-4aad-918d-708e9537de89",
@@ -11745,7 +12087,8 @@
    "wordIds": [
     "okere_squirrel",
     "mo_i",
-    "ri_see"
+    "ri_see",
+    "lori_atop"
    ],
    "wordInKit": true,
    "tokens": [
@@ -11770,7 +12113,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "igi",
@@ -12827,6 +13170,7 @@
    "wordIds": [
     "alejo_guest",
     "wa_come",
+    "si_toward",
     "ile_home"
    ],
    "wordInKit": true,
@@ -12848,7 +13192,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ilé",
@@ -12893,7 +13237,8 @@
    "wordIds": [
     "igbalejo_hospitality",
     "je_to_be",
-    "ohun_thing"
+    "ohun_thing",
+    "ninu_inside"
    ],
    "wordInKit": true,
    "tokens": [
@@ -12915,7 +13260,7 @@
     },
     {
      "text": "nínú",
-     "kitId": null
+     "kitId": "ninu_inside"
     },
     {
      "text": "àṣà",
@@ -13076,7 +13421,8 @@
    "wordId": "ran_send",
    "wordIds": [
     "ran_send",
-    "baba_father"
+    "baba_father",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -13094,7 +13440,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọ̀rẹ́",
@@ -13398,6 +13744,7 @@
     "ero_amohunmaworan_television",
     "ero_machine",
     "wa_drive",
+    "ninu_inside",
     "yara_room",
     "igbalejo_hospitality"
    ],
@@ -13417,7 +13764,7 @@
     },
     {
      "text": "nínú",
-     "kitId": null
+     "kitId": "ninu_inside"
     },
     {
      "text": "yàrá",
@@ -13581,7 +13928,8 @@
    "wordIds": [
     "soro_talk",
     "baba_father",
-    "n_is"
+    "n_is",
+    "lori_atop"
    ],
    "wordInKit": true,
    "tokens": [
@@ -13599,7 +13947,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "fóònù",
@@ -13698,6 +14046,7 @@
    "wordIds": [
     "asoromagbesi_radio",
     "wa_drive",
+    "lori_atop",
     "tabili_table"
    ],
    "wordInKit": false,
@@ -13712,7 +14061,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "tábìlì",
@@ -13798,7 +14147,8 @@
    "wordIds": [
     "tabili_table",
     "mi_my",
-    "wa_drive"
+    "wa_drive",
+    "lori_atop"
    ],
    "wordInKit": true,
    "tokens": [
@@ -13816,7 +14166,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "tábìlì",
@@ -14136,7 +14486,8 @@
    "gloss": "The road divides into two.",
    "wordId": "ya_comb",
    "wordIds": [
-    "ya_comb"
+    "ya_comb",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -14158,7 +14509,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "méjì",
@@ -14387,6 +14738,7 @@
     "ile_home",
     "mi_my",
     "wa_drive",
+    "lori_atop",
     "tabili_table"
    ],
    "wordInKit": true,
@@ -14409,7 +14761,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "tábìlì",
@@ -14434,8 +14786,8 @@
    "syllablesPerSecond": 6.59,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "0005b2fd-8a9e-4054-a6ce-a185506ee9f4",
@@ -14447,6 +14799,7 @@
     "oogun_medicine",
     "mo_i",
     "lo_go",
+    "si_toward",
     "ile_home"
    ],
    "wordInKit": true,
@@ -14461,7 +14814,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ilé",
@@ -14672,6 +15025,7 @@
     "irori_pillow",
     "baba_father",
     "gbe_put",
+    "si_toward",
     "ori_head",
     "ibusun_bed"
    ],
@@ -14691,7 +15045,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "orí",
@@ -14721,8 +15075,8 @@
    "syllablesPerSecond": 6.58,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "7cc1c3b4-9f1f-42b2-b861-957145182ea8",
@@ -14733,6 +15087,7 @@
    "wordIds": [
     "oko_farm",
     "lo_go",
+    "si_toward",
     "ni_at"
    ],
    "wordInKit": false,
@@ -14751,7 +15106,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "oko",
@@ -15514,6 +15869,7 @@
     "iya_mother",
     "mi_my",
     "wa_come",
+    "si_toward",
     "ile_home",
     "ni_at",
     "ojo_day"
@@ -15542,7 +15898,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ilé",
@@ -15897,7 +16253,8 @@
     "mi_my",
     "egbon_older_sibling",
     "okunrin_man",
-    "lo_go"
+    "lo_go",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -15935,7 +16292,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ìpàdé",
@@ -16956,7 +17313,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 4,
    "voice": "femi.o",
    "person": "Femi",
@@ -17146,7 +17505,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 10,
    "voice": "femi.o",
    "person": "Femi",
@@ -18504,7 +18865,9 @@
    ],
    "displayAsWritten": "Má ṣe fọwọ́kàn mí ní  orí.",
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "ma_se_do_not"
+   ],
    "syllables": 9,
    "voice": "femi.o",
    "person": "Femi",
@@ -18851,6 +19214,7 @@
     "fo_jump",
     "eye_bird",
     "lo_go",
+    "si_toward",
     "ori_head"
    ],
    "wordInKit": true,
@@ -18873,7 +19237,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "orí",
@@ -18919,6 +19283,7 @@
     "iya_mother",
     "o_himherit",
     "lo_go",
+    "si_toward",
     "ile_home"
    ],
    "wordInKit": false,
@@ -18965,7 +19330,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ilé",
@@ -19006,7 +19371,8 @@
    "wordId": "ti_push",
    "wordIds": [
     "ti_push",
-    "o_himherit"
+    "o_himherit",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -19027,7 +19393,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ẹ̀gbẹ́",
@@ -19078,6 +19444,7 @@
     "gbe_put",
     "mo_i",
     "mi_my",
+    "si_toward",
     "ori_head",
     "tabili_table"
    ],
@@ -19101,7 +19468,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "orí",
@@ -19456,6 +19823,7 @@
     "rerin-in_muse_smile",
     "iya_mother",
     "rerin-in_laugh",
+    "si_toward",
     "omo_child"
    ],
    "wordInKit": false,
@@ -19474,7 +19842,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọmọ",
@@ -19514,7 +19882,8 @@
    "wordId": "ko_meet",
    "wordIds": [
     "ko_meet",
-    "lo_go"
+    "lo_go",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -19528,7 +19897,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ilé-ẹ̀kọ́",
@@ -19570,6 +19939,7 @@
     "ta_splash",
     "omo_child",
     "omi_water",
+    "si_toward",
     "ile_land"
    ],
    "wordInKit": false,
@@ -19592,7 +19962,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ilẹ̀",
@@ -19682,7 +20052,8 @@
    "gloss": "Please, turn to the left.",
    "wordId": "yi_swing",
    "wordIds": [
-    "yi_swing"
+    "yi_swing",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -19696,7 +20067,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "apá",
@@ -19803,6 +20174,7 @@
    "wordIds": [
     "ko_write",
     "mo_i",
+    "si_toward",
     "mi_my"
    ],
    "wordInKit": true,
@@ -19833,7 +20205,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọ̀rẹ́",
@@ -19845,7 +20217,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 9,
    "voice": "femi.o",
    "person": "Femi",
@@ -19998,7 +20372,10 @@
     },
     {
      "text": "sì",
-     "kitId": null
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "si_toward"
+     ]
     },
     {
      "text": "lọ",
@@ -20112,6 +20489,7 @@
    "wordIds": [
     "isin_present",
     "yii_this",
+    "ni_to_be",
     "mo_i",
     "de_cover",
     "ile_home"
@@ -20128,10 +20506,7 @@
     },
     {
      "text": "ni",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ni_at"
-     ]
+     "kitId": "ni_to_be"
     },
     {
      "text": "mo",
@@ -20301,7 +20676,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 8,
    "voice": "femi.o",
    "person": "Femi",
@@ -20399,7 +20776,8 @@
    "wordIds": [
     "lodun_in_year",
     "mo_i",
-    "lo_go"
+    "lo_go",
+    "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
@@ -20413,7 +20791,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ìlú",
@@ -20707,6 +21085,7 @@
    "wordId": "oni_today",
    "wordIds": [
     "oni_today",
+    "ni_to_be",
     "mo_i",
     "de_cover"
    ],
@@ -20718,10 +21097,7 @@
     },
     {
      "text": "ni",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ni_at"
-     ]
+     "kitId": "ni_to_be"
     },
     {
      "text": "mo",
@@ -20750,8 +21126,8 @@
    "syllablesPerSecond": 3.33,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "463df2e7-0228-4f70-8a24-af791d957b8b",
@@ -20762,6 +21138,7 @@
    "wordIds": [
     "ola_tomorrow",
     "lo_go",
+    "si_toward",
     "oja_market"
    ],
    "wordInKit": false,
@@ -20776,7 +21153,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ọjà",
@@ -20822,6 +21199,7 @@
     "ma_not",
     "se_to_do",
     "owo_money",
+    "lori_atop",
     "ohun_thing",
     "ti_when",
     "ko_meet"
@@ -20850,7 +21228,7 @@
     },
     {
      "text": "lórí",
-     "kitId": null
+     "kitId": "lori_atop"
     },
     {
      "text": "ohun",
@@ -20874,7 +21252,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "ma_se_do_not"
+   ],
    "syllables": 16,
    "voice": "femi.o",
    "person": "Femi",
@@ -21103,6 +21483,7 @@
    "wordId": "emi_me",
    "wordIds": [
     "emi_me",
+    "ni_to_be",
     "mo_i",
     "aso_cloth"
    ],
@@ -21114,10 +21495,7 @@
     },
     {
      "text": "ni",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ni_at"
-     ]
+     "kitId": "ni_to_be"
     },
     {
      "text": "mo",
@@ -21387,7 +21765,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
    "syllables": 9,
    "voice": "femi.o",
    "person": "Femi",
@@ -21580,7 +21960,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "ma_se_do_not"
+   ],
    "syllables": 11,
    "voice": "femi.o",
    "person": "Femi",
@@ -21612,11 +21994,11 @@
    "wordIds": [
     "ku_greetings"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Kú",
-     "kitId": null
+     "kitId": "ku_greetings"
     },
     {
      "text": "oríire",
@@ -21654,6 +22036,7 @@
     "isa_pit",
     "omo_child",
     "ri_see",
+    "ninu_inside",
     "igbo_forest"
    ],
    "wordInKit": false,
@@ -21687,7 +22070,7 @@
     },
     {
      "text": "nínú",
-     "kitId": null
+     "kitId": "ninu_inside"
     },
     {
      "text": "igbó",
@@ -21789,6 +22172,7 @@
    "wordIds": [
     "iho_hole",
     "o_himherit",
+    "si_toward",
     "ile_land"
    ],
    "wordInKit": false,
@@ -21807,7 +22191,7 @@
     },
     {
      "text": "sí",
-     "kitId": null
+     "kitId": "si_toward"
     },
     {
      "text": "ilẹ̀",
@@ -21926,10 +22310,11 @@
     "ma_not",
     "se_to_do",
     "fi_to_use_something_to_do_something_else",
+    "sinu_into",
     "eti_ear",
     "omo_child"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ẹ",
@@ -21953,7 +22338,7 @@
     },
     {
      "text": "sínú",
-     "kitId": null
+     "kitId": "sinu_into"
     },
     {
      "text": "ihò",
@@ -21973,7 +22358,10 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "iho_eti_ear_canal",
+    "ma_se_do_not"
+   ],
    "syllables": 15,
    "voice": "femi.o",
    "person": "Femi",
@@ -21989,6 +22377,3140 @@
    "lufs": -20.6,
    "longestPauseS": 0.21,
    "syllablesPerSecond": 4.55,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "b61f085b-0a48-4481-8918-1ff2ad970d1f",
+   "kind": "sentence",
+   "display": "Oúnjẹ wọ inú ihò eyín mi.",
+   "gloss": "Food entered the cavity in my tooth.",
+   "wordId": "iho_eyin_cavity",
+   "wordIds": [
+    "iho_eyin_cavity",
+    "ounje_food",
+    "eyin_tooth",
+    "mi_my"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Oúnjẹ",
+     "kitId": "ounje_food"
+    },
+    {
+     "text": "wọ",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "wo_wear"
+     ]
+    },
+    {
+     "text": "inú",
+     "kitId": null
+    },
+    {
+     "text": "ihò",
+     "kitId": null
+    },
+    {
+     "text": "eyín",
+     "kitId": "eyin_tooth"
+    },
+    {
+     "text": "mi",
+     "kitId": "mi_my"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 11,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-b61f085b-0a48-4481-8918-1ff2ad970d1f.mp3",
+   "durationS": 3.007,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.24,
+   "syllablesPerSecond": 3.92,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "b7eadad9-e480-4117-bde1-c5b8ebeb7e90",
+   "kind": "sentence",
+   "display": "Olùkọ́ wà nínú kíláàsì.",
+   "gloss": "The teacher is inside the classroom.",
+   "wordId": "ninu_inside",
+   "wordIds": [
+    "ninu_inside",
+    "wa_drive"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Olùkọ́",
+     "kitId": null
+    },
+    {
+     "text": "wà",
+     "kitId": "wa_drive"
+    },
+    {
+     "text": "nínú",
+     "kitId": "ninu_inside"
+    },
+    {
+     "text": "kíláàsì",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-b7eadad9-e480-4117-bde1-c5b8ebeb7e90.mp3",
+   "durationS": 2.388,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -22.2,
+   "longestPauseS": 0.16,
+   "syllablesPerSecond": 4.57,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "ee6f2df5-8ba2-4d45-8063-c99aee8f4baf",
+   "kind": "sentence",
+   "display": "Ìwé náà wà lórí tábìlì.",
+   "gloss": "The book is on the table.",
+   "wordId": "lori_atop",
+   "wordIds": [
+    "lori_atop",
+    "wa_drive",
+    "tabili_table"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ìwé",
+     "kitId": null
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "wà",
+     "kitId": "wa_drive"
+    },
+    {
+     "text": "lórí",
+     "kitId": "lori_atop"
+    },
+    {
+     "text": "tábìlì",
+     "kitId": "tabili_table"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-ee6f2df5-8ba2-4d45-8063-c99aee8f4baf.mp3",
+   "durationS": 2.18,
+   "flags": [
+    "start_transient_set_aside",
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.2,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 5.05,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "c566c795-7718-4867-924b-a4583e080fc2",
+   "kind": "sentence",
+   "display": "Wọ́n gbé àga náà sí inú yàrá.",
+   "gloss": "They carried the chair into the room.",
+   "wordId": "si_toward",
+   "wordIds": [
+    "si_toward",
+    "gbe_put",
+    "aga_chair",
+    "yara_room"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Wọ́n",
+     "kitId": null
+    },
+    {
+     "text": "gbé",
+     "kitId": "gbe_put"
+    },
+    {
+     "text": "àga",
+     "kitId": "aga_chair"
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "sí",
+     "kitId": "si_toward"
+    },
+    {
+     "text": "inú",
+     "kitId": null
+    },
+    {
+     "text": "yàrá",
+     "kitId": "yara_room"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 11,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-c566c795-7718-4867-924b-a4583e080fc2.mp3",
+   "durationS": 4.378,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording",
+    "level_dip_within_speech"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.6,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 2.63,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "1b3efc73-041c-42c3-bed1-89ee34e9b494",
+   "kind": "sentence",
+   "display": "Mo rí òkè ńlá kan ní ọ̀nà wa.",
+   "gloss": "I saw a big mountain on our way.",
+   "wordId": "oke_mountain",
+   "wordIds": [
+    "oke_mountain",
+    "mo_i",
+    "ri_see",
+    "ni_at"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "rí",
+     "kitId": "ri_see"
+    },
+    {
+     "text": "òkè",
+     "kitId": "oke_mountain"
+    },
+    {
+     "text": "ńlá",
+     "kitId": null
+    },
+    {
+     "text": "kan",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "kan_touch"
+     ]
+    },
+    {
+     "text": "ní",
+     "kitId": "ni_at"
+    },
+    {
+     "text": "ọ̀nà",
+     "kitId": null
+    },
+    {
+     "text": "wa",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "wa_come",
+      "wa_drive"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 11,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-1b3efc73-041c-42c3-bed1-89ee34e9b494.mp3",
+   "durationS": 4.173,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.4,
+   "longestPauseS": 0.27,
+   "syllablesPerSecond": 2.77,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "7767624c-1f8d-4963-8f98-49036d148c01",
+   "kind": "sentence",
+   "display": "Ọmọ náà gòkè lọ sí yàrá rẹ̀.",
+   "gloss": "The child went upstairs to his room.",
+   "wordId": "loke_above",
+   "wordIds": [
+    "loke_above",
+    "omo_child",
+    "lo_go",
+    "si_toward",
+    "yara_room"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ọmọ",
+     "kitId": "omo_child"
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "gòkè",
+     "kitId": null
+    },
+    {
+     "text": "lọ",
+     "kitId": "lo_go"
+    },
+    {
+     "text": "sí",
+     "kitId": "si_toward"
+    },
+    {
+     "text": "yàrá",
+     "kitId": "yara_room"
+    },
+    {
+     "text": "rẹ̀",
+     "kitId": null
+    }
+   ],
+   "wordInText": "no",
+   "kitPhrases": [],
+   "syllables": 11,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-7767624c-1f8d-4963-8f98-49036d148c01.mp3",
+   "durationS": 3.026,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -22.9,
+   "longestPauseS": 0.38,
+   "syllablesPerSecond": 3.89,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "ed5dea1a-66e9-465c-88b3-1339a0b99c0b",
+   "kind": "sentence",
+   "display": "Ọmọ náà gbé ọwọ́ rẹ̀ sókè.",
+   "gloss": "The child raised his hand up.",
+   "wordId": "soke_up",
+   "wordIds": [
+    "soke_up",
+    "omo_child",
+    "gbe_put",
+    "owo_hand"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ọmọ",
+     "kitId": "omo_child"
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "gbé",
+     "kitId": "gbe_put"
+    },
+    {
+     "text": "ọwọ́",
+     "kitId": "owo_hand"
+    },
+    {
+     "text": "rẹ̀",
+     "kitId": null
+    },
+    {
+     "text": "sókè",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-ed5dea1a-66e9-465c-88b3-1339a0b99c0b.mp3",
+   "durationS": 3.048,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20.8,
+   "longestPauseS": 0.17,
+   "syllablesPerSecond": 3.51,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "67699348-5b10-4ba1-be96-2d6ed5227207",
+   "kind": "sentence",
+   "display": "Ẹyẹ náà fò sókè lọ sí ojú ọ̀run.",
+   "gloss": "The bird flew upwards into the sky.",
+   "wordId": "soke_up_prep",
+   "wordIds": [
+    "soke_up_prep",
+    "eye_bird",
+    "fo_jump",
+    "lo_go",
+    "si_toward",
+    "oju_eye"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ẹyẹ",
+     "kitId": "eye_bird"
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "fò",
+     "kitId": "fo_jump"
+    },
+    {
+     "text": "sókè",
+     "kitId": null
+    },
+    {
+     "text": "lọ",
+     "kitId": "lo_go"
+    },
+    {
+     "text": "sí",
+     "kitId": "si_toward"
+    },
+    {
+     "text": "ojú",
+     "kitId": "oju_eye"
+    },
+    {
+     "text": "ọ̀run",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "orun_neck"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 13,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-67699348-5b10-4ba1-be96-2d6ed5227207.mp3",
+   "durationS": 3.382,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -22.3,
+   "longestPauseS": 0.26,
+   "syllablesPerSecond": 4.09,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "8028d52a-328a-4c7e-b215-4dc68afd5b41",
+   "kind": "sentence",
+   "display": "Ó gbé ìwé náà sórí tábìlì.",
+   "gloss": "He placed the book on the table.",
+   "wordId": "sori_atop",
+   "wordIds": [
+    "sori_atop",
+    "o_himherit",
+    "gbe_put",
+    "tabili_table"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ó",
+     "kitId": "o_himherit"
+    },
+    {
+     "text": "gbé",
+     "kitId": "gbe_put"
+    },
+    {
+     "text": "ìwé",
+     "kitId": null
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "sórí",
+     "kitId": null
+    },
+    {
+     "text": "tábìlì",
+     "kitId": "tabili_table"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 11,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-8028d52a-328a-4c7e-b215-4dc68afd5b41.mp3",
+   "durationS": 2.73,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20.6,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 4.35,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "710fcc2a-d495-4826-9956-a6200c5abc16",
+   "kind": "sentence",
+   "display": "Ó da omi sínú ife.",
+   "gloss": "He poured water into the cup.",
+   "wordId": "sinu_into",
+   "wordIds": [
+    "sinu_into",
+    "o_himherit",
+    "omi_water",
+    "ife_cup"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ó",
+     "kitId": "o_himherit"
+    },
+    {
+     "text": "da",
+     "kitId": null
+    },
+    {
+     "text": "omi",
+     "kitId": "omi_water"
+    },
+    {
+     "text": "sínú",
+     "kitId": "sinu_into"
+    },
+    {
+     "text": "ife",
+     "kitId": "ife_cup"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 8,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-710fcc2a-d495-4826-9956-a6200c5abc16.mp3",
+   "durationS": 2.319,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.2,
+   "syllablesPerSecond": 3.78,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "100e892b-ad6f-4583-bd0b-2f0480747c35",
+   "kind": "sentence",
+   "display": "Ajá náà dùbúlẹ̀ lábẹ́ tábìlì.",
+   "gloss": "The dog is lying under the table.",
+   "wordId": "abe_under",
+   "wordIds": [
+    "abe_under",
+    "aja_dog",
+    "labe_under",
+    "tabili_table"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ajá",
+     "kitId": "aja_dog"
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "dùbúlẹ̀",
+     "kitId": null
+    },
+    {
+     "text": "lábẹ́",
+     "kitId": "labe_under"
+    },
+    {
+     "text": "tábìlì",
+     "kitId": "tabili_table"
+    }
+   ],
+   "wordInText": "no",
+   "kitPhrases": [],
+   "syllables": 12,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-100e892b-ad6f-4583-bd0b-2f0480747c35.mp3",
+   "durationS": 2.786,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.4,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 4.64,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "48164e64-5307-4d8c-9331-bc89f9d2f87b",
+   "kind": "sentence",
+   "display": "Bọ́ọ̀lù náà wà lábẹ́ àga.",
+   "gloss": "The ball is under the chair.",
+   "wordId": "labe_under",
+   "wordIds": [
+    "labe_under",
+    "boolu_ball",
+    "wa_drive",
+    "aga_chair"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Bọ́ọ̀lù",
+     "kitId": "boolu_ball"
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "wà",
+     "kitId": "wa_drive"
+    },
+    {
+     "text": "lábẹ́",
+     "kitId": "labe_under"
+    },
+    {
+     "text": "àga",
+     "kitId": "aga_chair"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-48164e64-5307-4d8c-9331-bc89f9d2f87b.mp3",
+   "durationS": 2.594,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.17,
+   "syllablesPerSecond": 4.18,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "28db1796-522b-4f5d-b7f0-af48acc892b5",
+   "kind": "sentence",
+   "display": "Ó fi bàtà rẹ̀ sábẹ́ ibùsùn.",
+   "gloss": "He put his shoes under the bed.",
+   "wordId": "sabe_beneath",
+   "wordIds": [
+    "sabe_beneath",
+    "o_himherit",
+    "fi_to_use_something_to_do_something_else",
+    "bata_shoe",
+    "ibusun_bed"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ó",
+     "kitId": "o_himherit"
+    },
+    {
+     "text": "fi",
+     "kitId": "fi_to_use_something_to_do_something_else"
+    },
+    {
+     "text": "bàtà",
+     "kitId": "bata_shoe"
+    },
+    {
+     "text": "rẹ̀",
+     "kitId": null
+    },
+    {
+     "text": "sábẹ́",
+     "kitId": "sabe_beneath"
+    },
+    {
+     "text": "ibùsùn",
+     "kitId": "ibusun_bed"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-28db1796-522b-4f5d-b7f0-af48acc892b5.mp3",
+   "durationS": 3.596,
+   "flags": [
+    "sound_at_end_of_recording",
+    "level_dip_within_speech",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.24,
+   "syllablesPerSecond": 2.94,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "c909cec1-84d3-4998-9e51-6f47f6b45739",
+   "kind": "sentence",
+   "display": "Àwọn ọmọ náà ń ṣeré nísàlẹ̀ àtẹ̀gùn.",
+   "gloss": "The children are playing beneath the staircase.",
+   "wordId": "nisale_bottom",
+   "wordIds": [
+    "nisale_bottom",
+    "omo_child",
+    "n_is",
+    "sere_play"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Àwọn",
+     "kitId": null
+    },
+    {
+     "text": "ọmọ",
+     "kitId": "omo_child"
+    },
+    {
+     "text": "náà",
+     "kitId": null
+    },
+    {
+     "text": "ń",
+     "kitId": "n_is"
+    },
+    {
+     "text": "ṣeré",
+     "kitId": "sere_play"
+    },
+    {
+     "text": "nísàlẹ̀",
+     "kitId": null
+    },
+    {
+     "text": "àtẹ̀gùn",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 15,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-c909cec1-84d3-4998-9e51-6f47f6b45739.mp3",
+   "durationS": 4.436,
+   "flags": [
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.26,
+   "syllablesPerSecond": 3.54,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "d7567a22-5558-4ffd-9e0d-2fdee97a2f55",
+   "kind": "sentence",
+   "display": "Omi ń sàn lọ sísàlẹ̀.",
+   "gloss": "Water is flowing downwards.",
+   "wordId": "sisale_to_bottom",
+   "wordIds": [
+    "sisale_to_bottom",
+    "omi_water",
+    "n_is",
+    "lo_go"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Omi",
+     "kitId": "omi_water"
+    },
+    {
+     "text": "ń",
+     "kitId": "n_is"
+    },
+    {
+     "text": "sàn",
+     "kitId": null
+    },
+    {
+     "text": "lọ",
+     "kitId": "lo_go"
+    },
+    {
+     "text": "sísàlẹ̀",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 8,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-d7567a22-5558-4ffd-9e0d-2fdee97a2f55.mp3",
+   "durationS": 2.104,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 4.2,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83",
+   "kind": "sentence",
+   "display": "Àwọn ọmọ ń ṣeré níta.",
+   "gloss": "The children are playing outside.",
+   "wordId": "ita_outside",
+   "wordIds": [
+    "ita_outside",
+    "omo_child",
+    "n_is",
+    "sere_play",
+    "nita_outside"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Àwọn",
+     "kitId": null
+    },
+    {
+     "text": "ọmọ",
+     "kitId": "omo_child"
+    },
+    {
+     "text": "ń",
+     "kitId": "n_is"
+    },
+    {
+     "text": "ṣeré",
+     "kitId": "sere_play"
+    },
+    {
+     "text": "níta",
+     "kitId": "nita_outside"
+    }
+   ],
+   "wordInText": "no",
+   "kitPhrases": [],
+   "syllables": 9,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83.mp3",
+   "durationS": 2.381,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 4.13,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "062106bc-2700-4a63-964a-e8870d9f1a12",
+   "kind": "sentence",
+   "display": "Ẹ jẹ́ ká pàdé níta ilé ẹ̀kọ́.",
+   "gloss": "Let us meet outside the school.",
+   "wordId": "nita_outside",
+   "wordIds": [
+    "nita_outside",
+    "e_you",
+    "je_to_be",
+    "ile_home"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ẹ",
+     "kitId": "e_you"
+    },
+    {
+     "text": "jẹ́",
+     "kitId": "je_to_be"
+    },
+    {
+     "text": "ká",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "ka_read"
+     ]
+    },
+    {
+     "text": "pàdé",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "pade_shut"
+     ]
+    },
+    {
+     "text": "níta",
+     "kitId": "nita_outside"
+    },
+    {
+     "text": "ilé",
+     "kitId": "ile_home"
+    },
+    {
+     "text": "ẹ̀kọ́",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 11,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-062106bc-2700-4a63-964a-e8870d9f1a12.mp3",
+   "durationS": 3.969,
+   "flags": [
+    "sound_at_end_of_recording",
+    "level_dip_within_speech"
+   ],
+   "repair": "denoise",
+   "lufs": -20,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 2.92,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "2a73cd08-ac56-40e5-8d29-1beace8662d6",
+   "kind": "sentence",
+   "display": "Má ṣe fi bàtà rẹ síta.",
+   "gloss": "Do not leave your shoes outside.",
+   "wordId": "sita_outside",
+   "wordIds": [
+    "sita_outside",
+    "ma_not",
+    "se_to_do",
+    "fi_to_use_something_to_do_something_else",
+    "bata_shoe"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Má",
+     "kitId": "ma_not"
+    },
+    {
+     "text": "ṣe",
+     "kitId": "se_to_do"
+    },
+    {
+     "text": "fi",
+     "kitId": "fi_to_use_something_to_do_something_else"
+    },
+    {
+     "text": "bàtà",
+     "kitId": "bata_shoe"
+    },
+    {
+     "text": "rẹ",
+     "kitId": null
+    },
+    {
+     "text": "síta",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [
+    "ma_se_do_not"
+   ],
+   "syllables": 8,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-2a73cd08-ac56-40e5-8d29-1beace8662d6.mp3",
+   "durationS": 2.452,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20.6,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 3.55,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "c6a3c779-28e3-442a-91da-9127bfefcecc",
+   "kind": "sentence",
+   "display": "Mo ti lọ sí ibẹ̀ tẹ́lẹ̀.",
+   "gloss": "I have been to that place before.",
+   "wordId": "ibe_there",
+   "wordIds": [
+    "ibe_there",
+    "mo_i",
+    "lo_go",
+    "si_toward"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "ti",
+     "kitId": null,
+     "kitCandidates": [
+      "ti_have",
+      "ti_ownership"
+     ]
+    },
+    {
+     "text": "lọ",
+     "kitId": "lo_go"
+    },
+    {
+     "text": "sí",
+     "kitId": "si_toward"
+    },
+    {
+     "text": "ibẹ̀",
+     "kitId": "ibe_there"
+    },
+    {
+     "text": "tẹ́lẹ̀",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 8,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-c6a3c779-28e3-442a-91da-9127bfefcecc.mp3",
+   "durationS": 2.534,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.14,
+   "syllablesPerSecond": 3.43,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "966f91b7-3acc-4c74-ac24-fec37dd9c482",
+   "kind": "sentence",
+   "display": "Wọ́n ń kọ́ ẹ̀kọ́ níbẹ̀.",
+   "gloss": "They are learning there.",
+   "wordId": "nibe_there",
+   "wordIds": [
+    "nibe_there",
+    "n_is"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Wọ́n",
+     "kitId": null
+    },
+    {
+     "text": "ń",
+     "kitId": "n_is"
+    },
+    {
+     "text": "kọ́",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "ko_recite",
+      "ko_write"
+     ]
+    },
+    {
+     "text": "ẹ̀kọ́",
+     "kitId": null
+    },
+    {
+     "text": "níbẹ̀",
+     "kitId": "nibe_there"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 7,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-966f91b7-3acc-4c74-ac24-fec37dd9c482.mp3",
+   "durationS": 2.534,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.2,
+   "longestPauseS": 0.21,
+   "syllablesPerSecond": 3,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "99a3f8d0-b342-4a87-9649-5cb47dc85453",
+   "kind": "sentence",
+   "display": "Mo fẹ́ lọ síbẹ̀ lọ́la.",
+   "gloss": "I want to go there tomorrow.",
+   "wordId": "sibe_to_there",
+   "wordIds": [
+    "sibe_to_there",
+    "mo_i",
+    "lo_go"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "fẹ́",
+     "kitId": null,
+     "kitCandidates": [
+      "fe_blow",
+      "fe_want"
+     ]
+    },
+    {
+     "text": "lọ",
+     "kitId": "lo_go"
+    },
+    {
+     "text": "síbẹ̀",
+     "kitId": null
+    },
+    {
+     "text": "lọ́la",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
+   "syllables": 7,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-99a3f8d0-b342-4a87-9649-5cb47dc85453.mp3",
+   "durationS": 2.27,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 3.38,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "6c75c7e2-f8e1-43f3-82dd-aa92a07d67d7",
+   "kind": "sentence",
+   "display": "Mo wà níbí.",
+   "gloss": "I am here.",
+   "wordId": "nibi_here",
+   "wordIds": [
+    "nibi_here",
+    "mo_i",
+    "wa_drive"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "wà",
+     "kitId": "wa_drive"
+    },
+    {
+     "text": "níbí",
+     "kitId": null
+    }
+   ],
+   "wordInText": "other tones",
+   "kitPhrases": [],
+   "syllables": 4,
+   "wordSpelledThen": "níbí",
+   "wordSpelledNow": "níbi",
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-6c75c7e2-f8e1-43f3-82dd-aa92a07d67d7.mp3",
+   "durationS": 1.449,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 3.2,
+   "captureFault": null,
+   "checks": [
+    "its word has been respelled since"
+   ],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "1fa85f54-2e8e-4c75-ac59-366e0bb9e909",
+   "kind": "sentence",
+   "display": "Wá síbí.",
+   "gloss": "Come here.",
+   "wordId": "sibi_to_place",
+   "wordIds": [
+    "sibi_to_place",
+    "wa_come"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Wá",
+     "kitId": "wa_come"
+    },
+    {
+     "text": "síbí",
+     "kitId": null
+    }
+   ],
+   "wordInText": "other tones",
+   "kitPhrases": [],
+   "syllables": 3,
+   "wordSpelledThen": "síbí",
+   "wordSpelledNow": "síbi",
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-1fa85f54-2e8e-4c75-ac59-366e0bb9e909.mp3",
+   "durationS": 1.768,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "lufs": -20,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 1.91,
+   "captureFault": null,
+   "checks": [
+    "slow for its length: perhaps more than one attempt, or noise kept",
+    "its word has been respelled since"
+   ],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "cd8ecac7-88fc-43a3-a004-6e0e1a9e1cdb",
+   "kind": "sentence",
+   "display": "Mo rí i níbẹ̀yẹn.",
+   "gloss": "I saw him there",
+   "wordId": "nibeyen_right_there",
+   "wordIds": [
+    "nibeyen_right_there",
+    "mo_i",
+    "ri_see"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "rí",
+     "kitId": "ri_see"
+    },
+    {
+     "text": "i",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "i_himherit"
+     ]
+    },
+    {
+     "text": "níbẹ̀yẹn",
+     "kitId": "nibeyen_right_there"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 6,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-cd8ecac7-88fc-43a3-a004-6e0e1a9e1cdb.mp3",
+   "durationS": 2.377,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.43,
+   "syllablesPerSecond": 2.76,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c",
+   "kind": "sentence",
+   "display": "Mo fẹ́ lọ síbẹ̀yẹn.",
+   "gloss": "I want to go to that particular place.",
+   "wordId": "sibeyen_to_right_there",
+   "wordIds": [
+    "sibeyen_to_right_there",
+    "mo_i",
+    "lo_go"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "fẹ́",
+     "kitId": null,
+     "kitCandidates": [
+      "fe_blow",
+      "fe_want"
+     ]
+    },
+    {
+     "text": "lọ",
+     "kitId": "lo_go"
+    },
+    {
+     "text": "síbẹ̀yẹn",
+     "kitId": "sibeyen_to_right_there"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
+   "syllables": 6,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c.mp3",
+   "durationS": 2.153,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.39,
+   "syllablesPerSecond": 3.07,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": true
+  },
+  {
+   "id": "04063ede-0956-4301-b221-c49b4cabc225",
+   "kind": "sentence",
+   "display": "Ẹ káàárọ̀, bàbá.",
+   "gloss": "Good morning, sir.",
+   "wordId": "aaro_morning",
+   "wordIds": [
+    "aaro_morning",
+    "e_you",
+    "baba_father"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ẹ",
+     "kitId": "e_you"
+    },
+    {
+     "text": "káàárọ̀",
+     "kitId": null
+    },
+    {
+     "text": "bàbá",
+     "kitId": "baba_father"
+    }
+   ],
+   "wordInText": "no",
+   "kitPhrases": [],
+   "syllables": 7,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-23",
+   "audio": "audio/ex-04063ede-0956-4301-b221-c49b4cabc225.mp3",
+   "durationS": 4.195,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.56,
+   "syllablesPerSecond": 1.75,
+   "captureFault": null,
+   "checks": [
+    "slow for its length: perhaps more than one attempt, or noise kept"
+   ],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "cb58e3eb-ded8-4728-862c-77713b848cba",
+   "kind": "sentence",
+   "display": "Mọ̀nàmọ́ná sán ní ojú ọ̀run.",
+   "gloss": "Lightning flashed across the sky.",
+   "wordId": "san_strike_shine",
+   "wordIds": [
+    "san_strike_shine",
+    "ni_at",
+    "oju_eye"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Mọ̀nàmọ́ná",
+     "kitId": null
+    },
+    {
+     "text": "sán",
+     "kitId": null
+    },
+    {
+     "text": "ní",
+     "kitId": "ni_at"
+    },
+    {
+     "text": "ojú",
+     "kitId": "oju_eye"
+    },
+    {
+     "text": "ọ̀run",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "orun_neck"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-cb58e3eb-ded8-4728-862c-77713b848cba.mp3",
+   "durationS": 2.839,
+   "flags": [
+    "start_transient_set_aside",
+    "gain_limited_by_peak",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.7,
+   "longestPauseS": 0.2,
+   "syllablesPerSecond": 3.79,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "b2cc02bb-496f-4c62-a68b-1e1cb3382a7d",
+   "kind": "sentence",
+   "display": "Oòrùn máa ń gbóná ní ọ̀sán.",
+   "gloss": "The sun is usually hot in the afternoon.",
+   "wordId": "osan_midday",
+   "wordIds": [
+    "osan_midday",
+    "n_is",
+    "gbona_hot",
+    "ni_at"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Oòrùn",
+     "kitId": null
+    },
+    {
+     "text": "máa",
+     "kitId": null
+    },
+    {
+     "text": "ń",
+     "kitId": "n_is"
+    },
+    {
+     "text": "gbóná",
+     "kitId": "gbona_hot"
+    },
+    {
+     "text": "ní",
+     "kitId": "ni_at"
+    },
+    {
+     "text": "ọ̀sán",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "osan_orange"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 11,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-b2cc02bb-496f-4c62-a68b-1e1cb3382a7d.mp3",
+   "durationS": 2.001,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 6.11,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "898088a5-1574-4057-afe1-ffe61f4993b2",
+   "kind": "sentence",
+   "display": "Mo ti jẹ oúnjẹ àárọ̀ mi.",
+   "gloss": "I have eaten my breakfast.",
+   "wordId": "ounje_aaro_breakfast",
+   "wordIds": [
+    "ounje_aaro_breakfast",
+    "mo_i",
+    "ounje_food",
+    "mi_my"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "ti",
+     "kitId": null,
+     "kitCandidates": [
+      "ti_have",
+      "ti_ownership"
+     ]
+    },
+    {
+     "text": "jẹ",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "je_to_be"
+     ]
+    },
+    {
+     "text": "oúnjẹ",
+     "kitId": "ounje_food"
+    },
+    {
+     "text": "àárọ̀",
+     "kitId": null
+    },
+    {
+     "text": "mi",
+     "kitId": "mi_my"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-898088a5-1574-4057-afe1-ffe61f4993b2.mp3",
+   "durationS": 2.072,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.16,
+   "syllablesPerSecond": 5.34,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "63c7eb11-37e5-4fe6-9bfb-9c9dded7c999",
+   "kind": "sentence",
+   "display": "Màmá ti pèsè oúnjẹ alẹ́.",
+   "gloss": "Mummy has prepared dinner.",
+   "wordId": "ounje_ale_dinner",
+   "wordIds": [
+    "ounje_ale_dinner",
+    "mama_mother",
+    "ounje_food"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Màmá",
+     "kitId": "mama_mother"
+    },
+    {
+     "text": "ti",
+     "kitId": null,
+     "kitCandidates": [
+      "ti_have",
+      "ti_ownership"
+     ]
+    },
+    {
+     "text": "pèsè",
+     "kitId": null
+    },
+    {
+     "text": "oúnjẹ",
+     "kitId": "ounje_food"
+    },
+    {
+     "text": "alẹ́",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-63c7eb11-37e5-4fe6-9bfb-9c9dded7c999.mp3",
+   "durationS": 2.559,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "lufs": -20,
+   "longestPauseS": 0.16,
+   "syllablesPerSecond": 4.24,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec",
+   "kind": "sentence",
+   "display": "Mo máa ń jẹ oúnjẹ ọ̀sán ní agogo méjìlá.",
+   "gloss": "I usually eat lunch at twelve o'clock.",
+   "wordId": "ounje_osan_lunch",
+   "wordIds": [
+    "ounje_osan_lunch",
+    "mo_i",
+    "n_is",
+    "ounje_food",
+    "ni_at",
+    "agogo_bell"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "máa",
+     "kitId": null
+    },
+    {
+     "text": "ń",
+     "kitId": "n_is"
+    },
+    {
+     "text": "jẹ",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "je_to_be"
+     ]
+    },
+    {
+     "text": "oúnjẹ",
+     "kitId": "ounje_food"
+    },
+    {
+     "text": "ọ̀sán",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "osan_orange"
+     ]
+    },
+    {
+     "text": "ní",
+     "kitId": "ni_at"
+    },
+    {
+     "text": "agogo",
+     "kitId": "agogo_bell"
+    },
+    {
+     "text": "méjìlá",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 17,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec.mp3",
+   "durationS": 4.66,
+   "flags": [
+    "gain_limited_by_peak",
+    "sound_at_end_of_recording",
+    "clipping"
+   ],
+   "repair": "denoise",
+   "lufs": -31.9,
+   "longestPauseS": 1.13,
+   "syllablesPerSecond": 3.81,
+   "captureFault": "clipping",
+   "checks": [
+    "capture: clipping",
+    "a pause over 1 s: perhaps more than one attempt"
+   ],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "41760cd7-fa18-487b-801c-0fa4ffa4d723",
+   "kind": "sentence",
+   "display": "Ó fẹ́ di dókítà.",
+   "gloss": "He/She wants to become a doctor.",
+   "wordId": "di_become",
+   "wordIds": [
+    "di_become",
+    "o_himherit"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ó",
+     "kitId": "o_himherit"
+    },
+    {
+     "text": "fẹ́",
+     "kitId": null,
+     "kitCandidates": [
+      "fe_blow",
+      "fe_want"
+     ]
+    },
+    {
+     "text": "di",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "di_bind"
+     ]
+    },
+    {
+     "text": "dókítà",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 6,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-41760cd7-fa18-487b-801c-0fa4ffa4d723.mp3",
+   "durationS": 2.453,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "lufs": -20.6,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 2.66,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "734fb10b-6eb7-4548-bb26-a8d8d58dbd96",
+   "kind": "sentence",
+   "display": "Oòrùn ti bọ̀.",
+   "gloss": "The sun has set.",
+   "wordId": "bo_return",
+   "wordIds": [
+    "bo_return"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Oòrùn",
+     "kitId": null
+    },
+    {
+     "text": "ti",
+     "kitId": null,
+     "kitCandidates": [
+      "ti_have",
+      "ti_ownership"
+     ]
+    },
+    {
+     "text": "bọ̀",
+     "kitId": "bo_return"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 5,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-734fb10b-6eb7-4548-bb26-a8d8d58dbd96.mp3",
+   "durationS": 1.39,
+   "flags": [
+    "end_transient_set_aside"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 4.2,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "6fa48926-e2a9-45b9-9fb6-cd65106e0567",
+   "kind": "sentence",
+   "display": "Ṣé o ti jẹun? Bẹ́ẹ̀ni, mo ti jẹun.",
+   "gloss": "Have you eaten? Yes, I have eaten.",
+   "wordId": "beeni_yes",
+   "wordIds": [
+    "beeni_yes",
+    "o_you",
+    "jeun_eat",
+    "mo_i"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ṣé",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "se_to_do"
+     ]
+    },
+    {
+     "text": "o",
+     "kitId": "o_you"
+    },
+    {
+     "text": "ti",
+     "kitId": null,
+     "kitCandidates": [
+      "ti_have",
+      "ti_ownership"
+     ]
+    },
+    {
+     "text": "jẹun",
+     "kitId": "jeun_eat"
+    },
+    {
+     "text": "Bẹ́ẹ̀ni",
+     "kitId": "beeni_yes"
+    },
+    {
+     "text": "mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "ti",
+     "kitId": null,
+     "kitCandidates": [
+      "ti_have",
+      "ti_ownership"
+     ]
+    },
+    {
+     "text": "jẹun",
+     "kitId": "jeun_eat"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 12,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-6fa48926-e2a9-45b9-9fb6-cd65106e0567.mp3",
+   "durationS": 3.872,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20,
+   "longestPauseS": 0.37,
+   "syllablesPerSecond": 3.27,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "94e4037d-6f6b-42bd-a436-feb46cec5ffc",
+   "kind": "sentence",
+   "display": "Àbọ̀ rẹ láti ìrìnàjò dùn mọ́ wa.",
+   "gloss": "We are happy about your return from the journey.",
+   "wordId": "abo_arrival",
+   "wordIds": [
+    "abo_arrival"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Àbọ̀",
+     "kitId": "abo_arrival"
+    },
+    {
+     "text": "rẹ",
+     "kitId": null
+    },
+    {
+     "text": "láti",
+     "kitId": null
+    },
+    {
+     "text": "ìrìnàjò",
+     "kitId": null
+    },
+    {
+     "text": "dùn",
+     "kitId": null
+    },
+    {
+     "text": "mọ́",
+     "kitId": null,
+     "kitCandidates": [
+      "mo_against",
+      "mo_clean"
+     ]
+    },
+    {
+     "text": "wa",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "wa_come",
+      "wa_drive"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 12,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-94e4037d-6f6b-42bd-a436-feb46cec5ffc.mp3",
+   "durationS": 2.869,
+   "flags": [
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "lufs": -20,
+   "longestPauseS": 0.83,
+   "syllablesPerSecond": 4.5,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "2f890221-7265-4fd5-84ee-ade6d23a7271",
+   "kind": "sentence",
+   "display": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
+   "gloss": "You are welcome to our school.",
+   "wordId": "kaabo_welcome",
+   "wordIds": [
+    "kaabo_welcome",
+    "e_you",
+    "si_toward"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ẹ",
+     "kitId": "e_you"
+    },
+    {
+     "text": "káàbọ̀",
+     "kitId": null
+    },
+    {
+     "text": "sí",
+     "kitId": "si_toward"
+    },
+    {
+     "text": "ilé-ẹ̀kọ́",
+     "kitId": null
+    },
+    {
+     "text": "wa",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "wa_come",
+      "wa_drive"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-24",
+   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
+   "durationS": 3.359,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -23.1,
+   "longestPauseS": 0.21,
+   "syllablesPerSecond": 3.17,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "ab91a955-c12a-4d20-a023-8862f45018a7",
+   "kind": "sentence",
+   "display": "Kúulé, ẹ ṣé fún bí ẹ ṣe dúró dè mí.",
+   "gloss": "Greetings, thank you for waiting for me.",
+   "wordId": "kuule_greeting_entering_home",
+   "wordIds": [
+    "kuule_greeting_entering_home",
+    "e_you",
+    "fun_give",
+    "se_to_do"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Kúulé",
+     "kitId": null
+    },
+    {
+     "text": "ẹ",
+     "kitId": "e_you"
+    },
+    {
+     "text": "ṣé",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "se_to_do"
+     ]
+    },
+    {
+     "text": "fún",
+     "kitId": "fun_give"
+    },
+    {
+     "text": "bí",
+     "kitId": null
+    },
+    {
+     "text": "ẹ",
+     "kitId": "e_you"
+    },
+    {
+     "text": "ṣe",
+     "kitId": "se_to_do"
+    },
+    {
+     "text": "dúró",
+     "kitId": null
+    },
+    {
+     "text": "dè",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "de_cover"
+     ]
+    },
+    {
+     "text": "mí",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "mi_my"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 13,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-ab91a955-c12a-4d20-a023-8862f45018a7.mp3",
+   "durationS": 3.85,
+   "flags": [
+    "gain_limited_by_peak",
+    "sound_at_start_of_recording",
+    "level_dip_within_speech"
+   ],
+   "repair": "denoise",
+   "lufs": -28.1,
+   "longestPauseS": 0.67,
+   "syllablesPerSecond": 3.56,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca",
+   "kind": "sentence",
+   "display": "Ó dàbọ̀, màmá, màá rí yín lọ́la.",
+   "gloss": "Goodbye, mother, I will see you tomorrow.",
+   "wordId": "dabo_until_return",
+   "wordIds": [
+    "dabo_until_return",
+    "o_himherit",
+    "mama_mother",
+    "ri_see"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ó",
+     "kitId": "o_himherit"
+    },
+    {
+     "text": "dàbọ̀",
+     "kitId": "dabo_until_return"
+    },
+    {
+     "text": "màmá",
+     "kitId": "mama_mother"
+    },
+    {
+     "text": "màá",
+     "kitId": null
+    },
+    {
+     "text": "rí",
+     "kitId": "ri_see"
+    },
+    {
+     "text": "yín",
+     "kitId": null
+    },
+    {
+     "text": "lọ́la",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 11,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca.mp3",
+   "durationS": 3.271,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -24.4,
+   "longestPauseS": 0.41,
+   "syllablesPerSecond": 3.58,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "879fc3b6-e7ab-4506-9020-1304c050f2b3",
+   "kind": "sentence",
+   "display": "Mo fẹ́ lọ sí ọjà.",
+   "gloss": "I want to go to the market.",
+   "wordId": "mo_fe_i_want",
+   "wordIds": [
+    "mo_fe_i_want",
+    "mo_i",
+    "lo_go",
+    "si_toward",
+    "oja_market"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "fẹ́",
+     "kitId": null,
+     "kitCandidates": [
+      "fe_blow",
+      "fe_want"
+     ]
+    },
+    {
+     "text": "lọ",
+     "kitId": "lo_go"
+    },
+    {
+     "text": "sí",
+     "kitId": "si_toward"
+    },
+    {
+     "text": "ọjà",
+     "kitId": "oja_market"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [
+    "mo_fe_i_want"
+   ],
+   "syllables": 6,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-879fc3b6-e7ab-4506-9020-1304c050f2b3.mp3",
+   "durationS": 2.722,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20.6,
+   "longestPauseS": 0.27,
+   "syllablesPerSecond": 2.38,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": true
+  },
+  {
+   "id": "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0",
+   "kind": "sentence",
+   "display": "Ó ṣeun fún mi.",
+   "gloss": "He/she did something good for me.",
+   "wordId": "seun_do_well",
+   "wordIds": [
+    "seun_do_well",
+    "o_himherit",
+    "fun_give",
+    "mi_my"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ó",
+     "kitId": "o_himherit"
+    },
+    {
+     "text": "ṣeun",
+     "kitId": "seun_do_well"
+    },
+    {
+     "text": "fún",
+     "kitId": "fun_give"
+    },
+    {
+     "text": "mi",
+     "kitId": "mi_my"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [
+    "fun_mi_give_me"
+   ],
+   "syllables": 5,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-03cba6f1-9a88-4958-b7cf-27b6fdb36fa0.mp3",
+   "durationS": 2.143,
+   "flags": [
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": null,
+   "lufs": -20,
+   "longestPauseS": 0.29,
+   "syllablesPerSecond": 2.57,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
+  },
+  {
+   "id": "554f914f-9cfe-4619-947f-b152ec218868",
+   "kind": "sentence",
+   "display": "Ẹ ṣé fún ìrànlọ́wọ́ yín.",
+   "gloss": "Thank you for your help.",
+   "wordId": "e_se_thank_you",
+   "wordIds": [
+    "e_se_thank_you",
+    "e_you",
+    "fun_give"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ẹ",
+     "kitId": "e_you"
+    },
+    {
+     "text": "ṣé",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "se_to_do"
+     ]
+    },
+    {
+     "text": "fún",
+     "kitId": "fun_give"
+    },
+    {
+     "text": "ìrànlọ́wọ́",
+     "kitId": null
+    },
+    {
+     "text": "yín",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 8,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-554f914f-9cfe-4619-947f-b152ec218868.mp3",
+   "durationS": 3.046,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "lufs": -25.5,
+   "longestPauseS": 0.29,
+   "syllablesPerSecond": 2.81,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "73b87b1d-63e0-45a6-aaed-4cd208d4160b",
+   "kind": "sentence",
+   "display": "Ó dàbọ̀, ẹ kí gbogbo àwọn ará ilé fún mi.",
+   "gloss": "Goodbye, greet everyone at home for me.",
+   "wordId": "o_dabo_goodbye",
+   "wordIds": [
+    "o_dabo_goodbye",
+    "o_himherit",
+    "dabo_until_return",
+    "e_you",
+    "ile_home",
+    "fun_give",
+    "mi_my"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ó",
+     "kitId": "o_himherit"
+    },
+    {
+     "text": "dàbọ̀",
+     "kitId": "dabo_until_return"
+    },
+    {
+     "text": "ẹ",
+     "kitId": "e_you"
+    },
+    {
+     "text": "kí",
+     "kitId": null
+    },
+    {
+     "text": "gbogbo",
+     "kitId": null
+    },
+    {
+     "text": "àwọn",
+     "kitId": null
+    },
+    {
+     "text": "ará",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "ara_body"
+     ]
+    },
+    {
+     "text": "ilé",
+     "kitId": "ile_home"
+    },
+    {
+     "text": "fún",
+     "kitId": "fun_give"
+    },
+    {
+     "text": "mi",
+     "kitId": "mi_my"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [
+    "fun_mi_give_me"
+   ],
+   "syllables": 15,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-73b87b1d-63e0-45a6-aaed-4cd208d4160b.mp3",
+   "durationS": 4.389,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.5,
+   "longestPauseS": 0.45,
+   "syllablesPerSecond": 3.58,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "524a5451-60ef-4533-b37a-4508ae60cf16",
+   "kind": "sentence",
+   "display": "Èyí ni ilé mi.",
+   "gloss": "This is my house.",
+   "wordId": "ni_to_be",
+   "wordIds": [
+    "ni_to_be",
+    "eyi_this_thing_person",
+    "ile_home",
+    "mi_my"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Èyí",
+     "kitId": "eyi_this_thing_person"
+    },
+    {
+     "text": "ni",
+     "kitId": "ni_to_be"
+    },
+    {
+     "text": "ilé",
+     "kitId": "ile_home"
+    },
+    {
+     "text": "mi",
+     "kitId": "mi_my"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 6,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-524a5451-60ef-4533-b37a-4508ae60cf16.mp3",
+   "durationS": 2.546,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -23.3,
+   "longestPauseS": 0.37,
+   "syllablesPerSecond": 2.56,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
+  },
+  {
+   "id": "190ef0a5-a6b1-40ae-b147-0efbacf90621",
+   "kind": "sentence",
+   "display": "Má ṣe bá àwọn ọ̀rẹ́ rẹ jà.",
+   "gloss": "Don't fight with your friends.",
+   "wordId": "ma_se_do_not",
+   "wordIds": [
+    "ma_se_do_not",
+    "ma_not",
+    "se_to_do",
+    "ba_conditional"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Má",
+     "kitId": "ma_not"
+    },
+    {
+     "text": "ṣe",
+     "kitId": "se_to_do"
+    },
+    {
+     "text": "bá",
+     "kitId": "ba_conditional"
+    },
+    {
+     "text": "àwọn",
+     "kitId": null
+    },
+    {
+     "text": "ọ̀rẹ́",
+     "kitId": null
+    },
+    {
+     "text": "rẹ",
+     "kitId": null
+    },
+    {
+     "text": "jà",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "ja_to_pluck_off"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [
+    "ma_se_do_not"
+   ],
+   "syllables": 9,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-190ef0a5-a6b1-40ae-b147-0efbacf90621.mp3",
+   "durationS": 3.759,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_start_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -22.9,
+   "longestPauseS": 0.46,
+   "syllablesPerSecond": 2.53,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "c22866b2-c582-4f7f-9cc4-1c05fa12fc77",
+   "kind": "sentence",
+   "display": "Èwo ni o fẹ́?",
+   "gloss": "Which one do you want?",
+   "wordId": "ewo_which",
+   "wordIds": [
+    "ewo_which",
+    "ni_to_be",
+    "o_you"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Èwo",
+     "kitId": null
+    },
+    {
+     "text": "ni",
+     "kitId": "ni_to_be"
+    },
+    {
+     "text": "o",
+     "kitId": "o_you"
+    },
+    {
+     "text": "fẹ́",
+     "kitId": null,
+     "kitCandidates": [
+      "fe_blow",
+      "fe_want"
+     ]
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 5,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-c22866b2-c582-4f7f-9cc4-1c05fa12fc77.mp3",
+   "durationS": 2.555,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "denoise",
+   "lufs": -21.8,
+   "longestPauseS": 0.16,
+   "syllablesPerSecond": 2.12,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "5f1d993d-62f8-4ea2-9188-31dac66a7216",
+   "kind": "sentence",
+   "display": "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?",
+   "gloss": "How can I help you?",
+   "wordId": "bawo_how",
+   "wordIds": [
+    "bawo_how",
+    "ni_to_be",
+    "mo_i",
+    "se_to_do",
+    "ran_shine",
+    "o_himherit_underdot"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Báwo",
+     "kitId": null
+    },
+    {
+     "text": "ni",
+     "kitId": "ni_to_be"
+    },
+    {
+     "text": "mo",
+     "kitId": "mo_i"
+    },
+    {
+     "text": "ṣe",
+     "kitId": "se_to_do"
+    },
+    {
+     "text": "lè",
+     "kitId": null
+    },
+    {
+     "text": "ràn",
+     "kitId": "ran_shine"
+    },
+    {
+     "text": "ọ́",
+     "kitId": "o_himherit_underdot"
+    },
+    {
+     "text": "lọ́wọ́",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-5f1d993d-62f8-4ea2-9188-31dac66a7216.mp3",
+   "durationS": 2.492,
+   "flags": [
+    "gain_limited_low_level_source",
+    "gain_limited_by_peak",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -23.2,
+   "longestPauseS": 0.29,
+   "syllablesPerSecond": 4.36,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "38166aa1-c6af-497d-8760-7dff771ae84e",
+   "kind": "sentence",
+   "display": "Báwo ni iṣẹ́ ṣe ń lọ?",
+   "gloss": "How is work going?",
+   "wordId": "bawo_ni_how_are_you",
+   "wordIds": [
+    "bawo_ni_how_are_you",
+    "ni_to_be",
+    "se_to_do",
+    "n_is",
+    "lo_go"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Báwo",
+     "kitId": null
+    },
+    {
+     "text": "ni",
+     "kitId": "ni_to_be"
+    },
+    {
+     "text": "iṣẹ́",
+     "kitId": null
+    },
+    {
+     "text": "ṣe",
+     "kitId": "se_to_do"
+    },
+    {
+     "text": "ń",
+     "kitId": "n_is"
+    },
+    {
+     "text": "lọ",
+     "kitId": "lo_go"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 8,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-38166aa1-c6af-497d-8760-7dff771ae84e.mp3",
+   "durationS": 2.115,
+   "flags": [
+    "gain_limited_by_peak",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -22.4,
+   "longestPauseS": 0.16,
+   "syllablesPerSecond": 4.18,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "5c310a40-4fc6-46a1-9fd8-db5591c3b568",
+   "kind": "sentence",
+   "display": "Ǹlẹ́, ṣé àlàáfíà ni?",
+   "gloss": "Hi, is everything alright?",
+   "wordId": "nle_hi",
+   "wordIds": [
+    "nle_hi",
+    "ni_to_be"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ǹlẹ́",
+     "kitId": "nle_hi"
+    },
+    {
+     "text": "ṣé",
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "se_to_do"
+     ]
+    },
+    {
+     "text": "àlàáfíà",
+     "kitId": null
+    },
+    {
+     "text": "ni",
+     "kitId": "ni_to_be"
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 9,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-5c310a40-4fc6-46a1-9fd8-db5591c3b568.mp3",
+   "durationS": 3.64,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -20.5,
+   "longestPauseS": 0.7,
+   "syllablesPerSecond": 2.62,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "1fa4b96d-adc2-4938-9059-52762a5d24fb",
+   "kind": "sentence",
+   "display": "Ẹ ǹlẹ́, gbogbo yín.",
+   "gloss": "Hello, everyone.",
+   "wordId": "e_nle_hello",
+   "wordIds": [
+    "e_nle_hello",
+    "e_you",
+    "nle_hi"
+   ],
+   "wordInKit": true,
+   "tokens": [
+    {
+     "text": "Ẹ",
+     "kitId": "e_you"
+    },
+    {
+     "text": "ǹlẹ́",
+     "kitId": "nle_hi"
+    },
+    {
+     "text": "gbogbo",
+     "kitId": null
+    },
+    {
+     "text": "yín",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [
+    "e_nle_hello"
+   ],
+   "syllables": 6,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-1fa4b96d-adc2-4938-9059-52762a5d24fb.mp3",
+   "durationS": 2.133,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.9,
+   "longestPauseS": 0,
+   "syllablesPerSecond": 3.1,
+   "captureFault": null,
+   "checks": [],
+   "allTokensInKit": false,
+   "allTokensSpelledInKit": false
+  },
+  {
+   "id": "8f6268a1-0db7-4d4e-bd74-4dc8b1104e92",
+   "kind": "sentence",
+   "display": "Ó fi ọwọ́ kàn án fẹ́ẹ́rẹ́fẹ́.",
+   "gloss": "He/she touched it lightly.",
+   "wordId": "feerefe_lightly",
+   "wordIds": [
+    "feerefe_lightly",
+    "o_himherit",
+    "fi_to_use_something_to_do_something_else",
+    "owo_hand",
+    "kan_touch",
+    "an_himherit"
+   ],
+   "wordInKit": false,
+   "tokens": [
+    {
+     "text": "Ó",
+     "kitId": "o_himherit"
+    },
+    {
+     "text": "fi",
+     "kitId": "fi_to_use_something_to_do_something_else"
+    },
+    {
+     "text": "ọwọ́",
+     "kitId": "owo_hand"
+    },
+    {
+     "text": "kàn",
+     "kitId": "kan_touch"
+    },
+    {
+     "text": "án",
+     "kitId": "an_himherit"
+    },
+    {
+     "text": "fẹ́ẹ́rẹ́fẹ́",
+     "kitId": null
+    }
+   ],
+   "wordInText": "exact",
+   "kitPhrases": [],
+   "syllables": 10,
+   "voice": "femi.o",
+   "person": "Femi",
+   "releaseOk": true,
+   "recordedAt": "2026-12-25",
+   "audio": "audio/ex-8f6268a1-0db7-4d4e-bd74-4dc8b1104e92.mp3",
+   "durationS": 3.497,
+   "flags": [
+    "gain_limited_low_level_source",
+    "sound_at_end_of_recording",
+    "level_differs_between_parts"
+   ],
+   "repair": "dereverb+denoise",
+   "lufs": -21.7,
+   "longestPauseS": 0.33,
+   "syllablesPerSecond": 3.03,
    "captureFault": null,
    "checks": [],
    "allTokensInKit": false,

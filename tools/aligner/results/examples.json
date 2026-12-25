@@ -2,7 +2,7 @@
  "note": "Word timings computed with MMS_FA; nobody has checked them by ear.",
  "sentences": {
   "39a8fa75-b221-4f95-ab97-700fa15298c0": {
-   "yo": "Erin ni etí ńlá",
+   "yo": "Erin ní etí ńlá",
    "kind": "sentence",
    "dur": 2.95,
    "audio": "audio/ex-39a8fa75-b221-4f95-ab97-700fa15298c0.mp3",
@@ -15,7 +15,7 @@
      "p": 0.331
     },
     {
-     "t": "ni",
+     "t": "ní",
      "kitId": null,
      "start": 0.73,
      "end": 1.26,
@@ -171,7 +171,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 3.24,
      "end": 4.49,
      "p": 0.912
@@ -379,7 +379,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 0.92,
      "end": 1.44,
      "p": 0.106
@@ -476,7 +476,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.29,
      "end": 1.5,
      "p": 0.962
@@ -661,7 +661,7 @@
     },
     {
      "t": "ni",
-     "kitId": null,
+     "kitId": "ni_to_be",
      "start": 1.44,
      "end": 1.61,
      "p": 0.307
@@ -1185,7 +1185,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.45,
      "end": 0.72,
      "p": 0.824
@@ -1499,7 +1499,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.76,
      "end": 1.09,
      "p": 0.97
@@ -2536,7 +2536,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.87,
      "end": 1.13,
      "p": 0.667
@@ -2930,7 +2930,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.6,
      "end": 0.73,
      "p": 0.774
@@ -3261,7 +3261,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 1.33,
      "end": 1.67,
      "p": 0.829
@@ -3298,7 +3298,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 0.83,
      "end": 1.17,
      "p": 0.489
@@ -3474,7 +3474,7 @@
     },
     {
      "t": "sínú",
-     "kitId": null,
+     "kitId": "sinu_into",
      "start": 1.65,
      "end": 2.46,
      "p": 0.64
@@ -3920,7 +3920,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.65,
      "end": 2.39,
      "p": 0.956
@@ -4057,7 +4057,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.97,
      "end": 3.3,
      "p": 0.993
@@ -4574,7 +4574,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.87,
      "end": 2.47,
      "p": 0.917
@@ -4632,7 +4632,7 @@
     },
     {
      "t": "sínú",
-     "kitId": null,
+     "kitId": "sinu_into",
      "start": 1.6,
      "end": 2.05,
      "p": 0.226
@@ -4822,7 +4822,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.89,
      "end": 1.07,
      "p": 0.98
@@ -4952,7 +4952,7 @@
     },
     {
      "t": "nínú",
-     "kitId": null,
+     "kitId": "ninu_inside",
      "start": 1.53,
      "end": 1.93,
      "p": 0.065
@@ -5244,7 +5244,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.5,
      "end": 0.65,
      "p": 0.854
@@ -5302,7 +5302,7 @@
     },
     {
      "t": "ni",
-     "kitId": null,
+     "kitId": "ni_to_be",
      "start": 0.84,
      "end": 1.05,
      "p": 0.01
@@ -5353,7 +5353,7 @@
     },
     {
      "t": "ni",
-     "kitId": null,
+     "kitId": "ni_to_be",
      "start": 0.46,
      "end": 0.65,
      "p": 0.095
@@ -5397,7 +5397,7 @@
     },
     {
      "t": "ni",
-     "kitId": null,
+     "kitId": "ni_to_be",
      "start": 0.47,
      "end": 0.67,
      "p": 0.286
@@ -5941,7 +5941,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.95,
      "end": 1.07,
      "p": 0.793
@@ -6117,7 +6117,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 2.12,
      "end": 2.31,
      "p": 0.937
@@ -6520,7 +6520,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 2.88,
      "end": 3.83,
      "p": 0.689
@@ -6622,7 +6622,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.73,
      "end": 1.97,
      "p": 0.956
@@ -6666,7 +6666,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.68,
      "end": 1.85,
      "p": 0.973
@@ -6798,7 +6798,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.3,
      "end": 1.94,
      "p": 0.948
@@ -7118,7 +7118,7 @@
     },
     {
      "t": "níta.",
-     "kitId": null,
+     "kitId": "nita_outside",
      "start": 1.29,
      "end": 1.64,
      "p": 0.334
@@ -7315,7 +7315,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 1.38,
      "end": 1.75,
      "p": 0.008
@@ -8168,7 +8168,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.91,
      "end": 1.15,
      "p": 0.945
@@ -8226,7 +8226,7 @@
     },
     {
      "t": "nínú",
-     "kitId": null,
+     "kitId": "ninu_inside",
      "start": 1.51,
      "end": 1.88,
      "p": 0.448
@@ -8372,7 +8372,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.28,
      "end": 2.21,
      "p": 0.974
@@ -8627,7 +8627,7 @@
     },
     {
      "t": "nínú",
-     "kitId": null,
+     "kitId": "ninu_inside",
      "start": 1.65,
      "end": 2.05,
      "p": 0.197
@@ -8766,7 +8766,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 1.05,
      "end": 1.37,
      "p": 0.475
@@ -8854,7 +8854,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 1.19,
      "end": 1.51,
      "p": 0.605
@@ -8935,7 +8935,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 0.75,
      "end": 1.05,
      "p": 0.476
@@ -9199,7 +9199,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.08,
      "end": 1.33,
      "p": 0.041
@@ -9396,7 +9396,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 1.18,
      "end": 1.46,
      "p": 0.542
@@ -9433,7 +9433,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.37,
      "end": 1.02,
      "p": 0.99
@@ -9628,7 +9628,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.17,
      "end": 1.31,
      "p": 0.01
@@ -9679,7 +9679,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.95,
      "end": 1.34,
      "p": 0.998
@@ -10354,7 +10354,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 2.69,
      "end": 3.09,
      "p": 0.996
@@ -10714,7 +10714,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 2.6,
      "end": 2.77,
      "p": 0.981
@@ -13050,7 +13050,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.43,
      "end": 1.65,
      "p": 0.884
@@ -13143,7 +13143,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 3.11,
      "end": 3.53,
      "p": 0.925
@@ -13194,7 +13194,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.05,
      "end": 1.33,
      "p": 0.971
@@ -13266,7 +13266,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.45,
      "end": 1.7,
      "p": 0.973
@@ -13612,7 +13612,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.71,
      "end": 1.97,
      "p": 0.936
@@ -13656,7 +13656,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.24,
      "end": 0.66,
      "p": 0.922
@@ -13714,7 +13714,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.2,
      "end": 1.43,
      "p": 0.942
@@ -13795,7 +13795,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.15,
      "end": 1.52,
      "p": 0.951
@@ -13904,7 +13904,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.6,
      "end": 1.77,
      "p": 0.987
@@ -14150,7 +14150,7 @@
     },
     {
      "t": "ni",
-     "kitId": null,
+     "kitId": "ni_to_be",
      "start": 0.81,
      "end": 1.13,
      "p": 0.912
@@ -14356,7 +14356,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.49,
      "end": 1.06,
      "p": 0.726
@@ -14623,7 +14623,7 @@
     },
     {
      "t": "ni",
-     "kitId": null,
+     "kitId": "ni_to_be",
      "start": 0.53,
      "end": 0.82,
      "p": 0.057
@@ -14667,7 +14667,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 0.96,
      "end": 1.83,
      "p": 0.097
@@ -14732,7 +14732,7 @@
     },
     {
      "t": "lórí",
-     "kitId": null,
+     "kitId": "lori_atop",
      "start": 1.92,
      "end": 2.34,
      "p": 0.0
@@ -14950,7 +14950,7 @@
     },
     {
      "t": "ni",
-     "kitId": null,
+     "kitId": "ni_to_be",
      "start": 0.39,
      "end": 0.59,
      "p": 0.584
@@ -15337,7 +15337,7 @@
    "words": [
     {
      "t": "Kú",
-     "kitId": null,
+     "kitId": "ku_greetings",
      "start": 0.01,
      "end": 0.65,
      "p": 0.729
@@ -15402,7 +15402,7 @@
     },
     {
      "t": "nínú",
-     "kitId": null,
+     "kitId": "ninu_inside",
      "start": 2.29,
      "end": 2.67,
      "p": 0.035
@@ -15497,7 +15497,7 @@
     },
     {
      "t": "sí",
-     "kitId": null,
+     "kitId": "si_toward",
      "start": 1.36,
      "end": 1.82,
      "p": 0.731
@@ -15627,7 +15627,7 @@
     },
     {
      "t": "sínú",
-     "kitId": null,
+     "kitId": "sinu_into",
      "start": 1.26,
      "end": 1.79,
      "p": 0.89
@@ -15662,6 +15662,2430 @@
     }
    ],
    "lowest_letter_p": 0.027
+  },
+  "b61f085b-0a48-4481-8918-1ff2ad970d1f": {
+   "yo": "Oúnjẹ wọ inú ihò eyín mi.",
+   "kind": "sentence",
+   "dur": 3.01,
+   "audio": "audio/ex-b61f085b-0a48-4481-8918-1ff2ad970d1f.mp3",
+   "words": [
+    {
+     "t": "Oúnjẹ",
+     "kitId": "ounje_food",
+     "start": 0.01,
+     "end": 0.59,
+     "p": 0.001
+    },
+    {
+     "t": "wọ",
+     "kitId": null,
+     "start": 0.59,
+     "end": 0.69,
+     "p": 0.893
+    },
+    {
+     "t": "inú",
+     "kitId": null,
+     "start": 0.69,
+     "end": 1.08,
+     "p": 0.0
+    },
+    {
+     "t": "ihò",
+     "kitId": null,
+     "start": 1.08,
+     "end": 1.89,
+     "p": 0.215
+    },
+    {
+     "t": "eyín",
+     "kitId": "eyin_tooth",
+     "start": 1.89,
+     "end": 2.39,
+     "p": 0.0
+    },
+    {
+     "t": "mi.",
+     "kitId": "mi_my",
+     "start": 2.39,
+     "end": 2.99,
+     "p": 0.12
+    }
+   ],
+   "lowest_letter_p": 0.0
+  },
+  "b7eadad9-e480-4117-bde1-c5b8ebeb7e90": {
+   "yo": "Olùkọ́ wà nínú kíláàsì.",
+   "kind": "sentence",
+   "dur": 2.39,
+   "audio": "audio/ex-b7eadad9-e480-4117-bde1-c5b8ebeb7e90.mp3",
+   "words": [
+    {
+     "t": "Olùkọ́",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.65,
+     "p": 0.819
+    },
+    {
+     "t": "wà",
+     "kitId": "wa_drive",
+     "start": 0.65,
+     "end": 0.85,
+     "p": 0.929
+    },
+    {
+     "t": "nínú",
+     "kitId": "ninu_inside",
+     "start": 0.85,
+     "end": 1.3,
+     "p": 0.085
+    },
+    {
+     "t": "kíláàsì.",
+     "kitId": null,
+     "start": 1.3,
+     "end": 2.37,
+     "p": 0.812
+    }
+   ],
+   "lowest_letter_p": 0.085
+  },
+  "ee6f2df5-8ba2-4d45-8063-c99aee8f4baf": {
+   "yo": "Ìwé náà wà lórí tábìlì.",
+   "kind": "sentence",
+   "dur": 2.18,
+   "audio": "audio/ex-ee6f2df5-8ba2-4d45-8063-c99aee8f4baf.mp3",
+   "words": [
+    {
+     "t": "Ìwé",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.33,
+     "p": 0.961
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 0.33,
+     "end": 0.66,
+     "p": 0.093
+    },
+    {
+     "t": "wà",
+     "kitId": "wa_drive",
+     "start": 0.66,
+     "end": 0.87,
+     "p": 0.891
+    },
+    {
+     "t": "lórí",
+     "kitId": "lori_atop",
+     "start": 0.87,
+     "end": 1.24,
+     "p": 0.825
+    },
+    {
+     "t": "tábìlì.",
+     "kitId": "tabili_table",
+     "start": 1.24,
+     "end": 2.16,
+     "p": 0.031
+    }
+   ],
+   "lowest_letter_p": 0.031
+  },
+  "c566c795-7718-4867-924b-a4583e080fc2": {
+   "yo": "Wọ́n gbé àga náà sí inú yàrá.",
+   "kind": "sentence",
+   "dur": 4.38,
+   "audio": "audio/ex-c566c795-7718-4867-924b-a4583e080fc2.mp3",
+   "words": [
+    {
+     "t": "Wọ́n",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.37,
+     "p": 0.869
+    },
+    {
+     "t": "gbé",
+     "kitId": "gbe_put",
+     "start": 0.37,
+     "end": 0.9,
+     "p": 0.807
+    },
+    {
+     "t": "àga",
+     "kitId": "aga_chair",
+     "start": 0.9,
+     "end": 1.3,
+     "p": 0.994
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 1.3,
+     "end": 1.59,
+     "p": 0.97
+    },
+    {
+     "t": "sí",
+     "kitId": "si_toward",
+     "start": 1.59,
+     "end": 2.18,
+     "p": 0.992
+    },
+    {
+     "t": "inú",
+     "kitId": null,
+     "start": 2.18,
+     "end": 2.68,
+     "p": 0.779
+    },
+    {
+     "t": "yàrá.",
+     "kitId": "yara_room",
+     "start": 2.68,
+     "end": 3.58,
+     "p": 0.527
+    }
+   ],
+   "lowest_letter_p": 0.527
+  },
+  "1b3efc73-041c-42c3-bed1-89ee34e9b494": {
+   "yo": "Mo rí òkè ńlá kan ní ọ̀nà wa.",
+   "kind": "sentence",
+   "dur": 4.17,
+   "audio": "audio/ex-1b3efc73-041c-42c3-bed1-89ee34e9b494.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.22,
+     "end": 0.79,
+     "p": 0.892
+    },
+    {
+     "t": "rí",
+     "kitId": "ri_see",
+     "start": 0.79,
+     "end": 1.33,
+     "p": 0.638
+    },
+    {
+     "t": "òkè",
+     "kitId": "oke_mountain",
+     "start": 1.33,
+     "end": 1.72,
+     "p": 0.981
+    },
+    {
+     "t": "ńlá",
+     "kitId": null,
+     "start": 1.72,
+     "end": 2.1,
+     "p": 0.958
+    },
+    {
+     "t": "kan",
+     "kitId": null,
+     "start": 2.1,
+     "end": 2.32,
+     "p": 0.022
+    },
+    {
+     "t": "ní",
+     "kitId": "ni_at",
+     "start": 2.32,
+     "end": 2.93,
+     "p": 0.975
+    },
+    {
+     "t": "ọ̀nà",
+     "kitId": null,
+     "start": 2.93,
+     "end": 3.33,
+     "p": 0.013
+    },
+    {
+     "t": "wa.",
+     "kitId": null,
+     "start": 3.33,
+     "end": 4.14,
+     "p": 0.988
+    }
+   ],
+   "lowest_letter_p": 0.013
+  },
+  "7767624c-1f8d-4963-8f98-49036d148c01": {
+   "yo": "Ọmọ náà gòkè lọ sí yàrá rẹ̀.",
+   "kind": "sentence",
+   "dur": 3.03,
+   "audio": "audio/ex-7767624c-1f8d-4963-8f98-49036d148c01.mp3",
+   "words": [
+    {
+     "t": "Ọmọ",
+     "kitId": "omo_child",
+     "start": 0.28,
+     "end": 0.84,
+     "p": 0.827
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 0.84,
+     "end": 1.19,
+     "p": 0.293
+    },
+    {
+     "t": "gòkè",
+     "kitId": null,
+     "start": 1.19,
+     "end": 1.56,
+     "p": 0.247
+    },
+    {
+     "t": "lọ",
+     "kitId": "lo_go",
+     "start": 1.56,
+     "end": 1.71,
+     "p": 0.986
+    },
+    {
+     "t": "sí",
+     "kitId": "si_toward",
+     "start": 1.71,
+     "end": 2.0,
+     "p": 0.695
+    },
+    {
+     "t": "yàrá",
+     "kitId": "yara_room",
+     "start": 2.0,
+     "end": 2.47,
+     "p": 0.298
+    },
+    {
+     "t": "rẹ̀.",
+     "kitId": null,
+     "start": 2.47,
+     "end": 3.01,
+     "p": 0.753
+    }
+   ],
+   "lowest_letter_p": 0.247
+  },
+  "ed5dea1a-66e9-465c-88b3-1339a0b99c0b": {
+   "yo": "Ọmọ náà gbé ọwọ́ rẹ̀ sókè.",
+   "kind": "sentence",
+   "dur": 3.05,
+   "audio": "audio/ex-ed5dea1a-66e9-465c-88b3-1339a0b99c0b.mp3",
+   "words": [
+    {
+     "t": "Ọmọ",
+     "kitId": "omo_child",
+     "start": 0.01,
+     "end": 0.33,
+     "p": 0.861
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 0.33,
+     "end": 0.74,
+     "p": 0.441
+    },
+    {
+     "t": "gbé",
+     "kitId": "gbe_put",
+     "start": 0.74,
+     "end": 1.43,
+     "p": 0.118
+    },
+    {
+     "t": "ọwọ́",
+     "kitId": "owo_hand",
+     "start": 1.43,
+     "end": 1.91,
+     "p": 0.71
+    },
+    {
+     "t": "rẹ̀",
+     "kitId": null,
+     "start": 1.91,
+     "end": 2.1,
+     "p": 0.932
+    },
+    {
+     "t": "sókè.",
+     "kitId": null,
+     "start": 2.1,
+     "end": 3.03,
+     "p": 0.502
+    }
+   ],
+   "lowest_letter_p": 0.118
+  },
+  "67699348-5b10-4ba1-be96-2d6ed5227207": {
+   "yo": "Ẹyẹ náà fò sókè lọ sí ojú ọ̀run.",
+   "kind": "sentence",
+   "dur": 3.38,
+   "audio": "audio/ex-67699348-5b10-4ba1-be96-2d6ed5227207.mp3",
+   "words": [
+    {
+     "t": "Ẹyẹ",
+     "kitId": "eye_bird",
+     "start": 0.04,
+     "end": 0.61,
+     "p": 0.985
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 0.61,
+     "end": 0.93,
+     "p": 0.535
+    },
+    {
+     "t": "fò",
+     "kitId": "fo_jump",
+     "start": 0.93,
+     "end": 1.16,
+     "p": 0.604
+    },
+    {
+     "t": "sókè",
+     "kitId": null,
+     "start": 1.16,
+     "end": 1.77,
+     "p": 0.986
+    },
+    {
+     "t": "lọ",
+     "kitId": "lo_go",
+     "start": 1.77,
+     "end": 1.99,
+     "p": 0.964
+    },
+    {
+     "t": "sí",
+     "kitId": "si_toward",
+     "start": 1.99,
+     "end": 2.2,
+     "p": 0.977
+    },
+    {
+     "t": "ojú",
+     "kitId": "oju_eye",
+     "start": 2.2,
+     "end": 2.59,
+     "p": 0.912
+    },
+    {
+     "t": "ọ̀run.",
+     "kitId": null,
+     "start": 2.59,
+     "end": 3.36,
+     "p": 0.024
+    }
+   ],
+   "lowest_letter_p": 0.024
+  },
+  "8028d52a-328a-4c7e-b215-4dc68afd5b41": {
+   "yo": "Ó gbé ìwé náà sórí tábìlì.",
+   "kind": "sentence",
+   "dur": 2.73,
+   "audio": "audio/ex-8028d52a-328a-4c7e-b215-4dc68afd5b41.mp3",
+   "words": [
+    {
+     "t": "Ó",
+     "kitId": "o_himherit",
+     "start": 0.01,
+     "end": 0.25,
+     "p": 0.954
+    },
+    {
+     "t": "gbé",
+     "kitId": "gbe_put",
+     "start": 0.25,
+     "end": 0.59,
+     "p": 0.52
+    },
+    {
+     "t": "ìwé",
+     "kitId": null,
+     "start": 0.59,
+     "end": 0.95,
+     "p": 0.989
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 0.95,
+     "end": 1.3,
+     "p": 0.935
+    },
+    {
+     "t": "sórí",
+     "kitId": null,
+     "start": 1.3,
+     "end": 1.66,
+     "p": 0.63
+    },
+    {
+     "t": "tábìlì.",
+     "kitId": "tabili_table",
+     "start": 1.66,
+     "end": 2.71,
+     "p": 0.344
+    }
+   ],
+   "lowest_letter_p": 0.344
+  },
+  "710fcc2a-d495-4826-9956-a6200c5abc16": {
+   "yo": "Ó da omi sínú ife.",
+   "kind": "sentence",
+   "dur": 2.32,
+   "audio": "audio/ex-710fcc2a-d495-4826-9956-a6200c5abc16.mp3",
+   "words": [
+    {
+     "t": "Ó",
+     "kitId": "o_himherit",
+     "start": 0.01,
+     "end": 0.3,
+     "p": 0.127
+    },
+    {
+     "t": "da",
+     "kitId": null,
+     "start": 0.3,
+     "end": 0.58,
+     "p": 0.199
+    },
+    {
+     "t": "omi",
+     "kitId": "omi_water",
+     "start": 0.58,
+     "end": 1.02,
+     "p": 0.05
+    },
+    {
+     "t": "sínú",
+     "kitId": "sinu_into",
+     "start": 1.02,
+     "end": 1.53,
+     "p": 0.055
+    },
+    {
+     "t": "ife.",
+     "kitId": "ife_cup",
+     "start": 1.53,
+     "end": 2.3,
+     "p": 0.885
+    }
+   ],
+   "lowest_letter_p": 0.05
+  },
+  "100e892b-ad6f-4583-bd0b-2f0480747c35": {
+   "yo": "Ajá náà dùbúlẹ̀ lábẹ́ tábìlì.",
+   "kind": "sentence",
+   "dur": 2.79,
+   "audio": "audio/ex-100e892b-ad6f-4583-bd0b-2f0480747c35.mp3",
+   "words": [
+    {
+     "t": "Ajá",
+     "kitId": "aja_dog",
+     "start": 0.01,
+     "end": 0.53,
+     "p": 0.978
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 0.53,
+     "end": 0.85,
+     "p": 0.683
+    },
+    {
+     "t": "dùbúlẹ̀",
+     "kitId": null,
+     "start": 0.85,
+     "end": 1.43,
+     "p": 0.964
+    },
+    {
+     "t": "lábẹ́",
+     "kitId": "labe_under",
+     "start": 1.43,
+     "end": 1.83,
+     "p": 0.987
+    },
+    {
+     "t": "tábìlì.",
+     "kitId": "tabili_table",
+     "start": 1.83,
+     "end": 2.77,
+     "p": 0.516
+    }
+   ],
+   "lowest_letter_p": 0.516
+  },
+  "48164e64-5307-4d8c-9331-bc89f9d2f87b": {
+   "yo": "Bọ́ọ̀lù náà wà lábẹ́ àga.",
+   "kind": "sentence",
+   "dur": 2.59,
+   "audio": "audio/ex-48164e64-5307-4d8c-9331-bc89f9d2f87b.mp3",
+   "words": [
+    {
+     "t": "Bọ́ọ̀lù",
+     "kitId": "boolu_ball",
+     "start": 0.01,
+     "end": 0.58,
+     "p": 0.343
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 0.58,
+     "end": 0.85,
+     "p": 0.076
+    },
+    {
+     "t": "wà",
+     "kitId": "wa_drive",
+     "start": 0.85,
+     "end": 1.02,
+     "p": 0.981
+    },
+    {
+     "t": "lábẹ́",
+     "kitId": "labe_under",
+     "start": 1.02,
+     "end": 1.82,
+     "p": 0.915
+    },
+    {
+     "t": "àga.",
+     "kitId": "aga_chair",
+     "start": 1.82,
+     "end": 2.57,
+     "p": 0.017
+    }
+   ],
+   "lowest_letter_p": 0.017
+  },
+  "28db1796-522b-4f5d-b7f0-af48acc892b5": {
+   "yo": "Ó fi bàtà rẹ̀ sábẹ́ ibùsùn.",
+   "kind": "sentence",
+   "dur": 3.6,
+   "audio": "audio/ex-28db1796-522b-4f5d-b7f0-af48acc892b5.mp3",
+   "words": [
+    {
+     "t": "Ó",
+     "kitId": "o_himherit",
+     "start": 0.01,
+     "end": 0.33,
+     "p": 0.886
+    },
+    {
+     "t": "fi",
+     "kitId": "fi_to_use_something_to_do_something_else",
+     "start": 0.33,
+     "end": 0.91,
+     "p": 0.955
+    },
+    {
+     "t": "bàtà",
+     "kitId": "bata_shoe",
+     "start": 0.91,
+     "end": 1.39,
+     "p": 0.96
+    },
+    {
+     "t": "rẹ̀",
+     "kitId": null,
+     "start": 1.39,
+     "end": 1.53,
+     "p": 0.851
+    },
+    {
+     "t": "sábẹ́",
+     "kitId": "sabe_beneath",
+     "start": 1.53,
+     "end": 2.52,
+     "p": 0.909
+    },
+    {
+     "t": "ibùsùn.",
+     "kitId": "ibusun_bed",
+     "start": 2.52,
+     "end": 3.58,
+     "p": 0.029
+    }
+   ],
+   "lowest_letter_p": 0.029
+  },
+  "c909cec1-84d3-4998-9e51-6f47f6b45739": {
+   "yo": "Àwọn ọmọ náà ń ṣeré nísàlẹ̀ àtẹ̀gùn.",
+   "kind": "sentence",
+   "dur": 4.44,
+   "audio": "audio/ex-c909cec1-84d3-4998-9e51-6f47f6b45739.mp3",
+   "words": [
+    {
+     "t": "Àwọn",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.74,
+     "p": 0.831
+    },
+    {
+     "t": "ọmọ",
+     "kitId": "omo_child",
+     "start": 0.74,
+     "end": 1.13,
+     "p": 0.939
+    },
+    {
+     "t": "náà",
+     "kitId": null,
+     "start": 1.13,
+     "end": 1.35,
+     "p": 0.905
+    },
+    {
+     "t": "ń",
+     "kitId": "n_is",
+     "start": 1.35,
+     "end": 1.46,
+     "p": 0.238
+    },
+    {
+     "t": "ṣeré",
+     "kitId": "sere_play",
+     "start": 1.46,
+     "end": 2.25,
+     "p": 0.036
+    },
+    {
+     "t": "nísàlẹ̀",
+     "kitId": null,
+     "start": 2.25,
+     "end": 3.29,
+     "p": 0.703
+    },
+    {
+     "t": "àtẹ̀gùn.",
+     "kitId": null,
+     "start": 3.29,
+     "end": 4.42,
+     "p": 0.549
+    }
+   ],
+   "lowest_letter_p": 0.036
+  },
+  "d7567a22-5558-4ffd-9e0d-2fdee97a2f55": {
+   "yo": "Omi ń sàn lọ sísàlẹ̀.",
+   "kind": "sentence",
+   "dur": 2.1,
+   "audio": "audio/ex-d7567a22-5558-4ffd-9e0d-2fdee97a2f55.mp3",
+   "words": [
+    {
+     "t": "Omi",
+     "kitId": "omi_water",
+     "start": 0.01,
+     "end": 0.5,
+     "p": 0.728
+    },
+    {
+     "t": "ń",
+     "kitId": "n_is",
+     "start": 0.5,
+     "end": 0.61,
+     "p": 0.013
+    },
+    {
+     "t": "sàn",
+     "kitId": null,
+     "start": 0.61,
+     "end": 0.98,
+     "p": 0.515
+    },
+    {
+     "t": "lọ",
+     "kitId": "lo_go",
+     "start": 0.98,
+     "end": 1.15,
+     "p": 0.887
+    },
+    {
+     "t": "sísàlẹ̀.",
+     "kitId": null,
+     "start": 1.15,
+     "end": 2.08,
+     "p": 0.934
+    }
+   ],
+   "lowest_letter_p": 0.013
+  },
+  "06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83": {
+   "yo": "Àwọn ọmọ ń ṣeré níta.",
+   "kind": "sentence",
+   "dur": 2.38,
+   "audio": "audio/ex-06bdee79-1d80-49b4-b7a4-9d4b5d5a6e83.mp3",
+   "words": [
+    {
+     "t": "Àwọn",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.39,
+     "p": 0.035
+    },
+    {
+     "t": "ọmọ",
+     "kitId": "omo_child",
+     "start": 0.39,
+     "end": 0.75,
+     "p": 0.261
+    },
+    {
+     "t": "ń",
+     "kitId": "n_is",
+     "start": 0.75,
+     "end": 0.83,
+     "p": 0.779
+    },
+    {
+     "t": "ṣeré",
+     "kitId": "sere_play",
+     "start": 0.83,
+     "end": 1.31,
+     "p": 0.67
+    },
+    {
+     "t": "níta.",
+     "kitId": "nita_outside",
+     "start": 1.31,
+     "end": 2.24,
+     "p": 0.139
+    }
+   ],
+   "lowest_letter_p": 0.035
+  },
+  "062106bc-2700-4a63-964a-e8870d9f1a12": {
+   "yo": "Ẹ jẹ́ ká pàdé níta ilé ẹ̀kọ́.",
+   "kind": "sentence",
+   "dur": 3.97,
+   "audio": "audio/ex-062106bc-2700-4a63-964a-e8870d9f1a12.mp3",
+   "words": [
+    {
+     "t": "Ẹ",
+     "kitId": "e_you",
+     "start": 0.01,
+     "end": 0.32,
+     "p": 0.992
+    },
+    {
+     "t": "jẹ́",
+     "kitId": "je_to_be",
+     "start": 0.32,
+     "end": 0.52,
+     "p": 0.982
+    },
+    {
+     "t": "ká",
+     "kitId": null,
+     "start": 0.52,
+     "end": 0.81,
+     "p": 0.979
+    },
+    {
+     "t": "pàdé",
+     "kitId": null,
+     "start": 0.81,
+     "end": 1.21,
+     "p": 0.108
+    },
+    {
+     "t": "níta",
+     "kitId": "nita_outside",
+     "start": 1.21,
+     "end": 1.88,
+     "p": 0.936
+    },
+    {
+     "t": "ilé",
+     "kitId": "ile_home",
+     "start": 1.88,
+     "end": 2.25,
+     "p": 0.015
+    },
+    {
+     "t": "ẹ̀kọ́.",
+     "kitId": null,
+     "start": 2.25,
+     "end": 3.14,
+     "p": 0.956
+    }
+   ],
+   "lowest_letter_p": 0.015
+  },
+  "2a73cd08-ac56-40e5-8d29-1beace8662d6": {
+   "yo": "Má ṣe fi bàtà rẹ síta.",
+   "kind": "sentence",
+   "dur": 2.45,
+   "audio": "audio/ex-2a73cd08-ac56-40e5-8d29-1beace8662d6.mp3",
+   "words": [
+    {
+     "t": "Má",
+     "kitId": "ma_not",
+     "start": 0.01,
+     "end": 0.49,
+     "p": 0.98
+    },
+    {
+     "t": "ṣe",
+     "kitId": "se_to_do",
+     "start": 0.49,
+     "end": 0.75,
+     "p": 0.318
+    },
+    {
+     "t": "fi",
+     "kitId": "fi_to_use_something_to_do_something_else",
+     "start": 0.75,
+     "end": 1.15,
+     "p": 0.977
+    },
+    {
+     "t": "bàtà",
+     "kitId": "bata_shoe",
+     "start": 1.15,
+     "end": 1.47,
+     "p": 0.961
+    },
+    {
+     "t": "rẹ",
+     "kitId": null,
+     "start": 1.47,
+     "end": 1.79,
+     "p": 0.232
+    },
+    {
+     "t": "síta.",
+     "kitId": null,
+     "start": 1.79,
+     "end": 2.43,
+     "p": 0.899
+    }
+   ],
+   "lowest_letter_p": 0.232
+  },
+  "c6a3c779-28e3-442a-91da-9127bfefcecc": {
+   "yo": "Mo ti lọ sí ibẹ̀ tẹ́lẹ̀.",
+   "kind": "sentence",
+   "dur": 2.53,
+   "audio": "audio/ex-c6a3c779-28e3-442a-91da-9127bfefcecc.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.01,
+     "end": 0.42,
+     "p": 0.51
+    },
+    {
+     "t": "ti",
+     "kitId": null,
+     "start": 0.42,
+     "end": 0.67,
+     "p": 0.795
+    },
+    {
+     "t": "lọ",
+     "kitId": "lo_go",
+     "start": 0.67,
+     "end": 0.84,
+     "p": 0.989
+    },
+    {
+     "t": "sí",
+     "kitId": "si_toward",
+     "start": 0.84,
+     "end": 1.27,
+     "p": 0.838
+    },
+    {
+     "t": "ibẹ̀",
+     "kitId": "ibe_there",
+     "start": 1.27,
+     "end": 1.75,
+     "p": 0.971
+    },
+    {
+     "t": "tẹ́lẹ̀.",
+     "kitId": null,
+     "start": 1.75,
+     "end": 2.51,
+     "p": 0.912
+    }
+   ],
+   "lowest_letter_p": 0.51
+  },
+  "966f91b7-3acc-4c74-ac24-fec37dd9c482": {
+   "yo": "Wọ́n ń kọ́ ẹ̀kọ́ níbẹ̀.",
+   "kind": "sentence",
+   "dur": 2.53,
+   "audio": "audio/ex-966f91b7-3acc-4c74-ac24-fec37dd9c482.mp3",
+   "words": [
+    {
+     "t": "Wọ́n",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.41,
+     "p": 0.047
+    },
+    {
+     "t": "ń",
+     "kitId": "n_is",
+     "start": 0.41,
+     "end": 0.58,
+     "p": 0.864
+    },
+    {
+     "t": "kọ́",
+     "kitId": null,
+     "start": 0.58,
+     "end": 1.18,
+     "p": 0.458
+    },
+    {
+     "t": "ẹ̀kọ́",
+     "kitId": null,
+     "start": 1.18,
+     "end": 1.7,
+     "p": 0.331
+    },
+    {
+     "t": "níbẹ̀.",
+     "kitId": "nibe_there",
+     "start": 1.7,
+     "end": 2.51,
+     "p": 0.832
+    }
+   ],
+   "lowest_letter_p": 0.047
+  },
+  "99a3f8d0-b342-4a87-9649-5cb47dc85453": {
+   "yo": "Mo fẹ́ lọ síbẹ̀ lọ́la.",
+   "kind": "sentence",
+   "dur": 2.27,
+   "audio": "audio/ex-99a3f8d0-b342-4a87-9649-5cb47dc85453.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.01,
+     "end": 0.43,
+     "p": 0.421
+    },
+    {
+     "t": "fẹ́",
+     "kitId": null,
+     "start": 0.43,
+     "end": 0.67,
+     "p": 0.985
+    },
+    {
+     "t": "lọ",
+     "kitId": "lo_go",
+     "start": 0.67,
+     "end": 0.89,
+     "p": 0.871
+    },
+    {
+     "t": "síbẹ̀",
+     "kitId": null,
+     "start": 0.89,
+     "end": 1.42,
+     "p": 0.898
+    },
+    {
+     "t": "lọ́la.",
+     "kitId": null,
+     "start": 1.42,
+     "end": 2.25,
+     "p": 0.942
+    }
+   ],
+   "lowest_letter_p": 0.421
+  },
+  "6c75c7e2-f8e1-43f3-82dd-aa92a07d67d7": {
+   "yo": "Mo wà níbí.",
+   "kind": "sentence",
+   "dur": 1.45,
+   "audio": "audio/ex-6c75c7e2-f8e1-43f3-82dd-aa92a07d67d7.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.01,
+     "end": 0.44,
+     "p": 0.356
+    },
+    {
+     "t": "wà",
+     "kitId": "wa_drive",
+     "start": 0.44,
+     "end": 0.68,
+     "p": 0.98
+    },
+    {
+     "t": "níbí.",
+     "kitId": null,
+     "start": 0.68,
+     "end": 1.43,
+     "p": 0.679
+    }
+   ],
+   "lowest_letter_p": 0.356
+  },
+  "1fa85f54-2e8e-4c75-ac59-366e0bb9e909": {
+   "yo": "Wá síbí.",
+   "kind": "sentence",
+   "dur": 1.77,
+   "audio": "audio/ex-1fa85f54-2e8e-4c75-ac59-366e0bb9e909.mp3",
+   "words": [
+    {
+     "t": "Wá",
+     "kitId": "wa_come",
+     "start": 0.2,
+     "end": 0.79,
+     "p": 0.489
+    },
+    {
+     "t": "síbí.",
+     "kitId": null,
+     "start": 0.79,
+     "end": 1.66,
+     "p": 0.908
+    }
+   ],
+   "lowest_letter_p": 0.489
+  },
+  "cd8ecac7-88fc-43a3-a004-6e0e1a9e1cdb": {
+   "yo": "Mo rí i níbẹ̀yẹn.",
+   "kind": "sentence",
+   "dur": 2.38,
+   "audio": "audio/ex-cd8ecac7-88fc-43a3-a004-6e0e1a9e1cdb.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.36,
+     "end": 0.91,
+     "p": 0.854
+    },
+    {
+     "t": "rí",
+     "kitId": "ri_see",
+     "start": 0.91,
+     "end": 1.12,
+     "p": 0.939
+    },
+    {
+     "t": "i",
+     "kitId": null,
+     "start": 1.12,
+     "end": 1.32,
+     "p": 0.333
+    },
+    {
+     "t": "níbẹ̀yẹn.",
+     "kitId": "nibeyen_right_there",
+     "start": 1.32,
+     "end": 2.36,
+     "p": 0.015
+    }
+   ],
+   "lowest_letter_p": 0.015
+  },
+  "3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c": {
+   "yo": "Mo fẹ́ lọ síbẹ̀yẹn.",
+   "kind": "sentence",
+   "dur": 2.15,
+   "audio": "audio/ex-3b0f9de2-69ee-48ba-9604-6cd9f2ff1d5c.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.24,
+     "end": 0.76,
+     "p": 0.282
+    },
+    {
+     "t": "fẹ́",
+     "kitId": null,
+     "start": 0.76,
+     "end": 1.03,
+     "p": 0.977
+    },
+    {
+     "t": "lọ",
+     "kitId": "lo_go",
+     "start": 1.03,
+     "end": 1.19,
+     "p": 0.967
+    },
+    {
+     "t": "síbẹ̀yẹn.",
+     "kitId": "sibeyen_to_right_there",
+     "start": 1.19,
+     "end": 2.13,
+     "p": 0.009
+    }
+   ],
+   "lowest_letter_p": 0.009
+  },
+  "04063ede-0956-4301-b221-c49b4cabc225": {
+   "yo": "Ẹ káàárọ̀, bàbá.",
+   "kind": "sentence",
+   "dur": 4.2,
+   "audio": "audio/ex-04063ede-0956-4301-b221-c49b4cabc225.mp3",
+   "words": [
+    {
+     "t": "Ẹ",
+     "kitId": "e_you",
+     "start": 0.18,
+     "end": 0.67,
+     "p": 0.56
+    },
+    {
+     "t": "káàárọ̀,",
+     "kitId": null,
+     "start": 0.67,
+     "end": 1.69,
+     "p": 0.704
+    },
+    {
+     "t": "bàbá.",
+     "kitId": "baba_father",
+     "start": 1.69,
+     "end": 2.8,
+     "p": 0.832
+    }
+   ],
+   "lowest_letter_p": 0.56
+  },
+  "cb58e3eb-ded8-4728-862c-77713b848cba": {
+   "yo": "Mọ̀nàmọ́ná sán ní ojú ọ̀run.",
+   "kind": "sentence",
+   "dur": 2.84,
+   "audio": "audio/ex-cb58e3eb-ded8-4728-862c-77713b848cba.mp3",
+   "words": [
+    {
+     "t": "Mọ̀nàmọ́ná",
+     "kitId": null,
+     "start": 0.02,
+     "end": 0.83,
+     "p": 0.02
+    },
+    {
+     "t": "sán",
+     "kitId": null,
+     "start": 0.83,
+     "end": 1.23,
+     "p": 0.042
+    },
+    {
+     "t": "ní",
+     "kitId": "ni_at",
+     "start": 1.23,
+     "end": 1.69,
+     "p": 0.709
+    },
+    {
+     "t": "ojú",
+     "kitId": "oju_eye",
+     "start": 1.69,
+     "end": 2.05,
+     "p": 0.974
+    },
+    {
+     "t": "ọ̀run.",
+     "kitId": null,
+     "start": 2.05,
+     "end": 2.58,
+     "p": 0.869
+    }
+   ],
+   "lowest_letter_p": 0.02
+  },
+  "b2cc02bb-496f-4c62-a68b-1e1cb3382a7d": {
+   "yo": "Oòrùn máa ń gbóná ní ọ̀sán.",
+   "kind": "sentence",
+   "dur": 2.0,
+   "audio": "audio/ex-b2cc02bb-496f-4c62-a68b-1e1cb3382a7d.mp3",
+   "words": [
+    {
+     "t": "Oòrùn",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.54,
+     "p": 0.002
+    },
+    {
+     "t": "máa",
+     "kitId": null,
+     "start": 0.54,
+     "end": 0.67,
+     "p": 0.817
+    },
+    {
+     "t": "ń",
+     "kitId": "n_is",
+     "start": 0.67,
+     "end": 0.73,
+     "p": 0.059
+    },
+    {
+     "t": "gbóná",
+     "kitId": "gbona_hot",
+     "start": 0.73,
+     "end": 1.21,
+     "p": 0.064
+    },
+    {
+     "t": "ní",
+     "kitId": "ni_at",
+     "start": 1.21,
+     "end": 1.34,
+     "p": 0.723
+    },
+    {
+     "t": "ọ̀sán.",
+     "kitId": null,
+     "start": 1.34,
+     "end": 1.98,
+     "p": 0.012
+    }
+   ],
+   "lowest_letter_p": 0.002
+  },
+  "898088a5-1574-4057-afe1-ffe61f4993b2": {
+   "yo": "Mo ti jẹ oúnjẹ àárọ̀ mi.",
+   "kind": "sentence",
+   "dur": 2.07,
+   "audio": "audio/ex-898088a5-1574-4057-afe1-ffe61f4993b2.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.01,
+     "end": 0.3,
+     "p": 0.032
+    },
+    {
+     "t": "ti",
+     "kitId": null,
+     "start": 0.3,
+     "end": 0.52,
+     "p": 0.92
+    },
+    {
+     "t": "jẹ",
+     "kitId": null,
+     "start": 0.52,
+     "end": 0.77,
+     "p": 0.565
+    },
+    {
+     "t": "oúnjẹ",
+     "kitId": "ounje_food",
+     "start": 0.77,
+     "end": 1.26,
+     "p": 0.014
+    },
+    {
+     "t": "àárọ̀",
+     "kitId": null,
+     "start": 1.26,
+     "end": 1.63,
+     "p": 0.015
+    },
+    {
+     "t": "mi.",
+     "kitId": "mi_my",
+     "start": 1.63,
+     "end": 2.05,
+     "p": 0.208
+    }
+   ],
+   "lowest_letter_p": 0.014
+  },
+  "63c7eb11-37e5-4fe6-9bfb-9c9dded7c999": {
+   "yo": "Màmá ti pèsè oúnjẹ alẹ́.",
+   "kind": "sentence",
+   "dur": 2.56,
+   "audio": "audio/ex-63c7eb11-37e5-4fe6-9bfb-9c9dded7c999.mp3",
+   "words": [
+    {
+     "t": "Màmá",
+     "kitId": "mama_mother",
+     "start": 0.01,
+     "end": 0.59,
+     "p": 0.819
+    },
+    {
+     "t": "ti",
+     "kitId": null,
+     "start": 0.59,
+     "end": 0.83,
+     "p": 0.281
+    },
+    {
+     "t": "pèsè",
+     "kitId": null,
+     "start": 0.83,
+     "end": 1.44,
+     "p": 0.553
+    },
+    {
+     "t": "oúnjẹ",
+     "kitId": "ounje_food",
+     "start": 1.44,
+     "end": 1.91,
+     "p": 0.005
+    },
+    {
+     "t": "alẹ́.",
+     "kitId": null,
+     "start": 1.91,
+     "end": 2.54,
+     "p": 0.868
+    }
+   ],
+   "lowest_letter_p": 0.005
+  },
+  "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec": {
+   "yo": "Mo máa ń jẹ oúnjẹ ọ̀sán ní agogo méjìlá.",
+   "kind": "sentence",
+   "dur": 4.66,
+   "audio": "audio/ex-b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.01,
+     "end": 0.29,
+     "p": 0.42
+    },
+    {
+     "t": "máa",
+     "kitId": null,
+     "start": 0.29,
+     "end": 0.55,
+     "p": 0.752
+    },
+    {
+     "t": "ń",
+     "kitId": "n_is",
+     "start": 0.55,
+     "end": 0.57,
+     "p": 0.68
+    },
+    {
+     "t": "jẹ",
+     "kitId": null,
+     "start": 0.57,
+     "end": 0.85,
+     "p": 0.641
+    },
+    {
+     "t": "oúnjẹ",
+     "kitId": "ounje_food",
+     "start": 0.85,
+     "end": 1.33,
+     "p": 0.03
+    },
+    {
+     "t": "ọ̀sán",
+     "kitId": null,
+     "start": 1.33,
+     "end": 1.75,
+     "p": 0.095
+    },
+    {
+     "t": "ní",
+     "kitId": "ni_at",
+     "start": 1.75,
+     "end": 2.48,
+     "p": 0.947
+    },
+    {
+     "t": "agogo",
+     "kitId": "agogo_bell",
+     "start": 2.48,
+     "end": 3.3,
+     "p": 0.0
+    },
+    {
+     "t": "méjìlá.",
+     "kitId": null,
+     "start": 3.3,
+     "end": 4.64,
+     "p": 0.256
+    }
+   ],
+   "lowest_letter_p": 0.0
+  },
+  "41760cd7-fa18-487b-801c-0fa4ffa4d723": {
+   "yo": "Ó fẹ́ di dókítà.",
+   "kind": "sentence",
+   "dur": 2.45,
+   "audio": "audio/ex-41760cd7-fa18-487b-801c-0fa4ffa4d723.mp3",
+   "words": [
+    {
+     "t": "Ó",
+     "kitId": "o_himherit",
+     "start": 0.01,
+     "end": 0.31,
+     "p": 0.549
+    },
+    {
+     "t": "fẹ́",
+     "kitId": null,
+     "start": 0.31,
+     "end": 0.69,
+     "p": 0.003
+    },
+    {
+     "t": "di",
+     "kitId": null,
+     "start": 0.69,
+     "end": 1.22,
+     "p": 0.954
+    },
+    {
+     "t": "dókítà.",
+     "kitId": null,
+     "start": 1.22,
+     "end": 2.43,
+     "p": 0.043
+    }
+   ],
+   "lowest_letter_p": 0.003
+  },
+  "734fb10b-6eb7-4548-bb26-a8d8d58dbd96": {
+   "yo": "Oòrùn ti bọ̀.",
+   "kind": "sentence",
+   "dur": 1.39,
+   "audio": "audio/ex-734fb10b-6eb7-4548-bb26-a8d8d58dbd96.mp3",
+   "words": [
+    {
+     "t": "Oòrùn",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.68,
+     "p": 0.021
+    },
+    {
+     "t": "ti",
+     "kitId": null,
+     "start": 0.68,
+     "end": 0.93,
+     "p": 0.583
+    },
+    {
+     "t": "bọ̀.",
+     "kitId": "bo_return",
+     "start": 0.93,
+     "end": 1.37,
+     "p": 0.876
+    }
+   ],
+   "lowest_letter_p": 0.021
+  },
+  "6fa48926-e2a9-45b9-9fb6-cd65106e0567": {
+   "yo": "Ṣé o ti jẹun? Bẹ́ẹ̀ni, mo ti jẹun.",
+   "kind": "sentence",
+   "dur": 3.87,
+   "audio": "audio/ex-6fa48926-e2a9-45b9-9fb6-cd65106e0567.mp3",
+   "words": [
+    {
+     "t": "Ṣé",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.03,
+     "p": 0.008
+    },
+    {
+     "t": "o",
+     "kitId": "o_you",
+     "start": 0.03,
+     "end": 0.2,
+     "p": 0.756
+    },
+    {
+     "t": "ti",
+     "kitId": null,
+     "start": 0.2,
+     "end": 0.36,
+     "p": 0.895
+    },
+    {
+     "t": "jẹun?",
+     "kitId": "jeun_eat",
+     "start": 0.36,
+     "end": 1.28,
+     "p": 0.013
+    },
+    {
+     "t": "Bẹ́ẹ̀ni,",
+     "kitId": "beeni_yes",
+     "start": 1.28,
+     "end": 2.54,
+     "p": 0.15
+    },
+    {
+     "t": "mo",
+     "kitId": "mo_i",
+     "start": 2.54,
+     "end": 2.92,
+     "p": 0.717
+    },
+    {
+     "t": "ti",
+     "kitId": null,
+     "start": 2.92,
+     "end": 3.15,
+     "p": 0.946
+    },
+    {
+     "t": "jẹun.",
+     "kitId": "jeun_eat",
+     "start": 3.15,
+     "end": 3.85,
+     "p": 0.019
+    }
+   ],
+   "lowest_letter_p": 0.008
+  },
+  "94e4037d-6f6b-42bd-a436-feb46cec5ffc": {
+   "yo": "Àbọ̀ rẹ láti ìrìnàjò dùn mọ́ wa.",
+   "kind": "sentence",
+   "dur": 2.87,
+   "audio": "audio/ex-94e4037d-6f6b-42bd-a436-feb46cec5ffc.mp3",
+   "words": [
+    {
+     "t": "Àbọ̀",
+     "kitId": "abo_arrival",
+     "start": 0.01,
+     "end": 0.29,
+     "p": 0.031
+    },
+    {
+     "t": "rẹ",
+     "kitId": null,
+     "start": 0.29,
+     "end": 0.42,
+     "p": 0.428
+    },
+    {
+     "t": "láti",
+     "kitId": null,
+     "start": 0.42,
+     "end": 1.25,
+     "p": 0.849
+    },
+    {
+     "t": "ìrìnàjò",
+     "kitId": null,
+     "start": 1.25,
+     "end": 1.89,
+     "p": 0.116
+    },
+    {
+     "t": "dùn",
+     "kitId": null,
+     "start": 1.89,
+     "end": 2.21,
+     "p": 0.105
+    },
+    {
+     "t": "mọ́",
+     "kitId": null,
+     "start": 2.21,
+     "end": 2.41,
+     "p": 0.044
+    },
+    {
+     "t": "wa.",
+     "kitId": null,
+     "start": 2.41,
+     "end": 2.85,
+     "p": 0.952
+    }
+   ],
+   "lowest_letter_p": 0.031
+  },
+  "2f890221-7265-4fd5-84ee-ade6d23a7271": {
+   "yo": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
+   "kind": "sentence",
+   "dur": 3.36,
+   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
+   "words": [
+    {
+     "t": "Ẹ",
+     "kitId": "e_you",
+     "start": 0.01,
+     "end": 0.32,
+     "p": 0.96
+    },
+    {
+     "t": "káàbọ̀",
+     "kitId": null,
+     "start": 0.32,
+     "end": 1.01,
+     "p": 0.816
+    },
+    {
+     "t": "sí",
+     "kitId": "si_toward",
+     "start": 1.01,
+     "end": 1.77,
+     "p": 0.588
+    },
+    {
+     "t": "ilé-ẹ̀kọ́",
+     "kitId": null,
+     "start": 1.77,
+     "end": 2.56,
+     "p": 0.177
+    },
+    {
+     "t": "wa.",
+     "kitId": null,
+     "start": 2.56,
+     "end": 3.24,
+     "p": 0.987
+    }
+   ],
+   "lowest_letter_p": 0.177
+  },
+  "ab91a955-c12a-4d20-a023-8862f45018a7": {
+   "yo": "Kúulé, ẹ ṣé fún bí ẹ ṣe dúró dè mí.",
+   "kind": "sentence",
+   "dur": 3.85,
+   "audio": "audio/ex-ab91a955-c12a-4d20-a023-8862f45018a7.mp3",
+   "words": [
+    {
+     "t": "Kúulé,",
+     "kitId": null,
+     "start": 0.18,
+     "end": 1.48,
+     "p": 0.735
+    },
+    {
+     "t": "ẹ",
+     "kitId": "e_you",
+     "start": 1.48,
+     "end": 1.73,
+     "p": 0.99
+    },
+    {
+     "t": "ṣé",
+     "kitId": null,
+     "start": 1.73,
+     "end": 2.09,
+     "p": 0.99
+    },
+    {
+     "t": "fún",
+     "kitId": "fun_give",
+     "start": 2.09,
+     "end": 2.43,
+     "p": 0.88
+    },
+    {
+     "t": "bí",
+     "kitId": null,
+     "start": 2.43,
+     "end": 2.49,
+     "p": 0.986
+    },
+    {
+     "t": "ẹ",
+     "kitId": "e_you",
+     "start": 2.49,
+     "end": 2.69,
+     "p": 0.822
+    },
+    {
+     "t": "ṣe",
+     "kitId": "se_to_do",
+     "start": 2.69,
+     "end": 2.9,
+     "p": 0.848
+    },
+    {
+     "t": "dúró",
+     "kitId": null,
+     "start": 2.9,
+     "end": 3.27,
+     "p": 0.986
+    },
+    {
+     "t": "dè",
+     "kitId": null,
+     "start": 3.27,
+     "end": 3.45,
+     "p": 0.907
+    },
+    {
+     "t": "mí.",
+     "kitId": null,
+     "start": 3.45,
+     "end": 3.65,
+     "p": 0.575
+    }
+   ],
+   "lowest_letter_p": 0.575
+  },
+  "b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca": {
+   "yo": "Ó dàbọ̀, màmá, màá rí yín lọ́la.",
+   "kind": "sentence",
+   "dur": 3.27,
+   "audio": "audio/ex-b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca.mp3",
+   "words": [
+    {
+     "t": "Ó",
+     "kitId": "o_himherit",
+     "start": 0.01,
+     "end": 0.39,
+     "p": 0.888
+    },
+    {
+     "t": "dàbọ̀,",
+     "kitId": "dabo_until_return",
+     "start": 0.39,
+     "end": 0.79,
+     "p": 0.929
+    },
+    {
+     "t": "màmá,",
+     "kitId": "mama_mother",
+     "start": 0.79,
+     "end": 1.55,
+     "p": 0.991
+    },
+    {
+     "t": "màá",
+     "kitId": null,
+     "start": 1.55,
+     "end": 1.93,
+     "p": 0.911
+    },
+    {
+     "t": "rí",
+     "kitId": "ri_see",
+     "start": 1.93,
+     "end": 2.16,
+     "p": 0.959
+    },
+    {
+     "t": "yín",
+     "kitId": null,
+     "start": 2.16,
+     "end": 2.41,
+     "p": 0.002
+    },
+    {
+     "t": "lọ́la.",
+     "kitId": null,
+     "start": 2.41,
+     "end": 3.25,
+     "p": 0.845
+    }
+   ],
+   "lowest_letter_p": 0.002
+  },
+  "879fc3b6-e7ab-4506-9020-1304c050f2b3": {
+   "yo": "Mo fẹ́ lọ sí ọjà.",
+   "kind": "sentence",
+   "dur": 2.72,
+   "audio": "audio/ex-879fc3b6-e7ab-4506-9020-1304c050f2b3.mp3",
+   "words": [
+    {
+     "t": "Mo",
+     "kitId": "mo_i",
+     "start": 0.46,
+     "end": 0.8,
+     "p": 0.098
+    },
+    {
+     "t": "fẹ́",
+     "kitId": null,
+     "start": 0.8,
+     "end": 1.11,
+     "p": 0.994
+    },
+    {
+     "t": "lọ",
+     "kitId": "lo_go",
+     "start": 1.11,
+     "end": 1.26,
+     "p": 0.963
+    },
+    {
+     "t": "sí",
+     "kitId": "si_toward",
+     "start": 1.26,
+     "end": 1.82,
+     "p": 0.972
+    },
+    {
+     "t": "ọjà.",
+     "kitId": "oja_market",
+     "start": 1.82,
+     "end": 2.24,
+     "p": 0.959
+    }
+   ],
+   "lowest_letter_p": 0.098
+  },
+  "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0": {
+   "yo": "Ó ṣeun fún mi.",
+   "kind": "sentence",
+   "dur": 2.14,
+   "audio": "audio/ex-03cba6f1-9a88-4958-b7cf-27b6fdb36fa0.mp3",
+   "words": [
+    {
+     "t": "Ó",
+     "kitId": "o_himherit",
+     "start": 0.3,
+     "end": 0.83,
+     "p": 0.951
+    },
+    {
+     "t": "ṣeun",
+     "kitId": "seun_do_well",
+     "start": 0.83,
+     "end": 1.29,
+     "p": 0.144
+    },
+    {
+     "t": "fún",
+     "kitId": "fun_give",
+     "start": 1.29,
+     "end": 1.53,
+     "p": 0.75
+    },
+    {
+     "t": "mi.",
+     "kitId": "mi_my",
+     "start": 1.53,
+     "end": 2.12,
+     "p": 0.025
+    }
+   ],
+   "lowest_letter_p": 0.025
+  },
+  "554f914f-9cfe-4619-947f-b152ec218868": {
+   "yo": "Ẹ ṣé fún ìrànlọ́wọ́ yín.",
+   "kind": "sentence",
+   "dur": 3.05,
+   "audio": "audio/ex-554f914f-9cfe-4619-947f-b152ec218868.mp3",
+   "words": [
+    {
+     "t": "Ẹ",
+     "kitId": "e_you",
+     "start": 0.01,
+     "end": 0.44,
+     "p": 0.585
+    },
+    {
+     "t": "ṣé",
+     "kitId": null,
+     "start": 0.44,
+     "end": 0.81,
+     "p": 0.968
+    },
+    {
+     "t": "fún",
+     "kitId": "fun_give",
+     "start": 0.81,
+     "end": 1.44,
+     "p": 0.928
+    },
+    {
+     "t": "ìrànlọ́wọ́",
+     "kitId": null,
+     "start": 1.44,
+     "end": 2.37,
+     "p": 0.724
+    },
+    {
+     "t": "yín.",
+     "kitId": null,
+     "start": 2.37,
+     "end": 3.03,
+     "p": 0.001
+    }
+   ],
+   "lowest_letter_p": 0.001
+  },
+  "73b87b1d-63e0-45a6-aaed-4cd208d4160b": {
+   "yo": "Ó dàbọ̀, ẹ kí gbogbo àwọn ará ilé fún mi.",
+   "kind": "sentence",
+   "dur": 4.39,
+   "audio": "audio/ex-73b87b1d-63e0-45a6-aaed-4cd208d4160b.mp3",
+   "words": [
+    {
+     "t": "Ó",
+     "kitId": "o_himherit",
+     "start": 0.52,
+     "end": 0.73,
+     "p": 0.941
+    },
+    {
+     "t": "dàbọ̀,",
+     "kitId": "dabo_until_return",
+     "start": 0.73,
+     "end": 1.51,
+     "p": 0.787
+    },
+    {
+     "t": "ẹ",
+     "kitId": "e_you",
+     "start": 1.51,
+     "end": 1.75,
+     "p": 0.551
+    },
+    {
+     "t": "kí",
+     "kitId": null,
+     "start": 1.75,
+     "end": 2.09,
+     "p": 0.605
+    },
+    {
+     "t": "gbogbo",
+     "kitId": null,
+     "start": 2.09,
+     "end": 2.43,
+     "p": 0.042
+    },
+    {
+     "t": "àwọn",
+     "kitId": null,
+     "start": 2.43,
+     "end": 2.55,
+     "p": 0.0
+    },
+    {
+     "t": "ará",
+     "kitId": null,
+     "start": 2.55,
+     "end": 2.85,
+     "p": 0.939
+    },
+    {
+     "t": "ilé",
+     "kitId": "ile_home",
+     "start": 2.85,
+     "end": 3.07,
+     "p": 0.001
+    },
+    {
+     "t": "fún",
+     "kitId": "fun_give",
+     "start": 3.07,
+     "end": 3.25,
+     "p": 0.061
+    },
+    {
+     "t": "mi.",
+     "kitId": "mi_my",
+     "start": 3.25,
+     "end": 3.41,
+     "p": 0.024
+    }
+   ],
+   "lowest_letter_p": 0.0
+  },
+  "524a5451-60ef-4533-b37a-4508ae60cf16": {
+   "yo": "Èyí ni ilé mi.",
+   "kind": "sentence",
+   "dur": 2.55,
+   "audio": "audio/ex-524a5451-60ef-4533-b37a-4508ae60cf16.mp3",
+   "words": [
+    {
+     "t": "Èyí",
+     "kitId": "eyi_this_thing_person",
+     "start": 0.08,
+     "end": 0.59,
+     "p": 0.739
+    },
+    {
+     "t": "ni",
+     "kitId": "ni_to_be",
+     "start": 0.59,
+     "end": 1.37,
+     "p": 0.576
+    },
+    {
+     "t": "ilé",
+     "kitId": "ile_home",
+     "start": 1.37,
+     "end": 1.89,
+     "p": 0.557
+    },
+    {
+     "t": "mi.",
+     "kitId": "mi_my",
+     "start": 1.89,
+     "end": 2.14,
+     "p": 0.232
+    }
+   ],
+   "lowest_letter_p": 0.232
+  },
+  "190ef0a5-a6b1-40ae-b147-0efbacf90621": {
+   "yo": "Má ṣe bá àwọn ọ̀rẹ́ rẹ jà.",
+   "kind": "sentence",
+   "dur": 3.76,
+   "audio": "audio/ex-190ef0a5-a6b1-40ae-b147-0efbacf90621.mp3",
+   "words": [
+    {
+     "t": "Má",
+     "kitId": "ma_not",
+     "start": 0.71,
+     "end": 1.04,
+     "p": 0.644
+    },
+    {
+     "t": "ṣe",
+     "kitId": "se_to_do",
+     "start": 1.04,
+     "end": 1.39,
+     "p": 0.598
+    },
+    {
+     "t": "bá",
+     "kitId": "ba_conditional",
+     "start": 1.39,
+     "end": 1.9,
+     "p": 0.982
+    },
+    {
+     "t": "àwọn",
+     "kitId": null,
+     "start": 1.9,
+     "end": 2.68,
+     "p": 0.032
+    },
+    {
+     "t": "ọ̀rẹ́",
+     "kitId": null,
+     "start": 2.68,
+     "end": 3.13,
+     "p": 0.4
+    },
+    {
+     "t": "rẹ",
+     "kitId": null,
+     "start": 3.13,
+     "end": 3.3,
+     "p": 0.647
+    },
+    {
+     "t": "jà.",
+     "kitId": null,
+     "start": 3.3,
+     "end": 3.55,
+     "p": 0.971
+    }
+   ],
+   "lowest_letter_p": 0.032
+  },
+  "c22866b2-c582-4f7f-9cc4-1c05fa12fc77": {
+   "yo": "Èwo ni o fẹ́?",
+   "kind": "sentence",
+   "dur": 2.55,
+   "audio": "audio/ex-c22866b2-c582-4f7f-9cc4-1c05fa12fc77.mp3",
+   "words": [
+    {
+     "t": "Èwo",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.48,
+     "p": 0.475
+    },
+    {
+     "t": "ni",
+     "kitId": "ni_to_be",
+     "start": 0.48,
+     "end": 1.0,
+     "p": 0.838
+    },
+    {
+     "t": "o",
+     "kitId": "o_you",
+     "start": 1.0,
+     "end": 1.24,
+     "p": 0.467
+    },
+    {
+     "t": "fẹ́?",
+     "kitId": null,
+     "start": 1.24,
+     "end": 1.98,
+     "p": 0.561
+    }
+   ],
+   "lowest_letter_p": 0.467
+  },
+  "5f1d993d-62f8-4ea2-9188-31dac66a7216": {
+   "yo": "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?",
+   "kind": "sentence",
+   "dur": 2.49,
+   "audio": "audio/ex-5f1d993d-62f8-4ea2-9188-31dac66a7216.mp3",
+   "words": [
+    {
+     "t": "Báwo",
+     "kitId": null,
+     "start": 0.01,
+     "end": 0.69,
+     "p": 0.61
+    },
+    {
+     "t": "ni",
+     "kitId": "ni_to_be",
+     "start": 0.69,
+     "end": 0.82,
+     "p": 0.338
+    },
+    {
+     "t": "mo",
+     "kitId": "mo_i",
+     "start": 0.82,
+     "end": 1.01,
+     "p": 0.471
+    },
+    {
+     "t": "ṣe",
+     "kitId": "se_to_do",
+     "start": 1.01,
+     "end": 1.24,
+     "p": 0.614
+    },
+    {
+     "t": "lè",
+     "kitId": null,
+     "start": 1.24,
+     "end": 1.42,
+     "p": 0.537
+    },
+    {
+     "t": "ràn",
+     "kitId": "ran_shine",
+     "start": 1.42,
+     "end": 1.59,
+     "p": 0.07
+    },
+    {
+     "t": "ọ́",
+     "kitId": "o_himherit_underdot",
+     "start": 1.59,
+     "end": 1.76,
+     "p": 0.919
+    },
+    {
+     "t": "lọ́wọ́?",
+     "kitId": null,
+     "start": 1.76,
+     "end": 2.47,
+     "p": 0.177
+    }
+   ],
+   "lowest_letter_p": 0.07
+  },
+  "38166aa1-c6af-497d-8760-7dff771ae84e": {
+   "yo": "Báwo ni iṣẹ́ ṣe ń lọ?",
+   "kind": "sentence",
+   "dur": 2.11,
+   "audio": "audio/ex-38166aa1-c6af-497d-8760-7dff771ae84e.mp3",
+   "words": [
+    {
+     "t": "Báwo",
+     "kitId": null,
+     "start": 0.03,
+     "end": 0.59,
+     "p": 0.849
+    },
+    {
+     "t": "ni",
+     "kitId": "ni_to_be",
+     "start": 0.59,
+     "end": 0.73,
+     "p": 0.226
+    },
+    {
+     "t": "iṣẹ́",
+     "kitId": null,
+     "start": 0.73,
+     "end": 1.23,
+     "p": 0.005
+    },
+    {
+     "t": "ṣe",
+     "kitId": "se_to_do",
+     "start": 1.23,
+     "end": 1.48,
+     "p": 0.854
+    },
+    {
+     "t": "ń",
+     "kitId": "n_is",
+     "start": 1.48,
+     "end": 1.63,
+     "p": 0.916
+    },
+    {
+     "t": "lọ?",
+     "kitId": "lo_go",
+     "start": 1.63,
+     "end": 1.97,
+     "p": 0.952
+    }
+   ],
+   "lowest_letter_p": 0.005
+  },
+  "5c310a40-4fc6-46a1-9fd8-db5591c3b568": {
+   "yo": "Ǹlẹ́, ṣé àlàáfíà ni?",
+   "kind": "sentence",
+   "dur": 3.64,
+   "audio": "audio/ex-5c310a40-4fc6-46a1-9fd8-db5591c3b568.mp3",
+   "words": [
+    {
+     "t": "Ǹlẹ́,",
+     "kitId": "nle_hi",
+     "start": 0.01,
+     "end": 0.97,
+     "p": 0.027
+    },
+    {
+     "t": "ṣé",
+     "kitId": null,
+     "start": 0.97,
+     "end": 1.91,
+     "p": 0.197
+    },
+    {
+     "t": "àlàáfíà",
+     "kitId": null,
+     "start": 1.91,
+     "end": 2.93,
+     "p": 0.02
+    },
+    {
+     "t": "ni?",
+     "kitId": "ni_to_be",
+     "start": 2.93,
+     "end": 3.62,
+     "p": 0.008
+    }
+   ],
+   "lowest_letter_p": 0.008
+  },
+  "1fa4b96d-adc2-4938-9059-52762a5d24fb": {
+   "yo": "Ẹ ǹlẹ́, gbogbo yín.",
+   "kind": "sentence",
+   "dur": 2.13,
+   "audio": "audio/ex-1fa4b96d-adc2-4938-9059-52762a5d24fb.mp3",
+   "words": [
+    {
+     "t": "Ẹ",
+     "kitId": "e_you",
+     "start": 0.01,
+     "end": 0.35,
+     "p": 0.612
+    },
+    {
+     "t": "ǹlẹ́,",
+     "kitId": "nle_hi",
+     "start": 0.35,
+     "end": 0.85,
+     "p": 0.025
+    },
+    {
+     "t": "gbogbo",
+     "kitId": null,
+     "start": 0.85,
+     "end": 1.25,
+     "p": 0.079
+    },
+    {
+     "t": "yín.",
+     "kitId": null,
+     "start": 1.25,
+     "end": 2.1,
+     "p": 0.006
+    }
+   ],
+   "lowest_letter_p": 0.006
+  },
+  "8f6268a1-0db7-4d4e-bd74-4dc8b1104e92": {
+   "yo": "Ó fi ọwọ́ kàn án fẹ́ẹ́rẹ́fẹ́.",
+   "kind": "sentence",
+   "dur": 3.5,
+   "audio": "audio/ex-8f6268a1-0db7-4d4e-bd74-4dc8b1104e92.mp3",
+   "words": [
+    {
+     "t": "Ó",
+     "kitId": "o_himherit",
+     "start": 0.01,
+     "end": 0.33,
+     "p": 0.781
+    },
+    {
+     "t": "fi",
+     "kitId": "fi_to_use_something_to_do_something_else",
+     "start": 0.33,
+     "end": 0.78,
+     "p": 0.962
+    },
+    {
+     "t": "ọwọ́",
+     "kitId": "owo_hand",
+     "start": 0.78,
+     "end": 1.26,
+     "p": 0.888
+    },
+    {
+     "t": "kàn",
+     "kitId": "kan_touch",
+     "start": 1.26,
+     "end": 1.77,
+     "p": 0.005
+    },
+    {
+     "t": "án",
+     "kitId": "an_himherit",
+     "start": 1.77,
+     "end": 2.07,
+     "p": 0.07
+    },
+    {
+     "t": "fẹ́ẹ́rẹ́fẹ́.",
+     "kitId": null,
+     "start": 2.07,
+     "end": 3.48,
+     "p": 0.762
+    }
+   ],
+   "lowest_letter_p": 0.005
   }
  }
 }

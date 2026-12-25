@@ -1,5 +1,6 @@
 // The House of Words: every room is one word family, and every door is a part that words share. Nothing is asked here and nothing can be got wrong.
-// One rule for touching: the first touch of a thing gives its name, and the name comes apart, each part going to where it lives: the block in the middle, or a door.
+// One rule for touching: the first touch of a thing gives its name, and the name comes apart, each part going to where it lives: the block in the middle, a door,
+// or a smaller word standing in the room.
 // The second gives a whole recorded sentence with the word in it. A door is walked through.
 // What is made of what, every meaning and every spelling come from house.json, which build.mjs works out from the kit. Heard words are recorded as "shown", never as known.
 import { createShell, audio, sfx, memory, reducedMotion, el } from '../engine/engine.js';
@@ -10,7 +11,7 @@ const KIT = new URL('../content/', import.meta.url).href, KEEP = 'yo-space-words
 const kept = (() => { const d = { been: [], english: true, turned: false }; try { return { ...d, ...JSON.parse(localStorage.getItem(KEEP) || '{}') }; } catch { return d; } })(), save = () => { try { localStorage.setItem(KEEP, JSON.stringify(kept)); } catch {} };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), yo = (s) => `<span lang="yo">${esc(s)}</span>`, FROM = { en: 'English', ha: 'Hausa', ar: 'Arabic', bba: 'Baatonum', ff: 'Fulfulde', nup: 'Nupe', pt: 'Portuguese' };
 let house = null, room = null, up = null, token = 0, lastSaid = null, crumbs = [], busy = false, started = false, entered = null, touches = 0; const LOG = [], told = {};
-const loading = fetch(new URL('house.json', import.meta.url)).then((r) => { if (!r.ok) throw new Error('house.json ' + r.status); return r.json(); }).then((h) => { house = h; });
+const loading = fetch(new URL('house.json', import.meta.url)).then((r) => { if (!r.ok) throw new Error('house.json ' + r.status); return r.json(); }).then((h) => { house = h; stage.WALLS.push(...h.walls); });
 const shell = createShell({ kit: false, onStart: start, replay: again, answerable: true, onIdle: idle }); $('tools').prepend(document.querySelector('.replay-btn')); document.querySelector('.replay-btn').innerHTML = '<i>🔊</i><span>Again</span>';
 const N = (id) => house.nodes[id], entry = (id) => ({ id, d: N(id).d, bound: !!N(id).bound, gloss: short(id), pic: N(id).img ? media(KIT + N(id).img) : null });
 
@@ -18,12 +19,12 @@ const N = (id) => house.nodes[id], entry = (id) => ({ id, d: N(id).d, bound: !!N
 /** A meaning cut to its first sense, for a line that holds several: notes in brackets and everything after a semicolon or full stop are left to the full gloss. */
 const cut = (g) => { const s = g.replace(/\s*\([^)]*\)/g, '').replace(/^literally\b/i, '').split(/;|\. /)[0].trim().replace(/[.,]$/, ''); return s || g; };
 const short = (id) => (N(id).g ? cut(N(id).g) : 'no meaning recorded yet');
-const made = (id) => { const n = N(id); return n.parts ? `${n.parts.map((p) => yo(N(p).d)).join(' + ')}: ${n.parts.map((p) => N(p).g ? `“${esc(short(p))}”` : esc(short(p))).join(' + ')}` : n.has ? n.has.map((p) => `${yo(N(p).d)} is in this name: “${esc(short(p))}”`).join('. ') : null; };
+const made = (id) => { const n = N(id); return n.parts ? `${n.parts.map((p) => yo(N(p).d)).join(' + ')}: ${n.parts.map((p) => N(p).g ? `“${esc(short(p))}”` : esc(short(p))).join(' + ')}` : null; };
 function about(id) {
   const n = N(id), l = [`<p class="g">${n.g ? esc(n.g) : 'no meaning recorded yet'}</p>`]; const m = made(id); if (m) l.push(`<p class="m">${m}</p>`);
   if (n.loan) l.push(`<p>From ${esc(FROM[n.loan.from] ?? n.loan.from)}${n.loan.term ? `: <span lang="${esc(n.loan.from)}">${esc(n.loan.term)}</span>` : ''}</p>`); if (n.labels) l.push(`<p>${esc(n.labels.join(', '))}</p>`); if (n.bound) l.push('<p><b class="ns">not said on its own</b></p>'); else if (!n.a) l.push('<p>no recording to play yet</p>'); return `<div class="en" lang="en">${l.join('')}</div>`;
 }
-const next = (id) => N(id)?.parts ?? N(id)?.has ?? [], contains = (id, p) => id === p || next(id).some((q) => contains(q, p));
+const next = (id) => N(id)?.parts ?? [], contains = (id, p) => id === p || next(id).some((q) => contains(q, p));
 
 // ---- letters
 const chars = (s) => s.normalize('NFD').match(/\P{M}\p{M}*/gu), bare = (c) => c.replace(/[\u0300\u0301\u0304]/g, '').toLowerCase();
@@ -62,16 +63,15 @@ function clearTiles() { flying = []; tiles.innerHTML = ''; }
 stage.whenDrawn(() => { for (const f of flying) lay(f); placeHot(); });
 function lay(f) { const to = stage.spot(f.key); if (!to) return; const k = f.k, x = f.from.x + (to.x - f.from.x) * k, y = f.from.y + (to.y - f.from.y) * k - Math.sin(k * Math.PI) * 46; f.node.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${1 + (Math.max(.4, Math.min(1, (to.w || 90) * (f.key[0] === 'b' ? .8 : 1.06) / f.node.offsetWidth)) - 1) * k})`; }
 async function fly(p, from, key, html, i) { const node = el('div', `tile p${i % 5}`, html), f = { node, from, key, k: 0 }; tiles.append(node); flying.push(f); lay(f); sfx.tick(); await stage.run(reducedMotion() ? 1 : 620, (k) => { f.k = k; lay(f); }, { ease: 'io' }); if (flying.includes(f)) { sfx.pop(); stage.hop(key, .5); } return f; }
-const seat = (p) => (room.blocks.includes(p) ? 'b:' + p : room.doors.includes(p) ? 'd:' + p : null);
+const seat = (p) => (room.blocks.includes(p) ? 'b:' + p : room.doors.includes(p) ? 'd:' + p : room.members.includes(p) ? 'm:' + p : null);
 /** The name comes apart: one part after another goes to its block or its door, and is heard there if it has a recording. */
 async function apart(id, live) {
-  const list = next(id).filter(seat); if (!list.length) return; const inside = list.flatMap((p) => (N(p).has ?? []).filter((q) => seat(q) && !list.includes(q))); await stage.wait(260); if (!live()) return;
-  stage.view.turnTo(stage.yawFor([...list, ...inside].map(seat))); label.classList.add('open'); fit(); await stage.wait(reducedMotion() ? 60 : 420); if (!live()) return;
+  const list = next(id).filter(seat); if (!list.length) return; await stage.wait(260); if (!live()) return;
+  stage.view.turnTo(stage.yawFor(list.map(seat))); label.classList.add('open'); fit(); await stage.wait(reducedMotion() ? 60 : 420); if (!live()) return;
   for (const [i, p] of list.entries()) {
     const r = (label.querySelector(`[data-p="${CSS.escape(p)}"]`) ?? label.querySelector('.w')).getBoundingClientRect(), home = room.blocks.find((b) => b !== p && contains(p, b));
-    const f = await fly(p, { x: r.x + r.width / 2, y: r.y + r.height / 2 }, seat(p), home ? lit(p, home) : esc(N(p).d), next(id).indexOf(p)); if (!live()) return; if (home) stage.hop('b:' + home, .7); // the family's part is inside this one
+    await fly(p, { x: r.x + r.width / 2, y: r.y + r.height / 2 }, seat(p), home ? lit(p, home) : esc(N(p).d), next(id).indexOf(p)); if (!live()) return; if (home) stage.hop('b:' + home, .7); // the family's part is inside this one
     await say(p, live); if (!live()) return; await stage.wait(voice(p) ? 160 : 420); if (!live()) return;
-    for (const q of N(p).has ?? []) if (seat(q) && !list.includes(q)) { f.node.innerHTML = lit(p, q); const at = stage.spot(f.key); await fly(q, at, seat(q), esc(N(q).d), 3); if (!live()) return; await say(q, live); if (!live()) return; }
   }
 }
 
@@ -98,7 +98,7 @@ async function greet(a) { if (!a) return; setTimeout(() => { for (const d of roo
 async function walk(p) { if (busy) return; busy = true; quiet(); sfx.tap(); hideSwipe(); label.className = ''; crumbs.push({ room: room.id, p: entered }); await stage.toDoor(p); await greet(await show(roomOf(p), p, 'door')); }
 async function go(id, focus, { from = null, keep = false } = {}) { if (busy) return; busy = true; quiet(); label.className = ''; if (!keep && room && room.id !== id) crumbs.push({ room: room.id, p: entered }); return show(id, focus, from); }
 async function back() { if (busy || !crumbs.length) return; const c = crumbs.pop(); sfx.tap(); await greet(await go(c.room, c.p, { from: 'back', keep: true })); }
-function trail() { $('back').hidden = !crumbs.length; if (crumbs.length > 12) crumbs = crumbs.slice(-12); $('trail').innerHTML = crumbs.slice(-(innerWidth < 600 ? 2 : 6)).map((c) => `<span lang="yo">${esc(N(c.p).d)}</span>`).join('<i>›</i>') + (crumbs.length ? '<i>›</i>' : '') + `<b lang="yo">${esc(N(entered).d)}</b>`; }
+function trail() { $('back').hidden = !crumbs.length; if (crumbs.length > 12) crumbs = crumbs.slice(-12); $('trail').innerHTML = crumbs.slice(-(innerHeight < 520 ? 1 : innerWidth < 600 ? 2 : 6)).map((c) => `<span lang="yo">${esc(N(c.p).d)}</span>`).join('<i>›</i>') + (crumbs.length ? '<i>›</i>' : '') + `<b lang="yo">${esc(N(entered).d)}</b>`; }
 
 // ---- a button over everything a finger can reach, for the keyboard and for the checks; the hand itself is read on the whole stage
 let hots = [];
@@ -118,16 +118,21 @@ const CLOSE = '<button class="shut"><i>✕</i><span>Close</span></button>';
 sheet.addEventListener('click', (e) => { if (e.target.closest('.shut')) { sfx.tap(); shut(); } });
 const cloths = {}, clothUrl = (i) => (cloths[i] ??= (() => { const c = stage.clothOf(i), k = .42, d = document.createElement('canvas'); d.width = c.width * k; d.height = c.height * k; d.getContext('2d').drawImage(c, 0, 0, d.width, d.height); return `url(${d.toDataURL()})`; })());
 
-// ---- the map: the whole house, wing by wing. A room you have been in is painted; the others are still paper.
+// ---- the map: the whole house, floor by floor. A room you have been in is painted; the others are still paper. The floor you are on is open; a
+// touch on the name of another opens it, and shut it still shows a small square for each of its rooms. Under the floor you are on stand the rooms on other floors that a door leads to from here.
 $('map').addEventListener('click', () => {
-  quiet(); sfx.tap(); sheet.className = 'map'; sheet.hidden = false; const been = kept.been.filter((r) => house.rooms[r]).length, big = house.wings.filter((w) => w.length > 1), one = house.wings.filter((w) => w.length === 1).flat();
-  const cell = (id) => { const r = house.rooms[id], in_ = kept.been.includes(id), l = r.blocks.map((b) => yo(N(b).d)).join(' <i>·</i> '); return `<button class="cell${in_ ? ' been' : ''}${id === room.id ? ' here' : ''}" data-room="${esc(id)}" style="--grow:${Math.max(r.blocks.length, Math.min(4, r.members.length))}${in_ ? `;--wall:${stage.WALLS[r.wall]};--cloth:${clothUrl(r.cloth).replace(/"/g, "'")}` : ''}"><span>${l}</span>${id === room.id ? '<em lang="en">you are here</em>' : ''}</button>`; };
-  sheet.innerHTML = `<div class="in"><header><p>${been} of ${Object.keys(house.rooms).length} rooms seen</p>${CLOSE}</header><div class="house"><div class="roof"></div>${big.map((w) => `<div class="wing">${w.map(cell).join('')}</div>`).join('')}<div class="wing single">${one.map(cell).join('')}</div><svg class="ways" aria-hidden="true"></svg></div></div>`; ways(); sheet.querySelector('.here')?.scrollIntoView({ block: 'center' });
+  quiet(); sfx.tap(); sheet.className = 'map'; sheet.hidden = false; const seen = new Set(kept.been.filter((r) => house.rooms[r])), floors = house.wings.filter((w) => w.length > 1), one = house.wings.filter((w) => w.length === 1).flat(), cloths = new Set();
+  const names = (id) => house.rooms[id].blocks.map((b) => yo(N(b).d)).join(' <i>·</i> '), painted = (id) => { const r = house.rooms[id]; if (!seen.has(id)) return ''; cloths.add(r.cloth); return `;--wall:${stage.WALLS[r.wall]};--cloth:var(--c${r.cloth})`; };
+  const cell = (id, there) => { const r = house.rooms[id], here = id === room.id; return `<button class="cell${seen.has(id) ? ' been' : ''}${here ? ' here' : ''}${there ? ' there' : ''}" data-room="${esc(id)}" style="--grow:${Math.max(r.blocks.length, Math.min(4, r.members.length))}${painted(id)}"><span>${names(id)}</span>${here ? '<em lang="en">you are here</em>' : id === house.start && !there ? '<em lang="en">front door</em>' : ''}</button>`; };
+  const next_ = [...new Set(room.doors.map(roomOf))], floor = (w) => { const mine = w.includes(room.id), off = mine ? next_.filter((id) => !w.includes(id)) : []; const big = w.length > 4, head = `<b>${yo(N(w[0]).d)}</b> <span class="en" lang="en">${N(w[0]).g ? esc(short(w[0])) : ''}</span><small lang="en">${w.filter((r) => seen.has(r)).length} of ${w.length}</small>${big ? `<span class="dots" aria-hidden="true">${w.map((id) => `<i style="${painted(id).slice(1)}"></i>`).join('')}</span>` : ''}`; return `<section class="wing${mine ? ' mine' : big ? ' folded' : ''}"><h2>${big ? `<button aria-expanded="${mine}">${head}</button>` : head}</h2>${w.map((id) => cell(id)).join('')}${off.length ? `<div class="off"><p lang="en">Doors from here to other floors</p>${off.map((id) => cell(id, true)).join('')}</div>` : ''}</section>`; };
+  const body = floors.map(floor).join('') + `<section class="wing single"><h2 lang="en">Rooms with no doors yet<small>${one.filter((r) => seen.has(r)).length} of ${one.length}</small></h2>${one.map((id) => cell(id)).join('')}</section>`;
+  sheet.innerHTML = `<div class="in"><header><p>${seen.size} of ${Object.keys(house.rooms).length} rooms seen</p>${CLOSE}</header><div class="house"><div class="roof"></div>${body}<svg class="ways" aria-hidden="true"></svg></div></div>`; for (const c of cloths) sheet.querySelector('.house').style.setProperty('--c' + c, clothUrl(c)); ways(); sheet.querySelector('.here')?.scrollIntoView({ block: 'center' });
 });
-/** The doors, as passages between rooms: faint for the whole house, dark from the room you are in. */
+sheet.addEventListener('click', (e) => { const b = e.target.closest('.wing h2 button'); if (!b) return; sfx.tap(); b.setAttribute('aria-expanded', !b.closest('.wing').classList.toggle('folded')); ways(); });
+/** The doors, as passages between rooms of one floor: faint for all of them, dark from the room you are in. */
 function ways() {
-  const box = sheet.querySelector('.house'), svg = sheet.querySelector('.ways'); if (!svg) return; const o = box.getBoundingClientRect(), at = new Map([...box.querySelectorAll('.cell')].map((c) => { const r = c.getBoundingClientRect(); return [c.dataset.room, { x: r.x - o.x + r.width / 2, y: r.y - o.y + r.height / 2, t: r.y - o.y, b: r.bottom - o.y, l: r.x - o.x, r: r.right - o.x }]; })), seen = new Set(); let a = '', b = '';
-  for (const [id, r] of Object.entries(house.rooms)) for (const p of r.doors) { const q = roomOf(p), k = [id, q].sort().join(); if (seen.has(k) || q === id) continue; seen.add(k); const m = at.get(id), n = at.get(q), here = id === room.id || q === room.id, sameRow = Math.abs(m.y - n.y) < 4; let d;
+  const box = sheet.querySelector('.house'), svg = sheet.querySelector('.ways'); if (!svg) return; const o = box.getBoundingClientRect(), at = new Map([...box.querySelectorAll('.wing:not(.folded) .cell:not(.there)')].map((c) => { const r = c.getBoundingClientRect(); return [c.dataset.room, { x: r.x - o.x + r.width / 2, y: r.y - o.y + r.height / 2, t: r.y - o.y, b: r.bottom - o.y, l: r.x - o.x, r: r.right - o.x, on: c.parentNode }]; })), seen = new Set(); let a = '', b = '';
+  for (const [id, r] of Object.entries(house.rooms)) for (const p of r.doors) { const q = roomOf(p), k = [id, q].sort().join(); if (seen.has(k) || q === id || !at.has(id) || at.get(id).on !== at.get(q)?.on) continue; seen.add(k); const m = at.get(id), n = at.get(q), here = id === room.id || q === room.id, sameRow = Math.abs(m.y - n.y) < 4; let d;
     if (sameRow) { const [f, g] = m.x < n.x ? [m, n] : [n, m]; d = g.l - f.r < 14 ? `M${f.r - 9} ${f.y + 16}H${g.l + 9}` : `M${f.x} ${f.b - 7}V${f.b + 5}H${g.x}V${g.b - 7}`; } else { const [f, g] = m.y < n.y ? [m, n] : [n, m], y = f.b + 5; d = `M${f.x} ${f.b - 7}V${y}H${g.x}V${g.t + 7}`; } here ? (b += d) : (a += d); }
   svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`); svg.innerHTML = `<path class="all" d="${a}"/><path class="mine" d="${b}"/>`;
 }

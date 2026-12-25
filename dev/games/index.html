@@ -137,7 +137,7 @@
     <h2>Everything in the lab</h2>
     <p>Open a shelf, or choose what you feel like doing and see only that.</p>
     <div id="kinds" role="group" aria-label="Show only"></div>
-    <p class="key"><span class="mark">Trying out</span> means it is new: it may change, confuse you or go wrong. <span class="mark">Waiting for recordings</span> means its main words cannot be heard yet. No label means it has been here longest and plays from start to finish.</p>
+    <p class="key"><span class="mark">Trying out</span> means it is new: it may change, confuse you or go wrong. <span class="mark">Waiting for recordings</span> means its main words cannot be heard yet. <span class="mark">Not online yet</span> means it works only on the computer where we build it. No label means it has been here longest and plays from start to finish.</p>
     <div id="shelves"></div>
   </section>
 </main>
@@ -150,6 +150,14 @@
 // Where a thing stands on the page, what kind it is and how finished it is are in SHELVES below. A line added here and not
 // there still shows, on the first shelf ("Just added"). The section names here are only for whoever edits this list.
 const GAMES = [
+  { section: 'Lessons on the big ideas, and class mode, December 2026', items: [
+    { href: 'lessons/questions/', img: 'lessons/questions/thumb.jpg', name: 'Ask a Question', tag: 'questions · yes or no, who, what, where', text: 'Put ṣé in front of what you were going to say, and it asks for a yes or a no. Then send “who”, “what” and “where” round the market and see what each one brings back. Most of the question words have no voice yet.' },
+    { href: 'lessons/verbs/', img: 'lessons/verbs/thumb.jpg', name: 'Verbs Never Change', tag: 'verbs · the small words in front', text: 'Eat, ate, eating, eaten: Yorùbá says jẹun for all of them, and a small word in front tells you the rest. Empty a plate, drive a bus from last year to tomorrow, and watch the words in front change.' },
+    { href: 'lessons/describing/', img: 'lessons/describing/thumb.jpg', name: 'Don’t Look for “Is”', tag: 'describing words · verbs', text: 'A room is big, a cloth is dirty: in Yorùbá the describing word is the verb, and it needs no “is”. Rub the mud off a cloth and watch the last word of the sentence change.' },
+    { href: 'lessons/feelings/', img: 'lessons/feelings/thumb.jpg', name: 'Hunger Goes First', tag: 'feelings · hunger, sore knees, anger and joy', text: 'To say you are hungry, you say Ebi ń pa mí: hunger is doing something to you. Carry hunger from one person to the next, rub a sore knee better, and see who or what goes first each time.' },
+    { href: 'lessons/thank-you/', img: 'lessons/thank-you/thumb.jpg', name: 'Thank You, in Full', tag: 'thanks · friends, elders and groups', text: 'Say o ṣé to a friend, and ẹ ṣé to an elder or to several people. Ask people over and watch the first word change, then give the right thanks to everybody who comes to your party.' },
+    { href: 'class/', img: 'class/thumb.jpg', name: 'Our Class', tag: 'for teachers · up to six children', text: 'You lead The Playroom, and up to six children join by a link, each on their own screen, and touch things when you give them a turn. It needs a helper program, the class relay, which runs only on the computer where we build this. Online, a class cannot start yet.' },
+  ] },
   { section: 'Games to play for fun, December 2026', items: [
     { href: 'lift/', img: 'lift/thumb.jpg', name: 'Lift!', tag: 'words built from words · one verb', text: 'Lift a girl, and she sets off. Lift her higher, and she is proud. Take her foot, her heart or a dish, and watch gbé, “carry, lift”, turn into a new word each time, until she is strong enough for an elephant. The new words have no voice yet.' },
     { href: 'wordweb/', img: 'wordweb/thumb.jpg', name: 'The Word Web', tag: 'words built from words · nothing to get wrong', text: 'Pull agbára, “strength”, apart and follow its pieces along the threads, to a hug, a waiter, a newspaper and the power of a horse. Most of the big words have no voice yet, and the small ones do.' },
@@ -264,10 +272,12 @@ const GAMES = [
 ];
 // What each thing asks of the learner. Not everything is a test.
 const KINDS = { Explore: 'no wrong answers', Watch: 'sit back', 'Be shown': 'step by step', Practise: 'you are asked', Game: 'you can miss', 'Look up': 'a quick answer' };
-const TRY = 'Trying out', WAIT = 'Waiting for recordings', PART = 'Some words not recorded yet';
+const TRY = 'Trying out', WAIT = 'Waiting for recordings', PART = 'Some words not recorded yet', OFFLINE = 'Not online yet';
 // Every thing on its shelf: href: [kinds, then its state; no state means settled]. Kinds come from playing it and from its code.
 const SHELVES = [
   { name: 'Follow a word trail', text: 'One scene, a handful of words, and everything they lead to', items: { 'bundle/?b=eat': ['Watch, Explore, Build, Play', TRY], 'bundle/?b=strength': ['Watch, Explore, Build, Play', WAIT] } },
+  { name: 'The big ideas, explained', text: 'How the language works: a short explanation, something to touch, then your turn', items: {
+    'lessons/questions/': ['Be shown, Practise', TRY], 'lessons/verbs/': ['Be shown, Practise', TRY], 'lessons/describing/': ['Be shown, Practise', TRY], 'lessons/feelings/': ['Be shown, Practise', TRY], 'lessons/thank-you/': ['Be shown, Practise', TRY] } },
   { name: 'Hear the sounds and tones', text: 'Syllables, spelling, and the high, middle and low voice', items: {
     'tonelesson/': ['Be shown, Practise', TRY], 'soundslesson/': ['Be shown, Practise', TRY], 'verbtone/': ['Be shown', TRY], 'train/': ['Game'], 'river/': ['Game'], 'drum/': ['Game'],
     'stretchy/': ['Explore'], 'rally/': ['Game'], 'gangan/': ['Game', TRY], 'flyer/': ['Game', TRY], 'cook/': ['Game', TRY],
@@ -293,6 +303,7 @@ const SHELVES = [
     'yoruba/body/': ['Look up', TRY], 'yoruba/animals/': ['Look up', TRY], 'yoruba/food/': ['Look up', TRY], 'yoruba/home/': ['Look up', TRY], 'yoruba/actions/': ['Look up', TRY], 'yoruba/colours/': ['Look up', TRY], 'yoruba/numbers/': ['Look up', TRY],
     'yoruba/forms/card/': ['Look up', TRY], 'yoruba/forms/comic/': ['Look up', TRY], 'yoruba/forms/play/': ['Game', TRY], 'yoruba/forms/diorama/': ['Explore', TRY] } },
   { name: 'Play with other people', text: 'Best with somebody beside you', items: { 'ayo/': ['Game', TRY], 'forehead/': ['Game', TRY] } },
+  { name: 'For teachers', text: 'A room to share with a class', items: { 'class/': ['Be shown, Explore', OFFLINE] } }, // needs the class relay: class-relay/README.md
   { name: 'For volunteers', text: 'What we draw with', items: { 'artkit/': ['Look up', TRY] } },
 ];
 // The ways in: a few things each, best first step first. Only what works today and can be heard.

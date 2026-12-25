@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Our class</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+// Nothing about a class is counted or sent anywhere: the visitor statistics that engine.js loads on the public site are refused on this page.
+{ const add = document.head.appendChild.bind(document.head); document.head.appendChild = (n) => { if (!/\/analytics\//.test(n.src ?? '')) return add(n); queueMicrotask(() => n.onerror?.(new Event('error'))); return n; }; }
+</script>
+</head>
+<body>
+<div id="view"><canvas id="c" role="img" aria-label="A child's room and a yard, full of things to touch"></canvas></div>
+<div id="spot" aria-hidden="true"></div><div id="over" aria-hidden="true"></div><div id="edge" aria-hidden="true"></div>
+<div id="says" aria-live="polite"></div>
+<main id="face"></main>
+<script src="../space-play/paint/brush.js"></script><script src="../space-play/paint/cloth.js"></script><script src="../space-play/paint/heads.js"></script><script src="../space-play/paint/people.js"></script><script src="../space-play/paint/dog.js"></script><script src="../space-play/paint/sheet.js"></script><script src="../space-play/paint/more.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

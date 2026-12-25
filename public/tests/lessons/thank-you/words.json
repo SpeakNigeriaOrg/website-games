@@ -1,0 +1,733 @@
+{
+ "note": "Made by build.mjs from dev/games/content. Do not edit.",
+ "words": {
+  "ose": {
+   "id": "o_se_thank_you",
+   "yo": "o ṣé",
+   "gloss": "thank you (non-honorific, to a singular person)",
+   "person": "Femi",
+   "audio": "audio/2cf48c99-fca3-4c86-8bfb-5a0afa4dc425.mp3",
+   "ms": 760,
+   "img": "img/o_se_thank_you.webp",
+   "en": "thank you",
+   "syl": [
+    {
+     "yo": "o",
+     "audio": "audio/6aa75a02-4c30-4546-8949-0b40aa07f7c5.mp3",
+     "ms": 548
+    },
+    {
+     "yo": "ṣé",
+     "audio": "audio/644331ae-4f84-46e1-a2a4-8727f5e9152b.mp3",
+     "ms": 988
+    }
+   ],
+   "spans": [
+    [
+     0.09,
+     0.31
+    ],
+    [
+     0.31,
+     0.6
+    ]
+   ],
+   "pitch": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.1,
+    0.2,
+    0.4,
+    0.5,
+    0.4,
+    0.3,
+    0.2,
+    0.3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    3,
+    2.8,
+    2.4,
+    2.4,
+    2.5,
+    2.3,
+    2,
+    1.9,
+    1.7,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "ese": {
+   "yo": "ẹ ṣé",
+   "en": "thank you",
+   "audio": null
+  },
+  "oseun": {
+   "yo": "o ṣeun",
+   "en": "thank you",
+   "audio": null
+  },
+  "eseun": {
+   "yo": "ẹ ṣeun",
+   "en": "thank you",
+   "audio": null
+  },
+  "seun": {
+   "yo": "ṣeun",
+   "en": "to act kindly, to do a good deed",
+   "audio": null
+  },
+  "jowo": {
+   "yo": "jọ̀wọ́",
+   "en": "please",
+   "audio": null
+  },
+  "adupe": {
+   "yo": "a dúpẹ́",
+   "en": "thank you; I’m grateful",
+   "audio": null
+  },
+  "kotope": {
+   "yo": "kò tọ́pẹ́",
+   "en": "you’re welcome, don’t mention it",
+   "audio": null
+  },
+  "oluwaseun": {
+   "yo": "Olúwaṣeun",
+   "en": "thanks be to the Lord",
+   "audio": null
+  },
+  "o": {
+   "id": "o_you",
+   "yo": "o",
+   "gloss": "you (second-person singular non-honorific personal pronoun)",
+   "person": "Femi",
+   "audio": null,
+   "ms": 839,
+   "img": "img/o_you.webp"
+  },
+  "e": {
+   "id": "e_you",
+   "yo": "ẹ",
+   "gloss": "you (second-person plural or honorific personal pronoun)",
+   "person": "Femi",
+   "audio": "audio/a11ed9b6-f34c-4bfd-9d43-0e4091b9ba3f.mp3",
+   "ms": 729,
+   "img": "img/e_you.webp"
+  },
+  "se": {
+   "id": "se_to_do",
+   "yo": "ṣe",
+   "gloss": "to do",
+   "person": "Femi",
+   "audio": "audio/16edee46-ac41-4410-b92a-669e2d57bf57.mp3",
+   "ms": 1059,
+   "img": "img/se_to_do.webp"
+  },
+  "ohun": {
+   "id": "ohun_thing",
+   "yo": "ohun",
+   "gloss": "thing",
+   "person": "Femi",
+   "audio": null,
+   "ms": 660,
+   "img": "img/ohun_thing.webp"
+  },
+  "sit": {
+   "id": "jokoo_sit",
+   "yo": "jókòó",
+   "gloss": "to sit (down)",
+   "person": "Femi",
+   "audio": "audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3",
+   "ms": 1141,
+   "img": "img/jokoo_sit.webp"
+  },
+  "please": {
+   "id": "e_joo_please",
+   "yo": "ẹ jọ̀ọ́",
+   "gloss": "Please",
+   "person": "Tolani",
+   "audio": "audio/edf544b9-6434-4c95-979b-74fb2bc7a9c1.mp3",
+   "ms": 673,
+   "img": "img/e_joo_please.webp"
+  },
+  "soap": {
+   "id": "ose_soap",
+   "yo": "ọṣẹ",
+   "gloss": "soap",
+   "person": "Femi",
+   "audio": "audio/902b9708-21f2-4844-9175-651efd88b420.mp3",
+   "ms": 786,
+   "img": "img/ose_soap.webp"
+  },
+  "foot": {
+   "id": "ese_leg",
+   "yo": "ẹsẹ̀",
+   "gloss": "foot, leg",
+   "person": "Femi",
+   "audio": "audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3",
+   "ms": 660,
+   "img": "img/ese_leg.webp"
+  },
+  "help": {
+   "id": "554f914f-9cfe-4619-947f-b152ec218868",
+   "yo": "Ẹ ṣé fún ìrànlọ́wọ́ yín.",
+   "gloss": "Thank you for your help.",
+   "person": "Femi",
+   "audio": "audio/ex-554f914f-9cfe-4619-947f-b152ec218868.mp3",
+   "ms": 3046,
+   "tokens": [
+    "Ẹ",
+    "ṣé",
+    "fún",
+    "ìrànlọ́wọ́",
+    "yín"
+   ],
+   "times": [
+    [
+     0.01,
+     0.44
+    ],
+    [
+     0.44,
+     0.81
+    ],
+    [
+     0.81,
+     1.44
+    ],
+    [
+     1.44,
+     2.37
+    ],
+    [
+     2.37,
+     3.03
+    ]
+   ],
+   "cuts": {}
+  },
+  "waiting": {
+   "id": "ab91a955-c12a-4d20-a023-8862f45018a7",
+   "yo": "Kúulé, ẹ ṣé fún bí ẹ ṣe dúró dè mí.",
+   "gloss": "Greetings, thank you for waiting for me.",
+   "person": "Femi",
+   "audio": "audio/ex-ab91a955-c12a-4d20-a023-8862f45018a7.mp3",
+   "ms": 3850,
+   "tokens": [
+    "Kúulé",
+    "ẹ",
+    "ṣé",
+    "fún",
+    "bí",
+    "ẹ",
+    "ṣe",
+    "dúró",
+    "dè",
+    "mí"
+   ],
+   "times": [
+    [
+     0.18,
+     1.48
+    ],
+    [
+     1.48,
+     1.73
+    ],
+    [
+     1.73,
+     2.09
+    ],
+    [
+     2.09,
+     2.43
+    ],
+    [
+     2.43,
+     2.49
+    ],
+    [
+     2.49,
+     2.69
+    ],
+    [
+     2.69,
+     2.9
+    ],
+    [
+     2.9,
+     3.27
+    ],
+    [
+     3.27,
+     3.45
+    ],
+    [
+     3.45,
+     3.65
+    ]
+   ],
+   "cuts": {
+    "ese": [
+     1.48,
+     2.09
+    ]
+   }
+  },
+  "kindly": {
+   "id": "03cba6f1-9a88-4958-b7cf-27b6fdb36fa0",
+   "yo": "Ó ṣeun fún mi.",
+   "gloss": "He/she did something good for me.",
+   "person": "Femi",
+   "audio": "audio/ex-03cba6f1-9a88-4958-b7cf-27b6fdb36fa0.mp3",
+   "ms": 2143,
+   "tokens": [
+    "Ó",
+    "ṣeun",
+    "fún",
+    "mi"
+   ],
+   "times": [
+    [
+     0.3,
+     0.83
+    ],
+    [
+     0.83,
+     1.29
+    ],
+    [
+     1.29,
+     1.53
+    ],
+    [
+     1.53,
+     2.12
+    ]
+   ],
+   "cuts": {}
+  },
+  "morning": {
+   "id": "04063ede-0956-4301-b221-c49b4cabc225",
+   "yo": "Ẹ káàárọ̀, bàbá.",
+   "gloss": "Good morning, sir.",
+   "person": "Femi",
+   "audio": "audio/ex-04063ede-0956-4301-b221-c49b4cabc225.mp3",
+   "ms": 4195,
+   "tokens": [
+    "Ẹ",
+    "káàárọ̀",
+    "bàbá"
+   ],
+   "times": [
+    [
+     0.18,
+     0.67
+    ],
+    [
+     0.67,
+     1.69
+    ],
+    [
+     1.69,
+     2.8
+    ]
+   ],
+   "cuts": {
+    "line": [
+     0.18,
+     2.8
+    ]
+   }
+  },
+  "hello": {
+   "id": "1fa4b96d-adc2-4938-9059-52762a5d24fb",
+   "yo": "Ẹ ǹlẹ́, gbogbo yín.",
+   "gloss": "Hello, everyone.",
+   "person": "Femi",
+   "audio": "audio/ex-1fa4b96d-adc2-4938-9059-52762a5d24fb.mp3",
+   "ms": 2133,
+   "tokens": [
+    "Ẹ",
+    "ǹlẹ́",
+    "gbogbo",
+    "yín"
+   ],
+   "times": [
+    [
+     0.01,
+     0.35
+    ],
+    [
+     0.35,
+     0.85
+    ],
+    [
+     0.85,
+     1.25
+    ],
+    [
+     1.25,
+     2.1
+    ]
+   ],
+   "cuts": {}
+  },
+  "welcome": {
+   "id": "2f890221-7265-4fd5-84ee-ade6d23a7271",
+   "yo": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
+   "gloss": "You are welcome to our school.",
+   "person": "Femi",
+   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
+   "ms": 3359,
+   "tokens": [
+    "Ẹ",
+    "káàbọ̀",
+    "sí",
+    "ilé-ẹ̀kọ́",
+    "wa"
+   ],
+   "times": [
+    [
+     0.01,
+     0.32
+    ],
+    [
+     0.32,
+     1.01
+    ],
+    [
+     1.01,
+     1.77
+    ],
+    [
+     1.77,
+     2.56
+    ],
+    [
+     2.56,
+     3.24
+    ]
+   ],
+   "cuts": {}
+  },
+  "sitdown": {
+   "id": "d19650a3-84b9-4b29-91c9-478f50df3bb8",
+   "yo": "Ẹ jókòó.",
+   "gloss": "Please sit down.",
+   "person": "Femi",
+   "audio": "audio/ex-d19650a3-84b9-4b29-91c9-478f50df3bb8.mp3",
+   "ms": 1831,
+   "tokens": [
+    "Ẹ",
+    "jókòó"
+   ],
+   "times": [
+    [
+     0.09,
+     0.35
+    ],
+    [
+     0.35,
+     0.9
+    ]
+   ],
+   "cuts": {}
+  },
+  "goodjob": {
+   "id": "84057377-a826-4d3a-9e1d-d356ae40a449",
+   "yo": "O ṣe iṣẹ́ tó dára.",
+   "gloss": "You did a good job.",
+   "person": "Femi",
+   "audio": "audio/ex-84057377-a826-4d3a-9e1d-d356ae40a449.mp3",
+   "ms": 2099,
+   "tokens": [
+    "O",
+    "ṣe",
+    "iṣẹ́",
+    "tó",
+    "dára"
+   ],
+   "times": [
+    [
+     0.41,
+     0.73
+    ],
+    [
+     0.73,
+     1.01
+    ],
+    [
+     1.01,
+     1.34
+    ],
+    [
+     1.34,
+     1.52
+    ],
+    [
+     1.52,
+     1.95
+    ]
+   ],
+   "cuts": {}
+  },
+  "helpme": {
+   "id": "8b04425c-450a-470b-9bf1-702cd36eec7e",
+   "yo": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "gloss": "Please, help me.",
+   "person": "Femi",
+   "audio": "audio/ex-8b04425c-450a-470b-9bf1-702cd36eec7e.mp3",
+   "ms": 2214,
+   "tokens": [
+    "Jọ̀wọ́",
+    "ràn",
+    "mí",
+    "lọ́wọ́"
+   ],
+   "times": [
+    [
+     0.01,
+     0.9
+    ],
+    [
+     0.9,
+     1.27
+    ],
+    [
+     1.27,
+     1.53
+    ],
+    [
+     1.53,
+     1.94
+    ]
+   ],
+   "cuts": {
+    "jowo": [
+     0.01,
+     0.9
+    ]
+   }
+  },
+  "newyear": {
+   "id": "45414134-d88a-42aa-82e2-8e083a563ace",
+   "yo": "A dúpẹ́ lọ́wọ́ Ọlọ́run fún ọdún tuntun.",
+   "gloss": "We thank God for the new year.",
+   "person": "Femi",
+   "audio": "audio/ex-45414134-d88a-42aa-82e2-8e083a563ace.mp3",
+   "ms": 3662,
+   "tokens": [
+    "A",
+    "dúpẹ́",
+    "lọ́wọ́",
+    "Ọlọ́run",
+    "fún",
+    "ọdún",
+    "tuntun"
+   ],
+   "times": [
+    [
+     0.01,
+     0.25
+    ],
+    [
+     0.25,
+     0.63
+    ],
+    [
+     0.63,
+     1.29
+    ],
+    [
+     1.29,
+     1.94
+    ],
+    [
+     1.94,
+     2.36
+    ],
+    [
+     2.36,
+     2.85
+    ],
+    [
+     2.85,
+     3.64
+    ]
+   ],
+   "cuts": {
+    "adupe": [
+     0.01,
+     0.63
+    ],
+    "a": [
+     0.01,
+     0.25
+    ],
+    "dupe": [
+     0.25,
+     0.63
+    ],
+    "odun": [
+     2.36,
+     2.85
+    ],
+    "tuntun": [
+     2.85,
+     3.64
+    ],
+    "odun_tuntun": [
+     2.36,
+     3.64
+    ]
+   }
+  }
+ },
+ "tunes": [
+  {
+   "id": "fila_hat",
+   "yo": "fìlà",
+   "gloss": "hat, cap (in particular) the traditional Yoruba caps worn by males.",
+   "person": "Femi",
+   "audio": "audio/c8041709-66ce-4fc5-94bb-3002794078de.mp3",
+   "ms": 910,
+   "img": "img/fila_hat.webp",
+   "syl": [
+    "fì",
+    "là"
+   ],
+   "tune": "LL"
+  },
+  {
+   "id": "aga_chair",
+   "yo": "àga",
+   "gloss": "chair, stool",
+   "person": "Femi",
+   "audio": "audio/0b0a4784-72d0-478f-88cf-ab7c12f5dfa2.mp3",
+   "ms": 941,
+   "img": "img/aga_chair.webp",
+   "syl": [
+    "à",
+    "ga"
+   ],
+   "tune": "LM"
+  },
+  {
+   "id": "keke_bicycle",
+   "yo": "kẹ̀kẹ́",
+   "gloss": "bicycle, cart, carriage",
+   "person": "Femi",
+   "audio": "audio/652f8f1b-fbc1-4948-986f-9aaed19b3660.mp3",
+   "ms": 678,
+   "img": "img/keke_bicycle.webp",
+   "syl": [
+    "kẹ̀",
+    "kẹ́"
+   ],
+   "tune": "LH"
+  },
+  {
+   "id": "ekun_leopard",
+   "yo": "ẹkùn",
+   "gloss": "leopard",
+   "person": "Femi",
+   "audio": "audio/de184c42-796b-4119-949b-ac27b1ddbb0d.mp3",
+   "ms": 688,
+   "img": "img/ekun_leopard.webp",
+   "syl": [
+    "ẹ",
+    "kùn"
+   ],
+   "tune": "ML"
+  },
+  {
+   "id": "erin_elephant",
+   "yo": "erin",
+   "gloss": "elephant",
+   "person": "Femi",
+   "audio": "audio/c0db8072-8961-4614-b332-b5bf60d8f7c8.mp3",
+   "ms": 1550,
+   "img": "img/erin_elephant.webp",
+   "syl": [
+    "e",
+    "rin"
+   ],
+   "tune": "MM"
+  },
+  {
+   "id": "o_se_thank_you",
+   "yo": "o ṣé",
+   "gloss": "thank you (non-honorific, to a singular person)",
+   "person": "Femi",
+   "audio": "audio/2cf48c99-fca3-4c86-8bfb-5a0afa4dc425.mp3",
+   "ms": 760,
+   "img": "img/o_se_thank_you.webp",
+   "syl": [
+    "o",
+    "ṣé"
+   ],
+   "tune": "MH"
+  },
+  {
+   "id": "keru_carry_load",
+   "yo": "kẹ́rù",
+   "gloss": "to carry a load",
+   "person": "Femi",
+   "audio": "audio/42cf15f0-e6f9-4fc7-ac7b-9605c10421e0.mp3",
+   "ms": 740,
+   "img": "img/keru_carry_load.webp",
+   "syl": [
+    "kẹ́",
+    "rù"
+   ],
+   "tune": "HL"
+  },
+  {
+   "id": "fun_mi_give_me",
+   "yo": "fún mi",
+   "gloss": "give me",
+   "person": "Femi",
+   "audio": "audio/9f8f73a8-2500-492d-8733-3d4368b8f9cd.mp3",
+   "ms": 660,
+   "img": "img/fun_mi_give_me.webp",
+   "syl": [
+    "fún",
+    "mi"
+   ],
+   "tune": "HM"
+  },
+  {
+   "id": "kele_quietly",
+   "yo": "kẹ́lẹ́",
+   "gloss": "quietly, secretly, stealthily",
+   "person": "Femi",
+   "audio": "audio/e5df44c5-4986-4c0e-b9c3-fa4d78e5408b.mp3",
+   "ms": 638,
+   "img": "img/kele_quietly.webp",
+   "syl": [
+    "kẹ́",
+    "lẹ́"
+   ],
+   "tune": "HH"
+  }
+ ]
+}

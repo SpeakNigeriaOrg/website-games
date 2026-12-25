@@ -1,0 +1,47 @@
+{
+ "note": "Owner-decided corrections the dictionary does not carry yet. corrections.mjs explains the fields and applies them. Yorùbá forms are copied from the kit.",
+ "corrections": [
+  {
+   "kind": "example",
+   "id": "39a8fa75-b221-4f95-ab97-700fa15298c0",
+   "field": "example_text",
+   "from": "Erin ni etí ńlá",
+   "to": "Erin ní etí ńlá",
+   "decided": "decided by the owner, 25 December 2026",
+   "why": "the second word was a typo: the sentence says \"have\"",
+   "unlink": {
+    "ní": {
+     "id": "ni_at",
+     "why": "this one means to have; the kit entry is \"at, in\", and the dictionary has no entry for \"to have\""
+    }
+   }
+  },
+  {
+   "kind": "example",
+   "id": "df2abc0e-7cfb-4a4b-b616-5708b3c24c17",
+   "field": "translation",
+   "from": "do not be afraid",
+   "to": "Don't do that.",
+   "decided": "decided by the owner, 25 December 2026",
+   "why": "this is the default meaning"
+  },
+  {
+   "kind": "word",
+   "id": "gbona_hot",
+   "field": "pos",
+   "from": "noun",
+   "to": "verb",
+   "decided": "decided by the owner, 25 December 2026",
+   "why": "to be hot is a verb; the tag comes from its Wiktionary citation, already changed there"
+  },
+  {
+   "kind": "word",
+   "id": "kun_full",
+   "field": "pos",
+   "from": "adj",
+   "to": "verb",
+   "decided": "decided by the owner, 25 December 2026",
+   "why": "to be full is a verb"
+  }
+ ]
+}

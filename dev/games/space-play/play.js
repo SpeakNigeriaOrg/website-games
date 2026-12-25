@@ -19,6 +19,12 @@ function settle(first) {
   show('lamp', { on: !!S.lamp, off: !S.lamp, glow: !!S.lamp }); show('cup', { full: S.cup === 'full', empty: S.cup !== 'full' }); show('plate', { full: S.plate === 'full', empty: S.plate === 'empty', bits: S.plate === 'broken' });
   show('cloth', { up: S.cloth === 'clean', down: S.cloth === 'dirty' }); show('shirt', { b: S.shirt === 'a', a: S.shirt === 'b' }); show('hat', { t: !S.hat }); R.things.puddle.g.visible = !!S.puddle;
 }
+/** The state as a plain object, and the room put into such a state (class/: one device tells the others). Whatever was going on stops. */
+export const snapshot = () => JSON.parse(JSON.stringify(S));
+export function restore(s) {
+  token++; const { zone, at, ...rest } = s; Object.assign(S, rest); Object.assign(S.zone, zone); for (const id in S.at) if (at[id]) S.at[id] = [...at[id]];
+  R.things.puddle.g.scale.set(1, 1, 1); R.things.plate.g.scale.set(1, 1, 1); const [x, z] = POOL[S.pool]; R.things.puddle.g.position.set(x, .016, z); settle(); R.turnDoor(S.door); R.turnWin(S.win); run(260, () => R.dim(S.lamp ? 0 : 1), { key: 'dim' }); if (S.clock) R.tick(true); else R.untick();
+}
 function begin() { const mine = ++token; for (const id of ['dad', 'friend', 'dog']) S.at[id] = HOME[id]; settle(); // whoever came to help goes back to their own place
   return () => mine === token; }
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);

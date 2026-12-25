@@ -51,7 +51,6 @@ export const HOLD = [
   { text: 'mo sọ fun wí pé ó dọ̀tí', kind: 'text', why: '"fun", or fún?' },
   { text: 'Lọ sílé màmá e', kind: 'text', why: '"e", or ẹ?' },
   { text: 'Èyí dára gán-an.', kind: 'text', why: 'gan-an in ten other sentences' },
-  { text: 'Erin ni etí ńlá', kind: 'text', why: 'glossed have: ní?' },
   { text: 'Akẹ́rù náà gbé ẹrù lọ sí ọjà.', kind: 'text', why: 'the kit writes akẹrù' },
   { text: 'Àwọn ọmọ ń bọ́ adìẹ ní ẹ̀yìn ilé.', kind: 'text', why: 'the kit writes adìyẹ' },
   { text: 'Àmọ̀tẹ́kùn máa ń sọdẹ àwọn ẹranko mìíràn.', kind: 'gloss', why: 'glossed leopard; the kit word is glossed cheetah' },
@@ -60,7 +59,6 @@ export const HOLD = [
   { text: 'Wòó,aṣọ náà wà lórí tábìlì', kind: 'text', why: 'no space after the comma' },
   // found in this pass
   { text: 'Jọ̀ọ́,kó ìgbẹ́ ọmọ náà kúrò.', kind: 'text', why: 'no space after the comma' },
-  { text: 'má ṣe bẹ́ẹ̀', kind: 'gloss', why: 'glossed do not be afraid; the same words are glossed don\'t do that in another sentence' },
   { text: 'Nu omi náà nù', kind: 'gloss', why: 'glossed clean the water; a sentence with the same verb says wiped the water' },
   { text: 'gbogbo wọn ló pàtẹ́wọ́', kind: 'gloss', why: 'glossed clapped for him; no word for him is written' },
   { text: 'Mo rí ẹkùn kan ní ọgbà ẹranko.', kind: 'gloss', why: 'says leopard, and is filed under the word for a district' },

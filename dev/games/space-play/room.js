@@ -117,11 +117,13 @@ export const placeOf = (id) => things[id].g.position.toArray();
 // ---- turning the stage. On a tall screen the turn also carries the view sideways, so room and yard can both be big enough for a finger
 const V = { yaw: -.16, to: -.16, v: 0, drag: null };
 export const view = { get yaw() { return V.yaw; }, get settled() { return !V.drag && Math.abs(V.to - V.yaw) < .002 && Math.abs(V.v) < .02; }, turnTo(y) { V.v = 0; V.to = Math.max(-LIMIT, Math.min(LIMIT, y)); if (reducedMotion()) { V.yaw = V.to; dirtyView = true; } }, LIMIT };
-let dist = 10, pitch = .5, aim = .8, slide = 0, ratio = Math.min(2, devicePixelRatio || 1);
+let dist = 10, pitch = .5, aim = .8, slide = 0, ratio = Math.min(2, devicePixelRatio || 1), sides = null, narrow = 3.55;
 function resize() {
-  const w = innerWidth, h = innerHeight, tall = h > w * 1.1; gl_.setPixelRatio(ratio); gl_.setSize(w, h, false); cam.aspect = w / h; cam.fov = tall ? 40 : 30; cam.updateProjectionMatrix();
-  const half = Math.tan(cam.fov * Math.PI / 360); pitch = tall ? .6 : .44; dist = Math.max((tall ? 3.55 : 4.9) / 2 / (half * cam.aspect), (tall ? 4.4 : 3.95) / 2 / half); aim = tall ? .12 : .7; slide = tall ? .3 : .12; dirtyView = true;
+  const w = innerWidth - (sides ? sides.l + sides.r : 0), h = innerHeight - (sides ? sides.t + sides.b : 0), tall = h > w * 1.1; gl_.setPixelRatio(ratio); gl_.setSize(innerWidth, innerHeight, false); cam.aspect = w / h; cam.fov = tall ? 40 : 30; cam.updateProjectionMatrix();
+  const half = Math.tan(cam.fov * Math.PI / 360); pitch = tall ? .6 : .44; dist = Math.max((tall ? narrow : 4.9) / 2 / (half * cam.aspect), (tall ? 4.4 : 3.95) / 2 / half); aim = tall ? .12 : .7; slide = tall ? .3 : .12; if (sides) cam.setViewOffset(w, h, -sides.l, -sides.t, innerWidth, innerHeight); dirtyView = true;
 }
+/** For a page with panels of its own (class/): how much of each side they cover, so that the stage fits what is left; and how many metres of it a tall screen shows across. */
+export function fitInto(covered, across = 3.55) { sides = covered; narrow = across; resize(); place(); }
 function place() {
   const y = V.yaw, d = dist * (1 + .1 * Math.abs(Math.sin(2 * y))), ax = .02 + slide * y / LIMIT; cam.position.set(ax + Math.sin(y) * Math.cos(pitch) * d, aim + Math.sin(pitch) * d, Math.cos(y) * Math.cos(pitch) * d); cam.lookAt(ax, aim, 0); cam.updateMatrixWorld();
   for (const g of turners) g.rotation.y = y * .85; sky.rotation.y = y; sky.position.set(-Math.sin(y) * 12, 0, -Math.cos(y) * 12);
@@ -158,8 +160,11 @@ function take([id, done]) { const r = rectOf(id), w = Math.max(150, Math.min(inn
 export const STAT = { paintMs: 0, k: sheet.k, frames: [], ratio: () => ratio, info: () => gl_.info.render, jobs: () => jobs.size,
   bench(n = 40) { const px = new Uint8Array(4), c = gl_.getContext(), was = V.yaw, out = []; for (let i = 0; i < n; i++) { const t = performance.now(); V.yaw = -LIMIT + 2 * LIMIT * i / n; place(); gl_.render(scene, cam); c.readPixels(0, 0, 1, 1, 6408, 5121, px); out.push(performance.now() - t); } V.yaw = was; place(); dirtyView = true; return out.sort((a, b) => a - b); } };
 let last = 0, onView = () => {}, slow = 0; export const whenDrawn = (fn) => { onView = fn; };
-function frame(t) {
-  requestAnimationFrame(frame); const gap = t - last, dt = Math.min(50, gap), real = Math.min(260, gap); last = t; const c0 = performance.now(); let turned = false;
+function frame(t) { requestAnimationFrame(frame); step(t); }
+/** One step by hand, for a page that must go on while nobody can see it (the browser stops drawing a hidden page). */
+export const pump = () => { step(performance.now()); slow = 0; };
+function step(t) {
+  const gap = t - last, dt = Math.min(50, gap), real = Math.min(260, gap); last = t; const c0 = performance.now(); let turned = false;
   if (!V.drag && Math.abs(V.v) > .02) { V.to = Math.max(-LIMIT, Math.min(LIMIT, V.to + V.v * dt / 1000)); V.v *= Math.exp(-dt / 260); } const dy = V.to - V.yaw; if (Math.abs(dy) > .0008) { V.yaw += dy * Math.min(1, dt / (V.drag ? 28 : 110)); turned = dirtyView = true; }
   const live = jobs.size > 0; for (const j of [...jobs]) { if (!jobs.has(j)) continue; j.t += real; const k = Math.min(1, j.t / j.ms); if (k >= 1) jobs.delete(j); j.fn(k); if (k >= 1) j.res(); }
   if (!dirtyView && !live) { slow = 0; return; } const d = dirtyView; dirtyView = false; if (d || turned) place(); gl_.render(scene, cam); if (wanted.length) { const w = wanted; wanted = []; w.forEach(take); } onView(turned);

@@ -1,0 +1,17 @@
+name = "speaknigeria-class-relay"
+main = "src/worker.js"
+compatibility_date = "2026-04-07"
+workers_dev = true
+
+# Pages that may open a class, separated by commas. Anything else is refused.
+[vars]
+ALLOWED_ORIGINS = "https://games.speaknigeria.org,http://localhost:8000"
+
+[[durable_objects.bindings]]
+name = "CLASSES"
+class_name = "ClassRoom"
+
+# SQLite storage is the kind the free plan includes
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ClassRoom"]

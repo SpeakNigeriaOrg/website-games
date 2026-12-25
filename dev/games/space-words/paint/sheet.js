@@ -1,4 +1,4 @@
-// One sheet of painted pieces (2048 x 1536): the things in the House of Words that are painted by hand, the brush, and the fourteen cloths of its rooms. Method, brush and most pieces
+// One sheet of painted pieces (2048 x 1536): the things in the House of Words that are painted by hand, the brush, and the sixteen cloths of its rooms. Method, brush and most pieces
 // copied from space-class/paint/sheet.js, food, tank and jug from room3d/paint/sheet.js, car and fire engine from space-street/sheet.js. Pillow and flame are this house's own.
 // White cells are tinted by the geometry: they are the brush itself (a stroke, a line, a coat of paint).
 'use strict';
@@ -117,9 +117,9 @@ const person = (n, s, b, fn) => cell(n, (b[2] - b[0]) * s, (b[3] - b[1]) * s, ()
 person('man', .4, [-146, -800, 146, 16], () => P.father({ c: mix(T.red, T.black, .12), on: T.yellow })); person('man2', .4, [-122, -800, 122, 16], () => P.driver()); person('woman', .42, [-150, -760, 150, 16], () => P.trader()); person('boy', .5, [-100, -520, 120, 14], () => P.boy());
 
 // ---- the cloths, each cut to a whole number of its own repeats, so pieces laid side by side join
-const CLOTH_NAMES = ['wheels', 'fans', 'adire', 'gingred', 'feather', 'keys', 'lattice', 'plaid', 'comb', 'lozenge', 'oniko', 'school', 'gingham', 'OKE'];
+const CLOTH_NAMES = ['wheels', 'fans', 'adire', 'gingred', 'feather', 'keys', 'lattice', 'plaid', 'comb', 'lozenge', 'oniko', 'school', 'gingham']; // and after them whatever else the cloth box holds: the three aso oke
 const CLOTH_CELLS = [];
-function cutCloths() { CLOTH_NAMES[13] = Object.keys(CLOTH).find(n => !CLOTH_NAMES.includes(n)); CLOTH_NAMES.forEach((n, i) => { const c = CLOTH[n], tw = c.width / c.k, th = c.height / c.k, nx = Math.max(1, Math.round(132 / tw)), ny = Math.max(1, Math.round(132 / th)); CLOTH_CELLS[i] = { n: 'cloth' + i, name: n }; cell('cloth' + i, tw * nx, th * ny, () => { const q = g.createPattern(c, 'repeat'); q.setTransform(new DOMMatrix().scale(1 / c.k)); g.fillStyle = q; g.fillRect(0, 0, tw * nx, th * ny); }, { full: 1 }); }); }
+function cutCloths() { CLOTH_NAMES.push(...Object.keys(CLOTH).filter(n => !CLOTH_NAMES.includes(n))); CLOTH_NAMES.forEach((n, i) => { const c = CLOTH[n], tw = c.width / c.k, th = c.height / c.k, nx = Math.max(1, Math.round(132 / tw)), ny = Math.max(1, Math.round(132 / th)); CLOTH_CELLS[i] = { n: 'cloth' + i, name: n }; cell('cloth' + i, tw * nx, th * ny, () => { const q = g.createPattern(c, 'repeat'); q.setTransform(new DOMMatrix().scale(1 / c.k)); g.fillStyle = q; g.fillRect(0, 0, tw * nx, th * ny); }, { full: 1 }); }); }
 
 function paintSheet() {
   makeCloth(); cutCloths();

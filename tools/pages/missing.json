@@ -4,7 +4,7 @@
  "totals": {
   "intents": 20,
   "forms": 39,
-  "clipsNeeded": 76
+  "clipsNeeded": 68
  },
  "intents": [
   {
@@ -21,6 +21,18 @@
      "status": "recording needed",
      "inKit": false,
      "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "ab91a955-c12a-4d20-a023-8862f45018a7",
+       "display": "Kúulé, ẹ ṣé fún bí ẹ ṣe dúró dè mí.",
+       "gloss": "Greetings, thank you for waiting for me."
+      },
+      {
+       "id": "554f914f-9cfe-4619-947f-b152ec218868",
+       "display": "Ẹ ṣé fún ìrànlọ́wọ́ yín.",
+       "gloss": "Thank you for your help."
+      }
+     ],
      "clipsNeeded": [
       "ẹ ṣé (natural take)",
       "ẹ ṣé (slow take, syllable by syllable)"
@@ -119,6 +131,18 @@
      "status": "recording needed",
      "inKit": false,
      "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "5f1d993d-62f8-4ea2-9188-31dac66a7216",
+       "display": "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?",
+       "gloss": "How can I help you?"
+      },
+      {
+       "id": "38166aa1-c6af-497d-8760-7dff771ae84e",
+       "display": "Báwo ni iṣẹ́ ṣe ń lọ?",
+       "gloss": "How is work going?"
+      }
+     ],
      "clipsNeeded": [
       "báwo ni? (natural take)",
       "báwo ni? (slow take, syllable by syllable)"
@@ -169,39 +193,47 @@
    "intent": "Hello",
    "slug": "hello",
    "demandRank": 5,
-   "status": "RECORDING NEEDED: no page is generated",
+   "status": "all forms held: a page can be specified",
    "forms": [
     {
      "display": "ẹ ǹlẹ́",
      "role": "hello, to an elder or several people",
      "source": "search-demand.md row 5",
-     "status": "recording needed",
-     "inKit": false,
-     "dictionaryEntry": "no entry found in parts.json",
-     "clipsNeeded": [
-      "ẹ ǹlẹ́ (natural take)",
-      "ẹ ǹlẹ́ (slow take, syllable by syllable)"
-     ]
+     "status": "held in the kit",
+     "inKit": true,
+     "dictionaryEntry": "in the kit",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "1fa4b96d-adc2-4938-9059-52762a5d24fb",
+       "display": "Ẹ ǹlẹ́, gbogbo yín.",
+       "gloss": "Hello, everyone."
+      }
+     ],
+     "clipsNeeded": []
     },
     {
      "display": "ǹlẹ́",
      "role": "hello, to a friend",
      "source": "search-demand.md row 5",
-     "status": "recording needed",
-     "inKit": false,
-     "dictionaryEntry": "in the database, unrecorded",
-     "clipsNeeded": [
-      "ǹlẹ́ (natural take)",
-      "ǹlẹ́ (slow take, syllable by syllable)"
-     ]
+     "status": "held in the kit",
+     "inKit": true,
+     "dictionaryEntry": "in the database, recorded, not in the kit",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "5c310a40-4fc6-46a1-9fd8-db5591c3b568",
+       "display": "Ǹlẹ́, ṣé àlàáfíà ni?",
+       "gloss": "Hi, is everything alright?"
+      },
+      {
+       "id": "1fa4b96d-adc2-4938-9059-52762a5d24fb",
+       "display": "Ẹ ǹlẹ́, gbogbo yín.",
+       "gloss": "Hello, everyone."
+      }
+     ],
+     "clipsNeeded": []
     }
    ],
-   "clipsNeeded": [
-    "ẹ ǹlẹ́ (natural take)",
-    "ẹ ǹlẹ́ (slow take, syllable by syllable)",
-    "ǹlẹ́ (natural take)",
-    "ǹlẹ́ (slow take, syllable by syllable)"
-   ]
+   "clipsNeeded": []
   },
   {
    "intent": "Good morning",
@@ -237,8 +269,8 @@
      "display": "kú",
      "role": "the greeting piece",
      "source": "serp-quality.md section 5",
-     "status": "recording needed",
-     "inKit": false,
+     "status": "held in the kit",
+     "inKit": true,
      "dictionaryEntry": "in the database, recorded, not in the kit",
      "heardInsideRecordedSentences": [
       {
@@ -257,10 +289,7 @@
        "gloss": "Please, pack the child’s faeces."
       }
      ],
-     "clipsNeeded": [
-      "kú (natural take)",
-      "kú (slow take, syllable by syllable)"
-     ]
+     "clipsNeeded": []
     },
     {
      "display": "àárọ̀",
@@ -268,7 +297,14 @@
      "source": "serp-quality.md section 5",
      "status": "recording needed",
      "inKit": false,
-     "dictionaryEntry": "in the database, unrecorded",
+     "dictionaryEntry": "in the database, recorded, not in the kit",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "898088a5-1574-4057-afe1-ffe61f4993b2",
+       "display": "Mo ti jẹ oúnjẹ àárọ̀ mi.",
+       "gloss": "I have eaten my breakfast."
+      }
+     ],
      "clipsNeeded": [
       "àárọ̀ (natural take)",
       "àárọ̀ (slow take, syllable by syllable)"
@@ -280,8 +316,6 @@
     "ẹ káàárọ̀ (slow take, syllable by syllable)",
     "káàárọ̀ (natural take)",
     "káàárọ̀ (slow take, syllable by syllable)",
-    "kú (natural take)",
-    "kú (slow take, syllable by syllable)",
     "àárọ̀ (natural take)",
     "àárọ̀ (slow take, syllable by syllable)"
    ]
@@ -459,25 +493,26 @@
    "intent": "Yes",
    "slug": "yes-and-no",
    "demandRank": 15,
-   "status": "RECORDING NEEDED: no page is generated",
+   "status": "all forms held: a page can be specified",
    "forms": [
     {
      "display": "bẹ́ẹ̀ni",
      "role": "yes",
      "source": "search-demand.md row 15",
-     "status": "recording needed",
-     "inKit": false,
-     "dictionaryEntry": "no entry found in parts.json",
-     "clipsNeeded": [
-      "bẹ́ẹ̀ni (natural take)",
-      "bẹ́ẹ̀ni (slow take, syllable by syllable)"
-     ]
+     "status": "held in the kit",
+     "inKit": true,
+     "dictionaryEntry": "in the kit",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "6fa48926-e2a9-45b9-9fb6-cd65106e0567",
+       "display": "Ṣé o ti jẹun? Bẹ́ẹ̀ni, mo ti jẹun.",
+       "gloss": "Have you eaten? Yes, I have eaten."
+      }
+     ],
+     "clipsNeeded": []
     }
    ],
-   "clipsNeeded": [
-    "bẹ́ẹ̀ni (natural take)",
-    "bẹ́ẹ̀ni (slow take, syllable by syllable)"
-   ]
+   "clipsNeeded": []
   },
   {
    "intent": "Good afternoon",
@@ -503,7 +538,14 @@
      "source": "serp-quality.md section 9",
      "status": "recording needed",
      "inKit": false,
-     "dictionaryEntry": "in the database, unrecorded",
+     "dictionaryEntry": "in the database, recorded, not in the kit",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "b2cc02bb-496f-4c62-a68b-1e1cb3382a7d",
+       "display": "Oòrùn máa ń gbóná ní ọ̀sán.",
+       "gloss": "The sun is usually hot in the afternoon."
+      }
+     ],
      "clipsNeeded": [
       "ọ̀sán (natural take)",
       "ọ̀sán (slow take, syllable by syllable)"
@@ -552,6 +594,11 @@
        "id": "e5e8300a-010d-45bf-9a84-bddf8129fb24",
        "display": "Bàbá dé ilé ní alẹ́.",
        "gloss": "Father arrived home at night."
+      },
+      {
+       "id": "63c7eb11-37e5-4fe6-9bfb-9c9dded7c999",
+       "display": "Màmá ti pèsè oúnjẹ alẹ́.",
+       "gloss": "Mummy has prepared dinner."
       }
      ],
      "clipsNeeded": [
@@ -580,6 +627,13 @@
      "status": "recording needed",
      "inKit": false,
      "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "2f890221-7265-4fd5-84ee-ade6d23a7271",
+       "display": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
+       "gloss": "You are welcome to our school."
+      }
+     ],
      "clipsNeeded": [
       "ẹ káàbọ̀ (natural take)",
       "ẹ káàbọ̀ (slow take, syllable by syllable)"
@@ -592,6 +646,13 @@
      "status": "recording needed",
      "inKit": false,
      "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "2f890221-7265-4fd5-84ee-ade6d23a7271",
+       "display": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
+       "gloss": "You are welcome to our school."
+      }
+     ],
      "clipsNeeded": [
       "káàbọ̀ (natural take)",
       "káàbọ̀ (slow take, syllable by syllable)"
@@ -618,6 +679,18 @@
      "status": "recording needed",
      "inKit": false,
      "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca",
+       "display": "Ó dàbọ̀, màmá, màá rí yín lọ́la.",
+       "gloss": "Goodbye, mother, I will see you tomorrow."
+      },
+      {
+       "id": "73b87b1d-63e0-45a6-aaed-4cd208d4160b",
+       "display": "Ó dàbọ̀, ẹ kí gbogbo àwọn ará ilé fún mi.",
+       "gloss": "Goodbye, greet everyone at home for me."
+      }
+     ],
      "clipsNeeded": [
       "ó dàbọ̀ (natural take)",
       "ó dàbọ̀ (slow take, syllable by syllable)"

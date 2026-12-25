@@ -107,12 +107,14 @@ export const FAMILIES = [
 // a word in a sentence whose other words are already here comes before one in no sentence. check.mjs measures it (sentences a learner can
 // follow at 30, 60 and 100 words) and fails if a change loses it. The votes still decide what gets in; sentences only decide when.
 // A word whose recording failed its checks stands in its pack all the same (`left` says why): it joins the day a clean take does.
+// A pack holds the parts of its compounds itself when their own pack comes later: do and game before play (is-doing), kill before put out a fire
+// (on-the-road). They stand in their own packs too.
 // strand 'actions' is things people do: packs of verbs, so that "something else" need not be more names of things.
 export const PACKS = [
   { id: 'morning', strand: 'words', en: 'Morning and bedtime', canDo: 'talk through waking, washing and going to bed', items: ['jokoo_sit', 'aga_chair', 'sun_to_sleep', 'ile_home', 'aso_cloth', 'we_to_bathe', 'ibusun_bed'] },
   { id: 'yard-animals', strand: 'words', en: 'Animals around the house', canDo: 'name the animals around the house', items: ['aja_dog', 'gbo_to_bark', 'kekere_small', 'adiye_chicken', 'maluu_cow', 'eye_bird'] },
   { id: 'kind-words', strand: 'talk', en: 'Kind words', canDo: 'say thank you, sorry, please and enough', items: ['o_se_thank_you', 'pele_sorry', 'o_ti_to_enough', 'ebi_n_pa_e_you_hungry', 'fun_mi_give_me', 'e_joo_please', 'omo_daadaa_good_child'] },
-  { id: 'is-doing', kind: 'opens', strand: 'sentences', en: 'Who is doing what', canDo: 'understand and build "somebody is doing something"', opens: [{ min: 2, of: who }, { min: 2, of: does }], items: ['frame:subject_n_verb', 'sere_play', 'luwe_swim', 'jeun_eat', 'sare_run', 'rin_to_walk', 'sunkun_weep'] },
+  { id: 'is-doing', kind: 'opens', strand: 'sentences', en: 'Who is doing what', canDo: 'understand and build "somebody is doing something"', opens: [{ min: 2, of: who }, { min: 2, of: does }], items: ['frame:subject_n_verb', 'se_to_do', 'ere_game', 'sere_play', 'luwe_swim', 'jeun_eat', 'sare_run', 'rin_to_walk', 'sunkun_weep'] },
   { id: 'give-and-take', strand: 'actions', en: 'Give and take', canDo: 'say who gives, takes, ties and carries', items: ['mu_take', 'fun_give', 'bata_shoe', 'di_bind', 'owo_money', 'gba_to_take', 'ru_carry', 'wa_come'] },
   { id: 'mealtime', strand: 'words', en: 'Mealtime', canDo: 'say what you are eating and drinking', items: ['awo_plate', 'tabili_table', 'ounje_food', 'mu_to_drink', 'jeun_eat', 'iresi_rice', 'ebi_hunger', 'mu_omi_drink_water', 'omi_water'] },
   { id: 'family', strand: 'words', en: 'Family and visitors', canDo: 'name the people at home', items: ['mama_mother', 'alejo_guest', 'egbon_older_sibling', 'iya_mother', 'omo_mi_my_baby', 'agba_adult', 'oba_king', 'omo_child', 'baba_father', 'family:aunts-and-uncles'] },
@@ -130,7 +132,7 @@ export const PACKS = [
   { id: 'jump-and-dance', kind: 'opens', strand: 'sentences', en: 'Jump, dance, sing', canDo: 'say more of what somebody is doing', opens: [{ min: 2, of: who }, { min: 2, of: does }], items: ['frame:subject_n_verb', 'fo_jump', 'jo_dance', 'korin_sing', 'subu_to_fall', 'dide_stand'] },
   { id: 'my-face', strand: 'words', en: 'My face', canDo: 'point to and name the parts of the head', items: ['ori_head', 'irun_hair', 'oju_eye', 'eti_ear', 'imu_nose', 'enu_mouth', 'eyin_tooth'] },
   { id: 'outside', strand: 'words', en: 'Outside', canDo: 'name the sky, the land and the trees', items: ['ile_land', 'igbo_forest', 'ewe_leaf', 'osupa_moon', 'irawo_star', 'okuta_stone'] },
-  { id: 'on-the-road', strand: 'words', en: 'On the road', canDo: 'name what goes past, and where you are going', items: ['lo_go', 'ile-iwe_school', 'moto_automobile', 'keke_bicycle', 'oko_panapana_firetruck', 'pana_extinguish_fire', 'alupupu_motorcycle'] },
+  { id: 'on-the-road', strand: 'words', en: 'On the road', canDo: 'name what goes past, and where you are going', items: ['lo_go', 'ile-iwe_school', 'moto_automobile', 'keke_bicycle', 'oko_panapana_firetruck', 'pa_kill', 'pana_extinguish_fire', 'alupupu_motorcycle'] },
   { id: 'my-body', strand: 'words', en: 'My whole body', canDo: 'name the parts of the body from the neck to the knee', items: ['orunkun_knee', 'orun_neck', 'aya_chest', 'eyin_back', 'ika_owo_finger', 'atelewo_palm'] },
   { id: 'story-animals', strand: 'words', en: 'Animals from stories', canDo: 'name the animals of the stories', items: ['ehoro_rabbit', 'erin_elephant', 'ijapa_tortoise', 'ejo_snake', 'alangba_lizard', 'kiniun_lion'] },
   { id: 'more-animals', strand: 'words', en: 'More animals outside', canDo: 'name more animals you see out of doors', items: ['pepeye_duck', 'esin_horse', 'ketekete_donkey', 'okere_squirrel', 'esinsin_fly'] },

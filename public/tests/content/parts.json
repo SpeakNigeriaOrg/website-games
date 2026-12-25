@@ -1,23 +1,23 @@
 {
- "builtAt": "2026-12-24T06:25:08.598Z",
- "kitBuiltAt": "2026-12-23T05:13:17.548Z",
+ "builtAt": "2026-12-25T18:37:32.423Z",
+ "kitBuiltAt": "2026-12-25T18:37:32.848Z",
  "note": "The database's present answer to \"what is this word made of\", for every kit word, and part -> words. Made by tools/kit/export_unused.mjs; content.json is not changed. hasAudio and hasImage mean the kit can play or show the part today; recordedInDatabase and pictureInDatabase mean a rebuild could.",
  "counts": {
-  "kitWords": 366,
+  "kitWords": 391,
   "bySource": {
-   "decided: no parts": 175,
-   "kit and database agree": 103,
+   "decided: no parts": 183,
+   "kit and database agree": 120,
    "undecided: nobody has answered": 88
   },
-  "kitWordsWithParts": 103,
-  "audioComplete": 75,
+  "kitWordsWithParts": 120,
+  "audioComplete": 87,
   "pictureComplete": 20,
-  "distinctPartsOfKitWords": 150,
+  "distinctPartsOfKitWords": 162,
   "partsOfKitWordsByStatus": {
    "bound, not recorded": 5,
-   "free, in the kit with audio": 108,
-   "free, not recorded": 26,
-   "free, recorded but not in the kit": 4,
+   "free, recorded but not in the kit": 7,
+   "free, in the kit with audio": 118,
+   "free, not recorded": 25,
    "bound, in the kit with audio": 5,
    "bound, recorded but not in the kit": 2
   },
@@ -28,33 +28,33 @@
    "entries": 556,
    "decomposed": 184,
    "distinctParts": 222,
-   "decomposedNotInKit": 81
+   "decomposedNotInKit": 64
   },
   "byRole": {
-   "word": 288,
+   "word": 296,
    "affix": 12,
    "name": 13,
-   "chunk": 21,
+   "chunk": 25,
    "letter": 1,
-   "grammar": 21,
-   "half": 4,
+   "grammar": 33,
+   "half": 5,
    "echo": 6
   },
   "piecesByRole": {
    "affix": 5,
-   "word": 29,
+   "word": 31,
    "fossil": 2,
    "grammar": 1
   },
   "labelled": 3,
   "loans": 19,
   "breakdowns": {
-   "teach": 84,
+   "teach": 101,
    "mention": 18,
    "hold": 1
   },
   "homographs": 24,
-  "toneTwins": 56
+  "toneTwins": 65
  },
  "newSinceKit": [],
  "words": [
@@ -3509,16 +3509,16 @@
      "display": "ṣeun",
      "gloss": "To do something. Typically: to do something well, to act kindly, or to do a good deed.",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": true
     }
    ],
    "source": "kit and database agree",
-   "audioComplete": false,
+   "audioComplete": true,
    "pictureComplete": false
   },
   {
@@ -3780,8 +3780,8 @@
      "display": "sí",
      "gloss": "to, at, toward (used when movement is implied)",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -3801,7 +3801,7 @@
     }
    ],
    "source": "kit and database agree",
-   "audioComplete": false,
+   "audioComplete": true,
    "pictureComplete": false
   },
   {
@@ -4747,7 +4747,7 @@
    "glossFull": null,
    "role": "word",
    "roleFrom": "dictionary",
-   "pos": "noun",
+   "pos": "verb",
    "notStandalone": false,
    "labels": [],
    "loan": null,
@@ -5512,7 +5512,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "ni_to_be"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -5835,7 +5837,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "di_become"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -6141,7 +6145,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "nle_hi"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -6284,7 +6290,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "abo_arrival"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -10877,7 +10885,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "bo_return"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -12528,6 +12538,1219 @@
    "source": "kit and database agree",
    "audioComplete": true,
    "pictureComplete": false
+  },
+  {
+   "id": "ku_greetings",
+   "display": "kú",
+   "gloss": "A specialized verb used to form greetings based on a person's current action, state, or the time of day. Usually translates to \"greetings on...\" or \"wishes for...\"",
+   "glossFull": "A specialized verb used to form greetings based on a person's current action, state, or the time of day. Usually translates to \"greetings on...\" or \"wishes for...\"",
+   "role": "grammar",
+   "roleFrom": "override",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": true,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "iho_eti_ear_canal",
+   "display": "ihò etí",
+   "gloss": "ear canal",
+   "glossFull": "ear canal",
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": true,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "iho_hole",
+     "role": "word",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "eti_ear",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "iho_hole",
+     "display": "ihò",
+     "gloss": "hole, empty space, cavity",
+     "bound": false,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "eti_ear",
+     "display": "etí",
+     "gloss": "ear",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": false,
+   "pictureComplete": false
+  },
+  {
+   "id": "ninu_inside",
+   "display": "nínú",
+   "gloss": "inside, within",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "prep",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "ni_at",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "inu_inside",
+     "role": "word",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "ni_at",
+     "display": "ní",
+     "gloss": "at, in (used when no movement is implied)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "inu_inside",
+     "display": "inú",
+     "gloss": null,
+     "bound": false,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": false,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": false,
+   "pictureComplete": false
+  },
+  {
+   "id": "lori_atop",
+   "display": "lórí",
+   "gloss": "atop; on top of",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "override",
+   "pos": "adv",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "ni_at",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "ori_head",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "ni_at",
+     "display": "ní",
+     "gloss": "at, in (used when no movement is implied)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "ori_head",
+     "display": "orí",
+     "gloss": "head",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "si_toward",
+   "display": "sí",
+   "gloss": "to, at, toward (used when movement is implied)",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "prep",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "oke_mountain",
+   "display": "òkè",
+   "gloss": "mountain, hill; top, topmost",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "sinu_into",
+   "display": "sínú",
+   "gloss": "into; in",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "override",
+   "pos": "adv",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "si_toward",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "inu_inside",
+     "role": "word",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "si_toward",
+     "display": "sí",
+     "gloss": "to, at, toward (used when movement is implied)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "inu_inside",
+     "display": "inú",
+     "gloss": null,
+     "bound": false,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": false,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": false,
+   "pictureComplete": false
+  },
+  {
+   "id": "labe_under",
+   "display": "lábẹ́",
+   "gloss": "under",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "prep",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "ni_at",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "abe_under",
+     "role": "word",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "ni_at",
+     "display": "ní",
+     "gloss": "at, in (used when no movement is implied)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "abe_under",
+     "display": "abẹ́",
+     "gloss": "under",
+     "bound": false,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": false,
+   "pictureComplete": false
+  },
+  {
+   "id": "sabe_beneath",
+   "display": "sábẹ́",
+   "gloss": "Under, underneath, or beneath (indicating active motion toward the underside of something)",
+   "glossFull": "Under, underneath, or beneath (indicating active motion toward the underside of something)",
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "prep",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "si_toward",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "abe_under",
+     "role": "word",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "si_toward",
+     "display": "sí",
+     "gloss": "to, at, toward (used when movement is implied)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "abe_under",
+     "display": "abẹ́",
+     "gloss": "under",
+     "bound": false,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": false,
+   "pictureComplete": false
+  },
+  {
+   "id": "ita_outside",
+   "display": "ìta",
+   "gloss": "outside",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "nita_outside",
+   "display": "níta",
+   "gloss": "outside; out",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "adv",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "ni_at",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "ita_outside",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "ni_at",
+     "display": "ní",
+     "gloss": "at, in (used when no movement is implied)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "ita_outside",
+     "display": "ìta",
+     "gloss": "outside",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "ibe_there",
+   "display": "ibẹ̀",
+   "gloss": "there, that place",
+   "glossFull": "there, that place",
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "nibe_there",
+   "display": "níbẹ̀",
+   "gloss": "There (state of rest)",
+   "glossFull": "There (state of rest)",
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "prep",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "ni_at",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "ibe_there",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "ni_at",
+     "display": "ní",
+     "gloss": "at, in (used when no movement is implied)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "ibe_there",
+     "display": "ibẹ̀",
+     "gloss": "there, that place",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "nibeyen_right_there",
+   "display": "níbẹ̀yẹn",
+   "gloss": "Right over there (state of rest)",
+   "glossFull": "Right over there (state of rest)",
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "prep",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "nibe_there",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "yen_that",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "nibe_there",
+     "display": "níbẹ̀",
+     "gloss": "There (state of rest)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": true
+    },
+    {
+     "id": "yen_that",
+     "display": "yẹn",
+     "gloss": "that",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "sibeyen_to_right_there",
+   "display": "síbẹ̀yẹn",
+   "gloss": "To right there (state of action)",
+   "glossFull": "To right there (state of action)",
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "prep",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "sibe_to_there",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "yen_that",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "sibe_to_there",
+     "display": "síbẹ̀",
+     "gloss": "To there (state of action)",
+     "bound": false,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": true
+    },
+    {
+     "id": "yen_that",
+     "display": "yẹn",
+     "gloss": "that",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": false,
+   "pictureComplete": false
+  },
+  {
+   "id": "bo_return",
+   "display": "bọ̀",
+   "gloss": "to return, to come here, to arrive",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "bo_feed"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "beeni_yes",
+   "display": "bẹ́ẹ̀ni",
+   "gloss": "Yes; it is like that",
+   "glossFull": "Yes; it is like that",
+   "role": "chunk",
+   "roleFrom": "override",
+   "pos": "intj",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "bee_like_that",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "ni_to_be",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "bee_like_that",
+     "display": "bẹ́ẹ̀",
+     "gloss": "like that",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "ni_to_be",
+     "display": "ni",
+     "gloss": "to be (to have a quality or identification)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "abo_arrival",
+   "display": "àbọ̀",
+   "gloss": "Arrival, returning, or coming back.",
+   "glossFull": "Arrival, returning, or coming back.",
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": true,
+   "homographs": [],
+   "toneTwins": [
+    "abo_plate"
+   ],
+   "parts": [
+    {
+     "id": "a-_nominalizing_prefix",
+     "role": "affix",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "bo_return",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "a-_nominalizing_prefix",
+     "display": "à-",
+     "gloss": "nominalizing prefix",
+     "bound": true,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": false,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "bo_return",
+     "display": "bọ̀",
+     "gloss": "to return, to come here, to arrive",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "dabo_until_return",
+   "display": "dàbọ̀",
+   "gloss": "Literally: until the return; until [we] arrive back. Typically seen in phrases saying goodbye (ó dàbọ̀).",
+   "glossFull": "Literally: until the return; until [we] arrive back. Typically seen in phrases saying goodbye (ó dàbọ̀).",
+   "role": "half",
+   "roleFrom": "override",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "di_become",
+     "role": "word",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "abo_arrival",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "di_become",
+     "display": "di",
+     "gloss": "to become; to change to something else",
+     "bound": false,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "abo_arrival",
+     "display": "àbọ̀",
+     "gloss": "Arrival, returning, or coming back.",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": true
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": false,
+   "pictureComplete": false
+  },
+  {
+   "id": "mo_fe_i_want",
+   "display": "mo fẹ́",
+   "gloss": "I want",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "override",
+   "pos": "phrase",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "mo_i",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "fe_want",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "mo_i",
+     "display": "mo",
+     "gloss": "I (first-person singular personal pronoun)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "fe_want",
+     "display": "fẹ́",
+     "gloss": "to want, to desire, to love",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "seun_do_well",
+   "display": "ṣeun",
+   "gloss": "To do something. Typically: to do something well, to act kindly, or to do a good deed.",
+   "glossFull": "To do something. Typically: to do something well, to act kindly, or to do a good deed.",
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "se_to_do",
+     "role": "word",
+     "here": null,
+     "counts": true
+    },
+    {
+     "id": "ohun_thing",
+     "role": "word",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "se_to_do",
+     "display": "ṣe",
+     "gloss": "to do",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    },
+    {
+     "id": "ohun_thing",
+     "display": "ohun",
+     "gloss": "thing",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "ni_to_be",
+   "display": "ni",
+   "gloss": "to be (to have a quality or identification)",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "override",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "ni_at"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "ma_se_do_not",
+   "display": "má ṣe",
+   "gloss": "Don't! Can be used as a command on its own, or in a more complete sentence.",
+   "glossFull": "Don't! Can be used as a command on its own, or in a more complete sentence.",
+   "role": "chunk",
+   "roleFrom": "override",
+   "pos": "intj",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "ma_not",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "se_to_do",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "ma_not",
+     "display": "má",
+     "gloss": "Do not",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    },
+    {
+     "id": "se_to_do",
+     "display": "ṣe",
+     "gloss": "to do",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "nle_hi",
+   "display": "ǹlẹ́",
+   "gloss": "Hello / Hi: A casual greeting used to acknowledge the presence of a peer, a friend, or someone younger.",
+   "glossFull": "Hello / Hi: A casual greeting used to acknowledge the presence of a peer, a friend, or someone younger.",
+   "role": "chunk",
+   "roleFrom": "override",
+   "pos": "intj",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "nle_on_ground"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "e_nle_hello",
+   "display": "ẹ ǹlẹ́",
+   "gloss": "Hello / Greetings: The respectful or plural form of the greeting. Used when addressing an elder, a superior, a stranger, or a group of people",
+   "glossFull": "Hello / Greetings: The respectful or plural form of the greeting. Used when addressing an elder, a superior, a stranger, or a group of people",
+   "role": "chunk",
+   "roleFrom": "override",
+   "pos": "intj",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "e_you",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "nle_hi",
+     "role": "chunk",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "e_you",
+     "display": "ẹ",
+     "gloss": "you (second-person plural or honorific personal pronoun)",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "nle_hi",
+     "display": "ǹlẹ́",
+     "gloss": "Hello / Hi: A casual greeting used to acknowledge the presence of a peer, a friend, or someone younger.",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
   }
  ],
  "pieces": [
@@ -12570,6 +13793,25 @@
    "breakdown": null,
    "so": null,
    "recorded": false
+  },
+  {
+   "id": "abe_under",
+   "display": "abẹ́",
+   "gloss": "under",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "recorded": true
   },
   {
    "id": "abi-_prefix",
@@ -12890,6 +14132,27 @@
    "recorded": false
   },
   {
+   "id": "di_become",
+   "display": "di",
+   "gloss": "to become; to change to something else",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "di_bind"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "recorded": true
+  },
+  {
    "id": "eja_fish",
    "display": "ẹja",
    "gloss": "fish",
@@ -12974,6 +14237,25 @@
    "breakdown": null,
    "so": null,
    "recorded": false
+  },
+  {
+   "id": "iho_hole",
+   "display": "ihò",
+   "gloss": "hole, empty space, cavity",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": true,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "recorded": true
   },
   {
    "id": "ika_finger",
@@ -13308,42 +14590,10 @@
    "recorded": false
   },
   {
-   "id": "seun_do_well",
-   "display": "ṣeun",
-   "gloss": "To do something. Typically: to do something well, to act kindly, or to do a good deed.",
-   "glossFull": "To do something. Typically: to do something well, to act kindly, or to do a good deed.",
-   "role": "word",
-   "roleFrom": "dictionary",
-   "pos": "verb",
-   "notStandalone": false,
-   "labels": [],
-   "loan": null,
-   "reviewed": false,
-   "homographs": [],
-   "toneTwins": [],
-   "parts": [
-    {
-     "id": "se_to_do",
-     "role": "word",
-     "here": null,
-     "counts": true
-    },
-    {
-     "id": "ohun_thing",
-     "role": "word",
-     "here": null,
-     "counts": false
-    }
-   ],
-   "breakdown": "teach",
-   "so": null,
-   "recorded": false
-  },
-  {
-   "id": "si_toward",
-   "display": "sí",
-   "gloss": "to, at, toward (used when movement is implied)",
-   "glossFull": null,
+   "id": "sibe_to_there",
+   "display": "síbẹ̀",
+   "gloss": "To there (state of action)",
+   "glossFull": "To there (state of action)",
    "role": "grammar",
    "roleFrom": "dictionary",
    "pos": "prep",
@@ -13353,8 +14603,21 @@
    "reviewed": false,
    "homographs": [],
    "toneTwins": [],
-   "parts": [],
-   "breakdown": null,
+   "parts": [
+    {
+     "id": "si_toward",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "ibe_there",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
    "so": null,
    "recorded": true
   },
@@ -13451,13 +14714,12 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
+    "abo_arrival",
     "amotekun_cheetah",
     "ana_yesterday",
     "aworan_picture"
    ],
-   "wordsNotInKit": [
-    "abo_arrival"
-   ]
+   "wordsNotInKit": []
   },
   "aaro_morning": {
    "id": "aaro_morning",
@@ -13486,11 +14748,11 @@
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "labe_under",
     "sabe_beneath"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "abi-_prefix": {
    "id": "abi-_prefix",
@@ -13529,15 +14791,16 @@
    "display": "àbọ̀",
    "gloss": "Arrival, returning, or coming back.",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
-   "words": [],
+   "words": [
+    "dabo_until_return"
+   ],
    "wordsNotInKit": [
-    "dabo_until_return",
     "kaabo_welcome"
    ]
   },
@@ -13948,7 +15211,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
    "words": [],
@@ -13968,11 +15231,11 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
+    "beeni_yes",
     "ma_se_bee_stop_that"
    ],
    "wordsNotInKit": [
-    "beeko_no",
-    "beeni_yes"
+    "beeko_no"
    ]
   },
   "bo_return": {
@@ -13980,16 +15243,16 @@
    "display": "bọ̀",
    "gloss": "to return, to come here, to arrive",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "abo_arrival"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "da_create": {
    "id": "da_create",
@@ -14030,10 +15293,10 @@
    "display": "dàbọ̀",
    "gloss": "Literally: until the return; until [we] arrive back. Typically seen in phrases saying goodbye (ó dàbọ̀).",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
    "words": [],
@@ -14097,13 +15360,13 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "dabo_until_return"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "di_bind": {
    "id": "di_bind",
@@ -14219,10 +15482,10 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
-    "e_joo_please"
+    "e_joo_please",
+    "e_nle_hello"
    ],
    "wordsNotInKit": [
-    "e_nle_hello",
     "e_se_thank_you",
     "tie_yours"
    ]
@@ -14538,11 +15801,10 @@
    "pictureInDatabase": true,
    "hasParts": false,
    "words": [
+    "iho_eti_ear_canal",
     "ranti_remember"
    ],
-   "wordsNotInKit": [
-    "iho_eti_ear_canal"
-   ]
+   "wordsNotInKit": []
   },
   "ewe_leaf": {
    "id": "ewe_leaf",
@@ -14568,7 +15830,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -14604,11 +15866,10 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
-    "ife_love"
-   ],
-   "wordsNotInKit": [
+    "ife_love",
     "mo_fe_i_want"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "feerefe_lightly": {
    "id": "feerefe_lightly",
@@ -14618,7 +15879,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -14809,15 +16070,16 @@
    "display": "ibẹ̀",
    "gloss": "there, that place",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
+   "words": [
+    "nibe_there"
+   ],
    "wordsNotInKit": [
-    "nibe_there",
     "sibe_to_there"
    ]
   },
@@ -14896,9 +16158,10 @@
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
+   "words": [
+    "iho_eti_ear_canal"
+   ],
    "wordsNotInKit": [
-    "iho_eti_ear_canal",
     "iho_eyin_cavity",
     "iho_imu_nostril"
    ]
@@ -15040,12 +16303,11 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
-    "ijapa_inu_omi_aquatic_turtle"
-   ],
-   "wordsNotInKit": [
+    "ijapa_inu_omi_aquatic_turtle",
     "ninu_inside",
     "sinu_into"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "iran_sight": {
    "id": "iran_sight",
@@ -15135,15 +16397,16 @@
    "display": "ìta",
    "gloss": "outside",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
+   "words": [
+    "nita_outside"
+   ],
    "wordsNotInKit": [
-    "nita_outside",
     "sita_outside"
    ]
   },
@@ -15416,8 +16679,8 @@
    "display": "kú",
    "gloss": "A specialized verb used to form greetings based on a person's current action, state, or the time of day. Usually translates to \"greetings on...\" or \"wishes for...\"",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -15538,11 +16801,11 @@
    "words": [
     "ma_fowo_kan_an_no_touch",
     "ma_se_bee_stop_that",
+    "ma_se_do_not",
     "ma_sunkun_not_cry"
    ],
    "wordsNotInKit": [
-    "asoromagbesi_radio",
-    "ma_se_do_not"
+    "asoromagbesi_radio"
    ]
   },
   "mi_my": {
@@ -15595,10 +16858,10 @@
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "mo_fe_i_want"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "mo_know": {
    "id": "mo_know",
@@ -15713,21 +16976,21 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
+    "labe_under",
     "lale_at_night",
     "lodun_in_year",
+    "lori_atop",
+    "nibe_there",
+    "ninu_inside",
     "nisinyii_now",
+    "nita_outside",
     "nle_at_home",
     "rin_lara_tickle"
    ],
    "wordsNotInKit": [
-    "labe_under",
     "loke_above",
-    "lori_atop",
-    "nibe_there",
     "nibi_here",
-    "ninu_inside",
-    "nisale_bottom",
-    "nita_outside"
+    "nisale_bottom"
    ]
   },
   "ni_to_be": {
@@ -15735,16 +16998,17 @@
    "display": "ni",
    "gloss": "to be (to have a quality or identification)",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
-    "bawo_ni_how_are_you",
+   "words": [
     "beeni_yes"
+   ],
+   "wordsNotInKit": [
+    "bawo_ni_how_are_you"
    ]
   },
   "nibe_there": {
@@ -15752,32 +17016,32 @@
    "display": "níbẹ̀",
    "gloss": "There (state of rest)",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "nibeyen_right_there"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "nle_hi": {
    "id": "nle_hi",
    "display": "ǹlẹ́",
    "gloss": "Hello / Hi: A casual greeting used to acknowledge the presence of a peer, a friend, or someone younger.",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "e_nle_hello"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "nle_on_ground": {
    "id": "nle_on_ground",
@@ -16010,11 +17274,10 @@
    "pictureInDatabase": true,
    "hasParts": false,
    "words": [
-    "ounje_food"
-   ],
-   "wordsNotInKit": [
+    "ounje_food",
     "seun_do_well"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "ohun_voice": {
    "id": "ohun_voice",
@@ -16069,8 +17332,8 @@
    "display": "òkè",
    "gloss": "mountain, hill; top, topmost",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -16242,11 +17505,11 @@
    "hasParts": false,
    "words": [
     "irori_pillow",
+    "lori_atop",
     "orunkun_knee",
     "pari_finish"
    ],
    "wordsNotInKit": [
-    "lori_atop",
     "sori_atop"
    ]
   },
@@ -16322,7 +17585,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
    "words": [],
@@ -16640,7 +17903,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -16661,13 +17924,12 @@
    "hasParts": false,
    "words": [
     "ma_se_bee_stop_that",
+    "ma_se_do_not",
     "sere_play",
+    "seun_do_well",
     "subu_to_fall"
    ],
-   "wordsNotInKit": [
-    "ma_se_do_not",
-    "seun_do_well"
-   ]
+   "wordsNotInKit": []
   },
   "sere_play": {
    "id": "sere_play",
@@ -16690,10 +17952,10 @@
    "display": "ṣeun",
    "gloss": "To do something. Typically: to do something well, to act kindly, or to do a good deed.",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
    "words": [
@@ -16708,19 +17970,19 @@
    "display": "sí",
    "gloss": "to, at, toward (used when movement is implied)",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
-    "sile_downward"
+    "sabe_beneath",
+    "sile_downward",
+    "sinu_into"
    ],
    "wordsNotInKit": [
-    "sabe_beneath",
     "sibe_to_there",
-    "sinu_into",
     "sisale_to_bottom",
     "sita_outside",
     "soke_up",
@@ -16739,10 +18001,10 @@
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "sibeyen_to_right_there"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "sile_downward": {
    "id": "sile_downward",
@@ -17144,12 +18406,11 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
-    "iyen_that_thing_person"
-   ],
-   "wordsNotInKit": [
+    "iyen_that_thing_person",
     "nibeyen_right_there",
     "sibeyen_to_right_there"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "yii_this": {
    "id": "yii_this",

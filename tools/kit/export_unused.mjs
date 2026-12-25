@@ -25,6 +25,7 @@ import path from 'node:path';
 import { deriveRole, spareOverrides, plain, twins, counts } from './roles.mjs';
 import { openDictionary, platformDir, scrub } from './db.mjs';
 import { openProcessor, toMp3 } from './audio.mjs';
+import { correct, unlinked } from './corrections.mjs';
 
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, flag = (k) => process.argv.includes(`--${k}`);
 const PLATFORM = platformDir(arg('platform')), SETTINGS = arg('settings');
@@ -44,11 +45,17 @@ const { q } = database, db = database;
 const words = await q(`select g.word_id, g.display_text, coalesce(g.english_gloss, g.definition) gloss, g.definition, g.english_gloss, g.pos, coalesce(g.pos, c.pin ->> 'pos') role_pos, g.entry_type, g.only_in_derived_terms bound,
     g.usage_labels, g.borrowed_from, g.borrowed_term, exists (select 1 from word_decisions d where d.word_id = g.word_id and d.axis = 'entry') entry_decided
   from golden_record g left join upstream_citations c on c.word_id = g.word_id`);
+correct('word', words, (w) => w.word_id, { say: console.log });
 const dict = new Map(words.map((w) => [w.word_id, { ...w, display: nfc(w.display_text) }]));
 const compRows = await q('select word_id, component_word_id from golden_record_components order by word_id, component_position');
 const comps = new Map(); for (const r of compRows) (comps.get(r.word_id) ?? comps.set(r.word_id, []).get(r.word_id)).push(r.component_word_id);
 const atomic = new Set((await q(`select distinct word_id from contributions where axis='etymology' and status='active' and excluded_at is null and proposed_value->>'componentsAction'='confirm_atomic'`)).map((r) => r.word_id));
 const takes = await q(`select u.utterance_id::text id, u.word_id, u.take_number, s.display_name voice, r.release_state rights from utterances u join speakers s using (speaker_id) left join speaker_release_rights r using (speaker_id) where coalesce(u.raw_audio_data, u.audio_data) is not null`);
+const exRows = await q(`select e.example_id::text id, e.word_id, e.example_type, e.example_text, e.translation, e.recorded_word_text, e.submitted_at, e.excluded_at is not null excluded,
+    u.display_name author, cr.release_state text_rights, s.display_name voice, sr.release_state voice_rights, octet_length(e.audio_data) bytes
+  from word_examples e join users u on u.user_id = e.submitted_by left join contributor_release_rights cr on cr.user_id = u.user_id
+  left join speakers s on s.user_id = u.user_id left join speaker_release_rights sr on sr.speaker_id = s.speaker_id order by e.submitted_at, e.example_id`);
+correct('example', exRows, (e) => e.id, { say: console.log }); // here, before anything is written
 const recorded = new Set(takes.map((t) => t.word_id));
 const obs = await q('select observation_id::text id, utterance_id::text utt from syllable_observations where coalesce(raw_audio_data, audio_data) is not null');
 const pictured = new Set((await q('select distinct word_id from word_images')).map((r) => r.word_id));
@@ -112,19 +119,15 @@ console.log(`parts.json: ${partWords.length} kit words, ${partsCounts.kitWordsWi
 if (flag('parts-only')) { await db.end(); process.exit(0); }
 
 // ---------------------------------------------------------------------------------------------------- examples
-const exRows = await q(`select e.example_id::text id, e.word_id, e.example_type, e.example_text, e.translation, e.recorded_word_text, e.submitted_at, e.excluded_at is not null excluded,
-    u.display_name author, cr.release_state text_rights, s.display_name voice, sr.release_state voice_rights, octet_length(e.audio_data) bytes
-  from word_examples e join users u on u.user_id = e.submitted_by left join contributor_release_rights cr on cr.user_id = u.user_id
-  left join speakers s on s.user_id = u.user_id left join speaker_release_rights sr on sr.speaker_id = s.speaker_id order by e.submitted_at, e.example_id`);
 // Tokens: the sentence's words in order, each matched to a kit word by exact spelling (case aside). Where one spelling is several
 // kit words, the word the example was written for wins; otherwise the token carries every candidate and kitId stays null.
 const lower = (s) => nfc(s).toLocaleLowerCase('en'), bare = (s) => lower(s).normalize('NFD').replace(/[\u0300\u0301\u0304\u0302\u030c]/g, '').normalize('NFC');
 const bySpelling = new Map(), byLetters = new Map();
 for (const k of kit.words) { if (/\s/.test(k.display)) continue; const a = lower(k.display).replace(/^-|-$/g, ''); (bySpelling.get(a) ?? bySpelling.set(a, []).get(a)).push(k.id); const b = bare(a); (byLetters.get(b) ?? byLetters.set(b, []).get(b)).push(k.id); }
 const phrases = kit.words.filter((k) => /\s/.test(k.display)).map((k) => ({ id: k.id, key: ` ${lower(k.display).replace(/[.,!?;:"“”()]/g, '')} ` }));
-const tokenise = (text, wordId) => nfc(text).split(/\s+/).map((raw) => raw.replace(/^[.,!?;:"“”‘()…]+|[.,!?;:"“”’()…]+$/g, '')).filter(Boolean).map((text) => {
+const tokenise = (text, wordId, exampleId) => nfc(text).split(/\s+/).map((raw) => raw.replace(/^[.,!?;:"“”‘()…]+|[.,!?;:"“”’()…]+$/g, '')).filter(Boolean).map((text) => {
   const k = lower(text), hits = (bySpelling.get(k) ?? []).filter((id) => !(dict.get(id)?.bound || /^-|-$/.test(kitById.get(id).display))), near = (byLetters.get(bare(k)) ?? []).filter((id) => !hits.includes(id) && !/^-|-$/.test(kitById.get(id).display));
-  const kitId = hits.length === 1 ? hits[0] : hits.includes(wordId) ? wordId : null;
+  const kitId = hits.length === 1 ? hits[0] : hits.includes(wordId) ? wordId : null, not = unlinked(exampleId, text, kitId); if (not) return { text, kitId: null, unlinked: not };
   return { text, kitId, ...(hits.length > 1 ? { kitCandidates: hits } : {}), ...(!hits.length && near.length ? { sameLettersOtherTones: near } : {}) };
 });
 // Whether the sentence holds the word it was written for: 'exact', 'other tones' (same letters, different tone marks: often the
@@ -140,7 +143,7 @@ for (const [i, e] of exRows.entries()) {
   const person = PERSON[e.voice], why = e.excluded ? 'excluded by a curator' : e.text_rights !== 'agreed' || e.voice_rights !== 'agreed' ? 'release not agreed' : !person ? 'a voice the kit does not label' : !dict.has(e.word_id) ? 'its word is no longer in the dictionary' : null;
   if (why) { leftOut.push(why); continue; }
   if (LIMIT && examples.length >= LIMIT) break;
-  const written = nfc(e.example_text), display = written.replace(/\s+/g, ' ').replace(/\s*[–—-]\s*$/, '').trim(), tokens = tokenise(display, e.word_id), head = dict.get(e.word_id), rel = `audio/ex-${e.id}.mp3`, to = path.join(KIT, rel), norm = ` ${lower(display).replace(/[.,!?;:"“”()]/g, '')} `;
+  const written = nfc(e.example_text), display = written.replace(/\s+/g, ' ').replace(/\s*[–—-]\s*$/, '').trim(), tokens = tokenise(display, e.word_id, e.id), head = dict.get(e.word_id), rel = `audio/ex-${e.id}.mp3`, to = path.join(KIT, rel), norm = ` ${lower(display).replace(/[.,!?;:"“”()]/g, '')} `;
   const wordIds = [...new Set([e.word_id, ...tokens.map((t) => t.kitId).filter(Boolean)])];
   const row = { id: e.id, kind: KIND[e.example_type], display, gloss: (e.translation ?? '').trim(), wordId: e.word_id, wordIds, wordInKit: kitById.has(e.word_id), tokens,
     ...(display !== written ? { displayAsWritten: written } : {}), wordInText: inText(display, head.display),

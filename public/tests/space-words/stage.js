@@ -7,14 +7,14 @@ const H = 2.3, LIMIT = 1.02, DOOR = .74, HIGH = 1.46, DEEP = .95; // wall height
 const canvas = document.getElementById('c'), t0 = performance.now(), sheet = paintSheet(), one = material(texture(sheet.canvas), false), two = material(one.map, true), unseen = new THREE.MeshBasicMaterial({ visible: false });
 const R3 = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' }); R3.outputColorSpace = 'srgb-linear'; // colours go to the screen exactly as mixed
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .3, 60);
-export const WALLS = [lt(T.yellow, .42), lt(T.blue, .42), lt(T.red, .42), lt(T.green, .5), lt(mix(T.yellow, T.red, .45), .3), lt(T.grey, .1), lt(mix(T.blue, T.red, .5), .45), lt(mix(T.green, T.yellow, .45), .35), lt(mix(T.blue, T.green, .5), .5), lt(T.earth, .3)];
+export const WALLS = []; // the wall colours, by number: handed over with the house (palette.mjs makes them)
 export const clothOf = (i) => CLOTH[CLOTH_CELLS[i].name];
 const ground = (i) => mix(lt(WALLS[i], .35), T.black, .14);
 
 // ---- pictures
-const pics = new Map();
+const pics = new Map(), KEPT = 60; // pictures kept at hand, the last ones used: open ones take a megabyte each, and the house has over a hundred
 /** A kit picture, or null when it does not come. */
-export const picture = (url) => { if (!pics.has(url)) pics.set(url, new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { pics.delete(url); res(null); }; i.crossOrigin = 'anonymous'; i.src = url; setTimeout(() => res(null), 6000); })); return pics.get(url); };
+export const picture = (url) => { const had = pics.get(url); if (had) { pics.delete(url); pics.set(url, had); } else pics.set(url, new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { pics.delete(url); res(null); }; i.crossOrigin = 'anonymous'; i.src = url; setTimeout(() => res(null), 6000); })); if (pics.size > KEPT) pics.delete(pics.keys().next().value); return pics.get(url); };
 // What stands for a word, painted by hand; every other picture is the kit's own, on a card. w: metres across
 const PAINT = { ero_amohunmaworan_television: { tv: 1, cell: 'tvon', w: .7 }, amohunmaworan_television: { cell: 'tvon', w: .5 }, ero_asoromagbesi_radio: { cell: 'radio', w: .62 }, asoromagbesi_radio: { cell: 'radio', w: .46 }, ero_machine: { cell: 'mill', w: .5, gear: 1 }, aworan_picture: { cell: 'photo', w: .58 }, 'ile-iwe_school': { cell: 'school', w: .7, model: T.blue }, ile_idana_kitchen: { cell: 'kitchen', w: .7, model: T.earth }, ile_home: { cell: 'house', w: .5, model: T.red }, iwe_book: { cell: 'book', w: .5 },
   ketekete_abila_zebra: { cell: 'zebra', w: .72 }, ketekete_donkey: { cell: 'donkey', w: .54 }, omo_ologbo_kitten: { cell: 'kitten', w: .56 }, omo_ehoro_baby_bunny: { cell: 'bunny', w: .54 }, ehoro_rabbit: { cell: 'rabbit', w: .44 }, abila_striped: { cell: 'stripes', w: .42 }, oko_ayokele_car: { cell: 'car', w: .76 }, oko_panapana_firetruck: { cell: 'truck', w: .82 }, ounje_food: { cell: 'meal', w: .62 }, ijapa_inu_omi_aquatic_turtle: { cell: 'tank', w: .7, turtle: 1 }, irori_pillow: { cell: 'pillow', w: .62 }, ina_fire: { cell: 'flame', w: .4 }, omi_water: { cell: 'jug', w: .46 },
@@ -103,8 +103,9 @@ async function build(spec) {
     if (top) { const g = new THREE.Group(); g.position.set(0, bh + .005, -.03); hh += Math.min(.42, top[1]); const k = Math.min(1, .42 / top[1]); for (const m of top[2]) { m.scale.multiplyScalar(k); m.position.multiplyScalar(k); } g.add(...top[2]); const p = stand('b:' + n.id, x, bz, bw, hh, meshes, { y, cy: bh / 2 }); p.g.add(g); r.turners.push(g); for (const m of top[2]) r.hits.push({ key: 'b:' + n.id, m, thing: p }); } else stand('b:' + n.id, x, bz, bw, hh, meshes, { y, cy: bh / 2 });
   });
   // the family, on a bow behind and beside the block; between two doors rather than in front of one where that can be
-  const rad = S * .74, span = nm > 1 ? Math.min(200, 74 * (nm - 1)) : 0; spec.members.forEach((n, i) => {
-    const A = (nm > 1 ? -span / 2 + span * i / (nm - 1) : -42) * Math.PI / 180, x = Math.sin(A) * rad * 1.02, z = -Math.cos(A) * rad * .92 + .06, [w, h, m] = face_(n), who = PAINT[n.id]?.who, y = who ? 0 : .22;
+  // A family too big for one bow stands in two, the one behind on taller boxes, so that every name can be read
+  const back = nm > 8 ? Math.ceil(nm * .56) : nm; spec.members.forEach((n, i) => {
+    const rear = i < back, k = rear ? i : i - back, of = rear ? back : nm - back, rad = S * (nm === back ? .74 : rear ? .8 : .5), span = of > 1 ? Math.min(rear ? 200 : 170, 74 * (of - 1)) : 0, A = (of > 1 ? -span / 2 + span * k / (of - 1) : -42) * Math.PI / 180, x = Math.sin(A) * rad * 1.02, z = -Math.cos(A) * rad * .92 + .06, [w, h, m] = face_(n), who = PAINT[n.id]?.who, y = who ? 0 : rear && back < nm ? .5 : .22;
     const blot = B0((q) => gd(q, 'blot', .05, .02, w * 1.3, .4, sh, .013)); blot.position.set(x, 0, z); group.add(blot); if (!who) { const p = B0((q) => box(q, -.26, .26, 0, y, -.17, .17, lt(tin(i + 1), .15), { line: .014 })); p.position.set(x, 0, z); group.add(p); r.solid.push(p); }
     stand('m:' + n.id, x, z, w, h, m, { flat: 1, y });
   });

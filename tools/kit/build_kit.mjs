@@ -19,6 +19,9 @@
 // recording. While one exists that the kit cannot take yet, every build says so, with the reason, first and last. The build that takes
 // it retires the stand-in and deletes its audio, and check_kit fails if a page still names the file.
 //
+// Corrections (corrections.json): what the owner has decided and the dictionary does not say yet. Applied while the dictionary has the old
+// value; the build says when one is no longer needed, and stops when the dictionary has some third value.
+//
 // New words: a recorded word the kit lacks goes in only with a passing tone verdict, as before (add_recordings.mjs). Verdicts
 // judge a person's recordings, so they are never stored here: pass the file, { rows: [{ utt, word, verdict, written, heard,
 // pWritten, margin, slow }] }. Without one, new words are listed as waiting. The dictionary platform's scripts/buildDevGameKit.mjs
@@ -33,6 +36,7 @@ import { deriveRole, plain, letters } from './roles.mjs';
 import { GRAMMAR, HELD, FAULT, PERSON, LEGACY_IDENTITY, decide } from './rules.mjs';
 import { report } from './diff_kit.mjs';
 import * as standins from './standins.mjs';
+import { correct } from './corrections.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'); process.chdir(ROOT);
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d, flag = (k) => process.argv.includes(`--${k}`);
@@ -43,8 +47,8 @@ const old = read(at('content.json')), have = new Map(old.words.map((w) => [w.id,
 
 // ------------------------------------------------------------------------------------------------ 1. the dictionary
 const db = await openDictionary({ platform: PLATFORM, settings: arg('settings') }).catch((e) => { console.error(scrub(e)); process.exit(2); });
-const dict = new Map((await db.q(`select g.word_id id, g.display_text, g.syllables, g.definition, g.english_gloss, g.pos, coalesce(g.pos, c.pin ->> 'pos') role_pos, g.only_in_derived_terms bound, g.usage_labels
-  from golden_record g left join upstream_citations c on c.word_id = g.word_id`)).map((w) => [w.id, { ...w, display: nfc(w.display_text) }]));
+const dict = new Map(correct('word', await db.q(`select g.word_id id, g.display_text, g.syllables, g.definition, g.english_gloss, g.pos, coalesce(g.pos, c.pin ->> 'pos') role_pos, g.only_in_derived_terms bound, g.usage_labels
+  from golden_record g left join upstream_citations c on c.word_id = g.word_id`), (w) => w.id).map((w) => [w.id, { ...w, display: nfc(w.display_text) }]));
 const comps = new Map(); for (const r of await db.q('select word_id, component_word_id from golden_record_components order by word_id, component_position')) (comps.get(r.word_id) ?? comps.set(r.word_id, []).get(r.word_id)).push(r.component_word_id);
 const takes = await db.q(`select u.utterance_id::text id, u.word_id, u.take_number style, u.use_state, u.recorded_display_text spelled, u.recorded_at, s.display_name voice, r.release_state rights
   from utterance_takes u join speakers s using (speaker_id) left join speaker_release_rights r using (speaker_id) where coalesce(u.raw_audio_data, u.audio_data) is not null order by u.recorded_at`);

@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-23T06:15:58.662Z",
+ "builtAt": "2026-12-25T18:37:37.098Z",
  "note": "Candidates for a person to confirm. Nothing here is an answer. Set \"decision\" to the index of the right candidate, \"none\" (the word has no parts), or \"other\" with the parts written out. Shape-rule candidates are often wrong (see mining_report.json).",
  "credit": "Candidates from \"wiktionary-template\" and \"wiktionary-prose\", and the glosses of their parts, come from Wiktionary (en.wiktionary.org) by way of kaikki.org: Creative Commons Attribution-ShareAlike 4.0. Keep this credit with them.",
  "undecided": [
@@ -1253,9 +1253,9 @@
        "form": "ni",
        "gloss": "to be (to have a quality or identification)",
        "bound": false,
-       "kitId": null,
-       "hasAudio": false,
-       "sameSpellingInKit": 0
+       "kitId": "ni_to_be",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
       },
       {
        "form": "ejò",
@@ -1330,9 +1330,9 @@
        "form": "ni",
        "gloss": "to be",
        "bound": false,
-       "kitId": null,
-       "hasAudio": false,
-       "sameSpellingInKit": 0
+       "kitId": "ni_to_be",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
       }
      ],
      "note": "noun: person, one",
@@ -2272,6 +2272,39 @@
        "kitId": "ni_at",
        "hasAudio": true,
        "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ita_outside",
+   "display": "ìta",
+   "gloss": "outside",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "ta",
+       "gloss": "to grow, to form, to become big",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
       }
      ],
      "note": "the verb is a Wiktionary verb",

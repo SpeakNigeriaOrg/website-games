@@ -56,7 +56,7 @@ if (unknown.size) console.log(`note: sentence_senses.mjs names words the kit doe
 const texts = new Set(examples.map((e) => e.display)); for (const s of [...HOLD.map((h) => h.text), ...DOUBTS.flatMap((d) => [...(d.in ?? []), ...(d.not ?? [])])]) if (!texts.has(nfc(s))) console.log(`note: sentence_senses.mjs quotes a sentence examples.json no longer has (respelled? then its line can go): ${s}`);
 for (const e of examples) {
   const words = e.tokens.map((t) => t.text), tokens = e.tokens.map((t, i) => {
-    const doubt = t.kitId && DOUBTS.find((d) => d.kit === t.kitId && (!d.in || d.in.includes(e.display)) && !(d.not ?? []).includes(e.display) && !d.unless?.test(e.gloss)), id = doubt ? null : t.kitId, role = id && byId.get(id)?.role, frame = frameOf(words, i, e.gloss);
+    const doubt = t.kitId && DOUBTS.find((d) => d.kit === t.kitId && (!d.in || d.in.includes(e.display)) && !(d.not ?? []).includes(e.display) && !d.unless?.test(e.gloss)) || (t.unlinked && { kit: t.unlinked.id, as: 'small', why: t.unlinked.why }), id = doubt ? null : t.kitId, role = id && byId.get(id)?.role, frame = frameOf(words, i, e.gloss);
     const kind = NAMES.has(low(t.text)) ? 'name' : doubt?.as === 'small' || (role && !['word', 'chunk', 'name'].includes(role)) || (!id && SMALL.has(low(t.text))) || inFrame(words, i, e.gloss) ? 'small' : 'content';
     const o = { kind }; if (frame && kind === 'small') o.frame = frame;
     if (id) { o.id = id; o.by = 'kit'; } else {

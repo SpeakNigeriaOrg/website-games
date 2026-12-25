@@ -1,13 +1,12 @@
 // Which things in the room share a part of their name. Everything here is read from the kit (content/parts.json); nothing is worked out from spelling.
 // A split the kit marks "hold" is not shown (plan/spec/words-and-curriculum.md, 2.5): it waits for a speaker. "teach" and "mention" are shown.
-// One exception, asked for by the owner after playing The Room: that the television's name has "picture" in it. That part alone is let through.
-const SHOWN = ['teach', 'mention'], LET = { amohunmaworan_television: ['aworan_picture'] };
+const SHOWN = ['teach', 'mention'];
 
 export function reader(parts) {
   const row = new Map([...parts.pieces, ...parts.words].map((w) => [w.id, w])), info = (id) => row.get(id) ?? parts.parts[id] ?? null;
   /** The parts a name comes apart into on the screen, in order. */
   const split = (id) => { const w = row.get(id); return w && SHOWN.includes(w.breakdown) ? (w.components ?? w.parts).map((c) => ({ id: c.id, display: c.display ?? info(c.id)?.display })) /* a piece that comes apart itself has only parts */ : []; };
-  const next = (id) => { const w = row.get(id); if (!w) return []; const l = SHOWN.includes(w.breakdown) ? w.parts : (w.parts ?? []).filter((p) => LET[id]?.includes(p.id)); return l.map((p) => p.id); };
+  const next = (id) => { const w = row.get(id); return w && SHOWN.includes(w.breakdown) ? w.parts.map((p) => p.id) : []; };
   const under = (id, out = new Set()) => { for (const p of next(id)) if (!out.has(p)) { out.add(p); under(p, out); } return out; };
   const has = (id, part) => id === part || under(id).has(part);
   /** The families among some words: [{ part, display, members }], two or more members each. A part that only ever comes inside a bigger shared part is left out. */
