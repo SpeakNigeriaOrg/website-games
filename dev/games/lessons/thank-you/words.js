@@ -7,11 +7,11 @@ import { hush, say } from './sound.js';
 const KIT = new URL('../../content/', import.meta.url).href; let GL = {};
 export const bindWords = (W) => { GL = W.gloss; setBefore(hush); };
 const means = (k) => { const m = GL[k]; if (!m) throw new Error('no meaning for ' + k); return m; }, form = (k) => k.split(':')[0];
-/** A form or sentence, one button for each word. as: { 'fún': 'fún:give' } where a spelling has its second meaning. */
-export function words(t, { as = {}, cls = '' } = {}) {
+/** A form or sentence, one button for each word. as: { 'fún': 'fún:give' } where a spelling has its second meaning. lead: a class for the first word. */
+export function words(t, { as = {}, cls = '', lead = '' } = {}) {
   const box = el('span', { class: ('gws ' + cls).trim(), lang: 'yo' });
   for (const b of gloss(box, { text: t })) { const f = bare(b.textContent), m = means(as[f] ?? f); if (GL[f] && f === 'ọlọ́run') b.addEventListener('click', () => setTimeout(() => { const h = document.querySelector('.gw-bubble:not([hidden]) b'); if (h?.firstChild.textContent === f) h.firstChild.textContent = 'Ọlọ́run'; }, 0)); /* a name keeps its capital */ b.means = async () => ({ g: m.g, short: m.g, full: null, url: m.audio ? media(KIT + m.audio) : null, mine: true }); }
-  return box;
+  if (lead) box.querySelector('.gw').classList.add(lead); return box;
 }
 /** The thanks, with its first word in the colour of its "you", each word to touch. */
 export function thanksWords(w, cls = '') { const box = words(w.yo, { cls: 'thanks ' + cls }), b = box.querySelector('.gw'); b.classList.add(bare(b.textContent) === 'o' ? 't-o' : 't-e'); return box; }

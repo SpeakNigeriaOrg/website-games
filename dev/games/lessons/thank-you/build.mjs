@@ -16,7 +16,7 @@ const line = (id, cuts = {}) => { const e = ex.find((x) => x.id.startsWith(id));
 
 const height = (s) => { const d = s.normalize('NFD'); return d.includes('\u0301') ? 'H' : d.includes('\u0300') ? 'L' : 'M'; };
 const TUNES = ['fila_hat', 'aga_chair', 'keke_bicycle', 'ekun_leopard', 'erin_elephant', 'o_se_thank_you', 'keru_carry_load', 'fun_mi_give_me', 'kele_quietly'];
-const tune = (id) => { const w = kit.get(id), s = w.syllables.map((x) => x.text); assert.equal(s.length, 2, id); return { ...word(id, 'tone'), syl: s, tune: s.map(height).join('') }; };
+const tune = (id) => { const w = kit.get(id), s = w.syllables.map((x) => x.text); assert.equal(s.length, 2, id); const m = tunes[id], ok = m?.clear && m.syl.length === 2; /* the voice is drawn only where the measurement is sure of itself */ return { ...word(id, 'tone'), syl: s, tune: s.map(height).join(''), ...(ok ? { spans: m.syl.map((x) => [x[2], x[3]]), pitch: m.pitch } : {}) }; };
 
 const DB = 'the dictionary', Q = '../../../../plan/etymology-queue/', WRITTEN = {
   ese: { yo: 'ẹ ṣé', en: 'thank you', kit: 'e_se_thank_you', from: DB, entry: 'golden_record e_se_thank_you', proof: Q + 'how-are-you.md' },
@@ -32,11 +32,11 @@ if (process.argv.includes('--db')) {
 }
 const written = Object.fromEntries(Object.entries(WRITTEN).map(([k, { yo, en, kit: id }]) => [k, { yo, en, ...(id && kit.has(id) ? { ...word(id), en } : { audio: null }) }]));
 
-const ose = kit.get('o_se_thank_you'), t = tunes.o_se_thank_you;
+const ose = kit.get('o_se_thank_you');
 const W = {
-  ose: { ...word('o_se_thank_you', 'tone'), en: 'thank you', syl: ose.syllables.map((s) => ({ yo: s.text, audio: there(s.audio), ms: Math.round(s.durationS * 1000) })), spans: t.syl.map((s) => [s[2], s[3]]), pitch: t.pitch }, // pitch: every 0.02 s, in semitones round Femi's middle
+  ose: { ...word('o_se_thank_you', 'tone'), en: 'thank you', syl: ose.syllables.map((s) => ({ yo: s.text, audio: there(s.audio), ms: Math.round(s.durationS * 1000) })), },
   ...written,
-  o: word('o_you'), e: word('e_you'), se: word('se_to_do'), ohun: word('ohun_thing'), sit: word('jokoo_sit'), nle: word('nle_hi'), soap: word('ose_soap'), foot: word('ese_leg'),
+  o: word('o_you'), e: word('e_you'), se: word('se_to_do'), ohun: word('ohun_thing'), sit: word('jokoo_sit'), nle: word('nle_hi'), enle: word('e_nle_hello'), soap: word('ose_soap'), foot: word('ese_leg'),
   help: line('554f914f'), waiting: line('ab91a955', { ese: [1, 2] }), morning: line('04063ede', { line: [0, 2] }), hello: line('1fa4b96d'),
   sitdown: line('d19650a3'), goodjob: line('84057377'), newyear: line('45414134', { adupe: [0, 1], a: [0, 0], dupe: [1, 1], odun_tuntun: [5, 6] }),
 };

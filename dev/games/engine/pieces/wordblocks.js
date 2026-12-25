@@ -1,0 +1,44 @@
+// Word bricks, from blocks/ (its bricks, its pieces on the table, its falling letters) with the letters worked out by wordweb/ (joinOf). A word stands as joined bricks. Touch a
+// brick and it comes away, whole, with what it means and its own voice; a letter the word has lost is struck through on it, and one whose tone has changed is underlined. A
+// piece may itself be made of pieces: touch it again. Put it back together at any time, and the lost letters fall off.
+//   word    { yo, en, audio, cut, parts: [part, …] }      part: { yo, en, audio, colour, tell: text, parts: [part, …], hear: () => node }
+//           tell: what is said as this piece comes away. Its forms are the lesson's; which letters are lost is worked out from them
+//   lead    the line before anything is touched           whole: what is said once it is back together
+import { joinOf } from '../../wordweb/words.js';
+import { btn, begin, bump, calm, el, fly, rules, text } from './base.js';
+rules('wordblocks', `
+.pb-table{background:linear-gradient(#1d5a63 0 136px,#e8b97f 136px 144px,#c98b4e 144px);padding:20px 8px 18px;text-align:center}
+.pb-word{display:inline-flex;align-items:flex-end;gap:2px;min-height:96px;font-size:clamp(46px,15cqw,76px);font-weight:700;line-height:1.5;filter:drop-shadow(0 7px 0 rgba(0,0,0,.22))}.pb{container-type:inline-size}
+.pb-brick{position:relative;display:inline-flex;align-items:center;min-height:46px;border:0;padding:.06em .28em .02em;min-width:48px;justify-content:center;background:var(--c);color:var(--ong,#fff);border-radius:.2em;box-shadow:inset 0 -.12em 0 rgba(0,0,0,.2),inset 0 .08em 0 rgba(255,255,255,.28);font-weight:700;line-height:1.5;white-space:nowrap}
+.pb-brick::before{content:"";position:absolute;left:.2em;right:.2em;top:-.17em;height:.19em;background:radial-gradient(circle at .3em 110%,var(--c) .22em,transparent .24em) 0 0/.68em 100% repeat-x;filter:brightness(1.1)}
+.pc .pb-word .pb-brick{font-size:inherit}.pb-word .pb-brick.out{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7);color:transparent}.pb-word .pb-brick.out::before{opacity:0}.pb-word.whole{animation:pb-snap .45s}@keyframes pb-snap{0%{scale:1.14 .88}45%{scale:.96 1.06}}
+.pb-brick i{font-style:normal}.pb-brick .gone{opacity:.62;text-decoration:line-through;text-decoration-thickness:.08em}.pb-brick .chg{text-decoration:underline dotted;text-underline-offset:.16em;text-decoration-thickness:.06em}
+.pb-tray{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px 8px;min-height:116px;margin-top:34px}.pb-piece{flex:1 1 88px;max-width:180px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px}.pb-piece .pb-brick{font-size:34px!important}
+.pb-card{background:var(--pc);border:3px solid var(--pi);border-bottom:7px solid var(--c);border-radius:14px;padding:6px 8px;width:100%;display:grid;justify-items:center;gap:6px;line-height:1.3}.pb-card>span:first-child{font-weight:700}.pb-card .pc-hear,.pb-card .pc-go{padding:6px 9px;font-size:16px!important;min-width:0;gap:6px;line-height:1.15;justify-content:center}.pb-card .pc-hear::before{border-width:7px 0 7px 11px}.pb-more{font-size:15px;text-decoration:underline}
+@container(max-width:420px){.pb-piece .pb-brick{font-size:27px!important;padding-left:.2em;padding-right:.2em}.pb-tray{gap:16px 6px}.pb-card{padding:6px 3px}.pb-card *{max-width:100%}.pb-card .mute,.pb-card .pc-none{padding:2px 4px;font-size:14px}}.pb-empty{flex:0 1 130px;height:86px;border:3px dashed rgba(255,255,255,.55);border-radius:14px}.pb-fall{position:fixed;z-index:30;font:700 34px Andika,sans-serif;pointer-events:none}`);
+const PAL = ['#dba02c', '#a33a2a', '#23523a', '#27609c', '#8a4c86'];
+export function mount(container, o) {
+  const P = begin(container, 'pb', o), { sound } = P, w = o.word, word = el('div', { class: 'pb-word', lang: 'yo' }), tray = el('div', { class: 'pb-tray' }), tell = el('div', { class: 'pc-tell' }), join = btn('pc-go', { hidden: true, onclick: () => together() }, 'Put it back together'), acts = el('div', { class: 'pc-row' });
+  P.root.append(el('div', { class: 'pc-pic pb-table' }, word, tray), el('div', { class: 'pc-box pc-line', 'aria-live': 'polite' }, tell, acts)); let turn = 0, out = [], busy = false, n = 0;
+  const paint = (e, p) => { e.style.setProperty('--c', p.colour); if (p.colour === '#dba02c') e.style.setProperty('--ong', '#211c1b'); return e; }, colour = (parts) => { for (const p of parts) { p.colour ??= PAL[n++ % PAL.length]; if (p.parts) colour(p.parts); } }; colour(w.parts);
+  // for each word of parts: the letters of the word that belong to each part, and each part's own letters, lost ones marked
+  const split = (whole, parts) => { const j = joinOf(whole, parts.map((p) => p.yo)); return parts.map((p, k) => ({ in: j.whole.filter((l) => l.k === k && l.t.trim()).map((l) => l.t).join(''), own: j.parts[k] })); }, changed = (own, inside) => { let i = 0; const kept = [...inside.normalize('NFC').match(/\P{M}\p{M}*/gu) ?? []]; return own.map((l) => (l.gone ? l : { ...l, chg: kept[i] !== undefined && kept[i++] !== l.t })); };
+  const top = split(w.yo, w.parts), bricks = w.parts.map((p, k) => paint(btn('pb-brick', { lang: 'yo', 'aria-label': `${top[k].in}, take this piece out`, onclick: () => pull(k) }, top[k].in), p)); word.append(...bricks);
+  function piece(p, s, k) { // a piece on the table: its brick, what it means, its voice
+    const b = paint(btn('pb-brick', { lang: 'yo', 'aria-label': p.parts ? `${p.yo}, take it apart` : p.yo, onclick: () => (p.parts ? open(p, b.parentNode, k) : p.audio ? (turn++, sound.say(p), bump(b)) : bump(b)) }, ...changed(s.own, s.in).map((l) => el('i', { class: l.gone ? 'gone' : l.chg ? 'chg' : '' }, l.t))), p);
+    const card = paint(el('div', { class: 'pb-card' }, el('span', {}, p.en), p.hear?.() ?? P.hear(p), p.parts ? btn('pb-more pc-go', { onclick: () => open(p, b.parentNode, k) }, 'Take it apart') : null), p); return el('div', { class: 'pb-piece', 'data-k': k, 'data-new': p.yo }, b, card);
+  }
+  const speak = (p) => { const mine = ++turn; text(tell, p.tell ?? ''); if (p.audio) P.later(() => mine === turn && sound.say(p), 220); }, leaves = () => tray.querySelectorAll('.pb-more').length === 0 && out.length === w.parts.length;
+  const ready = () => { join.hidden = !out.length; if (!join.hidden && !join.isConnected) acts.append(join); if (!join.hidden) bump(join); };
+  function pull(k) { if (busy) return; const p = w.parts[k]; sound.pop(); if (out.includes(k)) { speak(p); bump(tray.querySelector(`[data-k="${k}"] .pb-brick`)); return; } const from = bricks[k].getBoundingClientRect(), node = piece(p, top[k], k); out.push(k); bricks[k].classList.add('out'); slots[k].replaceWith(node); slots[k] = node; fly(node.firstChild, from); speak(p); ready(); }
+  function open(p, node, k) { if (busy) return; sound.pop(); const from = node.querySelector('.pb-brick').getBoundingClientRect(), s = split(p.yo, p.parts), l = p.parts.map((q, i) => piece(q, s[i], k)); node.replaceWith(...l); slots[k] = l[0]; l.forEach((e) => fly(e.firstChild, from)); turn++; text(tell, p.apart ?? ""); ready(); }
+  let slots = [];
+  function reset(lead) { out = []; busy = false; for (const b of bricks) b.classList.remove('out'); slots = w.parts.map(() => el('span', { class: 'pb-empty' })); tray.replaceChildren(...slots); text(tell, lead); join.hidden = true; acts.replaceChildren(w.hear?.() ?? P.hear(w), join); }
+  async function together() {
+    if (busy) return; busy = true; const mine = ++turn, all = leaves(); join.hidden = true; const gone = [...tray.querySelectorAll('.gone')]; sound.whoosh();
+    for (const g of gone) { const r = g.getBoundingClientRect(); if (!calm()) { const f = document.body.appendChild(el('i', { class: 'pb-fall' }, g.textContent)); f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(Math.random() - .5) * 60}px,220px) rotate(${(Math.random() - .5) * 300}deg)`, opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.9,.6)' }).finished.then(() => f.remove(), () => f.remove()); } g.style.visibility = 'hidden'; }
+    if (gone.length && !calm()) await sound.wait(620); if (mine !== turn || !P.alive) return; const froms = bricks.map((b, k) => tray.querySelector(`[data-k="${k}"] .pb-brick`)?.getBoundingClientRect()); reset(o.whole ?? ''); await Promise.all(bricks.map((b, k) => froms[k] && fly(b, froms[k], 320))); if (mine !== turn || !P.alive) return; word.classList.remove('whole'); void word.offsetWidth; word.classList.add('whole'); if (all) { sound.chime(); P.done(); } await sound.wait(260); if (mine === turn && P.alive) sound.say(w);
+  }
+  reset(o.lead ?? 'Touch a brick, and it comes away.');
+  return { pull, together, take: () => tray.querySelector('.pb-more')?.click(), get out() { return out.length; }, destroy: () => P.destroy() };
+}

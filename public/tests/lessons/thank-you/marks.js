@@ -25,8 +25,8 @@ export default function marks(host, G) {
   const fits = (l) => (form(l) === glyphs(goal().w.yo)[L.indexOf(l)] ? ' That is right for this word.' : ` Not there yet: look at that letter in {${goal().w.yo}}.`);
   function open(m, a) {
     k = m; aim = a; [...msgs.children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); L = [...SETS[k].typed].map((c) => ({ c, dot: false, tone: '' }));
-    goals.replaceChildren(...SETS[k].goals.map((g, i) => btn('goal', { 'data-new': g.w.yo, onclick: () => { pop(); open(k, i); } }, g.face(), el('span', {}, yo(g.w.yo), g.en)))); text(ask, `Now put the marks on the plain letters, so that they say {${goal().w.yo}}. The buttons above and below each letter put a mark on or take it off. A letter is green when it is right.`);
+    goals.replaceChildren(...SETS[k].goals.map((g, i) => btn('goal', { 'data-new': g.w.yo, onclick: () => { pop(); open(k, i); } }, g.face(), el('span', {}, yo(g.w.yo), g.en)))); text(ask, `Spell {${goal().w.yo}}. Green is right.`);
     lets.replaceChildren(...L.map((l) => { const tone = (m2, name) => btn('mk', { 'data-m': m2, 'aria-label': `${name} mark on ${l.c}`, onclick: () => { pop(); l.tone = l.tone === m2 ? '' : m2; draw(TONES[l.tone] + fits(l)); } }, el('i', { class: 'sl' + (m2 === UP ? '' : ' dn') }), el('small', {}, name)); return el('div', { class: 'let' }, el('div', { class: 'tones' }, ...(l.c === 's' ? [] : [tone(DOWN, 'low'), tone(UP, 'high')])), el('b', { lang: 'yo' }), btn('mk', { 'data-m': 'dot', 'aria-label': `Dot under ${l.c}`, onclick: () => { pop(); l.dot = !l.dot; draw(DOTS[l.c][+l.dot] + fits(l)); } }, el('i', { class: 'dt' }), el('small', {}, 'dot'))); })); draw();
   }
-  host.append(el('div', { class: 'panel' }, msgs, el('p', { class: 'ask-m' }, 'With its marks, this message could be either of these. Choose one:'), goals, ask, lets, note, out)); open(0, 0); return { SETS, found, open, get L() { return L; } };
+  host.append(el('div', { class: 'panel' }, msgs, el('p', { class: 'ask-m' }, 'It could be either. Choose a word:'), goals, ask, lets, note, out)); open(0, 0); return { SETS, found, open, get L() { return L; } };
 }

@@ -21,57 +21,6 @@
      "audio": "audio/644331ae-4f84-46e1-a2a4-8727f5e9152b.mp3",
      "ms": 988
     }
-   ],
-   "spans": [
-    [
-     0.09,
-     0.31
-    ],
-    [
-     0.31,
-     0.6
-    ]
-   ],
-   "pitch": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    0.1,
-    0.2,
-    0.4,
-    0.5,
-    0.4,
-    0.3,
-    0.2,
-    0.3,
-    null,
-    null,
-    null,
-    null,
-    null,
-    3,
-    2.8,
-    2.4,
-    2.4,
-    2.5,
-    2.3,
-    2,
-    1.9,
-    1.7,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   "ese": {
@@ -156,6 +105,15 @@
    "person": "Femi",
    "audio": "audio/ee23a65f-dac8-452f-a4e7-71355e35e9b4.mp3",
    "ms": 1210,
+   "img": null
+  },
+  "enle": {
+   "id": "e_nle_hello",
+   "yo": "ẹ ǹlẹ́",
+   "gloss": "Hello / Greetings: The respectful or plural form of the greeting. Used when addressing an elder, a superior, a stranger, or a group of people",
+   "person": "Femi",
+   "audio": "audio/753e950d-611a-4a5e-965a-dc031807a316.mp3",
+   "ms": 1282,
    "img": null
   },
   "soap": {
@@ -675,7 +633,65 @@
     "fì",
     "là"
    ],
-   "tune": "LL"
+   "tune": "LL",
+   "spans": [
+    [
+     0.02,
+     0.57
+    ],
+    [
+     0.57,
+     0.77
+    ]
+   ],
+   "pitch": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    2.2,
+    0.8,
+    -0.2,
+    -0.6,
+    -0.9,
+    -1.1,
+    -1.3,
+    -1.8,
+    -2.6,
+    -2.8,
+    -2.4,
+    -2.5,
+    -2.9,
+    -3.6,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
   },
   {
    "id": "aga_chair",
@@ -703,7 +719,53 @@
     "kẹ̀",
     "kẹ́"
    ],
-   "tune": "LH"
+   "tune": "LH",
+   "spans": [
+    [
+     0.03,
+     0.27
+    ],
+    [
+     0.27,
+     0.56
+    ]
+   ],
+   "pitch": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.3,
+    -1.1,
+    -1.5,
+    -2.2,
+    -2,
+    -2,
+    -2.1,
+    null,
+    null,
+    1.7,
+    0.3,
+    -0.7,
+    0.2,
+    1.7,
+    4,
+    5.6,
+    6.7,
+    7.3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
   },
   {
    "id": "ekun_leopard",
@@ -717,7 +779,54 @@
     "ẹ",
     "kùn"
    ],
-   "tune": "ML"
+   "tune": "ML",
+   "spans": [
+    [
+     0.119,
+     0.369
+    ],
+    [
+     0.369,
+     0.529
+    ]
+   ],
+   "pitch": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    13.6,
+    13,
+    12,
+    11.4,
+    10.6,
+    5.7,
+    0.4,
+    0.2,
+    0.3,
+    0.3,
+    0.5,
+    0.6,
+    null,
+    null,
+    null,
+    -0.8,
+    -1.1,
+    -1.6,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
   },
   {
    "id": "erin_elephant",
@@ -731,7 +840,97 @@
     "e",
     "rin"
    ],
-   "tune": "MM"
+   "tune": "MM",
+   "spans": [
+    [
+     0.551,
+     0.861
+    ],
+    [
+     0.861,
+     1.461
+    ]
+   ],
+   "pitch": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.6,
+    0.3,
+    -0.2,
+    -0.2,
+    -0.1,
+    0,
+    0,
+    0.1,
+    0,
+    -0.2,
+    -0.1,
+    0,
+    0.1,
+    0.1,
+    0.1,
+    0,
+    -0.1,
+    -0.2,
+    -0.3,
+    -0.2,
+    0,
+    -0.1,
+    -0.1,
+    0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
   },
   {
    "id": "o_se_thank_you",
@@ -745,7 +944,58 @@
     "o",
     "ṣé"
    ],
-   "tune": "MH"
+   "tune": "MH",
+   "spans": [
+    [
+     0.09,
+     0.31
+    ],
+    [
+     0.31,
+     0.6
+    ]
+   ],
+   "pitch": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.1,
+    0.2,
+    0.4,
+    0.5,
+    0.4,
+    0.3,
+    0.2,
+    0.3,
+    null,
+    null,
+    null,
+    null,
+    null,
+    3,
+    2.8,
+    2.4,
+    2.4,
+    2.5,
+    2.3,
+    2,
+    1.9,
+    1.7,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
   },
   {
    "id": "keru_carry_load",
@@ -787,7 +1037,51 @@
     "kẹ́",
     "lẹ́"
    ],
-   "tune": "HH"
+   "tune": "HH",
+   "spans": [
+    [
+     0,
+     0.129
+    ],
+    [
+     0.129,
+     0.509
+    ]
+   ],
+   "pitch": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    2.5,
+    2.1,
+    1.6,
+    1.5,
+    0.9,
+    1,
+    1.2,
+    1.2,
+    1.1,
+    1.7,
+    1.4,
+    1.3,
+    1.1,
+    0.8,
+    1.6,
+    0.8,
+    0.6,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
   }
  ]
 }
