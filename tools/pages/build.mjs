@@ -81,7 +81,7 @@ function prose(text, spec) {
  * ex: and the start of a recorded sentence's id, is a word that says itself when it is touched. */
 function storyProse(text, spec, rel) {
   const spoken = [], kept = [], keep = (s) => { kept.push(s); return `\u0002${kept.length - 1}\u0002`; };
-  const t = text.replace(/\{\{form:(\w+)\}\}/g, (_, n) => keep(yo(formOf(n, spec).d))).replace(/\[\[([^\]]+)\]\]/g, (_, v) => { spoken.push(v.startsWith('ex:') ? example(v.slice(3), rel, spec.slug) : v.startsWith('cut:') ? cutOf(v.slice(4), spec, rel) : item(v, spec, rel)); return `\u0001${spoken.length - 1}\u0001`; })
+  const t = text.replace(/\{\{form:(\w+)\}\}/g, (_, n) => { const f = formOf(n, spec); if (f.from !== 'our dictionary') spec._used.add(f.id); return keep(yo(f.d)); }).replace(/\{\{part:([\w-]+)\}\}/g, (_, n) => keep(yo(refOf('part:' + n, spec, rel).d))).replace(/\[\[([^\]]+)\]\]/g, (_, v) => { spoken.push(v.startsWith('ex:') ? example(v.slice(3), rel, spec.slug) : v.startsWith('cut:') ? cutOf(v.slice(4), spec, rel) : item(v, spec, rel)); return `\u0001${spoken.length - 1}\u0001`; })
     .replace(/\{\{cut:(\w+)\}\}/g, (_, n) => keep(yo(cutOf(n, spec, rel).d))).replace(/\{\{syl:(\w+):(\d)\}\}/g, (_, id, i) => keep(yo(item(id, spec, rel).syl[i].text)));
   return prose(t, spec).replace(/\u0002(\d+)\u0002/g, (_, i) => kept[i]).replace(/\u0001(\d+)\u0001([,.;:?!]?)/g, (_, i, end) => {
     const x = spoken[i]; if (!x?.a) throw new Error(`${spec.slug}: ${x?.d} cannot say itself: ${x?.why}`);
@@ -91,13 +91,21 @@ function storyProse(text, spec, rel) {
 /** A form our dictionary does not have: the spec's "forms" gives { yo, en, from }, and wherever it is listed the page says where it is from. */
 function formOf(name, spec) {
   const f = spec.forms?.[name]; if (!f?.yo || !f.en || !f.from) throw new Error(`${spec.slug}: form "${name}" needs yo, en and from`);
-  (report.speakerCheck[nfc(f.yo)] ??= new Set()).add(`${spec.slug} (${f.from})`); return { d: nfc(f.yo), g: f.en, from: f.from, a: null };
+  (report.speakerCheck[nfc(f.yo)] ??= new Set()).add(`${spec.slug} (${f.from})`); return { id: 'form:' + name, d: nfc(f.yo), g: f.en, from: f.from, a: null };
+}
+/** What the page says of something it cannot play. "our dictionary" as the source means the dictionary has it and only the recording is missing. */
+const fromLine = (x) => (x.from && x.from !== 'our dictionary' ? `Not recorded yet. From ${x.from}; not yet in our dictionary.` : 'Not recorded yet.');
+/** A form by name: form:… (the spec's forms), part:… (a part in parts.json that the kit does not hold), cut:…, ex:… or a kit id. */
+function refOf(v, spec, rel) {
+  const [kind, name] = v.includes(':') ? v.split(':') : ['id', v];
+  if (kind === 'form') return formOf(name, spec); if (kind === 'cut') return cutOf(name, spec, rel); if (kind === 'ex') return example(name, rel, spec.slug); if (kind === 'id') return item(name, spec, rel);
+  const p = partInfo[name]; if (kind !== 'part' || !p) throw new Error(`${spec.slug}: no form "${v}"`); return { id: v, d: nfc(p.display), g: shortGloss(p.gloss), a: null };
 }
 /** Sayings under one another: the form, what it means, what a word of it means, its voice or an honest word that there is none, and its source where that is not our dictionary. */
 function sayings(list, spec, rel, P) {
   return `<ul class="sayings">${list.map((l) => {
-    const x = l.form ? formOf(l.form, spec) : l.cut ? cutOf(l.cut, spec, rel) : l.ex ? example(l.ex, rel, spec.slug) : item(l.id, spec, rel); if (!x) throw new Error(`${spec.slug}: nothing to list for ${JSON.stringify(l)}`);
-    return `<li>${x.a ? `<button class="play" data-a="${x.a}"${x.clip ? ` data-c="${x.clip.join(',')}"` : ''} aria-label="Hear ${esc(x.d)}"></button>` : ''}<div>${yo(x.d)}<span>${esc(l.en ?? x.g)}</span>${l.note ? `<p>${P(l.note)}</p>` : ''}${x.a ? nativeAudio(x) : `<small>${x.from ? `From ${esc(x.from)}. Not yet in our dictionary, and not recorded.` : 'Not recorded yet.'}</small>`}</div></li>`;
+    const x = refOf(l.yo, spec, rel); if (!x) throw new Error(`${spec.slug}: nothing to list for ${JSON.stringify(l)}`); if (x.from) spec._told.add(x.id); const note = l.note ? `<p>${P(l.note)}</p>` : ''; for (const id of spec._used) if (x.from && formOf(id.slice(5), spec).from === x.from) spec._told.add(id); // the words of a saying share its source
+    return `<li>${x.a ? `<button class="play" data-a="${x.a}"${x.clip ? ` data-c="${x.clip.join(',')}"` : ''} aria-label="Hear ${esc(x.d)}"></button>` : ''}<div>${yo(x.d)}<span>${esc(l.en ?? x.g)}</span>${note}${x.a ? nativeAudio(x) : `<small>${esc(fromLine(x))}</small>`}</div></li>`;
   }).join('')}</ul>`;
 }
 /** A few words cut out of a recorded sentence: { from: the start of its id, words: [first, last] }. */
@@ -156,7 +164,7 @@ const section = (k, h, body, id = '') => `<section${id ? ` id="${id}"` : ''}><sp
 const wordsIn = (s) => nfc(s).toLowerCase().match(/[\p{L}\p{M}]+/gu) || [], marked = (w) => /[^\x00-\x7f]/.test(w);
 const KNOWN = new Set(['yorùbá', ...Object.keys(site.allowWords || {}).map(nfc), ...kit.words.flatMap((w) => [...wordsIn(w.display), ...syllabify(w.display).map((x) => x.text.toLowerCase())]), ...parts.words.flatMap((w) => [w.display, ...(w.components || []).map((c) => c.display)]).flatMap(wordsIn), ...Object.values(parts.parts).flatMap((p) => wordsIn(p.display)), ...examples.flatMap((e) => wordsIn(e.display))]);
 function guard(spec, html) {
-  const text = html.replace(/<!--letters-->[\s\S]*?<!--\/letters-->/g, ' ') /* single letters, taken apart from kit words by lib/figures.mjs */.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' '), listed = new Set(Object.keys(report.speakerCheck).flatMap(wordsIn));
+  const text = html.replace(/<!--letters-->[\s\S]*?<!--\/letters-->/g, ' ') /* single letters, taken apart from kit words by lib/figures.mjs */.replace(/<i class="mk">(.*?)<\/i>/g, '$1') /* letters coloured inside a word */.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' '), listed = new Set(Object.keys(report.speakerCheck).flatMap(wordsIn));
   const bad = [...new Set(wordsIn(text).filter((w) => marked(w) && !KNOWN.has(w) && !listed.has(w)))];
   if (bad.length) throw new Error(`${spec.slug}: Yorùbá not found in the kit, the dictionary export, the examples or the review list: ${bad.join(', ')}`);
   report.guarded = (report.guarded || 0) + wordsIn(text).filter(marked).length;
@@ -170,7 +178,7 @@ const hrefTo = (from, spec) => '../'.repeat((from.path ?? `yoruba/${from.slug}/`
 /** The files of a story's figures, and a line that says scripts are on before the page is drawn, so nothing jumps when they start. */
 function figureFiles(spec, learn) {
   if (!spec.story) return '';
-  const kinds = [...new Set(spec.story.map((s) => s.fig?.kind).filter(Boolean))], of = (end) => kinds.filter((k) => FILES[k].includes(end)).map((k) => `${learn}_figures/${k}.${end}`);
+  const kinds = [...new Set(spec.story.flatMap((s) => (s.fig?.kind === 'pick' ? ['line', 'pick'] : s.fig?.kind ?? [])))], /* a picker may hold sentences */ of = (end) => kinds.filter((k) => FILES[k].includes(end)).map((k) => `${learn}_figures/${k}.${end}`);
   return `<script>document.documentElement.classList.add('js')</script>\n${[`${learn}_figures/fig.css`, ...of('css')].map((f) => `<link rel="stylesheet" href="${f}">\n`).join('')}${[`${learn}_figures/cut.js`, ...of('js')].map((f) => `<script type="module" src="${f}"></script>\n`).join('')}`;
 }
 function head(spec, rel, learn, picture, graph, hasGame) {
@@ -211,12 +219,13 @@ const reviewNote = () => (site.review === 'pending' ? `<p><span class="flag">Pre
 function about(spec, voices, usedExamples) {
   return (spec.story ? (dl) => `<section><details class="about-more"><summary>Who spoke, who checked</summary>${dl}</details></section>` : (dl) => section('About this page', 'Who spoke, who checked', dl))(`<dl class="about">
 <dt>Voices</dt><dd>${site.creditVoices && voices.length ? `${voices.join(' and ')}, volunteer${voices.length > 1 ? 's' : ''} recording for ${esc(site.org)}.` : `Volunteers recording for ${esc(site.org)}.`} No recording on this site is synthetic.</dd>
-<dt>Checked</dt><dd>${site.review === 'pending' ? 'By machine so far: each recording passed checks of level, clipping, cut-off edges and length, and each spelling matches our dictionary. A second fluent reader has not yet reviewed this page.' : esc(site.review)}${spec.clips ? ' One take on this page holds its word more than once; we play the clean stretch of it.' : ''}${usedExamples ? ' The example sentences were recorded whole and have had the automatic checks only.' : ''}</dd>
+<dt>Checked</dt><dd>${site.review === 'pending' ? 'By machine so far: each recording passed checks of level, clipping, cut-off edges and length, and each spelling matches our dictionary' + (spec.forms ? ', except where the page names another source beside it' : '') + '. A second fluent reader has not yet reviewed this page.' : esc(site.review)}${spec.clips ? ' One take on this page holds its word more than once; we play the clean stretch of it.' : ''}${usedExamples ? ' The example sentences were recorded whole and have had the automatic checks only.' : ''}</dd>
 <dt>Tone lines</dt><dd>Bars show the tones as written. Where a thin line is drawn, it is the pitch measured from this very recording.</dd>
 <dt>Updated</dt><dd><time datetime="${site.date}">${new Date(site.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></dd>
 <dt>Something wrong?</dt><dd><a href="${site.contact}">Tell us</a>. A correction from a speaker is the most useful thing you can send.</dd>
 </dl>`);
 }
+const parentsSign = (spec, rel) => `<section><div class="sign"><span class="k">For parents</span><h2>${esc(spec.parents.title)}</h2><ol>${spec.parents.steps.map((s) => `<li>${spec.story ? storyProse(s, spec, rel) : prose(s, spec)}</li>`).join('')}</ol></div></section>`;
 function nextLinks(spec, rel, all) {
   const pages = (spec.next?.pages || []).map((s) => all.find((p) => p.slug === s)).filter(Boolean).map((p) => `<a class="nx" href="${hrefTo(spec, p)}">${p._pic ? `<img src="${p._pic.startsWith('./') ? hrefTo(spec, p) + p._pic.slice(2) : p._pic}" alt="" width="56" height="56" loading="lazy">` : ''}<div><b>${esc(p.crumb ?? p.question)}</b><span>${esc(p.teaser ?? '')}</span></div></a>`);
   const games = (spec.next?.games || []).map((g) => { const m = site.games[g]; if (!m) throw new Error('no game ' + g); return `<a class="nx g" href="${rel}${g}/"><img src="${rel}content/${byId[m.pic].image}" alt="" width="56" height="56" loading="lazy"><div><b>${esc(m.name)}</b><span>Full game. ${esc(m.text)}</span></div></a>`; });
@@ -236,7 +245,7 @@ function gameBlock(spec, rel, pool, all) {
 
 function buildPage(spec, all) {
   const file = spec.path ? spec.path + 'index.html' : `yoruba/${spec.slug}/index.html`, rel = depthRel(file), learn = rel + 'learn/', dir = path.join(OUT, path.dirname(file));
-  const pool = {}, get = (id) => (pool[id] ??= item(id, spec, rel));
+  spec._told = new Set(); spec._used = new Set(); const pool = {}, get = (id) => (pool[id] ??= item(id, spec, rel));
   const H = get(spec.headline); if (!H.a) { warn(`${spec.slug}: headline ${spec.headline} has no playable recording (${H.why}); page not written`); return null; }
   fs.mkdirSync(dir, { recursive: true });
   const groups = (spec.groups || []).map((g) => ({ ...g, items: g.ids.map(get).filter((it) => { if (site.hold[it.id]) return false; if (!it.img) { warn(`${spec.slug}: ${it.id} has no picture; left out of the cards`); return false; } return true; }) }));
@@ -259,10 +268,13 @@ function buildPage(spec, all) {
     return `<div class="card"><h3>${esc(c.to)}</h3><p class="say yo" lang="yo">${esc(form)}</p>${it ? playBtn(it, 'Hear it', 'sm') + nativeAudio(it) : `<span class="need">Recording needed</span>`}<small>${prose(c.note, spec)}</small>${heard ? `<small>Until then, hear ${yo(c.heardWord ?? form.split(' ')[0])} in a recorded sentence:</small><ul class="words-row">${sentence(heard)}</ul>` : ''}</div>`;
   }).join('')}</div>${spec.who.why ? `<p style="margin-top:12px">${prose(spec.who.why, spec)}</p>` : ''}${spec.who.review ? `<p class="src"><span class="flag">Awaiting speaker review</span> ${esc(spec.who.review)}</p>` : ''}`);
 
+  if (spec.story && spec.further) body += `<p>${spec.further.map((f, i) => (i % 2 ? `<a href="#${f[0]}">${esc(f[1])}</a>` : esc(f))).join('')}</p>`;
   // a story: its own sections in its own order, each with at most one live figure
   if (spec.story) {
-    const P = (t) => storyProse(t, spec, rel), c = { learn, get, say: (id) => (spec.cuts?.[id] ? cutOf(id, spec, rel) : get(id)), prose: P, headline: H, tune, sentence: (k) => { const e = example(k, rel, spec.slug), x = e && examples.find((y) => y.id === e.id), t = e && timings.sentences[e.id]; if (!t || t.length !== x.tokens.length) throw new Error(`${spec.slug}: sentence ${k} cannot be shown word by word`); return { ...e, tokens: x.tokens.map((y) => nfc(y.text)), times: t }; }, parts: (id) => partsOf[id] };
-    for (const s of spec.story) body += section(esc(s.k), P(s.h), `${(s.p || []).map((p) => `<p>${P(p)}</p>`).join('')}${s.list ? sayings(s.list, spec, rel, P) : ''}${s.fig ? FIGURES[s.fig.kind](s.fig, c) : ''}${s.hint || s.touch ? `<p class="fig-hint">${s.touch ? `<span class="js-only">${P(s.touch)} </span>` : ''}${s.hint ? P(s.hint) : ''}</p>` : ''}${(s.after || []).map((p) => `<p>${P(p)}</p>`).join('')}`, s.id);
+    const P = (t) => storyProse(t, spec, rel), c = { learn, get, ref: (v) => (v.includes(':') ? refOf(v, spec, rel) : get(v)), from: (x) => { if (x.from) spec._told.add(x.id); return fromLine(x); }, say: (id) => (spec.cuts?.[id] ? cutOf(id, spec, rel) : get(id)), prose: P, headline: H, tune, sentence: (k) => { const e = example(k, rel, spec.slug), x = e && examples.find((y) => y.id === e.id), t = e && timings.sentences[e.id]; if (!t || t.length !== x.tokens.length) throw new Error(`${spec.slug}: sentence ${k} cannot be shown word by word`); return { ...e, tokens: x.tokens.map((y) => nfc(y.text)), times: t }; }, parts: (id) => partsOf[id] };
+    // Forms from outside our dictionary that are met in running text are named, with their source, under the section where they first come.
+    const unnamed = () => { const by = {}; for (const id of spec._used) if (!spec._told.has(id)) { spec._told.add(id); const f = formOf(id.slice(5), spec); (by[f.from] ??= []).push(yo(f.d)); } return Object.entries(by).map(([from, l]) => `<p class="src">Not yet in our dictionary: ${l.join(', ')}, from ${esc(from)}.</p>`).join(''); };
+    for (const s of spec.story) body += section(esc(s.k), P(s.h), `${(s.p || []).map((p) => `<p>${P(p)}</p>`).join('')}${s.list ? sayings(s.list, spec, rel, P) : ''}${s.fig ? FIGURES[s.fig.kind](s.fig, c) : ''}${s.hint || s.touch ? `<p class="fig-hint">${s.touch ? `<span class="js-only">${P(s.touch)} </span>` : ''}${s.hint ? P(s.hint) : ''}</p>` : ''}${(s.after || []).map((p) => `<p>${P(p)}</p>`).join('')}${unnamed()}`, s.id) + (s.then === 'parents' ? parentsSign(spec, rel) : '');
     ex.used = true;
   }
 
@@ -295,7 +307,7 @@ function buildPage(spec, all) {
   const game = gameBlock(spec, rel, pool, all);
   const grid = spec.gamesGrid ? section('Free games', esc(spec.gamesGrid.title), `<div class="tiles">${spec.gamesGrid.games.map((g) => { const m = site.games[g]; return `<a class="tile" href="${rel}${g}/"><img src="${rel}content/${byId[m.pic].image}" alt="" width="256" height="205" loading="lazy"><b>${esc(m.name)}</b><span>${esc(m.text)}</span></a>`; }).join('')}</div>`) : '';
   if (spec.gameFirst) body = body.replace('<!--early-->', game.html + grid); else body += game.html + grid;
-  if (spec.parents) body += `<section><div class="sign"><span class="k">For parents</span><h2>${esc(spec.parents.title)}</h2><ol>${spec.parents.steps.map((s) => `<li>${spec.story ? storyProse(s, spec, rel) : prose(s, spec)}</li>`).join('')}</ol></div></section>`;
+  if (spec.parents && !spec.story) body += parentsSign(spec, rel);
   body += (spec.blocks || []).filter((b) => b.at === 'end').map(block).join('');
   body = body.replace('<!--early-->', '');
   body += nextLinks(spec, rel, all) + about(spec, voices, ex.length || ex.used) + '</div></main>';
@@ -306,7 +318,7 @@ function buildPage(spec, all) {
     { '@type': 'Quiz', name: spec.question, about: { '@type': 'Thing', name: 'Yoruba language' }, educationalAlignment: [{ '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: 'Yoruba' }], hasPart: played.slice(0, 8).map((it) => ({ '@type': 'Question', eduQuestionType: 'Flashcard', text: `How do you say "${it.g}" in Yorùbá?`, acceptedAnswer: { '@type': 'Answer', text: it.d } })) },
   ];
   guard(spec, head(spec, rel, learn, H.img, [], false) + body);
-  const data = { items: game.items || {}, game: game.data, kin: kinData };
+  const data = { items: game.items || {}, game: game.data, kin: kinData, ...(spec.forms ? { outside: Object.values(spec.forms).map((f) => ({ yo: nfc(f.yo), from: f.from })) } : {}) }; // outside: what the page says is not in our dictionary, for the check
   const html = head(spec, rel, learn, H.img, graph, !!game.data) + body + `\n<script type="application/json" id="pg">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` + foot(learn);
   fs.writeFileSync(path.join(OUT, file), html);
   spec._pic = H.img; spec._count = played.length + ex.length;

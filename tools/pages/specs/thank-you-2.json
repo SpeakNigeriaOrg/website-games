@@ -24,6 +24,13 @@
         1,
         2
       ]
+    },
+    "adupe": {
+      "from": "5acd6221",
+      "words": [
+        0,
+        1
+      ]
     }
   },
   "story": [
@@ -31,7 +38,7 @@
       "k": "Who are you talking to?",
       "h": "It depends who you are thanking",
       "p": [
-        "The first little word is “you”, and Yorùbá has two of them. {{o_you}} is for one person, your own age or younger. {{e_you}}, like the e in “bed”, is for an elder, and for any two people or more. So your friend gets {{o_se_thank_you}} and your grandmother gets {{cut:ese}}."
+        "The first little word is “you”, and Yorùbá has two of them. {{o_you}} is for one person, your own age or younger. {{e_you}}, like the e in “bed”, is for an elder or a stranger, and for any two people or more. So your friend gets {{o_se_thank_you}} and your grandmother gets {{cut:ese}}."
       ],
       "fig": {
         "kind": "who",
@@ -64,7 +71,7 @@
             "pic": "teacher",
             "label": "a teacher",
             "say": "ese",
-            "why": "A teacher gets the respectful {{e_you}}. So does your boss, or a stranger."
+            "why": "A teacher gets the respectful {{e_you}}. So does your boss."
           }
         ]
       },
@@ -75,25 +82,34 @@
       ]
     },
     {
+      "id": "saying",
       "k": "What it is made of",
-      "h": "Thank you is “you did well”",
+      "h": "You are saying “you did something good”",
       "p": [
-        "In English you say what you are doing: I thank you. In Yorùbá you talk about the other person. {{o_you}} is “you”, and the second word comes from {{seun_do_well}}, to do well, to be kind. So when your child hands you a cup and you say {{o_se_thank_you}}, you are telling them they did a good thing."
+        "There is a longer thank-you too, {{form:oseun}}, and it shows you what the words are doing. {{o_you}} is “you”. {{seun_do_well}} is to do something, and to do it kindly. So when your child hands you a cup, you are not talking about yourself, as in “I thank you”. You are telling them they did a good thing."
       ],
       "fig": {
         "kind": "open",
+        "whole": "form:oseun",
+        "parts": [
+          "o_you",
+          "seun_do_well"
+        ],
         "labels": {
           "o_you": "you",
-          "seun_do_well": "do well, be kind",
+          "seun_do_well": "do something good",
           "se_to_do": "do",
           "ohun_thing": "thing"
         },
         "steps": [
-          "Two small words, said as one.",
-          "You did well. You were kind.",
-          "And {{seun_do_well}} is itself two words that grew together."
+          "The long thank-you. Nobody has recorded it for us yet, but you can hear what is inside.",
+          "You did something good.",
+          "{{se_to_do}} and {{ohun_thing}} grew together, and came to mean doing a good thing."
         ]
-      }
+      },
+      "after": [
+        "The short {{o_se_thank_you}} is about doing as well. Some books say it is {{form:oseun}} cut short, and others that it means “you did it”. You can hear the same “you” and “do” at the start of [[ex:84057377]], you did a good job. Word by word that is “you did work that is good”."
+      ]
     },
     {
       "id": "slowly",
@@ -106,7 +122,7 @@
         "kind": "tune"
       },
       "touch": "Touch a syllable to hear it alone.",
-      "hint": "The bars are the tune as it is written. The thin line is Femi really saying it, and a real voice glides."
+      "hint": "The bars show the tune as it is written. The thin line is Femi really saying it. It climbs less than the bars do, but it does step up, and the step is what counts."
     },
     {
       "k": "Typing it",
@@ -124,110 +140,545 @@
           "o_se_thank_you": "thank you",
           "ose_soap": "soap"
         }
-      }
+      },
+      "then": "parents"
     },
     {
+      "id": "very-much",
+      "k": "Saying more",
+      "h": "Thank you very much",
+      "p": [
+        "In English you can lean on the words: thank you *so* much. In Yorùbá you add something at the end."
+      ],
+      "list": [
+        {
+          "yo": "form:pupo",
+          "note": "To an elder, or to several people. The book we have it from gives only this form. {{form:very}} is “very much”."
+        },
+        {
+          "yo": "form:ganan",
+          "note": "This one starts from the long thank-you. *gan an* is “very much” as well, and {{ni_to_be}} is “it is”."
+        }
+      ],
+      "after": [
+        "You can hear *gan an*, here written with a hyphen, in [[ex:f7b3af1c]], that house is very big."
+      ]
+    },
+    {
+      "id": "for",
       "k": "Saying what for",
       "h": "Thank you for your help",
       "p": [
-        "When you want to say what you are grateful for, add {{fun_give}}, for, and then the thing."
+        "To say what you are grateful for, add {{fun_give}}, for, and then the thing. It can be one word, or a whole little story of what they did."
       ],
       "fig": {
-        "kind": "line",
-        "say": "554f914f",
-        "words": [
+        "kind": "pick",
+        "label": "Thank you for what?",
+        "picks": [
           {
-            "at": [
-              0,
-              1
-            ],
-            "en": "thank you"
+            "label": "for helping",
+            "say": "554f914f",
+            "words": [
+              {
+                "at": [
+                  0,
+                  1
+                ],
+                "en": "thank you"
+              },
+              {
+                "at": [
+                  2,
+                  2
+                ],
+                "en": "for"
+              },
+              {
+                "at": [
+                  3,
+                  3
+                ],
+                "en": "help"
+              },
+              {
+                "at": [
+                  4,
+                  4
+                ],
+                "en": "your"
+              }
+            ]
           },
           {
-            "at": [
-              2,
-              2
-            ],
-            "en": "for"
-          },
-          {
-            "at": [
-              3,
-              3
-            ],
-            "en": "help"
-          },
-          {
-            "at": [
-              4,
-              4
-            ],
-            "en": "your"
+            "label": "for waiting",
+            "say": "ab91a955",
+            "words": [
+              {
+                "at": [
+                  0,
+                  0
+                ],
+                "en": "hello, on coming in"
+              },
+              {
+                "at": [
+                  1,
+                  2
+                ],
+                "en": "thank you"
+              },
+              {
+                "at": [
+                  3,
+                  3
+                ],
+                "en": "for"
+              },
+              {
+                "at": [
+                  4,
+                  6
+                ],
+                "en": "how you"
+              },
+              {
+                "at": [
+                  7,
+                  9
+                ],
+                "en": "waited for me"
+              }
+            ]
           }
         ]
-      }
+      },
+      "after": [
+        "Help is a word that opens in the middle. To help is {{ran_lowo_help}}, and when you need it yourself, “me” goes inside: [[ex:c7257e12]], please help me."
+      ]
     },
     {
-      "k": "Giving thanks",
+      "id": "give-thanks",
+      "k": "The other thank you",
       "h": "We give thanks",
       "p": [
-        "There is a second family of thank-yous, and here the words are about the person who is grateful."
+        "There is a second way to say it, and this one is about the person who is grateful. {{form:dupe}} is to give thanks. It began as two words, {{part:da_create}}, to make, and {{form:ope}}, thanks, so you make somebody thanks. Speaking for yourself it is {{form:mo_dupe}}, I give thanks. You can say it to a person, but very often it is said to God."
       ],
       "fig": {
-        "kind": "line",
-        "say": "45414134",
-        "words": [
+        "kind": "pick",
+        "label": "Thanks to God for what?",
+        "picks": [
           {
-            "at": [
-              0,
-              0
-            ],
-            "en": "we"
+            "label": "for the new year",
+            "say": "45414134",
+            "words": [
+              {
+                "at": [
+                  0,
+                  0
+                ],
+                "en": "we"
+              },
+              {
+                "at": [
+                  1,
+                  1
+                ],
+                "en": "give thanks"
+              },
+              {
+                "at": [
+                  2,
+                  2
+                ],
+                "en": "at the hand of"
+              },
+              {
+                "at": [
+                  3,
+                  3
+                ],
+                "en": "God"
+              },
+              {
+                "at": [
+                  4,
+                  4
+                ],
+                "en": "for"
+              },
+              {
+                "at": [
+                  5,
+                  5
+                ],
+                "en": "year"
+              },
+              {
+                "at": [
+                  6,
+                  6
+                ],
+                "en": "new"
+              }
+            ]
           },
           {
-            "at": [
-              1,
-              1
-            ],
-            "en": "give thanks"
-          },
-          {
-            "at": [
-              2,
-              2
-            ],
-            "en": "to"
-          },
-          {
-            "at": [
-              3,
-              3
-            ],
-            "en": "God"
-          },
-          {
-            "at": [
-              4,
-              4
-            ],
-            "en": "for"
-          },
-          {
-            "at": [
-              5,
-              5
-            ],
-            "en": "year"
-          },
-          {
-            "at": [
-              6,
-              6
-            ],
-            "en": "new"
+            "label": "for everything this year",
+            "say": "5acd6221",
+            "words": [
+              {
+                "at": [
+                  0,
+                  0
+                ],
+                "en": "we"
+              },
+              {
+                "at": [
+                  1,
+                  1
+                ],
+                "en": "give thanks"
+              },
+              {
+                "at": [
+                  2,
+                  2
+                ],
+                "en": "at the hand of"
+              },
+              {
+                "at": [
+                  3,
+                  3
+                ],
+                "en": "God"
+              },
+              {
+                "at": [
+                  4,
+                  4
+                ],
+                "en": "for"
+              },
+              {
+                "at": [
+                  5,
+                  5
+                ],
+                "en": "all"
+              },
+              {
+                "at": [
+                  6,
+                  7
+                ],
+                "en": "the things that"
+              },
+              {
+                "at": [
+                  8,
+                  8
+                ],
+                "en": "He"
+              },
+              {
+                "at": [
+                  9,
+                  9
+                ],
+                "en": "did"
+              },
+              {
+                "at": [
+                  10,
+                  11
+                ],
+                "en": "for us"
+              },
+              {
+                "at": [
+                  12,
+                  13
+                ],
+                "en": "this year"
+              }
+            ]
           }
         ]
-      }
+      },
+      "after": [
+        "Look at {{=lọ́wọ́}}, just before the one who is thanked. It has {{owo_hand}} inside it, hand. You give your thanks at somebody’s hand."
+      ]
+    },
+    {
+      "id": "how-are-you",
+      "k": "How are you?",
+      "h": "The answer to “how are you?”",
+      "p": [
+        "In English you say “fine, thank you”, and you are thanking the person who asked. In Yorùbá the thanks goes to God, for being well. So the answer is not {{o_se_thank_you}}. It is the other one."
+      ],
+      "list": [
+        {
+          "yo": "ex:5c310a40",
+          "en": "Hello, is everything all right?",
+          "note": "{{=àlàáfíà}} is peace, or being well. The {{=ṣé}} here is another word that looks the same: it tells you a question is coming."
+        },
+        {
+          "yo": "cut:adupe",
+          "en": "We give thanks. I’m fine, thank you.",
+          "note": "One person can say “we” here. This is cut from a longer sentence."
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "k": "In a name",
+      "h": "Names that say thank you",
+      "p": [
+        "You may know a Seun, a Tope or a Temi. You have already met most of the words inside their names."
+      ],
+      "fig": {
+        "kind": "pick",
+        "label": "Open a name",
+        "picks": [
+          {
+            "whole": "form:n_seun",
+            "mark": "Ṣeun",
+            "bits": [
+              {
+                "yo": "se_to_do",
+                "en": "do"
+              },
+              {
+                "yo": "ohun_thing",
+                "en": "thing"
+              }
+            ],
+            "en": "“Did good.” It is often short for a longer name, such as the next one."
+          },
+          {
+            "whole": "form:n_oluwaseun",
+            "mark": "ṣeun",
+            "bits": [
+              {
+                "yo": "form:lord",
+                "en": "the Lord"
+              },
+              {
+                "yo": "seun_do_well",
+                "en": "do something good"
+              }
+            ],
+            "en": "“The Lord has done something good.”"
+          },
+          {
+            "whole": "form:n_modupe",
+            "mark": "dúpẹ́",
+            "bits": [
+              {
+                "yo": "form:i",
+                "en": "I"
+              },
+              {
+                "yo": "form:dupe",
+                "en": "give thanks"
+              }
+            ],
+            "en": "“I am thankful.”"
+          },
+          {
+            "whole": "form:n_tope",
+            "mark": "ọ́pẹ́",
+            "bits": [
+              {
+                "yo": "to_enough",
+                "en": "be enough for"
+              },
+              {
+                "yo": "form:ope",
+                "en": "thanks"
+              }
+            ],
+            "en": "“Enough for gratefulness.”"
+          },
+          {
+            "whole": "form:n_temitope",
+            "mark": "ọ́pẹ́",
+            "bits": [
+              {
+                "yo": "form:mine",
+                "en": "mine"
+              },
+              {
+                "yo": "to_enough",
+                "en": "be enough for"
+              },
+              {
+                "yo": "form:ope",
+                "en": "thanks"
+              }
+            ],
+            "en": "“Mine is worth celebrating.” What I have is enough to give thanks for."
+          }
+        ]
+      },
+      "touch": "Touch a name to see what is inside."
+    },
+    {
+      "id": "ku",
+      "k": "Thanking the work",
+      "h": "Thank them for what they did",
+      "p": [
+        "You can also leave out “thank you” and simply name what somebody did for you. {{ku_greetings}} is the greeting word. Put {{e_you}} in front of it, and after it the work, or the money, or the trouble of coming."
+      ],
+      "fig": {
+        "kind": "pick",
+        "label": "What did they do?",
+        "picks": [
+          {
+            "label": "They worked",
+            "whole": "form:ise",
+            "mark": "iṣẹ́",
+            "bits": [
+              {
+                "yo": "e_you",
+                "en": "you"
+              },
+              {
+                "yo": "ku_greetings",
+                "en": "greetings for"
+              },
+              {
+                "yo": "form:work",
+                "en": "work"
+              }
+            ],
+            "en": "Well done. You can say it while they are still working, or when they finish."
+          },
+          {
+            "label": "They spent money",
+            "whole": "form:inawo",
+            "mark": "ìnáwó",
+            "bits": [
+              {
+                "yo": "e_you",
+                "en": "you"
+              },
+              {
+                "yo": "ku_greetings",
+                "en": "greetings for"
+              },
+              {
+                "yo": "ina_spending_money",
+                "en": "spending"
+              },
+              {
+                "yo": "owo_money",
+                "en": "money"
+              }
+            ],
+            "en": "What a guest says to the host, and what you say when somebody gives you a present."
+          },
+          {
+            "label": "They came",
+            "whole": "form:abase",
+            "mark": "àbáṣe",
+            "bits": [
+              {
+                "yo": "e_you",
+                "en": "you"
+              },
+              {
+                "yo": "ku_greetings",
+                "en": "greetings for"
+              },
+              {
+                "yo": "form:join",
+                "en": "join with"
+              },
+              {
+                "yo": "se_to_do",
+                "en": "do"
+              }
+            ],
+            "en": "Thank you for coming along. A host says it to the guests.",
+            "note": "They joined in with you."
+          },
+          {
+            "label": "They did it yesterday",
+            "whole": "form:again",
+            "mark": "àná",
+            "bits": [
+              {
+                "yo": "ku_greetings",
+                "en": "greetings for"
+              },
+              {
+                "yo": "ina_spending_money",
+                "en": "spending"
+              },
+              {
+                "yo": "owo_money",
+                "en": "money"
+              },
+              {
+                "yo": "ana_yesterday",
+                "en": "yesterday"
+              }
+            ],
+            "en": "Thank you for what you spent yesterday. A kindness can be thanked again the next day.",
+            "note": "To an elder, begin with {{e_you}}."
+          }
+        ]
+      },
+      "after": [
+        "The same {{ku_greetings}} begins [[ex:d8291a6b]], congratulations."
+      ]
+    },
+    {
+      "id": "body",
+      "k": "Without words",
+      "h": "Thanking with the whole body",
+      "p": [
+        "Greeting an elder, or thanking one, can take the whole body. A girl kneels, and a boy lies down flat on the ground. Not every family does it, and it has been changing for a long time: in a textbook from 1967, a speaker already says those customs have gone."
+      ],
+      "list": [
+        {
+          "yo": "form:kneel",
+          "note": "{{part:kun_kneel}} is to kneel, and {{ile_land}} is the ground."
+        },
+        {
+          "yo": "form:flat",
+          "note": "The ground is at the end of this one too."
+        }
+      ]
+    },
+    {
+      "id": "proverbs",
+      "k": "Proverbs",
+      "h": "What the elders say about it",
+      "p": [
+        "One is for the person who was helped, and one is for the person who did the helping."
+      ],
+      "list": [
+        {
+          "yo": "form:thief",
+          "note": "You can find {{form:dupe}}, give thanks, in the middle of it."
+        },
+        {
+          "yo": "form:elder",
+          "note": "Do the kind thing, and don’t stand there waiting to be thanked."
+        }
+      ]
+    },
+    {
+      "id": "not-yet",
+      "k": "Not here yet",
+      "h": "“You’re welcome”, and blessings",
+      "p": [
+        "You may be wondering what to say when somebody thanks you. The books we have give different answers, so we are asking Yorùbá speakers before we teach you one. We are doing the same for the blessings people give in return for a kindness."
+      ]
     }
   ],
   "parents": {
@@ -248,5 +699,160 @@
       "rally",
       "greetings"
     ]
-  }
+  },
+  "forms": {
+    "oseun": {
+      "yo": "o ṣeun",
+      "en": "thank you",
+      "from": "Wiktionary"
+    },
+    "pupo": {
+      "yo": "ẹ ṣé púpọ̀",
+      "en": "thank you very much",
+      "from": "the Foreign Service Institute’s Yoruba Basic Course (1963)"
+    },
+    "very": {
+      "yo": "púpọ̀",
+      "en": "very much",
+      "from": "Wiktionary"
+    },
+    "ganan": {
+      "yo": "Ẹ ṣeun gan an ni.",
+      "en": "thank you very much",
+      "from": "the University of Wisconsin’s Yorùbá dictionary"
+    },
+    "ope": {
+      "yo": "ọpẹ́",
+      "en": "thanks",
+      "from": "Wiktionary"
+    },
+    "dupe": {
+      "yo": "dúpẹ́",
+      "en": "to give thanks",
+      "from": "Wiktionary"
+    },
+    "mo_dupe": {
+      "yo": "mo dúpẹ́",
+      "en": "I give thanks",
+      "from": "Wiktionary"
+    },
+    "ise": {
+      "yo": "ẹ kú iṣẹ́",
+      "en": "well done",
+      "from": "E. C. Rowlands’s Teach Yourself Yoruba (1969)"
+    },
+    "inawo": {
+      "yo": "ẹ kú ìnáwó",
+      "en": "thank you for what you spent",
+      "from": "E. C. Rowlands’s Teach Yourself Yoruba (1969)"
+    },
+    "abase": {
+      "yo": "ẹ kú àbáṣe",
+      "en": "thank you for coming along",
+      "from": "E. C. Rowlands’s Teach Yourself Yoruba (1969)"
+    },
+    "work": {
+      "yo": "iṣẹ́",
+      "en": "work",
+      "from": "Wiktionary"
+    },
+    "spending": {
+      "yo": "ìnáwó",
+      "en": "spending money",
+      "from": "E. C. Rowlands’s Teach Yourself Yoruba (1969)"
+    },
+    "joining": {
+      "yo": "àbáṣe",
+      "en": "taking part",
+      "from": "E. C. Rowlands’s Teach Yourself Yoruba (1969)"
+    },
+    "join": {
+      "yo": "bá",
+      "en": "to join with",
+      "from": "E. C. Rowlands’s Teach Yourself Yoruba (1969)"
+    },
+    "again": {
+      "yo": "kú ìnáwó àná",
+      "en": "thank you for what you spent yesterday",
+      "from": "the University of Wisconsin’s Yorùbá course"
+    },
+    "kneel": {
+      "yo": "kúnlẹ̀",
+      "en": "to kneel down",
+      "from": "our dictionary"
+    },
+    "flat": {
+      "yo": "dọ̀bálẹ̀",
+      "en": "to lie down flat before somebody",
+      "from": "Wiktionary"
+    },
+    "n_seun": {
+      "yo": "Ṣeun",
+      "en": "Did good",
+      "from": "the names dictionary YorubaName.com"
+    },
+    "n_oluwaseun": {
+      "yo": "Olúwaṣeun",
+      "en": "The Lord has done something good",
+      "from": "the names dictionary YorubaName.com"
+    },
+    "n_modupe": {
+      "yo": "Modúpẹ́",
+      "en": "I am thankful",
+      "from": "the names dictionary YorubaName.com"
+    },
+    "n_tope": {
+      "yo": "Tọ́pẹ́",
+      "en": "Enough for gratefulness",
+      "from": "the names dictionary YorubaName.com"
+    },
+    "n_temitope": {
+      "yo": "Tèmítọ́pẹ́",
+      "en": "Mine is worth celebrating",
+      "from": "the names dictionary YorubaName.com"
+    },
+    "lord": {
+      "yo": "olúwa",
+      "en": "the Lord",
+      "from": "the names dictionary YorubaName.com"
+    },
+    "mine": {
+      "yo": "tèmi",
+      "en": "mine",
+      "from": "the names dictionary YorubaName.com"
+    },
+    "i": {
+      "yo": "mo",
+      "en": "I",
+      "from": "Wiktionary"
+    },
+    "thief": {
+      "yo": "Ẹni tí a ṣe lóore tí kò dúpẹ́, bí ọlọ́ṣà-á kóni lẹ́rù ni.",
+      "en": "Somebody who is done a favour and gives no thanks is like a robber who has stolen your goods.",
+      "from": "Oyekan Owomoyela’s collection of Yorùbá proverbs"
+    },
+    "elder": {
+      "yo": "Àgbà ṣoore má wo bẹ̀.",
+      "en": "Elder, do a favour and take your eyes off it.",
+      "from": "Oyekan Owomoyela’s collection of Yorùbá proverbs"
+    }
+  },
+  "further": [
+    "Further down: ",
+    [
+      "very-much",
+      "thank you very much"
+    ],
+    ", ",
+    [
+      "for",
+      "thank you for something"
+    ],
+    ", and ",
+    [
+      "names",
+      "names that say thank you"
+    ],
+    "."
+  ]
 }

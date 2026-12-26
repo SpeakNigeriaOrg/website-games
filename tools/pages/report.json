@@ -33,21 +33,21 @@
    "sentences": 0,
    "game": false,
    "bytes": {
-    "html": 23910,
+    "html": 47384,
     "css": 19247,
     "js": 14862,
-    "htmlCssJs": 58019,
-    "htmlCssJsGzip": 17253,
-    "htmlCssJsBrotli": 14833,
+    "htmlCssJs": 81493,
+    "htmlCssJsGzip": 21678,
+    "htmlCssJsBrotli": 18581,
     "engineOnGameTap": 0,
     "engineOnGameTapGzip": 0,
     "fonts": 34264,
     "headlineAudio": 9836,
-    "allAudioIfEveryButtonIsPlayed": 226108,
+    "allAudioIfEveryButtonIsPlayed": 511516,
     "allPicturesIfScrolledToTheEnd": 103710
    },
    "files": {
-    "audio": 11,
+    "audio": 23,
     "pictures": 12
    }
   },
@@ -355,6 +355,90 @@
   "ẹ ṣé": [
    "thank-you"
   ],
+  "o ṣeun": [
+   "thank-you-2 (Wiktionary)"
+  ],
+  "ẹ ṣé púpọ̀": [
+   "thank-you-2 (the Foreign Service Institute’s Yoruba Basic Course (1963))"
+  ],
+  "púpọ̀": [
+   "thank-you-2 (Wiktionary)"
+  ],
+  "Ẹ ṣeun gan an ni.": [
+   "thank-you-2 (the University of Wisconsin’s Yorùbá dictionary)"
+  ],
+  "dúpẹ́": [
+   "thank-you-2 (Wiktionary)"
+  ],
+  "ọpẹ́": [
+   "thank-you-2 (Wiktionary)"
+  ],
+  "mo dúpẹ́": [
+   "thank-you-2 (Wiktionary)"
+  ],
+  "lọ́wọ́": [
+   "thank-you-2"
+  ],
+  "àlàáfíà": [
+   "thank-you-2"
+  ],
+  "ṣé": [
+   "thank-you-2"
+  ],
+  "Ṣeun": [
+   "thank-you-2 (the names dictionary YorubaName.com)"
+  ],
+  "Olúwaṣeun": [
+   "thank-you-2 (the names dictionary YorubaName.com)"
+  ],
+  "olúwa": [
+   "thank-you-2 (the names dictionary YorubaName.com)"
+  ],
+  "Modúpẹ́": [
+   "thank-you-2 (the names dictionary YorubaName.com)"
+  ],
+  "mo": [
+   "thank-you-2 (Wiktionary)"
+  ],
+  "Tọ́pẹ́": [
+   "thank-you-2 (the names dictionary YorubaName.com)"
+  ],
+  "Tèmítọ́pẹ́": [
+   "thank-you-2 (the names dictionary YorubaName.com)"
+  ],
+  "tèmi": [
+   "thank-you-2 (the names dictionary YorubaName.com)"
+  ],
+  "ẹ kú iṣẹ́": [
+   "thank-you-2 (E. C. Rowlands’s Teach Yourself Yoruba (1969))"
+  ],
+  "iṣẹ́": [
+   "thank-you-2 (Wiktionary)"
+  ],
+  "ẹ kú ìnáwó": [
+   "thank-you-2 (E. C. Rowlands’s Teach Yourself Yoruba (1969))"
+  ],
+  "ẹ kú àbáṣe": [
+   "thank-you-2 (E. C. Rowlands’s Teach Yourself Yoruba (1969))"
+  ],
+  "bá": [
+   "thank-you-2 (E. C. Rowlands’s Teach Yourself Yoruba (1969))"
+  ],
+  "kú ìnáwó àná": [
+   "thank-you-2 (the University of Wisconsin’s Yorùbá course)"
+  ],
+  "kúnlẹ̀": [
+   "thank-you-2 (our dictionary)"
+  ],
+  "dọ̀bálẹ̀": [
+   "thank-you-2 (Wiktionary)"
+  ],
+  "Ẹni tí a ṣe lóore tí kò dúpẹ́, bí ọlọ́ṣà-á kóni lẹ́rù ni.": [
+   "thank-you-2 (Oyekan Owomoyela’s collection of Yorùbá proverbs)"
+  ],
+  "Àgbà ṣoore má wo bẹ̀.": [
+   "thank-you-2 (Oyekan Owomoyela’s collection of Yorùbá proverbs)"
+  ],
   "jọ̀wọ́": [
    "please"
   ],
@@ -408,15 +492,51 @@
    "page": "thank-you-2"
   },
   {
+   "id": "84057377-a826-4d3a-9e1d-d356ae40a449",
+   "display": "O ṣe iṣẹ́ tó dára.",
+   "gloss": "You did a good job.",
+   "page": "thank-you-2"
+  },
+  {
+   "id": "f7b3af1c-70c8-43b9-9929-d5b714c7c0f3",
+   "display": "Ilé yẹn tóbi gan-an.",
+   "gloss": "That house is very big.",
+   "page": "thank-you-2"
+  },
+  {
    "id": "554f914f-9cfe-4619-947f-b152ec218868",
    "display": "Ẹ ṣé fún ìrànlọ́wọ́ yín.",
    "gloss": "Thank you for your help.",
    "page": "thank-you-2"
   },
   {
+   "id": "c7257e12-a95a-4c52-a6fa-3769e68f3022",
+   "display": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "gloss": "Please, help me.",
+   "page": "thank-you-2"
+  },
+  {
    "id": "45414134-d88a-42aa-82e2-8e083a563ace",
    "display": "A dúpẹ́ lọ́wọ́ Ọlọ́run fún ọdún tuntun.",
    "gloss": "We thank God for the new year.",
+   "page": "thank-you-2"
+  },
+  {
+   "id": "5acd6221-66ae-4cd4-9d04-3e514da95823",
+   "display": "A dúpẹ́ lọ́wọ́ Ọlọ́run fún gbogbo ohun tí Ó ṣe fún wa lọ́dún yìí.",
+   "gloss": "We thank God for everything He has done for us this year.",
+   "page": "thank-you-2"
+  },
+  {
+   "id": "5c310a40-4fc6-46a1-9fd8-db5591c3b568",
+   "display": "Ǹlẹ́, ṣé àlàáfíà ni?",
+   "gloss": "Hi, is everything alright?",
+   "page": "thank-you-2"
+  },
+  {
+   "id": "d8291a6b-9f35-4e14-a6d9-f4e235c87930",
+   "display": "Kú oríire.",
+   "gloss": "Congratulations / Best wishes.",
    "page": "thank-you-2"
   },
   {
@@ -601,7 +721,7 @@
   }
  ],
  "warnings": [],
- "guarded": 624,
+ "guarded": 843,
  "syllabifier": {
   "kitWordsWithSlowTakes": 308,
   "sameSyllablesAsTheKit": 308

@@ -1,0 +1,11 @@
+/* A few things to choose from, and a window that shows the one chosen: a sentence word by word, or a phrase or a name with what it is made of. */
+.fig-pick .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fig-pick .chip{border:2px solid var(--ink);border-radius:999px;background:#fff;min-height:44px;padding:6px 14px;font-size:16px;line-height:1.2}
+.fig-pick .chip[aria-pressed=true]{background:var(--sun);font-weight:700}
+.fig-pick .stack{border-top:2px dashed var(--line);padding-top:10px}
+.fig-pick .stack .whole-word{font-size:36px;font-weight:700;line-height:1.35;margin:0 0 4px}.fig-pick .whole-word i{font-style:normal;color:var(--red)}
+.fig-pick .made{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.fig-pick .piece{border:2px solid var(--line);border-radius:12px;background:#fff;padding:4px 11px 6px;font-size:21px;font-weight:700;line-height:1.35;text-align:left;min-height:44px}
+.fig-pick .piece small{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.25}
+.fig-pick button.piece{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}.fig-pick button.piece:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}.fig-pick .piece.on{background:var(--sun)}
+.fig-pick .stack p{margin:0 0 6px;font-size:16.5px;line-height:1.45}.fig-pick .stack .from{font-size:13px;color:var(--soft);margin:0}

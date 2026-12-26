@@ -25,3 +25,5 @@ html:not(.js) .js-only{display:none}
 .sayings{list-style:none;padding:0;margin:4px 0 12px;max-width:560px}.sayings li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:2px dashed var(--line)}.sayings li:first-child{border-top:0;padding-top:2px}
 .sayings .play{flex:none;padding:5px}.sayings .play:before{width:32px;height:32px}.sayings b{display:block;font-size:23px;line-height:1.35}.sayings span{display:block;line-height:1.4}.sayings p{margin:3px 0 0;font-size:16px;line-height:1.45;color:var(--soft)}.sayings p .yo{display:inline;font-size:inherit}.sayings small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
 .nw,.answer .also .yo,.w>section>p .yo,.stack p .yo{white-space:nowrap}
+.fig .play.mute:before{display:none}.fig .play.mute{padding-left:13px;min-height:44px}
+section[id]{scroll-margin-top:12px}
