@@ -21,14 +21,15 @@ export const write = (ls) => ls.map((l) => (l.c.toLowerCase() + (l.dot ? '\u0323
 const key = (l) => l.c + (l.dot ? '.' : '');
 /** The joined word beside its pieces, letter by letter: which letter is still there, which has turned into another, which has dropped out. shut, open: arrays of letters.
  * -> [{ a: index in shut or null, b: index in open or null }]. Throws if the marks of the joined word are not the marks of the pieces, in the same order: on this page
- * the tune of the pieces always survives the join, and that is something the reader is shown. */
-export function align(shut, open) {
+ * the tune of the pieces always survives the join, and that is something the reader is shown. lost: this word is known to give up marks when it joins (a low verb is said
+ * mid before its object); every mark the joined word does have must still be a mark of the same letter in the pieces. */
+export function align(shut, open, lost = false) {
   const n = shut.length, m = open.length, T = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = key(shut[i]) === key(open[j]) ? 1 + T[i + 1][j + 1] : Math.max(T[i + 1][j], T[i][j + 1]);
   const out = []; let i = 0, j = 0, A = [], B = [];
   const gap = () => { // letters that differ: a consonant turned into a consonant, a vowel into a vowel; whatever has no partner has dropped out
     for (const a of A) { const v = V.includes(shut[a].c), k = B.findLastIndex((b) => V.includes(open[b].c) === v); if (k < 0) throw new Error('a letter of the joined word comes from nowhere'); out.push({ a, b: B[k] }); B.splice(k, 1); } for (const b of B) out.push({ a: null, b }); A = []; B = []; };
   while (i < n || j < m) { if (i < n && j < m && key(shut[i]) === key(open[j])) { gap(); out.push({ a: i++, b: j++ }); } else if (j >= m || (i < n && T[i + 1][j] >= T[i][j + 1])) A.push(i++); else B.push(j++); }
-  gap(); const marks = (ls) => ls.filter((l) => l.up).map((l) => l.up).join(); if (marks(shut) !== marks(open)) throw new Error(`the tune does not survive the join: ${write(shut)} / ${write(open)}`);
+  gap(); const marks = (ls) => ls.filter((l) => l.up).map((l) => l.up).join(); if (lost ? out.some(({ a, b }) => a !== null && shut[a].up && shut[a].up !== open[b].up) : marks(shut) !== marks(open)) throw new Error(`the tune does not survive the join: ${write(shut)} / ${write(open)}`);
   return out.sort((x, y) => (x.b ?? 99) - (y.b ?? 99));
 }

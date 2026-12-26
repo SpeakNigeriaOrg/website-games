@@ -1,0 +1,6 @@
+/* what this page adds to ../brother-sister/page.css and ../thank-you-2/page.css */
+html, body { background: #dcb768; }
+.lead p:first-child { padding-top: 6px; }
+.step { padding-top: 26px; }
+.step h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .4em; }
+.screen canvas:focus-visible { outline: 3px dashed #211c1b; outline-offset: -3px; }

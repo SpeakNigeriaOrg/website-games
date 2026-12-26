@@ -247,11 +247,6 @@
  },
  "plates": [
   {
-   "id": "map",
-   "pic": "map",
-   "rows": []
-  },
-  {
    "id": "very-much",
    "pic": "oranges",
    "line": [

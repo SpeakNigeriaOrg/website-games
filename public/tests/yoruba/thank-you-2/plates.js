@@ -4,23 +4,23 @@
 import { align, parse } from './tune.js';
 import { sound } from './sound.js';
 import { hush as hushPieces, onHush } from '../../engine/pieces/sound.js';
+const OWN = window.STAFF ?? {}; // another page that stands on these walls says here what its own pieces and pictures are: { stem, face, pic, alt }
 const DATA = await (await fetch('words.json')).json(), SAY = DATA.say, still = matchMedia('(prefers-reduced-motion: reduce)').matches, vw = () => document.documentElement.clientWidth;
 while (!window.PAGE) await new Promise((r) => setTimeout(r, 30)); // the first wall is painted first: its page.js runs here unchanged
 
 // ---- colours: blue is somebody (you, we, me), red is doing, green is thanks, brown is the hand; everything else is black
-const BLUE = '#1f4f86', RED = '#a3281f', LIT = '#fff6dc', INKY = '#2b2422', FACE = { do: RED, thanks: '#1f5a3c', hand: '#7a3f22', you: BLUE, you2: BLUE, you3: BLUE, you4: BLUE, we: BLUE };
-const STEM = { do: ['ṣe', 'to do'], thing: ['ohun', 'a thing'], thanks: ['ọpẹ́', 'thanks'], hand: ['ọwọ́', 'a hand'], spend: ['ná', 'to spend'], enough: ['tó', 'to be enough'] }; // the pieces that light up; spellings checked against words.json below
+const BLUE = '#1f4f86', RED = '#a3281f', LIT = '#fff6dc', INKY = '#2b2422', FACE = { do: RED, thanks: '#1f5a3c', hand: '#7a3f22', you: BLUE, you2: BLUE, you3: BLUE, you4: BLUE, we: BLUE, ...OWN.face };
+const STEM = OWN.stem ?? { do: ['ṣe', 'to do'], thing: ['ohun', 'a thing'], thanks: ['ọpẹ́', 'thanks'], hand: ['ọwọ́', 'a hand'], spend: ['ná', 'to spend'], enough: ['tó', 'to be enough'] }; // the pieces that light up; spellings checked against words.json below
 // ---- who stands on which wall: x and size on an upright phone, then lying down; f: looks to the right
-const PIC = {
+const PIC = OWN.pic ?? {
   maker: [{ n: 'maker', x: [236, .74], s: [.27, .43], act: 'row1' }], oranges: [{ n: 'giver', f: 1, x: [130, .7], s: [.31, .44], act: 'row0' }], many: [{ n: 'many', x: [180, .8], s: [.27, .38], act: 'whole' }], me: [{ n: 'me', x: [190, .78], s: [.27, .43], act: 'put' }],
   visit: [{ n: 'uncle', f: 1, x: [96, .67], s: [.27, .41], act: 'row0' }, { n: 'boy', x: [262, .87], s: [.29, .42], act: 'row1' }], did: [{ n: 'painter', x: [66, .61], s: [.235, .38], act: 'pick' }, { n: 'gran', x: [200, .78], s: [.25, .4], act: 'pick' }, { n: 'uncle', x: [306, .925], s: [.24, .38], act: 'pick' }],
   reply: [{ n: 'gran', f: 1, x: [112, .7], s: [.27, .41], act: 'open' }, { n: 'girl', x: [270, .88], s: [.31, .45], act: 'ese' }], names: [{ n: 'tope', x: [66, .6], s: [.3, .4], act: 'pick' }, { n: 'modupe', x: [180, .765], s: [.3, .4], act: 'pick' }, { n: 'oluwaseun', x: [296, .925], s: [.3, .4], act: 'pick' }],
   again: [{ n: 'gran', f: 1, x: [70, .66], s: [.25, .38], act: 'thanks' }, { n: 'oranges', x: [192, .8], s: [.2, .3], act: 'thanks' }, { n: 'girl', x: [304, .93], s: [.29, .42], act: 'ese' }],
   year: [{ n: 'sparks', x: [182, .795], s: [.5, .5], up: [150, 236], act: 'whole' }, { n: 'uncle', f: 1, x: [118, .72], s: [.24, .34], act: 'whole' }, { n: 'girl', x: [250, .87], s: [.29, .38], act: 'whole' }],
-  bless: [{ n: 'uncle', f: 1, x: [112, .38], s: [.29, .44], act: 'none' }, { n: 'ruth', x: [262, .62], s: [.31, .46], act: 'none' }],
-  map: [{ n: 'gran', f: 1, x: [92, .34], s: [.3, .42], act: 'none' }, { n: 'boy', x: [276, .66], s: [.35, .47], act: 'none' }]
+  bless: [{ n: 'uncle', f: 1, x: [112, .38], s: [.29, .44], act: 'none' }, { n: 'ruth', x: [262, .62], s: [.31, .46], act: 'none' }]
 };
-const ALT = { giver: 'Grandma holding out a basin heaped with oranges', boy: 'The boy, waving back', ruth: 'Ruth with an armful of barley', sparks: 'Fireworks', maker: 'A girl with the stool she has made', oranges: 'A basin heaped with oranges', many: 'The neighbours carrying the mattress', me: 'A woman whose boxes are stacked higher than her head', painter: 'A sign-writer with his brush and a tin of paint', gran: 'Grandma holding out a plate of food', uncle: 'An uncle in a blue gown, waving', friend: 'The boy with the orange', girl: 'A girl holding out both hands', modupe: 'Modúpẹ́, in a blue headtie', oluwaseun: 'Olúwaṣeun, with a short beard', tope: 'Your cousin Tọ́pẹ́, in glasses' };
+const ALT = { giver: 'Grandma holding out a basin heaped with oranges', boy: 'The boy, waving back', ruth: 'Ruth with an armful of barley', sparks: 'Fireworks', maker: 'A girl with the stool she has made', oranges: 'A basin heaped with oranges', many: 'The neighbours carrying the mattress', me: 'A woman whose boxes are stacked higher than her head', painter: 'A sign-writer with his brush and a tin of paint', gran: 'Grandma holding out a plate of food', uncle: 'An uncle in a blue gown, waving', friend: 'The boy with the orange', girl: 'A girl holding out both hands', modupe: 'Modúpẹ́, in a blue headtie', oluwaseun: 'Olúwaṣeun, with a short beard', tope: 'Your cousin Tọ́pẹ́, in glasses', ...OWN.alt };
 
 // ---- one voice at a time, on every wall
 let voice = null, turn = 0;
@@ -29,7 +29,7 @@ const tell = []; // what else on the page has to fall silent: the film
 function speak(key, plate = null, on = null) { quiet(); hushFirst(); hushPieces(); for (const f of tell) f(); if (!key) return; const mine = turn; sound(key, SAY[key]).then((a) => { if (mine !== turn) return; a.currentTime = 0; const v = voice = { a, key, plate, on }; a.onended = () => { if (voice === v) { voice = null; plate?.go(); } }; a.play().catch(() => { if (voice === v) voice = null; }); plate?.go(); }).catch((e) => console.warn(e)); }
 onHush(quiet);
 // the first wall says ẹ ṣé with the words cut from a recorded sentence, not with the joined stand-in
-sound(DATA.ese, SAY[DATA.ese]).then((a) => Object.defineProperty(PAGE.el, DATA.words.elder.display, { get: () => a, set() { }, enumerable: true, configurable: true }));
+if (DATA.ese) sound(DATA.ese, SAY[DATA.ese]).then((a) => Object.defineProperty(PAGE.el, DATA.words.elder.display, { get: () => a, set() { }, enumerable: true, configurable: true }));
 document.querySelector('.wall').addEventListener('pointerdown', () => { quiet(); if (lit) light(null); });
 for (const a of document.querySelectorAll('[data-say]')) a.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); speak(a.dataset.say); };
 document.querySelector('main').addEventListener('click', (e) => { if (e.target.closest('.answer [data-k], .answer button')) quiet(); }, true);
@@ -52,9 +52,9 @@ const play = (x, y, z = 1) => paint([[x - 6 * z, y - 9 * z, 1], [x + 9 * z, y, 1
 const code = (l) => l.c + (l.dot ? '.' : ''), letters = (f) => parse(f).flatMap((w, i) => w.letters.map((l) => ({ ...l, of: i, key: i + ':' + l.syl })));
 function makeWord(d) {
   const w = { ...d, open: false }, shut = letters(d.yo), n = shut.length; w.n = n;
-  if (d.of) { const open = d.of.flatMap((p, i) => { const ls = letters(p.yo), tail = p.hold ? 3 : 0; return ls.map((l, k) => ({ ...l, key: i + '/' + l.key, piece: i, stem: p.stem ?? (k >= ls.length - tail ? p.hold?.stem : undefined) })); }); w.ents = align(shut, open).map(({ a, b }) => ({ a: a === null ? null : shut[a], b: b === null ? null : open[b], stem: open[b]?.stem })); }
+  if (d.of) { const open = d.of.flatMap((p, i) => { const ls = letters(p.yo), tail = p.hold ? 3 : 0; return ls.map((l, k) => ({ ...l, key: i + '/' + l.key, piece: i, stem: p.stem ?? (k >= ls.length - tail ? p.hold?.stem : undefined) })); }); w.ents = align(shut, open, d.loses).map(({ a, b }) => ({ a: a === null ? null : shut[a], b: b === null ? null : open[b], stem: open[b]?.stem })); }
   else w.ents = shut.map((l, i) => ({ a: l, b: null, stem: d.stem ?? (d.hold && i >= n - 3 ? d.hold.stem : undefined) }));
-  const A = w.ents.filter((e) => e.a?.up).sort((x, y) => shut.indexOf(x.a) - shut.indexOf(y.a)), B = w.ents.filter((e) => e.b?.up); w.marks = A.map((e, i) => ({ up: e.a.up, a: e, b: d.of ? B[i] : e })); return w;
+  const A = w.ents.filter((e) => e.a?.up).sort((x, y) => shut.indexOf(x.a) - shut.indexOf(y.a)), B = w.ents.filter((e) => e.b?.up); w.marks = d.loses ? B.map((e) => ({ up: e.b.up, a: e, b: e, lost: !e.a?.up })) : A.map((e, i) => ({ up: e.a.up, a: e, b: d.of ? B[i] : e })); return w; // a lost mark is only there while the word is open
 }
 const wide1 = (l) => GL[l.c][0] + 9;
 /** the runs a word is written in now: itself, or its pieces */
@@ -93,7 +93,7 @@ class Plate {
       y += 4;
     });
     const tall = Math.max(0, ...this.pic.map((p) => ROOM[p.n][2] * p.s[wide ? 1 : 0] + (p.up?.[wide ? 1 : 0] ?? 0))), bust = this.d.pic === 'names';
-    if (has) { L.H = wide ? Math.max(400, y + 90) : y + tall + (bust ? 44 : 34); L.foot = bust ? L.H - (wide ? 40 : 36) : L.H - 26; L.dado = L.H - (wide ? 84 : 104); } else { L.H = y + 16; } if (this.d.id === 'map') { const up = wide ? 0 : 64; L.H += up; L.foot += up; L.dado += up; }
+    if (has) { L.H = wide ? Math.max(400, y + 90) : y + tall + (bust ? 44 : 34); L.foot = bust ? L.H - (wide ? 40 : 36) : L.H - 26; L.dado = L.H - (wide ? 84 : 104); } else { L.H = y + 16; }
     this.box.style.height = L.H * L.k + 'px';
   }
   wall() {
@@ -104,7 +104,6 @@ class Plate {
     const ch = mix(T.blue, w, .3), x0 = this.L.lx, x1 = this.L.x1 + 4;
     for (const r of this.rows) if (!r.l.d.flat) { r.y.forEach((y) => { for (let k = 0; k < 3; k++) line([[x0 + rr(0, 3), y + 1.5 + rr(-.5, .5)], [(x0 + x1) / 2, y + 1.5 + rr(-.8, .8)], [x1 - rr(0, 6), y + 1.5 + rr(-.5, .5)]], ch, k ? .5 : 1.2, { t0: .8, t1: .8 }); for (let k = 0; k < 30; k++) dab(rr(x0, x1), y + rr(-1.5, 4), .5, .4, ch); });
       const q = Math.min(1, (r.y[1] - r.y[2]) / 34), m = (y, d) => line(d.map(([x, v]) => [x0 + 10 + x * q, y - 11 * q + v * q]), T.red, 4.6 * q, { t0: .9, t1: .4 }); m(r.y[2], [[-6, 6], [0, 0], [6, -7]]); m(r.y[0], [[6, 7], [0, 0], [-6, -6]]); }
-    this.more?.();
     rough(this.bg, SC, 1);
     g.globalCompositeOperation = 'destination-out'; const rag = (y, s) => { for (let x = -4; x < W + 4; x += rr(3, 9)) { const h = rr(0, 1) ** 2 * 9 + 1; g.fillRect(x, s > 0 ? y : y - h, rr(3, 9), h); } }; rag(0, 1); if (!foot) rag(H, -1); g.globalCompositeOperation = 'source-over'; // the brush did not stop in a straight line
   }
@@ -128,7 +127,7 @@ class Plate {
     const ease = (a, b) => { const t = Math.max(0, Math.min(1, (u - a) / (b - a))); return t * t * (3 - 2 * t); }, mixp = (f, t, k) => ({ x: f.x + (t.x - f.x) * k, y: f.y + (t.y - f.y) * k, z: f.z + (t.z - f.z) * k }), kl = this.closing ? ease(0, .5) : ease(0, .85), ky = this.closing ? ease(.62, 1) : ease(0, .85), kd = this.closing ? ease(0, .5) : ease(.25, .9), km = this.closing ? ease(.45, .9) : ease(.1, 1);
     use(this.cv.getContext('2d')); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.cv.width, this.cv.height); g.drawImage(this.bg, 0, 0); g.setTransform(SC, 0, 0, SC, 0, 0); reseed(21);
     for (const s of this.spr) { const t = performance.now() - (this.nod[s.p.n] ?? -1e9), on = t < 560 && !still; g.save(); g.translate(s.x, L.foot - s.up); if (on) { more = true; g.rotate([.03, -.018, .012, 0][Math.min(3, t / 140 | 0)] * (s.p.f ? 1 : -1)); } g.drawImage(s.c, -s.l, -s.t, s.c.width / SC, s.c.height / SC); g.restore(); }
-    for (const r of this.rows) for (const w of r.ws) { for (const e of w.ents) { const p = mixp(e.from, e.to, kl); p.y = e.from.y + (e.to.y - e.from.y) * (e.to.on && e.from.on ? ky : kd); p.on = e.from.on + (e.to.on - e.from.on) * kd; e.now = p; } for (const m of w.marks) { if (m.a === m.b) { const e = m.e, c = letterOf(w, e).c; m.now = { x: e.now.x + (GL[c][0] / 2 - 36) * e.now.z, y: e.now.y, z: e.now.z }; continue; } m.now = mixp(m.from, m.to, km); if (u < 1 && km > 0 && km < 1 && Math.abs(m.to.x - m.from.x) > 6) m.now.y -= Math.sin(km * Math.PI) * 9; } }
+    for (const r of this.rows) for (const w of r.ws) { for (const e of w.ents) { const p = mixp(e.from, e.to, kl); p.y = e.from.y + (e.to.y - e.from.y) * (e.to.on && e.from.on ? ky : kd); p.on = e.from.on + (e.to.on - e.from.on) * kd; e.now = p; } for (const m of w.marks) { if (m.a === m.b) { const e = m.e, c = letterOf(w, e).c; m.now = { x: e.now.x + (GL[c][0] / 2 - 36) * e.now.z, y: e.now.y, z: m.lost ? e.now.z * (w.open ? kd : 1 - kd) : e.now.z }; continue; } m.now = mixp(m.from, m.to, km); if (u < 1 && km > 0 && km < 1 && Math.abs(m.to.x - m.from.x) > 6) m.now.y -= Math.sin(km * Math.PI) * 9; } }
     if (this.wipe < 1) { this.wipe += .06; more = true; }
     const V = voice?.plate === this ? voice : null; if (V) more = true; g.save(); if (this.wipe < 1) { g.beginPath(); g.rect(0, 0, L.W * this.wipe, L.H); g.clip(); }
     for (const r of this.rows) if (!r.l.d.flat) this.tune(r, V); this.now = V?.on ? this.spoken(V) : null;
@@ -156,11 +155,11 @@ class Plate {
   }
   /** the small lettering: what a word means, what a piece means, where it pulls apart, and one line under the heading */
   words() {
-    const { L } = this, gz = L.wide ? 1.02 : 1.04; reseed(5); const say = this.note ?? this.line ?? []; say.forEach((t, i) => t && handText(t, L.wide ? L.lx + 2 : 15, 30 + i * 20, Math.min(1.3, (L.wide ? 480 : 330) / handW(t, 1)), T.black, 2.2)); this.over?.();
+    const { L } = this, gz = L.wide ? 1.02 : 1.04; reseed(5); const say = this.note ?? this.line ?? []; say.forEach((t, i) => t && handText(t, L.wide ? L.lx + 2 : 15, 30 + i * 20, Math.min(1.3, (L.wide ? 480 : 330) / handW(t, 1)), T.black, 2.2));
     for (const r of this.rows) { const G = []; r.runs.forEach((q, i) => { let t = q.d.en, n = q.d.span ?? 1; if (q.w.put && !this.put) t = 'who?'; if (q.d.stay && this.put) t = 'help'; if (q.d.when && r.ws.some((w) => w.open)) { t = q.d.when; n = 1; } if (!t) return; const e = r.runs[Math.min(r.runs.length - 1, i + n - 1)]; G.push({ t, c: (q.x + e.x2) / 2 }); });
       if (r.l.d.en && r.last) G.push({ t: r.l.d.en, c: (r.runs[0].x + r.runs.at(-1).x2) / 2 });
       const z = Math.min(gz, (L.x1 - 14) / (G.reduce((s, a) => s + handW(a.t, 1), 0) + 14 * G.length)); G.forEach((a) => { a.w = handW(a.t, z); a.x = a.c - a.w / 2; }); G.forEach((a, i) => { const p = G[i - 1]; a.x = Math.max(p ? p.x + p.w + 13 : 14, a.x); }); for (let i = G.length - 1, m = L.x1 + 2; i >= 0; i--) { G[i].x = Math.min(G[i].x, m - G[i].w); m = G[i].x - 13; } G.forEach((a) => handText(a.t, a.x, r.g, z, T.black, 1.9));
-      for (const w of r.ws) if (w.of) { const [x, y] = this.seam(r, w); if (w.open) { red([[x - 21, y], [x - 14, y], [x - 9, y]], 1); red([[x + 21, y], [x + 14, y], [x + 9, y]], 1); } else { red([[x - 9, y], [x, y - .5], [x + 9, y]], 2); if (!Plate.opened && this.d.id === 'long') handText('pull', x + 24, y + 5, 1, T.black, 2); } }
+      for (const w of r.ws) if (w.of) { const [x, y] = this.seam(r, w); if (w.open) { red([[x - 21, y], [x - 14, y], [x - 9, y]], 1); red([[x + 21, y], [x + 14, y], [x + 9, y]], 1); } else { red([[x - 9, y], [x, y - .5], [x + 9, y]], 2); if (!Plate.opened && (this.d.id === 'long' || this.d.hint)) handText('pull', x + 24, y + 5, 1, T.black, 2); } }
       const k = r.first && (r.l.d.say ?? (r === this.rows[0] ? this.d.whole : null)); if (k) play(L.lx + 9, r.y[1] - (r.l.d.flat ? 48 * r.z : 1), Math.min(1, r.z + .4)); }
   }
   seam(r, w) { const y = r.y[2] - 142 * r.z - 8; if (w.open) { const q = r.runs.filter((x) => x.w === w), i = q.length >> 1; return [(q[i - 1].x2 + q[i].x) / 2, y]; } const cut = w.of.length >> 1, e = w.ents.find((o) => o.a && (o.b?.piece ?? 0) >= cut); return [e.to.x - 3, y]; }
@@ -197,16 +196,7 @@ class Plate {
 function split(ws, n) { if (n === 1) return [[ws]]; const out = []; for (let i = 1; i <= ws.length - n + 1; i++) for (const r of split(ws.slice(i), n - 1)) out.push([ws.slice(0, i), ...r]); return out; }
 
 for (const [k, [y]] of Object.entries(STEM)) if (!JSON.stringify(DATA.plates).normalize('NFC').includes(`"yo":"${y.normalize('NFC')}","en"`)) throw new Error(`the piece ${k} is written differently in words.json`);
-/** The whole subject in one picture: she has done something for you. A thank you can be about her, about you, about the thing itself, or about what you wish her. */
-class Map4 extends Plate {
-  places() { const { L } = this, p = this.pic.map((q) => ({ x: L.wide ? q.x[1] * L.W : q.x[0], h: ROOM[q.n][2] * q.s[L.wide ? 1 : 0] * (q.n === 'boy' ? .97 : .94) })), mid = (p[0].x + p[1].x) / 2, z = L.wide ? .42 : .4; return { z, p, mid, at: [[p[0].x - (L.wide ? 92 : 62), L.foot - p[0].h + (L.wide ? 60 : 40)], [p[1].x + (L.wide ? 62 : 40), L.foot - p[1].h + (L.wide ? 50 : 34)], [mid + (L.wide ? 6 : 4), L.foot - (L.wide ? 150 : 112)], [mid - 6, L.foot - Math.max(p[0].h, p[1].h) - (L.wide ? 34 : 46)]] }; }
-  more() { const { L } = this, { z, p, mid, at: P4 } = this.places(), top = P4[3][1] + 14; // the wish goes back over their heads
-    stroke([[p[1].x - 6, L.foot - p[1].h - 8], [p[1].x - 30, top + 20], [mid + 10, top], [p[0].x + 56, top + 8], [p[0].x + 30, L.foot - p[0].h - 20]], T.red, 5, { dry: .1 }); red([[p[0].x + 36, L.foot - p[0].h - 26], [p[0].x + 31, L.foot - p[0].h - 19], [p[0].x + 27, L.foot - p[0].h - 12]], 1);
-    P4.forEach(([x, y], i) => at(x, y, z, 0, () => word('1234'[i], { face: [RED, BLUE, INKY, '#1f5a3c'][i], shade: i === 2 ? '#9a5f3f' : T.black, throw: [6, 6] })));
-    [['you', 12, 20], ['me', 14, 20], ['the food', 14, 21], ['a wish', 74, -12]].forEach(([t, x, y], i) => handText(t, P4[i][0] + x - handW(t, 1.1) / 2, P4[i][1] + y, 1.1, T.black, 2)); }
-  hit() { super.hit(); const { L } = this, { z, at: P4 } = this.places(); P4.forEach(([x, y], i) => { const b = Object.assign(document.createElement('button'), { type: 'button', onclick: () => document.getElementById('kind-' + (i + 1)).scrollIntoView({ behavior: still ? 'auto' : 'smooth' }) }); b.dataset.t = 'map'; b.setAttribute('aria-label', document.querySelector(`#map ol li:nth-child(${i + 1}) a`).textContent); const w = 48 / L.k; Object.assign(b.style, { left: (x + 36 * z - w / 2) * L.k + 'px', top: (y - 50 * z - w / 2) * L.k + 'px', width: '48px', height: '48px' }); this.box.append(b); this.hits.push(b); }); }
-}
-for (const d of DATA.plates) plates.push(d.id === 'map' ? new Map4(d) : new Plate(d));
+for (const d of DATA.plates) plates.push(new Plate(d));
 let job = 0;
 function build() { const mine = ++job; paintbox.clear(); const L = PAGE.L; SC = Math.min(2, devicePixelRatio || 1) * L.k; ZS = L.wide ? .82 : .76; for (const p of plates) { p.ready = false; p.size(); } light(null);
   const near = () => plates.filter((p) => !p.ready).sort((a, b) => Math.abs(a.box.getBoundingClientRect().top) - Math.abs(b.box.getBoundingClientRect().top))[0], next = () => { if (mine !== job) return; const p = near(); if (!p) { window.WALLS.painted = Math.round(performance.now()); return; } p.build(); setTimeout(next, 16); }; next(); }
