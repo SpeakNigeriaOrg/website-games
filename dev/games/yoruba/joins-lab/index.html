@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joins lab: four ways to show what is inside a Yorùbá word</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../brother-sister/page.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main>
+<h1>What are the pieces of a Yorùbá word?</h1>
+<section class="text">
+<p>You can take a Yorùbá thank-you apart in four different ways, and the pieces you get are not the same kind of thing. So each kind has its own look on this page.</p>
+<ul class="legend">
+<li><canvas data-icon="beats" aria-hidden="true"></canvas><span><b>Drums</b> are the beats of a word. They show where your voice goes up or down, and one beat doesn’t have to mean anything.</span></li>
+<li><canvas data-icon="space" aria-hidden="true"></canvas><span><b>Signboards</b> are separate words standing in a row. Each one means something, and they stay apart.</span></li>
+<li><canvas data-icon="hinge" aria-hidden="true"></canvas><span><b>Two planks on a hinge</b> are two words that run together when people say them fast. Say them slowly, and they come apart again.</span></li>
+<li><canvas data-icon="seam" aria-hidden="true"></canvas><span><b>Cloth with a seam</b> is one word that was sewn together from older words. You can lift it to see them, but people say it as one word.</span></li>
+</ul>
+</section>
+
+<section id="beats"><div class="text"><h2>Drums: the beats</h2>
+<p>Yorùbá is said on three heights: high, middle and low. Each drum here is one beat, and the letters above it stand as high as your voice should be. Touch a drum to hear its beat slowly. Touch the letters to hear the whole word.</p></div>
+<div class="two"><div class="lab" data-scene="beats" data-i="0"></div><div class="lab" data-scene="beats" data-i="1"></div></div>
+<div class="text"><p>The meaning belongs to all the drums together. The middle drum of <span lang="yo">ràn lọ́wọ́</span> doesn’t mean a third of “help”. It is only the second thing you say.</p></div></section>
+
+<section id="space"><div class="text"><h2>Signboards: separate words</h2>
+<p>This is a whole sentence, <a lang="yo" data-say="ex:554f914f">Ẹ ṣé fún ìrànlọ́wọ́ yín.</a> It has five words. You could take one board out and put another in its place, and the others would not change.</p></div>
+<div class="lab" data-scene="space"></div>
+<div class="text"><p>Read the small words underneath from left to right: “you did, for help your”. That is how Yorùbá says “thank you for your help”. The word for “your” comes after the thing that is yours.</p></div></section>
+
+<section id="hinge"><div class="text"><h2>A hinge: two words, said slowly or fast</h2>
+<p>English does this too. You can say “do not” slowly, or “don’t” when you talk fast, and both are right. Move the slider from slow to fast, and watch the letters and the marks. The mark on top of a letter tells you that it is said high.</p></div>
+<div class="two"><div class="lab" data-scene="hinge" data-word="lowo"></div><div class="lab" data-scene="hinge" data-word="sise"></div></div>
+<div class="text"><p>In <span lang="yo">ní ọwọ́</span> the <span lang="yo">í</span> drops out when you speed up. Its high note is not lost. It moves over to the next letter, and that is why <span lang="yo">lọ́wọ́</span> is high from the start. The n also turns into an l.</p>
+<p><span lang="yo">ṣe iṣẹ́</span> is simpler. The e drops out, and there is no mark on it to move. We have a recording of somebody keeping the two words apart, <a lang="yo" data-say="ex:84057377">O ṣe iṣẹ́ tó dára.</a> That means “you did a good job”.</p>
+<h3>A hinge that opens for somebody</h3>
+<p><span lang="yo">ràn lọ́wọ́</span> means “to help”. When you say who gets the help, that person goes in the middle. Touch one of the two people to let them in.</p></div>
+<div class="lab" data-scene="verb"></div></section>
+
+<section id="seam"><div class="text"><h2>A seam: old words inside a new one</h2>
+<p>These are single words. People learn them whole and say them whole. But each one was made from older words, and you can still see where they were sewn together. Touch a cloth to lift it. It comes down again by itself.</p></div>
+<div class="cloths"><div class="lab" data-scene="seam" data-word="seun"></div><div class="lab" data-scene="seam" data-word="dupe"></div><div class="lab" data-scene="seam" data-word="inawo"></div><div class="lab" data-scene="seam" data-word="tope"></div><div class="lab" data-scene="seam" data-word="doubt"></div></div>
+<div class="text"><p>The first piece of <span lang="yo">ìnáwó</span> is only one letter, <span lang="yo">ì</span>. It has no meaning of its own. It turns something you do, spending money, into the name of a thing.</p>
+<p>The last cloth has a loose seam, because the books disagree about it. Wiktionary says that the <span lang="yo">ṣé</span> in <span lang="yo">o ṣé</span> is <span lang="yo">ṣeun</span> cut short. E. C. Rowlands, in Teach Yourself Yoruba, reads it as <span lang="yo">ṣe é</span>, “did it”. We don’t know which one is right.</p></div></section>
+
+<section id="bench"><div class="text"><h2>Put some together yourself</h2>
+<p>Here are ten small words. Touch two of them, or carry one onto another. If we have a word made from those two, you will see it, with a hinge or a seam to show how they are joined. If not, they just don’t join, and you can try something else. The rings on a piece show how many words it can help to make here.</p></div>
+<div class="lab" data-scene="bench"></div>
+<div class="text"><p class="tell" aria-live="polite"></p></div></section>
+</main>
+<footer><a href="../thank-you-2/">The painted thank-you page</a></footer>
+<script src="../thank-you/brush.js" defer></script>
+<script src="../thank-you/cloth.js" defer></script>
+<script src="../thank-you/letters.js" defer></script>
+<script src="../thank-you/hand.js" defer></script>
+<script src="../thank-you-2/letters.js" defer></script>
+<script src="../thank-you/heads.js" defer></script>
+<script src="../thank-you/people.js" defer></script>
+<script src="../thank-you-2/folk.js" defer></script>
+<script src="lab.js" type="module"></script>
+</body>
+</html>
