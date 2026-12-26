@@ -130,7 +130,7 @@ ${d.verse ? `<p class="verse"><span lang="yo">${nfc(d.verse[0])}</span> ${d.vers
 const plates = `<section class="part" id="more" data-part="0">
 <div class="answer opening"><h2>What else is on this page</h2>
 <p>${yo('o ṣé')} and ${yo('ẹ ṣé')} are the thank-you you will use most, and they will get you a long way. If that is all you came for, you have it.</p>
-<p>The rest of this page is about the other ways people show that they are grateful in Yorùbá. Some of them you will mostly hear, and some you can start using today. Most of it happens on one New Year’s Day at Grandma’s house. This is what you will find:</p>
+<p>The rest of this page is about the other ways people show that they are grateful in Yorùbá. The examples follow one family through New Year’s Day at Grandma’s house. The page covers:</p>
 <ol>
 ${LIST.map(([who, a, b], i) => `<li data-who="${who}"><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a>${b ? ' ' + b : ''}</li>`).join('\n')}
 </ol></div>
