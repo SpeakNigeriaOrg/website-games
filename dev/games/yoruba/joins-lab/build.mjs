@@ -7,7 +7,7 @@ import { usable } from '../../engine/recording.js';
 import { align, parse } from '../thank-you-2/tune.js';
 const at = (f) => new URL(f, import.meta.url), nfc = (t) => t.normalize('NFC'), low = (t) => nfc(t).toLowerCase().replace(/[.,!?“”]/g, '').trim(), read = (f) => JSON.parse(fs.readFileSync(at('../../content/' + f), 'utf8'));
 const kit = new Map(read('content.json').words.map((w) => [w.id, w])), ex = read('examples.json').examples, times = read('timings.json').sentences, held = read('sentence-links.json').sentences, there = (f) => { assert(f && fs.existsSync(at('../../content/' + f)), 'no sound: ' + f); return f; };
-const TY2 = JSON.parse(fs.readFileSync(at('../thank-you-2/words.json'), 'utf8')), onPage = new Set(); { const walk = (o) => { if (o && typeof o === 'object') { if (typeof o.yo === 'string') onPage.add(nfc(o.yo)); Object.values(o).forEach(walk); } }; walk(TY2.plates); }
+const TY2 = JSON.parse(fs.readFileSync(at('../thank-you-2/words.json'), 'utf8')), onPage = new Set(); { const walk = (o) => { if (o && typeof o === 'object') { if (typeof o.yo === 'string') onPage.add(low(o.yo)); Object.values(o).forEach(walk); } }; walk({ ...TY2, say: null, words: null, pieces: null }); }
 
 // ---- sounds, under the same rules as the thank-you page: the kit's own, or a stretch of a released sentence whose words are surely timed
 const SAY = {}, put = (k, v) => { SAY[k] = v; return k; }, sentence = (id) => { const e = ex.find((x) => x.id.startsWith(id)); assert(e?.releaseOk && !e.captureFault && !e.checks.length && !held[e.id]?.hold, id + ' is held back or not released'); return e; };
@@ -23,7 +23,7 @@ function form(yo, from) {
   yo = nfc(yo); const [kind, ...r] = from.split(':'), arg = nfc(r.join(':'));
   if (kind === 'kit') { const w = kit.get(arg); assert(w, arg); assert.equal(low(w.display), low(yo)); if (w.syllables.length) assert.deepEqual(parse(yo).flatMap((x) => x.syls.map((s) => s.text)), w.syllables.map((s) => low(s.text))); }
   else if (kind === 'ex') assert(` ${low(sentence(arg).display)} `.includes(` ${low(yo)} `), `${yo} is not in ${arg}`);
-  else if (kind === 'page') assert(onPage.has(yo), yo + ' is not on the thank-you page'); // sourced there
+  else if (kind === 'page') assert(onPage.has(low(yo)), yo + ' is not on the thank-you page'); // sourced there
   else if (kind === 'file') { assert(FILE.includes(arg), arg + ' is not in thank-you-content.md'); assert(new RegExp(`(?<![\\p{L}\\p{M}])${low(yo)}(?![\\p{L}\\p{M}])`, 'u').test(low(arg)), `${yo} is not in "${arg}"`); }
   else assert.fail(from); used.push([yo, from]); return yo;
 }

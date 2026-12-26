@@ -1,0 +1,6 @@
+/* the boxes of ./looks.js. The joins lab calls them .lab, the thank-you page .look */
+.lab, .look { position: relative; overflow: hidden; } .lab canvas, .look canvas { display: block; width: 100%; }
+.lab button, .look button { position: absolute; display: block; margin: 0; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.lab .live, .look .live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.lab button:focus-visible, .look button:focus-visible { outline: 3px dashed #211c1b; outline-offset: -2px; }
+.speed { position: absolute; left: 7%; right: 7%; bottom: 8px; display: flex; gap: 10px; align-items: center; font-size: 1rem; } .speed input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: #a3281f; cursor: grab; touch-action: none; }

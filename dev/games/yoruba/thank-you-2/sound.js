@@ -4,8 +4,10 @@ import { media } from '../../engine/media.js';
 const KIT = new URL('../../content/', import.meta.url).href, got = {}, raw = {};
 /** s: { audio, clip: [from, to] } out of words.json -> a promise of an <audio> ready to play */
 export function sound(key, s) {
-  return got[key] ??= (s.clip ? stretch(s) : Promise.resolve(new Audio(media(KIT + s.audio)))).then((a) => { a.preload = 'auto'; a.dataset.file = s.audio.split('/').pop(); a.dataset.key = key; return a; }).catch((e) => { delete got[key]; throw e; });
+  return got[key] ??= (s.clip ? stretch(s) : all(s.audio)).then((a) => { a.preload = 'auto'; a.dataset.file = s.audio.split('/').pop(); a.dataset.key = key; return a; }).catch((e) => { delete got[key]; throw e; });
 }
+/** the whole file, fetched at once: a browser keeps a connection open for every <audio> it is still loading, and a page with forty of them runs out */
+const all = (audio) => fetch(media(KIT + audio)).then((r) => { if (!r.ok) throw new Error(`${audio} ${r.status}`); return r.blob(); }).then((b) => new Audio(URL.createObjectURL(b)));
 async function stretch({ audio, clip: [from, to] }) {
   const buf = await (raw[audio] ??= fetch(media(KIT + audio)).then((r) => { if (!r.ok) throw new Error(`${audio} ${r.status}`); return r.arrayBuffer(); }).then((b) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(b)));
   const R = buf.sampleRate, d = buf.getChannelData(0).slice(Math.floor(from * R), Math.ceil(to * R)), n = d.length, W = Math.floor(R * .02), loud = [];

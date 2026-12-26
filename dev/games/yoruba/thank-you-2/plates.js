@@ -195,7 +195,7 @@ class Plate {
 /** every way of writing the words on n staves */
 function split(ws, n) { if (n === 1) return [[ws]]; const out = []; for (let i = 1; i <= ws.length - n + 1; i++) for (const r of split(ws.slice(i), n - 1)) out.push([ws.slice(0, i), ...r]); return out; }
 
-for (const [k, [y]] of Object.entries(STEM)) if (!JSON.stringify(DATA.plates).normalize('NFC').includes(`"yo":"${y.normalize('NFC')}","en"`)) throw new Error(`the piece ${k} is written differently in words.json`);
+if (DATA.plates.length) for (const [k, [y]] of Object.entries(STEM)) if (!JSON.stringify(DATA.plates).normalize('NFC').includes(`"yo":"${y.normalize('NFC')}","en"`)) throw new Error(`the piece ${k} is written differently in words.json`);
 for (const d of DATA.plates) plates.push(new Plate(d));
 let job = 0;
 function build() { const mine = ++job; paintbox.clear(); const L = PAGE.L; SC = Math.min(2, devicePixelRatio || 1) * L.k; ZS = L.wide ? .82 : .76; for (const p of plates) { p.ready = false; p.size(); } light(null);
