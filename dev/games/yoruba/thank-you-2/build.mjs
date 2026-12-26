@@ -68,7 +68,7 @@ const WORDS = {
   n_modupe: J('seam', W('Modúpẹ́', 'file:| Modúpẹ́ |', 'I am thankful'), [P.I, P.make, P.thanks], { seam: [2, 3.5] }),
   n_oluwaseun: J('seam', W('Olúwaṣeun', 'file:Olúwaṣeun', 'the Lord did something good'), [P.lord, P.do, P.thing], { seam: [5, 7] })
 };
-const DOUBT = { ...W('ṣé', 'ex:554f914f', 'in o ṣé and ẹ ṣé', { say: say.syl('o_se_thank_you', 1) }), kind: 'seam', seam: [1.5], either: [{ of: [W('ṣeun', 'kit:seun_do_well', 'cut short', { say: say.kit('seun_do_well') })] }, { of: [W('ṣe', 'kit:se_to_do', 'did', { say: say.kit('se_to_do') }), W('é', 'file:o/ẹ ṣe é', 'it')] }] };
+const DOUBT = { ...W('ṣé', 'ex:554f914f', 'in o ṣé and ẹ ṣé', { say: say.syl('o_se_thank_you', 1) }), kind: 'seam', seam: [1.5], either: [{ of: [W('ṣeun', 'kit:seun_do_well', 'do something good', { say: say.kit('seun_do_well') })] }, { of: [W('ṣe', 'kit:se_to_do', 'did', { say: say.kit('se_to_do') }), W('é', 'file:o/ẹ ṣe é', 'it')] }] };
 // ---- rows of signboards. A row with a say is one recording; in the others each board says its own word if there is a recording of it
 const you = (from = 'kit:e_you', yo = 'Ẹ') => W(yo, from, 'you', { say: say.kit('e_you') }), ku = () => W('kú', 'kit:ku_greetings', 'greetings', { say: say.kit('ku_greetings') }), row = (en, words, o = {}) => ({ en, words, ...o });
 const eku = (en, src, ...w) => { form(src.replace(/[!.]/g, ''), 'file:' + src); return row(en, [you(), ku(), ...w]); };
