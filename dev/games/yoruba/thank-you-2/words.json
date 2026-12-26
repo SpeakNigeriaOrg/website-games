@@ -676,39 +676,18 @@
   }
  },
  "plates": [],
- "doubt": {
-  "yo": "ṣé",
-  "en": "in o ṣé and ẹ ṣé",
-  "say": "syl:o_se_thank_you:1",
-  "kind": "seam",
-  "seam": [
-   1.5
-  ],
-  "either": [
-   {
-    "of": [
-     {
-      "yo": "ṣeun",
-      "en": "do something good",
-      "say": "kit:seun_do_well"
-     }
-    ]
-   },
-   {
-    "of": [
-     {
-      "yo": "ṣe",
-      "en": "did",
-      "say": "kit:se_to_do"
-     },
-     {
-      "yo": "é",
-      "en": "it"
-     }
-    ]
-   }
-  ]
- },
+ "drill": [
+  {
+   "yo": "ṣe",
+   "en": "in the middle",
+   "say": "kit:se_to_do"
+  },
+  {
+   "yo": "ṣé",
+   "en": "high",
+   "say": "syl:o_se_thank_you:1"
+  }
+ ],
  "rows": {
   "ese": {
    "en": "Thank you.",

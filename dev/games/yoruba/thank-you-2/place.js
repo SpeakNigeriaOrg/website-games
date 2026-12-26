@@ -2,7 +2,7 @@
 // are ../looks/looks.js; the words, rows and moments are in words.json (build.mjs); the people are folk.js and ../thank-you/people.js.
 import { quiet, tell } from './plates.js';
 import { hush as hushPieces, onHush } from '../../engine/pieces/sound.js';
-import { Beats, Hinge, NOTE, Scene, Seam, Space, Verb, before, hush, load, picture, scenes, sharp, speak, start, still } from '../looks/looks.js';
+import { Beats, Hinge, INKY, NOTE, Scene, Seam, Space, Verb, before, hush, letter, letters, mark, setOut, small, load, picture, scenes, sharp, speak, start, still } from '../looks/looks.js';
 const DATA = await (await fetch('words.json')).json(); load({ ...DATA, words: DATA.history });
 // ---- one voice at a time on the whole page
 before.push(() => { quiet(); hushPieces(); for (const a of Object.values(PAGE.el)) a.pause?.(); for (const f of tell) if (f !== hush) f(); }); tell.push(hush); onHush(hush); document.querySelector('.wall').addEventListener('pointerdown', hush);
@@ -53,6 +53,16 @@ const holds = (key, y) => DATA.history[key].of.some((p) => p.yo === y);
 class Cloth extends Seam {
   init() { super.init(); this.onOld = (p) => { const out = this.box.closest('.cloths').nextElementSibling, me = this.box.dataset.word, kin = Object.keys(DATA.history).filter((k) => k !== me && DATA.history[k].kind === 'seam' && holds(k, p.yo) && document.getElementById('w-' + k)); document.querySelectorAll('.kin').forEach((b) => b.classList.remove('kin')); kin.forEach((k) => document.getElementById('w-' + k)?.classList.add('kin')); out.replaceChildren(); if (!p.en) { out.textContent = `${p.yo} has no meaning of its own here. It helps to make the new word.`; return; } const yo = (t, k) => Object.assign(document.createElement(k ? 'a' : 'span'), { lang: 'yo', textContent: t, ...(k ? { href: '#w-' + k } : {}) }); out.append(yo(p.yo), ` means “${p.en}”. `); if (kin.length) { out.append('It is also inside '); kin.forEach((k, i) => out.append(...(i ? [i === kin.length - 1 ? ' and ' : ', '] : []), yo(DATA.history[k].yo, k))); out.append('.'); } }; }
 }
-await start({ beats: Beats, space: Space, hinge: Hinge, verb: Verb, seam: Cloth, moments: Moments, feast: Feast }, '.look');
+// ---- the same letters in the middle and high: hear them, and if you like, tell them apart. Nothing is counted, and it stops whenever the reader does
+class Drill extends Scene {
+  init() { this.fixed = 1; this.w = DATA.drill; const root = this.box.closest('.drill'); this.but = root.querySelector('button'); this.ask = root.querySelector('.ask'); this.but.onclick = () => this.play1(); this.q = null; this.last = []; }
+  plan() { this.H = 190; this.y = [146, 114, 82]; } back() { paint(rect(0, 0, 360, this.H, 0), mix(lt(T.yellow, .3), T.earth, .05), { dir: 86, bw: 20, coat: 1.4 }); const ch = mix(T.blue, '#e0b557', .3); for (const y of this.y) for (let k = 0; k < 2; k++) line([[26, y + 2 + rr(-.6, .6)], [190, y + 2 + rr(-.8, .8)], [350, y + 2 + rr(-.6, .6)]], ch, k ? .6 : 1.4, { t0: .8, t1: .8 }); for (const [y, d] of [[this.y[2], [[-6, 6], [0, 0], [6, -7]]], [this.y[0], [[6, 7], [0, 0], [-6, -6]]]]) line(d.map(([a, b]) => [14 + a, y - 9 + b]), T.red, 4.4); }
+  draw() { this.w.forEach((w, i) => { const ls = letters(w.yo), S = setOut(ls), z = .5, x = [112, 268][i] - S.w * z / 2, h = this.hop('w' + i), y = this.y[ls[0].tone] - h * 7; if (this.shown === i) { reseed(6); stroke([[x - 14, this.y[ls[0].tone] + 6], [x + S.w * z / 2, this.y[ls[0].tone] + 9], [x + S.w * z + 16, this.y[ls[0].tone] + 5]], NOTE, 12, { dry: .25 }); } ls.forEach((l, k) => letter(l, x + S.at[k] * z, y, z, INKY, '#9a5f3f')); ls.forEach((l, k) => mark(l, x + S.at[k] * z, y, z, INKY, '#9a5f3f')); small(w.en, [112, 268][i], 180, { z: 1.1 }); this.spot('pick', 'w' + i, [112, 268][i] - 62, 6, 124, 178, `${w.yo}, ${w.en}`, () => this.touch(i)); }); }
+  tell(...t) { this.ask.replaceChildren(...t.map((x) => (typeof x === 'number' ? Object.assign(document.createElement('span'), { lang: 'yo', textContent: this.w[x].yo }) : x))); }
+  play1() { let q = Math.random() < .5 ? 0 : 1; if (this.last.length > 1 && this.last.at(-1) === q && this.last.at(-2) === q) q = 1 - q; this.last.push(q); this.q = q; this.shown = null; this.go(); this.but.textContent = 'Play it again'; this.but.onclick = () => speak(this.w[this.q].say); this.tell('Listen. Was it in the middle, or high? Touch the one you heard.'); speak(this.w[q].say); }
+  touch(i) { if (this.q === null) { this.shown = null; this.bump('w' + i); return speak(this.w[i].say); } const q = this.q; this.q = null; this.shown = q; this.bump('w' + q); this.but.textContent = 'Another one'; this.but.onclick = () => this.play1();
+    if (i === q) { this.tell('Yes, that was ', q, q ? ', the high one.' : ', the one in the middle.'); return hush(); } this.tell('That one was ', q, q ? ', the high one. ' : ', the one in the middle. ', 'Here they are again, first the middle one and then the high one.'); speak([this.w[0].say, this.w[1].say], { each: (k) => this.bump('w' + k) }); }
+}
+await start({ drill: Drill, beats: Beats, space: Space, hinge: Hinge, verb: Verb, seam: Cloth, moments: Moments, feast: Feast }, '.look');
 { const b = document.getElementById('feast-boards').scene; b.tight = true; b.size(); }
 window.YARD = { scenes, DATA, ready: Math.round(performance.now()) };

@@ -12,4 +12,4 @@ section > .lab, .two, .cloths { max-width: 1000px; margin: 8px auto 16px; }
 @media (min-width: 760px) { .two, .cloths { grid-template-columns: 1fr 1fr; } }
 .lab button[data-t=tile] { touch-action: none; cursor: grab; }
 .tell { min-height: 6.6em; }
-.cloths { background: #e8d6ae; } @media (min-width: 760px) { .cloths [data-word=doubt] { grid-column: 1 / -1; justify-self: center; width: 50%; } }
+.cloths { background: #e8d6ae; }

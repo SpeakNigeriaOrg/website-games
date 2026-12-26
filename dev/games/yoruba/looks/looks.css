@@ -3,4 +3,9 @@
 .lab button, .look button { position: absolute; display: block; margin: 0; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; cursor: pointer; }
 .lab .live, .look .live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .lab button:focus-visible, .look button:focus-visible { outline: 3px dashed #211c1b; outline-offset: -2px; }
-.speed { position: absolute; left: 7%; right: 7%; bottom: 8px; display: flex; gap: 10px; align-items: center; font-size: 1rem; } .speed input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: #a3281f; cursor: grab; touch-action: none; }
+.speed { position: absolute; left: 6%; right: 6%; bottom: 3px; display: flex; gap: 8px; align-items: center; font-size: 1rem; user-select: none; -webkit-user-select: none; }
+/* the slider: the whole strip can be touched, and the knob is a finger wide */
+.track { --at: 0; flex: 1; min-width: 0; height: 52px; position: relative; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; } .track::before { content: ""; position: absolute; left: 22px; right: 22px; top: 23px; height: 6px; border-radius: 3px; background: #7a5232; }
+.knob { position: absolute; top: 3px; left: calc(var(--at) * (100% - 46px)); width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; background: #a3281f; border: 3px solid #211c1b; } .knob::after { content: ""; position: absolute; inset: 11px 13px; border: solid #ece4d0; border-width: 0 3px; }
+.track:active { cursor: grabbing; } .track:focus-visible { outline: 3px dashed #211c1b; }
+.lab button[data-t=hinge], .look button[data-t=hinge] { touch-action: pan-y; cursor: grab; }

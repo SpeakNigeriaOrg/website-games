@@ -1,10 +1,13 @@
 // Real recordings, whole or a stretch of one. A stretch is taken out of the decoded file and handed back as a little sound of its own, because not every server lets a
 // browser start in the middle of an mp3; it is also brought up to about the loudness of the others. Nothing is ever joined to anything.
 import { media } from '../../engine/media.js';
-const KIT = new URL('../../content/', import.meta.url).href, got = {}, raw = {};
+const KIT = new URL('../../content/', import.meta.url).href, got = {}, raw = {}, waiting = new Set();
+// An iPhone lets a sound begin only from a touch, one <audio> at a time, and here many begin a moment later: when the planks have closed, or as the second of two words. So
+// every touch also opens the sounds that have arrived since the last one. load() makes no noise.
+for (const t of ['touchend', 'click', 'keydown']) globalThis.addEventListener?.(t, () => { for (const a of waiting) if (a.paused) a.load(); waiting.clear(); }, { capture: true, passive: true });
 /** s: { audio, clip: [from, to] } out of words.json -> a promise of an <audio> ready to play */
 export function sound(key, s) {
-  return got[key] ??= (s.clip ? stretch(s) : all(s.audio)).then((a) => { a.preload = 'auto'; a.dataset.file = s.audio.split('/').pop(); a.dataset.key = key; return a; }).catch((e) => { delete got[key]; throw e; });
+  return got[key] ??= (s.clip ? stretch(s) : all(s.audio)).then((a) => { a.preload = 'auto'; a.dataset.file = s.audio.split('/').pop(); a.dataset.key = key; waiting.add(a); return a; }).catch((e) => { delete got[key]; throw e; });
 }
 /** the whole file, fetched at once: a browser keeps a connection open for every <audio> it is still loading, and a page with forty of them runs out */
 const all = (audio) => fetch(media(KIT + audio)).then((r) => { if (!r.ok) throw new Error(`${audio} ${r.status}`); return r.blob(); }).then((b) => new Audio(URL.createObjectURL(b)));

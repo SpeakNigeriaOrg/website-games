@@ -31,6 +31,7 @@
 //                  under that many millimetres. round_measures.mjs runs both for every game.
 //   PROBE=1        no play script: one real touch (held HOLD ms, default 120) on the first choice once input opens;
 //                  reports the time from touch-down to the first visible or audible response.
+//   window.__touch([[x, y], ...]) in a script: a real finger goes down, along the points and up (a promise)
 //   REDUCED=1      emulate prefers-reduced-motion: reduce.
 //   MEDIA=<address> recordings and pictures come from there, as with ?media=<address> (engine/media.js), without touching the page's query.
 //                  An address made by tools/kit/publish.mjs --to and served by tools/kit/media_server.mjs, e.g. http://localhost:8001/suite
@@ -105,6 +106,12 @@ async function burst(name, ms = '3000', every = '250') {
   fs.rmSync(dir, { recursive: true, force: true });
   console.log('  flipbook ' + file + ' (' + frames.length + ' frames, ' + every + ' ms apart)');
 }
+/** A real finger, for a play script: await __touch([[x, y], …]) goes down at the first point, through the others, and up. */
+async function touch(points) {
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true }); const at = ([x, y]) => [{ x, y, id: 1 }];
+  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(points[0]) }); await sleep(50); for (const p of points.slice(1)) { await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(p) }); await sleep(20); }
+  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await ev('window.__touched()');
+}
 ws.addEventListener('message', (e) => {
   const m = JSON.parse(e.data);
   if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(JSON.stringify(m.error))) : p.resolve(m.result); return; }
@@ -113,6 +120,7 @@ ws.addEventListener('message', (e) => {
     const text = m.params.args.map((a) => a.value ?? a.description).join(' ');
     if (m.params.type === 'error') errors.push('console.error: ' + text);
     else if (text.startsWith('__shot:')) { if (FAST) taking.push(shot(text.slice(7)).then(() => ev('__fast.go()')).catch((e) => errors.push('screenshot: ' + e.message))); else shots.push(text.slice(7)); } // fast: the page's clock waits for the picture
+    else if (text.startsWith('__touch:')) touch(JSON.parse(text.slice(8))).catch((e) => errors.push('touch: ' + e.message));
     else if (text.startsWith('__burst:')) bursts.push(burst(...text.slice(8).split(':')));
     else if (text.startsWith('[feel]')) feelLocks.push(text);
     else console.log('  [page] ' + text);
@@ -202,7 +210,7 @@ try {
   await send('Page.navigate', { url: `${BASE}/${game}/${QUERY ? '?' + QUERY : ''}` });
   if (FAST) { await Promise.race([load, sleep(30000)]); const up = () => ev('__fast.isOpen || new Promise((r) => { __fast.open = r; })'); await up().catch(up); } else await sleep(2500); // a page may send itself on to another
   await shot('start');
-  await ev(`window.__burst = (n, ms = 3000, every = 250) => { ${FAST ? '__fast.real(true);' : ''} console.log('__burst:' + n + ':' + ms + ':' + every); }; window.__shot = (n) => { ${FAST ? '__fast.hold();' : ''} console.log('__shot:' + n); }; ${process.env.FEEL || process.env.PROBE ? FEEL_SRC + ';' : ''} ${process.env.FEEL || process.env.TARGETS ? liveSource(game) + ';' : ''} ${process.env.FEEL ? handSource(game) + ';' : ''} ${process.env.TARGETS ? TARGETS_SRC + ';' : ''} document.querySelector('.start-btn')?.click(); true`);
+  await ev(`window.__touch = (p) => new Promise((r) => { window.__touched = r; console.log('__touch:' + JSON.stringify(p)); }); window.__burst = (n, ms = 3000, every = 250) => { ${FAST ? '__fast.real(true);' : ''} console.log('__burst:' + n + ':' + ms + ':' + every); }; window.__shot = (n) => { ${FAST ? '__fast.hold();' : ''} console.log('__shot:' + n); }; ${process.env.FEEL || process.env.PROBE ? FEEL_SRC + ';' : ''} ${process.env.FEEL || process.env.TARGETS ? liveSource(game) + ';' : ''} ${process.env.FEEL ? handSource(game) + ';' : ''} ${process.env.TARGETS ? TARGETS_SRC + ';' : ''} document.querySelector('.start-btn')?.click(); true`);
   if (process.env.PROBE) {
     // one real touch on the first choice, as soon as input is open (or after 9 s for games that never say so)
     await send('Emulation.setTouchEmulationEnabled', { enabled: true });
