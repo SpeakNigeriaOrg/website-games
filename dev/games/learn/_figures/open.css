@@ -1,0 +1,11 @@
+/* A phrase that opens into the words it is built from, and closes again. */
+.fig-open{text-align:center}
+.fig-open .row-in{display:flex;justify-content:center;align-items:stretch;gap:10px;min-height:92px}
+.fig-open .bit{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:4px 14px 8px;min-width:64px;font-size:34px;font-weight:700;line-height:1.35;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.fig-open button.bit{box-shadow:0 4px 0 var(--ink);background:#fff}.fig-open button.bit:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.fig-open button.bit.on{background:var(--sun)}
+.fig-open .bit small{font-size:14.5px;font-weight:400;color:var(--soft);line-height:1.3}
+.fig-open .whole{font-size:46px;padding:2px 26px 6px;align-self:center}
+.fig-open .stack p{margin:12px 0 10px;font-size:16px;line-height:1.45}
+.fig-open .show .row-in>:first-child{animation:open-l .3s ease-out}.fig-open .show .row-in>:last-child{animation:open-r .3s ease-out}.fig-open .show .row-in>:only-child{animation:open-shut .25s ease-out}
+@keyframes open-l{from{transform:translateX(34px)}}@keyframes open-r{from{transform:translateX(-34px)}}@keyframes open-shut{from{transform:scaleX(1.18)}}
+@media(max-width:400px){.fig-open .row-in{gap:6px}.fig-open .bit{padding:4px 9px 8px;font-size:29px}}

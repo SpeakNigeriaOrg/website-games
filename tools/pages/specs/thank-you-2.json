@@ -1,0 +1,252 @@
+{
+  "order": 1.5,
+  "slug": "thank-you-2",
+  "kind": "phrase",
+  "shelf": "phrase",
+  "unlisted": true,
+  "question": "How do you say thank you in Yorùbá?",
+  "crumb": "Thank you",
+  "teaser": "To a friend, and what changes for an elder",
+  "title": "Thank you in Yorùbá: o ṣé, ẹ ṣé, and what they mean | Speak Nigeria",
+  "description": "Thank you in Yorùbá is o ṣé (o se) to a friend and ẹ ṣé (e se) to an elder. Hear a native speaker, hear it slowly, see the tone melody, and find out what the words mean.",
+  "headline": "o_se_thank_you",
+  "headlineTo": "To a friend, a brother or sister, a child",
+  "headlineGloss": "thank you",
+  "headlineAlso": "To an elder, or to more than one person: [[cut:ese]]",
+  "typed": [
+    "oshe",
+    "ose"
+  ],
+  "cuts": {
+    "ese": {
+      "from": "ab91a955",
+      "words": [
+        1,
+        2
+      ]
+    }
+  },
+  "story": [
+    {
+      "k": "Who are you talking to?",
+      "h": "It depends who you are thanking",
+      "p": [
+        "The first little word is “you”, and Yorùbá has two of them. {{o_you}} is for one person, your own age or younger. {{e_you}}, like the e in “bed”, is for an elder, and for any two people or more. So your friend gets {{o_se_thank_you}} and your grandmother gets {{cut:ese}}."
+      ],
+      "fig": {
+        "kind": "who",
+        "people": [
+          {
+            "pic": "friend",
+            "label": "a friend",
+            "say": "o_se_thank_you",
+            "why": "One friend, your own age, is {{o_you}}."
+          },
+          {
+            "pic": "brother",
+            "label": "a little brother",
+            "say": "o_se_thank_you",
+            "why": "He is younger than you, so he is {{o_you}} too."
+          },
+          {
+            "pic": "friends",
+            "label": "two friends",
+            "say": "ese",
+            "why": "There are two of them, so it is {{e_you}}, even between friends."
+          },
+          {
+            "pic": "gran",
+            "label": "Grandma",
+            "say": "ese",
+            "why": "There is only one of her, and {{e_you}} is how you show her respect."
+          },
+          {
+            "pic": "teacher",
+            "label": "a teacher",
+            "say": "ese",
+            "why": "A teacher gets the respectful {{e_you}}. So does your boss, or a stranger."
+          }
+        ]
+      },
+      "touch": "Touch somebody.",
+      "hint": "This {{cut:ese}} comes out of a longer sentence, until we have it recorded by itself.",
+      "after": [
+        "Listen for that {{e_you}} in other places too. Elders and groups hear it in [[e_nle_hello]], hello, and in [[ex:d19650a3]], please sit down."
+      ]
+    },
+    {
+      "k": "What it is made of",
+      "h": "Thank you is “you did well”",
+      "p": [
+        "In English you say what you are doing: I thank you. In Yorùbá you talk about the other person. {{o_you}} is “you”, and the second word comes from {{seun_do_well}}, to do well, to be kind. So when your child hands you a cup and you say {{o_se_thank_you}}, you are telling them they did a good thing."
+      ],
+      "fig": {
+        "kind": "open",
+        "labels": {
+          "o_you": "you",
+          "seun_do_well": "do well, be kind",
+          "se_to_do": "do",
+          "ohun_thing": "thing"
+        },
+        "steps": [
+          "Two small words, said as one.",
+          "You did well. You were kind.",
+          "And {{seun_do_well}} is itself two words that grew together."
+        ]
+      }
+    },
+    {
+      "id": "slowly",
+      "k": "Slowly",
+      "h": "Yorùbá is sung as much as said",
+      "p": [
+        "{{o_you}} sits in the middle of your voice, and {{syl:o_se_thank_you:1}} steps up. That step belongs to the word as much as its letters do, and the little line on top is how it is written. The dot underneath turns the s into “sh”."
+      ],
+      "fig": {
+        "kind": "tune"
+      },
+      "touch": "Touch a syllable to hear it alone.",
+      "hint": "The bars are the tune as it is written. The thin line is Femi really saying it, and a real voice glides."
+    },
+    {
+      "k": "Typing it",
+      "h": "Do the marks matter?",
+      "p": [
+        "You may have typed *o se* or *ose* to get here, and that is fine for a search. But take those three letters, o, s and e. One set of marks thanks somebody. Another set is a bar of soap, {{ose_soap}}."
+      ],
+      "fig": {
+        "kind": "marks",
+        "words": [
+          "o_se_thank_you",
+          "ose_soap"
+        ],
+        "labels": {
+          "o_se_thank_you": "thank you",
+          "ose_soap": "soap"
+        }
+      }
+    },
+    {
+      "k": "Saying what for",
+      "h": "Thank you for your help",
+      "p": [
+        "When you want to say what you are grateful for, add {{fun_give}}, for, and then the thing."
+      ],
+      "fig": {
+        "kind": "line",
+        "say": "554f914f",
+        "words": [
+          {
+            "at": [
+              0,
+              1
+            ],
+            "en": "thank you"
+          },
+          {
+            "at": [
+              2,
+              2
+            ],
+            "en": "for"
+          },
+          {
+            "at": [
+              3,
+              3
+            ],
+            "en": "help"
+          },
+          {
+            "at": [
+              4,
+              4
+            ],
+            "en": "your"
+          }
+        ]
+      }
+    },
+    {
+      "k": "Giving thanks",
+      "h": "We give thanks",
+      "p": [
+        "There is a second family of thank-yous, and here the words are about the person who is grateful."
+      ],
+      "fig": {
+        "kind": "line",
+        "say": "45414134",
+        "words": [
+          {
+            "at": [
+              0,
+              0
+            ],
+            "en": "we"
+          },
+          {
+            "at": [
+              1,
+              1
+            ],
+            "en": "give thanks"
+          },
+          {
+            "at": [
+              2,
+              2
+            ],
+            "en": "to"
+          },
+          {
+            "at": [
+              3,
+              3
+            ],
+            "en": "God"
+          },
+          {
+            "at": [
+              4,
+              4
+            ],
+            "en": "for"
+          },
+          {
+            "at": [
+              5,
+              5
+            ],
+            "en": "year"
+          },
+          {
+            "at": [
+              6,
+              6
+            ],
+            "en": "new"
+          }
+        ]
+      }
+    }
+  ],
+  "parents": {
+    "title": "Try this at dinner",
+    "steps": [
+      "Pass your child something across the table. You are their elder, so what you get back is {{cut:ese}}. Say it with them the first few times.",
+      "Now swap: they pass, you thank them, and they get {{o_se_thank_you}}. Brothers, sisters and friends say {{o_se_thank_you}} to each other too.",
+      "On the next call with Grandma, let them thank her for something. Then ask her to say it back: her voice is the best recording there is."
+    ]
+  },
+  "next": {
+    "pages": [
+      "please",
+      "sorry"
+    ],
+    "games": [
+      "say",
+      "rally",
+      "greetings"
+    ]
+  }
+}

@@ -27,6 +27,31 @@
    }
   },
   {
+   "page": "yoruba/thank-you-2/index.html",
+   "url": "https://games.speaknigeria.org/learn/yoruba/thank-you-2/",
+   "recordings": 1,
+   "sentences": 0,
+   "game": false,
+   "bytes": {
+    "html": 23910,
+    "css": 19247,
+    "js": 14862,
+    "htmlCssJs": 58019,
+    "htmlCssJsGzip": 17253,
+    "htmlCssJsBrotli": 14833,
+    "engineOnGameTap": 0,
+    "engineOnGameTapGzip": 0,
+    "fonts": 34264,
+    "headlineAudio": 9836,
+    "allAudioIfEveryButtonIsPlayed": 226108,
+    "allPicturesIfScrolledToTheEnd": 103710
+   },
+   "files": {
+    "audio": 11,
+    "pictures": 12
+   }
+  },
+  {
    "page": "yoruba/please/index.html",
    "url": "https://games.speaknigeria.org/learn/yoruba/please/",
    "recordings": 1,
@@ -307,7 +332,15 @@
    "display": "o",
    "why": "the kit's automatic gates do not pass this take: capture (clipping)",
    "pages": [
-    "thank-you"
+    "thank-you",
+    "thank-you-2"
+   ]
+  },
+  "ohun_thing": {
+   "display": "ohun",
+   "why": "the kit's automatic gates do not pass this take: capture (clipping), toneStrict (the audio points to other tones than written)",
+   "pages": [
+    "thank-you-2"
    ]
   },
   "omo_child": {
@@ -361,6 +394,30 @@
    "display": "Ẹ jókòó.",
    "gloss": "Please sit down.",
    "page": "thank-you"
+  },
+  {
+   "id": "ab91a955-c12a-4d20-a023-8862f45018a7",
+   "display": "Kúulé, ẹ ṣé fún bí ẹ ṣe dúró dè mí.",
+   "gloss": "Greetings, thank you for waiting for me.",
+   "page": "thank-you-2"
+  },
+  {
+   "id": "d19650a3-84b9-4b29-91c9-478f50df3bb8",
+   "display": "Ẹ jókòó.",
+   "gloss": "Please sit down.",
+   "page": "thank-you-2"
+  },
+  {
+   "id": "554f914f-9cfe-4619-947f-b152ec218868",
+   "display": "Ẹ ṣé fún ìrànlọ́wọ́ yín.",
+   "gloss": "Thank you for your help.",
+   "page": "thank-you-2"
+  },
+  {
+   "id": "45414134-d88a-42aa-82e2-8e083a563ace",
+   "display": "A dúpẹ́ lọ́wọ́ Ọlọ́run fún ọdún tuntun.",
+   "gloss": "We thank God for the new year.",
+   "page": "thank-you-2"
   },
   {
    "id": "52f75069-aadf-47a5-a27a-af485c4ebd35",
@@ -544,7 +601,7 @@
   }
  ],
  "warnings": [],
- "guarded": 536,
+ "guarded": 624,
  "syllabifier": {
   "kitWordsWithSlowTakes": 308,
   "sameSyllablesAsTheKit": 308

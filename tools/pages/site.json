@@ -104,6 +104,16 @@
       "text": "Catch the fish that calls its name.",
       "pic": "peja_to_fish"
     },
+    "rally": {
+      "name": "Gate Rally",
+      "text": "Hear a word at speed and steer for the gate it belongs to.",
+      "pic": "alupupu_motorcycle"
+    },
+    "greetings": {
+      "name": "A day of greetings",
+      "text": "Change who you meet and the time of day. No voice in it yet.",
+      "pic": "alejo_guest"
+    },
     "village": {
       "name": "My Village",
       "text": "Two or three games chosen for this child, with a lantern for every word they know.",

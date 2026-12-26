@@ -1,0 +1,10 @@
+/* The same plain letters, and the marks that make one word of them or another. */
+.fig-marks .typed-in{display:flex;justify-content:center;align-items:center;font-size:60px;font-weight:700;line-height:1.5;min-height:92px}
+.fig-marks .cell{display:inline-grid}.fig-marks .cell>span{grid-area:1/1}
+.fig-marks .cell .mark{color:var(--red);opacity:0;transform:translateY(-.35em);transition:transform .25s ease-out,opacity .15s}.fig-marks .cell .mark.show{opacity:1;transform:none}
+.fig-marks .cell .bare{z-index:1}
+.fig-marks .gap{width:0;transition:width .25s}.fig-marks .gap.show{width:.28em}
+.fig-marks .picks{display:flex;gap:10px;justify-content:center}
+.fig-marks .pick{flex:1 1 0;max-width:180px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink);padding:8px 8px 9px;font-weight:700;line-height:1.25}
+.fig-marks .pick img{width:76px;height:76px;object-fit:contain;margin:0 auto 4px;border-radius:10px}
+.fig-marks .pick[aria-pressed=true]{background:var(--sun);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}

@@ -1,0 +1,10 @@
+/* One note that can be slid to another height, where the same letters are another word. */
+.fig-slide .stack>div{display:flex;align-items:center;gap:14px}
+.fig-slide .stack img{width:84px;height:84px;border-radius:14px;border:2px solid var(--line);object-fit:cover;flex:none}
+.fig-slide .stack b{display:block;font-size:40px;line-height:1.3}.fig-slide .stack span{color:var(--soft)}
+.fig-slide svg{display:block;width:100%;height:auto;margin-top:8px;user-select:none;-webkit-user-select:none}
+.fig-slide svg text{font-family:Andika,system-ui,sans-serif}
+.fig-slide .grip{cursor:grab;touch-action:none;outline:0}.fig-slide .grip:active{cursor:grabbing}
+.fig-slide .grip .bar{stroke:var(--ink);stroke-width:3}.fig-slide .grip:focus-visible .bar{stroke-width:5}
+.fig-slide .grip.free{transition:transform .14s ease-out}
+.fig-slide .voice-line{opacity:0;transition:opacity .15s}.fig-slide .voice-line.show{opacity:.55}

@@ -13,6 +13,9 @@
 // - A recording is played only if the kit's own gates pass it (inclusion.path) and the word is not held back in site.json.
 //   A page whose headline has no playable recording is not written.
 // - Every recording has a native <audio> control in the HTML; scripts only improve on it.
+// - A spec with a "story" (a list of sections, each with at most one live figure: lib/figures.mjs) is written section by section
+//   in that order. A stretch of a recorded sentence is named in the spec's "cuts" by sentence and word numbers: its spelling and
+//   its times come from examples.json and timings.json. "unlisted" keeps a page out of the hub, the sitemap and search engines.
 // - No analytics, no cookies, no third-party request. The game loads the shared engine on tap; an import map swaps the
 //   engine's analytics module for learn/_quiet.js.
 import fs from 'node:fs';
@@ -20,12 +23,13 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { nfc, tone, plain, syllabify, esc } from './lib/yo.mjs';
 import { street, face } from './lib/art.mjs';
+import { FIGURES, FILES } from './lib/figures.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(HERE, '../..'), GAMES = path.join(ROOT, 'dev/games'), OUT = path.join(GAMES, 'learn'), KIT = path.join(GAMES, 'content');
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const site = read(path.join(HERE, 'site.json'));
 if (process.env.NO_EXAMPLES) site.useExamples = false; // NO_EXAMPLES=1: build without the example sentences (their release is a pending decision)
-const kit = read(path.join(KIT, 'content.json')), melodies = read(path.join(KIT, 'melodies.json')), parts = read(path.join(KIT, 'parts.json'));
+const kit = read(path.join(KIT, 'content.json')), melodies = read(path.join(KIT, 'melodies.json')), parts = read(path.join(KIT, 'parts.json')), timings = read(path.join(KIT, 'timings.json'));
 const examples = fs.existsSync(path.join(KIT, 'examples.json')) && site.useExamples ? read(path.join(KIT, 'examples.json')).examples : [];
 const byId = Object.fromEntries(kit.words.map((w) => [w.id, w])), partsOf = Object.fromEntries(parts.words.map((w) => [w.id, w])), partInfo = parts.parts;
 const specs = fs.readdirSync(path.join(HERE, 'specs')).filter((f) => f.endsWith('.json')).map((f) => read(path.join(HERE, 'specs', f))).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
@@ -73,18 +77,51 @@ function prose(text, spec) {
     (report.speakerCheck[nfc(v)] ??= new Set()).add(spec.slug); return yo(nfc(v));
   }).replace(/\*([^*]+)\*/g, '<strong>$1</strong>');
 }
+/** Prose of a story. Besides the above: {{cut:name}} is one of the spec's cuts, {{syl:kit_id:1}} a syllable as the kit cuts it, and [[…]] around a kit id, or
+ * ex: and the start of a recorded sentence's id, is a word that says itself when it is touched. */
+function storyProse(text, spec, rel) {
+  const spoken = [], kept = [], keep = (s) => { kept.push(s); return `\u0002${kept.length - 1}\u0002`; };
+  const t = text.replace(/\{\{form:(\w+)\}\}/g, (_, n) => keep(yo(formOf(n, spec).d))).replace(/\[\[([^\]]+)\]\]/g, (_, v) => { spoken.push(v.startsWith('ex:') ? example(v.slice(3), rel, spec.slug) : v.startsWith('cut:') ? cutOf(v.slice(4), spec, rel) : item(v, spec, rel)); return `\u0001${spoken.length - 1}\u0001`; })
+    .replace(/\{\{cut:(\w+)\}\}/g, (_, n) => keep(yo(cutOf(n, spec, rel).d))).replace(/\{\{syl:(\w+):(\d)\}\}/g, (_, id, i) => keep(yo(item(id, spec, rel).syl[i].text)));
+  return prose(t, spec).replace(/\u0002(\d+)\u0002/g, (_, i) => kept[i]).replace(/\u0001(\d+)\u0001([,.;:?!]?)/g, (_, i, end) => {
+    const x = spoken[i]; if (!x?.a) throw new Error(`${spec.slug}: ${x?.d} cannot say itself: ${x?.why}`);
+    return `<span class="nw"><button class="yo-say yo" lang="yo" data-a="${x.a}"${x.clip ? ` data-c="${x.clip.join(',')}"` : ''}>${esc(x.d.replace(/\.$/, ''))}</button>${end}</span>`;
+  });
+}
+/** A form our dictionary does not have: the spec's "forms" gives { yo, en, from }, and wherever it is listed the page says where it is from. */
+function formOf(name, spec) {
+  const f = spec.forms?.[name]; if (!f?.yo || !f.en || !f.from) throw new Error(`${spec.slug}: form "${name}" needs yo, en and from`);
+  (report.speakerCheck[nfc(f.yo)] ??= new Set()).add(`${spec.slug} (${f.from})`); return { d: nfc(f.yo), g: f.en, from: f.from, a: null };
+}
+/** Sayings under one another: the form, what it means, what a word of it means, its voice or an honest word that there is none, and its source where that is not our dictionary. */
+function sayings(list, spec, rel, P) {
+  return `<ul class="sayings">${list.map((l) => {
+    const x = l.form ? formOf(l.form, spec) : l.cut ? cutOf(l.cut, spec, rel) : l.ex ? example(l.ex, rel, spec.slug) : item(l.id, spec, rel); if (!x) throw new Error(`${spec.slug}: nothing to list for ${JSON.stringify(l)}`);
+    return `<li>${x.a ? `<button class="play" data-a="${x.a}"${x.clip ? ` data-c="${x.clip.join(',')}"` : ''} aria-label="Hear ${esc(x.d)}"></button>` : ''}<div>${yo(x.d)}<span>${esc(l.en ?? x.g)}</span>${l.note ? `<p>${P(l.note)}</p>` : ''}${x.a ? nativeAudio(x) : `<small>${x.from ? `From ${esc(x.from)}. Not yet in our dictionary, and not recorded.` : 'Not recorded yet.'}</small>`}</div></li>`;
+  }).join('')}</ul>`;
+}
+/** A few words cut out of a recorded sentence: { from: the start of its id, words: [first, last] }. */
+function cutOf(name, spec, rel) {
+  const c = spec.cuts?.[name]; if (!c) throw new Error(`${spec.slug}: no cut "${name}"`);
+  const e = examples.find((x) => x.id.startsWith(c.from)), times = e && timings.sentences[e.id]; if (!times) throw new Error(`${spec.slug}: no timed sentence ${c.from}`);
+  const [a, b] = c.words; if (times.slice(a, b + 1).some((t) => t[2] < 0.9)) throw new Error(`${spec.slug}: the words of cut "${name}" are not surely timed`);
+  if (e.checks.length || e.captureFault) throw new Error(`${spec.slug}: sentence ${c.from} has a check raised`);
+  report.examplesUsed.push({ id: e.id, display: nfc(e.display), gloss: e.gloss, page: spec.slug });
+  return { id: name, d: nfc(e.tokens.slice(a, b + 1).map((t) => t.text).join(' ')), a: rel + 'content/' + e.audio, clip: [times[a][0], times[b][1]], person: PEOPLE[e.voice] || e.person };
+}
 const playBtn = (it, label = 'Hear it', cls = '', extra = '') => it.a
   ? `<button class="play ${cls}" data-p${extra}>${label}</button>`
   : `<span class="need">Recording needed</span>`;
 const nativeAudio = (it) => (it.a ? `<audio controls preload="none" src="${it.a}${it.clip ? `#t=${it.clip.join(',')}` : ''}"></audio>` : '');
 const TONE_Y = { high: 30, mid: 66, low: 102 }, TONE_C = { high: 'var(--hi)', mid: 'var(--mid)', low: 'var(--lo)' };
 /** The tune: bars at the written tones, and the measured pitch of this recording where the kit has it. */
-function tune(it, domId) {
+function tune(it, domId, touch = false) { // touch: each syllable is a link to its own clip
   const n = it.syl.length, x0 = 52, x1 = 330, t0 = it.timed ? it.syl[0].start : 0, t1 = it.timed ? it.syl.at(-1).end : n, X = (t) => x0 + (x1 - x0) * (t - t0) / (t1 - t0);
   let bars = '', segs = [];
   it.syl.forEach((s, i) => {
     const a = X(it.timed ? s.start : i) + 3, b = X(it.timed ? s.end : i + 1) - 3, y = TONE_Y[s.tone];
-    bars += `<g class="sb"><rect x="${a.toFixed(1)}" y="${y - 8}" width="${Math.max(8, b - a).toFixed(1)}" height="16" rx="8" fill="${TONE_C[s.tone]}"/><text x="${((a + b) / 2).toFixed(1)}" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#1b1a2e">${esc(s.text)}</text></g>`;
+    const drawn = `<g class="sb"><rect x="${a.toFixed(1)}" y="${y - 8}" width="${Math.max(8, b - a).toFixed(1)}" height="16" rx="8" fill="${TONE_C[s.tone]}"/><text x="${((a + b) / 2).toFixed(1)}" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#1b1a2e">${esc(s.text)}</text></g>`;
+    bars += touch ? `<a class="syl" href="${s.audio}" data-a="${s.audio}" aria-label="${esc(s.text)}, ${s.tone}"><rect class="hit" x="${a.toFixed(1)}" y="8" width="${(b - a).toFixed(1)}" height="140" rx="12"/>${drawn}</a>` : drawn;
     segs.push([it.timed ? s.start : i, it.timed ? s.end : i + 1, a.toFixed(0), b.toFixed(0), y].join(','));
   });
   let line = '';
@@ -94,7 +131,7 @@ function tune(it, domId) {
     line = runs.filter((r) => r.length > 1).map((r) => `<polyline points="${r.join(' ')}" fill="none" stroke="#1b1a2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`).join('');
   }
   const guides = Object.entries(TONE_Y).map(([k, y]) => `<path d="M48 ${y}H334" stroke="#e9dfcc" stroke-width="2" stroke-dasharray="2 5"/><text x="8" y="${y + 4}" font-size="11.5" fill="#5c5a70">${k}</text>`).join('');
-  return `<svg class="mel" id="${domId}" viewBox="0 0 340 156" role="img" aria-label="The tune of ${esc(it.d)}: ${it.syl.map((s) => `${s.text} ${s.tone}`).join(', ')}" data-seg="${segs.join(';')}" data-timed="${it.timed ? 1 : 0}">${guides}${bars}${line}<circle class="dot" r="7" cx="${x0}" cy="66" fill="#f7c61e" stroke="#1b1a2e" stroke-width="3"/></svg>`;
+  return `<svg class="mel" id="${domId}" viewBox="0 0 340 156" role="${touch ? 'group' : 'img'}" aria-label="The tune of ${esc(it.d)}: ${it.syl.map((s) => `${s.text} ${s.tone}`).join(', ')}" data-seg="${segs.join(';')}" data-timed="${it.timed ? 1 : 0}">${guides}${bars}${line}<circle class="dot" r="7" cx="${x0}" cy="66" fill="#f7c61e" stroke="#1b1a2e" stroke-width="3"/></svg>`;
 }
 /** The same idea at thumbnail size, for word cards. */
 const glyph = (it) => `<i class="tg" aria-hidden="true">${it.syl.map((s) => `<i class="${s.tone[0]}"></i>`).join('')}</i>`;
@@ -119,7 +156,7 @@ const section = (k, h, body, id = '') => `<section${id ? ` id="${id}"` : ''}><sp
 const wordsIn = (s) => nfc(s).toLowerCase().match(/[\p{L}\p{M}]+/gu) || [], marked = (w) => /[^\x00-\x7f]/.test(w);
 const KNOWN = new Set(['yorùbá', ...Object.keys(site.allowWords || {}).map(nfc), ...kit.words.flatMap((w) => [...wordsIn(w.display), ...syllabify(w.display).map((x) => x.text.toLowerCase())]), ...parts.words.flatMap((w) => [w.display, ...(w.components || []).map((c) => c.display)]).flatMap(wordsIn), ...Object.values(parts.parts).flatMap((p) => wordsIn(p.display)), ...examples.flatMap((e) => wordsIn(e.display))]);
 function guard(spec, html) {
-  const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' '), listed = new Set(Object.keys(report.speakerCheck).flatMap(wordsIn));
+  const text = html.replace(/<!--letters-->[\s\S]*?<!--\/letters-->/g, ' ') /* single letters, taken apart from kit words by lib/figures.mjs */.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' '), listed = new Set(Object.keys(report.speakerCheck).flatMap(wordsIn));
   const bad = [...new Set(wordsIn(text).filter((w) => marked(w) && !KNOWN.has(w) && !listed.has(w)))];
   if (bad.length) throw new Error(`${spec.slug}: Yorùbá not found in the kit, the dictionary export, the examples or the review list: ${bad.join(', ')}`);
   report.guarded = (report.guarded || 0) + wordsIn(text).filter(marked).length;
@@ -130,6 +167,12 @@ const depthRel = (file) => '../'.repeat(file.split('/').length); // from a page 
 const urlOf = (spec) => site.origin + site.base + (spec.path ?? `yoruba/${spec.slug}/`);
 const hrefTo = (from, spec) => '../'.repeat((from.path ?? `yoruba/${from.slug}/`).split('/').filter(Boolean).length) + (spec.path ?? `yoruba/${spec.slug}/`);
 
+/** The files of a story's figures, and a line that says scripts are on before the page is drawn, so nothing jumps when they start. */
+function figureFiles(spec, learn) {
+  if (!spec.story) return '';
+  const kinds = [...new Set(spec.story.map((s) => s.fig?.kind).filter(Boolean))], of = (end) => kinds.filter((k) => FILES[k].includes(end)).map((k) => `${learn}_figures/${k}.${end}`);
+  return `<script>document.documentElement.classList.add('js')</script>\n${[`${learn}_figures/fig.css`, ...of('css')].map((f) => `<link rel="stylesheet" href="${f}">\n`).join('')}${[`${learn}_figures/cut.js`, ...of('js')].map((f) => `<script type="module" src="${f}"></script>\n`).join('')}`;
+}
 function head(spec, rel, learn, picture, graph, hasGame) {
   const url = urlOf(spec), img = picture && !picture.startsWith('./') ? site.origin + '/' + picture.replace(/^(\.\.\/)+/, '') : null;
   return `<!doctype html>
@@ -139,7 +182,7 @@ function head(spec, rel, learn, picture, graph, hasGame) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(spec.title)}</title>
 <meta name="description" content="${esc(spec.description)}">
-<link rel="canonical" href="${url}">${spec.index === false ? '\n<meta name="robots" content="noindex">' : ''}
+<link rel="canonical" href="${url}">${spec.index === false || spec.unlisted ? '\n<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${esc(site.org)}">
 <meta property="og:title" content="${esc(spec.title)}">
@@ -149,7 +192,7 @@ ${img ? `<meta property="og:image" content="${img}">\n<meta name="twitter:card" 
 <meta name="theme-color" content="#f7c61e">
 <link rel="preload" href="${learn}_fonts/andika-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${learn}_page.css">
-${hasGame ? `<script type="importmap">{"imports":{"${rel}engine/analytics.js":"${learn}_quiet.js"}}</script>\n` : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
+${figureFiles(spec, learn)}${hasGame ? `<script type="importmap">{"imports":{"${rel}engine/analytics.js":"${learn}_quiet.js"}}</script>\n` : ''}<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the answer</a>
@@ -166,7 +209,7 @@ const crumbsLd = (spec) => ({ '@type': 'BreadcrumbList', itemListElement: [['Lea
 const reviewNote = () => (site.review === 'pending' ? `<p><span class="flag">Preview</span> A fluent Yorùbá reader has not yet checked the spelling and notes on this page. The recordings are real people, never a synthetic voice.</p>` : '');
 
 function about(spec, voices, usedExamples) {
-  return section('About this page', 'Who spoke, who checked', `<dl class="about">
+  return (spec.story ? (dl) => `<section><details class="about-more"><summary>Who spoke, who checked</summary>${dl}</details></section>` : (dl) => section('About this page', 'Who spoke, who checked', dl))(`<dl class="about">
 <dt>Voices</dt><dd>${site.creditVoices && voices.length ? `${voices.join(' and ')}, volunteer${voices.length > 1 ? 's' : ''} recording for ${esc(site.org)}.` : `Volunteers recording for ${esc(site.org)}.`} No recording on this site is synthetic.</dd>
 <dt>Checked</dt><dd>${site.review === 'pending' ? 'By machine so far: each recording passed checks of level, clipping, cut-off edges and length, and each spelling matches our dictionary. A second fluent reader has not yet reviewed this page.' : esc(site.review)}${spec.clips ? ' One take on this page holds its word more than once; we play the clean stretch of it.' : ''}${usedExamples ? ' The example sentences were recorded whole and have had the automatic checks only.' : ''}</dd>
 <dt>Tone lines</dt><dd>Bars show the tones as written. Where a thin line is drawn, it is the pitch measured from this very recording.</dd>
@@ -206,7 +249,7 @@ function buildPage(spec, all) {
   // 1. the answer
   const typed = [...new Set([plain(H.d), ...(spec.typed || [])])];
   body += `<main id="main"><div class="hero"><div class="w"><p class="crumbs"><a href="${learn}">Learn</a> / <a href="${learn}#yoruba">Yorùbá</a></p><h1>${esc(spec.question)}</h1>${spec.lede ? `<p class="lede">${prose(spec.lede, spec)}</p>` : ''}
-<div class="answer">${H.img ? `<img class="hero-pic" src="${H.img}" alt="" width="92" height="92">` : ''}${spec.headlineTo ? `<span class="to">${esc(spec.headlineTo)}</span>` : ''}<p class="big yo${H.d.length > 9 ? ' long' : ''}" lang="yo">${esc(H.d)}</p><p class="means">${esc(spec.headlineGloss ?? H.g)}</p><p class="typed">Typed without marks: ${typed.map((t) => `<b>${esc(t)}</b>`).join(' ')}</p>
+<div class="answer">${H.img ? `<img class="hero-pic" src="${H.img}" alt="" width="92" height="92">` : ''}${spec.headlineTo ? `<span class="to">${esc(spec.headlineTo)}</span>` : ''}<p class="big yo${H.d.length > 9 ? ' long' : ''}" lang="yo">${esc(H.d)}</p><p class="means">${esc(spec.headlineGloss ?? H.g)}</p><p class="typed">Typed without marks: ${typed.map((t) => `<b>${esc(t)}</b>`).join(' ')}</p>${spec.headlineAlso ? `<p class="also">${storyProse(spec.headlineAlso, spec, rel)}</p>` : ''}
 <div class="row">${playBtn(H, 'Hear it', '', ' data-m="tune"')}${H.slow && spec.kind === 'phrase' ? `<a class="play alt" href="#slowly">Slowly</a>` : ''}</div>${nativeAudio(H)}<p class="voice">${site.creditVoices ? `Voice: ${H.person}. ` : ''}A real person, recorded for ${esc(site.org)}.</p></div></div></div><div class="after-hero"></div><div class="w">${reviewNote()}<!--early-->`;
 
   // 2. who are you talking to
@@ -216,8 +259,15 @@ function buildPage(spec, all) {
     return `<div class="card"><h3>${esc(c.to)}</h3><p class="say yo" lang="yo">${esc(form)}</p>${it ? playBtn(it, 'Hear it', 'sm') + nativeAudio(it) : `<span class="need">Recording needed</span>`}<small>${prose(c.note, spec)}</small>${heard ? `<small>Until then, hear ${yo(c.heardWord ?? form.split(' ')[0])} in a recorded sentence:</small><ul class="words-row">${sentence(heard)}</ul>` : ''}</div>`;
   }).join('')}</div>${spec.who.why ? `<p style="margin-top:12px">${prose(spec.who.why, spec)}</p>` : ''}${spec.who.review ? `<p class="src"><span class="flag">Awaiting speaker review</span> ${esc(spec.who.review)}</p>` : ''}`);
 
+  // a story: its own sections in its own order, each with at most one live figure
+  if (spec.story) {
+    const P = (t) => storyProse(t, spec, rel), c = { learn, get, say: (id) => (spec.cuts?.[id] ? cutOf(id, spec, rel) : get(id)), prose: P, headline: H, tune, sentence: (k) => { const e = example(k, rel, spec.slug), x = e && examples.find((y) => y.id === e.id), t = e && timings.sentences[e.id]; if (!t || t.length !== x.tokens.length) throw new Error(`${spec.slug}: sentence ${k} cannot be shown word by word`); return { ...e, tokens: x.tokens.map((y) => nfc(y.text)), times: t }; }, parts: (id) => partsOf[id] };
+    for (const s of spec.story) body += section(esc(s.k), P(s.h), `${(s.p || []).map((p) => `<p>${P(p)}</p>`).join('')}${s.list ? sayings(s.list, spec, rel, P) : ''}${s.fig ? FIGURES[s.fig.kind](s.fig, c) : ''}${s.hint || s.touch ? `<p class="fig-hint">${s.touch ? `<span class="js-only">${P(s.touch)} </span>` : ''}${s.hint ? P(s.hint) : ''}</p>` : ''}${(s.after || []).map((p) => `<p>${P(p)}</p>`).join('')}`, s.id);
+    ex.used = true;
+  }
+
   // 3. slowly  4. the tune  5. what it is made of (phrase pages)
-  if (spec.kind === 'phrase') {
+  if (spec.kind === 'phrase' && !spec.story) {
     body += section('Slowly', 'One syllable at a time', H.slow
       ? `<div class="syls">${H.syl.map((s, i) => `<a class="syl yo t-${s.tone}${i && s.word !== H.syl[i - 1].word ? ' gap' : ''}" lang="yo" href="${s.audio}" data-a="${s.audio}">${esc(s.text)}</a>`).join('')}</div><button class="play alt" data-seq="${H.slow.join('|')}">Play slowly</button><p class="src">Each syllable is cut from the same speaker's slow take. Tap one to hear it alone.</p>`
       : `<div class="syls">${H.syl.map((s, i) => `<span class="syl yo t-${s.tone}${i && s.word !== H.syl[i - 1].word ? ' gap' : ''}" lang="yo">${esc(s.text)}</span>`).join('')}</div><span class="need">Slow take: recording needed</span><p class="src">The syllables are shown from the spelling. We hold this speaker's natural take only.</p>`, 'slowly');
@@ -245,13 +295,13 @@ function buildPage(spec, all) {
   const game = gameBlock(spec, rel, pool, all);
   const grid = spec.gamesGrid ? section('Free games', esc(spec.gamesGrid.title), `<div class="tiles">${spec.gamesGrid.games.map((g) => { const m = site.games[g]; return `<a class="tile" href="${rel}${g}/"><img src="${rel}content/${byId[m.pic].image}" alt="" width="256" height="205" loading="lazy"><b>${esc(m.name)}</b><span>${esc(m.text)}</span></a>`; }).join('')}</div>`) : '';
   if (spec.gameFirst) body = body.replace('<!--early-->', game.html + grid); else body += game.html + grid;
-  if (spec.parents) body += `<section><div class="sign"><span class="k">For parents</span><h2>${esc(spec.parents.title)}</h2><ol>${spec.parents.steps.map((s) => `<li>${prose(s, spec)}</li>`).join('')}</ol></div></section>`;
+  if (spec.parents) body += `<section><div class="sign"><span class="k">For parents</span><h2>${esc(spec.parents.title)}</h2><ol>${spec.parents.steps.map((s) => `<li>${spec.story ? storyProse(s, spec, rel) : prose(s, spec)}</li>`).join('')}</ol></div></section>`;
   body += (spec.blocks || []).filter((b) => b.at === 'end').map(block).join('');
   body = body.replace('<!--early-->', '');
   body += nextLinks(spec, rel, all) + about(spec, voices, ex.length || ex.used) + '</div></main>';
 
   const graph = [
-    { '@type': ['LearningResource', 'Article'], '@id': url, url, name: spec.title, headline: spec.question, description: spec.description, inLanguage: 'en', about: { '@type': 'Language', name: 'Yoruba', alternateName: 'Yorùbá' }, learningResourceType: ['Pronunciation guide', 'Audio', 'Game'], educationalLevel: 'Beginner', isAccessibleForFree: true, dateModified: site.date, publisher: org(), author: org(), audio: played.slice(0, 8).map((it) => audioLd(it)) },
+    { '@type': ['LearningResource', 'Article'], '@id': url, url, name: spec.title, headline: spec.question, description: spec.description, inLanguage: 'en', about: { '@type': 'Language', name: 'Yoruba', alternateName: 'Yorùbá' }, learningResourceType: ['Pronunciation guide', 'Audio', ...(spec.story && !spec.game ? [] : ['Game'])], educationalLevel: 'Beginner', isAccessibleForFree: true, dateModified: site.date, publisher: org(), author: org(), audio: played.slice(0, 8).map((it) => audioLd(it)) },
     crumbsLd(spec),
     { '@type': 'Quiz', name: spec.question, about: { '@type': 'Thing', name: 'Yoruba language' }, educationalAlignment: [{ '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: 'Yoruba' }], hasPart: played.slice(0, 8).map((it) => ({ '@type': 'Question', eduQuestionType: 'Flashcard', text: `How do you say "${it.g}" in Yorùbá?`, acceptedAnswer: { '@type': 'Answer', text: it.d } })) },
   ];
@@ -288,12 +338,12 @@ function buildHub(pages, missing) {
   const spec = { path: '', slug: 'learn', title: 'Learn Yorùbá: hear it, say it, play it | Speak Nigeria', question: 'Yorùbá, answered out loud', crumb: 'Learn', description: 'Free Yorùbá answers with a real voice, a slow version, the tone melody drawn, and a one-minute game on every page. For families, heritage learners and teachers. No sign-in, no adverts.' };
   const rel = '../', learn = './', url = urlOf(spec);
   const tile = (p) => `<a class="tile" href="${p.path ?? `yoruba/${p.slug}/`}">${p._pic ? `<img src="${p._pic.startsWith('./') ? `yoruba/${p.slug}/` + p._pic.slice(2) : p._pic.replace(/^(\.\.\/)+/, '../')}" alt="" width="256" height="205" loading="lazy">` : ''}<b>${esc(p.crumb ?? p.question)}</b><span>${yo(p._head, 'i')} · ${p._count} recording${p._count === 1 ? '' : 's'}</span></a>`;
-  const sec = (k, h, kind, lede) => { const list = pages.filter((p) => p.shelf === kind); return list.length ? section(k, h, `${lede ? `<p>${lede}</p>` : ''}<div class="tiles">${list.map(tile).join('')}</div>`) : ''; };
+  const sec = (k, h, kind, lede) => { const list = pages.filter((p) => p.shelf === kind && !p.unlisted); return list.length ? section(k, h, `${lede ? `<p>${lede}</p>` : ''}<div class="tiles">${list.map(tile).join('')}</div>`) : ''; };
   const body = `<main id="main" class="hub"><div class="hero"><div class="w"><h1>${esc(spec.question)}</h1><p class="lede">Every page here starts with a real person saying it. Then the same thing slowly, the tune drawn so you can see the tones, what the word is built from, and a one-minute game. Nothing is synthetic and nothing is hidden behind a sign-in.</p><div class="after-hero" style="height:26px"></div></div></div><div class="w" id="yoruba">${reviewNote()}
 ${sec('How do you say', 'The words that open doors', 'phrase')}${sec('Words by topic', 'Point, hear, say', 'topic')}${sec('With children', 'For the youngest', 'family', 'Start here with a small child, or send them to the <a href="yoruba/kids/">kids page</a> to play on their own.')}
 ${section('Not yet', 'Waiting for a recording', `<p>We publish a page only when a person has recorded its answer. These are the questions people ask most that we cannot answer out loud yet. Each one waits for a recording.</p><ul class="wait">${missing.intents.map((m) => `<li>${esc(m.intent)}</li>`).join('')}</ul>`)}
 ${section('Games', 'The full games', `<div class="next">${['village', 'okada', 'home', 'family', 'gangan', 'hungry'].map((g) => `<a class="nx g" href="${rel}${g}/"><img src="${rel}content/${byId[site.games[g].pic].image}" alt="" width="56" height="56" loading="lazy"><div><b>${esc(site.games[g].name)}</b><span>${esc(site.games[g].text)}</span></div></a>`).join('')}</div>`)}</div></main>`;
-  const graph = [{ '@type': 'CollectionPage', '@id': url, url, name: spec.title, description: spec.description, inLanguage: 'en', about: { '@type': 'Language', name: 'Yoruba' }, publisher: org(), dateModified: site.date, hasPart: pages.map((p) => ({ '@type': 'LearningResource', name: p.title, url: urlOf(p) })) }];
+  const graph = [{ '@type': 'CollectionPage', '@id': url, url, name: spec.title, description: spec.description, inLanguage: 'en', about: { '@type': 'Language', name: 'Yoruba' }, publisher: org(), dateModified: site.date, hasPart: pages.filter((p) => !p.unlisted).map((p) => ({ '@type': 'LearningResource', name: p.title, url: urlOf(p) })) }];
   const html = head(spec, rel, learn, null, graph, false) + body + foot(learn);
   fs.writeFileSync(path.join(OUT, 'index.html'), html); return { file: 'index.html', html, played: [], ex: [], game: null };
 }
@@ -325,7 +375,7 @@ for (const spec of specs) { spec._head = nfc(byId[spec.headline].display); const
 built.length = 0; report.guarded = 0; report.examplesUsed = []; report.notPlayed = {}; report.warnings = []; for (const k in report.speakerCheck) delete report.speakerCheck[k];
 for (const spec of specs) { const r = buildPage(spec, specs); if (r) built.push({ spec, ...r }); }
 built.push({ spec: { slug: 'learn', path: '' }, ...buildHub(built.map((b) => b.spec), missing) });
-const urls = built.filter((b) => b.spec.index !== false).map((b) => urlOf(b.spec));
+const urls = built.filter((b) => b.spec.index !== false && !b.spec.unlisted).map((b) => urlOf(b.spec));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${site.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
 // weights: what a first visit transfers, counted from the files

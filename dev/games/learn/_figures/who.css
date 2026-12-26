@@ -1,0 +1,12 @@
+/* Who are you thanking: a row of faces, and what you say to the one you touch. */
+.fig-who .faces{display:flex;justify-content:space-between;gap:4px}
+.fig-who .face{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:1 1 0;min-width:0;max-width:96px;border:0;background:none;padding:0 0 4px;font-size:13.5px;line-height:1.2;color:var(--soft)}
+.fig-who .face img{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid var(--line);background:#fdf6e3;margin-bottom:5px;transition:border-color .12s,background .12s,transform .12s}
+.fig-who .face[aria-pressed=true]{color:var(--ink);font-weight:700}
+.fig-who .face[aria-pressed=true] img{border-color:var(--ink);background:var(--sun);transform:translateY(-2px)}
+.fig-who .stack{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px}
+.fig-who .big-say{display:flex;align-items:center;gap:14px;font-weight:700;font-size:44px;line-height:1.35}
+.fig-who .big-say i{font-style:normal;display:inline-block;color:var(--red)}
+.fig-who .stack p{margin:0;font-size:16px;line-height:1.45}
+.fig-who .drop i{animation:who-drop .28s ease-out}
+@keyframes who-drop{from{transform:translateY(-.45em);opacity:0}}
