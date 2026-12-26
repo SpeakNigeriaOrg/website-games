@@ -7,7 +7,7 @@ bar.setAttribute('aria-label', 'Move through the film'); cv.setAttribute('role',
 
 // ---- the timeline, in seconds
 const T0 = { want: 3.6, lost: 6.2, meet: 9, touch: 10.8, know: 13.4, more: 16.6, all: 18.4, end: 23.5 };
-const TOLD = [[0, 'Long ago, nobody could speak. There were no words yet.'], [T0.want, 'This woman has found a tree full of ripe mangoes, and she wants to tell her neighbour.'], [T0.lost, 'She points and points, but he can’t tell what she means.'], [T0.meet, 'So they put their heads together.'], [T0.touch, 'Their heads touched, and their souls could talk to each other.'], [T0.know, 'Now he sees the tree too, and nobody has said a word.'], [T0.more, 'When there was something to work out, more people came and did the same.'], [T0.all, 'All of them put their heads together until they had an answer.']];
+const TOLD = [[0, 'Long ago, nobody could speak. There were no words yet.'], [T0.want, 'This woman has found a tree full of ripe mangoes, and she wants to tell her neighbour.'], [T0.lost, 'She points and points, but he can’t tell what she means.'], [T0.meet, 'So they put their heads together.'], [T0.touch, 'Their heads touched, and their souls could talk to each other.'], [T0.know, 'Now he sees the tree too, and nobody has said a word.'], [T0.more, 'There were too many mangoes for two people to carry, so more people came.'], [T0.all, 'All of them put their heads together until they knew how to bring the mangoes home.']];
 const STILLS = [0, T0.want + 1, T0.lost + 1, T0.touch + 1, T0.know + 1.2, T0.all + 2.4]; // with reduced motion the picture steps from one of these to the next
 
 let L, SC, back, pose = new Map(), t = 0, on = false, began = 0, from = 0, raf = 0, told = '';
@@ -39,7 +39,7 @@ function draw() {
   const go = e(T0.meet, T0.touch), hit = t >= T0.meet + .9, know = t >= T0.know, stepX = gap + (-by[0] - gap) * go, bob = go > 0 && go < 1 ? Math.abs(Math.sin(t * 9)) * 4 : 0;
   const blit = (who, key, x, dir, a = 0, up = 0) => { const p = figure(who, key, POSES[key]); g.save(); g.translate(x, foot - up); at(0, 0, 1, 0, () => { g.fillStyle = 'rgba(70,40,24,.35)'; g.beginPath(); g.ellipse(0, 2 + up, 78 * s, 10 * s, 0, 0, 7); g.fill(); }); g.scale(dir, 1); g.rotate(a); g.drawImage(p.c, -p.l, -p.t, p.w, p.h); g.restore(); }; // dir 1 looks left, -1 looks right
   // two more, coming in from the sides and leaning in behind the first two
-  if (t > T0.more) { const c = e(T0.more, T0.all), far = -by[0] + 178 * s, x = W * .5 + 60 + (far - W * .5 - 60) * c, k = c > .9 ? 'behind' : 'walk', b2 = c < 1 ? Math.abs(Math.sin(t * 9)) * 4 : 0, a2 = -.09 * e(T0.all - .5, T0.all + .3); blit('ma', k, cx - x, -1, a2, b2); blit('pa', k, cx + x, 1, a2, b2); }
+  if (t > T0.more) { const c = e(T0.more, T0.all), far = -by[0] + 122 * s, x = W * .5 + 60 + (far - W * .5 - 60) * c, k = c > .9 ? 'behind' : 'walk', b2 = c < 1 ? Math.abs(Math.sin(t * 9)) * 4 : 0, a2 = -.09 * e(T0.all - .5, T0.all + .3); blit('ma', k, cx - x, -1, a2, b2); blit('pa', k, cx + x, 1, a2, b2); }
   const pointing = within(T0.want, T0.meet), shake = pointing ? Math.sin(t * 7) * .02 : 0;
   blit('her', know ? 'glad' : hit ? 'touch' : go > 0 ? 'walk' : pointing ? 'point' : 'rest', cx - stepX, -1, -lean + shake, bob); blit('him', know ? 'glad' : hit ? 'touch' : go > 0 ? 'walk' : within(T0.lost - .8, T0.meet) ? 'puzzled' : 'rest', cx + stepX, 1, -lean, bob);
   // what goes across when the heads meet

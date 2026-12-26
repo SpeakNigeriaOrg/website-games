@@ -1,0 +1,107 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "word": "foríkorí",
+ "heard": false,
+ "say": {
+  "kit:fi_to_use_something_to_do_something_else": {
+   "yo": "fi",
+   "audio": "audio/e773e9da-7d0a-4bf5-9f7c-d09059d124de.mp3"
+  },
+  "kit:ori_head": {
+   "yo": "orí",
+   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
+  },
+  "kit:ko_meet": {
+   "yo": "kò",
+   "audio": "audio/9b857f9b-ba86-4f64-a164-9877a78a22cd.mp3"
+  },
+  "kit:lori_atop": {
+   "yo": "lórí",
+   "audio": "audio/0a67a677-5f37-449b-95bb-de6f06511cdb.mp3"
+  },
+  "kit:ni_at": {
+   "yo": "ní",
+   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  },
+  "kit:ra_buy": {
+   "yo": "rà",
+   "audio": "audio/78948508-5ae9-4017-84b8-665a0771f374.mp3"
+  },
+  "kit:irori_pillow": {
+   "yo": "ìrọ̀rí",
+   "audio": "audio/0c56a58f-c885-476d-8f85-8f20fee936b1.mp3"
+  }
+ },
+ "plates": [
+  {
+   "id": "word",
+   "hint": 1,
+   "rows": [
+    {
+     "words": [
+      {
+       "yo": "foríkorí",
+       "en": "put heads together",
+       "loses": true,
+       "of": [
+        {
+         "yo": "fi",
+         "en": "use",
+         "say": "kit:fi_to_use_something_to_do_something_else",
+         "stem": "use"
+        },
+        {
+         "yo": "orí",
+         "en": "head",
+         "say": "kit:ori_head",
+         "stem": "head"
+        },
+        {
+         "yo": "kò",
+         "en": "touch",
+         "say": "kit:ko_meet",
+         "stem": "touch"
+        },
+        {
+         "yo": "orí",
+         "en": "head",
+         "say": "kit:ori_head",
+         "stem": "head"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "on",
+   "pic": "away",
+   "rows": [
+    {
+     "small": 1,
+     "words": [
+      {
+       "yo": "lórí",
+       "en": "on top of",
+       "say": "kit:lori_atop",
+       "of": [
+        {
+         "yo": "ní",
+         "en": "on",
+         "say": "kit:ni_at"
+        },
+        {
+         "yo": "orí",
+         "en": "head",
+         "say": "kit:ori_head",
+         "stem": "head"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
