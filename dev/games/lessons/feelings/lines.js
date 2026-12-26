@@ -10,7 +10,7 @@ export const L = {
   eaten: {"t": "Mo ti jẹun.", "en": "I have eaten.", "r": "d.v", "ex": "7c099fec-3a22-4232-9054-7c6a996c6c69", "time": [[0.09, 0.34], [0.34, 0.57], [0.57, 0.94]], "sense": {"ti": "already"}, "lit": "I already <b>eat</b>."},
   want: {"t": "Mo fẹ́ jẹun.", "en": "I want to eat.", "r": "dvv", "ex": "0235b1d2-f098-484c-847d-6d5c32d4f0f2", "time": [[0.15, 0.64], [0.64, 0.94], [0.94, 1.29]], "sense": {"fẹ́": "want"}, "lit": "I <b>want</b> <b>eat</b>."},
   hit: {"t": "Ó lù mí.", "en": "He/she hit me.", "r": "dvm", "ex": "72d01a73-4f68-495a-be6c-0b43c58379e8", "time": [[0.11, 0.37], [0.37, 0.61], [0.61, 0.76]], "sense": {"ó": "they"}, "lit": "He-or-she <b>hit</b> me."},
-  ebi_a: {"t": "ebi ń pa á.", "en": "He or she is hungry.", "r": "d.vm", "ex": "0bd13b75-872a-4213-93cb-efaa653b9cbe", "cut": [1.88, 2.97], "time": [[1.86, 2.24], [2.24, 2.56], [2.56, 2.71], [2.71, 2.89]], "sense": {"pa": "kill"}, "lit": "Hunger <b>is-killing</b> him or her."},
+  ebi_a: {"t": "ebi ń pa á.", "en": "He or she is hungry.", "r": "d.vm", "ex": "0bd13b75-872a-4213-93cb-efaa653b9cbe", "cut": [1.88, 2.97], "time": [[1.86, 2.24], [2.24, 2.56], [2.56, 2.71], [2.71, 2.89]], "sense": {"pa": "kill"}, "lit": "Hunger <b>is-killing</b> him-or-her."},
   ebi_e: {"t": "ebi ń pa ẹ́", "en": "You are hungry", "r": "d.vm", "kit": "ebi_n_pa_e_you_hungry", "sense": {"pa": "kill"}, "lit": "Hunger <b>is-killing</b> you."},
   fun_mi: {"t": "fún mi", "en": "give me", "r": "vm", "kit": "fun_mi_give_me", "sense": {"mi": "me"}, "lit": "<b>Give</b> me."},
   ebi: {"t": "ebi", "en": "Hunger", "r": "", "kit": "ebi_hunger"},

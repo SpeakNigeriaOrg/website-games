@@ -39,6 +39,6 @@ export function mount(container, o) {
     for (const g of gone) { const r = g.getBoundingClientRect(); if (!calm()) { const f = document.body.appendChild(el('i', { class: 'pb-fall' }, g.textContent)); f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(Math.random() - .5) * 60}px,220px) rotate(${(Math.random() - .5) * 300}deg)`, opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.9,.6)' }).finished.then(() => f.remove(), () => f.remove()); } g.style.visibility = 'hidden'; }
     if (gone.length && !calm()) await sound.wait(620); if (mine !== turn || !P.alive) return; const froms = bricks.map((b, k) => tray.querySelector(`[data-k="${k}"] .pb-brick`)?.getBoundingClientRect()); reset(o.whole ?? ''); await Promise.all(bricks.map((b, k) => froms[k] && fly(b, froms[k], 320))); if (mine !== turn || !P.alive) return; word.classList.remove('whole'); void word.offsetWidth; word.classList.add('whole'); if (all) { sound.chime(); P.done(); } await sound.wait(260); if (mine === turn && P.alive) sound.say(w);
   }
-  reset(o.lead ?? 'Touch a brick, and it comes away.');
+  reset(o.lead ?? 'Touch a brick to lift it out.');
   return { pull, together, take: () => tray.querySelector('.pb-more')?.click(), get out() { return out.length; }, destroy: () => P.destroy() };
 }

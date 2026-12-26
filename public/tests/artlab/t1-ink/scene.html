@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ink trial: home time, Abeokuta</title>
 <style>html,body{margin:0;height:100%;background:#efe5cd;overflow:hidden}canvas{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}</style><canvas id="c"></canvas>
-<script defer src="../../media-map.b533954ada98.js"></script>
+<script defer src="../../media-map.5977844b3494.js"></script>
 <script src="ink.js"></script><script src="people.js"></script><script src="street.js"></script><script>
 function draw(){ const w=innerWidth,h=innerHeight,L=w>h?LAY.l:LAY.p,k=Math.min(w/L.W,h/L.H),dpr=Math.min(3,Math.max(1,devicePixelRatio||1)),cv=document.getElementById('c'),t=performance.now();
   cv.width=L.W*k*dpr;cv.height=L.H*k*dpr;cv.style.width=L.W*k+'px';cv.style.height=L.H*k+'px';ctx=cv.getContext('2d');K=k*dpr;ctx.scale(K,K);scene(L);console.log('drawn in',Math.round(performance.now()-t),'ms'); }

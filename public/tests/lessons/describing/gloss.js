@@ -65,7 +65,7 @@ export async function show(b) {
   if (!bubble) { bubble = document.body.appendChild(document.createElement('div')); bubble.className = 'gw-bubble'; bubble.setAttribute('role', 'status'); }
   const word = document.createElement('b'), en = document.createElement('p'), say = (t) => { const p = bubble.appendChild(document.createElement('small')); p.textContent = t; }; word.lang = 'yo'; word.textContent = bare(b.textContent); en.textContent = m ? m.g : 'We don’t have this word yet.'; bubble.replaceChildren(word, en);
   if (m?.unsure) say('This spelling is more than one word. We haven’t marked which one is meant here.');
-  if (m?.url) { const p = document.createElement('button'); p.className = 'gw-play'; p.innerHTML = HAND; p.setAttribute('aria-label', 'Hear this word'); p.onclick = () => play(m.url); word.append(p); play(m.url); } else if (m) say('Nobody has recorded it alone yet.');
+  if (m?.url) { const p = document.createElement('button'); p.className = 'gw-play'; p.innerHTML = HAND; p.setAttribute('aria-label', 'Hear this word'); p.onclick = () => play(m.url); word.append(p); play(m.url); } else if (m) say('Nobody has recorded this word by itself for us yet.');
   bubble.hidden = false; const r = b.getBoundingClientRect(), w = bubble.offsetWidth, x = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.x + r.width / 2 - w / 2)), up = r.top - bubble.offsetHeight - 12 > 60; bubble.style.left = x + 'px'; bubble.style.top = (up ? r.top - bubble.offsetHeight - 12 : r.bottom + 12) + scrollY + 'px'; bubble.style.setProperty('--at', r.x + r.width / 2 - x + 'px'); bubble.classList.toggle('below', !up);
 }
 export const spoken = []; // for scripted play-throughs

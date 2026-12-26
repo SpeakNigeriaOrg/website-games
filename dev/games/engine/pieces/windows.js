@@ -25,11 +25,11 @@ export function mount(container, o) {
   let n = 0, heard = false, over = false, turn = 0, wins = [];
   const listen = async () => { const mine = ++turn; heard = true; hear.classList.add('on'); await sound.say(o.asks[n].line); if (mine === turn || !P.alive) hear.classList.remove('on'); };
   function ask(play) {
-    const q = o.asks[n]; heard = over = false; next.hidden = true; out.replaceChildren(); count.textContent = `${n + 1} of ${o.asks.length}`; text(tell, n || play ? (o.ask ?? 'Whose window is it said to?') : o.lead ?? 'Press Listen. Then touch the window it is said to.'); wall.style.setProperty('--n', q.panes.length);
+    const q = o.asks[n]; heard = over = false; next.hidden = true; out.replaceChildren(); count.textContent = `${n + 1} of ${o.asks.length}`; text(tell, n || play ? (o.ask ?? 'Who is being spoken to this time?') : o.lead ?? 'Press Listen, then touch the window of whoever is being spoken to.'); wall.style.setProperty('--n', q.panes.length);
     wins = q.panes.map((p) => { const b = btn('pw-win', { 'data-id': p.id, 'aria-label': 'window: ' + p.en, onclick: () => touch(p, b) }, el('span', { class: 'pw-frame' }, el('span', { class: 'pw-pane' }, p.art ? el('span', { class: 'pw-art' }, p.art()) : group(p.people, { w: 190, h: 189 })), el('img', { src: art('window_frame.png'), alt: '' })), el('b', {}, p.en)); return b; }); wall.replaceChildren(...wins); if (play) { for (const w of wins) bump(w); listen(); }
   }
   async function touch(p, b) {
-    const q = o.asks[n]; if (over) { bump(b); return; } if (!heard) { text(tell, 'Listen first. Here it is.'); listen(); return; }
+    const q = o.asks[n]; if (over) { bump(b); return; } if (!heard) { text(tell, 'Listen first, and then choose. Here it is.'); listen(); return; }
     if (p.id !== q.right) { const mine = ++turn; hear.classList.remove('on'); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sound.boing(); text(tell, q.no); const g = wins.find((w) => w.dataset.id === q.right); g.classList.add('glow'); if (p.own) { await sound.wait(400); if (mine !== turn || !P.alive || !(await sound.say(p.own))) return; await sound.wait(450); } else await sound.wait(500); if (mine === turn && P.alive && !over) listen(); return; }
     over = true; turn++; hear.classList.remove('on'); for (const w of wins) w.classList.remove('glow'); b.classList.add('yes'); sound.hush(); sound.chime(); text(tell, q.yes); out.replaceChildren(q.after?.() ?? ''); next.hidden = false; next.textContent = n === o.asks.length - 1 ? 'Start again' : 'Next'; if (n === o.asks.length - 1) P.done();
   }

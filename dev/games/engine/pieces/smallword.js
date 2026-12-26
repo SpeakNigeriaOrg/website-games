@@ -62,7 +62,7 @@ export function mount(container, o) {
 
   // ---- trying it out
   function choose(id) {
-    if (again) again(); if (n >= 0 && open) return answer(id); if (!at.lines[id]) { sound.tick(); text(why, o.missing ?? 'Nobody has recorded that one for us yet.'); bump(B.find((b) => b.dataset.side === id)); return; }
+    if (again) again(); if (n >= 0 && open) return answer(id); if (!at.lines[id]) { sound.tick(); text(why, o.missing ?? 'Nobody has recorded that sentence for us yet. Try another one.'); bump(B.find((b) => b.dataset.side === id)); return; }
     if (photos.length) look(at.lines[id].state); now = id; sound.pop(); pic.go(at.lines[id].state); show(); bump(line.querySelector('.px-small, .px-gap') ?? line); tried.add(at.id + ' ' + id); say(at.lines[id]);
     if (n < 0 && Object.keys(at.lines).every((k) => tried.has(at.id + ' ' + k))) { if (!o.tasks) P.done(); else if (!acts.childElementCount) acts.append(btn('pc-go', { onclick: () => ask(0) }, o.turn ?? 'Your turn')); }
   }
@@ -74,11 +74,11 @@ export function mount(container, o) {
     if (!t.ear) { look(l.state); hole(t, l); mark(); return; }
     pic?.destroy?.(); photos.forEach((q) => q.pic.destroy?.()); pic = null; view.className = 'pc-pic px-photos'; const two = (t.sides ?? Object.keys(at.lines).slice(0, 2)).slice(); if (k % 2) two.reverse(); delete P.root.dataset.new;
     photos = two.map((id, i) => { const p = picture(at.picture, at.lines[id].state, false), b = btn('', { 'data-side': id, 'aria-label': `photograph ${i + 1}`, onclick: () => (open ? answer(id) : bump(b)) }, p.el); return { id, b, pic: p }; }); view.replaceChildren(...photos.map((q) => q.b));
-    const b = btn('pc-hear', { onclick: () => { heard = true; say(l, b); } }, 'Listen'); words = []; line.replaceChildren(el('div', { class: 'px-said' }, b, text(el('p', { class: 'px-ask' }), t.text ?? 'Which photograph is it?')));
+    const b = btn('pc-hear', { onclick: () => { heard = true; say(l, b); } }, 'Listen'); words = []; line.replaceChildren(el('div', { class: 'px-said' }, b, text(el('p', { class: 'px-ask' }), t.text ?? 'Which photograph does the sentence go with?')));
   }
   async function answer(id) {
-    const t = o.tasks[n], l = at.lines[t.side], other = at.lines[id], ph = photos.find((q) => q.id === id), no = typeof t.no === 'string' ? t.no : t.no?.[id]; if (t.ear && !heard) { heard = true; text(why, 'Listen first. Here it is.'); say(l, line.querySelector('.pc-hear')); return; }
-    if (id !== t.side) { sound.boing(); text(why, no ?? (t.ear ? 'Listen once more, for the small word.' : 'Look at the picture again.')); if (t.ear) { ph.b.classList.add('no'); ph.pic.shake?.(); say(l, line.querySelector('.pc-hear')); return; }
+    const t = o.tasks[n], l = at.lines[t.side], other = at.lines[id], ph = photos.find((q) => q.id === id), no = typeof t.no === 'string' ? t.no : t.no?.[id]; if (t.ear && !heard) { heard = true; text(why, 'Listen first, and then choose. Here it is.'); say(l, line.querySelector('.pc-hear')); return; }
+    if (id !== t.side) { sound.boing(); text(why, no ?? (t.ear ? 'It isn’t that one. Listen once more for the small word.' : 'Have another look at the picture. What is going on in it?')); if (t.ear) { ph.b.classList.add('no'); ph.pic.shake?.(); say(l, line.querySelector('.pc-hear')); return; }
       if (!other) { bump(B.find((b) => b.dataset.side === id)); return; } open = false; now = id; pic.go(other.state); put(other, side(id)); mark();
       const mine = {}; again = Object.assign(() => { again = null; turn++; sound.hush(); open = true; now = t.side; pic.go(l.state); hole(t, l); mark(); }, { mine }); await Promise.race([say(other), sound.wait(3200)]); await sound.wait(500); if (P.alive && again?.mine === mine) again(); return; }
     open = false; now = id; sound.chime(); if (ph) { ph.b.classList.remove('no'); ph.b.classList.add('yes'); ph.pic.nod?.(); for (const q of photos) if (side(q.id).small) q.b.append(el('b', { lang: 'yo' }, side(q.id).small)); } else pic.go(l.state); put(l, side(id)); mark(); text(why, l.why ?? ''); say(l);

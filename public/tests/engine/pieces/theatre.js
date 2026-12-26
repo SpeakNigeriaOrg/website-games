@@ -44,7 +44,7 @@ export function mount(container, o) {
   const cell = () => (chosen.every(Boolean) ? o.cell(...chosen) : null); let turn = 0;
   function write() {
     for (const [k, b] of picks.entries()) for (const e of b.querySelectorAll('.pt-pick')) e.setAttribute('aria-pressed', e.dataset.id === chosen[k]);
-    const c = cell(); if (!c) { more.replaceChildren(); why.replaceChildren(); line.replaceChildren(el('p', { class: 'pc-tell' }, o.empty ?? 'The curtain is closed. Choose, and it opens.')); return; }
+    const c = cell(); if (!c) { more.replaceChildren(); why.replaceChildren(); line.replaceChildren(el('p', { class: 'pc-tell' }, o.empty ?? 'The curtain opens as soon as you have chosen.')); return; }
     c.isNew ? (P.root.dataset.new = c.isNew) : delete P.root.dataset.new; const big = c.show?.() ?? el('span', { class: 'big' }, P.words(c.yo)); line.replaceChildren(el('div', { class: 'pt-say' }, big, c.hear?.() ?? P.hear(c))); text(why, c.why); more.replaceChildren(c.extra?.() ?? ''); bump(big);
   }
   function act(kind) { if (typeof kind === 'function') return kind(folk, S); folk.forEach((a, i) => { a.t.hold(i * 90); if (kind === 'sit') { const child = a.c.build === 'child', q = thing(child ? 'smallChair' : 'chair', { x: a.x + 6, y: 0, s: child ? .8 : 1.08 }); S.cast.unshift(q); a.pose('sit', 380); } else if (kind === 'wave') a.wave(2).face('smile'); else a.face('joy').hop(1, 24).nod(1); }); }
@@ -53,7 +53,7 @@ export function mount(container, o) {
     if (was && !quick) { open.classList.remove('open'); await sound.wait(330); if (mine !== turn || !P.alive) return; } set(); sound.whoosh(); open.classList.add('open'); if (!quick) await sound.wait(260); if (mine !== turn || !P.alive) return; const spoken = sound.say(c); P.later(() => mine === turn && act(c.act ?? 'joy'), 250); judge(); await spoken;
   }
   // ---- the half where the theatre asks
-  let n = 0; const ask = () => { if (o.tasks) text(task, n < o.tasks.length ? o.tasks[n].text : o.done ?? 'That was all of them. Go on choosing, if you like.'); };
+  let n = 0; const ask = () => { if (o.tasks) text(task, n < o.tasks.length ? o.tasks[n].text : o.done ?? 'You have done everything I asked for. Go on choosing for as long as you like.'); };
   function judge() { const t = o.tasks?.[n]; if (!t) { if (!o.tasks) P.done(); return; } if (!t.ok(...chosen)) { if (t.no && touched++) { ask(); task.append(text(el('small'), t.no(...chosen))); } return; } n++; touched = 0; P.later(() => { sound.chime?.(); }, 1200); ask(); bump(task); if (n === o.tasks.length) P.done(); }
   let touched = 0;
   ask(); write(); layout(); if (cell()) open.classList.add('open'); P.resize(layout);
