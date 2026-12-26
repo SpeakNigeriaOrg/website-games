@@ -39,74 +39,77 @@ function form(yo, from) {
 const DICT = { e_se_thank_you: { yo: 'ẹ ṣé', parts: ['e_you', 'seun_do_well'] }, o_se_thank_you: { yo: 'o ṣé', parts: ['o_you', 'seun_do_well'] }, seun_do_well: { yo: 'ṣeun', parts: ['se_to_do', 'ohun_thing'] }, da_create: { yo: 'dá' }, 'a-_nominalizing_prefix': { yo: 'à' }, ana_yesterday: { yo: 'àná', parts: ['a-_nominalizing_prefix', 'na_spend'] }, ina_spending_money: { yo: 'ìná', parts: ['i-_abstract_or_instrument', 'na_spend'] }, ran_lowo_help: { yo: 'ràn lọ́wọ́', parts: ['ran_send', '-ni-_to_have', 'owo_hand'] }, 'i-_abstract_or_instrument': { yo: 'ì' } };
 /** A word on the staff. en: its meaning, small, underneath. of: the pieces it opens into; stem: the word it is, for every other word on the page that holds it. */
 const W = (yo, from, en, o = {}) => { const w = { yo: form(yo, from), en, ...o }; if (o.of) align(parse(yo).flatMap((x) => x.letters), o.of.flatMap((p) => parse(p.yo).flatMap((x) => x.letters))); return w; };
-const you = () => W('ẹ', 'kit:e_you', 'you:', { stem: 'you', say: say.kit('e_you') }), se = (en = 'do') => W('ṣe', 'kit:se_to_do', en, { stem: 'do', say: say.kit('se_to_do') }), thing = (en = 'thing') => W('ohun', 'kit:ohun_thing', en, { stem: 'thing', say: say.cut('2955f874', 6, 6) });
+const you = () => W('ẹ', 'kit:e_you', 'you', { stem: 'you', say: say.kit('e_you') }), se = (en = 'do') => W('ṣe', 'kit:se_to_do', en, { stem: 'do', say: say.kit('se_to_do') }), thing = (en = 'thing') => W('ohun', 'kit:ohun_thing', en, { stem: 'thing', say: say.cut('2955f874', 6, 6) });
 const hand = () => W('ọwọ́', 'kit:owo_hand', 'hand', { stem: 'hand', say: say.kit('owo_hand') }), ope = () => W('ọpẹ́', 'file:**ọpẹ́** | The noun "thanks"', 'thanks', { stem: 'thanks' }), spend = (en = 'spend') => W('ná', 'kit:na_spend', en, { stem: 'spend', say: say.kit('na_spend') }), enough = (en = 'enough for') => W('tó', 'kit:to_enough', en, { stem: 'enough', say: say.kit('to_enough') });
 const dupe = (en = 'give thanks') => W('dúpẹ́', 'file:dúpẹ́', en, { say: say.cut('5acd6221', 1, 1), of: [W('dá', 'dict:da_create', 'make'), ope()] });
 const ese = (en = 'thank you') => [W('ẹ', 'kit:e_you', en, { stem: 'you', say: ESE, span: 2 }), W('ṣé', 'ex:554f914f', '', { stem: 'do', say: ESE })];
 const lowo = (en) => W('lọ́wọ́', 'ex:45414134', en, { say: say.cut('5acd6221', 2, 2), of: [W('ní', 'kit:ni_at', 'at', { say: say.kit('ni_at') }), hand()] });
 const ran = (en) => W('ràn', 'ex:c7257e12', en, { say: say.syl('ran_lowo_help', 0) });
 
-form('púpọ̀', 'file:ẹ ṣé púpọ̀'); // before the plate that takes it apart
-const PLATES = [
-  { id: 'long', h: 'The long thank you', pic: 'maker', line: ['She made you a stool.'],
-    rows: [{ words: [W('o', 'kit:o_you', 'thank you', { stem: 'you', say: THE_O, span: 2, when: 'you' }), W('ṣeun', 'kit:seun_do_well', '', { say: say.kit('seun_do_well'), of: [se(), thing()] })] },
-      { small: 1, say: say.ex('84057377'), words: [W('O', 'ex:84057377', 'you', { stem: 'you' }), W('ṣe', 'ex:84057377', 'did', { stem: 'do' }), W('iṣẹ́', 'ex:84057377', 'work'), W('tó', 'ex:84057377', 'that is'), W('dára', 'ex:84057377', 'good')] }],
-    src: ['o ṣeun', 'file:o ṣeun'],
-    p: ['There is a longer thank you, {o ṣeun}. Pull [[ṣeun|kit:seun_do_well]] open and you find [[ṣe|kit:se_to_do]], do, and [[ohun|cut:2955f874:6-6]], thing. So you are telling her: you did a good thing.', 'The same {ṣe} is in [[O ṣe iṣẹ́ tó dára.|ex:84057377]] You did a good job.'],
-    q: 'The spelling of {o ṣeun} is from Wiktionary. We have its pieces recorded, but not yet the whole of it.' },
-  { id: 'very-much', h: 'Thank you very much', pic: 'oranges', line: ['A whole basin of oranges.'],
-    rows: [{ words: [...ese(), W('púpọ̀', 'file:ẹ ṣé púpọ̀', 'very much', { of: [W('pú', 'beat:púpọ̀', ''), W('pọ̀', 'ex:5c1bae08', 'be plenty', { say: say.cut('5c1bae08', 3, 3) })] })] }], src: ['ẹ ṣé púpọ̀', 'file:ẹ ṣé púpọ̀'],
-    p: ['In English you lean on the words: thank you so much. In Yorùbá you put {púpọ̀} after them. It comes from [[pọ̀|cut:5c1bae08:3-3]], to be plenty. Say the start of {pọ̀} once more in front of it, and you get {púpọ̀}.'],
-    q: '{ẹ ṣé púpọ̀} is in the Foreign Service Institute’s Yoruba course of 1963. When you touch a word on this wall and it stays silent, nobody has recorded it for us yet.' },
-  { id: 'for', h: 'Thank you for your help', pic: 'many', line: ['Four floors, and nobody dropped it.'], whole: say.ex('554f914f'),
-    rows: [{ words: [...ese(), W('fún', 'ex:554f914f', 'for', { say: say.kit('fun_give') })] }, { words: [W('ìrànlọ́wọ́', 'ex:554f914f', 'help', { of: [W('ì', 'dict:i-_abstract_or_instrument', ''), W('ràn', 'ex:c7257e12', 'to help', { span: 2, say: say.kit('ran_lowo_help') }), W('lọ́wọ́', 'ex:c7257e12', '', { say: say.kit('ran_lowo_help'), hold: { stem: 'hand', of: 'ọwọ́' } })] }), W('yín', 'ex:554f914f', 'your', { stem: 'you2' })] }],
-    p: ['After {ẹ ṣé} comes [[fún|kit:fun_give]], for, and then whatever they did. [[Ẹ ṣé fún ìrànlọ́wọ́ yín.|ex:554f914f]] Thank you for your help. {yín} is your, when you are talking to an elder or to several people, so it goes with {ẹ}.'] },
-  { id: 'help', h: 'Help me', pic: 'me', line: ['She can’t see over the boxes.'],
+form('púpọ̀', 'file:ẹ ṣé púpọ̀'); // before it is used
+const RUTH = 'Kí Olúwa kí ó san ẹ̀san ohun tí ìwọ ṣe fún ọ', PROVERB = 'Bí ọmọdé bá dúpẹ́ ore àná, a rí tòní gbà.', OWN = 'a ò kí ń dúpẹ́ ará ẹni!';
+// ---- the page, from top to bottom. A part is one kind of thank you. In a plate: before = why you need it, said before the picture; after = what it means and what just happened.
+// flat: written large on the wall with no lines, because its tune is not what is being shown. A row without flat stands on the lines: there something happens to letters or to notes.
+const PAGE = [
+  { part: 1, h: 'You say what they did', p: ['This is the kind at the top of the page. {o ṣé} and {ẹ ṣé} are about the other person: you did this for me. Use it when somebody gives you something or helps you.'] },
+  { id: 'very-much', h: 'Thank you very much', pic: 'oranges', line: ['Thank you very much.'], before: ['It is New Year’s Day, and Grandma has already given you the meat off her own plate. Now she hands you a whole basin of oranges to take home, and {ẹ ṣé} by itself feels too small. Put {púpọ̀} after it. It means “very much”.'],
+    rows: [{ flat: 1, words: [...ese(), W('púpọ̀', 'file:ẹ ṣé púpọ̀', 'very much')] }], q: 'From the Foreign Service Institute’s Yoruba course of 1963. We have a recording of {ẹ ṣé}, but not yet of {púpọ̀}.' },
+  { id: 'help', h: 'Asking for help', pic: 'me', before: ['Everybody has brought something, and you are carrying it all into the house. You can’t see over the boxes. Before you can thank anybody for helping, you have to ask.'],
     rows: [{ one: 1, say: say.kit('ran_lowo_help'), sayIn: say.ex('c7257e12'), words: [W('ràn', 'ex:c7257e12', 'help', { stay: 1 }), W('mí', 'ex:c7257e12', 'me', { put: 1, stem: 'you3' }), W('lọ́wọ́', 'ex:c7257e12', '', { hold: { stem: 'hand', of: 'ọwọ́' } })] }],
-    p: ['To help is [[ràn lọ́wọ́|kit:ran_lowo_help]], and it has a gap in the middle for whoever needs the help. Put {mí}, me, in the gap: [[Jọ̀wọ́, ràn mí lọ́wọ́.|ex:c7257e12]] Please, help me. The end of it has [[ọwọ́|kit:owo_hand]] in it, a hand, just as in English you lend somebody one.'] },
-  { id: 'give-thanks', h: 'We give thanks', pic: 'year', line: ['Happy New Year.'], whole: say.ex('45414134'),
-    rows: [{ words: [W('A', 'ex:45414134', 'we', { stem: 'we', say: say.kit('a_we') }), dupe()] }, { small: 1, words: [lowo('at the hand of'), W('Ọlọ́run', 'ex:45414134', 'God')] }, { small: 1, words: [W('fún', 'ex:45414134', 'for', { say: say.kit('fun_give') }), W('ọdún', 'ex:45414134', 'year', { say: say.kit('odun_year') }), W('tuntun', 'ex:45414134', 'new')] }],
-    p: ['The other thank you starts from the one who is grateful. [[A dúpẹ́|cut:5acd6221:0-1]], we give thanks. At New Year you might hear [[A dúpẹ́ lọ́wọ́ Ọlọ́run fún ọdún tuntun.|ex:45414134]] We thank God for the new year.', 'Inside {dúpẹ́} are {dá}, to make, and {ọpẹ́}, thanks. The {á} and the {ọ} have become a single {ú}. The voice is still high there, because {dá} was high.', 'You give your thanks at somebody’s hand. That is [[lọ́wọ́|cut:5acd6221:2-2]]: [[ní|kit:ni_at]], at, and [[ọwọ́|kit:owo_hand]], hand. Pull it open and close it again. The {í} goes, but its mark stays, and the {ọ} moves up to the high line under it.'],
-    q: '{dúpẹ́} and {ọpẹ́} are not in our dictionary yet. Their meanings are Wiktionary’s.' },
-  { id: 'how-are-you', h: 'How are you?', pic: 'visit', line: ['Your uncle asks. You say you’re fine.'],
-    rows: [{ small: 1, say: say.ex('5c310a40'), words: [W('Ǹlẹ́', 'ex:5c310a40', 'hello'), W('ṣé', 'ex:5c310a40', ''), W('àlàáfíà', 'ex:5c310a40', 'peace'), W('ni', 'ex:5c310a40', 'is it?')] }, { say: ADUPE, words: [W('A', 'ex:5acd6221', 'we', { stem: 'we' }), dupe()] }],
-    p: ['In English you say “fine, thank you”, and the thanks is for the person who asked. In Yorùbá the answer is [[a dúpẹ́|cut:5acd6221:0-1]], and the thanks is to God, for being well. That is why {o ṣé} won’t do here.', 'The {ṣé} in your uncle’s question is a different word. It only tells you that a question is coming.'],
-    q: 'The custom is described in E. C. Rowlands’s Teach Yourself Yoruba (1969).' },
-  { id: 'what-they-did', h: 'Thank them for what they did', pic: 'did', line: ['Touch one of them.'],
-    pick: { painter: { line: ['He is still painting.'], w: 0 }, gran: { line: ['She bought all the food.'], w: 1 }, uncle: { line: ['He came all this way.'], w: 2 } },
-    rows: [{ words: [you(), W('kú', 'kit:ku_greetings', 'greetings for', { say: say.kit('ku_greetings') }), { alts: [
-      W('iṣẹ́', 'file:ẹ kú iṣẹ́', 'work', { say: say.cut('22a3e344', 2, 2) }),
-      W('ìnáwó', 'file:ẹ kú ìnáwó', 'spending money', { of: [W('ì', 'dict:i-_abstract_or_instrument', ''), spend(), W('owó', 'kit:owo_money', 'money', { say: say.kit('owo_money') })] }),
-      W('àbáṣe', 'file:ẹ kú àbáṣe', 'joining in', { of: [W('à', 'dict:a-_nominalizing_prefix', ''), W('bá', 'file:bá "to join with"', 'join'), se()] })] }] }],
-    p: ['You can thank people by naming what they did. [[Kú|kit:ku_greetings]] is a word for greeting, and after it you say what for. {ẹ kú iṣẹ́} is for somebody working. {ẹ kú ìnáwó} is for whoever spent money on you, for a present or a party. {ẹ kú àbáṣe} is what the host says to everybody who came.'],
-    q: 'All three are in Rowlands’s book.' },
-  { id: 'reply', h: 'What do they say back?', pic: 'reply', line: ['“It was only a bit of food.”'],
-    rows: [{ words: [W('kò', 'file:Kò tọ́pẹ́', 'not', { say: say.cut('aab1b437', 6, 6) }), W('tọ́pẹ́', 'file:Kò tọ́pẹ́', 'worth thanks', { of: [enough(), ope()] })] }, { small: 1, words: [W('a', 'file:a ò kí ń dúpẹ́ ará ẹni!', 'we don’t thank our own people', { span: 6 }), ...['ò', 'kí', 'ń', 'dúpẹ́', 'ará', 'ẹni'].map((t) => W(t, 'file:a ò kí ń dúpẹ́ ará ẹni!', '', t === 'dúpẹ́' ? { hold: { stem: 'thanks', of: 'ọpẹ́', tail: 3 }, say: say.cut('5acd6221', 1, 1) } : {}))] }],
-    p: ['There is no single “you’re welcome”. People say different things back, and families differ, so listen to yours. One answer is {kò tọ́pẹ́}, it isn’t enough to thank me for. Another is {a ò kí ń dúpẹ́ ará ẹni}, we don’t thank our own people. Looking after family and friends is like looking after yourself.'],
-    q: 'Both are as Wiktionary has them.' },
-  { id: 'names', h: 'Names that say thank you', pic: 'names', line: ['Touch somebody to read their name.'],
-    pick: { modupe: { w: 0 }, oluwaseun: { w: 1 }, tope: { w: 2 } },
+    after: ['[[ràn lọ́wọ́|kit:ran_lowo_help]] means “to help”. It is written as two words, and the person who needs the help goes between them. {mí} means “me”, so “help me” is {ràn mí lọ́wọ́}. Touch the woman and watch {mí} go in.', 'With “please” in front, you can say it to the neighbours: [[Jọ̀wọ́, ràn mí lọ́wọ́.|ex:c7257e12]]'] },
+  { id: 'for', h: 'Thank you for your help', pic: 'many', line: ['Thank you for your help.'], whole: say.ex('554f914f'), before: ['The neighbours come out and carry everything up. You want to thank them, and you want them to know what for. After {ẹ ṣé} you say [[fún|kit:fun_give]], which means “for”, and then the thing they did.'],
+    rows: [{ flat: 1, words: [...ese(), W('fún', 'ex:554f914f', 'for')] }, { flat: 1, one: 1, words: [W('ìrànlọ́wọ́', 'ex:554f914f', 'help', { hold: { stem: 'hand', of: 'ọwọ́' } }), W('yín', 'ex:554f914f', 'your', { stem: 'you2' })] }],
+    after: ['{ìrànlọ́wọ́} is the “help” they gave you. It is {ràn lọ́wọ́} with {ì} in front, and the {ì} turns “to help” into a thing that you can thank people for. {yín} means “your” when you are talking to several people, or to an elder.'] },
+  { id: 'long', h: 'What {o ṣeun} says', before: ['Somebody at the party says {o ṣeun} instead of {o ṣé}, and you wonder if it is something else. It is a longer way to say the same thank you, and it shows you what the words mean.'],
+    rows: [{ words: [W('o', 'kit:o_you', 'thank you', { stem: 'you', say: THE_O, span: 2, when: 'you' }), W('ṣeun', 'kit:seun_do_well', '', { say: say.kit('seun_do_well'), of: [se(), thing()] })] }],
+    after: ['[[ṣeun|kit:seun_do_well]] is really two words run together. [[ṣe|kit:se_to_do]] means “to do”, and [[ohun|cut:2955f874:6-6]] means “a thing”. So {o ṣeun} says “you did a thing”, and everyone understands that the thing was good.', 'When the two words are said as one, the {o} and the h of {ohun} disappear. Touch the word to take it apart, then touch the red arrows to put it together again and see them go.', 'To an elder, or to several people, you say {ẹ ṣeun}. The short {o ṣé} has the same {o} and the same {ṣe} in it. Books don’t agree on where its high note comes from.'],
+    q: '{o ṣeun} and {ẹ ṣeun} are from Wiktionary. We have recordings of the pieces, but not yet of the whole.' },
+
+  { part: 2, h: 'You say that you are giving thanks', p: ['The first kind was about the other person. This one is about you: you say that you are giving thanks, and very often it is God you are thanking. You will need it sooner than you think, because it is also the answer to “how are you?”'] },
+  { film: 1, id: 'film', h: 'Your uncle asks how you are', before: ['Your uncle has just arrived, and he asks how you are. In English you would say “fine, thank you”. Watch what happens when you try that in Yorùbá.'],
+    after: ['{ẹ ṣé} thanks a person for something they have done. Your uncle has only asked you a question, so it doesn’t fit. What he is waiting for is [[a dúpẹ́|cut:5acd6221:0-1]], “we give thanks”. You are thanking God that you are well, and you say “we” even when you only mean yourself.'], q: 'E. C. Rowlands describes the custom in Teach Yourself Yoruba (1969). The {ṣé} in the uncle’s question is a different word, which only tells you that a question is coming.' },
+  { id: 'dupe', h: 'What is inside {dúpẹ́}', before: ['{a} means “we”, and {dúpẹ́} means “to give thanks”. The word for “thanks” is inside it, and you will need that word again, in the answer to a thank you and in people’s names. Take {dúpẹ́} apart to find it.'],
+    rows: [{ say: ADUPE, words: [W('A', 'ex:5acd6221', 'we', { stem: 'we' }), dupe()] }],
+    after: ['{dá} means “to make” and {ọpẹ́} means “thanks”, so to give thanks is to make thanks. When the two words joined, the {á} of {dá} and the {ọ} of {ọpẹ́} became one vowel, {ú}. {dá} is said on a high note, and the {ú} has kept that note.'], q: '{dúpẹ́} and {ọpẹ́} are not in our dictionary yet. Their meanings are from Wiktionary.' },
+  { id: 'new-year', h: 'Thanking God for the new year', pic: 'year', line: ['We thank God for the new year.'], whole: say.ex('45414134'), before: ['At midnight there were fireworks, and somebody gave thanks for everyone. The sentence says who is giving thanks, then who they are thanking, then what for.'],
+    rows: [{ flat: 1, words: [W('A', 'ex:45414134', 'we', { stem: 'we' }), W('dúpẹ́', 'ex:45414134', 'give thanks', { hold: { stem: 'thanks', of: 'ọpẹ́' } })] }, { flat: 1, small: 1, words: [W('lọ́wọ́', 'ex:45414134', 'to', { hold: { stem: 'hand', of: 'ọwọ́' } }), W('Ọlọ́run', 'ex:45414134', 'God')] }, { flat: 1, small: 1, words: [W('fún', 'ex:45414134', 'for'), W('ọdún', 'ex:45414134', 'year'), W('tuntun', 'ex:45414134', 'new')] }] },
+  { id: 'hand', h: 'Why {lọ́wọ́} means “to” here', before: ['The one you are thanking comes after {lọ́wọ́}. If you give thanks to Grandma and not to God, she goes where {Ọlọ́run} is. It helps to know why the word is {lọ́wọ́}, because you have met part of it already, in {ràn lọ́wọ́}, “to help”.'],
+    rows: [{ words: [lowo('at the hand of')] }],
+    after: ['[[lọ́wọ́|cut:5acd6221:2-2]] is made of [[ní|kit:ni_at]], “at”, and [[ọwọ́|kit:owo_hand]], “hand”. So you give your thanks at somebody’s hand, and when you help somebody there is a hand in that word too.', 'Take the word apart. Then touch the red arrows to close it, and watch the marks on top. The {í} of {ní} disappears, but its high note does not. The note moves to the next vowel, so the {ọ} climbs from the middle line to the high one. This happens a lot in Yorùbá: a vowel can go and leave its note behind.'] },
+
+  { part: 3, h: 'You greet them for their work or their trouble', p: ['With the first kind you said “you did this for me”, and with the second “I give thanks”. This time you say neither. You greet the person, and you name what they are doing or what it cost them. The greeting word is [[kú|kit:ku_greetings]], and what you are greeting them for comes after it.'] },
+  { id: 'what-they-did', h: 'What did they do?', pic: 'did', line: ['Greetings for the work.'], before: ['You walk past a man who is painting a sign. He hasn’t done anything for you, so {ẹ ṣé} would be strange, but you would like to say something kind about his work. So you greet him for it. Then touch Grandma, who paid for all the food, and your uncle, who has come to her party.'],
+    pick: { painter: { line: ['Greetings for the work.'], w: 0 }, gran: { line: ['Greetings for all you spent.'], w: 1 }, uncle: { line: ['Greetings for joining in.'], w: 2 } },
+    rows: [{ flat: 1, words: [you(), W('kú', 'kit:ku_greetings', 'greetings', { say: say.kit('ku_greetings') }), { alts: [W('iṣẹ́', 'file:ẹ kú iṣẹ́', 'work', { say: say.cut('22a3e344', 2, 2) }), W('ìnáwó', 'file:ẹ kú ìnáwó', 'spending'), W('àbáṣe', 'file:ẹ kú àbáṣe', 'joining in')] }] }],
+    after: ['{ẹ kú iṣẹ́} is for somebody who is working, or who has just finished. {iṣẹ́} means “work”.', '{ẹ kú ìnáwó} is for the person who paid. You say it to Grandma today, and you can also say it when somebody gives you a present.', '{ẹ kú àbáṣe} is what a host says to a guest: “thank you for coming and taking part”. Today it is Grandma who says it, to your uncle.'], q: 'All three are in Rowlands’s book.' },
+  { id: 'next-morning', h: 'The next morning', line: ['For what you spent yesterday'], before: ['You see Grandma again in the morning. You thanked her last night, and in English that would be the end of it. In Yorùbá you can thank her again for what she did yesterday, by adding {àná}, “yesterday”.'],
+    rows: [{ small: 1, words: [you(), W('kú', 'file:kú ìnáwó àná', 'greetings', { say: say.kit('ku_greetings') })] }, { words: [W('ìnáwó', 'file:kú ìnáwó àná', 'spending', { of: [W('ì', 'dict:i-_abstract_or_instrument', ''), spend(), W('owó', 'kit:owo_money', 'money', { say: say.kit('owo_money') })] }), W('àná', 'kit:ana_yesterday', 'yesterday', { say: say.kit('ana_yesterday'), of: [W('à', 'dict:a-_nominalizing_prefix', ''), spend()] })] }],
+    after: ['{ìnáwó} is made from [[ná|kit:na_spend]], “to spend”, and [[owó|kit:owo_money]], “money”. Now take {àná} apart, and there is the same {ná}. Wiktionary explains it like this: yesterday is time that has already been spent.', 'There is a proverb about thanking people again: {' + PROVERB + '} If a child gives thanks for yesterday’s kindness, he will be given today’s as well.'], q: '{kú ìnáwó àná} is from the University of Wisconsin’s Yorùbá course, and the proverb from Oyekan Owomoyela’s collection, The Good Person.' },
+
+  { part: 4, h: 'You wish them something good', p: ['The first three kinds all look back at what somebody did. This one looks forward: you wish that something good will happen to them.'] },
+  { id: 'blessing', h: 'A wish in return', pic: 'bless', rows: [], before: ['Sometimes a person has been so good that you want to do more than thank them. In the Bible, Ruth has taken care of her mother-in-law, who belongs to Boaz’s family. Boaz thanks Ruth with a wish:'], verse: [RUTH, 'May the Lord repay you for what you did.'],
+    after: ['{kí} means “may” and {Olúwa} is “the Lord”. {san ẹ̀san} is “to pay back”. Then come two words you know from {ṣeun}: {ohun tí ìwọ ṣe} is “the thing that you did”.', 'This one is long because it is from a book. People also have short wishes that they say every day, and we are still checking those. Ask your own family for theirs.'], q: 'From the book of Ruth, chapter 2, in Biblica’s Yorùbá Bible.' },
+  { part: 0, h: 'What they say back', p: ['Those are the four kinds. Now you thank Grandma for the food, and she answers you. English has “you’re welcome” for this. Yorùbá has no single answer that everybody uses, and families differ, so listen for what yours say. This is one of them.'] },
+  { id: 'reply', h: '', pic: 'reply', line: ['Don’t mention it.'],
+    rows: [{ words: [W('kò', 'file:Kò tọ́pẹ́', 'not', { say: say.cut('aab1b437', 6, 6) }), W('tọ́pẹ́', 'file:Kò tọ́pẹ́', 'worth thanks', { of: [enough(), ope()] })] }],
+    after: ['{kò} means “not”, [[tó|kit:to_enough]] means “to be enough”, and {ọpẹ́} is the “thanks” that was inside {dúpẹ́}. She is telling you that what she did is not enough to be thanked for.', 'Family and close friends may say {a ò kí ń dúpẹ́ ará ẹni}, “we don’t thank our own people”. They mean that you are one of them.'], q: 'Both answers are from Wiktionary.' },
+
+  { part: 0, h: 'Thank you as a name', p: ['Thanks can also be somebody’s name. Here are three of your cousins, and you already know most of the words in their names. Touch each cousin to read the name.'] },
+  { id: 'names', h: '', pic: 'names', line: ['Enough to give thanks for'], pick: { tope: { w: 0, line: ['Enough to give thanks for'] }, modupe: { w: 1, line: ['I am thankful'] }, oluwaseun: { w: 2, line: ['The Lord did something good'] } },
     rows: [{ words: [{ alts: [
-      W('Modúpẹ́', 'file:| Modúpẹ́ |', 'I am thankful', { of: [W('mo', 'kit:mo_i', 'I', { say: say.kit('mo_i') }), W('dá', 'dict:da_create', 'make'), ope()] }),
-      W('Olúwaṣeun', 'file:Olúwaṣeun', 'the Lord did something good', { of: [W('olúwa', 'file:olúwa-ṣe-oun', 'the Lord', { stem: 'lord' }), se(), thing()] }),
-      W('Tọ́pẹ́', 'file:| Tọ́pẹ́ |', 'enough to give thanks for', { of: [enough(), ope()] })] }] }],
-    p: ['You may know a Modupe, a Seun or a Tope. {Modúpẹ́} is a whole sentence, I give thanks. {Olúwaṣeun} is the long thank you with the Lord as the one who did the good thing, and Seun is short for it. And you have just met {kò tọ́pẹ́}, not enough to give thanks for. Take away {kò}, not, and you have {Tọ́pẹ́}, enough to give thanks for.'],
-    q: 'The names and their meanings are from YorubaName.com.' },
-  { id: 'blessing', h: 'Thanks as a blessing', pic: 'bless', line: ['What Boaz tells Ruth in the Bible.'],
-    rows: [{ small: 1, words: [['Kí', 'may'], ['Olúwa', 'the Lord', { stem: 'lord' }], ['kí', ''], ['ó', ''], ['san', 'pay back', { span: 2 }], ['ẹ̀san', ''], ['ohun', 'the thing', { stem: 'thing', say: say.cut('2955f874', 6, 6) }], ['tí', 'that'], ['ìwọ', 'you', { stem: 'you' }], ['ṣe', 'did', { stem: 'do', say: say.kit('se_to_do') }], ['fún', 'for'], ['ọ', 'you', { stem: 'you' }]].map(([yo, en, o = {}]) => W(yo, 'file:Kí Olúwa kí ó san ẹ̀san ohun tí ìwọ ṣe fún ọ', en, o)) }],
-    p: ['Thanks can also be a wish for the other person. Ruth has been good to Boaz’s family, and he tells her {Kí Olúwa kí ó san ẹ̀san ohun tí ìwọ ṣe fún ọ}, may the Lord repay you for what you did. {ohun} and {ṣe} are both in it, the thing and the doing, as they are in {o ṣeun}.'],
-    q: 'From the book of Ruth, chapter 2, in Biblica’s Yorùbá Bible.' },
-  { id: 'yesterday', h: 'Say it again tomorrow', pic: 'again', line: ['She said thank you yesterday.'],
-    rows: [{ small: 1, en: 'if a child gives thanks', words: ['Bí', 'ọmọdé', 'bá'].map((t) => W(t, 'file:Bí ọmọdé bá dúpẹ́ ore àná, a rí tòní gbà.', '')).concat(W('dúpẹ́', 'file:Bí ọmọdé bá dúpẹ́ ore àná, a rí tòní gbà.', '', { say: say.cut('5acd6221', 1, 1), hold: { stem: 'thanks', of: 'ọpẹ́', tail: 3 } })) },
-      { small: 1, words: [W('ore', 'file:Bí ọmọdé bá dúpẹ́ ore àná, a rí tòní gbà.', 'kindness'), W('àná', 'kit:ana_yesterday', 'yesterday’s', { say: say.kit('ana_yesterday'), of: [W('à', 'dict:a-_nominalizing_prefix', ''), spend()] })] },
-      { small: 1, en: 'today’s will come too', words: ['a', 'rí', 'tòní', 'gbà'].map((t) => W(t, 'file:Bí ọmọdé bá dúpẹ́ ore àná, a rí tòní gbà.', '')) }],
-    p: ['A proverb: a child who gives thanks for yesterday’s kindness will be given today’s as well. So when you next see somebody who was good to you, thank them again.', 'Pull open [[àná|kit:ana_yesterday]], yesterday, and there is [[ná|kit:na_spend]], to spend, the same {ná} as in {ìnáwó}. Yesterday is the day that has been spent.'],
-    q: 'The proverb is from Oyekan Owomoyela’s collection, The Good Person.' }
+      W('Tọ́pẹ́', 'file:| Tọ́pẹ́ |', '', { of: [enough(), ope()] }),
+      W('Modúpẹ́', 'file:| Modúpẹ́ |', '', { of: [W('mo', 'kit:mo_i', 'I', { say: say.kit('mo_i') }), W('dá', 'dict:da_create', 'make'), ope()] }),
+      W('Olúwaṣeun', 'file:Olúwaṣeun', '', { of: [W('olúwa', 'file:olúwa-ṣe-oun', 'the Lord', { stem: 'lord' }), se(), thing()] })] }] }],
+    after: ['{Tọ́pẹ́} is {kò tọ́pẹ́} without the {kò}. The answer said “not enough to be thanked for”, and the name says “enough to give thanks for”.', '{Modúpẹ́} is {mo}, “I”, and {dúpẹ́}, “give thanks”. {Olúwaṣeun} is {ṣeun} again, but this time it is the Lord, {olúwa}, who did the good thing. People often shorten it to Seun.'], q: 'The names and their meanings are from YorubaName.com.' },
+  { game: 1, id: 'game', h: 'Now you try', before: ['Seven people are waiting along the road. Some have done something for you, one is working, and some only ask how you are. Touch the words you would say, and the car drives through that gate.'] }
 ];
-for (const [yo, from] of [['o ṣeun', 'file:o ṣeun'], ['ẹ kú iṣẹ́', 'file:ẹ kú iṣẹ́'], ['ẹ kú ìnáwó', 'file:ẹ kú ìnáwó'], ['ẹ kú àbáṣe', 'file:ẹ kú àbáṣe'], ['kò tọ́pẹ́', 'file:Kò tọ́pẹ́']]) form(yo, from);
+const MAP = { id: 'map', pic: 'map', rows: [] }, PLATES = [MAP, ...PAGE.filter((x) => x.rows)];
+for (const [yo, from] of [['o ṣeun', 'file:o ṣeun'], ['ẹ ṣeun', 'file:ẹ ṣeun'], ['ẹ kú iṣẹ́', 'file:ẹ kú iṣẹ́'], ['ẹ kú ìnáwó', 'file:ẹ kú ìnáwó'], ['ẹ kú àbáṣe', 'file:ẹ kú àbáṣe'], ['kò tọ́pẹ́', 'file:Kò tọ́pẹ́'], [RUTH, 'file:' + RUTH], [PROVERB, 'file:' + PROVERB], ['a ò kí ń dúpẹ́ ará ẹni', 'file:' + OWN], ['Jọ̀wọ́, ràn mí lọ́wọ́.', 'ex:c7257e12'], ['Ǹlẹ́, ṣé àlàáfíà ni?', 'ex:5c310a40'], ['kú ìnáwó àná', 'file:(Ẹ) kú ìnáwó àná']]) form(yo, from);
+say.kit('fun_give'); say.kit('na_spend'); say.ex('5c310a40'); // two words said only in the text, and the uncle's question, in the film
+const KINDS = [['You say what they did.', 'This is {o ṣé} and {ẹ ṣé}, for a present or for help.'], ['You say that you are giving thanks.', 'You need this one when somebody asks how you are.'], ['You greet them for their work or their trouble.', 'It is for somebody who is working, somebody who paid, or somebody who came.'], ['You wish them something good.', 'It is for somebody who has been very kind.']];
 
 // ---- the first wall's own words, with the respectful thank-you cut out of a recorded sentence
-const W1 = first.words, out = JSON.stringify({ note: 'Made by build.mjs. Do not edit.', words: W1, pieces: first.pieces, ese: ESE, say: SAY, plates: PLATES.map(({ p, q, src, ...x }) => x) }, null, 1) + '\n';
+const W1 = first.words, out = JSON.stringify({ note: 'Made by build.mjs. Do not edit.', words: W1, work: form('ẹ kú iṣẹ́', 'file:ẹ kú iṣẹ́'), pieces: first.pieces, ese: ESE, say: SAY, plates: PLATES.map(({ h, before, after, verse, q, ...x }) => x) }, null, 1) + '\n';
 
 // ---- the page's text
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'), yo = (t) => `<span lang="yo">${t}</span>`, known = new Set(used.flatMap(([y]) => low(y).split(' ')).concat(['ẹ', 'o', 'ọ', 'á', 'ú', 'í', 'ṣé', 'kò']));
@@ -115,19 +118,32 @@ const prose = (t) => esc(nfc(t)).replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, a, k) => l
 const old = (k) => (W1[k].audio ? `<a lang="yo" data-k="${k}" href="../../content/${W1[k].audio}">${W1[k].display}</a>` : `<span lang="yo" data-k="${k}">${W1[k].display}</span>`), plain = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const answer = `<p>To one person your age or younger, say ${old('one')}. To an elder, or to more than one person, say ${old('elder')}.</p>
 <p>${yo('o')} and ${yo('ẹ')} both mean you. ${yo('o')} is for one person. ${yo('ẹ')} is for several people, and for one person you respect. The rest stays the same. Your voice starts in the middle and goes up.</p>`;
-const plates = PLATES.map((d) => `<section class="plate" id="${d.id}">
-<h2>${esc(d.h)}</h2>
+const paras = (l) => (l ?? []).map((t) => `<p>${prose(t)}</p>`).join('\n'), quiet = (q) => (q ? `\n<p class="quiet">${prose(q)}</p>` : ''), words = (t) => prose(t);
+const block = (d) => 'part' in d ? `</section>
+<section class="part" id="${d.part ? 'kind-' + d.part : d.h.startsWith('What') ? 'back' : 'as-a-name'}" data-kind="${d.part}">
+<div class="answer opening"><h2>${d.part ? `<b class="num" data-num="${d.part}">${d.part}</b> ` : ''}${words(d.h)}</h2>
+${paras(d.p)}</div>` : `<div class="${d.film ? 'film' : d.game ? 'game' : 'plate'}" id="${d.id}">
+<div class="answer">${d.h ? `<h3>${words(d.h)}</h3>\n` : ''}${paras(d.before)}</div>
+${d.verse ? `<p class="verse"><span lang="yo">${nfc(d.verse[0])}</span> ${d.verse[1]}</p>\n` : ''}<div class="${d.film ? 'screen' : d.game ? 'road' : 'staff'}"></div>
+<div class="answer">${paras(d.after)}${quiet(d.q)}</div>
+</div>`;
+const plates = `<section class="part" id="map" data-kind="0">
+<div class="answer opening"><h2>Four kinds of thank you</h2>
+<p>In English one “thank you” does for almost everything. Yorùbá has several, for different moments. One of them thanks a person for a present. Another is the answer to “how are you?”. There are four kinds, and the difference is what you talk about: them, yourself, the thing they did, or something good that you wish for them.</p></div>
 <div class="staff"></div>
-<div class="answer">
-${d.p.map((t) => `<p>${prose(t)}</p>`).join('\n')}${d.q ? `\n<p class="quiet">${prose(d.q)}</p>` : ''}
-</div>
-</section>`).join('\n');
+<div class="answer"><ol>
+${KINDS.map(([a, b], i) => `<li><a href="#kind-${i + 1}">${a}</a> ${prose(b)}</li>`).join('\n')}
+</ol>
+<p>Most of this page happens on one New Year’s Day at Grandma’s house. You will meet the four kinds there, each at the moment you need it.</p></div>
+${PAGE.map(block).join('\n')}
+</section>
+<nav class="where" aria-label="The four kinds of thank you">${['What they did', 'I give thanks', 'Their work', 'A wish'].map((t, i) => `<a href="#kind-${i + 1}"><b>${i + 1}</b> <span>${t}</span></a>`).join('')}</nav>`;
 const last = `<h2>Please in Yorùbá</h2>
 <p>${old('please')} means please. It begins with the same ${yo('ẹ')}, so it suits an elder or a group.</p>
 <h2>Sorry in Yorùbá</h2>
 <p>${old('sorry')} is sorry. Say it when you did something wrong, and also to somebody who is having a hard time.</p>
 <p>People type them ${plain(W1.one.display)}, ${plain(W1.elder.display)}, ${plain(W1.please.display)} and ${plain(W1.sorry.display)}.</p>`;
-const says = `To a friend, ${W1.one.display}. To your grandmother, or to more than one person, ${W1.elder.display}. Touch the people, pull the words open, and see what a Yorùbá thank you is made of.`;
+const says = `To a friend, ${W1.one.display}. To your grandmother, or to more than one person, ${W1.elder.display}. And three more kinds of thank you that Yorùbá has, each at the moment you would need it.`;
 const head = `<title>Thank you in Yorùbá: ${W1.one.display}, ${W1.elder.display} (${plain(W1.one.display)}, ${plain(W1.elder.display)})</title>
 <meta name="description" content="${says}">`;
 const page = fs.readFileSync(at('index.html'), 'utf8'); let html = page;
