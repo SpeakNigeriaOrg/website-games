@@ -1,0 +1,1050 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "words": {
+  "one": {
+   "id": "o_se_thank_you",
+   "display": "o ṣé",
+   "gloss": "thank you (non-honorific, to a singular person)",
+   "audio": "audio/2cf48c99-fca3-4c86-8bfb-5a0afa4dc425.mp3"
+  },
+  "elder": {
+   "id": "e_se_thank_you",
+   "display": "ẹ ṣé",
+   "audio": null
+  },
+  "o": {
+   "id": "o_you",
+   "display": "o",
+   "gloss": "you (second-person singular non-honorific personal pronoun)",
+   "audio": null
+  },
+  "e": {
+   "id": "e_you",
+   "display": "ẹ",
+   "gloss": "you (second-person plural or honorific personal pronoun)",
+   "audio": "audio/a11ed9b6-f34c-4bfd-9d43-0e4091b9ba3f.mp3"
+  },
+  "please": {
+   "id": "e_joo_please",
+   "display": "ẹ jọ̀ọ́",
+   "gloss": "Please",
+   "audio": "audio/edf544b9-6434-4c95-979b-74fb2bc7a9c1.mp3"
+  },
+  "help": {
+   "id": "8b04425c-450a-470b-9bf1-702cd36eec7e",
+   "display": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "gloss": "Please, help me.",
+   "audio": "audio/ex-8b04425c-450a-470b-9bf1-702cd36eec7e.mp3"
+  },
+  "sorry": {
+   "id": "pele_sorry",
+   "display": "pẹ̀lẹ́",
+   "gloss": "sorry (used to apologize or express condolence)",
+   "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
+  }
+ },
+ "pieces": {
+  "o0": {
+   "text": "ò",
+   "audio": "audio/ebdc1c7f-6a52-4d67-9092-8a82a004aade.mp3"
+  },
+  "o1": {
+   "text": "o",
+   "audio": "audio/b10f3828-b47e-422e-8052-61d8872a3343.mp3"
+  },
+  "o2": {
+   "text": "ó",
+   "audio": "audio/df7ddf31-de69-4d0a-972b-668643bd3494.mp3"
+  },
+  "e0": {
+   "text": "ẹ̀",
+   "audio": "audio/59fc8b02-5963-42bd-8834-03a323485545.mp3"
+  },
+  "e1": {
+   "text": "ẹ",
+   "audio": "audio/70bc9019-1749-4102-840b-ba4d6b1af857.mp3"
+  },
+  "e2": {
+   "text": "ẹ́",
+   "audio": "audio/3e35f1a0-43f4-4574-b04d-9a15a95461bc.mp3"
+  },
+  "se1": {
+   "text": "ṣe",
+   "audio": "audio/51c26613-d700-4398-8bca-99f65a1630ab.mp3"
+  },
+  "se2": {
+   "text": "ṣé",
+   "audio": "audio/644331ae-4f84-46e1-a2a4-8727f5e9152b.mp3"
+  }
+ },
+ "ese": "cut:ab91a955:1-2",
+ "say": {
+  "cut:ab91a955:1-2": {
+   "yo": "ẹ ṣé",
+   "audio": "audio/ex-ab91a955-c12a-4d20-a023-8862f45018a7.mp3",
+   "clip": [
+    1.48,
+    2.09
+   ]
+  },
+  "cut:5acd6221:0-1": {
+   "yo": "A dúpẹ́",
+   "audio": "audio/ex-5acd6221-66ae-4cd4-9d04-3e514da95823.mp3",
+   "clip": [
+    0.06,
+    0.7
+   ]
+  },
+  "piece:o1": {
+   "yo": "o",
+   "audio": "audio/b10f3828-b47e-422e-8052-61d8872a3343.mp3"
+  },
+  "kit:seun_do_well": {
+   "yo": "ṣeun",
+   "audio": "audio/c6f56353-0352-42b5-a13c-5e6e0402ff1b.mp3"
+  },
+  "kit:se_to_do": {
+   "yo": "ṣe",
+   "audio": "audio/16edee46-ac41-4410-b92a-669e2d57bf57.mp3"
+  },
+  "cut:2955f874:6-6": {
+   "yo": "ohun",
+   "audio": "audio/ex-2955f874-8779-4d32-b362-d56687a861f2.mp3",
+   "clip": [
+    2.34,
+    2.68
+   ]
+  },
+  "ex:84057377": {
+   "yo": "O ṣe iṣẹ́ tó dára.",
+   "en": "You did a good job.",
+   "audio": "audio/ex-84057377-a826-4d3a-9e1d-d356ae40a449.mp3",
+   "at": [
+    0.41,
+    0.73,
+    1.01,
+    1.34,
+    1.52
+   ],
+   "end": 1.95
+  },
+  "cut:5c1bae08:3-3": {
+   "yo": "pọ̀",
+   "audio": "audio/ex-5c1bae08-ea66-418c-8ade-3f627e588521.mp3",
+   "clip": [
+    1.68,
+    1.88
+   ]
+  },
+  "ex:554f914f": {
+   "yo": "Ẹ ṣé fún ìrànlọ́wọ́ yín.",
+   "en": "Thank you for your help.",
+   "audio": "audio/ex-554f914f-9cfe-4619-947f-b152ec218868.mp3",
+   "at": [
+    0.01,
+    0.44,
+    0.81,
+    1.44,
+    2.37
+   ],
+   "end": 3.03
+  },
+  "kit:fun_give": {
+   "yo": "fún",
+   "audio": "audio/9e296bf1-e50c-450e-9f07-3ba19e9fd485.mp3"
+  },
+  "kit:ran_lowo_help": {
+   "yo": "ràn lọ́wọ́",
+   "audio": "audio/9223ab5b-e8ae-46f8-ad78-7a541e5c7235.mp3"
+  },
+  "ex:c7257e12": {
+   "yo": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "en": "Please, help me.",
+   "audio": "audio/ex-c7257e12-a95a-4c52-a6fa-3769e68f3022.mp3",
+   "at": [
+    0.01,
+    0.84,
+    1.11,
+    1.31
+   ],
+   "end": 1.79
+  },
+  "ex:45414134": {
+   "yo": "A dúpẹ́ lọ́wọ́ Ọlọ́run fún ọdún tuntun.",
+   "en": "We thank God for the new year.",
+   "audio": "audio/ex-45414134-d88a-42aa-82e2-8e083a563ace.mp3",
+   "at": [
+    0.01,
+    0.25,
+    0.63,
+    1.29,
+    1.94,
+    2.36,
+    2.85
+   ],
+   "end": 3.64
+  },
+  "kit:a_we": {
+   "yo": "a",
+   "audio": "audio/960659c3-8d48-43f7-b9fb-60d5a1250c8a.mp3"
+  },
+  "cut:5acd6221:1-1": {
+   "yo": "dúpẹ́",
+   "audio": "audio/ex-5acd6221-66ae-4cd4-9d04-3e514da95823.mp3",
+   "clip": [
+    0.31,
+    0.7
+   ]
+  },
+  "cut:5acd6221:2-2": {
+   "yo": "lọ́wọ́",
+   "audio": "audio/ex-5acd6221-66ae-4cd4-9d04-3e514da95823.mp3",
+   "clip": [
+    0.7,
+    1.13
+   ]
+  },
+  "kit:ni_at": {
+   "yo": "ní",
+   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  },
+  "kit:owo_hand": {
+   "yo": "ọwọ́",
+   "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
+  },
+  "kit:odun_year": {
+   "yo": "ọdún",
+   "audio": "audio/ccedb473-8e37-40c5-85e1-58d95df4665f.mp3"
+  },
+  "ex:5c310a40": {
+   "yo": "Ǹlẹ́, ṣé àlàáfíà ni?",
+   "en": "Hi, is everything alright?",
+   "audio": "audio/ex-5c310a40-4fc6-46a1-9fd8-db5591c3b568.mp3",
+   "at": [
+    0.01,
+    0.97,
+    1.91,
+    2.93
+   ],
+   "end": 3.62
+  },
+  "kit:e_you": {
+   "yo": "ẹ",
+   "audio": "audio/a11ed9b6-f34c-4bfd-9d43-0e4091b9ba3f.mp3"
+  },
+  "kit:ku_greetings": {
+   "yo": "kú",
+   "audio": "audio/00fbadc6-0829-48a6-9826-60c642f799e8.mp3"
+  },
+  "cut:22a3e344:2-2": {
+   "yo": "iṣẹ́",
+   "audio": "audio/ex-22a3e344-b3ec-45a3-b6f7-711933e292dd.mp3",
+   "clip": [
+    0.89,
+    1.17
+   ]
+  },
+  "kit:na_spend": {
+   "yo": "ná",
+   "audio": "audio/213d2b85-d094-41ad-90ab-7902f97b6698.mp3"
+  },
+  "kit:owo_money": {
+   "yo": "owó",
+   "audio": "audio/14828a88-5c8e-4cc7-8f94-f29d2f07d628.mp3"
+  },
+  "cut:aab1b437:6-6": {
+   "yo": "kò",
+   "audio": "audio/ex-aab1b437-0f64-4b95-af4d-57a70e681555.mp3",
+   "clip": [
+    3.04,
+    3.23
+   ]
+  },
+  "kit:to_enough": {
+   "yo": "tó",
+   "audio": "audio/b8f32fbd-1457-47d2-9d7e-48c6b9a7c6d0.mp3"
+  },
+  "kit:mo_i": {
+   "yo": "mo",
+   "audio": "audio/12dd4a84-d281-488e-9a4f-d48b4f7e75d6.mp3"
+  },
+  "kit:ana_yesterday": {
+   "yo": "àná",
+   "audio": "audio/b8ead529-628b-4ef7-9a1b-ff7dab9b6288.mp3"
+  }
+ },
+ "plates": [
+  {
+   "id": "long",
+   "h": "The long thank you",
+   "pic": "maker",
+   "line": [
+    "She made you a stool."
+   ],
+   "rows": [
+    {
+     "words": [
+      {
+       "yo": "o",
+       "en": "thank you",
+       "stem": "you",
+       "say": "piece:o1",
+       "span": 2,
+       "when": "you"
+      },
+      {
+       "yo": "ṣeun",
+       "en": "",
+       "say": "kit:seun_do_well",
+       "of": [
+        {
+         "yo": "ṣe",
+         "en": "do",
+         "stem": "do",
+         "say": "kit:se_to_do"
+        },
+        {
+         "yo": "ohun",
+         "en": "thing",
+         "stem": "thing",
+         "say": "cut:2955f874:6-6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "small": 1,
+     "say": "ex:84057377",
+     "words": [
+      {
+       "yo": "O",
+       "en": "you",
+       "stem": "you"
+      },
+      {
+       "yo": "ṣe",
+       "en": "did",
+       "stem": "do"
+      },
+      {
+       "yo": "iṣẹ́",
+       "en": "work"
+      },
+      {
+       "yo": "tó",
+       "en": "that is"
+      },
+      {
+       "yo": "dára",
+       "en": "good"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "very-much",
+   "h": "Thank you very much",
+   "pic": "oranges",
+   "line": [
+    "A whole basin of oranges."
+   ],
+   "rows": [
+    {
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "thank you",
+       "stem": "you",
+       "say": "cut:ab91a955:1-2",
+       "span": 2
+      },
+      {
+       "yo": "ṣé",
+       "en": "",
+       "stem": "do",
+       "say": "cut:ab91a955:1-2"
+      },
+      {
+       "yo": "púpọ̀",
+       "en": "very much",
+       "of": [
+        {
+         "yo": "pú",
+         "en": ""
+        },
+        {
+         "yo": "pọ̀",
+         "en": "be plenty",
+         "say": "cut:5c1bae08:3-3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "for",
+   "h": "Thank you for your help",
+   "pic": "many",
+   "line": [
+    "Four floors, and nobody dropped it."
+   ],
+   "whole": "ex:554f914f",
+   "rows": [
+    {
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "thank you",
+       "stem": "you",
+       "say": "cut:ab91a955:1-2",
+       "span": 2
+      },
+      {
+       "yo": "ṣé",
+       "en": "",
+       "stem": "do",
+       "say": "cut:ab91a955:1-2"
+      },
+      {
+       "yo": "fún",
+       "en": "for",
+       "say": "kit:fun_give"
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "yo": "ìrànlọ́wọ́",
+       "en": "help",
+       "of": [
+        {
+         "yo": "ì",
+         "en": ""
+        },
+        {
+         "yo": "ràn",
+         "en": "to help",
+         "span": 2,
+         "say": "kit:ran_lowo_help"
+        },
+        {
+         "yo": "lọ́wọ́",
+         "en": "",
+         "say": "kit:ran_lowo_help",
+         "hold": {
+          "stem": "hand",
+          "of": "ọwọ́"
+         }
+        }
+       ]
+      },
+      {
+       "yo": "yín",
+       "en": "your",
+       "stem": "you2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "help",
+   "h": "Help me",
+   "pic": "me",
+   "line": [
+    "She can’t see over the boxes."
+   ],
+   "rows": [
+    {
+     "one": 1,
+     "say": "kit:ran_lowo_help",
+     "sayIn": "ex:c7257e12",
+     "words": [
+      {
+       "yo": "ràn",
+       "en": "help",
+       "stay": 1
+      },
+      {
+       "yo": "mí",
+       "en": "me",
+       "put": 1,
+       "stem": "you3"
+      },
+      {
+       "yo": "lọ́wọ́",
+       "en": "",
+       "hold": {
+        "stem": "hand",
+        "of": "ọwọ́"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "give-thanks",
+   "h": "We give thanks",
+   "pic": "year",
+   "line": [
+    "Happy New Year."
+   ],
+   "whole": "ex:45414134",
+   "rows": [
+    {
+     "words": [
+      {
+       "yo": "A",
+       "en": "we",
+       "stem": "we",
+       "say": "kit:a_we"
+      },
+      {
+       "yo": "dúpẹ́",
+       "en": "give thanks",
+       "say": "cut:5acd6221:1-1",
+       "of": [
+        {
+         "yo": "dá",
+         "en": "make"
+        },
+        {
+         "yo": "ọpẹ́",
+         "en": "thanks",
+         "stem": "thanks"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "small": 1,
+     "words": [
+      {
+       "yo": "lọ́wọ́",
+       "en": "at the hand of",
+       "say": "cut:5acd6221:2-2",
+       "of": [
+        {
+         "yo": "ní",
+         "en": "at",
+         "say": "kit:ni_at"
+        },
+        {
+         "yo": "ọwọ́",
+         "en": "hand",
+         "stem": "hand",
+         "say": "kit:owo_hand"
+        }
+       ]
+      },
+      {
+       "yo": "Ọlọ́run",
+       "en": "God"
+      }
+     ]
+    },
+    {
+     "small": 1,
+     "words": [
+      {
+       "yo": "fún",
+       "en": "for",
+       "say": "kit:fun_give"
+      },
+      {
+       "yo": "ọdún",
+       "en": "year",
+       "say": "kit:odun_year"
+      },
+      {
+       "yo": "tuntun",
+       "en": "new"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how-are-you",
+   "h": "How are you?",
+   "pic": "visit",
+   "line": [
+    "Your uncle asks. You say you’re fine."
+   ],
+   "rows": [
+    {
+     "small": 1,
+     "say": "ex:5c310a40",
+     "words": [
+      {
+       "yo": "Ǹlẹ́",
+       "en": "hello"
+      },
+      {
+       "yo": "ṣé",
+       "en": ""
+      },
+      {
+       "yo": "àlàáfíà",
+       "en": "peace"
+      },
+      {
+       "yo": "ni",
+       "en": "is it?"
+      }
+     ]
+    },
+    {
+     "say": "cut:5acd6221:0-1",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we",
+       "stem": "we"
+      },
+      {
+       "yo": "dúpẹ́",
+       "en": "give thanks",
+       "say": "cut:5acd6221:1-1",
+       "of": [
+        {
+         "yo": "dá",
+         "en": "make"
+        },
+        {
+         "yo": "ọpẹ́",
+         "en": "thanks",
+         "stem": "thanks"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-they-did",
+   "h": "Thank them for what they did",
+   "pic": "did",
+   "line": [
+    "Touch one of them."
+   ],
+   "pick": {
+    "painter": {
+     "line": [
+      "He is still painting."
+     ],
+     "w": 0
+    },
+    "gran": {
+     "line": [
+      "She bought all the food."
+     ],
+     "w": 1
+    },
+    "uncle": {
+     "line": [
+      "He came all this way."
+     ],
+     "w": 2
+    }
+   },
+   "rows": [
+    {
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you:",
+       "stem": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings for",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "alts": [
+        {
+         "yo": "iṣẹ́",
+         "en": "work",
+         "say": "cut:22a3e344:2-2"
+        },
+        {
+         "yo": "ìnáwó",
+         "en": "spending money",
+         "of": [
+          {
+           "yo": "ì",
+           "en": ""
+          },
+          {
+           "yo": "ná",
+           "en": "spend",
+           "stem": "spend",
+           "say": "kit:na_spend"
+          },
+          {
+           "yo": "owó",
+           "en": "money",
+           "say": "kit:owo_money"
+          }
+         ]
+        },
+        {
+         "yo": "àbáṣe",
+         "en": "joining in",
+         "of": [
+          {
+           "yo": "à",
+           "en": ""
+          },
+          {
+           "yo": "bá",
+           "en": "join"
+          },
+          {
+           "yo": "ṣe",
+           "en": "do",
+           "stem": "do",
+           "say": "kit:se_to_do"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reply",
+   "h": "What do they say back?",
+   "pic": "reply",
+   "line": [
+    "“It was only a bit of food.”"
+   ],
+   "rows": [
+    {
+     "words": [
+      {
+       "yo": "kò",
+       "en": "not",
+       "say": "cut:aab1b437:6-6"
+      },
+      {
+       "yo": "tọ́pẹ́",
+       "en": "worth thanks",
+       "of": [
+        {
+         "yo": "tó",
+         "en": "enough for",
+         "stem": "enough",
+         "say": "kit:to_enough"
+        },
+        {
+         "yo": "ọpẹ́",
+         "en": "thanks",
+         "stem": "thanks"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "small": 1,
+     "words": [
+      {
+       "yo": "a",
+       "en": "we don’t thank our own people",
+       "span": 6
+      },
+      {
+       "yo": "ò",
+       "en": ""
+      },
+      {
+       "yo": "kí",
+       "en": ""
+      },
+      {
+       "yo": "ń",
+       "en": ""
+      },
+      {
+       "yo": "dúpẹ́",
+       "en": "",
+       "hold": {
+        "stem": "thanks",
+        "of": "ọpẹ́",
+        "tail": 3
+       },
+       "say": "cut:5acd6221:1-1"
+      },
+      {
+       "yo": "ará",
+       "en": ""
+      },
+      {
+       "yo": "ẹni",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "names",
+   "h": "Names that say thank you",
+   "pic": "names",
+   "line": [
+    "Touch somebody to read their name."
+   ],
+   "pick": {
+    "modupe": {
+     "w": 0
+    },
+    "oluwaseun": {
+     "w": 1
+    },
+    "tope": {
+     "w": 2
+    }
+   },
+   "rows": [
+    {
+     "words": [
+      {
+       "alts": [
+        {
+         "yo": "Modúpẹ́",
+         "en": "I am thankful",
+         "of": [
+          {
+           "yo": "mo",
+           "en": "I",
+           "say": "kit:mo_i"
+          },
+          {
+           "yo": "dá",
+           "en": "make"
+          },
+          {
+           "yo": "ọpẹ́",
+           "en": "thanks",
+           "stem": "thanks"
+          }
+         ]
+        },
+        {
+         "yo": "Olúwaṣeun",
+         "en": "the Lord did something good",
+         "of": [
+          {
+           "yo": "olúwa",
+           "en": "the Lord",
+           "stem": "lord"
+          },
+          {
+           "yo": "ṣe",
+           "en": "do",
+           "stem": "do",
+           "say": "kit:se_to_do"
+          },
+          {
+           "yo": "ohun",
+           "en": "thing",
+           "stem": "thing",
+           "say": "cut:2955f874:6-6"
+          }
+         ]
+        },
+        {
+         "yo": "Tọ́pẹ́",
+         "en": "enough to give thanks for",
+         "of": [
+          {
+           "yo": "tó",
+           "en": "enough for",
+           "stem": "enough",
+           "say": "kit:to_enough"
+          },
+          {
+           "yo": "ọpẹ́",
+           "en": "thanks",
+           "stem": "thanks"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blessing",
+   "h": "Thanks as a blessing",
+   "pic": "bless",
+   "line": [
+    "What Boaz tells Ruth in the Bible."
+   ],
+   "rows": [
+    {
+     "small": 1,
+     "words": [
+      {
+       "yo": "Kí",
+       "en": "may"
+      },
+      {
+       "yo": "Olúwa",
+       "en": "the Lord",
+       "stem": "lord"
+      },
+      {
+       "yo": "kí",
+       "en": ""
+      },
+      {
+       "yo": "ó",
+       "en": ""
+      },
+      {
+       "yo": "san",
+       "en": "pay back",
+       "span": 2
+      },
+      {
+       "yo": "ẹ̀san",
+       "en": ""
+      },
+      {
+       "yo": "ohun",
+       "en": "the thing",
+       "stem": "thing",
+       "say": "cut:2955f874:6-6"
+      },
+      {
+       "yo": "tí",
+       "en": "that"
+      },
+      {
+       "yo": "ìwọ",
+       "en": "you",
+       "stem": "you"
+      },
+      {
+       "yo": "ṣe",
+       "en": "did",
+       "stem": "do",
+       "say": "kit:se_to_do"
+      },
+      {
+       "yo": "fún",
+       "en": "for"
+      },
+      {
+       "yo": "ọ",
+       "en": "you",
+       "stem": "you"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yesterday",
+   "h": "Say it again tomorrow",
+   "pic": "again",
+   "line": [
+    "She said thank you yesterday."
+   ],
+   "rows": [
+    {
+     "small": 1,
+     "en": "if a child gives thanks",
+     "words": [
+      {
+       "yo": "Bí",
+       "en": ""
+      },
+      {
+       "yo": "ọmọdé",
+       "en": ""
+      },
+      {
+       "yo": "bá",
+       "en": ""
+      },
+      {
+       "yo": "dúpẹ́",
+       "en": "",
+       "say": "cut:5acd6221:1-1",
+       "hold": {
+        "stem": "thanks",
+        "of": "ọpẹ́",
+        "tail": 3
+       }
+      }
+     ]
+    },
+    {
+     "small": 1,
+     "words": [
+      {
+       "yo": "ore",
+       "en": "kindness"
+      },
+      {
+       "yo": "àná",
+       "en": "yesterday’s",
+       "say": "kit:ana_yesterday",
+       "of": [
+        {
+         "yo": "à",
+         "en": ""
+        },
+        {
+         "yo": "ná",
+         "en": "spend",
+         "stem": "spend",
+         "say": "kit:na_spend"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "small": 1,
+     "en": "today’s will come too",
+     "words": [
+      {
+       "yo": "a",
+       "en": ""
+      },
+      {
+       "yo": "rí",
+       "en": ""
+      },
+      {
+       "yo": "tòní",
+       "en": ""
+      },
+      {
+       "yo": "gbà",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
