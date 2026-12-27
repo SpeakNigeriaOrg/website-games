@@ -41,14 +41,21 @@ const row = (en, ...w) => ({ en, words: w });
 /** a word and the older words under it. seam: after how many letters the stitching runs; a half is a letter that two vowels became. loses: Wiktionary's word has not kept every mark of its pieces */
 const J = (whole, of, seam, o = {}) => { if (!o.loses) align(parse(whole.yo).flatMap((x) => x.letters), of.flatMap((p) => parse(p.yo).flatMap((x) => x.letters))); return { ...whole, kind: 'seam', of, seam }; };
 
-const P = { face: k('oju_eye', 'face'), ear: k('eti_ear', 'edge'), mouth: k('enu_mouth', 'mouth'), body: k('ara_body', 'body'), foot: k('ese_leg', 'foot'), clear: k('mo_clean', 'clear'), soft: k('ro_soft', 'soft'), carry: k('gbe_put', 'carry'), dish: k('awo_plate', 'dish'), day: k('ojo_day', 'day'), a: s('a', ''), i: s('ì', ''), heart: s('ọkàn', 'heart'), upon: s('lé', 'upon'), high: s('ga', 'high'), sweet: s('adùn', 'sweetness'), river: s('odò', 'river'), sea: s('òkun', 'sea'), heaven: s('ọ̀run', 'heaven'), road: s('ọ̀nà', 'road') };
+const P = { face: k('oju_eye', 'face'), ear: k('eti_ear', 'edge'), mouth: k('enu_mouth', 'mouth'), body: k('ara_body', 'body'), foot: k('ese_leg', 'foot'), clear: k('mo_clean', 'clear'), soft: k('ro_soft', 'soft'), carry: k('gbe_put', 'carry'), dish: k('awo_plate', 'dish'), day: k('ojo_day', 'day'), a: s('a', ''), i: s('ì', ''), heart: s('ọkàn', 'heart'), upon: s('lé', 'upon'), high: s('ga', 'high'), sweet: s('adùn', 'sweetness'), river: s('odò', 'river'), sea: s('òkun', 'sea'), heaven: s('ọ̀run', 'heaven'), road: s('ọ̀nà', 'road'), at: k('ni_at', 'at'), head: k('ori_head', 'head'), inside: s('inú', 'inside'), behind: k('eyin_back', 'back'), know: k('mo_know', 'know'), touch: k('ko_meet', 'touches'), use: k('fi_to_use_something_to_do_something_else', 'use'), hand: k('owo_hand', 'hand'), tie: s('so', 'tie'), together: s('pọ̀', 'together'), shame: s('tì', 'to have shame'), anger: s('bí', 'to anger') };
+const SPOIL = '{bà} and {jẹ́} belong together. They mean “to spoil”, and the inside has gone in between them.';
 const HISTORY = {
   ojumo: J(s('ojúmọ́', 'dawn'), [P.face, P.clear], [3]), ojuro: J(s('ojúrọ̀', 'evening'), [P.face, P.soft], [3]),
   etido: J(s('etídò', 'riverside'), [P.ear, P.river], [2.5]), etikun: J(s('etíkun', 'seaside'), [P.ear, P.sea], [2.5], { loses: true }),
   agbara: J(s('agbára', 'power, strength'), [P.a, P.carry, P.body], [1, 3.5]), agbawo: J(s('agbáwo', 'waiter'), [P.a, P.carry, P.dish], [1, 3.5], { loses: true }),
   gbera: J(s('gbéra', 'set off'), [P.carry, P.body], [3]), igbese: J(s('ìgbésẹ̀', 'a step'), [P.i, P.carry, P.foot], [1, 4]), igberaga: J(s('ìgbéraga', 'pride, arrogance'), [P.i, P.carry, P.body, P.high], [1, 4, 6]),
-  gbokanle: J(s('gbọ́kàn lé', 'trust, rely on'), [P.carry, P.heart, P.upon], [2.5, 6]), gbadun: J(s('gbádùn', 'enjoy'), [P.carry, P.sweet], [2.5])
+  gbokanle: J(s('gbọ́kàn lé', 'trust, rely on'), [P.carry, P.heart, P.upon], [2.5, 6]), gbadun: J(s('gbádùn', 'enjoy'), [P.carry, P.sweet], [2.5]),
+  lori: J(k('lori_atop', 'on, on top of'), [P.at, P.head], [1.5], { loses: true }), ninu: J(k('ninu_inside', 'in, inside'), [P.at, P.inside], [1.5], { loses: true }), leyin: J(s('lẹ́yìn', 'behind, after'), [P.at, P.behind], [1.5], { loses: true }),
+  ibinu: J(s('ìbínú', 'anger'), [P.i, P.anger, P.inside], [1, 2.5], { loses: true }), ibanuje: J(s('ìbànújẹ́', 'sadness'), [P.i, { yo: learn('bà'), en: 'spoil', note: SPOIL }, P.inside, { yo: learn('jẹ́'), en: 'spoil', note: SPOIL }], [1, 2.5, 5], { loses: true }),
+  ojuti: J(s('ojútì', 'shame'), [P.face, P.shame], [3], { loses: true }), imolara: J(s('ìmọ̀lára', 'feeling'), [P.i, P.know, P.at, P.body], [1, 3, 4.5], { loses: true }),
+  ojulumo: J(s('ojúlùmọ̀', 'somebody you know'), [P.face, { yo: learn('ní'), en: 'have' }, P.i, P.know], [3, 4, 5], { loses: true }), gbajumo: J(s('gbajúmọ̀', 'a famous person'), [{ yo: learn('gbà'), en: 'receive' }, P.face, P.know], [2.5, 5], { loses: true })
 };
+const mine = { yo: learn('mi'), en: 'my' }, ing = { yo: learn('ń'), en: 'is' }, hurts = { yo: learn('dùn'), en: 'hurting' }, me = { yo: learn('mí'), en: 'me' };
+for (const f of ['inú mi dùn', 'inú bí mi', 'inú mi bàjẹ́', 'ojú tì mí']) assert(low(SOURCE).includes(nfc(f)), f);
 // ---- one picture and one row at a time; the reader changes the moment. pic: a picture in day.js
 const MOMENTS = {
   day: [
@@ -62,6 +69,24 @@ const MOMENTS = {
     { t: 'At the mouth', pic: 'mouth', row: sent('6d063874', 'His behaviour surprised me.', ['behaviour', 'his', 'open', 'me', 'at the mouth']), p: ['Your uncle has climbed on a chair to dance, and your mouth falls open. {yà} is “to split open”. What surprises you opens you at the mouth. {rẹ̀} can be “his” or “her”.'] },
     { t: 'At the ear', pic: 'ear', row: sent('cb94dd0b', 'This picture reminds me of my childhood.', ['picture', 'this', 'remind', 'me', 'at the ear', 'time', 'childhood', 'my']), p: ['Grandma has found an old photograph. It reminds her at the ear. The ear is in the word for “remember” as well: [[rántí|kit:ranti_remember]] ends in {etí}.'] }
   ],
+  there: [
+    { t: 'It is on', pic: 'on', row: sent('ee6f2df5', 'The book is on the table.', ['book', 'the', 'is', 'at the head of', 'table']), p: ['The book is lying there already, so the word begins with {ní}, “at”. {ní} and {orí} run together and make {lórí}.'] },
+    { t: 'It goes on', pic: 'onto', row: sent('8028d52a', 'He put the book on the table.', ['he', 'carry', 'book', 'the', 'to the head of', 'table']), p: ['Now the book is moving. The word begins with {sí}, “to”: {sí} and {orí} make {sórí}. {Ó} can be “he” or “she”.'] },
+    { t: 'She is in', pic: 'in', row: sent('b7eadad9', 'The teacher is in the classroom.', ['teacher', 'is', 'at the inside', 'classroom']), p: ['{inú} is your inside, and the inside of a room or a cup as well. {ní} and {inú} make {nínú}.'] },
+    { t: 'It goes in', pic: 'into', row: sent('710fcc2a', 'He poured water into the cup.', ['he', 'pour', 'water', 'to the inside', 'cup']), p: ['The water is on its way in, so it is {sínú}: {sí} and {inú}.'] }
+  ],
+  feel: [
+    { t: 'Glad', pic: 'glad', row: row('I am happy.', P.inside, mine, { yo: learn('dùn'), en: 'is sweet' }), p: ['When you are happy, your inside is sweet.'] },
+    { t: 'Angry', pic: 'angry', row: row('I am angry.', P.inside, { ...P.anger, en: 'angers' }, { yo: 'mi', en: 'me' }), p: ['When you are angry, it is your inside that does it to you. {bí} is only used this way together with {inú}.'] },
+    { t: 'Sad', pic: 'sad', row: row('I am sad.', P.inside, mine, { yo: learn('bàjẹ́'), en: 'is spoilt' }), p: ['{bàjẹ́} is what happens to food that has gone bad and to a thing that is broken. When you are sad, it has happened to your inside.'] },
+    { t: 'Ashamed', pic: 'shy', row: row('I am ashamed.', P.face, { yo: P.shame.yo, en: 'shames' }, me), p: ['This one is not in the inside. Shame happens at the face. You can say it when you are only shy, too.'] }
+  ],
+  meet: [
+    { t: 'Face to face', pic: 'faces', row: { ...row('face to face', P.face, P.touch, P.face), made: s('ojúkojú', '').yo }, p: ['Two faces meet, and that is {ojúkojú}. A meeting where everybody is in the same room, and not on the phone, is {ojúkojú}.'] },
+    { t: 'Heads together', pic: 'heads', row: { ...row('to talk a problem over', P.use, P.head, P.touch, P.head), made: s('foríkorí', '').yo }, p: ['{foríkorí} is what people do when they think about a problem together. They use a head to touch a head.'] },
+    { t: 'Hands together', pic: 'hands', row: { ...row('working together', P.i, { ...P.use, en: 'put' }, P.hand, P.tie, P.hand, P.together), made: s('ìfọwọ́sowọ́pọ̀', '').yo }, p: ['{ìfọwọ́sowọ́pọ̀} is a long word, but you know most of it already. A hand is tied to a hand, and they are together.'] },
+    { t: 'A heart to rest', pic: 'heart', row: { ...row('to trust somebody', P.carry, P.heart, P.upon), made: s('gbọ́kàn lé', '').yo }, p: ['You met {gbọ́kàn lé} when he was carrying the water. He carries his heart to Grandma and rests it on her.'] }
+  ],
   put: [{ pic: 'book', row: sent('76006ca9', 'I put my book on the table.', ['I', 'carry', 'book', 'my', 'to', 'head', 'table']), p: ['English would say “put” here. Yorùbá says that you carried the book to the head of the table, because {orí} is also the top of a thing.'] }],
   carry: [
     { t: 'He carries the dishes', pic: 'waiter', row: { ...row('a waiter, or a waitress', { ...P.a, en: 'one that' }, { ...P.carry, en: 'carries' }, { ...P.dish, en: 'dishes' }), made: s('agbáwo', '').yo }, p: ['A person who carries dishes is {agbáwo}, “a waiter”.'] },
@@ -70,7 +95,7 @@ const MOMENTS = {
   fall: [{ pic: 'fall', row: sent('b310d1cb', 'The child fell on the road.', ['child', 'the', 'fell', 'at the face of', 'road']), p: ['The face is here again. {lójú} is {ní} and {ojú} run together, so he fell “at the face of the road”.'] }]
 };
 // ---- where it hurts: touch him, and the first board changes
-const mine = { yo: learn('mi'), en: 'my' }, ing = { yo: learn('ń'), en: 'is' }, hurts = { yo: learn('dùn'), en: 'hurting' }, me = { yo: learn('mí'), en: 'me' }; X('b4b933f9');
+X('b4b933f9');
 for (const f of ['orí ń fọ́ mi', 'inú ń run mí', 'orúnkún mi ń dùn mí']) assert(low(SOURCE).includes(nfc(f)), f);
 const pain = (n, en) => { const w = words[n]; assert.equal(kit.get(w.id).display, w.display); return { part: n, ...row(en, { yo: learn(w.display), en: w.en.split(', ')[0], say: K(w.id) }, mine, ing, hurts, me) }; };
 const HURT = {
@@ -83,8 +108,16 @@ const LAND = {
   door: { ...row('The doorway', P.mouth, P.road), tell: ['{ẹnu ọ̀nà} is “the doorway”: the mouth of the way in.'] }, road: { ...row('The road', P.face, P.road), tell: ['{ojú ọ̀nà} is “the road”, the part you walk and drive on. It is the face of the way.'] },
   sky: { ...row('The sky', P.face, P.heaven), tell: ['{ojú ọ̀run} is “the sky”: the face of heaven.'] }, river: { ...row('The riverside', P.ear, P.river), tell: ['{etídò} is “the riverside”. {etí} is your ear, and it is also the edge of something.'] }, sea: { ...row('The seaside', P.ear, P.sea), tell: ['{etíkun} is “the seaside”, the edge of the sea. A part of Lagos has a name made the same way: {Etí-Ọ̀sà}, “edge of the lagoon”.'] }
 };
+// ---- looking for his shoes: every place he looks has something in it
+const SHOES = {
+  table: { ...sent('8eeb00ae', 'My book is on the table.', ['book', 'my', 'is', 'at the head of', 'table']), tell: ['No shoes here, only his book. It is {lórí tábìlì}, “at the head of the table”.'] },
+  plate: { ...sent('51f55bc5', 'The cup is beside the plate.', ['cup', 'the', 'is', 'at the side of', 'plate']), tell: ['His cup from last night is here. It is {lẹ́gbẹ̀ẹ́ àwo}. {ẹ̀gbẹ́} is the side of a thing, and your own side too.'] },
+  door: { ...sent('0697afee', 'The broom is behind the door.', ['broom', 'the', 'is', 'at the back of', 'door']), tell: ['Behind the door there is only the broom. It is {lẹ́yìn ilẹ̀kùn}, “at the back of the door”. {ẹ̀yìn} is your back.'] },
+  bed: { ...sent('95c7c037', 'My shoes are under the bed.', ['shoes', 'my', 'is', 'at', 'bottom', 'bed']), tell: ['Here they are! Under the bed is {ìsàlẹ̀}, “the bottom”. That word has the ground in it, {ilẹ̀}, and not a part of the body. Most place words use the body, but not every one.'] }
+};
+s('ẹ̀gbẹ́', ''); s('ìsàlẹ̀', ''); s('ilẹ̀', ''); s('sí', ''); s('àtìlẹ́yìn', ''); s('ọlọ́pàá-inú', ''); s('sórí', ''); s('sínú', '');
 s('Etí-Ọ̀sà', ''); s('ẹnu ọ̀nà', ''); s('ojú ọ̀nà', ''); s('ojú ọjọ́', ''); k('ni_at', '');
-for (const id of ['0625c53f', 'cb58e3eb', 'ea00e935', '5f1d993d']) { X(id); learn(sentence(id).display); } k('ranti_remember', ''); const VERB = { ...k('ran_lowo_help', 'to help'), of: [{ yo: learn('ràn'), en: '' }, { yo: learn('lọ́wọ́'), en: '' }], who: [{ yo: 'mí', en: 'me', say: 'ex:c7257e12', all: 'help me' }, { yo: learn('ọ́'), en: 'you', say: 'ex:5f1d993d', all: 'help you' }] };
+for (const id of ['0625c53f', 'cb58e3eb', 'ea00e935', '5f1d993d']) { X(id); learn(sentence(id).display); } k('ranti_remember', ''); s('ọmọlétí', ''); const VERB = { ...k('ran_lowo_help', 'to help'), of: [{ yo: learn('ràn'), en: '' }, { yo: learn('lọ́wọ́'), en: '' }], who: [{ yo: 'mí', en: 'me', say: 'ex:c7257e12', all: 'help me' }, { yo: learn('ọ́'), en: 'you', say: 'ex:5f1d993d', all: 'help you' }] };
 
 // ---- every part, with its English. A string is a word of the wall's list above; the others are out of the sources file and have no recording yet
 const N = (yo, en, note) => ({ ...s(yo, en), note });
@@ -101,6 +134,7 @@ const LIST = [
 const yo = (t) => `<span lang="yo">${t}</span>`, link = (t, key) => { assert(SAY[key], 'no such sound: ' + key); assert.equal(low(t), low(SAY[key].yo)); return `<a lang="yo" data-say="${key}" href="../../content/${SAY[key].audio}">${nfc(t)}</a>`; };
 const prose = (t) => nfc(t).replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, a, key) => link(a, key)).replace(/\{(.+?)\}/g, (_, a) => { for (const x of low(a).split(' ')) assert(known.has(x), `${a}: ${x} was never looked up`); return yo(a); });
 const ps = (l) => (l ?? []).map((t) => `<p>${prose(t)}</p>`).join('\n'), quiet = (t) => (t ? `<p class="quiet">${prose(t)}</p>` : '');
+const SAYING = Object.fromEntries(Object.entries({ child: 'Ọ̀rọ̀ lọmọ etí ńjẹ.', elder: 'Inú burúkú làgbà ńní, àgbà kì í ní ojú burúkú.', ear: 'Etí, gbọ́ èkejì kí o tó dájọ́.' }).map(([key, t]) => { assert(SOURCE.includes(nfc(t)), t); learn(t); return [key, t]; }));
 const PROVERB = 'Bí ojúmọ́ mọ́ lékèélékèé a yalé ẹlẹ́fun, agbe a yalé aláró, àlùkò a yalé olósùn.'; assert(SOURCE.includes(nfc(PROVERB))); learn(PROVERB);
 const HOW = { seam: 'Cloth with a seam is one word that was sewn together from older words. Touch it to lift the cloth, then touch an old word to find out where else on this page it is hiding.' };
 const cloths = (...c) => ({ cloths: c }), scene = (name, key) => ({ scene: name, key });
@@ -109,25 +143,42 @@ const PAGE = [
   { id: 'day', at: [scene('moments', 'day')], q: 'We painted the face on the sun and the cloud. The words only say that the day and the sky have one. The words for dawn, the weather and evening are not recorded whole yet, so each board says its own word.' },
   { id: 'day-made', h: 'The words for morning and evening', how: 'seam', at: [cloths('ojumo', 'ojuro')], after: ['Both words begin with the face. In the morning it is clear, and in the evening it is soft.'] },
   { id: 'birds', h: 'Where the birds go at dawn', before: ['An old proverb begins with {ojúmọ́}. It is about three birds and three people who sell colours. Touch a bird.'], verse: [PROVERB, 'When day dawns, the cattle egret goes to the house of the chalk seller, the blue touraco to the house of the indigo seller, and the àlùkò to the house of the camwood seller.'], at: [scene('birds')], after: ['Each bird goes straight to its own colour: white chalk, blue indigo, red camwood. People say it about somebody who gets to work without wasting the morning.'], q: 'From Oyekan Owomoyela’s collection, The Good Person.' },
-  { id: 'land', h: 'The land has a body too', before: ['Now he goes out to fetch water. Touch the places along his way, and see which part of the body each one is named by.'], at: [scene('land')], more: [cloths('etido', 'etikun')] },
+  { id: 'land', h: 'The land has a body too', before: ['From the door he can see all the way to the sea. Touch a place, and see which part of the body it is named by.'], at: [scene('land')], more: [cloths('etido', 'etikun')] },
 
-  { part: 2, h: 'Help me at the hand', p: ['The basin is full, and it is too heavy for him. In Yorùbá, when somebody does something to you, you often say which part of you it happens at. You say the person first, and then the part.'] },
+  { part: 2, h: 'Where are his shoes?', p: ['He has to go out for water, but he cannot find his shoes. To say where something is, Yorùbá uses the body again: a table has a head, a door has a back, and a room has an inside.'] },
+  { id: 'shoes', h: 'Help him look', before: ['Touch the places where his shoes could be.'], at: [scene('shoes')] },
+  { id: 'there', h: 'Already there, or on the way', before: ['Each of these words has two forms. One is for a thing that is there already, and the other is for a thing that is moving there.'], at: [scene('moments', 'there')], after: ['So you only need the part of the body and two small words: {ní} for being there, and {sí} for going there.'] },
+  { id: 'place-made', h: 'What the place words are made of', how: 'seam', at: [cloths('lori', 'ninu', 'leyin')], after: ['{lẹ́yìn} is used for time as well. What comes after something is at its back. And {àtìlẹ́yìn}, “support”, has {lẹ́yìn} in it: somebody who supports you is behind you.'], q: 'The words are built from the body. We are not saying that people think of a head every time they say {lórí}.' },
+
+  { part: 3, h: 'Help me at the hand', p: ['With his shoes on, he goes to fetch the water. Now the basin is full, and it is too heavy for him. In Yorùbá, when somebody does something to you, you often say which part of you it happens at. You say the person first, and then the part.'] },
   { id: 'help', h: 'Asking for help', before: ['Touch the two planks, or touch one of the people, and watch who goes into the middle.'], at: [scene('verb')], after: ['[[ràn lọ́wọ́|kit:ran_lowo_help]] means “to help”. The person who gets the help goes in the middle, and the hand comes at the end.'] },
   { id: 'where', h: 'At the hand, at the mouth, at the ear', at: [scene('moments', 'help')], after: ['The order is the same in all three: what happens, then {mí}, “me”, then the part of me.'] },
+  { id: 'child', h: 'The child in the ear', before: ['Your eardrum is {ọmọlétí}, “the child in the ear”. An old proverb says what that child eats.'], verse: [SAYING.child, 'Words are what the child of the ear eats.'], after: ['Oyekan Owomoyela, who collected it, says it is about people who behave badly and have to listen to a scolding.'], q: 'From The Good Person. Putting the proverb and the eardrum side by side is our own idea.' },
 
-  { part: 3, h: 'What carries the body', p: ['With help, he can carry the water. “To carry” is [[gbé|kit:gbe_put]], and it is one of the most useful words you can learn, because so many other words are made from it.'] },
+  { part: 4, h: 'What carries the body', p: ['With help, he can carry the water. “To carry” is [[gbé|kit:gbe_put]], and it is one of the most useful words you can learn, because so many other words are made from it.'] },
   { id: 'put', h: 'Carrying something to the head of the table', at: [scene('moments', 'put')] },
   { id: 'power', h: 'A waiter and power', before: ['These two words are made in the same way. Only the last piece is different. Change what is being carried.'], at: [scene('moments', 'carry')], q: 'Wiktionary gives these pieces for both words. It explains the second one as “that which powers the body”. Neither word is recorded yet.' },
   { id: 'gbe-made', h: 'More words with “carry” in them', at: [cloths('agbara', 'gbera', 'igbese', 'igberaga', 'gbokanle', 'gbadun')], after: ['When you set off, {gbéra}, you lift your body. When you take a step, {ìgbésẹ̀}, you lift your foot. Pride, {ìgbéraga}, is carrying your body high. To trust somebody, {gbọ́kàn lé}, is to carry your heart and rest it on them. And when you enjoy something, {gbádùn}, you carry its sweetness.'], q: 'There is another {gbé} that means “to live in a place”. It sounds the same, but it is a different word and is not in any of these.' },
 
-  { part: 4, h: 'When something hurts', p: ['He is nearly home when he trips.'] },
+  { part: 5, h: 'When something hurts', p: ['He is nearly home when he trips.'] },
   { id: 'fall', at: [scene('moments', 'fall')] },
-  { id: 'hurt', h: 'Where does it hurt?', before: ['Touch the place that hurts, and he will tell you how to say it.'], at: [scene('hurt')], after: ['For most parts you say the part, then {mi}, “my”, and then {ń dùn mí}, “is hurting me”. For the head and the stomach people have their own ways of saying it. {Orí ń fọ́ mi} says that your head is breaking you. For a stomach ache you say {inú}, your inside, and not {ikùn}, your belly.'], q: 'We have a recording of the whole sentence for the knee. The others are made in the same way, and for now you can hear the part of the body in each. The word for “hurt” sounds like the word for “sweet”, but it is a different word.' }
+  { id: 'hurt', h: 'Where does it hurt?', before: ['Touch the place that hurts, and he will tell you how to say it.'], at: [scene('hurt')], after: ['For most parts you say the part, then {mi}, “my”, and then {ń dùn mí}, “is hurting me”. For the head and the stomach people have their own ways of saying it. {Orí ń fọ́ mi} says that your head is breaking you. For a stomach ache you say {inú}, your inside, and not {ikùn}, your belly.'], q: 'We have a recording of the whole sentence for the knee. The others are made in the same way, and for now you can hear the part of the body in each. The word for “hurt” sounds like the word for “sweet”, but it is a different word.' },
+
+  { part: 6, h: 'Your inside and your face', p: ['The knee will get better, but the water is gone and the basin is cracked. How does he feel? In Yorùbá, most feelings happen in your inside, {inú}. Other people can only see your face, {ojú}.'] },
+  { id: 'feel', h: 'What his inside is doing', before: ['The round picture is his inside. Change it, and watch his face.'], at: [scene('moments', 'feel')], q: 'These sentences are from two textbooks, by E. C. Rowlands and the University of Texas. They are not recorded yet.' },
+  { id: 'elder', h: 'Grandma keeps her face', before: ['Grandma comes out and sees the basin. Touch one of the round pictures to change what they both feel inside, and look at the two faces.'], verse: [SAYING.elder, 'An elder may have an unpleasant inside, but an elder does not have an unpleasant face.'], at: [scene('elder')], after: ['His face shows everything. Hers does not. The proverb asks an elder to keep a bad feeling inside, and not to let it reach the face.', 'And when nobody else can see what you did, there is {ọlọ́pàá-inú}, your conscience. It means “the police officer inside”.'], q: 'The proverb is from Owomoyela’s collection. The picture is our own.' },
+  { id: 'feel-made', h: 'The names of the feelings', at: [cloths('ibinu', 'ibanuje', 'ojuti', 'imolara')], after: ['Anger and sadness both have the inside in them, and shame has the face. The word for any feeling, {ìmọ̀lára}, is something you know in your body.'] },
+
+  { part: 7, h: 'One another', p: ['Evening comes, and the family sits down to find out what happened. His sister says that he was running. He says that it was the stone.'] },
+  { id: 'other-side', h: 'Hear the other side', before: ['Before anybody decides, there is a proverb for the ear.'], verse: [SAYING.ear, 'Ear, hear the other side before you judge.'], q: 'From The Good Person, by Oyekan Owomoyela.' },
+  { id: 'meet', h: 'Bringing people together', before: ['When people meet, the word says which part of them meets. Choose a word, and watch them come together.'], at: [scene('moments', 'meet')], q: 'None of these four words is recorded whole yet, so the boards say the pieces that we have.' },
+  { id: 'know-made', h: 'A face you know', at: [cloths('ojulumo', 'gbajumo')], after: ['Somebody you know has a face that you know. A famous person has a face that everybody knows. {mọ̀}, “to know”, is the same word that is in {ìmọ̀lára}, “feeling”. It is not the {mọ́} of the morning, which means “clear”: listen for the last tone.'] },
+  { id: 'night', h: 'The end of the day', before: ['They decide that it was the stone, and that he was also running. Tomorrow his sister will help him with the basin. Outside it is {ojúrọ̀}, and the face of the day is growing soft.', '{orí} has one more meaning, and it is a big one. It is also the part of you that nobody can touch: your spirit and your destiny. That is why the old story about {foríkorí} is about more than two heads. <a href="../heads-together/">Read the story of the two heads.</a>'] }
 ];
 const thing = (x) => x.cloths ? `<div class="cloths n${x.cloths.length}">${x.cloths.map((c) => `<div class="look" id="w-${c}" data-scene="seam" data-word="${c}"></div>`).join('')}</div>\n<p class="also answer" aria-live="polite"></p>`
   : x.scene === 'moments' ? ((M) => `<div class="moments" id="m-${x.key}">${M.length > 1 ? `<div class="answer"><div class="tabs">${M.map((m, i) => `<button type="button" aria-pressed="${!i}">${m.t}</button>`).join('')}</div></div>` : ''}<div class="look" data-scene="moments" data-key="${x.key}"></div>
 <div class="answer"><div class="tells">${M.map((m, i) => `<div${i ? '' : ' class="on"'}><p class="nojs">${m.t ? m.t + ': ' : ''}${yo(m.row.words.map((w) => w.yo).join(' '))}. ${m.row.en}</p>${ps(m.p)}</div>`).join('')}</div></div></div>`)(MOMENTS[x.key])
-  : x.scene === 'land' ? `<div class="look" data-scene="land"></div><div class="answer"><div class="tells" id="land-tells">${Object.entries(LAND).map(([key, l], i) => `<div data-k="${key}"${i ? '' : ' class="on"'}>${ps(l.tell)}</div>`).join('')}</div></div>`
+  : x.scene === 'land' || x.scene === 'shoes' ? `<div class="look" data-scene="${x.scene}"></div><div class="answer"><div class="tells" id="${x.scene}-tells">${Object.entries(x.scene === 'land' ? LAND : SHOES).map(([key, l], i) => `<div data-k="${key}"${i ? '' : ' class="on"'}><p class="nojs">${yo(l.words.map((w) => w.yo).join(' '))}: ${l.en}</p>${ps(l.tell)}</div>`).join('')}</div></div>`
   : `<div class="look" data-scene="${x.scene}"></div>${x.scene === 'hurt' ? `<ul class="nojs answer">${Object.values(HURT).map((r) => `<li>${yo(r.words.map((w) => w.yo).join(' '))}: ${r.en}</li>`).join('')}</ul>` : ''}`;
 const block = (d) => 'part' in d ? `</section>
 <section class="part" id="part-${d.part}">
@@ -149,16 +200,16 @@ ${LIST.map(([h, ...l]) => `<div><h3>${h}</h3><ul>\n${l.map(item).join('\n')}\n</
 <p>${prose('{òsì}, “left”, sounds close to a word for poverty. So people often call the left hand {ọwọ́ àlàáfíà}, “the hand of peace”.')}</p>
 ${quiet('The words that are not recorded are from Wiktionary, and so is what we say about the left hand.')}</div>
 </section>`;
-const TOC = [['The day has a face:', 'dawn, the weather, the road and the door.'], ['Help me at the hand:', 'what people do to you, and where.'], ['What carries the body:', 'power, a step, pride and trust.'], ['When something hurts:', '“I have a headache”, “my knee hurts” and the rest.']];
+const TOC = [['The day has a face:', 'dawn, the weather, the road and the door.'], ['Where are his shoes?', 'on, in, beside and behind.'], ['Help me at the hand:', 'what people do to you, and where.'], ['What carries the body:', 'power, a step, pride and trust.'], ['When something hurts:', '“I have a headache”, “my knee hurts” and the rest.'], ['Your inside and your face:', 'glad, angry, sad and ashamed.'], ['One another:', 'face to face, heads together, hands together.']];
 const more = `<section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
-<p>If you came for the names, you have them. The rest of this page is about what Yorùbá people do with them. They use the body to talk about the morning, about help, about power and about pain. We follow the boy through one day.</p>
+<p>If you came for the names, you have them. The rest of this page is about what Yorùbá people do with them. They use the body to talk about the morning, about where things are, about help, power and pain, about feelings, and about each other. We follow the boy through one day.</p>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>
 ${PAGE.map(block).join('\n')}
 </section>
-<nav class="where" aria-label="Parts of this page">${['Names', 'The day', 'Help', 'Carry', 'It hurts'].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>`;
+<nav class="where" aria-label="Parts of this page">${['Names', 'Day', 'Where', 'Help', 'Carry', 'Hurts', 'Inside', 'Us'].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>`;
 
 // ---- the top of the page
 const y = (n) => yo(words[n].display), a = (n) => `<a lang="yo" data-k="${n}" href="${words[n].audio}">${words[n].display}</a>`, bare = (n) => words[n].display.normalize('NFD').replace(/\p{M}/gu, '');
@@ -219,6 +270,6 @@ ${['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'peop
 `;
 // the wall's own scripts in one box, so that their paint does not run into the paint of ../looks/
 const wall = '// Made by build.mjs out of brush, hand, rig, kids, child, letters, ../brother-sister/first, lend and page. Change it there.\n(() => {\n' + ['brush', 'hand', 'rig', 'kids', 'child', 'letters', '../brother-sister/first', 'lend', 'page'].map((f) => fs.readFileSync(at(f + '.js'), 'utf8')).join('\n') + '\n})();\n';
-const files = { 'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', words, history: HISTORY, say: SAY, moments: Object.fromEntries(Object.entries(MOMENTS).map(([key, l]) => [key, l.map(({ p, ...m }) => m)])), hurt: HURT, land: Object.fromEntries(Object.entries(LAND).map(([key, { tell, ...l }]) => [key, l])), verb: VERB, chart: Object.fromEntries(LIST.flatMap((l) => l.slice(1)).filter((x) => typeof x !== 'string').map((x) => [x.en, x.yo])) }, null, 1) + '\n', 'index.html': html, 'wall.js': wall };
+const files = { 'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', words, history: Object.fromEntries(Object.entries(HISTORY).map(([key, w]) => [key, { ...w, of: w.of.map((p) => (p.note ? { ...p, note: p.note.replace(/[{}]/g, '') } : p)) }])), say: SAY, moments: Object.fromEntries(Object.entries(MOMENTS).map(([key, l]) => [key, l.map(({ p, ...m }) => m)])), hurt: HURT, land: Object.fromEntries(Object.entries(LAND).map(([key, { tell, ...l }]) => [key, l])), shoes: Object.fromEntries(Object.entries(SHOES).map(([key, { tell, ...l }]) => [key, l])), verb: VERB, chart: Object.fromEntries(LIST.flatMap((l) => l.slice(1)).filter((x) => typeof x !== 'string').map((x) => [x.en, x.yo])) }, null, 1) + '\n', 'index.html': html, 'wall.js': wall };
 for (const [f, t] of Object.entries(files)) { const u = at(f); if (process.argv.includes('--check')) assert.equal(fs.existsSync(u) ? fs.readFileSync(u, 'utf8') : '', t, `${f} is out of date: node dev/games/yoruba/body/build.mjs`); else fs.writeFileSync(u, t); }
 console.log(`${all.length} names, ${Object.keys(words).length} of them recorded; ${known.size} written forms looked up; ${Object.keys(SAY).length} sounds under the wall`);

@@ -44,6 +44,8 @@ for (const s of kind('chart')) {
 for (const s of kind('moments')) { await see(s); for (const [i, t] of s.tabs.entries()) { t.click(); await wait(60); must(!s.tells.length || s.tells[i].classList.contains('on'), 'the words under the picture do not change'); await boards(s, () => b(s, 'pic').click(), s.list[i].t); await shot(`moment-${s.box.dataset.key}-${i}`); } }
 for (const s of kind('birds')) { await see(s); for (const i of [0, 1, 2]) { b(s, 'b' + i).click(); await wait(1200); must(s.fly[i] === 1, 'a bird stays where it is'); } await shot('birds'); }
 for (const s of kind('land')) { await see(s); for (const k of Object.keys(D.land)) { await boards(s, () => b(s, k).click(), 'the land: ' + k, D.land[k]); must($$('#land-tells > div.on').length === 1, 'the land does not say one thing'); } await shot('land'); }
+for (const s of kind('shoes')) { await see(s); for (const k of ['door', 'plate', 'bed', 'table']) { await boards(s, () => b(s, k).click(), 'his shoes: ' + k, D.shoes[k]); must($$('#shoes-tells > div.on').length === 1 && $$('#shoes-tells > div.on')[0].dataset.k === k, 'the wrong words under the shoes'); await shot('shoes-' + k); } }
+for (const s of kind('elder')) { await see(s); for (const i of [0, 1, 2]) { const was = s.i; await order([], () => b(s, i % 2 ? 'hers' : 'his').click(), 'the inside'); must(s.i !== was, 'the inside does not change'); await wait(550); await shot('elder-' + s.moods[s.i]); } }
 for (const s of kind('hurt')) for (const k of Object.keys(D.hurt)) {
   await see(s); b(s, k).scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(60); const r = b(s, k).getBoundingClientRect(), at = [r.left + r.width / 2, r.top + r.height / 2];
   if (k !== s.key) { await __touch([at]); await until(() => s.key === k, `a finger on the ${k} (it chose ${s.key})`, 1500); await wait(700); } await boards(s, () => b(s, k).click(), 'it hurts: ' + k, D.hurt[k]); await shot('hurt-' + k);
@@ -51,7 +53,7 @@ for (const s of kind('hurt')) for (const k of Object.keys(D.hurt)) {
 // ---- cloths, and the planks that open for a person
 for (const s of kind('seam')) {
   await see(s); await order(s.w.say ? [s.w.say] : [], () => b(s, 'c').click(), s.w.yo); await until(() => b(s, 'o0') && !b(s, 'o0').hidden, 'what is under ' + s.w.yo); const out = s.box.closest('.cloths').nextElementSibling;
-  for (const [i, p] of s.w.of.entries()) { await order(p.say ? [p.say] : [], () => b(s, 'o' + i).click(), `${s.w.yo}: ${p.yo}`); must(out.textContent.startsWith(p.yo), p.yo + ' is not explained'); n++; } s.down();
+  for (const [i, p] of s.w.of.entries()) { await order(p.say ? [p.say] : [], () => b(s, 'o' + i).click(), `${s.w.yo}: ${p.yo}`); must(p.note ? out.textContent === p.note : out.textContent.startsWith(p.yo), p.yo + ' is not explained'); n++; } s.down();
 }
 for (const s of kind('verb')) { await see(s); for (const i of [0, 1]) { await order([D.verb.who[i].say], () => b(s, 'w' + i).click(), 'help ' + D.verb.who[i].en); await wait(900); await shot('verb-' + i); } }
 for (const a of $$('[data-say]')) { await order([a.dataset.say], () => a.click(), a.textContent); n++; }

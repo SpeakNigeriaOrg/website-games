@@ -402,6 +402,225 @@
    "seam": [
     2.5
    ]
+  },
+  "lori": {
+   "yo": "lórí",
+   "en": "on, on top of",
+   "say": "kit:lori_atop",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    }
+   ],
+   "seam": [
+    1.5
+   ]
+  },
+  "ninu": {
+   "yo": "nínú",
+   "en": "in, inside",
+   "say": "kit:ninu_inside",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "inú",
+     "en": "inside"
+    }
+   ],
+   "seam": [
+    1.5
+   ]
+  },
+  "leyin": {
+   "yo": "lẹ́yìn",
+   "en": "behind, after",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "ẹ̀yìn",
+     "en": "back",
+     "say": "kit:eyin_back"
+    }
+   ],
+   "seam": [
+    1.5
+   ]
+  },
+  "ibinu": {
+   "yo": "ìbínú",
+   "en": "anger",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "bí",
+     "en": "to anger"
+    },
+    {
+     "yo": "inú",
+     "en": "inside"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  },
+  "ibanuje": {
+   "yo": "ìbànújẹ́",
+   "en": "sadness",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "bà",
+     "en": "spoil",
+     "note": "bà and jẹ́ belong together. They mean “to spoil”, and the inside has gone in between them."
+    },
+    {
+     "yo": "inú",
+     "en": "inside"
+    },
+    {
+     "yo": "jẹ́",
+     "en": "spoil",
+     "note": "bà and jẹ́ belong together. They mean “to spoil”, and the inside has gone in between them."
+    }
+   ],
+   "seam": [
+    1,
+    2.5,
+    5
+   ]
+  },
+  "ojuti": {
+   "yo": "ojútì",
+   "en": "shame",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ojú",
+     "en": "face",
+     "say": "kit:oju_eye"
+    },
+    {
+     "yo": "tì",
+     "en": "to have shame"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "imolara": {
+   "yo": "ìmọ̀lára",
+   "en": "feeling",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "mọ̀",
+     "en": "know",
+     "say": "kit:mo_know"
+    },
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "ara",
+     "en": "body",
+     "say": "kit:ara_body"
+    }
+   ],
+   "seam": [
+    1,
+    3,
+    4.5
+   ]
+  },
+  "ojulumo": {
+   "yo": "ojúlùmọ̀",
+   "en": "somebody you know",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ojú",
+     "en": "face",
+     "say": "kit:oju_eye"
+    },
+    {
+     "yo": "ní",
+     "en": "have"
+    },
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "mọ̀",
+     "en": "know",
+     "say": "kit:mo_know"
+    }
+   ],
+   "seam": [
+    3,
+    4,
+    5
+   ]
+  },
+  "gbajumo": {
+   "yo": "gbajúmọ̀",
+   "en": "a famous person",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "gbà",
+     "en": "receive"
+    },
+    {
+     "yo": "ojú",
+     "en": "face",
+     "say": "kit:oju_eye"
+    },
+    {
+     "yo": "mọ̀",
+     "en": "know",
+     "say": "kit:mo_know"
+    }
+   ],
+   "seam": [
+    2.5,
+    5
+   ]
   }
  },
  "say": {
@@ -444,6 +663,42 @@
   "kit:ojo_day": {
    "yo": "ọjọ́",
    "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
+  },
+  "kit:ni_at": {
+   "yo": "ní",
+   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  },
+  "kit:ori_head": {
+   "yo": "orí",
+   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
+  },
+  "kit:eyin_back": {
+   "yo": "ẹ̀yìn",
+   "audio": "audio/a7a534be-efdf-40aa-baa7-9baf47331909.mp3"
+  },
+  "kit:mo_know": {
+   "yo": "mọ̀",
+   "audio": "audio/10f67c42-8861-4997-a0a9-9296c2fe4adb.mp3"
+  },
+  "kit:ko_meet": {
+   "yo": "kò",
+   "audio": "audio/9b857f9b-ba86-4f64-a164-9877a78a22cd.mp3"
+  },
+  "kit:fi_to_use_something_to_do_something_else": {
+   "yo": "fi",
+   "audio": "audio/e773e9da-7d0a-4bf5-9f7c-d09059d124de.mp3"
+  },
+  "kit:owo_hand": {
+   "yo": "ọwọ́",
+   "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
+  },
+  "kit:lori_atop": {
+   "yo": "lórí",
+   "audio": "audio/0a67a677-5f37-449b-95bb-de6f06511cdb.mp3"
+  },
+  "kit:ninu_inside": {
+   "yo": "nínú",
+   "audio": "audio/60adf871-d2bf-4c2b-8ff0-8118473be554.mp3"
   },
   "ex:67699348": {
    "yo": "Ẹyẹ náà fò sókè lọ sí ojú ọ̀run.",
@@ -502,6 +757,58 @@
    ],
    "end": 2.59
   },
+  "ex:ee6f2df5": {
+   "yo": "Ìwé náà wà lórí tábìlì.",
+   "en": "The book is on the table.",
+   "audio": "audio/ex-ee6f2df5-8ba2-4d45-8063-c99aee8f4baf.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.66,
+    0.87,
+    1.24
+   ],
+   "end": 2.16
+  },
+  "ex:8028d52a": {
+   "yo": "Ó gbé ìwé náà sórí tábìlì.",
+   "en": "He placed the book on the table.",
+   "audio": "audio/ex-8028d52a-328a-4c7e-b215-4dc68afd5b41.mp3",
+   "at": [
+    0.01,
+    0.25,
+    0.59,
+    0.95,
+    1.3,
+    1.66
+   ],
+   "end": 2.71
+  },
+  "ex:b7eadad9": {
+   "yo": "Olùkọ́ wà nínú kíláàsì.",
+   "en": "The teacher is inside the classroom.",
+   "audio": "audio/ex-b7eadad9-e480-4117-bde1-c5b8ebeb7e90.mp3",
+   "at": [
+    0.01,
+    0.65,
+    0.85,
+    1.3
+   ],
+   "end": 2.37
+  },
+  "ex:710fcc2a": {
+   "yo": "Ó da omi sínú ife.",
+   "en": "He poured water into the cup.",
+   "audio": "audio/ex-710fcc2a-d495-4826-9956-a6200c5abc16.mp3",
+   "at": [
+    0.01,
+    0.3,
+    0.58,
+    1.02,
+    1.53
+   ],
+   "end": 2.3
+  },
   "ex:76006ca9": {
    "yo": "Mo gbé ìwé mi sí orí tábìlì.",
    "en": "I placed my book on the table.",
@@ -543,14 +850,6 @@
    ],
    "end": 1.56
   },
-  "kit:ori_head": {
-   "yo": "orí",
-   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
-  },
-  "kit:owo_hand": {
-   "yo": "ọwọ́",
-   "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
-  },
   "kit:ejika_shoulder": {
    "yo": "èjìká",
    "audio": "audio/8fc919d0-c42b-4dfa-ab49-88a3a66adae0.mp3"
@@ -563,13 +862,58 @@
    "yo": "ọrùn",
    "audio": "audio/bc68e760-0fd2-4aa5-94ca-8320242ceafc.mp3"
   },
-  "kit:eyin_back": {
-   "yo": "ẹ̀yìn",
-   "audio": "audio/a7a534be-efdf-40aa-baa7-9baf47331909.mp3"
+  "ex:8eeb00ae": {
+   "yo": "Ìwé mi wà lórí tábìlì.",
+   "en": "My book is on the table.",
+   "audio": "audio/ex-8eeb00ae-ec8b-47c0-870e-45105c728b82.mp3",
+   "at": [
+    0.01,
+    0.36,
+    0.51,
+    0.75,
+    1.05
+   ],
+   "end": 1.54
   },
-  "kit:ni_at": {
-   "yo": "ní",
-   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  "ex:51f55bc5": {
+   "yo": "Ife náà wà lẹ́gbẹ̀ẹ́ àwo.",
+   "en": "The cup is beside the plate.",
+   "audio": "audio/ex-51f55bc5-2e04-4bb2-b34b-c442f77c68b3.mp3",
+   "at": [
+    0.01,
+    0.35,
+    0.61,
+    0.81,
+    1.43
+   ],
+   "end": 1.52
+  },
+  "ex:0697afee": {
+   "yo": "Ìgbálẹ̀ náà wà lẹ́yìn ilẹ̀kùn.",
+   "en": "The broom is behind the door.",
+   "audio": "audio/ex-0697afee-d470-41a7-9a39-4f8c0294d57a.mp3",
+   "at": [
+    0.09,
+    0.6,
+    0.88,
+    1.07,
+    1.83
+   ],
+   "end": 2.38
+  },
+  "ex:95c7c037": {
+   "yo": "Bàtà mi wà ní ìsàlẹ̀ ibùsùn.",
+   "en": "My shoes are under the bed.",
+   "audio": "audio/ex-95c7c037-fa38-4925-b9fb-16bdb71efc70.mp3",
+   "at": [
+    0.02,
+    0.62,
+    0.81,
+    0.95,
+    1.63,
+    2.66
+   ],
+   "end": 3.25
   },
   "ex:0625c53f": {
    "yo": "Yàrá mi mọ́ gan-an.",
@@ -833,6 +1177,332 @@
       }
      ],
      "say": "ex:cb94dd0b"
+    }
+   }
+  ],
+  "there": [
+   {
+    "t": "It is on",
+    "pic": "on",
+    "row": {
+     "en": "The book is on the table.",
+     "words": [
+      {
+       "yo": "Ìwé",
+       "en": "book"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "wà",
+       "en": "is"
+      },
+      {
+       "yo": "lórí",
+       "en": "at the head of"
+      },
+      {
+       "yo": "tábìlì",
+       "en": "table"
+      }
+     ],
+     "say": "ex:ee6f2df5"
+    }
+   },
+   {
+    "t": "It goes on",
+    "pic": "onto",
+    "row": {
+     "en": "He put the book on the table.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "he"
+      },
+      {
+       "yo": "gbé",
+       "en": "carry"
+      },
+      {
+       "yo": "ìwé",
+       "en": "book"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "sórí",
+       "en": "to the head of"
+      },
+      {
+       "yo": "tábìlì",
+       "en": "table"
+      }
+     ],
+     "say": "ex:8028d52a"
+    }
+   },
+   {
+    "t": "She is in",
+    "pic": "in",
+    "row": {
+     "en": "The teacher is in the classroom.",
+     "words": [
+      {
+       "yo": "Olùkọ́",
+       "en": "teacher"
+      },
+      {
+       "yo": "wà",
+       "en": "is"
+      },
+      {
+       "yo": "nínú",
+       "en": "at the inside"
+      },
+      {
+       "yo": "kíláàsì",
+       "en": "classroom"
+      }
+     ],
+     "say": "ex:b7eadad9"
+    }
+   },
+   {
+    "t": "It goes in",
+    "pic": "into",
+    "row": {
+     "en": "He poured water into the cup.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "he"
+      },
+      {
+       "yo": "da",
+       "en": "pour"
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "sínú",
+       "en": "to the inside"
+      },
+      {
+       "yo": "ife",
+       "en": "cup"
+      }
+     ],
+     "say": "ex:710fcc2a"
+    }
+   }
+  ],
+  "feel": [
+   {
+    "t": "Glad",
+    "pic": "glad",
+    "row": {
+     "en": "I am happy.",
+     "words": [
+      {
+       "yo": "inú",
+       "en": "inside"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "dùn",
+       "en": "is sweet"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Angry",
+    "pic": "angry",
+    "row": {
+     "en": "I am angry.",
+     "words": [
+      {
+       "yo": "inú",
+       "en": "inside"
+      },
+      {
+       "yo": "bí",
+       "en": "angers"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Sad",
+    "pic": "sad",
+    "row": {
+     "en": "I am sad.",
+     "words": [
+      {
+       "yo": "inú",
+       "en": "inside"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "bàjẹ́",
+       "en": "is spoilt"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Ashamed",
+    "pic": "shy",
+    "row": {
+     "en": "I am ashamed.",
+     "words": [
+      {
+       "yo": "ojú",
+       "en": "face",
+       "say": "kit:oju_eye"
+      },
+      {
+       "yo": "tì",
+       "en": "shames"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ]
+    }
+   }
+  ],
+  "meet": [
+   {
+    "t": "Face to face",
+    "pic": "faces",
+    "row": {
+     "en": "face to face",
+     "words": [
+      {
+       "yo": "ojú",
+       "en": "face",
+       "say": "kit:oju_eye"
+      },
+      {
+       "yo": "kò",
+       "en": "touches",
+       "say": "kit:ko_meet"
+      },
+      {
+       "yo": "ojú",
+       "en": "face",
+       "say": "kit:oju_eye"
+      }
+     ],
+     "made": "ojúkojú"
+    }
+   },
+   {
+    "t": "Heads together",
+    "pic": "heads",
+    "row": {
+     "en": "to talk a problem over",
+     "words": [
+      {
+       "yo": "fi",
+       "en": "use",
+       "say": "kit:fi_to_use_something_to_do_something_else"
+      },
+      {
+       "yo": "orí",
+       "en": "head",
+       "say": "kit:ori_head"
+      },
+      {
+       "yo": "kò",
+       "en": "touches",
+       "say": "kit:ko_meet"
+      },
+      {
+       "yo": "orí",
+       "en": "head",
+       "say": "kit:ori_head"
+      }
+     ],
+     "made": "foríkorí"
+    }
+   },
+   {
+    "t": "Hands together",
+    "pic": "hands",
+    "row": {
+     "en": "working together",
+     "words": [
+      {
+       "yo": "ì",
+       "en": ""
+      },
+      {
+       "yo": "fi",
+       "en": "put",
+       "say": "kit:fi_to_use_something_to_do_something_else"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand",
+       "say": "kit:owo_hand"
+      },
+      {
+       "yo": "so",
+       "en": "tie"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand",
+       "say": "kit:owo_hand"
+      },
+      {
+       "yo": "pọ̀",
+       "en": "together"
+      }
+     ],
+     "made": "ìfọwọ́sowọ́pọ̀"
+    }
+   },
+   {
+    "t": "A heart to rest",
+    "pic": "heart",
+    "row": {
+     "en": "to trust somebody",
+     "words": [
+      {
+       "yo": "gbé",
+       "en": "carry",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ọkàn",
+       "en": "heart"
+      },
+      {
+       "yo": "lé",
+       "en": "upon"
+      }
+     ],
+     "made": "gbọ́kàn lé"
     }
    }
   ],
@@ -1290,6 +1960,116 @@
      "en": "sea"
     }
    ]
+  }
+ },
+ "shoes": {
+  "table": {
+   "en": "My book is on the table.",
+   "words": [
+    {
+     "yo": "Ìwé",
+     "en": "book"
+    },
+    {
+     "yo": "mi",
+     "en": "my"
+    },
+    {
+     "yo": "wà",
+     "en": "is"
+    },
+    {
+     "yo": "lórí",
+     "en": "at the head of"
+    },
+    {
+     "yo": "tábìlì",
+     "en": "table"
+    }
+   ],
+   "say": "ex:8eeb00ae"
+  },
+  "plate": {
+   "en": "The cup is beside the plate.",
+   "words": [
+    {
+     "yo": "Ife",
+     "en": "cup"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "wà",
+     "en": "is"
+    },
+    {
+     "yo": "lẹ́gbẹ̀ẹ́",
+     "en": "at the side of"
+    },
+    {
+     "yo": "àwo",
+     "en": "plate"
+    }
+   ],
+   "say": "ex:51f55bc5"
+  },
+  "door": {
+   "en": "The broom is behind the door.",
+   "words": [
+    {
+     "yo": "Ìgbálẹ̀",
+     "en": "broom"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "wà",
+     "en": "is"
+    },
+    {
+     "yo": "lẹ́yìn",
+     "en": "at the back of"
+    },
+    {
+     "yo": "ilẹ̀kùn",
+     "en": "door"
+    }
+   ],
+   "say": "ex:0697afee"
+  },
+  "bed": {
+   "en": "My shoes are under the bed.",
+   "words": [
+    {
+     "yo": "Bàtà",
+     "en": "shoes"
+    },
+    {
+     "yo": "mi",
+     "en": "my"
+    },
+    {
+     "yo": "wà",
+     "en": "is"
+    },
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "ìsàlẹ̀",
+     "en": "bottom"
+    },
+    {
+     "yo": "ibùsùn",
+     "en": "bed"
+    }
+   ],
+   "say": "ex:95c7c037"
   }
  },
  "verb": {

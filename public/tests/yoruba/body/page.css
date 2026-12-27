@@ -11,5 +11,5 @@
 .names a:focus-visible { outline: 3px dashed #211c1b; }
 .names i { display: block; font-style: normal; font-size: .9375rem; color: #4c3a26; }
 .answer li { min-height: 0; padding: 4px 0; }
-.look[data-scene=chart], .look[data-scene=birds], .look[data-scene=land], .look[data-scene=hurt] { max-width: 1000px; }
+.look[data-scene=chart], .look[data-scene=birds], .look[data-scene=land], .look[data-scene=hurt], .look[data-scene=shoes], .look[data-scene=elder] { max-width: 1000px; }
 .verse { margin-bottom: 4px; }
