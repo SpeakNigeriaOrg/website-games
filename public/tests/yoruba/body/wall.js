@@ -378,7 +378,7 @@ function paintBoy(px) { // -> the parts, painted for one size
   const out = CELS; [CELS, PX] = was; use(was[2]); return out;
 }
 // One drawing. p: what has moved. Everything rests at REST.
-const REST = { hr: 0, hx: 0, hy: 0, fx: -64, fy: 104, nx: 64, ny: 104, hF: 'flat', hN: 'flat', bend: 1, bendN: -1, shrug: 0, belly: 0, legF: 0, legN: 0, footN: 0, ear: 0, nose: 0, mouth: 'calm', eye: 'open', brow: 0, gx: -.2, gy: .2, knee: 0, comb: 0, mop: 0, bare: 0, back: 0, over: 0, sway: 0 }; // knee: how high the near knee is lifted, 0 to 1; comb: 1 when the near hand holds one, over his head; mop: how far the hair stands up; bare: how far he lifts his shirt; back: 1 from behind; over: 1 when the near hand is in front of his face
+const REST = { hr: 0, hx: 0, hy: 0, fx: -64, fy: 104, nx: 64, ny: 104, hF: 'flat', hN: 'flat', bend: 1, bendN: -1, shrug: 0, belly: 0, legF: 0, legN: 0, footN: 0, ear: 0, nose: 0, mouth: 'calm', eye: 'open', brow: 0, fr: 0, gx: -.2, gy: .2, knee: 0, comb: 0, mop: 0, bare: 0, back: 0, over: 0, sway: 0 }; // fr: how far the brows slope down to the nose; knee: how high the near knee is lifted, 0 to 1; comb: 1 when the near hand holds one, over his head; mop: how far the hair stands up; bare: how far he lifts his shirt; back: 1 from behind; over: 1 when the near hand is in front of his face
 function drawBoy(cels, p) {
   CELS = cels; const D = 57.2958;
   const up = p.knee > .3, KY = 236 - 98 * p.knee;
@@ -397,7 +397,7 @@ function drawBoy(cels, p) {
     put('chead'); if (p.mop) on(4, -80, 0, 1 + p.mop * .35, 1 + p.mop, () => on(-4, 80, 0, 1, 1, () => put('mop'))); on(...BOY.ear, p.ear, 1, 1, () => put('ear'));
     for (const [n, e] of [['cF', BOY.F], ['cN', BOY.N]]) on(e.X, e.Y, 0, 1, 1, () => {
       if (!/happy|shut|squeeze/.test(p.eye)) { put(n + '_ball'); g.save(); g.beginPath(); g.ellipse(0, -.2, e.w * .93, e.h * .94, 0, 0, 7); g.clip(); on(p.gx * (e.w - BOY.ir) * .8, .2 + p.gy * 1.9, 0, 1, 1, () => put('ciris')); g.restore(); }
-      put(n + '_' + p.eye); on(0, BOY.brow[2] - p.brow, 0, n === 'cN' ? 1 : .8, 1, () => put('cbrow'));
+      put(n + '_' + p.eye); on(0, BOY.brow[2] - p.brow, n === 'cN' ? -p.fr : p.fr, n === 'cN' ? 1 : .8, 1, () => put('cbrow'));
     });
     on(BOY.nose[0], BOY.nose[1] - Math.abs(p.nose) * 12, p.nose * 40, 1 + Math.abs(p.nose), 1, () => put('nose')); on(...BOY.mouth, 0, 1, 1, () => put('m_' + p.mouth));
   });

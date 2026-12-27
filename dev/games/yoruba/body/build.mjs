@@ -163,7 +163,7 @@ const PAGE = [
 
   { part: 3, h: 'Help me at the hand', p: ['With his shoes on, he goes to fetch the water. Now the basin is full, and it is too heavy for him. In Yorùbá, when somebody does something to you, you often say which part of you it happens at. You say the person first, and then the part.'] },
   { id: 'help', h: 'Asking for help', before: ['Touch the two planks, or touch one of the people, and watch who goes into the middle.'], at: [scene('verb')], after: ['[[ràn lọ́wọ́|kit:ran_lowo_help]] means “to help”. The person who gets the help goes in the middle, and the hand comes at the end.'] },
-  { id: 'where', h: 'At the hand, at the mouth, at the ear', at: [scene('moments', 'help')], after: ['The order is the same in all three: what happens, then {mí}, “me”, then the part of me.'] },
+  { id: 'where', h: 'At the hand, at the mouth, at the ear', at: [scene('moments', 'help')], after: ['The order is the same in all three: what happens, then {mí}, “me”, then the part of me. <a href="../feelings/#done">It is the same when somebody makes you happy or sad.</a>'] },
   { id: 'child', h: 'The child in the ear', before: ['Your eardrum is {ọmọlétí}, “the child in the ear”. An old proverb says what that child eats.'], verse: [SAYING.child, 'Words are what the child of the ear eats.'], after: ['Oyekan Owomoyela, who collected it, says it is about people who behave badly and have to listen to a scolding.'], q: 'From The Good Person. Putting the proverb and the eardrum side by side is our own idea.' },
 
   { part: 4, h: 'What carries the body', p: ['With help, he can carry the water. “To carry” is [[gbé|kit:gbe_put]], and it is one of the most useful words you can learn, because so many other words are made from it.'] },
@@ -176,7 +176,7 @@ const PAGE = [
   { id: 'hurt', h: 'Where does it hurt?', before: ['Touch the place that hurts, and he will tell you how to say it.'], at: [scene('hurt')], after: ['For most parts you say the part, then {mi}, “my”, and then {ń dùn mí}, “is hurting me”. For the head and the stomach people have their own ways of saying it. {Orí ń fọ́ mi} says that your head is breaking you. For a stomach ache you say {inú}, your inside, and not {ikùn}, your belly.'], q: 'We have a recording of the whole sentence for the knee. The others are made in the same way, and for now you can hear the part of the body in each. The word for “hurt” sounds like the word for “sweet”, but it is a different word.' },
 
   { part: 6, h: 'Your inside and your face', p: ['The knee will get better, but the water is gone and the basin is cracked. How does he feel? In Yorùbá, most feelings happen in your inside, {inú}. Other people can only see your face, {ojú}.'] },
-  { id: 'feel', h: 'Look inside him', before: ['You can see his face. Can you tell how he is inside? Behind the round curtain is his inside.'], at: [scene('moments', 'feel')], q: 'These sentences are from two textbooks, by E. C. Rowlands and the University of Texas. They are not recorded yet.' },
+  { id: 'feel', h: 'Look inside him', before: ['You can see his face. Can you tell how he is inside? Behind the round curtain is his inside.'], at: [scene('moments', 'feel')], q: 'These sentences are from two textbooks, by E. C. Rowlands and the University of Texas. They are not recorded yet.', after: ['His sister has a whole day of this: hungry, thirsty, scared, shy, glad and in love. <a href="../feelings/#inside">Look inside her</a>, or <a href="../feelings/">hear how to say how you feel</a>.'] },
   { id: 'elder', h: 'Grandma keeps her face', before: ['Grandma comes out and sees the basin. Touch one of the round pictures to change what they both feel inside, and look at the two faces.'], verse: [SAYING.elder, 'An elder may have an unpleasant inside, but an elder does not have an unpleasant face.'], at: [scene('elder')], after: ['His face shows everything. Hers does not. The proverb asks an elder to keep a bad feeling inside, and not to let it reach the face.', 'And when nobody else can see what you did, there is {ọlọ́pàá-inú}, your conscience. It means “the police officer inside”.'], q: 'The proverb is from Owomoyela’s collection. The picture is our own.' },
   { id: 'feel-made', h: 'The names of the feelings', at: [cloths('ibanuje', 'imolara')], after: ['Sadness, {ìbànújẹ́}, has the inside in the middle of it. Anger is {ìbínú}, with the inside at the end, and shame is {ojútì}, with the face at the beginning. The word for any feeling, {ìmọ̀lára}, is something you know in your body.'] },
 
@@ -275,7 +275,7 @@ ${['hand', 'shoulder', 'arm', 'lip'].map((n) => btn(n, 2)).join('\n')}
 ${names}
 ${more}
 </main>
-<footer><a href="../thank-you-2/">Thank you in Yorùbá</a> <a href="../brother-sister/">Brother or sister in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../feelings/">Feelings in Yorùbá</a> <a href="../to-read/">To read in Yorùbá</a> <a href="../thank-you-2/">Thank you in Yorùbá</a> <a href="../brother-sister/">Brother or sister in Yorùbá</a> <a href="../../">All the games</a></footer>
 <script src="wall.js" defer></script>
 ${['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((f) => `<script src="${f.startsWith('..') ? f : '../thank-you/' + f}.js" defer></script>`).join('\n')}
 <script src="day.js" type="module"></script>

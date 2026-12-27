@@ -1,0 +1,17 @@
+/* what this page adds to ../body/page.css */
+.look[data-scene=hands] { max-width: none; margin-top: 0; }
+.look[data-scene=hands], .look[data-scene=ask], .look[data-scene=cold] { touch-action: pan-y; } .js .look[data-scene=hands] { align-self: stretch; width: 100%; }
+.look button[data-t=thing] { cursor: grab; } .look button[data-t=thing]:active { cursor: grabbing; }
+.asking .says { min-height: 3.2em; }
+main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 48px; padding: 4px 18px; border: 0; background: #234434; color: #f3ead6; font: 400 1.0625rem/1.2 Andika; cursor: pointer; } main .answer button.next[hidden] { display: none; } button.next:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
+#field { box-sizing: border-box; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+#field section { padding: 10px 0 14px; border-top: 1px solid #b8924a; transition: background .4s; } #field section.lit { background: #f3cf6b; }
+#field h4 { margin: 0 0 6px; font: 400 1.0625rem/1.3 Andika; color: #4c3a26; } #field h4 span { font-size: 1.375rem; color: #211c1b; }
+.cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.card { min-height: 52px; padding: 5px 12px 6px; border: 0; background: #20305e; color: #f3ead6; font: 400 1.25rem/1.15 Andika; text-align: left; cursor: pointer; } .card i { display: block; font-style: normal; font-size: .875rem; color: #e4d6b4; } .card[aria-expanded=true] { background: #a3281f; } .card:focus-visible, .piece:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
+.opened { margin: 8px 0 4px; padding: 10px 14px; background: #f3ead6; line-height: 1.45; } .opened p { margin: 0; } .opened p + p { margin-top: 6px; } .opened span[lang] { font-size: 1.1875rem; }
+.piece { font: 400 1.0625rem/1.3 Andika; color: #211c1b; } button.piece { min-height: 44px; padding: 4px 8px; border: 0; border-bottom: 3px solid #a3281f; background: none; cursor: pointer; }
+.nofield { columns: 14rem; padding: 0; list-style: none; }
+.look[data-scene=hinge] { max-width: 560px; }
+.pairs { display: grid; gap: 12px 24px; max-width: 1100px; margin: 0 auto; } @media (min-width: 760px) { .pairs { grid-template-columns: 1fr 1fr; } }
+.pairs > * { min-width: 0; width: 100%; }

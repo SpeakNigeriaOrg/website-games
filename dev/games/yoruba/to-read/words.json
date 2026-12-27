@@ -1,0 +1,2789 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "kawe": {
+   "yo": "kàwé",
+   "en": "to read",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ka",
+     "en": "to read",
+     "say": "cut:73327ae0:5-5"
+    },
+    {
+     "yo": "ìwé",
+     "en": "book",
+     "say": "cut:73327ae0:6-6"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "sise": {
+   "yo": "ṣiṣẹ́",
+   "en": "to work",
+   "say": "cut:f4ff4e00:2-2",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ṣe",
+     "en": "to do",
+     "say": "kit:se_to_do"
+    },
+    {
+     "yo": "iṣẹ́",
+     "en": "work"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "korin": {
+   "yo": "kọrin",
+   "en": "to sing",
+   "say": "kit:korin_sing",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kọ",
+     "en": "to sing",
+     "say": "kit:ko_recite"
+    },
+    {
+     "yo": "orin",
+     "en": "song",
+     "say": "kit:orin_song"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "powe": {
+   "yo": "pòwe",
+   "en": "to tell a proverb",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "pa",
+     "en": "to tell"
+    },
+    {
+     "yo": "òwe",
+     "en": "proverb"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "kowe": {
+   "yo": "kọ̀wé",
+   "en": "to write",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kọ",
+     "en": "to write",
+     "say": "kit:ko_write"
+    },
+    {
+     "yo": "ìwé",
+     "en": "book",
+     "say": "cut:73327ae0:6-6"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "kowe2": {
+   "yo": "kọ́wé",
+   "en": "to study",
+   "lost": true,
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kọ́",
+     "en": "to learn"
+    },
+    {
+     "yo": "ìwé",
+     "en": "book",
+     "say": "cut:73327ae0:6-6"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "iwe": {
+   "yo": "ìwé",
+   "en": "book, paper",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "wé",
+     "en": "to bind, to wrap"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "ise": {
+   "yo": "òṣìṣẹ́",
+   "en": "a worker",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ò",
+     "en": "one who"
+    },
+    {
+     "yo": "ṣe",
+     "en": "to do",
+     "say": "kit:se_to_do"
+    },
+    {
+     "yo": "iṣẹ́",
+     "en": "work"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  },
+  "akeko": {
+   "yo": "akẹ́kọ̀ọ́",
+   "en": "a student",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "a",
+     "en": "one who"
+    },
+    {
+     "yo": "kọ́",
+     "en": "to learn"
+    },
+    {
+     "yo": "ẹ̀kọ́",
+     "en": "lesson"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  },
+  "atawe": {
+   "yo": "atàwé",
+   "en": "a bookseller",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "a",
+     "en": "one who"
+    },
+    {
+     "yo": "tà",
+     "en": "to sell"
+    },
+    {
+     "yo": "ìwé",
+     "en": "book",
+     "say": "cut:73327ae0:6-6"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  },
+  "omuti": {
+   "yo": "ọ̀mùtí",
+   "en": "a drinker",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ọ̀",
+     "en": "one who"
+    },
+    {
+     "yo": "mu",
+     "en": "to drink",
+     "say": "kit:mu_to_drink"
+    },
+    {
+     "yo": "ọtí",
+     "en": "alcohol"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  }
+ },
+ "say": {
+  "kit:ka_read": {
+   "yo": "kà",
+   "audio": "audio/49dd1630-e11f-4609-a592-1f134dc4c4e7.mp3"
+  },
+  "kit:ko_write": {
+   "yo": "kọ",
+   "audio": "audio/e35177e8-ae3a-4df3-ac95-5ec9e837ccdb.mp3"
+  },
+  "kit:ko_recite": {
+   "yo": "kọ",
+   "audio": "audio/6cde57af-e17b-40db-9665-caeafc3391ca.mp3"
+  },
+  "kit:fo_wash": {
+   "yo": "fọ̀",
+   "audio": "audio/9238a30e-bd66-4edb-af57-792564ac5e39.mp3"
+  },
+  "kit:se_to_do": {
+   "yo": "ṣe",
+   "audio": "audio/16edee46-ac41-4410-b92a-669e2d57bf57.mp3"
+  },
+  "kit:pa_kill": {
+   "yo": "pa",
+   "audio": "audio/e814849a-4fe3-46e5-973f-f892168a490c.mp3"
+  },
+  "cut:73327ae0:6-6": {
+   "yo": "ìwé",
+   "audio": "audio/ex-73327ae0-1750-4386-9189-8f07120a3fb1.mp3",
+   "clip": [
+    2.53,
+    2.89
+   ]
+  },
+  "kit:orin_song": {
+   "yo": "orin",
+   "audio": "audio/ec4c3ced-c9d5-4929-8e0e-1f0e200f879f.mp3"
+  },
+  "kit:aso_cloth": {
+   "yo": "aṣọ",
+   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
+  },
+  "cut:73327ae0:5-5": {
+   "yo": "ka",
+   "audio": "audio/ex-73327ae0-1750-4386-9189-8f07120a3fb1.mp3",
+   "clip": [
+    2.28,
+    2.53
+   ]
+  },
+  "cut:465d0445:3-3": {
+   "yo": "fọ",
+   "audio": "audio/ex-465d0445-ca6a-49c3-953d-6fd8adecded2.mp3",
+   "clip": [
+    0.89,
+    1.34
+   ]
+  },
+  "cut:f751b38f:3-3": {
+   "yo": "lẹ́tà",
+   "audio": "audio/ex-f751b38f-7d2a-43f2-8883-3cea2392f10a.mp3",
+   "clip": [
+    1.01,
+    1.6
+   ]
+  },
+  "cut:73327ae0:5-6": {
+   "yo": "ka ìwé",
+   "audio": "audio/ex-73327ae0-1750-4386-9189-8f07120a3fb1.mp3",
+   "clip": [
+    2.28,
+    2.89
+   ]
+  },
+  "kit:isu_yam": {
+   "yo": "iṣu",
+   "audio": "audio/fa447583-1d7d-4f9c-a701-b9cee7974952.mp3"
+  },
+  "kit:iresi_rice": {
+   "yo": "ìrẹsì",
+   "audio": "audio/f1ded58d-e19c-4a07-b1d6-8f57ad3be801.mp3"
+  },
+  "kit:iyan_pounded_yam": {
+   "yo": "iyán",
+   "audio": "audio/dd747264-f81c-4250-9038-ed0d32bb08d5.mp3"
+  },
+  "cut:f751b38f:2-3": {
+   "yo": "kọ lẹ́tà",
+   "audio": "audio/ex-f751b38f-7d2a-43f2-8883-3cea2392f10a.mp3",
+   "clip": [
+    0.47,
+    1.6
+   ]
+  },
+  "kit:eyin_tooth": {
+   "yo": "eyín",
+   "audio": "audio/a66c183a-f0b5-49ce-b06c-77b0c39deda6.mp3"
+  },
+  "kit:n_is": {
+   "yo": "ń",
+   "audio": "audio/e0713444-9285-436f-ac0d-fcbbe581be02.mp3"
+  },
+  "ex:84057377": {
+   "yo": "O ṣe iṣẹ́ tó dára.",
+   "en": "You did a good job.",
+   "audio": "audio/ex-84057377-a826-4d3a-9e1d-d356ae40a449.mp3",
+   "at": [
+    0.41,
+    0.73,
+    1.01,
+    1.34,
+    1.52
+   ],
+   "end": 1.95
+  },
+  "ex:898088a5": {
+   "yo": "Mo ti jẹ oúnjẹ àárọ̀ mi.",
+   "en": "I have eaten my breakfast.",
+   "audio": "audio/ex-898088a5-1574-4057-afe1-ffe61f4993b2.mp3",
+   "at": [
+    0.01,
+    0.3,
+    0.52,
+    0.77,
+    1.26,
+    1.63
+   ],
+   "end": 2.05
+  },
+  "ex:cb94dd0b": {
+   "yo": "Àwòrán yìí rán mi létí ìgbà èwe mi.",
+   "en": "This picture reminds me of my childhood.",
+   "audio": "audio/ex-cb94dd0b-f219-443c-b250-2ea28652c642.mp3",
+   "at": [
+    0.01,
+    0.53,
+    0.75,
+    0.93,
+    1.05,
+    1.66,
+    2.02,
+    2.46
+   ],
+   "end": 2.59
+  },
+  "kit:oba_king": {
+   "yo": "ọba",
+   "audio": "audio/e5fb0d10-45c1-4632-9b8a-e503d8a86784.mp3"
+  },
+  "kit:oju_eye": {
+   "yo": "ojú",
+   "audio": "audio/a78c5d1d-04f9-40f0-ae11-401e98515da7.mp3"
+  },
+  "kit:enu_mouth": {
+   "yo": "ẹnu",
+   "audio": "audio/5ebbde5e-c303-4ce6-b42b-bd42fd758b3c.mp3"
+  },
+  "cut:f4ff4e00:2-2": {
+   "yo": "ṣiṣẹ́",
+   "audio": "audio/ex-f4ff4e00-51e2-48b7-b331-9f67d4c3542c.mp3",
+   "clip": [
+    0.7,
+    1.19
+   ]
+  },
+  "kit:korin_sing": {
+   "yo": "kọrin",
+   "audio": "audio/a9c48a1c-f41a-4994-af03-f4892b4d45e9.mp3"
+  },
+  "kit:mu_to_drink": {
+   "yo": "mu",
+   "audio": "audio/77d928ab-f654-40fd-aadc-8ded2c5bb278.mp3"
+  },
+  "kit:te_press": {
+   "yo": "tẹ̀",
+   "audio": "audio/bfb13317-de85-44d3-a29a-d2cf5b7549e3.mp3"
+  },
+  "kit:mo_know": {
+   "yo": "mọ̀",
+   "audio": "audio/10f67c42-8861-4997-a0a9-9296c2fe4adb.mp3"
+  },
+  "kit:so_say": {
+   "yo": "sọ",
+   "audio": "audio/6255d988-e4aa-43ed-93b3-73e37feb805a.mp3"
+  },
+  "kit:soro_talk": {
+   "yo": "sọ̀rọ̀",
+   "audio": "audio/a11d746f-6cf9-4e2a-abcf-bff94cb2da1a.mp3"
+  },
+  "kit:gba_to_take": {
+   "yo": "gbà",
+   "audio": "audio/955289bd-82ac-46a6-bbc3-249b32bf6dfc.mp3"
+  },
+  "kit:ere_game": {
+   "yo": "eré",
+   "audio": "audio/0be25cbd-6d5e-4e04-8163-715ca313b5a2.mp3"
+  },
+  "kit:sere_play": {
+   "yo": "ṣeré",
+   "audio": "audio/92d6efd6-0960-47df-9d37-57b945df5362.mp3"
+  },
+  "kit:jeun_eat": {
+   "yo": "jẹun",
+   "audio": "audio/16c23405-11e0-40fc-b088-360c9575df7f.mp3"
+  },
+  "kit:aye_world": {
+   "yo": "ayé",
+   "audio": "audio/a23be11f-c56d-403e-977f-8d8dbb3fa964.mp3"
+  },
+  "kit:gbe_put": {
+   "yo": "gbé",
+   "audio": "audio/96f7820c-2ba5-4e4f-89dd-b3c67c6d8599.mp3"
+  },
+  "kit:ina_fire": {
+   "yo": "iná",
+   "audio": "audio/f9742a3e-233a-4587-8174-2d03342bbd36.mp3"
+  },
+  "kit:dana_cook": {
+   "yo": "dáná",
+   "audio": "audio/743881a6-8d85-4a00-a824-5c68a458400e.mp3"
+  },
+  "kit:pana_extinguish_fire": {
+   "yo": "paná",
+   "audio": "audio/d25aaa6f-8865-4250-8614-cfdbcf5ef249.mp3"
+  },
+  "kit:ge_cut": {
+   "yo": "gé",
+   "audio": "audio/61e0158c-1502-4fe3-bd72-6561eb019d4c.mp3"
+  },
+  "kit:na_spend": {
+   "yo": "ná",
+   "audio": "audio/213d2b85-d094-41ad-90ab-7902f97b6698.mp3"
+  },
+  "kit:owo_money": {
+   "yo": "owó",
+   "audio": "audio/14828a88-5c8e-4cc7-8f94-f29d2f07d628.mp3"
+  },
+  "kit:sare_run": {
+   "yo": "sáré",
+   "audio": "audio/07d034c1-234f-49a4-8695-96bd9f594a93.mp3"
+  },
+  "kit:ran_send": {
+   "yo": "rán",
+   "audio": "audio/cf6417ad-8cd0-4794-a32a-1dc1bc918440.mp3"
+  },
+  "kit:sun_to_cry": {
+   "yo": "sun",
+   "audio": "audio/20b8c591-d390-4476-9522-3c91ba2b02bf.mp3"
+  },
+  "kit:sunkun_weep": {
+   "yo": "sunkún",
+   "audio": "audio/0db67ff5-492c-42fa-93e5-6d5aed2caa15.mp3"
+  },
+  "kit:rin_laugh": {
+   "yo": "rín",
+   "audio": "audio/c24a4366-8242-4817-9510-da227ad7c09a.mp3"
+  },
+  "kit:erin_smile": {
+   "yo": "ẹ̀rín",
+   "audio": "audio/d017af67-477e-45ca-96f7-9c0140cd152c.mp3"
+  },
+  "kit:rerin-in_laugh": {
+   "yo": "rẹ́rìn-ín",
+   "audio": "audio/b410e282-1f15-4af7-91bb-c6c482ab674c.mp3"
+  },
+  "kit:gba_sweep": {
+   "yo": "gbá",
+   "audio": "audio/7c9ccd04-f79b-4ef6-bd25-f98878bade9c.mp3"
+  },
+  "kit:ile_land": {
+   "yo": "ilẹ̀",
+   "audio": "audio/c1886f86-13c4-47d9-868c-b6d6be0781e7.mp3"
+  },
+  "kit:ile_home": {
+   "yo": "ilé",
+   "audio": "audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3"
+  },
+  "kit:eti_ear": {
+   "yo": "etí",
+   "audio": "audio/426c0970-424e-42db-8bdb-63cc72310ecc.mp3"
+  },
+  "kit:ranti_remember": {
+   "yo": "rántí",
+   "audio": "audio/c2d41a77-00ef-4712-8dc1-72b655dd8c5a.mp3"
+  },
+  "kit:ro_soft": {
+   "yo": "rọ̀",
+   "audio": "audio/d93c782c-ca7c-4280-805d-7e7be16aef3f.mp3"
+  },
+  "kit:ara_body": {
+   "yo": "ara",
+   "audio": "audio/89310098-56ed-469f-ace6-c94f13b9714e.mp3"
+  },
+  "ex:0235b1d2": {
+   "yo": "Mo fẹ́ jẹun.",
+   "en": "I want to eat.",
+   "audio": "audio/ex-0235b1d2-f098-484c-847d-6d5c32d4f0f2.mp3",
+   "at": [
+    0.15,
+    0.64,
+    0.94
+   ],
+   "end": 1.29
+  },
+  "ex:b92ba7e7": {
+   "yo": "Mo fẹ́ jẹ iṣu.",
+   "en": "I want to eat yam.",
+   "audio": "audio/ex-b92ba7e7-1f0d-45cb-823c-164f0a264d29.mp3",
+   "at": [
+    0.08,
+    0.31,
+    0.53,
+    0.79
+   ],
+   "end": 1.07
+  },
+  "ex:daf15c01": {
+   "yo": "Mo fẹ́ràn láti jẹ ìrẹsì.",
+   "en": "I like eating rice.",
+   "audio": "audio/ex-daf15c01-d233-4414-bd36-27eed7664c6b.mp3",
+   "at": [
+    0.84,
+    1.09,
+    1.49,
+    2.14,
+    2.67
+   ],
+   "end": 3.36
+  },
+  "ex:f751b38f": {
+   "yo": "Mo fẹ́ kọ lẹ́tà sí ọ̀rẹ́ mi.",
+   "en": "I want to write a letter to my friend.",
+   "audio": "audio/ex-f751b38f-7d2a-43f2-8883-3cea2392f10a.mp3",
+   "at": [
+    0.01,
+    0.19,
+    0.47,
+    1.01,
+    1.6,
+    1.77,
+    2.29
+   ],
+   "end": 2.85
+  },
+  "ex:143f5b4c": {
+   "yo": "Mo kọ orúkọ mi sí àtẹ́lẹwọ́ mi.",
+   "en": "I wrote my name on my palm.",
+   "audio": "audio/ex-143f5b4c-6d32-4d2d-a35a-5ad00a6e86c3.mp3",
+   "at": [
+    0.09,
+    0.29,
+    0.53,
+    1.16,
+    1.3,
+    1.94,
+    2.77
+   ],
+   "end": 2.93
+  },
+  "ex:465d0445": {
+   "yo": "A gbọ́dọ̀ máa fọ eyín wa lẹ́ẹ̀mejì lójúmọ́.",
+   "en": "We need to brush our teeth twice daily.",
+   "audio": "audio/ex-465d0445-ca6a-49c3-953d-6fd8adecded2.mp3",
+   "at": [
+    0.08,
+    0.35,
+    0.69,
+    0.89,
+    1.34,
+    1.73,
+    1.94,
+    2.83
+   ],
+   "end": 3.52
+  },
+  "ex:83408788": {
+   "yo": "Mo fọ àtẹ́lẹsẹ̀ mi lẹ́yìn eré.",
+   "en": "I washed the soles of my feet after playing.",
+   "audio": "audio/ex-83408788-f52b-4276-9ec5-dd1252e15d58.mp3",
+   "at": [
+    0.08,
+    0.35,
+    0.67,
+    1.32,
+    1.43,
+    1.95
+   ],
+   "end": 2.21
+  },
+  "ex:0c8e3d10": {
+   "yo": "Mo fẹ́ràn láti kọ orin.",
+   "en": "I like singing songs.",
+   "audio": "audio/ex-0c8e3d10-833e-47a0-ab0a-1a4f06aaaa83.mp3",
+   "at": [
+    0.01,
+    0.29,
+    0.67,
+    1.06,
+    1.24
+   ],
+   "end": 1.59
+  }
+ },
+ "hands": {
+  "read": {
+   "usual": {
+    "id": "book",
+    "name": "a book",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ka",
+       "en": "read",
+       "say": "cut:73327ae0:5-5"
+      },
+      {
+       "yo": "ìwé",
+       "en": "book",
+       "say": "cut:73327ae0:6-6"
+      }
+     ],
+     "say": "cut:73327ae0:5-6",
+     "made": "kàwé",
+     "is": "to read"
+    }
+   },
+   "things": [
+    {
+     "id": "letter",
+     "name": "a letter",
+     "row": {
+      "en": "To read a letter.",
+      "words": [
+       {
+        "yo": "ka",
+        "en": "read",
+        "say": "cut:73327ae0:5-5"
+       },
+       {
+        "yo": "lẹ́tà",
+        "en": "letter",
+        "say": "cut:f751b38f:3-3"
+       }
+      ]
+     }
+    },
+    {
+     "id": "bible",
+     "name": "the Bible",
+     "row": {
+      "en": "To read the Bible.",
+      "words": [
+       {
+        "yo": "ka",
+        "en": "read",
+        "say": "cut:73327ae0:5-5"
+       },
+       {
+        "yo": "Bíbélì",
+        "en": "Bible"
+       }
+      ]
+     }
+    },
+    {
+     "id": "news",
+     "name": "a newspaper",
+     "row": {
+      "en": "To read a newspaper.",
+      "words": [
+       {
+        "yo": "ka",
+        "en": "read",
+        "say": "cut:73327ae0:5-5"
+       },
+       {
+        "yo": "ìwé",
+        "en": "book",
+        "say": "cut:73327ae0:6-6"
+       },
+       {
+        "yo": "ìròyìn",
+        "en": "news"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "eat": {
+   "usual": {
+    "id": "thing",
+    "name": "food",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "jẹ",
+       "en": "eat"
+      },
+      {
+       "yo": "ohun",
+       "en": "thing"
+      }
+     ],
+     "made": "jẹun",
+     "is": "to eat"
+    }
+   },
+   "things": [
+    {
+     "id": "yam",
+     "name": "yam",
+     "row": {
+      "en": "To eat yam.",
+      "words": [
+       {
+        "yo": "jẹ",
+        "en": "eat"
+       },
+       {
+        "yo": "iṣu",
+        "en": "yam",
+        "say": "kit:isu_yam"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rice",
+     "name": "rice",
+     "row": {
+      "en": "To eat rice.",
+      "words": [
+       {
+        "yo": "jẹ",
+        "en": "eat"
+       },
+       {
+        "yo": "ìrẹsì",
+        "en": "rice",
+        "say": "kit:iresi_rice"
+       }
+      ]
+     }
+    },
+    {
+     "id": "pounded",
+     "name": "pounded yam",
+     "row": {
+      "en": "To eat pounded yam.",
+      "words": [
+       {
+        "yo": "jẹ",
+        "en": "eat"
+       },
+       {
+        "yo": "iyán",
+        "en": "pounded yam",
+        "say": "kit:iyan_pounded_yam"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "write": {
+   "usual": {
+    "id": "pad",
+    "name": "paper",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "kọ",
+       "en": "write",
+       "say": "kit:ko_write"
+      },
+      {
+       "yo": "ìwé",
+       "en": "paper",
+       "say": "cut:73327ae0:6-6"
+      }
+     ],
+     "made": "kọ̀wé",
+     "is": "to write"
+    }
+   },
+   "things": [
+    {
+     "id": "letter",
+     "name": "a letter",
+     "row": {
+      "en": "To write a letter.",
+      "words": [
+       {
+        "yo": "kọ",
+        "en": "write",
+        "say": "kit:ko_write"
+       },
+       {
+        "yo": "lẹ́tà",
+        "en": "letter",
+        "say": "cut:f751b38f:3-3"
+       }
+      ],
+      "say": "cut:f751b38f:2-3"
+     }
+    },
+    {
+     "id": "name",
+     "name": "a name",
+     "row": {
+      "en": "To write a name.",
+      "words": [
+       {
+        "yo": "kọ",
+        "en": "write",
+        "say": "kit:ko_write"
+       },
+       {
+        "yo": "orúkọ",
+        "en": "name"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "wash": {
+   "usual": {
+    "id": "clothes",
+    "name": "clothes",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "fọ",
+       "en": "wash",
+       "say": "cut:465d0445:3-3"
+      },
+      {
+       "yo": "aṣọ",
+       "en": "clothes",
+       "say": "kit:aso_cloth"
+      }
+     ],
+     "made": "fọṣọ",
+     "is": "to wash clothes"
+    }
+   },
+   "things": [
+    {
+     "id": "teeth",
+     "name": "teeth",
+     "row": {
+      "en": "To brush your teeth.",
+      "words": [
+       {
+        "yo": "fọ",
+        "en": "wash",
+        "say": "cut:465d0445:3-3"
+       },
+       {
+        "yo": "eyín",
+        "en": "teeth",
+        "say": "kit:eyin_tooth"
+       }
+      ]
+     }
+    },
+    {
+     "id": "sole",
+     "name": "the sole of a foot",
+     "row": {
+      "en": "To wash the soles of your feet.",
+      "words": [
+       {
+        "yo": "fọ",
+        "en": "wash",
+        "say": "cut:465d0445:3-3"
+       },
+       {
+        "yo": "àtẹ́lẹsẹ̀",
+        "en": "sole"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "ask": {
+  "doing": {
+   "en": "I am reading.",
+   "words": [
+    {
+     "yo": "mò",
+     "en": "I"
+    },
+    {
+     "yo": "ń",
+     "en": "now",
+     "say": "kit:n_is"
+    },
+    {
+     "yo": "kàwé",
+     "en": "read"
+    }
+   ]
+  },
+  "what": [
+   {
+    "en": "I am reading a book.",
+    "words": [
+     {
+      "yo": "mò",
+      "en": "I"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "ka",
+      "en": "read",
+      "say": "cut:73327ae0:5-5"
+     },
+     {
+      "yo": "ìwé",
+      "en": "book",
+      "say": "cut:73327ae0:6-6"
+     }
+    ]
+   },
+   {
+    "en": "I am reading the Bible.",
+    "words": [
+     {
+      "yo": "mò",
+      "en": "I"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "ka",
+      "en": "read",
+      "say": "cut:73327ae0:5-5"
+     },
+     {
+      "yo": "Bíbélì",
+      "en": "Bible"
+     }
+    ]
+   },
+   {
+    "en": "I am reading a newspaper.",
+    "words": [
+     {
+      "yo": "mò",
+      "en": "I"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "ka",
+      "en": "read",
+      "say": "cut:73327ae0:5-5"
+     },
+     {
+      "yo": "ìwé",
+      "en": "paper",
+      "say": "cut:73327ae0:6-6"
+     },
+     {
+      "yo": "ìròyìn",
+      "en": "news"
+     }
+    ]
+   }
+  ],
+  "things": [
+   {
+    "id": "book",
+    "name": "a book"
+   },
+   {
+    "id": "bible",
+    "name": "the Bible"
+   },
+   {
+    "id": "news",
+    "name": "a newspaper"
+   }
+  ],
+  "says": {
+   "what": {
+    "yes": "Yes. He asked what she was reading, and she told him.",
+    "no": "If he had asked that, she would only say that she is busy reading. But she has named the thing in her hands."
+   },
+   "doing": {
+    "yes": "Yes. He asked what she was doing. She did not say what was in her hands, because he did not ask.",
+    "no": "If he had asked that, she would have to name the thing. But she has only said what she is busy with."
+   }
+  }
+ },
+ "field": {
+  "words": [
+   {
+    "id": "kàwé",
+    "yo": "kàwé",
+    "en": "to read, to study",
+    "of": [
+     {
+      "yo": "kà",
+      "en": "to read",
+      "say": "kit:ka_read"
+     },
+     {
+      "yo": "ìwé",
+      "en": "book"
+     }
+    ]
+   },
+   {
+    "id": "kọ̀wé",
+    "yo": "kọ̀wé",
+    "en": "to write",
+    "of": [
+     {
+      "yo": "kọ",
+      "en": "to write",
+      "say": "kit:ko_write"
+     },
+     {
+      "yo": "ìwé",
+      "en": "book"
+     }
+    ]
+   },
+   {
+    "id": "kọ́wé",
+    "yo": "kọ́wé",
+    "en": "to study",
+    "of": [
+     {
+      "yo": "kọ́",
+      "en": "to learn"
+     },
+     {
+      "yo": "ìwé",
+      "en": "book"
+     }
+    ]
+   },
+   {
+    "id": "tàwé",
+    "yo": "tàwé",
+    "en": "to sell books",
+    "of": [
+     {
+      "yo": "tà",
+      "en": "to sell"
+     },
+     {
+      "yo": "ìwé",
+      "en": "book"
+     }
+    ]
+   },
+   {
+    "id": "tẹ̀wé",
+    "yo": "tẹ̀wé",
+    "en": "to print",
+    "of": [
+     {
+      "yo": "tẹ̀",
+      "en": "to press",
+      "say": "kit:te_press"
+     },
+     {
+      "yo": "ìwé",
+      "en": "book"
+     }
+    ]
+   },
+   {
+    "id": "mọ̀wé",
+    "yo": "mọ̀wé",
+    "en": "to be clever, educated",
+    "of": [
+     {
+      "yo": "mọ̀",
+      "en": "to know",
+      "say": "kit:mo_know"
+     },
+     {
+      "yo": "ìwé",
+      "en": "book"
+     }
+    ]
+   },
+   {
+    "id": "kọrin",
+    "yo": "kọrin",
+    "en": "to sing",
+    "of": [
+     {
+      "yo": "kọ",
+      "en": "to sing",
+      "say": "kit:ko_recite"
+     },
+     {
+      "yo": "orin",
+      "en": "song",
+      "say": "kit:orin_song"
+     }
+    ],
+    "say": "kit:korin_sing"
+   },
+   {
+    "id": "pòwe",
+    "yo": "pòwe",
+    "en": "to tell a proverb",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to tell"
+     },
+     {
+      "yo": "òwe",
+      "en": "proverb"
+     }
+    ]
+   },
+   {
+    "id": "pàlọ́",
+    "yo": "pàlọ́",
+    "en": "to tell a folktale",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to tell"
+     },
+     {
+      "yo": "àlọ́",
+      "en": "folktale"
+     }
+    ]
+   },
+   {
+    "id": "pìtàn",
+    "yo": "pìtàn",
+    "en": "to tell a story",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to tell"
+     },
+     {
+      "yo": "ìtàn",
+      "en": "story"
+     }
+    ]
+   },
+   {
+    "id": "parọ́",
+    "yo": "parọ́",
+    "en": "to tell a lie",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to tell"
+     },
+     {
+      "yo": "irọ́",
+      "en": "lie"
+     }
+    ]
+   },
+   {
+    "id": "pariwo",
+    "yo": "pariwo",
+    "en": "to make a noise",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to tell"
+     },
+     {
+      "yo": "ariwo",
+      "en": "noise"
+     }
+    ]
+   },
+   {
+    "id": "pidán",
+    "yo": "pidán",
+    "en": "to do magic",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to tell"
+     },
+     {
+      "yo": "idán",
+      "en": "magic"
+     }
+    ]
+   },
+   {
+    "id": "pàṣẹ",
+    "yo": "pàṣẹ",
+    "en": "to command",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to tell"
+     },
+     {
+      "yo": "àṣẹ",
+      "en": "authority"
+     }
+    ]
+   },
+   {
+    "id": "sọ̀rọ̀",
+    "yo": "sọ̀rọ̀",
+    "en": "to talk",
+    "of": [
+     {
+      "yo": "sọ",
+      "en": "to say",
+      "say": "kit:so_say"
+     },
+     {
+      "yo": "ọ̀rọ̀",
+      "en": "word"
+     }
+    ],
+    "say": "kit:soro_talk"
+   },
+   {
+    "id": "gbàdúrà",
+    "yo": "gbàdúrà",
+    "en": "to pray",
+    "of": [
+     {
+      "yo": "gbà",
+      "en": "to take",
+      "say": "kit:gba_to_take"
+     },
+     {
+      "yo": "àdúrà",
+      "en": "prayer"
+     }
+    ]
+   },
+   {
+    "id": "gbààwẹ̀",
+    "yo": "gbààwẹ̀",
+    "en": "to fast",
+    "of": [
+     {
+      "yo": "gbà",
+      "en": "to take",
+      "say": "kit:gba_to_take"
+     },
+     {
+      "yo": "ààwẹ̀",
+      "en": "a fast"
+     }
+    ]
+   },
+   {
+    "id": "ṣiṣẹ́",
+    "yo": "ṣiṣẹ́",
+    "en": "to work",
+    "of": [
+     {
+      "yo": "ṣe",
+      "en": "to do",
+      "say": "kit:se_to_do"
+     },
+     {
+      "yo": "iṣẹ́",
+      "en": "work"
+     }
+    ]
+   },
+   {
+    "id": "ṣeré",
+    "yo": "ṣeré",
+    "en": "to play",
+    "of": [
+     {
+      "yo": "ṣe",
+      "en": "to do",
+      "say": "kit:se_to_do"
+     },
+     {
+      "yo": "eré",
+      "en": "play",
+      "say": "kit:ere_game"
+     }
+    ],
+    "say": "kit:sere_play"
+   },
+   {
+    "id": "ṣèlérí",
+    "yo": "ṣèlérí",
+    "en": "to promise",
+    "of": [
+     {
+      "yo": "ṣe",
+      "en": "to do",
+      "say": "kit:se_to_do"
+     },
+     {
+      "yo": "ìlérí",
+      "en": "promise"
+     }
+    ]
+   },
+   {
+    "id": "ṣàlàyé",
+    "yo": "ṣàlàyé",
+    "en": "to explain",
+    "of": [
+     {
+      "yo": "ṣe",
+      "en": "to do",
+      "say": "kit:se_to_do"
+     },
+     {
+      "yo": "àlàyé",
+      "en": "explanation"
+     }
+    ]
+   },
+   {
+    "id": "ṣàwàdà",
+    "yo": "ṣàwàdà",
+    "en": "to joke",
+    "of": [
+     {
+      "yo": "ṣe",
+      "en": "to do",
+      "say": "kit:se_to_do"
+     },
+     {
+      "yo": "àwàdà",
+      "en": "joke"
+     }
+    ]
+   },
+   {
+    "id": "ṣètò",
+    "yo": "ṣètò",
+    "en": "to organise",
+    "of": [
+     {
+      "yo": "ṣe",
+      "en": "to do",
+      "say": "kit:se_to_do"
+     },
+     {
+      "yo": "ètò",
+      "en": "arrangement"
+     }
+    ]
+   },
+   {
+    "id": "ṣọdẹ",
+    "yo": "ṣọdẹ",
+    "en": "to hunt",
+    "of": [
+     {
+      "yo": "ṣe",
+      "en": "to do",
+      "say": "kit:se_to_do"
+     },
+     {
+      "yo": "ọdẹ",
+      "en": "a hunt"
+     }
+    ]
+   },
+   {
+    "id": "ṣèlú",
+    "yo": "ṣèlú",
+    "en": "to govern",
+    "of": [
+     {
+      "yo": "ṣe",
+      "en": "to do",
+      "say": "kit:se_to_do"
+     },
+     {
+      "yo": "ìlú",
+      "en": "town"
+     }
+    ],
+    "note": "To govern is to do the town."
+   },
+   {
+    "id": "jẹun",
+    "yo": "jẹun",
+    "en": "to eat",
+    "of": [
+     {
+      "yo": "jẹ",
+      "en": "to eat"
+     },
+     {
+      "yo": "ohun",
+      "en": "thing"
+     }
+    ],
+    "say": "kit:jeun_eat"
+   },
+   {
+    "id": "jayé",
+    "yo": "jayé",
+    "en": "to enjoy life",
+    "of": [
+     {
+      "yo": "jẹ",
+      "en": "to eat"
+     },
+     {
+      "yo": "ayé",
+      "en": "life, world",
+      "say": "kit:aye_world"
+     }
+    ]
+   },
+   {
+    "id": "jìyà",
+    "yo": "jìyà",
+    "en": "to suffer",
+    "of": [
+     {
+      "yo": "jẹ",
+      "en": "to eat"
+     },
+     {
+      "yo": "ìyà",
+      "en": "suffering"
+     }
+    ]
+   },
+   {
+    "id": "jèrè",
+    "yo": "jèrè",
+    "en": "to earn",
+    "of": [
+     {
+      "yo": "jẹ",
+      "en": "to eat"
+     },
+     {
+      "yo": "èrè",
+      "en": "reward"
+     }
+    ]
+   },
+   {
+    "id": "jọba",
+    "yo": "jọba",
+    "en": "to reign",
+    "of": [
+     {
+      "yo": "jẹ",
+      "en": "to eat"
+     },
+     {
+      "yo": "ọba",
+      "en": "king",
+      "say": "kit:oba_king"
+     }
+    ]
+   },
+   {
+    "id": "gbádùn",
+    "yo": "gbádùn",
+    "en": "to enjoy",
+    "of": [
+     {
+      "yo": "gbé",
+      "en": "to carry",
+      "say": "kit:gbe_put"
+     },
+     {
+      "yo": "adùn",
+      "en": "sweetness"
+     }
+    ],
+    "note": "To enjoy something is to carry its sweetness."
+   },
+   {
+    "id": "mutí",
+    "yo": "mutí",
+    "en": "to drink alcohol",
+    "of": [
+     {
+      "yo": "mu",
+      "en": "to drink",
+      "say": "kit:mu_to_drink"
+     },
+     {
+      "yo": "ọtí",
+      "en": "alcohol"
+     }
+    ]
+   },
+   {
+    "id": "pọnmi",
+    "yo": "pọnmi",
+    "en": "to fetch water",
+    "of": [
+     {
+      "yo": "pọn",
+      "en": "to fetch"
+     },
+     {
+      "yo": "omi",
+      "en": "water"
+     }
+    ]
+   },
+   {
+    "id": "dáná",
+    "yo": "dáná",
+    "en": "to cook",
+    "of": [
+     {
+      "yo": "dá",
+      "en": "to make"
+     },
+     {
+      "yo": "iná",
+      "en": "fire",
+      "say": "kit:ina_fire"
+     }
+    ],
+    "say": "kit:dana_cook",
+    "note": "First you make a fire, and then there is something to eat."
+   },
+   {
+    "id": "paná",
+    "yo": "paná",
+    "en": "to put out a fire",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to kill",
+      "say": "kit:pa_kill"
+     },
+     {
+      "yo": "iná",
+      "en": "fire",
+      "say": "kit:ina_fire"
+     }
+    ],
+    "say": "kit:pana_extinguish_fire",
+    "note": "You kill the fire. A lamp can be killed as well."
+   },
+   {
+    "id": "pẹja",
+    "yo": "pẹja",
+    "en": "to fish",
+    "of": [
+     {
+      "yo": "pa",
+      "en": "to kill",
+      "say": "kit:pa_kill"
+     },
+     {
+      "yo": "ẹja",
+      "en": "fish"
+     }
+    ]
+   },
+   {
+    "id": "gégi",
+    "yo": "gégi",
+    "en": "to cut wood",
+    "of": [
+     {
+      "yo": "gé",
+      "en": "to cut",
+      "say": "kit:ge_cut"
+     },
+     {
+      "yo": "igi",
+      "en": "tree"
+     }
+    ]
+   },
+   {
+    "id": "fọṣọ",
+    "yo": "fọṣọ",
+    "en": "to wash clothes",
+    "of": [
+     {
+      "yo": "fọ",
+      "en": "to wash"
+     },
+     {
+      "yo": "aṣọ",
+      "en": "clothes",
+      "say": "kit:aso_cloth"
+     }
+    ]
+   },
+   {
+    "id": "náwó",
+    "yo": "náwó",
+    "en": "to spend money",
+    "of": [
+     {
+      "yo": "ná",
+      "en": "to spend",
+      "say": "kit:na_spend"
+     },
+     {
+      "yo": "owó",
+      "en": "money",
+      "say": "kit:owo_money"
+     }
+    ]
+   },
+   {
+    "id": "sáré",
+    "yo": "sáré",
+    "en": "to run",
+    "of": [
+     {
+      "yo": "sá",
+      "en": "to run"
+     },
+     {
+      "yo": "eré",
+      "en": "a race"
+     }
+    ],
+    "say": "kit:sare_run"
+   },
+   {
+    "id": "jagun",
+    "yo": "jagun",
+    "en": "to wage war",
+    "of": [
+     {
+      "yo": "jà",
+      "en": "to fight"
+     },
+     {
+      "yo": "ogun",
+      "en": "war"
+     }
+    ]
+   },
+   {
+    "id": "ránṣẹ́",
+    "yo": "ránṣẹ́",
+    "en": "to send a message",
+    "of": [
+     {
+      "yo": "rán",
+      "en": "to send",
+      "say": "kit:ran_send"
+     },
+     {
+      "yo": "iṣẹ́",
+      "en": "work, errand"
+     }
+    ]
+   },
+   {
+    "id": "sunkún",
+    "yo": "sunkún",
+    "en": "to cry",
+    "of": [
+     {
+      "yo": "sun",
+      "en": "to cry",
+      "say": "kit:sun_to_cry"
+     },
+     {
+      "yo": "ẹkún",
+      "en": "tears"
+     }
+    ],
+    "say": "kit:sunkun_weep"
+   },
+   {
+    "id": "rẹ́rìn-ín",
+    "yo": "rẹ́rìn-ín",
+    "en": "to laugh",
+    "of": [
+     {
+      "yo": "rín",
+      "en": "to laugh",
+      "say": "kit:rin_laugh"
+     },
+     {
+      "yo": "ẹ̀rín",
+      "en": "a laugh",
+      "say": "kit:erin_smile"
+     }
+    ],
+    "say": "kit:rerin-in_laugh"
+   },
+   {
+    "id": "gbálẹ̀",
+    "yo": "gbálẹ̀",
+    "en": "to sweep",
+    "of": [
+     {
+      "yo": "gbá",
+      "en": "to sweep",
+      "say": "kit:gba_sweep"
+     },
+     {
+      "yo": "ilẹ̀",
+      "en": "the ground",
+      "say": "kit:ile_land"
+     }
+    ]
+   },
+   {
+    "id": "kúnlẹ̀",
+    "yo": "kúnlẹ̀",
+    "en": "to kneel",
+    "of": [
+     {
+      "yo": "kún",
+      "en": "to kneel"
+     },
+     {
+      "yo": "ilẹ̀",
+      "en": "the ground",
+      "say": "kit:ile_land"
+     }
+    ]
+   },
+   {
+    "id": "balẹ̀",
+    "yo": "balẹ̀",
+    "en": "to land",
+    "of": [
+     {
+      "yo": "bà",
+      "en": "to land"
+     },
+     {
+      "yo": "ilẹ̀",
+      "en": "the ground",
+      "say": "kit:ile_land"
+     }
+    ]
+   },
+   {
+    "id": "ṣẹlẹ̀",
+    "yo": "ṣẹlẹ̀",
+    "en": "to happen",
+    "of": [
+     {
+      "yo": "ṣẹ",
+      "en": "to happen"
+     },
+     {
+      "yo": "ilẹ̀",
+      "en": "the ground",
+      "say": "kit:ile_land"
+     }
+    ]
+   },
+   {
+    "id": "kọ́lé",
+    "yo": "kọ́lé",
+    "en": "to build a house",
+    "of": [
+     {
+      "yo": "kọ́",
+      "en": "to build"
+     },
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     }
+    ]
+   },
+   {
+    "id": "wọlé",
+    "yo": "wọlé",
+    "en": "to go in",
+    "of": [
+     {
+      "yo": "wọ̀",
+      "en": "to enter"
+     },
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     }
+    ]
+   },
+   {
+    "id": "jáde",
+    "yo": "jáde",
+    "en": "to go out",
+    "of": [
+     {
+      "yo": "já",
+      "en": ""
+     },
+     {
+      "yo": "òde",
+      "en": "outside"
+     }
+    ],
+    "note": "We have not found out what já is doing here."
+   },
+   {
+    "id": "tọ́jú",
+    "yo": "tọ́jú",
+    "en": "to look after",
+    "of": [
+     {
+      "yo": "tọ́",
+      "en": "to raise"
+     },
+     {
+      "yo": "ojú",
+      "en": "eye, face",
+      "say": "kit:oju_eye"
+     }
+    ]
+   },
+   {
+    "id": "ṣẹ́jú",
+    "yo": "ṣẹ́jú",
+    "en": "to blink",
+    "of": [
+     {
+      "yo": "ṣẹ́",
+      "en": "to break"
+     },
+     {
+      "yo": "ojú",
+      "en": "eye, face",
+      "say": "kit:oju_eye"
+     }
+    ]
+   },
+   {
+    "id": "pinnu",
+    "yo": "pinnu",
+    "en": "to decide",
+    "of": [
+     {
+      "yo": "pin",
+      "en": "to come to an end"
+     },
+     {
+      "yo": "ẹnu",
+      "en": "mouth",
+      "say": "kit:enu_mouth"
+     }
+    ]
+   },
+   {
+    "id": "rántí",
+    "yo": "rántí",
+    "en": "to remember",
+    "of": [
+     {
+      "yo": "rán",
+      "en": "to send",
+      "say": "kit:ran_send"
+     },
+     {
+      "yo": "etí",
+      "en": "ear",
+      "say": "kit:eti_ear"
+     }
+    ],
+    "say": "kit:ranti_remember",
+    "note": "You saw it open when somebody was reminded."
+   },
+   {
+    "id": "rọra",
+    "yo": "rọra",
+    "en": "to be careful",
+    "of": [
+     {
+      "yo": "rọ̀",
+      "en": "to be soft",
+      "say": "kit:ro_soft"
+     },
+     {
+      "yo": "ara",
+      "en": "body",
+      "say": "kit:ara_body"
+     }
+    ],
+    "note": "Make your body soft, and nothing breaks."
+   },
+   {
+    "id": "gbéra",
+    "yo": "gbéra",
+    "en": "to set off",
+    "of": [
+     {
+      "yo": "gbé",
+      "en": "to lift",
+      "say": "kit:gbe_put"
+     },
+     {
+      "yo": "ara",
+      "en": "body",
+      "say": "kit:ara_body"
+     }
+    ],
+    "note": "You lift your body, and you are on your way. An aeroplane does it too."
+   }
+  ],
+  "orders": {
+   "verb": [
+    {
+     "yo": "ṣe",
+     "t": "to do",
+     "ids": [
+      "ṣiṣẹ́",
+      "ṣeré",
+      "ṣèlérí",
+      "ṣàlàyé",
+      "ṣàwàdà",
+      "ṣètò",
+      "ṣọdẹ",
+      "ṣèlú"
+     ]
+    },
+    {
+     "yo": "pa",
+     "t": "to tell",
+     "ids": [
+      "pòwe",
+      "pàlọ́",
+      "pìtàn",
+      "parọ́",
+      "pariwo",
+      "pidán",
+      "pàṣẹ"
+     ]
+    },
+    {
+     "yo": "jẹ",
+     "t": "to eat",
+     "ids": [
+      "jẹun",
+      "jayé",
+      "jìyà",
+      "jèrè",
+      "jọba"
+     ]
+    },
+    {
+     "yo": "gbà",
+     "t": "to take",
+     "ids": [
+      "gbàdúrà",
+      "gbààwẹ̀"
+     ]
+    },
+    {
+     "yo": "pa",
+     "t": "to kill",
+     "ids": [
+      "paná",
+      "pẹja"
+     ]
+    },
+    {
+     "yo": "rán",
+     "t": "to send",
+     "ids": [
+      "ránṣẹ́",
+      "rántí"
+     ]
+    },
+    {
+     "t": "Verbs that you see only once here",
+     "ids": [
+      "kàwé",
+      "kọ̀wé",
+      "kọ́wé",
+      "tàwé",
+      "tẹ̀wé",
+      "mọ̀wé",
+      "kọrin",
+      "sọ̀rọ̀",
+      "gbádùn",
+      "mutí",
+      "pọnmi",
+      "dáná",
+      "gégi",
+      "fọṣọ",
+      "náwó",
+      "sáré",
+      "jagun",
+      "sunkún",
+      "rẹ́rìn-ín",
+      "gbálẹ̀",
+      "kúnlẹ̀",
+      "balẹ̀",
+      "ṣẹlẹ̀",
+      "kọ́lé",
+      "wọlé",
+      "jáde",
+      "tọ́jú",
+      "ṣẹ́jú",
+      "pinnu",
+      "rọra",
+      "gbéra"
+     ]
+    }
+   ],
+   "thing": [
+    {
+     "yo": "ìwé",
+     "t": "book, paper",
+     "ids": [
+      "kàwé",
+      "kọ̀wé",
+      "kọ́wé",
+      "tàwé",
+      "tẹ̀wé",
+      "mọ̀wé"
+     ]
+    },
+    {
+     "yo": "ilẹ̀",
+     "t": "the ground",
+     "ids": [
+      "gbálẹ̀",
+      "kúnlẹ̀",
+      "balẹ̀",
+      "ṣẹlẹ̀"
+     ]
+    },
+    {
+     "t": "A part of the body",
+     "ids": [
+      "tọ́jú",
+      "ṣẹ́jú",
+      "pinnu",
+      "rántí",
+      "rọra",
+      "gbéra"
+     ]
+    },
+    {
+     "t": "A place",
+     "ids": [
+      "ṣèlú",
+      "kọ́lé",
+      "wọlé",
+      "jáde"
+     ]
+    },
+    {
+     "t": "Something you say or sing",
+     "ids": [
+      "kọrin",
+      "pòwe",
+      "pàlọ́",
+      "pìtàn",
+      "parọ́",
+      "pariwo",
+      "pàṣẹ",
+      "sọ̀rọ̀",
+      "gbàdúrà",
+      "ṣèlérí",
+      "ṣàlàyé",
+      "ṣàwàdà"
+     ]
+    },
+    {
+     "t": "Food, water and fire",
+     "ids": [
+      "jẹun",
+      "mutí",
+      "pọnmi",
+      "dáná",
+      "paná"
+     ]
+    },
+    {
+     "t": "Something you can hold or catch",
+     "ids": [
+      "pẹja",
+      "gégi",
+      "fọṣọ",
+      "náwó"
+     ]
+    },
+    {
+     "t": "Something you do",
+     "ids": [
+      "pidán",
+      "gbààwẹ̀",
+      "ṣiṣẹ́",
+      "ṣeré",
+      "ṣètò",
+      "ṣọdẹ",
+      "sáré",
+      "jagun",
+      "ránṣẹ́",
+      "sunkún",
+      "rẹ́rìn-ín"
+     ]
+    },
+    {
+     "t": "What life brings you",
+     "ids": [
+      "jayé",
+      "jìyà",
+      "jèrè",
+      "jọba",
+      "gbádùn"
+     ]
+    }
+   ],
+   "far": [
+    {
+     "t": "You could have guessed it",
+     "ids": [
+      "kàwé",
+      "kọ̀wé",
+      "kọ́wé",
+      "tàwé",
+      "kọrin",
+      "pòwe",
+      "pàlọ́",
+      "pìtàn",
+      "parọ́",
+      "pariwo",
+      "sọ̀rọ̀",
+      "ṣiṣẹ́",
+      "ṣeré",
+      "ṣèlérí",
+      "ṣàlàyé",
+      "ṣàwàdà",
+      "ṣètò",
+      "ṣọdẹ",
+      "jẹun",
+      "mutí",
+      "pọnmi",
+      "pẹja",
+      "gégi",
+      "fọṣọ",
+      "náwó",
+      "sáré",
+      "jagun",
+      "sunkún",
+      "rẹ́rìn-ín",
+      "gbálẹ̀",
+      "kúnlẹ̀",
+      "balẹ̀",
+      "kọ́lé",
+      "wọlé",
+      "jáde"
+     ]
+    },
+    {
+     "t": "One step further",
+     "ids": [
+      "tẹ̀wé",
+      "mọ̀wé",
+      "pidán",
+      "pàṣẹ",
+      "gbàdúrà",
+      "gbààwẹ̀",
+      "ṣèlú",
+      "jayé",
+      "jìyà",
+      "jèrè",
+      "gbádùn",
+      "dáná",
+      "paná",
+      "ránṣẹ́",
+      "gbéra"
+     ]
+    },
+    {
+     "t": "You would never have guessed it",
+     "ids": [
+      "jọba",
+      "ṣẹlẹ̀",
+      "tọ́jú",
+      "ṣẹ́jú",
+      "pinnu",
+      "rántí",
+      "rọra"
+     ]
+    }
+   ],
+   "opens": [
+    {
+     "t": "It opens: somebody says the two words apart as well",
+     "ids": [
+      "kàwé",
+      "kọrin",
+      "sọ̀rọ̀",
+      "ṣiṣẹ́",
+      "jẹun",
+      "pọnmi",
+      "paná",
+      "gégi",
+      "fọṣọ",
+      "náwó",
+      "sáré",
+      "jagun",
+      "sunkún",
+      "rẹ́rìn-ín",
+      "gbálẹ̀",
+      "kọ́lé",
+      "rántí"
+     ]
+    },
+    {
+     "t": "It stays shut",
+     "ids": [
+      "jáde",
+      "tọ́jú"
+     ]
+    },
+    {
+     "t": "We have not found out yet",
+     "ids": [
+      "kọ̀wé",
+      "kọ́wé",
+      "tàwé",
+      "tẹ̀wé",
+      "mọ̀wé",
+      "pòwe",
+      "pàlọ́",
+      "pìtàn",
+      "parọ́",
+      "pariwo",
+      "pidán",
+      "pàṣẹ",
+      "gbàdúrà",
+      "gbààwẹ̀",
+      "ṣeré",
+      "ṣèlérí",
+      "ṣàlàyé",
+      "ṣàwàdà",
+      "ṣètò",
+      "ṣọdẹ",
+      "ṣèlú",
+      "jayé",
+      "jìyà",
+      "jèrè",
+      "jọba",
+      "gbádùn",
+      "mutí",
+      "dáná",
+      "pẹja",
+      "ránṣẹ́",
+      "kúnlẹ̀",
+      "balẹ̀",
+      "ṣẹlẹ̀",
+      "wọlé",
+      "ṣẹ́jú",
+      "pinnu",
+      "rọra",
+      "gbéra"
+     ]
+    }
+   ]
+  }
+ },
+ "cold": {
+  "water": {
+   "yo": "pọnmi",
+   "en": "to fetch water",
+   "of": [
+    {
+     "yo": "pọn",
+     "en": "to fetch"
+    },
+    {
+     "yo": "omi",
+     "en": "water"
+    }
+   ]
+  },
+  "wood": {
+   "yo": "gégi",
+   "en": "to cut wood",
+   "of": [
+    {
+     "yo": "gé",
+     "en": "to cut",
+     "say": "kit:ge_cut"
+    },
+    {
+     "yo": "igi",
+     "en": "tree"
+    }
+   ]
+  },
+  "house": {
+   "yo": "kọ́lé",
+   "en": "to build a house",
+   "of": [
+    {
+     "yo": "kọ́",
+     "en": "to build"
+    },
+    {
+     "yo": "ilé",
+     "en": "house",
+     "say": "kit:ile_home"
+    }
+   ]
+  },
+  "sweep": {
+   "yo": "gbálẹ̀",
+   "en": "to sweep",
+   "of": [
+    {
+     "yo": "gbá",
+     "en": "to sweep",
+     "say": "kit:gba_sweep"
+    },
+    {
+     "yo": "ilẹ̀",
+     "en": "the ground",
+     "say": "kit:ile_land"
+    }
+   ]
+  },
+  "wash": {
+   "yo": "fọṣọ",
+   "en": "to wash clothes",
+   "of": [
+    {
+     "yo": "fọ",
+     "en": "to wash"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "clothes",
+     "say": "kit:aso_cloth"
+    }
+   ]
+  },
+  "fish": {
+   "yo": "pẹja",
+   "en": "to fish",
+   "of": [
+    {
+     "yo": "pa",
+     "en": "to kill",
+     "say": "kit:pa_kill"
+    },
+    {
+     "yo": "ẹja",
+     "en": "fish"
+    }
+   ]
+  },
+  "fire": {
+   "yo": "paná",
+   "en": "to put out a fire",
+   "of": [
+    {
+     "yo": "pa",
+     "en": "to kill",
+     "say": "kit:pa_kill"
+    },
+    {
+     "yo": "iná",
+     "en": "fire",
+     "say": "kit:ina_fire"
+    }
+   ],
+   "say": "kit:pana_extinguish_fire"
+  },
+  "sell": {
+   "yo": "tàwé",
+   "en": "to sell books",
+   "of": [
+    {
+     "yo": "tà",
+     "en": "to sell"
+    },
+    {
+     "yo": "ìwé",
+     "en": "book"
+    }
+   ]
+  }
+ },
+ "coldOrder": [
+  "fish",
+  "house",
+  "sell",
+  "water",
+  "fire",
+  "sweep",
+  "wood",
+  "wash"
+ ],
+ "moments": {
+  "loose": [
+   {
+    "t": "Good work",
+    "pic": "star",
+    "act": "Give him the star",
+    "undo": "Touch it to do it again",
+    "blank": 4,
+    "row": {
+     "en": "You did a good job.",
+     "words": [
+      {
+       "yo": "O",
+       "en": "you"
+      },
+      {
+       "yo": "ṣe",
+       "en": "do"
+      },
+      {
+       "yo": "iṣẹ́",
+       "en": "work"
+      },
+      {
+       "yo": "tó",
+       "en": "that is"
+      },
+      {
+       "yo": "dára",
+       "en": "good"
+      }
+     ],
+     "say": "ex:84057377"
+    }
+   },
+   {
+    "t": "Breakfast",
+    "pic": "morning",
+    "act": "Lift the sun",
+    "undo": "Touch it to do it again",
+    "blank": 4,
+    "row": {
+     "en": "I have eaten my breakfast.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "jẹ",
+       "en": "eat"
+      },
+      {
+       "yo": "oúnjẹ",
+       "en": "food"
+      },
+      {
+       "yo": "àárọ̀",
+       "en": "of morning"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      }
+     ],
+     "say": "ex:898088a5"
+    }
+   },
+   {
+    "t": "To the front",
+    "pic": "front",
+    "act": "Carry the song to the front",
+    "undo": "Touch it to do it again",
+    "blank": 0,
+    "row": {
+     "en": "It was a song that Ade sang.",
+     "words": [
+      {
+       "yo": "orin",
+       "en": "song",
+       "say": "kit:orin_song"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      },
+      {
+       "yo": "Adé",
+       "en": "Ade"
+      },
+      {
+       "yo": "kọ",
+       "en": "sing",
+       "say": "kit:ko_recite"
+      }
+     ]
+    }
+   }
+  ],
+  "who": [
+   {
+    "t": "They call me",
+    "pic": "call",
+    "act": "Let the name reach him",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "They mentioned me.",
+     "words": [
+      {
+       "yo": "wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "dárúkọ",
+       "en": "call the name"
+      },
+      {
+       "yo": "mi",
+       "en": "of me"
+      }
+     ]
+    }
+   },
+   {
+    "t": "It reminds me",
+    "pic": "photo",
+    "act": "Give her the picture",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "This picture reminds me of my childhood.",
+     "words": [
+      {
+       "yo": "Àwòrán",
+       "en": "picture"
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      },
+      {
+       "yo": "rán",
+       "en": "send"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "létí",
+       "en": "at the ear"
+      },
+      {
+       "yo": "ìgbà",
+       "en": "time"
+      },
+      {
+       "yo": "èwe",
+       "en": "childhood"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      }
+     ],
+     "say": "ex:cb94dd0b"
+    }
+   }
+  ],
+  "far": [
+   {
+    "t": "Ruling",
+    "pic": "crown",
+    "act": "Put the crown on him",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "To eat king.",
+     "words": [
+      {
+       "yo": "jẹ",
+       "en": "to eat"
+      },
+      {
+       "yo": "ọba",
+       "en": "king",
+       "say": "kit:oba_king"
+      }
+     ],
+     "made": "jọba",
+     "is": "to become king, to reign"
+    }
+   },
+   {
+    "t": "Blinking",
+    "pic": "blink",
+    "act": "Close his eyes",
+    "undo": "Open his eyes again",
+    "row": {
+     "en": "To break the eye.",
+     "words": [
+      {
+       "yo": "ṣẹ́",
+       "en": "to break"
+      },
+      {
+       "yo": "ojú",
+       "en": "eye",
+       "say": "kit:oju_eye"
+      }
+     ],
+     "made": "ṣẹ́jú",
+     "is": "to blink"
+    }
+   },
+   {
+    "t": "Deciding",
+    "pic": "decide",
+    "act": "Pull the talk to its end",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "To end the mouth.",
+     "words": [
+      {
+       "yo": "pin",
+       "en": "to end"
+      },
+      {
+       "yo": "ẹnu",
+       "en": "mouth",
+       "say": "kit:enu_mouth"
+      }
+     ],
+     "made": "pinnu",
+     "is": "to decide"
+    }
+   }
+  ],
+  "people": [
+   {
+    "t": "A singer",
+    "pic": "singer",
+    "act": "Give her the song",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Someone who sings songs.",
+     "words": [
+      {
+       "yo": "a",
+       "en": "one who"
+      },
+      {
+       "yo": "kọ",
+       "en": "to sing",
+       "say": "kit:ko_recite"
+      },
+      {
+       "yo": "orin",
+       "en": "song",
+       "say": "kit:orin_song"
+      }
+     ],
+     "made": "akọrin",
+     "is": "a singer"
+    }
+   },
+   {
+    "t": "A fisherman",
+    "pic": "fisher",
+    "act": "Help him pull in the fish",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Someone who kills fish.",
+     "words": [
+      {
+       "yo": "a",
+       "en": "one who"
+      },
+      {
+       "yo": "pa",
+       "en": "to kill",
+       "say": "kit:pa_kill"
+      },
+      {
+       "yo": "ẹja",
+       "en": "fish"
+      }
+     ],
+     "made": "apẹja",
+     "is": "a fisherman"
+    }
+   },
+   {
+    "t": "A writer",
+    "pic": "writer",
+    "act": "Write to the end of the line",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Someone who writes.",
+     "words": [
+      {
+       "yo": "a",
+       "en": "one who"
+      },
+      {
+       "yo": "kọ",
+       "en": "to write",
+       "say": "kit:ko_write"
+      },
+      {
+       "yo": "ìwé",
+       "en": "paper",
+       "say": "cut:73327ae0:6-6"
+      }
+     ],
+     "made": "akọ̀wé",
+     "is": "a clerk, a writer"
+    }
+   }
+  ]
+ }
+}

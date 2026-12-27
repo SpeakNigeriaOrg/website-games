@@ -1,6 +1,6 @@
 {
  "about": "What is in the media bucket: path -> fingerprint. Written by tools/kit/publish.mjs, read by tools/assemble_site.mjs. Do not edit; commit it.",
- "version": "dfa2f33d5809",
+ "version": "d508abfc2aa7",
  "list": {
   "agbara-tones/thumb.jpg": "cdc9f1ad",
   "art/basket.png": "f9b0eca0",
@@ -2372,6 +2372,7 @@
   "yoruba/brother-sister/thumb.jpg": "974a3614",
   "yoruba/colours/thumb.png": "3737572a",
   "yoruba/colours/tile.jpg": "8921d9f2",
+  "yoruba/feelings/thumb.jpg": "79086f70",
   "yoruba/food/thumb.jpg": "b8aa41a2",
   "yoruba/forms/card/kids.webp": "3f7e6e87",
   "yoruba/forms/card/thumb.jpg": "b6210095",
@@ -2393,6 +2394,7 @@
   "yoruba/numbers/thumb.jpg": "a2406331",
   "yoruba/numbers/tile.jpg": "ea6a3aef",
   "yoruba/thank-you-2/thumb.jpg": "f842ada5",
-  "yoruba/thank-you/thumb.jpg": "e38e3866"
+  "yoruba/thank-you/thumb.jpg": "e38e3866",
+  "yoruba/to-read/thumb.jpg": "eb182394"
  }
 }

@@ -1,0 +1,6 @@
+/* what this page adds to ../body/page.css */
+.look.mirror { max-width: none; margin-top: 0; }
+.names.says li { display: block; padding: 7px 0 9px; } .names.says .en { display: block; font-size: 1rem; color: #4c3a26; } .names.says a { display: inline-flex; min-height: 44px; } .names.says li > a { min-height: 36px; } .names.says i { font-size: 1rem; } .names.says i a { min-height: 0; padding: 4px 0; font-size: 1.125rem; display: inline; } .names.says i span[lang] { color: #211c1b; }
+.names.says .short li { display: grid; padding: 0; }
+.answer ol { margin-top: .4em; }
+.js .look.mirror { align-self: stretch; width: 100%; }

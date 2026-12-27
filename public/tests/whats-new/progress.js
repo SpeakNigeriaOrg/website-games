@@ -3,6 +3,9 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-27T13:37', page: 'yoruba/to-read/', title: 'To read: a new page about kàwé', text: 'Why does “to read” have a book in it, and when do you leave the book out? Take the book out of a girl’s hands and give her a letter, find the question that belongs to an answer, sort 57 words in four ways, and read eight words you have never been taught.', look: [['What is in her hands', 'hands'], ['Two questions', 'ask'], ['Good work, said apart', 'loose'], ['Sort the words', 'words'], ['Read eight new words', 'cold']] },
+  { at: '2026-12-27T13:37', page: 'yoruba/feelings/', title: 'Feelings: a new page', text: 'The boy on the body page has a sister. Put hunger or fear on her, look inside her, turn “fear hits me” round into “I am afraid”, and find out what to say to somebody who is crying.', look: [['Touch a feeling', 'names'], ['Put it on her, then on him', 'visit'], ['Turn the sentence round', 'turn'], ['Dry his tears', 'say']] },
+  { at: '2026-12-27T13:37', page: 'yoruba/body/', title: 'Body parts and Feelings lead to each other', text: 'From the boy’s inside you can go to his sister’s, and back again.', look: [['Look inside him', 'feel']] },
   { at: '2026-12-27T11:58', page: 'yoruba/body/', title: 'Body parts: you do what the word says', text: 'You pull, rub or tap in each picture, and what you do is what the word means. When two words make a third, their boards fold together into it.', look: [['The day begins', 'day'], ['Lift with him', 'gbe-made'], ['Put his shoes where the sentence says', 'shoes']] },
   { at: '2026-12-27T11:23', page: 'yoruba/body/', title: 'Body parts: a boy who moves', text: 'He moves each part so that you can see which one it is. Thigh, chest, arm, navel and toe can be touched too, he turns round, and there are close views of his hand and mouth.', look: [['Touch the boy', 'c'], ['Every name on one chart', 'names']] },
   { at: '2026-12-27T11:04', page: 'yoruba/body/', title: 'Body parts: the rest of his day', text: 'Where his shoes are, what goes on inside him and on his face, helping by hand, what carries the body, where it hurts, and the evening with his family.', look: [['Look inside him', 'feel'], ['Help at the hand', 'help'], ['Where it hurts', 'hurt']] },
@@ -15,11 +18,12 @@ export const CHANGES = [
 // The lesson pages in the order I am working through them. state: done (rebuilt; still being improved), now, or small (the first short version).
 export const STATES = { now: 'Being built now', done: 'Rebuilt', small: 'First short version' };
 export const PAGES = [
-  { href: null, name: 'Feelings', state: 'now', text: 'Hungry, scared, angry, glad, tired: in Yorùbá the feeling often does something to you. It will link back and forth with the body page.' },
+  { href: 'yoruba/to-read/', name: 'To read: kà or kàwé?', state: 'done', text: 'Read, eat, write, wash: many Yorùbá verbs have the usual thing in their hands, and let go of it when you name another.' },
+  { href: 'yoruba/feelings/', name: 'Feelings', state: 'done', text: 'One girl’s day: hungry, scared, sad, glad and loved. It leads back and forth to the body page.' },
   { href: 'yoruba/body/', name: 'Body parts', state: 'done', text: 'One boy’s day, from waking to the evening with his family.' },
   { href: 'yoruba/thank-you-2/', name: 'Thank you', state: 'done', text: 'Many ways to thank people, and what they answer.' },
   { href: 'yoruba/heads-together/', name: 'Let’s put our heads together', state: 'done', text: 'One word, its story and its pieces.' },
-  { href: 'yoruba/how-are-you/', img: 'yoruba/how-are-you/thumb.jpg', name: 'Meeting somebody new', state: 'small', text: 'Four recorded lines at a door.' },
+  { href: 'yoruba/how-are-you/', img: 'yoruba/how-are-you/thumb.jpg', name: 'Meeting somebody new', state: 'now', text: 'Four recorded lines at a door.' },
   { href: 'yoruba/good-morning/', name: 'Morning and night', state: 'small', text: 'Three sentences about morning and night.' },
   { href: 'yoruba/mother-father/', img: 'yoruba/mother-father/tile.jpg', name: 'Mother or father?', state: 'small', text: 'Two parents and a new cap.' },
   { href: 'yoruba/brother-sister/', name: 'Brother or sister?', state: 'small', text: 'Four children in the order they were born.' },

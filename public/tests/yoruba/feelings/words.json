@@ -1,0 +1,1513 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "ibanuje": {
+   "yo": "ìbànújẹ́",
+   "en": "sadness",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "bà",
+     "en": "spoil",
+     "note": "bà and jẹ́ belong together. They mean “to spoil”, and the inside has gone in between them."
+    },
+    {
+     "yo": "inú",
+     "en": "inside"
+    },
+    {
+     "yo": "jẹ́",
+     "en": "spoil",
+     "note": "bà and jẹ́ belong together. They mean “to spoil”, and the inside has gone in between them."
+    }
+   ],
+   "seam": [
+    1,
+    2.5,
+    5
+   ]
+  },
+  "ibinu": {
+   "yo": "ìbínú",
+   "en": "anger",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "bí",
+     "en": "to anger"
+    },
+    {
+     "yo": "inú",
+     "en": "inside"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  },
+  "idunnu": {
+   "yo": "ìdùnnú",
+   "en": "happiness",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "dùn",
+     "en": "be sweet"
+    },
+    {
+     "yo": "inú",
+     "en": "inside"
+    }
+   ],
+   "seam": [
+    1,
+    4
+   ]
+  },
+  "onisuuru": {
+   "yo": "onísùúrù",
+   "en": "a patient person",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "sùúrù",
+     "en": "patience"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "alaaanu": {
+   "yo": "aláàánú",
+   "en": "a kind person",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "àánú",
+     "en": "pity, mercy"
+    }
+   ],
+   "seam": [
+    2.5
+   ]
+  },
+  "igboya": {
+   "yo": "ìgboyà",
+   "en": "courage",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "gbó",
+     "en": "be ripe"
+    },
+    {
+     "yo": "àyà",
+     "en": "chest",
+     "say": "kit:aya_chest"
+    }
+   ],
+   "seam": [
+    1,
+    3.5
+   ]
+  },
+  "iyalenu": {
+   "yo": "ìyàlẹ́nu",
+   "en": "surprise",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "yà",
+     "en": "split open"
+    },
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "ẹnu",
+     "en": "mouth",
+     "say": "kit:enu_mouth"
+    }
+   ],
+   "seam": [
+    1,
+    3,
+    4.5
+   ]
+  },
+  "ayanfe": {
+   "yo": "àyànfẹ́",
+   "en": "the chosen one, beloved",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "à",
+     "en": ""
+    },
+    {
+     "yo": "yàn",
+     "en": "choose"
+    },
+    {
+     "yo": "fẹ́",
+     "en": "love",
+     "say": "kit:fe_want"
+    }
+   ],
+   "seam": [
+    1,
+    4
+   ]
+  },
+  "aridunnu": {
+   "yo": "àrídùnnú",
+   "en": "one who is a joy to see",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "à",
+     "en": ""
+    },
+    {
+     "yo": "rí",
+     "en": "see",
+     "say": "kit:ri_see"
+    },
+    {
+     "yo": "dùnnú",
+     "en": "be happy"
+    }
+   ],
+   "seam": [
+    1,
+    3
+   ]
+  }
+ },
+ "say": {
+  "kit:mi_my": {
+   "yo": "mi",
+   "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
+  },
+  "kit:mo_i": {
+   "yo": "mo",
+   "audio": "audio/12dd4a84-d281-488e-9a4f-d48b4f7e75d6.mp3"
+  },
+  "kit:ma_not": {
+   "yo": "má",
+   "audio": "audio/3f1ea2d5-896d-4fe6-9258-30859e0138b4.mp3"
+  },
+  "kit:n_is": {
+   "yo": "ń",
+   "audio": "audio/e0713444-9285-436f-ac0d-fcbbe581be02.mp3"
+  },
+  "kit:oju_eye": {
+   "yo": "ojú",
+   "audio": "audio/a78c5d1d-04f9-40f0-ae11-401e98515da7.mp3"
+  },
+  "kit:eye_bird": {
+   "yo": "ẹyẹ",
+   "audio": "audio/d3987d7a-29c3-42c0-97b6-605e9ca00d32.mp3"
+  },
+  "ex:83ede680": {
+   "yo": "Mo fẹ́ràn rẹ.",
+   "en": "I love you.",
+   "audio": "audio/ex-83ede680-984d-420a-bdd0-aa2f17631ad2.mp3",
+   "at": [
+    0.43,
+    0.81,
+    1.23
+   ],
+   "end": 1.54
+  },
+  "ex:b52f48dd": {
+   "yo": "Ebi ń pa mí.",
+   "en": "I am hungry.",
+   "audio": "audio/ex-b52f48dd-a8ea-49de-8e6d-312629993bbd.mp3",
+   "at": [
+    0.09,
+    0.45,
+    0.56,
+    0.75
+   ],
+   "end": 0.93
+  },
+  "kit:ebi_hunger": {
+   "yo": "ebi",
+   "audio": "audio/aa8ca8a5-1ebd-450b-8c70-b67745336cd1.mp3"
+  },
+  "kit:pa_kill": {
+   "yo": "pa",
+   "audio": "audio/e814849a-4fe3-46e5-973f-f892168a490c.mp3"
+  },
+  "kit:mu_take": {
+   "yo": "mú",
+   "audio": "audio/184f1328-812f-4468-94ee-11b991d1040a.mp3"
+  },
+  "kit:aya_chest": {
+   "yo": "àyà",
+   "audio": "audio/7de1ab59-1aa4-40b0-84ee-77820b0b13ed.mp3"
+  },
+  "ex:a89ae14a": {
+   "yo": "Ó tẹ̀ mí ní ìwé mọ́lẹ̀.",
+   "en": "He/She stepped on my book.",
+   "audio": "audio/ex-a89ae14a-9c87-4879-9840-d653e5e69f8c.mp3",
+   "at": [
+    0.08,
+    0.27,
+    0.49,
+    0.58,
+    1.17,
+    1.39
+   ],
+   "end": 1.76
+  },
+  "ex:c34969d1": {
+   "yo": "Ẹ̀rín ọmọ náà dùn mọ́ mi.",
+   "en": "The child's laughter pleases me.",
+   "audio": "audio/ex-c34969d1-d2f0-43f6-b6f7-645315110199.mp3",
+   "at": [
+    0.07,
+    0.63,
+    0.81,
+    1.25,
+    1.49,
+    1.71
+   ],
+   "end": 1.92
+  },
+  "ex:08a5ef78": {
+   "yo": "Má sunkún, ohun gbogbo máa dára.",
+   "en": "Don’t cry, everything will be fine.",
+   "audio": "audio/ex-08a5ef78-5697-427f-81e5-927827f99a53.mp3",
+   "at": [
+    0.09,
+    0.42,
+    1.17,
+    1.53,
+    1.88,
+    2.13
+   ],
+   "end": 2.47
+  },
+  "ex:3cb41c38": {
+   "yo": "Má ṣe bẹ̀rù.",
+   "en": "Don’t be afraid.",
+   "audio": "audio/ex-3cb41c38-c483-430a-b9ce-f8c1a3136fa4.mp3",
+   "at": [
+    0.09,
+    0.37,
+    0.65
+   ],
+   "end": 0.94
+  },
+  "kit:pele_sorry": {
+   "yo": "pẹ̀lẹ́",
+   "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
+  },
+  "kit:rin_laugh": {
+   "yo": "rín",
+   "audio": "audio/c24a4366-8242-4817-9510-da227ad7c09a.mp3"
+  },
+  "kit:erin_smile": {
+   "yo": "ẹ̀rín",
+   "audio": "audio/d017af67-477e-45ca-96f7-9c0140cd152c.mp3"
+  },
+  "kit:sun_to_cry": {
+   "yo": "sun",
+   "audio": "audio/20b8c591-d390-4476-9522-3c91ba2b02bf.mp3"
+  },
+  "ex:a5172df1": {
+   "yo": "Ìyá rẹ́rìn-ín músẹ́ sí ọmọ rẹ̀.",
+   "en": "Mother smiled at her child.",
+   "audio": "audio/ex-a5172df1-b65e-45d7-b8a2-97b505c2102e.mp3",
+   "at": [
+    0.02,
+    0.45,
+    0.83,
+    1.71,
+    1.97,
+    2.27
+   ],
+   "end": 2.59
+  },
+  "ex:51c1fa00": {
+   "yo": "Mo nífẹ̀ẹ́ àwọn àbúrò mi gan-an.",
+   "en": "I love my younger sibling very much.",
+   "audio": "audio/ex-51c1fa00-39f6-4c06-9096-026ad90f1a3b.mp3",
+   "at": [
+    0.01,
+    0.11,
+    0.73,
+    0.96,
+    1.53,
+    1.68
+   ],
+   "end": 2.41
+  },
+  "ex:aab1b437": {
+   "yo": "Ìfẹ́ àwọn òbí fún ọmọ wọn kò ní òpin.",
+   "en": "Parents' love for their child has no end.",
+   "audio": "audio/ex-aab1b437-0f64-4b95-af4d-57a70e681555.mp3",
+   "at": [
+    0.18,
+    0.99,
+    1.58,
+    2.19,
+    2.33,
+    2.83,
+    3.04,
+    3.23,
+    3.48
+   ],
+   "end": 3.99
+  },
+  "kit:fe_want": {
+   "yo": "fẹ́",
+   "audio": "audio/c06423d3-f7d5-4407-a354-11c2af34f697.mp3"
+  },
+  "kit:enu_mouth": {
+   "yo": "ẹnu",
+   "audio": "audio/5ebbde5e-c303-4ce6-b42b-bd42fd758b3c.mp3"
+  },
+  "kit:ri_see": {
+   "yo": "rí",
+   "audio": "audio/daef2462-ee29-4aa8-bf6e-25ea01137894.mp3"
+  },
+  "kit:rerin-in_laugh": {
+   "yo": "rẹ́rìn-ín",
+   "audio": "audio/b410e282-1f15-4af7-91bb-c6c482ab674c.mp3"
+  },
+  "kit:sunkun_weep": {
+   "yo": "sunkún",
+   "audio": "audio/0db67ff5-492c-42fa-93e5-6d5aed2caa15.mp3"
+  },
+  "kit:ife_love": {
+   "yo": "ìfẹ́",
+   "audio": "audio/5f067ffb-5ef5-436c-bb1d-59303ca7deda.mp3"
+  }
+ },
+ "feel": {
+  "happy": {
+   "name": "happy",
+   "yo": "Inú mi dùn",
+   "en": "My inside is sweet."
+  },
+  "sad": {
+   "name": "sad",
+   "yo": "Inú mi bàjẹ́",
+   "en": "My inside is spoilt."
+  },
+  "angry": {
+   "name": "angry",
+   "yo": "Inú bí mi",
+   "en": "My inside angers me."
+  },
+  "scared": {
+   "name": "scared",
+   "yo": "Ẹ̀rù ń bà mí",
+   "en": "Fear is hitting me."
+  },
+  "ashamed": {
+   "name": "ashamed",
+   "yo": "Ojú tì mí",
+   "en": "My face shames me."
+  },
+  "love": {
+   "name": "in love",
+   "yo": "Mo fẹ́ràn rẹ",
+   "en": "I love you.",
+   "say": "ex:83ede680"
+  },
+  "hungry": {
+   "name": "hungry",
+   "yo": "Ebi ń pa mí",
+   "en": "Hunger is killing me.",
+   "say": "ex:b52f48dd"
+  },
+  "thirsty": {
+   "name": "thirsty",
+   "yo": "Òǹgbẹ ń gbẹ mí",
+   "en": "Thirst is drying me."
+  },
+  "cold": {
+   "name": "cold",
+   "yo": "Òtútù ń mú mi",
+   "en": "Cold is holding me."
+  },
+  "sleepy": {
+   "name": "sleepy",
+   "yo": "Oorun ń kùn mí",
+   "en": "Sleep is coming over me."
+  },
+  "tired": {
+   "name": "tired",
+   "yo": "Ó rẹ̀ mí",
+   "en": "It has tired me."
+  },
+  "calm": {
+   "name": "calm",
+   "yo": "Ọkàn mi balẹ̀",
+   "en": "My heart has landed."
+  }
+ },
+ "visit": {
+  "hunger": {
+   "name": "hunger",
+   "me": {
+    "en": "I am hungry.",
+    "words": [
+     {
+      "yo": "ebi",
+      "en": "hunger",
+      "say": "kit:ebi_hunger"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "pa",
+      "en": "kills",
+      "say": "kit:pa_kill"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ],
+    "say": "ex:b52f48dd"
+   },
+   "him": {
+    "en": "He is hungry.",
+    "words": [
+     {
+      "yo": "ebi",
+      "en": "hunger",
+      "say": "kit:ebi_hunger"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "pa",
+      "en": "kills",
+      "say": "kit:pa_kill"
+     },
+     {
+      "yo": "á",
+      "en": "him"
+     }
+    ]
+   }
+  },
+  "thirst": {
+   "name": "thirst",
+   "me": {
+    "en": "I am thirsty.",
+    "words": [
+     {
+      "yo": "òǹgbẹ",
+      "en": "thirst"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "gbẹ",
+      "en": "dries"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ]
+   },
+   "him": {
+    "en": "He is thirsty.",
+    "words": [
+     {
+      "yo": "òǹgbẹ",
+      "en": "thirst"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "gbẹ",
+      "en": "dries"
+     },
+     {
+      "yo": "ẹ́",
+      "en": "him"
+     }
+    ]
+   }
+  },
+  "cold": {
+   "name": "cold",
+   "me": {
+    "en": "I am cold.",
+    "words": [
+     {
+      "yo": "òtútù",
+      "en": "cold"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "mú",
+      "en": "holds",
+      "say": "kit:mu_take"
+     },
+     {
+      "yo": "mi",
+      "en": "me"
+     }
+    ]
+   },
+   "him": {
+    "en": "He is cold.",
+    "words": [
+     {
+      "yo": "òtútù",
+      "en": "cold"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "mú",
+      "en": "holds",
+      "say": "kit:mu_take"
+     },
+     {
+      "yo": "u",
+      "en": "him"
+     }
+    ]
+   }
+  },
+  "fear": {
+   "name": "fear",
+   "me": {
+    "en": "I am scared.",
+    "words": [
+     {
+      "yo": "ẹ̀rù",
+      "en": "fear"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "bà",
+      "en": "hits"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ]
+   },
+   "him": {
+    "en": "He is scared.",
+    "words": [
+     {
+      "yo": "ẹ̀rù",
+      "en": "fear"
+     },
+     {
+      "yo": "ń",
+      "en": "now",
+      "say": "kit:n_is"
+     },
+     {
+      "yo": "bà",
+      "en": "hits"
+     },
+     {
+      "yo": "á",
+      "en": "him"
+     }
+    ]
+   }
+  }
+ },
+ "load": [
+  null,
+  {
+   "en": "I am a little tired.",
+   "words": [
+    {
+     "yo": "ó",
+     "en": "it"
+    },
+    {
+     "yo": "rẹ̀",
+     "en": "tires"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    },
+    {
+     "yo": "díẹ̀",
+     "en": "a little"
+    }
+   ]
+  },
+  {
+   "en": "I am tired.",
+   "words": [
+    {
+     "yo": "ó",
+     "en": "it"
+    },
+    {
+     "yo": "rẹ̀",
+     "en": "tires"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ]
+  },
+  {
+   "en": "I am very tired.",
+   "words": [
+    {
+     "yo": "ó",
+     "en": "it"
+    },
+    {
+     "yo": "rẹ̀",
+     "en": "tires"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    },
+    {
+     "yo": "gan-an",
+     "en": "very"
+    }
+   ]
+  }
+ ],
+ "turn": {
+  "fear": [
+   {
+    "en": "Fear hits me.",
+    "words": [
+     {
+      "yo": "ẹ̀rù",
+      "en": "fear"
+     },
+     {
+      "yo": "bà",
+      "en": "hits"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ]
+   },
+   {
+    "en": "I am afraid.",
+    "words": [
+     {
+      "yo": "mo",
+      "en": "I",
+      "say": "kit:mo_i"
+     },
+     {
+      "yo": "bẹ̀rù",
+      "en": "fear"
+     }
+    ],
+    "parts": [
+     {
+      "yo": "mo",
+      "en": "I",
+      "say": "kit:mo_i"
+     },
+     {
+      "yo": "bà",
+      "en": "hit"
+     },
+     {
+      "yo": "ẹ̀rù",
+      "en": "fear"
+     }
+    ]
+   },
+   {
+    "en": "Don’t be afraid!",
+    "words": [
+     {
+      "yo": "má",
+      "en": "don’t",
+      "say": "kit:ma_not"
+     },
+     {
+      "yo": "bẹ̀rù",
+      "en": "fear"
+     }
+    ]
+   }
+  ],
+  "anger": [
+   {
+    "en": "My inside angers me.",
+    "words": [
+     {
+      "yo": "inú",
+      "en": "inside"
+     },
+     {
+      "yo": "bí",
+      "en": "angers"
+     },
+     {
+      "yo": "mi",
+      "en": "me"
+     }
+    ]
+   },
+   {
+    "en": "I am angry.",
+    "words": [
+     {
+      "yo": "mo",
+      "en": "I",
+      "say": "kit:mo_i"
+     },
+     {
+      "yo": "bínú",
+      "en": "be angry"
+     }
+    ],
+    "parts": [
+     {
+      "yo": "mo",
+      "en": "I",
+      "say": "kit:mo_i"
+     },
+     {
+      "yo": "bí",
+      "en": "anger"
+     },
+     {
+      "yo": "inú",
+      "en": "inside"
+     }
+    ]
+   },
+   {
+    "en": "Don’t be angry! Sorry!",
+    "words": [
+     {
+      "yo": "má",
+      "en": "don’t",
+      "say": "kit:ma_not"
+     },
+     {
+      "yo": "bínú",
+      "en": "be angry"
+     }
+    ]
+   }
+  ],
+  "shame": [
+   {
+    "en": "My face shames me.",
+    "words": [
+     {
+      "yo": "ojú",
+      "en": "face",
+      "say": "kit:oju_eye"
+     },
+     {
+      "yo": "tì",
+      "en": "shames"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ]
+   },
+   {
+    "en": "I am shy.",
+    "words": [
+     {
+      "yo": "mo",
+      "en": "I",
+      "say": "kit:mo_i"
+     },
+     {
+      "yo": "tijú",
+      "en": "be shy"
+     }
+    ],
+    "parts": [
+     {
+      "yo": "mo",
+      "en": "I",
+      "say": "kit:mo_i"
+     },
+     {
+      "yo": "tì",
+      "en": "shame"
+     },
+     {
+      "yo": "ojú",
+      "en": "face",
+      "say": "kit:oju_eye"
+     }
+    ]
+   },
+   {
+    "en": "Don’t be shy!",
+    "words": [
+     {
+      "yo": "má",
+      "en": "don’t",
+      "say": "kit:ma_not"
+     },
+     {
+      "yo": "tijú",
+      "en": "be shy"
+     }
+    ]
+   }
+  ]
+ },
+ "moments": {
+  "inside": [
+   {
+    "t": "Sweet",
+    "pic": "sweeten",
+    "act": "Give her the orange",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am happy.",
+     "words": [
+      {
+       "yo": "Inú",
+       "en": "inside"
+      },
+      {
+       "yo": "mi",
+       "en": "my",
+       "say": "kit:mi_my"
+      },
+      {
+       "yo": "dùn",
+       "en": "is sweet"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Spoilt",
+    "pic": "spoil",
+    "act": "Pull the cloud over",
+    "undo": "Pull the cloud away again",
+    "row": {
+     "en": "I am sad.",
+     "words": [
+      {
+       "yo": "Inú",
+       "en": "inside"
+      },
+      {
+       "yo": "mi",
+       "en": "my",
+       "say": "kit:mi_my"
+      },
+      {
+       "yo": "bàjẹ́",
+       "en": "is spoilt"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Snapped",
+    "pic": "snap",
+    "act": "Pull until it snaps",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I got a fright.",
+     "words": [
+      {
+       "yo": "Àyà",
+       "en": "chest",
+       "say": "kit:aya_chest"
+      },
+      {
+       "yo": "mi",
+       "en": "my",
+       "say": "kit:mi_my"
+      },
+      {
+       "yo": "já",
+       "en": "snaps"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Landed",
+    "pic": "land",
+    "act": "Bring her heart down to the ground",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I feel calm again.",
+     "words": [
+      {
+       "yo": "Ọkàn",
+       "en": "heart"
+      },
+      {
+       "yo": "mi",
+       "en": "my",
+       "say": "kit:mi_my"
+      },
+      {
+       "yo": "balẹ̀",
+       "en": "has landed"
+      }
+     ]
+    }
+   }
+  ],
+  "done": [
+   {
+    "t": "On my book",
+    "pic": "step",
+    "act": "Let him walk past her",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "He stepped on my book.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "he"
+      },
+      {
+       "yo": "tẹ̀",
+       "en": "press"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "ìwé",
+       "en": "book"
+      },
+      {
+       "yo": "mọ́lẹ̀",
+       "en": "down"
+      }
+     ],
+     "say": "ex:a89ae14a"
+    },
+    "then": {
+     "en": "He made me sad.",
+     "words": [
+      {
+       "yo": "ó",
+       "en": "he"
+      },
+      {
+       "yo": "bà",
+       "en": "spoil"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "nínú",
+       "en": "at the inside"
+      },
+      {
+       "yo": "jẹ́",
+       "en": "spoil"
+      }
+     ]
+    }
+   },
+   {
+    "t": "He mends it",
+    "pic": "mend",
+    "act": "Let him bring the book back",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "He made me happy.",
+     "words": [
+      {
+       "yo": "ó",
+       "en": "he"
+      },
+      {
+       "yo": "mú",
+       "en": "make"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "nínú",
+       "en": "at the inside"
+      },
+      {
+       "yo": "dùn",
+       "en": "sweet"
+      }
+     ]
+    }
+   },
+   {
+    "t": "A child laughs",
+    "pic": "peek",
+    "act": "Pull her hands away from her face",
+    "undo": "Touch her hands to do it again",
+    "row": {
+     "en": "The child’s laughter makes me happy.",
+     "words": [
+      {
+       "yo": "Ẹ̀rín",
+       "en": "laughter"
+      },
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "dùn",
+       "en": "is sweet"
+      },
+      {
+       "yo": "mọ́",
+       "en": "against"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      }
+     ],
+     "say": "ex:c34969d1"
+    }
+   }
+  ],
+  "say": [
+   {
+    "t": "He is crying",
+    "pic": "tears",
+    "act": "Dry his tears",
+    "undo": "Touch the cloth to do it again",
+    "row": {
+     "en": "Don’t cry. Everything will be fine.",
+     "words": [
+      {
+       "yo": "Má",
+       "en": "don’t"
+      },
+      {
+       "yo": "sunkún",
+       "en": "cry"
+      },
+      {
+       "yo": "ohun",
+       "en": "thing"
+      },
+      {
+       "yo": "gbogbo",
+       "en": "all"
+      },
+      {
+       "yo": "máa",
+       "en": "will"
+      },
+      {
+       "yo": "dára",
+       "en": "be good"
+      }
+     ],
+     "say": "ex:08a5ef78"
+    }
+   },
+   {
+    "t": "Something in the dark",
+    "pic": "lamp",
+    "act": "Bring the lamp closer",
+    "undo": "Pull the lamp away again",
+    "row": {
+     "en": "Don’t be afraid.",
+     "words": [
+      {
+       "yo": "Má",
+       "en": "don’t"
+      },
+      {
+       "yo": "ṣe",
+       "en": "do"
+      },
+      {
+       "yo": "bẹ̀rù",
+       "en": "fear"
+      }
+     ],
+     "say": "ex:3cb41c38"
+    }
+   },
+   {
+    "t": "He is angry with you",
+    "pic": "sorry",
+    "act": "Offer him the orange",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Don’t be angry. I’m sorry.",
+     "words": [
+      {
+       "yo": "má",
+       "en": "don’t",
+       "say": "kit:ma_not"
+      },
+      {
+       "yo": "bínú",
+       "en": "be angry"
+      }
+     ]
+    },
+    "then": {
+     "en": "I’m not angry any more.",
+     "words": [
+      {
+       "yo": "inú",
+       "en": "inside"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "bí",
+       "en": "angers"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "mọ́",
+       "en": "any more"
+      }
+     ]
+    }
+   },
+   {
+    "t": "He has fallen",
+    "pic": "raise",
+    "act": "Help him up",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "I’m sorry that happened to you.",
+     "words": [
+      {
+       "yo": "pẹ̀lẹ́",
+       "en": "sorry, gently",
+       "say": "kit:pele_sorry"
+      }
+     ]
+    }
+   }
+  ],
+  "laugh": [
+   {
+    "t": "Laughing",
+    "pic": "tickle",
+    "act": "Tickle her with the feather",
+    "undo": "Take the feather away",
+    "row": {
+     "en": "To laugh a laugh.",
+     "words": [
+      {
+       "yo": "rín",
+       "en": "laugh",
+       "say": "kit:rin_laugh"
+      },
+      {
+       "yo": "ẹ̀rín",
+       "en": "a laugh",
+       "say": "kit:erin_smile"
+      }
+     ],
+     "made": "rẹ́rìn-ín",
+     "is": "to laugh"
+    }
+   },
+   {
+    "t": "Crying",
+    "pic": "onion",
+    "act": "Hold the onion under his nose",
+    "undo": "Take the onion away",
+    "row": {
+     "en": "To cry tears.",
+     "words": [
+      {
+       "yo": "sun",
+       "en": "cry",
+       "say": "kit:sun_to_cry"
+      },
+      {
+       "yo": "ẹkún",
+       "en": "tears"
+      }
+     ],
+     "made": "sunkún",
+     "is": "to cry"
+    }
+   },
+   {
+    "t": "Smiling",
+    "pic": "smile",
+    "act": "Bring the child to his mother",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "The mother smiled at her child.",
+     "words": [
+      {
+       "yo": "Ìyá",
+       "en": "mother"
+      },
+      {
+       "yo": "rẹ́rìn-ín",
+       "en": "laugh"
+      },
+      {
+       "yo": "músẹ́",
+       "en": "softly"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "rẹ̀",
+       "en": "her"
+      }
+     ],
+     "say": "ex:a5172df1"
+    }
+   }
+  ],
+  "love": [
+   {
+    "t": "I love you",
+    "pic": "give",
+    "act": "Give her your heart",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I love you.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "fẹ́ràn",
+       "en": "love"
+      },
+      {
+       "yo": "rẹ",
+       "en": "you"
+      }
+     ],
+     "say": "ex:83ede680"
+    }
+   },
+   {
+    "t": "Very much",
+    "pic": "gather",
+    "act": "Bring the little ones to her",
+    "undo": "Touch them to do it again",
+    "row": {
+     "en": "I love my younger brothers and sisters very much.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "nífẹ̀ẹ́",
+       "en": "love"
+      },
+      {
+       "yo": "àwọn",
+       "en": "several"
+      },
+      {
+       "yo": "àbúrò",
+       "en": "younger sibling"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "gan-an",
+       "en": "very much"
+      }
+     ],
+     "say": "ex:51c1fa00"
+    }
+   },
+   {
+    "t": "Without end",
+    "pic": "endless",
+    "act": "Pull out the cloth until you find its end",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Parents’ love for their child has no end.",
+     "words": [
+      {
+       "yo": "Ìfẹ́",
+       "en": "love"
+      },
+      {
+       "yo": "àwọn",
+       "en": "several"
+      },
+      {
+       "yo": "òbí",
+       "en": "parent"
+      },
+      {
+       "yo": "fún",
+       "en": "for"
+      },
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "wọn",
+       "en": "their"
+      },
+      {
+       "yo": "kò",
+       "en": "not"
+      },
+      {
+       "yo": "ní",
+       "en": "have"
+      },
+      {
+       "yo": "òpin",
+       "en": "end"
+      }
+     ],
+     "say": "ex:aab1b437"
+    }
+   }
+  ],
+  "stone": [
+   {
+    "pic": "stone",
+    "act": "Let him throw it",
+    "undo": "Touch the stone to throw it again",
+    "row": {
+     "en": "A stone thrown in anger does not kill a bird.",
+     "words": [
+      {
+       "yo": "Òkò",
+       "en": "thrown stone"
+      },
+      {
+       "yo": "àbínújù",
+       "en": "of too much anger"
+      },
+      {
+       "yo": "kì",
+       "en": "does"
+      },
+      {
+       "yo": "í",
+       "en": "not"
+      },
+      {
+       "yo": "pẹyẹ",
+       "en": "kill a bird"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
