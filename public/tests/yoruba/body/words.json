@@ -757,19 +757,6 @@
    ],
    "end": 2.59
   },
-  "ex:ee6f2df5": {
-   "yo": "Ìwé náà wà lórí tábìlì.",
-   "en": "The book is on the table.",
-   "audio": "audio/ex-ee6f2df5-8ba2-4d45-8063-c99aee8f4baf.mp3",
-   "at": [
-    0.01,
-    0.33,
-    0.66,
-    0.87,
-    1.24
-   ],
-   "end": 2.16
-  },
   "ex:8028d52a": {
    "yo": "Ó gbé ìwé náà sórí tábìlì.",
    "en": "He placed the book on the table.",
@@ -784,17 +771,18 @@
    ],
    "end": 2.71
   },
-  "ex:b7eadad9": {
-   "yo": "Olùkọ́ wà nínú kíláàsì.",
-   "en": "The teacher is inside the classroom.",
-   "audio": "audio/ex-b7eadad9-e480-4117-bde1-c5b8ebeb7e90.mp3",
+  "ex:ee6f2df5": {
+   "yo": "Ìwé náà wà lórí tábìlì.",
+   "en": "The book is on the table.",
+   "audio": "audio/ex-ee6f2df5-8ba2-4d45-8063-c99aee8f4baf.mp3",
    "at": [
     0.01,
-    0.65,
-    0.85,
-    1.3
+    0.33,
+    0.66,
+    0.87,
+    1.24
    ],
-   "end": 2.37
+   "end": 2.16
   },
   "ex:710fcc2a": {
    "yo": "Ó da omi sínú ife.",
@@ -809,20 +797,17 @@
    ],
    "end": 2.3
   },
-  "ex:76006ca9": {
-   "yo": "Mo gbé ìwé mi sí orí tábìlì.",
-   "en": "I placed my book on the table.",
-   "audio": "audio/ex-76006ca9-fffc-42d6-8806-204a1d1fb08c.mp3",
+  "ex:b7eadad9": {
+   "yo": "Olùkọ́ wà nínú kíláàsì.",
+   "en": "The teacher is inside the classroom.",
+   "audio": "audio/ex-b7eadad9-e480-4117-bde1-c5b8ebeb7e90.mp3",
    "at": [
     0.01,
-    0.39,
-    0.76,
-    1.27,
-    1.45,
-    1.7,
-    2.05
+    0.65,
+    0.85,
+    1.3
    ],
-   "end": 2.64
+   "end": 2.37
   },
   "ex:b310d1cb": {
    "yo": "Ọmọ náà ṣubú lójú ọ̀nà.",
@@ -915,6 +900,18 @@
    ],
    "end": 3.25
   },
+  "kit:bata_shoe": {
+   "yo": "bàtà",
+   "audio": "audio/435fb847-a9e9-4896-9198-b9010f5cbf61.mp3"
+  },
+  "kit:tabili_table": {
+   "yo": "tábìlì",
+   "audio": "audio/c5410e76-66a8-4b27-8cd0-b75800b27b34.mp3"
+  },
+  "kit:ibusun_bed": {
+   "yo": "ibùsùn",
+   "audio": "audio/02b47a84-2202-4429-8ae0-9e9868c8eca5.mp3"
+  },
   "ex:0625c53f": {
    "yo": "Yàrá mi mọ́ gan-an.",
    "en": "My room is very clean.",
@@ -969,6 +966,21 @@
    ],
    "end": 2.47
   },
+  "ex:76006ca9": {
+   "yo": "Mo gbé ìwé mi sí orí tábìlì.",
+   "en": "I placed my book on the table.",
+   "audio": "audio/ex-76006ca9-fffc-42d6-8806-204a1d1fb08c.mp3",
+   "at": [
+    0.01,
+    0.39,
+    0.76,
+    1.27,
+    1.45,
+    1.7,
+    2.05
+   ],
+   "end": 2.64
+  },
   "kit:ranti_remember": {
    "yo": "rántí",
    "audio": "audio/c2d41a77-00ef-4712-8dc1-72b655dd8c5a.mp3"
@@ -978,13 +990,166 @@
    "audio": "audio/9223ab5b-e8ae-46f8-ad78-7a541e5c7235.mp3"
   }
  },
+ "birds": [
+  {
+   "yo": "lékèélékèé",
+   "en": "cattle egret",
+   "col": "#f4efe2",
+   "sells": "chalk",
+   "sold": "#f4efe2",
+   "clause": "lékèélékèé a yalé ẹlẹ́fun",
+   "says": "The cattle egret goes to the house of the chalk seller."
+  },
+  {
+   "yo": "agbe",
+   "en": "blue touraco",
+   "col": "#2f5f9c",
+   "sells": "indigo",
+   "sold": "#1f3170",
+   "clause": "agbe a yalé aláró",
+   "says": "The blue touraco goes to the house of the indigo seller."
+  },
+  {
+   "yo": "àlùkò",
+   "en": "purple bird",
+   "col": "#7c3a5e",
+   "sells": "camwood",
+   "sold": "#9c3a22",
+   "clause": "àlùkò a yalé olósùn",
+   "says": "The purple bird goes to the house of the camwood seller."
+  }
+ ],
+ "find": {
+  "door": {
+   "en": "My shoes are behind the door.",
+   "says": "behind the door",
+   "place": "lẹ́yìn ilẹ̀kùn",
+   "words": [
+    {
+     "yo": "Bàtà",
+     "en": "shoes",
+     "say": "kit:bata_shoe"
+    },
+    {
+     "yo": "mi",
+     "en": "my"
+    },
+    {
+     "yo": "wà",
+     "en": "is"
+    },
+    {
+     "yo": "lẹ́yìn",
+     "en": "at the back of"
+    },
+    {
+     "yo": "ilẹ̀kùn",
+     "en": "door"
+    }
+   ]
+  },
+  "table": {
+   "en": "My shoes are on the table.",
+   "says": "on the table",
+   "place": "lórí tábìlì",
+   "words": [
+    {
+     "yo": "Bàtà",
+     "en": "shoes",
+     "say": "kit:bata_shoe"
+    },
+    {
+     "yo": "mi",
+     "en": "my"
+    },
+    {
+     "yo": "wà",
+     "en": "is"
+    },
+    {
+     "yo": "lórí",
+     "en": "at the head of",
+     "say": "kit:lori_atop"
+    },
+    {
+     "yo": "tábìlì",
+     "en": "table",
+     "say": "kit:tabili_table"
+    }
+   ]
+  },
+  "bed": {
+   "en": "My shoes are under the bed.",
+   "says": "under the bed",
+   "place": "ní ìsàlẹ̀ ibùsùn",
+   "words": [
+    {
+     "yo": "Bàtà",
+     "en": "shoes"
+    },
+    {
+     "yo": "mi",
+     "en": "my"
+    },
+    {
+     "yo": "wà",
+     "en": "is"
+    },
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "ìsàlẹ̀",
+     "en": "bottom"
+    },
+    {
+     "yo": "ibùsùn",
+     "en": "bed"
+    }
+   ],
+   "say": "ex:95c7c037"
+  },
+  "plate": {
+   "en": "My shoes are beside the plate.",
+   "says": "beside the plate",
+   "place": "lẹ́gbẹ̀ẹ́ àwo",
+   "words": [
+    {
+     "yo": "Bàtà",
+     "en": "shoes",
+     "say": "kit:bata_shoe"
+    },
+    {
+     "yo": "mi",
+     "en": "my"
+    },
+    {
+     "yo": "wà",
+     "en": "is"
+    },
+    {
+     "yo": "lẹ́gbẹ̀ẹ́",
+     "en": "at the side of"
+    },
+    {
+     "yo": "àwo",
+     "en": "plate",
+     "say": "kit:awo_plate"
+    }
+   ]
+  }
+ },
  "moments": {
   "day": [
    {
     "t": "Dawn",
     "pic": "dawn",
+    "blank": 1,
+    "act": "Wipe the night off its face",
+    "undo": "Touch it, and it is night again",
     "row": {
-     "en": "Dawn. The face is clear.",
+     "en": "The face is clear.",
      "words": [
       {
        "yo": "ojú",
@@ -996,14 +1161,18 @@
        "en": "clear",
        "say": "kit:mo_clean"
       }
-     ]
+     ],
+     "made": "ojúmọ́",
+     "is": "dawn"
     }
    },
    {
     "t": "The weather",
-    "pic": "rain",
+    "pic": "weather",
+    "act": "Pull the cloud over the sun",
+    "undo": "Pull the cloud away again",
     "row": {
-     "en": "The weather. The face of the day.",
+     "en": "The weather: the face of the day.",
      "words": [
       {
        "yo": "ojú",
@@ -1021,6 +1190,8 @@
    {
     "t": "The sky",
     "pic": "sky",
+    "act": "Take the bird up into the sky",
+    "undo": "Touch the bird to do it again",
     "row": {
      "en": "The bird flew up into the sky.",
      "words": [
@@ -1063,8 +1234,11 @@
    {
     "t": "Evening",
     "pic": "dusk",
+    "blank": 1,
+    "act": "Let the sun down",
+    "undo": "Touch the sun to bring it back",
     "row": {
-     "en": "Evening. The face grows soft.",
+     "en": "The face grows soft.",
      "words": [
       {
        "yo": "ojú",
@@ -1076,7 +1250,9 @@
        "en": "soft",
        "say": "kit:ro_soft"
       }
-     ]
+     ],
+     "made": "ojúrọ̀",
+     "is": "evening"
     }
    }
   ],
@@ -1084,6 +1260,8 @@
    {
     "t": "At the hand",
     "pic": "hand",
+    "act": "Bring Mother to help him",
+    "undo": "Touch Mother to do it again",
     "row": {
      "en": "Please help me.",
      "words": [
@@ -1110,6 +1288,8 @@
    {
     "t": "At the mouth",
     "pic": "mouth",
+    "act": "Put Uncle on the chair",
+    "undo": "Touch Uncle to do it again",
     "row": {
      "en": "His behaviour surprised me.",
      "words": [
@@ -1140,6 +1320,8 @@
    {
     "t": "At the ear",
     "pic": "ear",
+    "act": "Take the old photograph to Grandma",
+    "undo": "Touch the photograph to do it again",
     "row": {
      "en": "This picture reminds me of my childhood.",
      "words": [
@@ -1182,38 +1364,10 @@
   ],
   "there": [
    {
-    "t": "It is on",
-    "pic": "on",
-    "row": {
-     "en": "The book is on the table.",
-     "words": [
-      {
-       "yo": "Ìwé",
-       "en": "book"
-      },
-      {
-       "yo": "náà",
-       "en": "the"
-      },
-      {
-       "yo": "wà",
-       "en": "is"
-      },
-      {
-       "yo": "lórí",
-       "en": "at the head of"
-      },
-      {
-       "yo": "tábìlì",
-       "en": "table"
-      }
-     ],
-     "say": "ex:ee6f2df5"
-    }
-   },
-   {
-    "t": "It goes on",
-    "pic": "onto",
+    "t": "On the table",
+    "pic": "book",
+    "act": "Take the book to the table",
+    "undo": "Touch the book to do it again",
     "row": {
      "en": "He put the book on the table.",
      "words": [
@@ -1243,37 +1397,39 @@
       }
      ],
      "say": "ex:8028d52a"
-    }
-   },
-   {
-    "t": "She is in",
-    "pic": "in",
-    "row": {
-     "en": "The teacher is in the classroom.",
+    },
+    "then": {
+     "en": "The book is on the table.",
      "words": [
       {
-       "yo": "Olùkọ́",
-       "en": "teacher"
+       "yo": "Ìwé",
+       "en": "book"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
       },
       {
        "yo": "wà",
        "en": "is"
       },
       {
-       "yo": "nínú",
-       "en": "at the inside"
+       "yo": "lórí",
+       "en": "at the head of"
       },
       {
-       "yo": "kíláàsì",
-       "en": "classroom"
+       "yo": "tábìlì",
+       "en": "table"
       }
      ],
-     "say": "ex:b7eadad9"
+     "say": "ex:ee6f2df5"
     }
    },
    {
-    "t": "It goes in",
-    "pic": "into",
+    "t": "Into the cup",
+    "pic": "pour",
+    "act": "Tip the jug",
+    "undo": "Touch the jug to do it again",
     "row": {
      "en": "He poured water into the cup.",
      "words": [
@@ -1300,54 +1456,43 @@
      ],
      "say": "ex:710fcc2a"
     }
+   },
+   {
+    "t": "Inside the room",
+    "pic": "in",
+    "act": "Slide the door open",
+    "undo": "Touch the door to do it again",
+    "row": {
+     "en": "The teacher is in the classroom.",
+     "words": [
+      {
+       "yo": "Olùkọ́",
+       "en": "teacher"
+      },
+      {
+       "yo": "wà",
+       "en": "is"
+      },
+      {
+       "yo": "nínú",
+       "en": "at the inside"
+      },
+      {
+       "yo": "kíláàsì",
+       "en": "classroom"
+      }
+     ],
+     "say": "ex:b7eadad9"
+    }
    }
   ],
   "feel": [
    {
-    "t": "Glad",
-    "pic": "glad",
-    "row": {
-     "en": "I am happy.",
-     "words": [
-      {
-       "yo": "inú",
-       "en": "inside"
-      },
-      {
-       "yo": "mi",
-       "en": "my"
-      },
-      {
-       "yo": "dùn",
-       "en": "is sweet"
-      }
-     ]
-    }
-   },
-   {
-    "t": "Angry",
-    "pic": "angry",
-    "row": {
-     "en": "I am angry.",
-     "words": [
-      {
-       "yo": "inú",
-       "en": "inside"
-      },
-      {
-       "yo": "bí",
-       "en": "angers"
-      },
-      {
-       "yo": "mi",
-       "en": "me"
-      }
-     ]
-    }
-   },
-   {
-    "t": "Sad",
-    "pic": "sad",
+    "t": "The basin is broken",
+    "pic": "broken",
+    "shut": 1,
+    "act": "Pull the curtain and look inside him",
+    "undo": "Touch it to close the curtain",
     "row": {
      "en": "I am sad.",
      "words": [
@@ -1367,8 +1512,35 @@
     }
    },
    {
-    "t": "Ashamed",
-    "pic": "shy",
+    "t": "His sister laughs",
+    "pic": "laughs",
+    "shut": 1,
+    "act": "Pull the curtain and look inside him",
+    "undo": "Touch it to close the curtain",
+    "row": {
+     "en": "I am angry.",
+     "words": [
+      {
+       "yo": "inú",
+       "en": "inside"
+      },
+      {
+       "yo": "bí",
+       "en": "angers"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Everybody looks at him",
+    "pic": "looks",
+    "shut": 1,
+    "act": "Pull the curtain and look inside him",
+    "undo": "Touch it to close the curtain",
     "row": {
      "en": "I am ashamed.",
      "words": [
@@ -1387,14 +1559,40 @@
       }
      ]
     }
+   },
+   {
+    "t": "Mother has an orange",
+    "pic": "orange",
+    "shut": 1,
+    "act": "Pull the curtain and look inside him",
+    "undo": "Touch it to close the curtain",
+    "row": {
+     "en": "I am happy.",
+     "words": [
+      {
+       "yo": "inú",
+       "en": "inside"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "dùn",
+       "en": "is sweet"
+      }
+     ]
+    }
    }
   ],
   "meet": [
    {
     "t": "Face to face",
     "pic": "faces",
+    "act": "Bring his sister to him",
+    "undo": "Touch his sister to do it again",
     "row": {
-     "en": "face to face",
+     "en": "The two faces meet.",
      "words": [
       {
        "yo": "ojú",
@@ -1412,14 +1610,17 @@
        "say": "kit:oju_eye"
       }
      ],
-     "made": "ojúkojú"
+     "made": "ojúkojú",
+     "is": "face to face"
     }
    },
    {
     "t": "Heads together",
     "pic": "heads",
+    "act": "Put the two heads together",
+    "undo": "Touch his sister to do it again",
     "row": {
-     "en": "to talk a problem over",
+     "en": "They use a head to touch a head.",
      "words": [
       {
        "yo": "fi",
@@ -1442,14 +1643,17 @@
        "say": "kit:ori_head"
       }
      ],
-     "made": "foríkorí"
+     "made": "foríkorí",
+     "is": "to talk a problem over"
     }
    },
    {
     "t": "Hands together",
     "pic": "hands",
+    "act": "Bring his sister to the basin",
+    "undo": "Touch his sister to do it again",
     "row": {
-     "en": "working together",
+     "en": "A hand is tied to a hand, together.",
      "words": [
       {
        "yo": "ì",
@@ -1479,14 +1683,17 @@
        "en": "together"
       }
      ],
-     "made": "ìfọwọ́sowọ́pọ̀"
+     "made": "ìfọwọ́sowọ́pọ̀",
+     "is": "working together"
     }
    },
    {
     "t": "A heart to rest",
     "pic": "heart",
+    "act": "Carry his heart to Grandma",
+    "undo": "Touch the heart to do it again",
     "row": {
-     "en": "to trust somebody",
+     "en": "He carries his heart and rests it on her.",
      "words": [
       {
        "yo": "gbé",
@@ -1502,55 +1709,20 @@
        "en": "upon"
       }
      ],
-     "made": "gbọ́kàn lé"
-    }
-   }
-  ],
-  "put": [
-   {
-    "pic": "book",
-    "row": {
-     "en": "I put my book on the table.",
-     "words": [
-      {
-       "yo": "Mo",
-       "en": "I"
-      },
-      {
-       "yo": "gbé",
-       "en": "carry"
-      },
-      {
-       "yo": "ìwé",
-       "en": "book"
-      },
-      {
-       "yo": "mi",
-       "en": "my"
-      },
-      {
-       "yo": "sí",
-       "en": "to"
-      },
-      {
-       "yo": "orí",
-       "en": "head"
-      },
-      {
-       "yo": "tábìlì",
-       "en": "table"
-      }
-     ],
-     "say": "ex:76006ca9"
+     "made": "gbọ́kàn lé",
+     "is": "to trust somebody"
     }
    }
   ],
   "carry": [
    {
-    "t": "He carries the dishes",
     "pic": "waiter",
+    "whole": 1,
+    "takes": 2,
+    "next": 1,
+    "act": "Take the dishes away from him",
     "row": {
-     "en": "a waiter, or a waitress",
+     "en": "One that carries dishes.",
      "words": [
       {
        "yo": "a",
@@ -1567,14 +1739,18 @@
        "say": "kit:awo_plate"
       }
      ],
-     "made": "agbáwo"
+     "made": "agbáwo",
+     "is": "a waiter, or a waitress"
     }
    },
    {
-    "t": "It carries the body",
     "pic": "strong",
+    "blank": 2,
+    "back": 0,
+    "act": "Now lift his body in their place",
+    "undo": "Touch him to give the dishes back",
     "row": {
-     "en": "power, strength",
+     "en": "One that carries the body.",
      "words": [
       {
        "yo": "a",
@@ -1591,13 +1767,121 @@
        "say": "kit:ara_body"
       }
      ],
-     "made": "agbára"
+     "made": "agbára",
+     "is": "power, strength"
+    }
+   }
+  ],
+  "lift": [
+   {
+    "t": "His foot",
+    "pic": "step",
+    "act": "Lift his foot",
+    "undo": "Touch his foot to do it again",
+    "row": {
+     "en": "Carrying the foot.",
+     "words": [
+      {
+       "yo": "ì",
+       "en": ""
+      },
+      {
+       "yo": "gbé",
+       "en": "carry",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ẹsẹ̀",
+       "en": "foot",
+       "say": "kit:ese_leg"
+      }
+     ],
+     "made": "ìgbésẹ̀",
+     "is": "a step"
+    }
+   },
+   {
+    "t": "His body",
+    "pic": "rise",
+    "act": "Lift him off the mat",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "Carry the body.",
+     "words": [
+      {
+       "yo": "gbé",
+       "en": "carry",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ara",
+       "en": "body",
+       "say": "kit:ara_body"
+      }
+     ],
+     "made": "gbéra",
+     "is": "to set off"
+    }
+   },
+   {
+    "t": "His body, too high",
+    "pic": "proud",
+    "act": "Lift him higher",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "Carrying the body high.",
+     "words": [
+      {
+       "yo": "ì",
+       "en": ""
+      },
+      {
+       "yo": "gbé",
+       "en": "carry",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ara",
+       "en": "body",
+       "say": "kit:ara_body"
+      },
+      {
+       "yo": "ga",
+       "en": "high"
+      }
+     ],
+     "made": "ìgbéraga",
+     "is": "pride, arrogance"
+    }
+   },
+   {
+    "t": "Something sweet",
+    "pic": "sweet",
+    "act": "Give him the orange",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Carry the sweetness.",
+     "words": [
+      {
+       "yo": "gbé",
+       "en": "carry",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "adùn",
+       "en": "sweetness"
+      }
+     ],
+     "made": "gbádùn",
+     "is": "to enjoy"
     }
    }
   ],
   "fall": [
    {
     "pic": "fall",
+    "act": "Let him run home with the water",
+    "undo": "Touch him to see it again",
     "row": {
      "en": "The child fell on the road.",
      "words": [
@@ -1934,7 +2218,7 @@
    ]
   },
   "river": {
-   "en": "The riverside",
+   "en": "The ear of the river.",
    "words": [
     {
      "yo": "etí",
@@ -1945,10 +2229,12 @@
      "yo": "odò",
      "en": "river"
     }
-   ]
+   ],
+   "made": "etídò",
+   "is": "the riverside"
   },
   "sea": {
-   "en": "The seaside",
+   "en": "The ear of the sea.",
    "words": [
     {
      "yo": "etí",
@@ -1959,7 +2245,9 @@
      "yo": "òkun",
      "en": "sea"
     }
-   ]
+   ],
+   "made": "etíkun",
+   "is": "the seaside"
   }
  },
  "shoes": {
