@@ -1,8 +1,8 @@
 // The pictures of the page about greeting people. The girl and the boy are ../feelings/puppets.js, everybody else is from ../thank-you/ and ../thank-you-2/, what the reader does is
 // ../looks/acts.js, and the words are in words.json (build.mjs).
-import { CREAM, INKY, NOTE, Hinge, before, clamp, ease, hush, links, load, mixn, now, scenes, small, start, still, width, write } from '../looks/looks.js';
+import { CREAM, INKY, NOTE, Hinge, before, clamp, ease, hush, links, load, mixn, now, scenes, small, start, still, width, write, read } from '../looks/looks.js';
 import { Cloth, Cold, Joined, MOOD, Moments, PIC, TAU, bird, boy, girl, ground, held, hill, mark, nav, person, room, stand, sun, turned, veil } from '../looks/acts.js';
-const DATA = await (await fetch('words.json')).json(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
+const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 // whoever is about to speak after a short wait stays silent if somebody else has spoken, or has been touched, in the meantime
 let floor = null; before.push(() => { floor = null; });
 const wait = (ms) => new Promise((r) => setTimeout(r, still ? 10 : ms)), yo = (t) => Object.assign(document.createElement('span'), { lang: 'yo', textContent: t });

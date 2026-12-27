@@ -3,9 +3,10 @@
 // Touch a piece and the same piece is lit wherever else it is on the page. The words, meanings, sounds and sources are in words.json (build.mjs); here is only the painting.
 import { align, parse } from './tune.js';
 import { sound } from './sound.js';
+import { read } from '../looks/read.js';
 import { hush as hushPieces, onHush } from '../../engine/pieces/sound.js';
 const OWN = window.STAFF ?? {}; // another page that stands on these walls says here what its own pieces and pictures are: { stem, face, pic, alt }
-const DATA = await (await fetch('words.json')).json(), SAY = DATA.say, still = matchMedia('(prefers-reduced-motion: reduce)').matches, vw = () => document.documentElement.clientWidth;
+const DATA = await read(), SAY = DATA.say, still = matchMedia('(prefers-reduced-motion: reduce)').matches, vw = () => document.documentElement.clientWidth;
 while (!window.PAGE) await new Promise((r) => setTimeout(r, 30)); // the first wall is painted first: its page.js runs here unchanged
 
 // ---- colours: blue is somebody (you, we, me), red is doing, green is thanks, brown is the hand; everything else is black

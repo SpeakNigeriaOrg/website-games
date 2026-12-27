@@ -181,7 +181,7 @@ ${PAGE.map(block).join('\n')}
 </section>
 <nav class="where" aria-label="Parts of this page">${['Hands', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'hands'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../greetings/">Greetings in Yorùbá</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../body/">Parts of the body in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../counting/">Numbers in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../body/">Parts of the body in Yorùbá</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x))].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>

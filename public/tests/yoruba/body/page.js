@@ -3,7 +3,7 @@
 (async () => {
 const { media } = await import('../../engine/media.js');
 const $ = s => document.querySelector(s), cv = $('#c'), calm = matchMedia('(prefers-reduced-motion: reduce)'), RED = '#a3281f';
-const { words, chart } = await (await fetch('words.json')).json(); await document.fonts.load('20px Andika', Object.values(words).map(w => w.display).join('') + Object.values(chart).join(''));
+const { words, chart } = await (await import('../looks/read.js')).read(); await document.fonts.load('20px Andika', Object.values(words).map(w => w.display).join('') + Object.values(chart).join(''));
 const part = n => words[n] ?? { display: chart[n], en: n, silent: true }; // a part with no recording yet is written in black, as in the list below the wall
 const PAGE = window.PAGE = { said: [], near: false, moving: false }; // near: false for the whole boy, or 'face', 'mouth', 'hand', 'behind'
 // Where a hand may land: [left, top, right, bottom] from the neck joint, in body units when he is far, in head units when he is near.

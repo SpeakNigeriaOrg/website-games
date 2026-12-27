@@ -2,8 +2,8 @@
 // are ../looks/looks.js; the words, rows and moments are in words.json (build.mjs); the people are folk.js and ../thank-you/people.js.
 import { quiet, tell } from './plates.js';
 import { hush as hushPieces, onHush } from '../../engine/pieces/sound.js';
-import { Beats, Hinge, INKY, NOTE, Scene, Seam, Space, Verb, before, hush, letter, letters, mark, setOut, small, load, picture, scenes, sharp, speak, start, still } from '../looks/looks.js';
-const DATA = await (await fetch('words.json')).json(); load({ ...DATA, words: DATA.history });
+import { Beats, Hinge, INKY, NOTE, Scene, Seam, Space, Verb, before, hush, letter, letters, mark, setOut, small, load, picture, scenes, sharp, speak, start, still, read } from '../looks/looks.js';
+const DATA = await read(); load({ ...DATA, words: DATA.history });
 // ---- one voice at a time on the whole page
 before.push(() => { quiet(); hushPieces(); for (const a of Object.values(PAGE.el)) a.pause?.(); for (const f of tell) if (f !== hush) f(); }); tell.push(hush); onHush(hush); document.querySelector('.wall').addEventListener('pointerdown', hush);
 

@@ -2,7 +2,8 @@
 // Three kinds of thank you are in it, so the learner has to notice which one is needed, and all but one of them can be heard.
 import { SAY, cvs, quiet, tell } from './plates.js';
 import { hush } from '../../engine/pieces/sound.js';
-const D = await (await fetch('words.json')).json(), box = document.querySelector('#game .road'), go = Object.assign(document.createElement('button'), { type: 'button', className: 'start', textContent: 'Start driving' }); box.append(go);
+import { read } from '../looks/read.js';
+const D = await read(), box = document.querySelector('#game .road'), go = Object.assign(document.createElement('button'), { type: 'button', className: 'start', textContent: 'Start driving' }); box.append(go);
 const face = (who, z = .3) => { const [l, r, up] = ROOM[who], w = r - l, s = Math.min(150 / w, 150 / (up + 30)), c = cvs(150, 150, 2); g.translate(75 - (l + r) / 2 * s, 146 - 24 * s); g.scale(s, s); INK = () => T.black; reseed(11); ALL[who](); rough(c, 2, .5); return c; };
 const near = (who) => { const up = ROOM[who][2], s = who === 'tope' ? .42 : 150 / (up * .56), c = cvs(150, 150, 2); g.translate(who === 'tope' ? 75 : 75 + 55 * s, who === 'tope' ? 138 : up * s + 2); g.scale(s, s); INK = () => T.black; reseed(11); ALL[who](); rough(c, 2, .5); return c; }; // from the waist up
 const cut = (k) => ({ audio: SAY[k].audio, cut: SAY[k].clip }), yo = (t) => Object.assign(document.createElement('b'), { lang: 'yo', textContent: t });

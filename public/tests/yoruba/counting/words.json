@@ -1,0 +1,1409 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "ijeta": {
+   "yo": "ìjẹta",
+   "en": "the day before yesterday",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ìjọ",
+     "en": "day"
+    },
+    {
+     "yo": "ẹ̀ta",
+     "en": "three"
+    }
+   ],
+   "seam": [
+    2.5
+   ]
+  },
+  "eeji": {
+   "yo": "eéjì",
+   "en": "two, when you count",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "owó",
+     "en": "money",
+     "say": "kit:owo_money"
+    },
+    {
+     "yo": "èjì",
+     "en": "two"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "eeta": {
+   "yo": "ẹẹ́ta",
+   "en": "three, when you count",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "owó",
+     "en": "money",
+     "say": "kit:owo_money"
+    },
+    {
+     "yo": "ẹ̀ta",
+     "en": "three"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "meta": {
+   "yo": "mẹ́ta",
+   "en": "three of something",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "mú",
+     "en": "take",
+     "say": "kit:mu_take"
+    },
+    {
+     "yo": "ẹ̀ta",
+     "en": "three"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "ibeji": {
+   "yo": "ìbejì",
+   "en": "twins",
+   "lost": true,
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "bí",
+     "en": "give birth"
+    },
+    {
+     "yo": "èjì",
+     "en": "two"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  },
+  "iyemeji": {
+   "yo": "iyèméjì",
+   "en": "doubt",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "iyè",
+     "en": "mind"
+    },
+    {
+     "yo": "méjì",
+     "en": "two"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "enikan": {
+   "yo": "ẹnìkan",
+   "en": "somebody",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ẹni",
+     "en": "person",
+     "say": "kit:eni_person"
+    },
+    {
+     "yo": "kan",
+     "en": "one"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  }
+ },
+ "say": {
+  "kit:ni_at": {
+   "yo": "ní",
+   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  },
+  "kit:ookan_one": {
+   "yo": "oókan",
+   "audio": "audio/9b12ffd7-db6a-4ded-b7bf-e049985837d7.mp3"
+  },
+  "kit:ogun_twenty": {
+   "yo": "ogún",
+   "audio": "audio/98ce73e4-9b36-400b-8761-c0ef4ba32c8c.mp3"
+  },
+  "kit:ojo_day": {
+   "yo": "ọjọ́",
+   "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
+  },
+  "kit:oni_today": {
+   "yo": "òní",
+   "audio": "audio/a40d71bd-0136-4f77-8f4d-1294762e816d.mp3"
+  },
+  "cut:58661ebd:3-3": {
+   "yo": "mẹ́fà",
+   "audio": "audio/ex-58661ebd-14c6-4cd4-b948-5f6029557f8d.mp3",
+   "clip": [
+    0.77,
+    1.17
+   ]
+  },
+  "kit:odun_year": {
+   "yo": "ọdún",
+   "audio": "audio/ccedb473-8e37-40c5-85e1-58d95df4665f.mp3"
+  },
+  "kit:aja_dog": {
+   "yo": "ajá",
+   "audio": "audio/5cb4e73e-7d34-459f-b782-c0b3b76a9a86.mp3"
+  },
+  "ex:58661ebd": {
+   "yo": "Mo ra ẹyin mẹ́fà ní ọjà.",
+   "en": "I bought six eggs at the market.",
+   "audio": "audio/ex-58661ebd-14c6-4cd4-b948-5f6029557f8d.mp3",
+   "at": [
+    0.01,
+    0.23,
+    0.53,
+    0.77,
+    1.17,
+    1.3
+   ],
+   "end": 1.65
+  },
+  "ex:622c9c98": {
+   "yo": "Mo rí tòlótòló méjì ní oko.",
+   "en": "I saw two turkeys on the farm.",
+   "audio": "audio/ex-622c9c98-5422-4767-b36e-50632f34961e.mp3",
+   "at": [
+    0.09,
+    0.31,
+    0.53,
+    1.11,
+    1.55,
+    1.98
+   ],
+   "end": 2.39
+  },
+  "ex:733a49a1": {
+   "yo": "Mo rí ehoro kan nínú igbó.",
+   "en": "I saw a rabbit in the forest.",
+   "audio": "audio/ex-733a49a1-e30b-4ee1-89a4-c9f4bd7209ea.mp3",
+   "at": [
+    0.08,
+    0.36,
+    0.63,
+    1.31,
+    1.53,
+    1.93
+   ],
+   "end": 2.12
+  },
+  "ex:a1a3a9bf": {
+   "yo": "Ọ̀nà náà yà sí méjì.",
+   "en": "The road divides into two.",
+   "audio": "audio/ex-a1a3a9bf-7766-4985-8a02-74f8faf38eda.mp3",
+   "at": [
+    0.08,
+    0.47,
+    0.84,
+    1.08,
+    1.33
+   ],
+   "end": 1.89
+  },
+  "kit:owo_money": {
+   "yo": "owó",
+   "audio": "audio/14828a88-5c8e-4cc7-8f94-f29d2f07d628.mp3"
+  },
+  "kit:mu_take": {
+   "yo": "mú",
+   "audio": "audio/184f1328-812f-4468-94ee-11b991d1040a.mp3"
+  },
+  "kit:eni_person": {
+   "yo": "ẹni",
+   "audio": "audio/2933a9a5-5f4c-4de7-9371-ecce996ccb7b.mp3"
+  },
+  "ex:cd450920": {
+   "yo": "Ọmọ náà mọ bí a ṣe ń kà ní èdè Yorùbá.",
+   "en": "The child knows how to count in Yoruba.",
+   "audio": "audio/ex-cd450920-ba36-4c9f-9a47-65426b8531f3.mp3",
+   "at": [
+    0.3,
+    0.55,
+    0.93,
+    1.18,
+    1.35,
+    1.43,
+    1.55,
+    1.74,
+    2.16,
+    2.33,
+    2.76
+   ],
+   "end": 3.32
+  }
+ },
+ "count": [
+  {
+   "n": 1,
+   "form": "oókan",
+   "row": {
+    "en": "one",
+    "words": [
+     {
+      "yo": "oókan",
+      "en": "one",
+      "say": "kit:ookan_one"
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "form": "eéjì",
+   "row": {
+    "en": "two",
+    "words": [
+     {
+      "yo": "eéjì",
+      "en": "two"
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "form": "ẹẹ́ta",
+   "row": {
+    "en": "three",
+    "words": [
+     {
+      "yo": "ẹẹ́ta",
+      "en": "three"
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "form": "ẹẹ́rin",
+   "row": {
+    "en": "four",
+    "words": [
+     {
+      "yo": "ẹẹ́rin",
+      "en": "four"
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "form": "aárùn-ún",
+   "row": {
+    "en": "five",
+    "words": [
+     {
+      "yo": "aárùn-ún",
+      "en": "five"
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "form": "ẹẹ́fà",
+   "row": {
+    "en": "six",
+    "words": [
+     {
+      "yo": "ẹẹ́fà",
+      "en": "six"
+     }
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "form": "eéje",
+   "row": {
+    "en": "seven",
+    "words": [
+     {
+      "yo": "eéje",
+      "en": "seven"
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "form": "ẹẹ́jọ",
+   "row": {
+    "en": "eight",
+    "words": [
+     {
+      "yo": "ẹẹ́jọ",
+      "en": "eight"
+     }
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "form": "ẹẹ́sàn-án",
+   "row": {
+    "en": "nine",
+    "words": [
+     {
+      "yo": "ẹẹ́sàn-án",
+      "en": "nine"
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "form": "ẹẹ́wàá",
+   "row": {
+    "en": "ten",
+    "words": [
+     {
+      "yo": "ẹẹ́wàá",
+      "en": "ten"
+     }
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "form": "oókànlá",
+   "row": {
+    "en": "one more than ten",
+    "words": [
+     {
+      "yo": "oókan",
+      "en": "one",
+      "say": "kit:ookan_one"
+     },
+     {
+      "yo": "lé",
+      "en": "more than"
+     },
+     {
+      "yo": "ẹẹ́wàá",
+      "en": "ten"
+     }
+    ],
+    "made": "oókànlá",
+    "is": "eleven"
+   }
+  },
+  {
+   "n": 12,
+   "form": "eéjìlá",
+   "row": {
+    "en": "two more than ten",
+    "words": [
+     {
+      "yo": "eéjì",
+      "en": "two"
+     },
+     {
+      "yo": "lé",
+      "en": "more than"
+     },
+     {
+      "yo": "ẹẹ́wàá",
+      "en": "ten"
+     }
+    ],
+    "made": "eéjìlá",
+    "is": "twelve"
+   }
+  },
+  {
+   "n": 13,
+   "form": "ẹẹ́tàlá",
+   "row": {
+    "en": "three more than ten",
+    "words": [
+     {
+      "yo": "ẹẹ́ta",
+      "en": "three"
+     },
+     {
+      "yo": "lé",
+      "en": "more than"
+     },
+     {
+      "yo": "ẹẹ́wàá",
+      "en": "ten"
+     }
+    ],
+    "made": "ẹẹ́tàlá",
+    "is": "thirteen"
+   }
+  },
+  {
+   "n": 14,
+   "form": "ẹẹ́rìnlá",
+   "row": {
+    "en": "four more than ten",
+    "words": [
+     {
+      "yo": "ẹẹ́rin",
+      "en": "four"
+     },
+     {
+      "yo": "lé",
+      "en": "more than"
+     },
+     {
+      "yo": "ẹẹ́wàá",
+      "en": "ten"
+     }
+    ],
+    "made": "ẹẹ́rìnlá",
+    "is": "fourteen"
+   }
+  },
+  {
+   "n": 15,
+   "form": "aárùn-úndínlógún",
+   "row": {
+    "en": "five less than twenty",
+    "words": [
+     {
+      "yo": "aárùn-ún",
+      "en": "five"
+     },
+     {
+      "yo": "dín",
+      "en": "less"
+     },
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     }
+    ],
+    "made": "aárùn-úndínlógún",
+    "is": "fifteen"
+   }
+  },
+  {
+   "n": 16,
+   "form": "ẹẹ́rìndínlógún",
+   "row": {
+    "en": "four less than twenty",
+    "words": [
+     {
+      "yo": "ẹẹ́rin",
+      "en": "four"
+     },
+     {
+      "yo": "dín",
+      "en": "less"
+     },
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     }
+    ],
+    "made": "ẹẹ́rìndínlógún",
+    "is": "sixteen"
+   }
+  },
+  {
+   "n": 17,
+   "form": "ẹẹ́tàdínlógún",
+   "row": {
+    "en": "three less than twenty",
+    "words": [
+     {
+      "yo": "ẹẹ́ta",
+      "en": "three"
+     },
+     {
+      "yo": "dín",
+      "en": "less"
+     },
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     }
+    ],
+    "made": "ẹẹ́tàdínlógún",
+    "is": "seventeen"
+   }
+  },
+  {
+   "n": 18,
+   "form": "eéjìdínlógún",
+   "row": {
+    "en": "two less than twenty",
+    "words": [
+     {
+      "yo": "eéjì",
+      "en": "two"
+     },
+     {
+      "yo": "dín",
+      "en": "less"
+     },
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     }
+    ],
+    "made": "eéjìdínlógún",
+    "is": "eighteen"
+   }
+  },
+  {
+   "n": 19,
+   "form": "oókàndínlógún",
+   "row": {
+    "en": "one less than twenty",
+    "words": [
+     {
+      "yo": "oókan",
+      "en": "one",
+      "say": "kit:ookan_one"
+     },
+     {
+      "yo": "dín",
+      "en": "less"
+     },
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     }
+    ],
+    "made": "oókàndínlógún",
+    "is": "nineteen"
+   }
+  },
+  {
+   "n": 20,
+   "form": "ogún",
+   "row": {
+    "en": "twenty",
+    "words": [
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     }
+    ]
+   }
+  }
+ ],
+ "tens": [
+  {
+   "sum": "one ring",
+   "row": {
+    "en": "twenty",
+    "words": [
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     }
+    ]
+   }
+  },
+  {
+   "sum": "a ring and a half",
+   "row": {
+    "en": "thirty",
+    "words": [
+     {
+      "yo": "ọgbọ̀n",
+      "en": "thirty"
+     }
+    ]
+   }
+  },
+  {
+   "sum": "two twenties",
+   "row": {
+    "en": "two twenties",
+    "words": [
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     },
+     {
+      "yo": "èjì",
+      "en": "two"
+     }
+    ],
+    "made": "ogójì",
+    "is": "forty"
+   }
+  },
+  {
+   "sum": "ten less than sixty",
+   "row": {
+    "en": "ten less than sixty",
+    "words": [
+     {
+      "yo": "ẹ̀wá",
+      "en": "ten"
+     },
+     {
+      "yo": "dín",
+      "en": "less"
+     },
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ọgọ́ta",
+      "en": "sixty"
+     }
+    ],
+    "made": "àádọ́ta",
+    "is": "fifty"
+   }
+  },
+  {
+   "sum": "three twenties",
+   "row": {
+    "en": "three twenties",
+    "words": [
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     },
+     {
+      "yo": "ẹ̀ta",
+      "en": "three"
+     }
+    ],
+    "made": "ọgọ́ta",
+    "is": "sixty"
+   }
+  },
+  {
+   "sum": "ten less than eighty",
+   "row": {
+    "en": "ten less than eighty",
+    "words": [
+     {
+      "yo": "ẹ̀wá",
+      "en": "ten"
+     },
+     {
+      "yo": "dín",
+      "en": "less"
+     },
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ọgọ́rin",
+      "en": "eighty"
+     }
+    ],
+    "made": "àádọ́rin",
+    "is": "seventy"
+   }
+  },
+  {
+   "sum": "four twenties",
+   "row": {
+    "en": "four twenties",
+    "words": [
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     },
+     {
+      "yo": "ẹ̀rin",
+      "en": "four"
+     }
+    ],
+    "made": "ọgọ́rin",
+    "is": "eighty"
+   }
+  },
+  {
+   "sum": "ten less than a hundred",
+   "row": {
+    "en": "ten less than a hundred",
+    "words": [
+     {
+      "yo": "ẹ̀wá",
+      "en": "ten"
+     },
+     {
+      "yo": "dín",
+      "en": "less"
+     },
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ọgọ́rùn-ún",
+      "en": "a hundred"
+     }
+    ],
+    "made": "àádọ́rùn-ún",
+    "is": "ninety"
+   }
+  },
+  {
+   "sum": "five twenties",
+   "row": {
+    "en": "five twenties",
+    "words": [
+     {
+      "yo": "ogún",
+      "en": "twenty",
+      "say": "kit:ogun_twenty"
+     },
+     {
+      "yo": "àrún",
+      "en": "five"
+     }
+    ],
+    "made": "ọgọ́rùn-ún",
+    "is": "a hundred"
+   }
+  }
+ ],
+ "days": [
+  {
+   "t": "Saturday",
+   "en": "Saturday, the day before yesterday",
+   "row": {
+    "en": "the third day",
+    "words": [
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ìjẹta",
+      "en": "the third day"
+     }
+    ],
+    "made": "níjẹta",
+    "is": "the day before yesterday"
+   }
+  },
+  {
+   "t": "Sunday",
+   "en": "Sunday, yesterday",
+   "row": {
+    "en": "yesterday",
+    "words": [
+     {
+      "yo": "lánàá",
+      "en": "yesterday"
+     }
+    ]
+   }
+  },
+  {
+   "t": "Monday",
+   "en": "Monday, today",
+   "row": {
+    "en": "today",
+    "words": [
+     {
+      "yo": "lónìí",
+      "en": "today"
+     }
+    ]
+   }
+  },
+  {
+   "t": "Tuesday",
+   "en": "Tuesday, tomorrow",
+   "row": {
+    "en": "tomorrow",
+    "words": [
+     {
+      "yo": "lọ́la",
+      "en": "tomorrow"
+     }
+    ]
+   }
+  },
+  {
+   "t": "Wednesday",
+   "en": "Wednesday, the day after tomorrow",
+   "row": {
+    "en": "the day after tomorrow",
+    "words": [
+     {
+      "yo": "lọ́túnla",
+      "en": "the day after tomorrow"
+     }
+    ]
+   }
+  },
+  {
+   "t": "Thursday",
+   "en": "Thursday, three days from now",
+   "row": {
+    "en": "in three days",
+    "words": [
+     {
+      "yo": "ní",
+      "en": "in",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ọjọ́",
+      "en": "day",
+      "say": "kit:ojo_day"
+     },
+     {
+      "yo": "mẹ́rin",
+      "en": "four"
+     },
+     {
+      "yo": "òní",
+      "en": "today",
+      "say": "kit:oni_today"
+     }
+    ]
+   }
+  }
+ ],
+ "find": [
+  {
+   "n": 4,
+   "of": [
+    4,
+    14,
+    16
+   ]
+  },
+  {
+   "n": 13,
+   "of": [
+    17,
+    3,
+    13
+   ]
+  },
+  {
+   "n": 17,
+   "of": [
+    13,
+    17,
+    7
+   ]
+  },
+  {
+   "n": 11,
+   "of": [
+    19,
+    11,
+    1
+   ]
+  },
+  {
+   "n": 19,
+   "of": [
+    11,
+    9,
+    19
+   ]
+  },
+  {
+   "n": 18,
+   "of": [
+    18,
+    12,
+    8
+   ]
+  },
+  {
+   "n": 14,
+   "of": [
+    16,
+    14,
+    4
+   ]
+  },
+  {
+   "n": 16,
+   "of": [
+    6,
+    14,
+    16
+   ]
+  }
+ ],
+ "moments": {
+  "dog": [
+   {
+    "pic": "dog",
+    "act": "Send the dog to the other door",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "A dog cannot guard two doorways.",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "dog",
+       "say": "kit:aja_dog"
+      },
+      {
+       "yo": "kì",
+       "en": "never"
+      },
+      {
+       "yo": "í",
+       "en": ""
+      },
+      {
+       "yo": "rorò",
+       "en": "fierce"
+      },
+      {
+       "yo": "kó",
+       "en": "so that it"
+      },
+      {
+       "yo": "ṣọ́",
+       "en": "guards"
+      },
+      {
+       "yo": "ojúlé",
+       "en": "doorway"
+      },
+      {
+       "yo": "méjì",
+       "en": "two"
+      }
+     ]
+    }
+   }
+  ],
+  "gamble": [
+   {
+    "pic": "gamble",
+    "act": "Pull a second ring out of it",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "turn twenty into forty",
+     "words": [
+      {
+       "yo": "sọ",
+       "en": "make"
+      },
+      {
+       "yo": "ogún",
+       "en": "twenty",
+       "say": "kit:ogun_twenty"
+      },
+      {
+       "yo": "di",
+       "en": "become"
+      },
+      {
+       "yo": "ogójì",
+       "en": "forty"
+      }
+     ],
+     "made": "sogúndogójì",
+     "is": "gambling"
+    }
+   }
+  ],
+  "many": [
+   {
+    "t": "Six",
+    "pic": "eggs",
+    "act": "Put in the last egg",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I bought six eggs at the market.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "ra",
+       "en": "bought"
+      },
+      {
+       "yo": "ẹyin",
+       "en": "egg"
+      },
+      {
+       "yo": "mẹ́fà",
+       "en": "six"
+      },
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "ọjà",
+       "en": "market"
+      }
+     ],
+     "say": "ex:58661ebd"
+    }
+   },
+   {
+    "t": "Two",
+    "pic": "turkeys",
+    "act": "Bring the second turkey",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I saw two turkeys on the farm.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "rí",
+       "en": "saw"
+      },
+      {
+       "yo": "tòlótòló",
+       "en": "turkey"
+      },
+      {
+       "yo": "méjì",
+       "en": "two"
+      },
+      {
+       "yo": "ní",
+       "en": "on"
+      },
+      {
+       "yo": "oko",
+       "en": "farm"
+      }
+     ],
+     "say": "ex:622c9c98"
+    }
+   },
+   {
+    "t": "One",
+    "pic": "rabbit",
+    "act": "Pull the bush aside",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I saw a rabbit in the forest.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "rí",
+       "en": "saw"
+      },
+      {
+       "yo": "ehoro",
+       "en": "rabbit"
+      },
+      {
+       "yo": "kan",
+       "en": "one"
+      },
+      {
+       "yo": "nínú",
+       "en": "in"
+      },
+      {
+       "yo": "igbó",
+       "en": "forest"
+      }
+     ],
+     "say": "ex:733a49a1"
+    }
+   }
+  ],
+  "sums": [
+   {
+    "t": "More",
+    "pic": "more",
+    "act": "Lift one more up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "one more than ten",
+     "words": [
+      {
+       "yo": "oókan",
+       "en": "one",
+       "say": "kit:ookan_one"
+      },
+      {
+       "yo": "lé",
+       "en": "more than"
+      },
+      {
+       "yo": "ẹẹ́wàá",
+       "en": "ten"
+      }
+     ],
+     "made": "oókànlá",
+     "is": "eleven"
+    }
+   },
+   {
+    "t": "Less",
+    "pic": "less",
+    "act": "Pull off the last four",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "four less than twenty",
+     "words": [
+      {
+       "yo": "ẹẹ́rin",
+       "en": "four"
+      },
+      {
+       "yo": "dín",
+       "en": "less"
+      },
+      {
+       "yo": "ní",
+       "en": "in",
+       "say": "kit:ni_at"
+      },
+      {
+       "yo": "ogún",
+       "en": "twenty",
+       "say": "kit:ogun_twenty"
+      }
+     ],
+     "made": "ẹẹ́rìndínlógún",
+     "is": "sixteen"
+    }
+   }
+  ],
+  "fork": [
+   {
+    "pic": "fork",
+    "act": "Walk up the road",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "The road divides into two.",
+     "words": [
+      {
+       "yo": "Ọ̀nà",
+       "en": "road"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "yà",
+       "en": "splits"
+      },
+      {
+       "yo": "sí",
+       "en": "into"
+      },
+      {
+       "yo": "méjì",
+       "en": "two"
+      }
+     ],
+     "say": "ex:a1a3a9bf"
+    }
+   }
+  ],
+  "half": [
+   {
+    "pic": "half",
+    "act": "Cut the yam",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "a share of two",
+     "words": [
+      {
+       "yo": "ìdá",
+       "en": "share"
+      },
+      {
+       "yo": "èjì",
+       "en": "two"
+      }
+     ],
+     "made": "ìdajì",
+     "is": "half"
+    }
+   }
+  ],
+  "price": [
+   {
+    "t": "How much?",
+    "pic": "price",
+    "act": "Hold out the money",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "How much is this pepper?",
+     "words": [
+      {
+       "yo": "Eélòó",
+       "en": "how much"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "ata",
+       "en": "pepper"
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      }
+     ]
+    },
+    "then": {
+     "en": "It is twenty naira.",
+     "words": [
+      {
+       "yo": "Ogúnun",
+       "en": "twenty"
+      },
+      {
+       "yo": "náírà",
+       "en": "naira"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      }
+     ]
+    }
+   },
+   {
+    "t": "How old?",
+    "pic": "two",
+    "act": "Bring her to her cake",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "How old is Temi?",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ọdún",
+       "en": "year",
+       "say": "kit:odun_year"
+      },
+      {
+       "yo": "mélòó",
+       "en": "how many"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "Tèmi",
+       "en": "Temi"
+      }
+     ]
+    },
+    "then": {
+     "en": "Temi is two years old.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ọdún",
+       "en": "year",
+       "say": "kit:odun_year"
+      },
+      {
+       "yo": "méjì",
+       "en": "two"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "Tèmi",
+       "en": "Temi"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

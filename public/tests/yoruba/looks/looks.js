@@ -4,6 +4,7 @@
 // scripts of ../thank-you/ and ../thank-you-2/, which the page loads first.
 import { align, parse } from '../thank-you-2/tune.js';
 import { sound } from '../thank-you-2/sound.js';
+export { read } from './read.js';
 export let D = {}, SAY = {}; export const load = (d) => { D = d; SAY = d.say; }, scenes = [], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CREAM = '#fff6dc', INKY = '#2b2422', BRASS = '#d9a531', WOOD = '#7a3f22', NAVY = '#1f3170', NAVY2 = '#27408a', OLD = '#d3b98c', FADED = '#7d6142', NOTE = '#ffd257';
 const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (v, a = 0, b = 1) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); }, mixn = (a, b, t) => a + (b - a) * t, now = () => performance.now();
@@ -105,7 +106,7 @@ export class Space extends Scene {
   init() { this.row = D.rows?.[this.box.dataset.row] ?? D.row; }
   /** the boards of a row, folded into as few lines as the width allows */
   fold(ws) { const most = this.W - 20, w = ws.map((x) => width(x.yo, this.z) + 26 * this.z / .4), rows = [[]]; let x = 0; ws.forEach((q, i) => { if (rows.at(-1).length && x + 8 + w[i] > most) { rows.push([]); x = 0; } rows.at(-1).push(q); x += w[i] + 8; }); if (rows.length === 2 && rows[1].length === 1 && rows[0].length > 2 && ws.length < 5) { rows[1].unshift(rows[0].pop()); } return rows; }
-  plan() { this.z = this.big ? .36 : .3; if (this.tight) { const sum = (z) => this.row.words.reduce((a, x) => a + width(x.yo, z) + 26 * z / .4 + 9, 0); while (this.z > .2 && sum(this.z) > this.W - 22) this.z -= .01; } this.rows = this.fold(this.row.words); this.step = 136; this.top = 0; const most = Math.max(this.rows.length, ...(this.like ?? []).map((r) => this.fold(r.words).length)); this.H = this.top + most * this.step + 34; }
+  plan() { this.z = this.big ? .36 : .3; if (this.tight) { const sum = (z) => this.row.words.reduce((a, x) => a + width(x.yo, z) + 26 * z / .4 + 9, 0); while (this.z > (this.tight < 1 ? this.tight : .2) && sum(this.z) > this.W - 22) this.z -= .01; } this.rows = this.fold(this.row.words); this.step = 136; this.top = 0; const most = Math.max(this.rows.length, ...(this.like ?? []).map((r) => this.fold(r.words).length)); this.H = this.top + most * this.step + 34; }
   back() { this.wall(SKY); this.ground(); }
   ground() { this.rows.forEach((_, i) => { const y = this.top + 104 + i * this.step, last = i === this.rows.length - 1; paint(rect(0, y, this.W, last ? this.H - y : this.step - 104 + 44, 0), mix(T.green, T.yellow, .35), { dir: 2, bw: 10 }); if (!last) paint(rect(0, y + 38, this.W, 200, 0), SKY, { dir: 86, bw: 20 }); for (let k = 0; k < this.W / 9; k++) { const x = rr(0, this.W); stroke([[x, y + 4], [x + rr(-3, 3), y - rr(3, 11)]], mix(T.green, T.yellow, .25), 3, { dry: 1 }); } }); }
   draw() { this.boards(); }

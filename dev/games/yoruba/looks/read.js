@@ -1,0 +1,2 @@
+/** The words of a page. While a new version is going up, the site can answer with the wrong file for a few seconds: then ask again, and in the end show the page as plain text. */
+export const read = async (f = 'words.json') => { for (let i = 0; ; i++) try { const r = await fetch(f, i ? { cache: 'reload' } : {}); if (!r.ok) throw new Error(`${f} ${r.status}`); return await r.json(); } catch (e) { if (i === 4) { document.documentElement.classList.remove('js'); throw e; } await new Promise((ok) => setTimeout(ok, 700 * (i + 1))); } };

@@ -1,8 +1,8 @@
 // The pictures of the feelings page. The girl and the boy are puppets.js (window.GIRL, window.BOY), what the reader does is ../looks/acts.js, the looks are ../looks/looks.js and the
 // words are in words.json (build.mjs).
-import { CREAM, INKY, NOTE, Scene, board, clamp, ease, hush, links, load, mixn, now, picture, scenes, sharp, small, speak, start, still, width, write } from '../looks/looks.js';
+import { CREAM, INKY, NOTE, Scene, board, clamp, ease, hush, links, load, mixn, now, picture, scenes, sharp, small, speak, start, still, width, write, read } from '../looks/looks.js';
 import { CLOUD, Cloth, Joined, MOOD, Moments, PIC, RED, SKIN, TAU, arrow, basin, bird, boy, dim, face, girl, ground, heart, held, hill, inner, mark, nav, orangeAt, person, ring, room, stand, sun, table, turned, veil } from '../looks/acts.js';
-const DATA = await (await fetch('words.json')).json(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
+const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 
 // ---- how she stands in each feeling
 const FEEL = {

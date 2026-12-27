@@ -1,8 +1,9 @@
 // Everything under the wall: the labelled boy, his day, the birds, the land, and where it hurts. The looks (signboards, planks, cloth) are ../looks/looks.js, the words are in
 // words.json (build.mjs), and the boy is the wall's own, lent by lend.js.
-import { CREAM, INKY, NOTE, clamp, ease, mixn, now, hush, small, planks, cloth, load, scenes, before, links, Scene, Space, Hinge, Verb, start } from '../looks/looks.js';
+import { CREAM, INKY, NOTE, clamp, ease, mixn, now, hush, small, planks, cloth, load, scenes, before, links, Scene, Space, Hinge, Verb, start, read } from '../looks/looks.js';
 import { RED, boy, person, stand, mark, basin, cracked, orangeAt, arrow, veil, turned, face, earAt, hill, ground, room, table, dim, plates, up, sun, CLOUD, cup, heart, inner, MOOD, felt, PIC, bird, Joined, held, Moments, Cloth, nav, TAU } from '../looks/acts.js';
-const DATA = await (await fetch('words.json')).json(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
+const DATA = await read(); while (!window.PAGE) await new Promise((r) => setTimeout(r, 30)); // the painted boy at the top is made by wall.js, which may still be waiting for its words
+ load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 // ---- one voice at a time: the wall and the names have their own sounds
 before.push(() => window.PAGE.hush?.()); window.PAGE.before = hush;
 
