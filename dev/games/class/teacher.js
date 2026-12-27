@@ -104,7 +104,7 @@ function run(back) {
       const you = k.animal && (!a || a === k.animal) ? k.animal : null; if (free && was !== a) { if (was) drop(was); if (!waited.has(a) || !cards.has(a)) waited.set(a, Date.now()); if (!was) sfx.pop(); if (!hinted && !sheet.classList.contains('on')) hint(); wire.send(roomNow()); } wire.send({ ...roomNow(), to: id, you, yours: known.get(id) ?? null, fresh: true }); draw(); return;
     }
     if (m.k === 'tap') { const a = kids.get(m.from)?.animal, thing = m.thing; if (!a || !Object.hasOwn(R.things, thing) || !R.things[thing].g.visible) return; if (mode === 'all') nameIt(thing, a); else if (mode === 'turn' && who === a) act(thing, a); return; }
-    if (m.k === 'drop') { const a = kids.get(m.from)?.animal, to = landed(m.thing, m.put); if (a && to && mode === 'turn' && who === a) act(m.thing, a, to); }
+    if (m.k === 'drop') { const a = kids.get(m.from)?.animal, to = landed(m.thing, m.put); if (a && to && (mode === 'all' || (mode === 'turn' && who === a))) act(m.thing, a, to); }
   }
   /** Where a child let something go, if that is a thing that can be carried and a place there is. */
   const landed = (thing, to) => { if (!Object.hasOwn(R.things, thing ?? '') || !R.things[thing].moves || !to || !Array.isArray(to.at) || to.at.length !== 3 || !to.at.every(Number.isFinite)) return null; const zones = ['table', 'bed', 'floor', ...(R.TAKERS[thing] ?? [])]; return zones.includes(to.zone) ? { zone: to.zone, at: to.at.map((v, i) => Math.round(Math.max(i === 1 ? 0 : -2.3, Math.min(2.3, v)) * 1000) / 1000) } : null; };
@@ -116,18 +116,19 @@ function run(back) {
   function speak(what, extra = {}) { const item = find(what), at = Math.round(wire.now() + lead()), on = voice || !!extra.anyway; wire.send({ k: 'say', n, ...what, at, on, ...(extra.S ? { S: extra.S } : {}) }); if (!item) return 0; write(item, at, wire.now, { en: true, sound: on }); if (on) sound(item, at, wire.now, n); else hush(); return at - wire.now() + (on ? item.ms : 500); }
   const rest = (ms) => { clearTimeout(busy?.timer); const b = busy = { timer: setTimeout(() => { if (busy !== b) return; busy = null; const p = pending; pending = null; p?.(); }, ms) }; };
 
-  /** The thing does what it does in The Playroom, everywhere. The teacher's hand is always obeyed at once; a child's next tap waits until the last one has been heard, and only the newest waits. */
+  /** The thing does what it does in The Playroom, everywhere. The teacher's hand is always obeyed at once; a child's next tap waits until the last one has been heard, and only the newest waits. With Everybody, what a child carried is put down at once: it must not wait behind the names. */
   function act(thing, by = null, to = null) { // to: it was carried there. It is sent as `put`: a message with `to` goes from the relay to one child only
-    if (by && busy) { pending = () => { if (mode === 'turn' && who === by) act(thing, by, to); }; return; }
-    pending = null; clearTimeout(busy?.timer); const mine = busy = { timer: 0 }, S = play.snapshot(); past.push(S); if (past.length > 20) past.shift(); n++; spot = null; spotlight(null); hush(); write(null); wire.send({ k: 'do', n, thing, by, S, ...(to ? { put: to } : {}) }); light(thing, by, true); draw(); const my = n; let said = false;
+    if (by && busy && !(to && mode === 'all')) { pending = () => { if (mode === 'turn' && who === by) act(thing, by, to); }; return; }
+    pending = null; clearTimeout(busy?.timer); const mine = busy = { timer: 0 }, S = play.snapshot(); past.push(S); if (past.length > 20) past.shift(); n++; spot = null; spotlight(null); hush(); write(null); wire.send({ k: 'do', n, thing, by, S, ...(to ? { put: to } : {}) }); light(thing, by, true); draw(); const my = n, inHand = by ? R.holding() : null; let said = false;
     play.onSay((line) => { if (my !== n || busy !== mine) return; said = true; rest(speak({ line }, { S: play.snapshot() })); keep(); });
     (to ? play.drop(thing, to) : play.touch(thing)).catch((e) => console.error(e)).then(() => { if (my !== n || said) return; wire.send({ k: 'say', n, S: play.snapshot() }); if (busy === mine) rest(200); keep(); });
+    if (inHand && inHand !== thing) play.hold(inHand); // the teacher goes on carrying
     mine.timer = setTimeout(() => { if (busy === mine) rest(0); }, 9000); // whatever happens, the next tap is not kept waiting for ever
   }
   /** Everybody: the thing lights and says its name. All the lights show at once; the names take turns. */
   function nameIt(thing, by) { n++; wire.send({ k: 'do', n, thing, by, just: true }); light(thing, by); const word = NAMES[thing]; if (!word) return; const name = () => { if (mode === 'all') rest(speak({ word })); }; if (busy) pending = name; else name(); }
   function shine(thing) {
-    sfx.tap(); n++; pending = null; spot = thing; if (spot) { if (Math.abs(R.view.yaw - YAW) > .2) R.view.turnTo(yaw = YAW); else if (!(visible().includes(spot) && inView(spot))) R.view.turnTo(yaw = R.yawFor(spot)); } // from where the room began, everything of today's can be seen
+    sfx.tap(); n++; pending = null; spot = thing; clearTimeout(quiet); status.classList.remove('note'); if (spot) { if (Math.abs(R.view.yaw - YAW) > .2) R.view.turnTo(yaw = YAW); else if (!(visible().includes(spot) && inView(spot))) R.view.turnTo(yaw = R.yawFor(spot)); } // from where the room began, everything of today's can be seen
     spotlight(spot); tellRoom(); if (spot) rest(speak({ word: NAMES[spot] })); else { hush(); write(null); } draw(); }
   const inView = (id) => { const r = R.rectOf(id), h = hole.getBoundingClientRect(); return r.x >= h.left - 4 && r.x + r.w <= h.right + 4; };
   function become(S) { clearTimeout(busy?.timer); n++; pending = busy = null; spot = null; hush(); write(null); spotlight(null); play.restore(S); }
