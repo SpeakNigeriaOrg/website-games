@@ -19,7 +19,7 @@ async function speak(keys, { each, tick, rest = 240 } = {}) {
   } cur = null; tick?.(1e9); return true;
 }
 /** words in the text that say themselves */
-export const links = () => { for (const a of document.querySelectorAll('[data-say]')) { a.tabIndex = 0; a.setAttribute('role', 'button'); a.onclick = () => speak(a.dataset.say); a.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } }; } };
+export const links = () => { for (const a of document.querySelectorAll('[data-say]')) { a.tabIndex = 0; a.setAttribute('role', 'button'); a.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); /* its address is the recording, for when scripts are off */ speak(a.dataset.say); }; a.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } }; } };
 
 // ---- letters as painted pieces, kept once painted
 const store = new Map(), picture = (key, w, h, S, fn) => { let c = store.get(key); if (!c) { c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * S)); c.height = Math.max(1, Math.ceil(h * S)); const was = g; use(c.getContext('2d', { willReadFrequently: true })); g.setTransform(S, 0, 0, S, 0, 0); fn(c); use(was); store.set(key, c); } return c; };
@@ -90,7 +90,7 @@ export class Scene {
   to(name, v, ms = 500) { const a = this.anim[name], from = this.val(name); this.anim[name] = { from: a ? from : v, v, t0: now(), ms: still ? 1 : ms }; if (!a) this.anim[name].ms = 0; this.go(); }
   val(name, d = 0) { const a = this.anim[name]; return a ? mixn(a.from, a.v, a.ms ? ease((now() - a.t0) / a.ms) : 1) : d; }
   bump(name, ms = 420) { this.anim[name] = { hit: 1, from: 0, v: 0, t0: now(), ms: still ? 1 : ms }; this.go(); } hop(name) { const a = this.anim[name]; if (!a) return 0; const u = (now() - a.t0) / a.ms; return u < 1 ? Math.sin(u * Math.PI) : 0; }
-  spot(t, id, x, y, w, h, label, fn) { const k = this.k, m = 44 / k; if (w < m) { x -= (m - w) / 2; w = m; } if (h < m) { y -= (m - h) / 2; h = m; } x = Math.max(0, Math.min(x, this.W - w)); let b = this.b[id]; if (!b) { b = this.b[id] = document.createElement('button'); b.type = 'button'; b.dataset.t = t; b.dataset.id = id; b.onclick = fn; this.box.append(b); } b.setAttribute('aria-label', label); Object.assign(b.style, { left: x * k + 'px', top: y * k + 'px', width: w * k + 'px', height: h * k + 'px' }); b.hidden = false; return b; }
+  spot(t, id, x, y, w, h, label, fn) { const k = this.k, m = 44 / k; if (w < m) { x -= (m - w) / 2; w = m; } if (h < m) { y -= (m - h) / 2; h = m; } x = Math.max(0, Math.min(x, this.W - w)); let b = this.b[id]; if (!b) { b = this.b[id] = document.createElement('button'); b.type = 'button'; b.dataset.t = t; b.dataset.id = id; this.box.append(b); } b.onclick = fn; /* new each time: the same board may carry another word now */ b.setAttribute('aria-label', label); Object.assign(b.style, { left: x * k + 'px', top: y * k + 'px', width: w * k + 'px', height: h * k + 'px' }); b.hidden = false; return b; }
   gone(id) { if (this.b[id]) this.b[id].hidden = true; }
 }
 const SKY = '#cfd9d2', LINEN = '#e8d6ae';
@@ -140,7 +140,7 @@ export class Verb extends Scene {
 }
 export class Seam extends Scene {
   init() { this.fixed = 1; this.w = D.words[this.box.dataset.word]; this.anim.lift = { from: 0, v: 0, t0: 0, ms: 1 }; } plan() { this.H = 178; } back() { this.wall(LINEN); line([[0, 15], [180, 19], [360, 15]], T.black, 1.8, { even: 1 }); }
-  draw() { const l = this.val('lift'), R = cloth(this.w, 180, 24, Math.min(.52, 262 / width(this.w.yo, 1)), 304, l); small(this.w.en, 180, 168, { z: 1.1 }); if (l < .5) { const x = R.x + R.w - 38; line([[x, R.bot - 10], [x, R.bot - 26]], NOTE, 3.4, { even: 1 }); line([[x - 7, R.bot - 19, 1], [x, R.bot - 27, 1], [x + 7, R.bot - 19, 1]], NOTE, 3.4, { even: 1 }); }
+  draw() { const l = this.val('lift'), R = cloth(this.w, 180, 24, Math.min(.52, 244 / width(this.w.yo, 1)), 304, l); small(this.w.en, 180, 168, { z: 1.1 }); if (l < .5) { const x = R.x + R.w - 38; line([[x, R.bot - 10], [x, R.bot - 26]], NOTE, 3.4, { even: 1 }); line([[x - 7, R.bot - 19, 1], [x, R.bot - 27, 1], [x + 7, R.bot - 19, 1]], NOTE, 3.4, { even: 1 }); }
     const up = l > .8; this.spot('cloth', 'c', R.x, 24, R.w, up ? 44 : R.h, up ? `Put the cloth over ${this.w.yo} down` : `Lift ${this.w.yo}, ${this.w.en}`, () => (this.up ? this.down() : this.lift())); const n = this.w.of.length; for (let i = 0; i < n; i++) if (up && R.spots[i]) { const s = R.spots[i]; this.spot('old', 'o' + i, s.x - 6, s.y + 12, s.w + 12, s.h - 12, `${s.p.yo}${s.p.en ? ', ' + s.p.en : ''}`, () => { this.wait(); this.onOld?.(s.p); if (s.p.say) speak(s.p.say); else hush(); }); } else this.gone('o' + i); }
   lift() { this.up = true; this.to('lift', 1, 700); this.wait(); const { of } = this.w; this.live.textContent = `Under ${this.w.yo}: ` + of.map((p) => p.yo + (p.en ? ', ' + p.en : '')).join('; '); if (this.w.say) speak(this.w.say); else hush(); }
   wait() { clearTimeout(this.tm); this.tm = setTimeout(() => this.down(), 7000); } down() { clearTimeout(this.tm); this.up = false; this.to('lift', 0, 900); }

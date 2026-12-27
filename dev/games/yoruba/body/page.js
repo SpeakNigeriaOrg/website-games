@@ -19,7 +19,7 @@ function plan() {
 const first = firstWords($('.wall'), ['head', 'hand', 'foot', 'eye', 'ear', 'mouth'].map(n => ({ yo: words[n].display, en: words[n].en.split(', ')[0], play: () => say(n) })));
 function build() {
   L = plan(); SC = L.k * Math.min(2, devicePixelRatio || 1); cv.width = Math.ceil(L.W * SC); cv.height = Math.ceil(L.H * SC); cv.style.aspectRatio = `${L.W}/${L.H}`;
-  bg = cvs(L.W, L.H, SC); reseed(12); paint(rect(0, 0, L.W, L.H), WALL, { dir: 86, bw: 20, coat: 1.4 }); handText('Body parts in Yorùbá', L.tx, L.title, Math.min(1.7, 1.7 * L.max / handW('Body parts in Yorùbá', 1.75)), T.black, 2.4); rough(bg, SC, 1);
+  bg = cvs(L.W, L.H, SC); reseed(12); paint(rect(0, 0, L.W, L.H), WALL, { dir: 86, bw: 20, coat: 1.4 }); handText('Parts of the body in Yorùbá', L.tx, L.title, Math.min(1.7, 1.7 * L.max / handW('Parts of the body in Yorùbá', 1.75)), T.black, 2.4); rough(bg, SC, 1);
   // the lower wall, oil-painted to the height of a child's hands as at home, the red floor, and his shadow
   const d = L.far.s * 176, r = d + L.H - L.floor + 8; room = cvs(L.W, r, SC); reseed(8); const fl = mix(T.red, T.earth, .45), y = d - 12;
   paint(rect(-4, 4, L.W + 8, y), lt(T.green, .42), { dir: 3, bw: 14 }); line([[-4, 4], [L.W / 2, 5], [L.W + 4, 4]], T.black, 2.4, { even: 1 }); paint(rect(-4, y - 12, L.W + 8, 14), T.green, { dir: 1, coat: .5 }); line([[-4, y - 12], [L.W + 4, y - 12]], T.black, 1.8, { even: 1 });
@@ -72,8 +72,9 @@ function view(near) { if (PAGE.near === near) return; if (near) near_(); PAGE.ne
 
 // ---- saying. One sound at a time; a new touch stops the last.
 const sound = {}; for (const n in words) { const a = sound[n] = new Audio(media(words[n].audio)); a.preload = 'auto'; }
-let later = 0;
-function say(n) { for (const a of Object.values(sound)) { a.pause(); a.currentTime = 0; } PAGE.said.push(n); sound[n].play().catch(e => { if (e.name !== 'AbortError') console.warn(e.message); }); }
+let later = 0; PAGE.say = n => say(n);
+const quiet = PAGE.hush = () => { for (const a of Object.values(sound)) { a.pause(); a.currentTime = 0; } };
+function say(n) { quiet(); PAGE.before?.(); PAGE.said.push(n); sound[n].play().catch(e => { if (e.name !== 'AbortError') console.warn(e.message); }); }
 function touch(n, left) {
   clearTimeout(later); say(n); said = n; act = { n, left, t0: performance.now() }; if (PAGE.near && n === 'shoulder') view(false);
   const w = words[n], s = document.createElement('span'); s.lang = 'yo'; s.textContent = w.display; write(); $('.live').replaceChildren(w.en + ': ', s); go();
