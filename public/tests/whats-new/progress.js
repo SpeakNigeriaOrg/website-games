@@ -1,0 +1,61 @@
+// What has been done, newest first, and how every lesson page stands. The lab's first page and whats-new/ both read this file.
+// tools/progress.mjs --check stops a publish when a lesson page changed and nothing here says so, or when a link here leads nowhere.
+// `at` is when it went online, in Central time. `look` leads to the exact place on the page.
+import { media } from '../engine/media.js';
+export const CHANGES = [
+  { at: '2026-12-27T11:58', page: 'yoruba/body/', title: 'Body parts: you do what the word says', text: 'You pull, rub or tap in each picture, and what you do is what the word means. When two words make a third, their boards fold together into it.', look: [['The day begins', 'day'], ['Lift with him', 'gbe-made'], ['Put his shoes where the sentence says', 'shoes']] },
+  { at: '2026-12-27T11:23', page: 'yoruba/body/', title: 'Body parts: a boy who moves', text: 'He moves each part so that you can see which one it is. Thigh, chest, arm, navel and toe can be touched too, he turns round, and there are close views of his hand and mouth.', look: [['Touch the boy', 'c'], ['Every name on one chart', 'names']] },
+  { at: '2026-12-27T11:04', page: 'yoruba/body/', title: 'Body parts: the rest of his day', text: 'Where his shoes are, what goes on inside him and on his face, helping by hand, what carries the body, where it hurts, and the evening with his family.', look: [['Look inside him', 'feel'], ['Help at the hand', 'help'], ['Where it hurts', 'hurt']] },
+  { at: '2026-12-26T23:28', page: 'class/', title: 'Class room: carrying the shoes', text: 'A student can carry the shoes to a person, the tap or the tub, by dragging or with two clicks. It still runs only on the computer where we build it.' },
+  { at: '2026-12-26T13:36', page: 'yoruba/thank-you-2/', title: 'Thank you: rebuilt around who is speaking', text: 'Saying thank you, greeting people for what they did, giving thanks, what people answer, names and proverbs, and a game at the end.', look: [['Greeting people for what they did', 'part-2'], ['Names', 'names'], ['The game', 'game']] },
+  { at: '2026-12-26T08:32', page: 'yoruba/joins-lab/', title: 'Four ways to take a word apart', text: 'Drums for syllables, signboards for separate words, a hinge for words that run together, and a seam for words sewn together long ago.' },
+  { at: '2026-12-25T20:00', page: 'yoruba/heads-together/', title: 'Let’s put our heads together', text: 'The old story behind foríkorí as a painted film, and then the word taken apart.' },
+];
+
+// The lesson pages in the order I am working through them. state: done (rebuilt; still being improved), now, or small (the first short version).
+export const STATES = { now: 'Being built now', done: 'Rebuilt', small: 'First short version' };
+export const PAGES = [
+  { href: null, name: 'Feelings', state: 'now', text: 'Hungry, scared, angry, glad, tired: in Yorùbá the feeling often does something to you. It will link back and forth with the body page.' },
+  { href: 'yoruba/body/', name: 'Body parts', state: 'done', text: 'One boy’s day, from waking to the evening with his family.' },
+  { href: 'yoruba/thank-you-2/', name: 'Thank you', state: 'done', text: 'Many ways to thank people, and what they answer.' },
+  { href: 'yoruba/heads-together/', name: 'Let’s put our heads together', state: 'done', text: 'One word, its story and its pieces.' },
+  { href: 'yoruba/how-are-you/', img: 'yoruba/how-are-you/thumb.jpg', name: 'Meeting somebody new', state: 'small', text: 'Four recorded lines at a door.' },
+  { href: 'yoruba/good-morning/', name: 'Morning and night', state: 'small', text: 'Three sentences about morning and night.' },
+  { href: 'yoruba/mother-father/', img: 'yoruba/mother-father/tile.jpg', name: 'Mother or father?', state: 'small', text: 'Two parents and a new cap.' },
+  { href: 'yoruba/brother-sister/', name: 'Brother or sister?', state: 'small', text: 'Four children in the order they were born.' },
+  { href: 'yoruba/numbers/', img: 'yoruba/numbers/tile.jpg', name: 'Counting', state: 'small', text: 'Six eggs and two turkeys.' },
+  { href: 'yoruba/food/', name: 'Food and eat', state: 'small', text: 'Six dishes and one eater.' },
+  { href: 'yoruba/home/', name: 'House, door, water', state: 'small', text: 'Ten things in a house.' },
+  { href: 'yoruba/actions/', img: 'yoruba/actions/tile.jpg', name: 'Come, go, sit and eat', state: 'small', text: 'Touch a word and the boy does it.' },
+  { href: 'yoruba/animals/', img: 'yoruba/animals/tile.jpg', name: 'Animals', state: 'small', text: 'Four animals at a yard wall.' },
+  { href: 'yoruba/colours/', img: 'yoruba/colours/tile.jpg', name: 'Colours', state: 'small', text: 'A zebra and four tins.' },
+];
+
+// ---- drawing it. root: the way from the page that shows it to the lab's folder ('' or '../')
+const make = (tag, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+const pic = (p, root) => { const i = make('img'); i.alt = ''; i.loading = 'lazy'; i.src = media(root + (p?.img ?? (p?.href ? p.href + 'thumb.jpg' : 'art/hero_landing.png'))); i.onerror = () => { i.onerror = null; i.src = media(root + 'art/hero_landing.png'); }; return i; };
+const day = (at) => new Date(at.slice(0, 10) + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+export const lastOf = (href) => CHANGES.find((c) => c.page === href)?.at;
+// what this browser had seen before today's visit; a visit is over after three hours away
+export function seenBefore() {
+  try {
+    const now = Date.now(), v = JSON.parse(localStorage.getItem('lab-visits') || 'null') ?? { seen: '', at: now, first: true }, fresh = !v.first && now - v.at > 3 * 36e5;
+    const before = fresh ? v.top : v.seen; localStorage.setItem('lab-visits', JSON.stringify({ seen: before, top: CHANGES[0].at, at: now })); return before;
+  } catch { return ''; }
+}
+export function changes(box, { root = '', most = Infinity, seen = '' } = {}) {
+  for (const c of CHANGES.slice(0, most)) {
+    const li = make('li', 'change'), d = make('div'), h = make('h3'), a = make('a', '', c.title), when = make('p', 'when', day(c.at)), page = PAGES.find((p) => p.href === c.page);
+    a.href = root + c.page; h.append(a); if (seen && c.at > seen) when.append(make('span', 'newto', 'New to you'));
+    d.append(when, h, make('p', '', c.text));
+    if (c.look) { const l = make('p', 'look'); for (const [name, id] of c.look) { const x = make('a', '', name); x.href = root + c.page + '#' + id; l.append(x); } d.append(l); }
+    li.append(pic(page ?? { href: c.page }, root), d); box.append(li);
+  }
+}
+export function pages(box, { root = '' } = {}) {
+  for (const p of PAGES) {
+    const li = make('li'), a = make(p.href ? 'a' : 'div', 'standing ' + p.state), d = make('div'), at = p.href && lastOf(p.href); if (p.href) a.href = root + p.href;
+    d.append(make('span', 'state', STATES[p.state]), make('b', '', p.name), make('span', 'say', p.text)); if (at) d.append(make('span', 'last', 'Last changed ' + day(at)));
+    a.append(pic(p, root), d); li.append(a); box.append(li);
+  }
+}

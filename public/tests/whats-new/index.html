@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What’s new in the Yorùbá Games Lab</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="progress.css">
+<style>
+  :root { --ink: #2b2118; --card: #fff; --muted: #6b5d4f; --accent: #b93d17; --line: #eadcc4; --sand: #f7ead2; --shadow: 0 6px 0 rgba(0,0,0,.14); color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 1000px; padding: 20px 16px 48px; font-family: "Andika", system-ui, sans-serif; background: #fff8ec; color: var(--ink); line-height: 1.45; }
+  a { color: inherit; } a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1 { margin: 6px 0 4px; font-size: clamp(1.8rem, 4.4vw, 2.5rem); line-height: 1.15; } h2 { margin: 40px 0 0; font-size: 1.5rem; }
+  .back { display: inline-flex; min-height: 44px; align-items: center; }
+</style>
+</head>
+<body>
+<a class="back" href="../">All the games and lessons</a>
+<h1>What’s new</h1>
+<p>Every change to a lesson page, newest first. The links under a change go to the exact place.</p>
+<ul class="changes" id="changes"></ul>
+<h2 id="pages">How every lesson page stands</h2>
+<p>A page that is rebuilt goes on being improved. The others wait their turn, in this order.</p>
+<ul class="pages" id="pagelist"></ul>
+<script defer src="../media-map.0e2d4746cd70.js"></script>
+<script type="module">
+import { changes, pages, seenBefore } from './progress.js';
+changes(document.getElementById('changes'), { root: '../', seen: seenBefore() }); pages(document.getElementById('pagelist'), { root: '../' });
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>

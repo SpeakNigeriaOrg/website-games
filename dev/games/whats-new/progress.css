@@ -1,0 +1,22 @@
+.changes, .pages { list-style: none; margin: 18px 0 0; padding: 0; }
+.changes { display: grid; gap: 14px; }
+.change { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: start; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px; }
+.change img { width: 132px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--sand); display: block; }
+.change h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+.change h3 a { text-decoration: none; } .change h3 a:hover { text-decoration: underline; }
+.change p { margin: 3px 0 0; max-width: 65ch; }
+.change .when { margin: 0; color: var(--muted); font-size: .88rem; }
+.newto { margin-left: 8px; background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 8px; font-weight: 700; }
+.look { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.look a { color: var(--accent); min-height: 44px; display: inline-flex; align-items: center; }
+.pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.standing { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; height: 100%; padding: 10px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); text-decoration: none; }
+a.standing:hover b { text-decoration: underline; }
+.standing img { width: 92px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--sand); }
+.standing b, .standing span { display: block; line-height: 1.3; }
+.standing .state { font-size: .82rem; font-weight: 700; color: var(--muted); }
+.standing.done .state { color: #1f6b43; } .standing.now .state { color: var(--accent); }
+.standing .say { font-size: .92rem; color: var(--muted); } .standing .last { font-size: .82rem; margin-top: 3px; }
+.more { display: inline-flex; align-items: center; min-height: 48px; margin-top: 12px; font-weight: 700; color: var(--accent); }
+.onphone { display: none; }
+@media (max-width: 680px) { #new .pages li:has(.small) { display: none; } .onphone { display: inline-flex; } .change { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 12px; } .change img { width: 84px; } .pages { grid-template-columns: 1fr; } }
