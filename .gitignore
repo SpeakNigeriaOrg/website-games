@@ -35,3 +35,9 @@ tools/tonecheck/.venv/
 # judgements about individual recordings: this repository is public
 tools/tonecheck/verdicts.json
 tools/kit/left_out.json
+
+# Working notes: research, plans, queues for the dictionary and the briefs given to builders. They are kept on the
+# working machine and deliberately not published with the site.
+plan/
+dev/games/artlab/BRIEF2.md
+dev/games/artlab/BRIEF3.md
