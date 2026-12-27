@@ -6,7 +6,7 @@ import { connect, steady } from './wire.js';
 import { linkFor } from './config.js';
 import { ANIMALS, NAMES, TODAY, TRY } from './words.js';
 import { find, hush, wake, awake, play as sound, LOG } from './sound.js';
-import { $, el, face, light, unlight, spotlight, names, write, pick, visible, onMoved, portraits } from './stage.js';
+import { $, el, face, light, unlight, spotlight, names, write, pick, visible, onMoved, portraits, hover } from './stage.js';
 
 const KEEP = 'class-now', FIRST = play.snapshot(), YAW = -.16; // KEEP: the code of the class, the teacher's key and the room, so that this page can come back. Nothing about any child.
 const kept = () => { try { return JSON.parse(localStorage.getItem(KEEP)); } catch { return null; } }, forget = () => { try { localStorage.removeItem(KEEP); } catch { /* no storage */ } };
@@ -54,7 +54,7 @@ function run(back) {
   names(true); R.view.turnTo(yaw);
 
   let quiet = 0; function say_(text, ms = 3500) { clearTimeout(quiet); status.textContent = text; status.classList.add('note'); quiet = setTimeout(() => { status.classList.remove('note'); draw(); }, ms); }
-  function door(on) { sheet.classList.toggle('on', on); if (on) copy.textContent = 'Copy link'; else if (!shown) { shown = true; if (cards.size) setTimeout(hint, 7200); say_(back ? 'You are back. The names you gave are gone.' : 'Touch a thing, or carry it. Drag the wall to turn the room.', 7000); } } let shown = false, hinted = false; const hint = () => { if (hinted || over) return; hinted = true; say_('To name a child, hold down the animal.', 6000); };
+  function door(on) { sheet.classList.toggle('on', on); if (on) copy.textContent = 'Copy link'; else if (!shown) { shown = true; if (cards.size) setTimeout(hint, 7200); say_(back ? 'You are back. The names you gave are gone.' : matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Click the shoes to pick them up. Click again to put them down.' : 'Touch a thing, or carry it. Drag the wall to turn the room.', 7000); } } let shown = false, hinted = false; const hint = () => { if (hinted || over) return; hinted = true; say_('To name a child, hold down the animal.', 6000); };
   /** The teacher's own note of who an animal is. */
   function nameIs(a, finger = false) {
     let ready = !finger; // the finger that held the animal down is still there: letting go must not press "Done". Only a new touch or a key counts
@@ -104,7 +104,7 @@ function run(back) {
       const you = k.animal && (!a || a === k.animal) ? k.animal : null; if (free && was !== a) { if (was) drop(was); if (!waited.has(a) || !cards.has(a)) waited.set(a, Date.now()); if (!was) sfx.pop(); if (!hinted && !sheet.classList.contains('on')) hint(); wire.send(roomNow()); } wire.send({ ...roomNow(), to: id, you, yours: known.get(id) ?? null, fresh: true }); draw(); return;
     }
     if (m.k === 'tap') { const a = kids.get(m.from)?.animal, thing = m.thing; if (!a || !Object.hasOwn(R.things, thing) || !R.things[thing].g.visible) return; if (mode === 'all') nameIt(thing, a); else if (mode === 'turn' && who === a) act(thing, a); return; }
-    if (m.k === 'drop') { const a = kids.get(m.from)?.animal, to = landed(m.thing, m.to); if (a && to && mode === 'turn' && who === a) act(m.thing, a, to); }
+    if (m.k === 'drop') { const a = kids.get(m.from)?.animal, to = landed(m.thing, m.put); if (a && to && mode === 'turn' && who === a) act(m.thing, a, to); }
   }
   /** Where a child let something go, if that is a thing that can be carried and a place there is. */
   const landed = (thing, to) => { if (!Object.hasOwn(R.things, thing ?? '') || !R.things[thing].moves || !to || !Array.isArray(to.at) || to.at.length !== 3 || !to.at.every(Number.isFinite)) return null; const zones = ['table', 'bed', 'floor', ...(R.TAKERS[thing] ?? [])]; return zones.includes(to.zone) ? { zone: to.zone, at: to.at.map((v, i) => Math.round(Math.max(i === 1 ? 0 : -2.3, Math.min(2.3, v)) * 1000) / 1000) } : null; };
@@ -117,9 +117,9 @@ function run(back) {
   const rest = (ms) => { clearTimeout(busy?.timer); const b = busy = { timer: setTimeout(() => { if (busy !== b) return; busy = null; const p = pending; pending = null; p?.(); }, ms) }; };
 
   /** The thing does what it does in The Playroom, everywhere. The teacher's hand is always obeyed at once; a child's next tap waits until the last one has been heard, and only the newest waits. */
-  function act(thing, by = null, to = null) { // to: it was carried there
+  function act(thing, by = null, to = null) { // to: it was carried there. It is sent as `put`: a message with `to` goes from the relay to one child only
     if (by && busy) { pending = () => { if (mode === 'turn' && who === by) act(thing, by, to); }; return; }
-    pending = null; clearTimeout(busy?.timer); const mine = busy = { timer: 0 }, S = play.snapshot(); past.push(S); if (past.length > 20) past.shift(); n++; spot = null; spotlight(null); hush(); write(null); wire.send({ k: 'do', n, thing, by, S, ...(to ? { to } : {}) }); light(thing, by, true); draw(); const my = n; let said = false;
+    pending = null; clearTimeout(busy?.timer); const mine = busy = { timer: 0 }, S = play.snapshot(); past.push(S); if (past.length > 20) past.shift(); n++; spot = null; spotlight(null); hush(); write(null); wire.send({ k: 'do', n, thing, by, S, ...(to ? { put: to } : {}) }); light(thing, by, true); draw(); const my = n; let said = false;
     play.onSay((line) => { if (my !== n || busy !== mine) return; said = true; rest(speak({ line }, { S: play.snapshot() })); keep(); });
     (to ? play.drop(thing, to) : play.touch(thing)).catch((e) => console.error(e)).then(() => { if (my !== n || said) return; wire.send({ k: 'say', n, S: play.snapshot() }); if (busy === mine) rest(200); keep(); });
     mine.timer = setTimeout(() => { if (busy === mine) rest(0); }, 9000); // whatever happens, the next tap is not kept waiting for ever
@@ -140,7 +140,8 @@ function run(back) {
   function bye(head, text, again) { over = true; if (again) forget(); hush(); write(null); spotlight(null); wire.close(); trouble.classList.remove('on'); document.body.dataset.state = 'start'; box.replaceChildren(el('div', 'welcome', el('div', 'card', el('h1', '', head), el('p', '', text), ...(again ? [button('big', 'Start a new class', () => location.reload())] : [])))); }
 
   // ---------------------------------------------------------------- the teacher's hand: a touch does it, a drag turns the room for everybody
-  R.hand($('view'), { pickAt: pick, onTouch: (id) => { if (over) return; wake(); if (id) act(id); else sfx.tick(); }, onLift: (id) => { if (over) return false; wake(); sfx.pop(); play.hold(id); unlight(); return true; }, onTurn() {}, onDrop: (id, to) => { const ok = landed(id, to); if (over || !ok) play.letGo(id); else act(id, null, ok); } });
+  hover($('view'), { may: () => !over, loose: () => true, holding: () => !!R.holding() });
+  R.hand($('view'), { clicks: true, pickAt: pick, onTouch: (id) => { if (over) return; wake(); if (id) act(id); else sfx.tick(); }, onLift: (id) => { if (over) return false; wake(); sfx.pop(); play.hold(id); unlight(); return true; }, onTurn() {}, onDrop: (id, to) => { const ok = landed(id, to); if (over || !ok) play.letGo(id); else act(id, null, ok); } });
   let sent = yaw, last = 0, trail = 0; const look = () => { clearTimeout(trail); const wait = 90 - (performance.now() - last); if (wait > 0) { trail = setTimeout(look, wait); return; } yaw = R.view.yaw; if (Math.abs(yaw - sent) < .004) return; last = performance.now(); sent = yaw; wire.send({ k: 'look', yaw: +yaw.toFixed(3) }); };
   onMoved((turned) => { if (turned) look(); });
   steady(100, () => { if (document.hidden) R.pump(); }); // the teacher is looking at Meet: the room goes on, or a child's tap would never be answered

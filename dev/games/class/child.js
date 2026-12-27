@@ -5,7 +5,7 @@ import { sfx } from '../engine/engine.js';
 import { connect } from './wire.js';
 import { ANIMALS } from './words.js';
 import { find, hush, wake, awake, onAwake, play as say, LOG } from './sound.js';
-import { $, el, face, light, wobble, unlight, spotlight, names, write, pick, visible } from './stage.js';
+import { $, el, face, light, wobble, unlight, spotlight, names, write, pick, visible, hover } from './stage.js';
 
 const FINGER = '<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M22 40V11a6 6 0 0 1 12 0v20l13 3c5 1 7 5 6 10l-3 14c-1 5-5 8-10 8H29c-4 0-7-2-9-5L8 45c-2-4 3-8 7-5z" fill="#fff" stroke="#211c1b" stroke-width="4" stroke-linejoin="round"/></svg>';
 const round = (s) => JSON.stringify(s, (k, v) => (typeof v === 'number' ? Math.round(v * 50) / 50 : v)); // near enough to look the same
@@ -51,7 +51,7 @@ export function open(code) {
     if (m.k === 'look') { room.yaw = m.yaw; R.view.turnTo(m.yaw); return; }
     if (m.k === 'do') {
       n = m.n; if (!(mine && m.by === me && mine.thing === m.thing && performance.now() - mine.t < 6000)) light(m.thing, m.by, !m.just); mine = null; if (m.just) return;
-      hush(); write(null); room.spot = null; spotlight(null); clearTimeout(waiting); if (carry?.id === m.thing) carry = null; if (!carry) R.setHand(null); adopt(m.S); acting = (m.to ? play.drop(m.thing, m.to) : play.touch(m.thing)).catch((e) => console.error(e)); return;
+      hush(); write(null); room.spot = null; spotlight(null); clearTimeout(waiting); if (carry?.id === m.thing) carry = null; if (!carry) R.setHand(null); adopt(m.S); acting = (m.put ? play.drop(m.thing, m.put) : play.touch(m.thing)).catch((e) => console.error(e)); return;
     }
     if (m.k === 'say') {
       tell(); n = m.n; const item = find(m); if (item) { write(item, m.at, wire.now, { sound: m.on }); if (m.on) say(item, m.at, wire.now, m.n); else hush(); } if (m.thing && room.spot) spotlight(room.spot);
@@ -65,15 +65,21 @@ export function open(code) {
   const may = () => !!(room && me && teacher && wire.up) && (room.mode === 'all' || (room.mode === 'turn' && room.who === me)), wish = (m) => { mine = { thing: m.thing, t: performance.now() }; wire.send(m); };
   function back() { const id = carry?.far ? carry.id : null; carry = null; if (id) play.letGo(id); }
   $('view').addEventListener('pointerdown', (e) => {
+    if (carry?.held && e.button === 0) { const d = carry; if (Math.hypot(e.clientX - d.x, e.clientY - d.y) >= R.STILL) { put(d, e); return; } back(); if (may()) { light(d.id, me, true); wish({ k: 'tap', thing: d.id }); } return; }
     if (e.button > 0 || carry) return; if (!awake()) wake().then(here); if (!room || !me || !teacher || !wire.up) return; const thing = pick(e.clientX, e.clientY);
     if (!may()) { wobble(thing); return; } if (!thing) { sfx.tick(); return; } sfx.tap(); light(thing, me, room.mode === 'turn'); if (room.mode === 'turn' && R.things[thing].moves) { carry = { id: thing, p: e.pointerId, x: e.clientX, y: e.clientY, far: false }; try { $('view').setPointerCapture(e.pointerId); } catch { /* the finger is gone already */ } return; } wish({ k: 'tap', thing });
   });
   $('view').addEventListener('pointermove', (e) => { const d = carry; if (!d || d.p !== e.pointerId) return; if (!d.far) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 16) return; d.far = true; sfx.pop(); play.hold(d.id); unlight(); } R.carryTo(d.id, e.clientX, e.clientY); });
   const up = (e) => {
-    const d = carry; if (!d || d.p !== e.pointerId) return; if (!may()) { back(); return; } if (!d.far) { carry = null; wish({ k: 'tap', thing: d.id }); return; } if (e.type === 'pointercancel') { back(); return; }
-    // let go: it stays where it is until the teacher's page has answered; with no answer it goes back
-    carry = null; const { zone, at } = R.landing(d.id, e.clientX, e.clientY); wish({ k: 'drop', thing: d.id, to: { zone, at: at.map((v) => Math.round(v * 1000) / 1000) } }); clearTimeout(waiting); waiting = setTimeout(() => { if (!carry) play.letGo(d.id); }, 4000);
+    const d = carry; if (!d || d.held || d.p !== e.pointerId) return; if (!may()) { back(); return; } if (!d.far && e.type === 'pointerup' && e.pointerType === 'mouse') { d.far = d.held = true; sfx.pop(); play.hold(d.id); unlight(); R.raise(d.id); return; } // a click picks it up and the next puts it down, for a trackpad; twice on the same spot is a touch
+    if (!d.far) { carry = null; wish({ k: 'tap', thing: d.id }); return; } if (e.type === 'pointercancel') { back(); return; }
+    put(d, e);
   }; $('view').addEventListener('pointerup', up); $('view').addEventListener('pointercancel', up);
+  /** Let go: it stays where it is until the teacher's page has answered; with no answer it goes back. */
+  function put(d, e) {
+    carry = null; const { zone, at } = R.landing(d.id, e.clientX, e.clientY); wish({ k: 'drop', thing: d.id, put: { zone, at: at.map((v) => Math.round(v * 1000) / 1000) } }); clearTimeout(waiting); waiting = setTimeout(() => { if (!carry) play.letGo(d.id); }, 4000);
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && carry?.held) back(); }); hover($('view'), { may, loose: () => room.mode === 'turn', holding: () => !!carry?.far });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && wire.up) setTimeout(here, 300); });
   draw(); window.__class = { role: 'child', id, get me() { return me; }, get n() { return n; }, get room() { return room; }, get state() { return document.body.dataset.state; }, S: play.S, R, LOG, wire, visible, pick, awake };
 }

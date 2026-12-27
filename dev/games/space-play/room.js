@@ -60,7 +60,7 @@ thing('cup', [.1, .01, 1.5], .2, .2, { full: S2('cup1', .2), empty: S2('cup0', .
 thing('key', [-.02, .01, .62], .26, .12, { t: S2('key', .26) }, onBoard);
 thing('book', [-1, .01, 1.5], .3, .22, { t: S2('bookf', .3) }, onBoard);
 thing('pillow', [-.95, .01, .62], .52, .33, { t: S2('pillow', .52) }, onBoard);
-thing('shoes', [-1.52, .01, 1.5], .42, .22, { t: S2('shoes', .42), dirty: S2('shoes_dirty', .42) }, onBoard);
+thing('shoes', [.68, .01, 1.3], .42, .22, { t: S2('shoes', .42), dirty: S2('shoes_dirty', .42) }, onBoard);
 thing('shirt', [X0 + .06, 1.0, .3], .02, .56, { b: board('hang_b', .5, one), a: board('hang_a', .5, one) }, { d: .5 }); thing('hat', [X0 + .07, 1.36, -.1], .02, .24, { pad: pad(.36, .3), t: (() => { return board('hat', .34, one); })() }, { d: .34 }); for (const i of ['shirt', 'hat']) things[i].g.rotation.y = Math.PI / 2;
 thing('ball', [.1, .01, .95], .26, .26, { t: (() => { const m = S2('ball', .26); m.geometry.translate(0, -.13, 0); m.position.y = .13; return m; })() }, { flat: 1 });
 thing('bowl', [.55, .01, .66], .3, .15, { t: S2('bowl', .3) }, { flat: 1 });
@@ -119,6 +119,7 @@ export const flow = (v) => { const w = things.tap.p.water; w.visible = v; dirtyV
 /** A handful of drops, notes or z's thrown from a place. */
 export function burst(kind, [x, y, z], n = 9) { const L = { drop: DROPS, note: NOTES, zed: ZEDS }[kind].slice(0, n), P = L.map((m, i) => { const a = i / L.length * 6.3 + Math.random(), s = .3 + Math.random() * .4; m.visible = true; return kind === 'drop' ? [Math.cos(a) * s, 1.5 + Math.random(), Math.sin(a) * s * .5] : [.12 + i * .13, .55 + i * .12, 0]; }); return run(kind === 'drop' ? 640 : 1500, (k) => L.forEach((m, i) => { const [a, b, c] = P[i]; if (kind === 'drop') m.position.set(x + a * k, y + b * k * .8 - 2.4 * k * k, z + c * k); else m.position.set(x + a + Math.sin(k * 9 + i) * .04, y + b * k, z + .05); m.visible = k < 1; }), { key: 'b' + kind }); }
 export function cutLeaf(to) { snip.visible = true; const a = [-1.9, .62, 1.46]; run(700, (k) => { snip.position.set(a[0] + (to[0] - a[0]) * k, a[1] + (to[1] - a[1]) * k + Math.sin(k * Math.PI) * .3, a[2] + (to[2] - a[2]) * k); snip.rotation.z = k * 5; }, { key: 'snip' }).then(() => wait(1700)).then(() => { snip.visible = false; dirtyView = true; }); return run(420, (k) => { things.plant.p.t.rotation.z = Math.sin(k * 14) * .09 * (1 - k); }, { key: 'pl' }); }
+export const STILL = 16, raise = (id) => { const p = things[id].g.position; move(id, [p.x, p.y + .12, p.z], 140); }; // STILL: px between two clicks on the same spot; raise: picked up by a click
 export const placeOf = (id) => things[id].g.position.toArray();
 
 // ---- turning the stage. On a tall screen the turn also carries the view sideways, so room and yard can both be big enough for a finger
@@ -194,11 +195,14 @@ function step(t) {
 addEventListener('resize', () => { resize(); place(); onView(true); }); resize(); place(); STAT.paintMs = Math.round(performance.now() - t0); requestAnimationFrame(frame);
 
 // ---- the hand: a drag that starts on something loose carries it; any other drag turns the stage; a touch that does not travel is a touch
-export function hand(node, { pickAt, onTouch, onTurn, onLift, onDrop }) {
-  node.addEventListener('pointerdown', (e) => { if (e.button > 0 || V.drag) return; const id = pickAt(e.clientX, e.clientY); V.drag = { id: e.pointerId, on: id, x: e.clientX, y: e.clientY, yaw: V.to, lx: e.clientX, lt: e.timeStamp, far: false, carry: false }; V.v = 0; try { node.setPointerCapture(e.pointerId); } catch {} });
+// clicks: with a mouse or a trackpad, where holding down and dragging is hard, one click picks a loose thing up and the next puts it down; a second click on the same spot is a touch
+export function hand(node, { pickAt, onTouch, onTurn, onLift, onDrop, clicks = false }) {
+  const letGo = () => { const d = V.drag; if (!d?.held) return; V.drag = null; over = null; onDrop(d.on, null); };
+  if (clicks) { document.addEventListener('pointerdown', (e) => { if (!node.contains(e.target)) letGo(); }, true); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') letGo(); }); }
+  node.addEventListener('pointerdown', (e) => { if (V.drag?.held && e.button === 0) { const d = V.drag; V.drag = null; over = null; if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < STILL) { onDrop(d.on, null); onTouch(d.on, d.x, d.y, e); } else onDrop(d.on, landing(d.on, e.clientX, e.clientY)); return; } if (e.button > 0 || V.drag) return; const id = pickAt(e.clientX, e.clientY); V.drag = { id: e.pointerId, on: id, x: e.clientX, y: e.clientY, yaw: V.to, lx: e.clientX, lt: e.timeStamp, far: false, carry: false }; V.v = 0; try { node.setPointerCapture(e.pointerId); } catch {} });
   node.addEventListener('pointermove', (e) => { const d = V.drag; if (!d || d.id !== e.pointerId) return; const k = 2.5 / Math.min(innerWidth, 620);
     if (!d.far && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 11) { d.far = true; d.carry = !!(d.on && things[d.on].moves && onLift(d.on)); if (!d.carry) onTurn(); } if (!d.far) return;
     if (d.carry) { carryTo(d.on, e.clientX, e.clientY); return; }
     V.to = Math.max(-LIMIT, Math.min(LIMIT, d.yaw - (e.clientX - d.x) * k)); const ms = Math.max(1, e.timeStamp - d.lt); V.v = V.v * .6 - (e.clientX - d.lx) / ms * 1000 * k * .4; d.lx = e.clientX; d.lt = e.timeStamp; });
-  const up = (e) => { const d = V.drag; if (!d || d.id !== e.pointerId) return; V.drag = null; if (d.carry) { over = null; onDrop(d.on, landing(d.on, e.clientX, e.clientY)); return; } if (e.timeStamp - d.lt > 80) V.v = 0; if (!d.far && e.type === 'pointerup') onTouch(d.on, d.x, d.y, e); }; node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
+  const up = (e) => { const d = V.drag; if (!d || d.held || d.id !== e.pointerId) return; if (clicks && !d.far && e.type === 'pointerup' && e.pointerType === 'mouse' && d.on && things[d.on].moves && onLift(d.on)) { d.far = d.carry = d.held = true; raise(d.on); return; } V.drag = null; if (d.carry) { over = null; onDrop(d.on, landing(d.on, e.clientX, e.clientY)); return; } if (e.timeStamp - d.lt > 80) V.v = 0; if (!d.far && e.type === 'pointerup') onTouch(d.on, d.x, d.y, e); }; node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
 }

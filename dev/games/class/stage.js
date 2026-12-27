@@ -32,6 +32,11 @@ export function pick(x, y) {
   for (const id of s) { if (!small(id)) continue; const r = rects[id], far = Math.max(Math.abs(x - r.x - r.w / 2) / Math.max(32, r.w / 2), Math.abs(y - r.y - r.h / 2) / Math.max(32, r.h / 2)); if (far <= least) { least = far; best = id; } } return best ?? hit;
 }
 
+/** With a mouse: the hand over the room shows what can be picked up, and that thing stirs. may: whether anything can be done now; loose: whether things can be carried; holding: whether one is */
+export function hover(node, { may, loose, holding }) {
+  let last = 0, on = null; node.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; if (holding()) { on = null; node.style.cursor = 'grabbing'; return; } if (e.buttons || performance.now() - last < 60) return; last = performance.now(); const id = may() ? pick(e.clientX, e.clientY) : null, can = !!id && loose() && !!R.things[id].moves; node.style.cursor = !may() ? 'default' : can ? 'grab' : id ? 'pointer' : 'default'; if (can && id !== on) R.squash(id, .5); on = can ? id : null; });
+}
+
 /** The thing lights up; with an animal, its paw print stands there too. alone: the prints of before go. */
 export function light(thing, animal = null, alone = false) {
   if (alone) for (const n of [...pinned.keys()]) if (n.dataset.animal) unpin(n);
