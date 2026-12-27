@@ -26,7 +26,8 @@ let moved = () => {}; export const onMoved = (fn) => { moved = fn; };
 
 /** What is under a finger. A small thing counts from a square 64 px across, however small it is drawn; where several do, the one whose middle is nearest for its size. */
 export function pick(x, y) {
-  const s = visible(), hit = R.pick(x, y, s), rects = Object.fromEntries(s.map((id) => [id, R.rectOf(id)])), small = (id) => Math.min(rects[id].w, rects[id].h) < 64 && !['rug', 'table'].includes(id), on = (r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  const s = visible(), hit = R.pick(x, y, s), rects = Object.fromEntries(s.map((id) => [id, R.rectOf(id)])), small = (id) => Math.min(rects[id].w, rects[id].h) < 64 && !['rug', 'table'].includes(id), on = (r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h, has = R.wearing(); // somebody with the shoes on is still that person down to the ankles
+  if (hit && hit === has && y < rects.shoes?.y) return hit;
   if (hit && rects[hit] && small(hit) && on(rects[hit])) return hit; let best = null, least = 1;
   for (const id of s) { if (!small(id)) continue; const r = rects[id], far = Math.max(Math.abs(x - r.x - r.w / 2) / Math.max(32, r.w / 2), Math.abs(y - r.y - r.h / 2) / Math.max(32, r.h / 2)); if (far <= least) { least = far; best = id; } } return best ?? hit;
 }
@@ -37,6 +38,8 @@ export function light(thing, animal = null, alone = false) {
   point(thing); const g = el('div', 'glow'); g.style.setProperty('--mine', animal ? ANIMALS[animal].colour : '#ffd34d'); pin(g, thing); setTimeout(() => unpin(g), 2600); R.squash(thing, .6);
   if (animal) { const p = el('div', 'paw'); p.dataset.animal = animal; p.dataset.thing = thing; p.style.setProperty('--mine', ANIMALS[animal].colour); p.innerHTML = PAW; p.append(face(animal)); for (const n of pinned.keys()) if (n.dataset.animal === animal) unpin(n); pin(p, thing); setTimeout(() => unpin(p), 3600); }
 }
+/** The lights and prints go: a finger sets off with the thing, and must see where to. */
+export function unlight() { for (const n of [...pinned.keys()]) unpin(n); settleTags(); }
 /** Not this child's moment: the thing only wobbles, on this device. */
 export function wobble(thing) { sfx.tick(); if (thing) R.squash(thing, 1.1); }
 
@@ -54,7 +57,7 @@ function settleTags() {
   for (const thing of order) {
     const { node, w, h } = tags.get(thing), r = R.rectOf(thing), x = Math.max(4 + w / 2, Math.min(W - w / 2 - 4, r.x + r.w / 2)); let at = null;
     // under the thing; the newest may also stand over it, so that it is hardly ever missing
-    if (seen.includes(thing)) for (const y of thing === latest ? [r.y + r.h - h * .2, r.y - h - 2, r.y + r.h + h, r.y - h * 2] : [r.y + r.h - h * .2]) { const b = [x - w / 2 - 3, y - 2, x + w / 2 + 3, y + h + 2]; if (y > 0 && y + h < H && !full.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) { at = b; node.style.left = x + 'px'; node.style.top = y + 'px'; break; } }
+    if (seen.includes(thing) && thing !== R.holding()) for (const y of thing === latest ? [r.y + r.h - h * .2, r.y - h - 2, r.y + r.h + h, r.y - h * 2] : [r.y + r.h - h * .2]) { const b = [x - w / 2 - 3, y - 2, x + w / 2 + 3, y + h + 2]; if (y > 0 && y + h < H && !full.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) { at = b; node.style.left = x + 'px'; node.style.top = y + 'px'; break; } }
     node.classList.toggle('hidden', !at); if (at) full.push(at);
   }
 }

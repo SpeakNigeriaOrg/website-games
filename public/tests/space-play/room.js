@@ -60,7 +60,7 @@ thing('cup', [.1, .01, 1.5], .2, .2, { full: S2('cup1', .2), empty: S2('cup0', .
 thing('key', [-.02, .01, .62], .26, .12, { t: S2('key', .26) }, onBoard);
 thing('book', [-1, .01, 1.5], .3, .22, { t: S2('bookf', .3) }, onBoard);
 thing('pillow', [-.95, .01, .62], .52, .33, { t: S2('pillow', .52) }, onBoard);
-thing('shoes', [-1.88, .01, .8], .42, .22, { t: S2('shoes', .42) }, onBoard);
+thing('shoes', [-1.52, .01, 1.5], .42, .22, { t: S2('shoes', .42), dirty: S2('shoes_dirty', .42) }, onBoard);
 thing('shirt', [X0 + .06, 1.0, .3], .02, .56, { b: board('hang_b', .5, one), a: board('hang_a', .5, one) }, { d: .5 }); thing('hat', [X0 + .07, 1.36, -.1], .02, .24, { pad: pad(.36, .3), t: (() => { return board('hat', .34, one); })() }, { d: .34 }); for (const i of ['shirt', 'hat']) things[i].g.rotation.y = Math.PI / 2;
 thing('ball', [.1, .01, .95], .26, .26, { t: (() => { const m = S2('ball', .26); m.geometry.translate(0, -.13, 0); m.position.y = .13; return m; })() }, { flat: 1 });
 thing('bowl', [.55, .01, .66], .3, .15, { t: S2('bowl', .3) }, { flat: 1 });
@@ -75,20 +75,27 @@ const snip = ghost(S2('snip', .13)); scene.add(snip); snip.visible = false; turn
 const bitsOf = (cell, w, n) => Array.from({ length: n }, () => { const m = ghost(S2(cell, w)); m.visible = false; scene.add(m); turners.add(m); return m; }), DROPS = bitsOf('drop', .07, 9), NOTES = bitsOf('note', .13, 3), ZEDS = bitsOf('zed', .11, 2);
 
 // ---- people and the dog
-const child = {}; for (const n of ['leg_stand', 'leg_kick', 'leg_sit', 'leg_cross', ...['a', 'b'].flatMap((s) => Object.keys(ARMS).map((a) => `body_${s}_${a}`)), 'body_n_wide', 'body_n_up', 'body_n_tum', 'head_calm', 'head_glad', 'head_sleep', 'head_cry', 'head_eat', 'hat']) child[n] = pieceOf(n);
-thing('child', [-.6, .01, .98], .42, 1.08, child, { flat: 1 }); const ORDER = (n) => (n[0] === 'l' ? 0 : n[0] === 'b' ? .004 : n === 'hat' ? .012 : .008); for (const n in child) child[n].position.z = ORDER(n);
+const child = {}; for (const n of ['leg_stand', 'leg_kick', 'leg_sit', 'leg_cross', ...['a', 'b'].flatMap((s) => Object.keys(ARMS).map((a) => `body_${s}_${a}`)), 'body_n_wide', 'body_n_up', 'body_n_tum', 'head_calm', 'head_glad', 'head_sleep', 'head_cry', 'head_eat', 'hat', ...['c', 'd'].flatMap((d) => ['stand', 'kick', 'sit', 'cross'].map((l) => `lw_${d}_${l}`))]) child[n] = pieceOf(n);
+thing('child', [-.6, .01, .98], .42, 1.08, child, { flat: 1 }); const ORDER = (n) => (n[1] === 'w' ? .002 : n[0] === 'l' ? 0 : n[0] === 'b' ? .004 : n === 'hat' ? .012 : .008); for (const n in child) child[n].position.z = ORDER(n);
 const dadP = S2('father', CELLS.father.mw * .98); child.hat.userData.id = 'hat'; // worn, it is still the cap to a finger
-thing('dad', [-.42, .01, -1.22], .6, 1.78, { t: dadP }, { flat: 1 });
-thing('friend', [1.32, .01, .72], .32, .98, { t: pieceOf('friend') }, { flat: 1 });
+const shod = (who) => Object.fromEntries(['c', 'd'].map((d) => { const m = pieceOf(`lw_${d}_${who}`); m.position.set(0, who === 'dad' ? 16 * M * .98 : 0, .003); m.visible = false; return ['on_' + d, m]; }));
+thing('dad', [-.42, .01, -1.22], .6, 1.78, { t: dadP, ...shod('dad') }, { flat: 1 });
+thing('friend', [1.32, .01, .72], .32, .98, { t: pieceOf('friend'), ...shod('friend') }, { flat: 1 });
+thing('elder', [.4, .01, -1.2], .4, 1.38, { t: pieceOf('elder'), ...shod('elder') }, { flat: 1 }); // the older sibling, just in at the door with a bag of books
+for (const p of ['child', 'dad', 'friend', 'elder']) for (const n in things[p].p) if (/^lw_|^on_/.test(n)) things[p].p[n].userData.id = 'shoes'; // worn, they are still the shoes to a finger
 const DOGS = ['dog_stand', 'dog_run0', 'dog_run1', 'dog_curl', 'dog_eat']; thing('dog', [.3, .01, .2], .62, .56, Object.fromEntries(DOGS.map((n) => [n, pieceOf(n)])), { flat: 1 });
 export const HOME = Object.fromEntries(Object.values(things).map((t) => [t.id, t.g.position.toArray()]));
 
 const DROP = { cross: .345, sit: .05, none: .24 };
-/** How the child looks: legs stand|kick|sit|cross|none, arms (more.js), head, which shirt, with or without the cap. */
-export function look(c) { const d = -(DROP[c.legs] ?? 0); for (const n in child) child[n].visible = n === 'leg_' + c.legs || n === `body_${c.shirt}_${c.arms}` || n === 'head_' + c.head || (n === 'hat' && c.hat); for (const n in child) if (n[0] !== 'l') child[n].position.y = d; things.child.h = 1.08 + d; dirtyView = true; }
+/** How the child looks: legs stand|kick|sit|cross|none, arms (more.js), head, which shirt, with or without the cap, and the red shoes: '' (not on), c or d (clean, dirty). */
+export function look(c) { const d = -(DROP[c.legs] ?? 0); for (const n in child) child[n].visible = n === 'leg_' + c.legs || n === `body_${c.shirt}_${c.arms}` || n === 'head_' + c.head || (n === 'hat' && c.hat) || (!!c.shoes && n === `lw_${c.shoes}_${c.legs}`); for (const n in child) if (n[0] !== 'l') child[n].position.y = d; things.child.h = 1.08 + d; dirtyView = true; }
 export const dogLook = (n) => { for (const d of DOGS) things.dog.p[d].visible = d === n; things.dog.h = n === 'dog_curl' ? .24 : .56; dirtyView = true; };
 /** Which of a thing's pictures shows. */
 export const show = (id, on) => { const p = things[id].p; for (const n in on) p[n].visible = on[n]; dirtyView = true; };
+let wearer = null, inHand = null; export const holding = () => inHand, wearing = () => wearer; export const setHand = (id) => { inHand = id; dirtyView = true; };
+/** Who has the red shoes on (null: nobody, they lie about) and whether they are dirty. While they are worn they go where that person goes. The child's own feet: look(). */
+export function wear(who, dirty) { wearer = who; const q = things.shoes.p; q.t.visible = !who && !dirty; q.dirty.visible = !who && dirty; for (const p of ['dad', 'friend', 'elder']) { things[p].p.on_c.visible = who === p && !dirty; things[p].p.on_d.visible = who === p && dirty; } follow(); dirtyView = true; }
+const follow = () => { if (wearer) things.shoes.g.position.copy(things[wearer].g.position); };
 let lying = false; export const lie = (on) => { lying = on; const g = things.child.g; if (on) { turners.delete(g); g.rotation.set(-Math.PI / 2 + .1, 0, 0); } else { turners.add(g); g.rotation.set(0, V.yaw * .85, 0); } dirtyView = true; };
 export const dim = (v) => { for (const m of [one, two]) m.color.setRGB(1 - .3 * v, 1 - .27 * v, 1 - .14 * v); dirtyView = true; };
 
@@ -132,11 +139,11 @@ function place() {
 // ---- what can be seen, where it is on the screen, what is under a finger
 const ray = new THREE.Raycaster(), P0 = new THREE.Vector3(), P2 = new THREE.Vector2(), SAMPLE = [[0, 0], [-.6, -.5], [.6, -.5], [-.6, .5], [.6, .5]];
 const point = (t, u, v) => { const c = Math.cos(V.yaw * .85), s = Math.sin(V.yaw * .85), p = t.g.position, y = p.y + t.h / 2 + v * t.h / 2, x = p.x + t.ox; if (t.id === 'child' && lying) return P0.set(p.x + u * .2, p.y + .04, p.z - .54 + v * .54); return t.flat ? P0.set(x + u * t.w / 2 * c, y, p.z - u * t.w / 2 * s) : t.d > t.w ? P0.set(x, y, p.z + u * t.d / 2) : t.d && t.h < .1 ? P0.set(x + u * t.w / 2, p.y, p.z - v * t.d / 2) : P0.set(x + u * t.w / 2, y, p.z + t.d / 2 * (t.id === 'chair' || t.id === 'table' ? 1 : 0)); };
-const first = (ndc) => { ray.setFromCamera(ndc, cam); return ray.intersectObjects(solids, false).find((h) => h.object.visible && h.object.parent.visible)?.object.userData.id ?? null; };
+const first = (ndc, but = null) => { ray.setFromCamera(ndc, cam); return ray.intersectObjects(solids, false).find((h) => h.object.visible && h.object.parent.visible && (!but || h.object.userData.id !== but))?.object.userData.id ?? null; };
 const project = () => { P0.project(cam); return P2.set(P0.x, P0.y); };
 export function visibleNow() { scene.updateMatrixWorld(); return Object.values(things).filter((t) => t.g.visible && SAMPLE.reduce((n, [u, v]) => { point(t, u, v); return n + (first(project()) === t.id ? 1 : 0); }, 0) >= 1).map((t) => t.id); }
 export function rectOf(id) { const t = things[id]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const u of [-1, 1]) for (const v of [-1, 1]) { point(t, u, v); project(); const x = (P2.x + 1) / 2 * innerWidth, y = (1 - P2.y) / 2 * innerHeight; a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return { x: a, y: b, w: c - a, h: d - b }; }
-const BIG = new Set(['table', 'chair', 'bed', 'rug', 'door', 'child', 'dad', 'friend', 'tub', 'tap']);
+const BIG = new Set(['table', 'chair', 'bed', 'rug', 'door', 'child', 'dad', 'friend', 'elder', 'tub', 'tap']);
 export function pick(x, y, seen) {
   scene.updateMatrixWorld(); const hit = first(P2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2)); if (hit && !BIG.has(hit)) return hit;
   let best = null, bd = 1e9; // on top of something big a small thing still has a touch 56 px across
@@ -149,6 +156,19 @@ export function under(x, y) {
   ray.setFromCamera(P2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), cam); const o = ray.ray.origin, d = ray.ray.direction, on = (h) => { const k = (h - o.y) / d.y; return [o.x + d.x * k, h, o.z + d.z * k]; };
   const t = on(TT); if (Math.abs(t[0] + .5) < .58 && Math.abs(t[2]) < .4) return { zone: 'table', at: t }; const b = on(BT); if (b[0] > -2.15 && b[0] < -1.15 && b[2] > -1.5 && b[2] < .42) return { zone: 'bed', at: b };
   const f = on(.01); return { zone: 'floor', at: [Math.max(X0 + .25, Math.min(X1 - .2, f[0])), .01, Math.max(-.95, Math.min(Z1 - .12, f[2]))] };
+}
+export const inMud = ([x, , z]) => x > 1.42 && z > -1.02 && z < -.44;
+export const TAKERS = { shoes: ['child', 'dad', 'friend', 'elder', 'tap', 'tub'] }; // who can be given it, and where it can be put besides table, bed and floor
+/** Where something carried would go if it were let go here: to somebody, to the water, or where under() says. At somebody's feet, or a little beside them, is near enough. */
+export function landing(id, x, y) {
+  const u = under(x, y), to = TAKERS[id]; if (!to) return u; scene.updateMatrixWorld(); const hit = first(P2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), id); if (to.includes(hit)) return { zone: hit, at: u.at }; if (u.zone !== 'floor' || inMud(u.at)) return u;
+  let best = null, least = 1e9; for (const p of to) { const r = rectOf(p), dx = Math.max(r.x - x, 0, x - r.x - r.w), dy = Math.max(r.y - y, 0, y - r.y - r.h), d = Math.hypot(dx, dy); if (dx < 14 && dy < (y > r.y ? 22 : 8) && d < least) { least = d; best = p; } } return best ? { zone: best, at: u.at } : u;
+}
+/** Something in a finger: it hangs under it, in front of whoever it is held up to, and they stir when it comes to them. */
+let over = null; export function carryTo(id, x, y) {
+  const u = landing(id, x, y), p = things[id].g.position, who = things[u.zone]?.flat ? u.zone : null; stop('at' + id); if (who !== over) { over = who; if (who) squash(who, .5); }
+  if (who) { ray.setFromCamera(P2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), cam); const o = ray.ray.origin, d = ray.ray.direction, f = things[who].g.position, s = Math.sin(V.yaw), c = Math.cos(V.yaw), k = ((f.x - o.x) * s + (f.z - o.z) * c + .16) / (d.x * s + d.z * c); p.set(o.x + d.x * k, Math.max(.05, o.y + d.y * k - things[id].h / 2), o.z + d.z * k); } else p.set(u.at[0], u.at[1] + .1, u.at[2]);
+  dirtyView = true; return u;
 }
 export function yawFor(id) { const was = V.yaw; let best = 0, n = -1; for (const y of [0, -.3, .3, -.6, .6, -.9, .9]) { V.yaw = y; place(); const r = rectOf(id), s = visibleNow().includes(id) && r.x > 4 && r.x + r.w < innerWidth - 4 ? 3 - Math.abs(y - was) + Math.min(r.w, 30) / 15 : -1; if (s > n) { n = s; best = y; } } V.yaw = was; place(); return best; }
 
@@ -166,7 +186,7 @@ export const pump = () => { step(performance.now()); slow = 0; };
 function step(t) {
   const gap = t - last, dt = Math.min(50, gap), real = Math.min(260, gap); last = t; const c0 = performance.now(); let turned = false;
   if (!V.drag && Math.abs(V.v) > .02) { V.to = Math.max(-LIMIT, Math.min(LIMIT, V.to + V.v * dt / 1000)); V.v *= Math.exp(-dt / 260); } const dy = V.to - V.yaw; if (Math.abs(dy) > .0008) { V.yaw += dy * Math.min(1, dt / (V.drag ? 28 : 110)); turned = dirtyView = true; }
-  const live = jobs.size > 0; for (const j of [...jobs]) { if (!jobs.has(j)) continue; j.t += real; const k = Math.min(1, j.t / j.ms); if (k >= 1) jobs.delete(j); j.fn(k); if (k >= 1) j.res(); }
+  const live = jobs.size > 0; for (const j of [...jobs]) { if (!jobs.has(j)) continue; j.t += real; const k = Math.min(1, j.t / j.ms); if (k >= 1) jobs.delete(j); j.fn(k); if (k >= 1) j.res(); } follow();
   if (!dirtyView && !live) { slow = 0; return; } const d = dirtyView; dirtyView = false; if (d || turned) place(); gl_.render(scene, cam); if (wanted.length) { const w = wanted; wanted = []; w.forEach(take); } onView(turned);
   STAT.frames.push([gap, performance.now() - c0]); if (STAT.frames.length > 900) STAT.frames.shift();
   slow = gap > 30 && gap < 400 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24 && ratio > 1) { ratio = Math.max(1, ratio - .5); slow = 0; resize(); }
@@ -178,7 +198,7 @@ export function hand(node, { pickAt, onTouch, onTurn, onLift, onDrop }) {
   node.addEventListener('pointerdown', (e) => { if (e.button > 0 || V.drag) return; const id = pickAt(e.clientX, e.clientY); V.drag = { id: e.pointerId, on: id, x: e.clientX, y: e.clientY, yaw: V.to, lx: e.clientX, lt: e.timeStamp, far: false, carry: false }; V.v = 0; try { node.setPointerCapture(e.pointerId); } catch {} });
   node.addEventListener('pointermove', (e) => { const d = V.drag; if (!d || d.id !== e.pointerId) return; const k = 2.5 / Math.min(innerWidth, 620);
     if (!d.far && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 11) { d.far = true; d.carry = !!(d.on && things[d.on].moves && onLift(d.on)); if (!d.carry) onTurn(); } if (!d.far) return;
-    if (d.carry) { const u = under(e.clientX, e.clientY), p = things[d.on].g.position; stop('at' + d.on); p.set(u.at[0], u.at[1] + .1, u.at[2]); dirtyView = true; return; }
+    if (d.carry) { carryTo(d.on, e.clientX, e.clientY); return; }
     V.to = Math.max(-LIMIT, Math.min(LIMIT, d.yaw - (e.clientX - d.x) * k)); const ms = Math.max(1, e.timeStamp - d.lt); V.v = V.v * .6 - (e.clientX - d.lx) / ms * 1000 * k * .4; d.lx = e.clientX; d.lt = e.timeStamp; });
-  const up = (e) => { const d = V.drag; if (!d || d.id !== e.pointerId) return; V.drag = null; if (d.carry) { onDrop(d.on, under(e.clientX, e.clientY)); return; } if (e.timeStamp - d.lt > 80) V.v = 0; if (!d.far && e.type === 'pointerup') onTouch(d.on, d.x, d.y, e); }; node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
+  const up = (e) => { const d = V.drag; if (!d || d.id !== e.pointerId) return; V.drag = null; if (d.carry) { over = null; onDrop(d.on, landing(d.on, e.clientX, e.clientY)); return; } if (e.timeStamp - d.lt > 80) V.v = 0; if (!d.far && e.type === 'pointerup') onTouch(d.on, d.x, d.y, e); }; node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
 }

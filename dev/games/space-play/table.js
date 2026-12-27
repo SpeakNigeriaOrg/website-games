@@ -24,6 +24,13 @@ export const SAY = {
   shoes_out: { thing: 'shoes', did: 'taken out', words: ['mu_take', 'bata_shoe'], at: 'shoes' },
   shoes_ontable: { thing: 'shoes', did: 'dragged on to the table', words: ['bata_shoe', 'tabili_table'], at: 'shoes' },
   shoes_floor: { thing: 'shoes', did: 'dragged about the floor', name: 'bata_shoe', at: 'shoes' },
+  shoes_on_child: { thing: 'shoes', did: 'carried to the child, who puts them on', words: ['wo_wear', 'bata_shoe'], at: 'child' },
+  shoes_on_friend: { thing: 'shoes', did: 'carried to the smaller child, who puts them on', words: ['wo_wear', 'bata_shoe', 'aburo_younger_sibling'], at: 'friend' },
+  shoes_on_elder: { thing: 'shoes', did: 'carried to the bigger child, who puts them on', words: ['wo_wear', 'bata_shoe', 'egbon_older_sibling'], at: 'elder' },
+  shoes_on_dad: { thing: 'shoes', did: 'carried to Father: far too small', ex: '58d6752c-cb74-4e26-be77-04feaa0b8752', at: 'dad' }, // the shoe doesn't fit you anymore
+  shoes_off: { thing: 'shoes', did: 'touched while somebody has them on: they come off', name: 'bata_shoe', at: 'shoes' },
+  shoes_dirty: { thing: 'shoes', did: 'dropped in the mud', words: ['bata_shoe', 'doti_dirty'], at: 'shoes' },
+  shoes_wash: { thing: 'shoes', did: 'carried to the tap or the tub: the child washes them', words: ['fo_wash', 'bata_shoe'], at: 'child' },
   chair_sit: { thing: 'chair', did: 'the child sits', ex: '48d0c825-5a2c-436a-8abc-f863586d0a6c', at: 'child' }, // I sat on the chair
   chair_still: { thing: 'chair', did: 'touched again: the child sits quite still', ex: '0199dff5-272d-4bad-a63f-ac5d01b06d59', at: 'child' }, // the child sat still on the chair
   floor_sit: { thing: 'rug', did: 'the child sits', ex: '02c6d235-1bae-4ef9-a207-1504cd07bf2f', at: 'child' }, // I sat on the floor
@@ -76,6 +83,7 @@ export const SAY = {
   leaf_cut: { thing: 'plant', did: 'the child cuts a leaf', ex: '6807f06a-4007-48cc-aaf9-ba35ce90515e', at: 'child' }, // I cut the leaf
   dad_phone: { thing: 'Father', did: 'talks on his phone', ex: 'cc0a18a6-a200-48bb-b264-6efe70dc165a', at: 'dad' }, // Father is talking on the phone
   friend: { thing: 'the smaller child', did: 'hops', name: 'aburo_younger_sibling', at: 'friend' },
+  elder: { thing: 'the bigger child', did: 'hops', name: 'egbon_older_sibling', at: 'elder' },
   table: { thing: 'table', did: 'knocked on', name: 'tabili_table', at: 'table' },
 };
 /** Two things done whose recordings differ in a way worth hearing side by side. lit: the words that change (token numbers), where they are not simply the words

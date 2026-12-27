@@ -15,7 +15,7 @@ export const ANIMALS = {
 export const NAMES = {
   door: 'ilekun_door', win: 'ferese_window', lamp: 'ina_fire', clock: 'aago_clock', bed: 'ibusun_bed', pillow: 'irori_pillow', shoes: 'bata_shoe', chair: 'aga_chair', table: 'tabili_table',
   cup: 'ife_cup', key: 'kokoro_key', plate: 'awo_plate', pot: 'ikoko_pot', toys: 'isere_toy', ball: 'boolu_ball', dog: 'aja_dog', cloth: 'aso_cloth', shirt: 'aso_cloth', hat: 'fila_hat',
-  child: 'omo_child', dad: 'baba_father', friend: 'aburo_younger_sibling', kitten: 'omo_ologbo_kitten', puddle: 'omi_water',
+  child: 'omo_child', dad: 'baba_father', friend: 'aburo_younger_sibling', elder: 'egbon_older_sibling', kitten: 'omo_ologbo_kitten', puddle: 'omi_water',
 };
 
 /** "Today": what the class is about, and for each the sentence The Playroom says when it is first touched (a key of space-play/table.js).

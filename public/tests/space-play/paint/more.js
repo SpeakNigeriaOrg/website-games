@@ -42,6 +42,17 @@ const HB = [-60, -520, 60, -380], face_ = (o) => () => at(0, -398, .5, 0, () => 
 piece('head_calm', HB, face_({ look: -2 })); piece('head_glad', HB, face_({ lid: 11, smile: 13, mouth: 4, cheek: 6, browA: -8 })); piece('head_sleep', HB, face_({ lid: 12, smile: 2 })); piece('head_cry', HB, face_({ lid: 10, smile: -9, browA: -10, tears: 1 })); piece('head_eat', HB, face_({ lid: 3, smile: 1, mouth: -14, cheek: 12 }));
 const filaD = '-50,-470! -46,-512 -20,-534 24,-540 52,-520 50,-470! 24,-478 -20,-478'; piece('hat', [-64, -550, 64, -462], () => { wear(filaD, T.blue, { print: (b) => { for (let x = b[0]; x < b[2]; x += 13) line([[x, b[1]], [x + 3, b[3]]], T.white, 3, { even: 1 }); for (let x = b[0] + 6; x < b[2]; x += 26) line([[x, b[1]], [x + 3, b[3]]], T.red, 3, { even: 1 }); }, sh: '20,-550! 24,-470! 90,-470! 90,-550!' }); wear('-48,-516 -14,-538 26,-542 50,-522 30,-520 -10,-514', T.blue, {}); });
 piece('friend', [-90, -500, 90, 14], () => P.girl({ armup: 0 }), .0021, .5);
+const BIGGER = .0026; piece('elder', [-90, -545, 112, 14], () => P.boy({ shirt: T.red, shorts: mix(T.blue, T.black, .35), print: (b) => cloth.stripes(b, T.yellow, 9, 3, 90) }), BIGGER, .5);
+// The red shoes (red, so that they show on the blue rug), on somebody's feet: only the shoes, in that person's own units, so that they fall over the ones painted there. c clean, d muddy
+const mud = (x, y, s) => { dab(x, y, s, s * .7, mix(T.earth, T.black, .35), 20); dab(x + s * .9, y - s * .7, s * .35, s * .35, mix(T.earth, T.black, .35)); };
+const bshoe = (x, y, r, m, f, dirty) => at(x, y, f * m, r, () => { wear('15,-25! 22,-2! -40,-2! -41,-10 -17,-21', T.red, { sh: '-44,-8! 0,-9 26,-6! 26,4! -44,4!' }); paint('-42,-4! 24,-4! 23,5! -41,5!', T.white, { coat: 0 }); line('-42,-4! 24,-4! 23,5! -41,5!', T.black, 2.4, { closed: 1 }); for (const i of [0, 1]) line([[-20 + i * 10, -14 - i * 3], [-13 + i * 10, -20 - i * 2]], T.white, 3.4); if (dirty) { mud(-24, -5, 8); mud(6, -9, 7); mud(-6, 1, 5); } }, f);
+/** Where each pair of feet is: x, y, turn, 1 or -1 for which way the toes point, size. */
+const FEET = {
+  stand: [[32, 2, 0, -1, 1], [-28, 2, 0, 1, 1]], kick: [[100, -78, -34, -1, 1], [-28, 2, 0, 1, 1]], sit: [[36, 2, 0, -1, 1], [-36, 2, 0, 1, 1]], cross: [[46, 0, 0, -1, .9], [-44, 0, 0, 1, .9]],
+  friend: [[-52, 0, 0, 1, 1.05], [60, -16, -24, 1, 1.05]], elder: [[72, -18, -22, 1, 1], [-42, 2, 0, 1, 1]], dad: [[-54, 6, 0, 1, .84], [62, 6, -4, 1, .84]],
+};
+for (const [n, F] of Object.entries(FEET)) for (const d of ['c', 'd']) piece(`lw_${d}_${n}`, n === 'kick' ? [-80, -125, 150, 14] : [-104, -56, 112, 16], () => { for (const [x, y, r, m, f] of F) bshoe(x, y, r, m, f, d === 'd'); }, n === 'elder' ? BIGGER : n === 'dad' ? M * .98 : KU, KS);
+cell('shoes_dirty', 190, 100, () => { LIST.find((c) => c.n === 'shoes').fn(); for (const [x, y, s] of [[34, 52, 9], [70, 46, 8], [98, 62, 8], [88, 84, 10], [128, 76, 9], [150, 90, 9], [44, 64, 7]]) mud(x, y, s); });
 
 // the dog, whole: standing, two steps of a run, curled up
 const DB = [-160, -250, 116, 14], dogBox = (n, p) => piece(n, DB, () => drawDog({ ...DOG0, s: 1, ...p }, { ear: 0, tail: 0, breath: 0 }), .0026, .5); dogCels();
