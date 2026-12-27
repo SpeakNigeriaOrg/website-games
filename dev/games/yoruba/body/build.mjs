@@ -151,7 +151,7 @@ const HOW = { seam: 'Cloth with a seam is one word that was sewn together from o
 const cloths = (...c) => ({ cloths: c }), scene = (name, key) => ({ scene: name, key });
 const PAGE = [
   { part: 1, h: 'The day has a face', p: ['He wakes up and looks outside. The first thing he sees has a face. The words you have just learned for the parts of the boy are also the words for the morning, the weather, the road and the door.'] },
-  { id: 'day', at: [scene('moments', 'day')], q: 'We painted the face. The words only say that the day and the sky have one. {ojúmọ́}, {ojú ọjọ́} and {ojúrọ̀} are not recorded whole yet, so you hear the words they are made of.' },
+  { id: 'day', at: [scene('moments', 'day')], after: ['Every one of these times has its own greeting. <a href="../greetings/">Move the sun over a street and greet the people in it.</a>'], q: 'We painted the face. The words only say that the day and the sky have one. {ojúmọ́}, {ojú ọjọ́} and {ojúrọ̀} are not recorded whole yet, so you hear the words they are made of.' },
   { id: 'birds', h: 'Where the birds go at dawn', before: ['An old proverb begins with {ojúmọ́}. It is about three birds and three people who sell colours. The day has dawned, so take each bird where it wants to go.'], verse: [PROVERB, 'When day dawns, the cattle egret goes to the house of the chalk seller, the blue touraco to the house of the indigo seller, and the àlùkò to the house of the camwood seller.'], at: [scene('birds')], after: ['Each bird goes straight to its own colour: white chalk, blue indigo, red camwood. People say it about somebody who gets to work without wasting the morning.'], q: 'From Oyekan Owomoyela’s collection, The Good Person. The proverb is not recorded yet.' },
   { id: 'land', h: 'The land has a body too', before: ['From the door he can see all the way to the sea. Touch a place, and see which part of the body it is named by.'], at: [scene('land')] },
 
@@ -275,7 +275,7 @@ ${['hand', 'shoulder', 'arm', 'lip'].map((n) => btn(n, 2)).join('\n')}
 ${names}
 ${more}
 </main>
-<footer><a href="../feelings/">Feelings in Yorùbá</a> <a href="../to-read/">To read in Yorùbá</a> <a href="../thank-you-2/">Thank you in Yorùbá</a> <a href="../brother-sister/">Brother or sister in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../family-words/">Family in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../to-read/">To read in Yorùbá</a> <a href="../thank-you-2/">Thank you in Yorùbá</a> <a href="../brother-sister/">Brother or sister in Yorùbá</a> <a href="../../">All the games</a></footer>
 <script src="wall.js" defer></script>
 ${['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((f) => `<script src="${f.startsWith('..') ? f : '../thank-you/' + f}.js" defer></script>`).join('\n')}
 <script src="day.js" type="module"></script>

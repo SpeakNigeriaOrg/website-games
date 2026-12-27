@@ -1,0 +1,1276 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "kaaro": {
+   "yo": "káàárọ̀",
+   "en": "good morning",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "àárọ̀",
+     "en": "the morning"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "kuuse": {
+   "yo": "kúuṣẹ́",
+   "en": "greetings on your work",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "iṣẹ́",
+     "en": "work"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "kaale": {
+   "yo": "káalẹ́",
+   "en": "good evening",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "alẹ́",
+     "en": "the evening"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "kuule": {
+   "yo": "kúulé",
+   "en": "greetings to you at home",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "ilé",
+     "en": "home",
+     "say": "kit:ile_home"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "irole": {
+   "yo": "ìrọ̀lẹ́",
+   "en": "the early evening",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "rọ̀",
+     "en": "to be soft",
+     "say": "kit:ro_soft"
+    },
+    {
+     "yo": "alẹ́",
+     "en": "the evening"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  },
+  "ijokoo": {
+   "yo": "ìjókòó",
+   "en": "sitting",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "jókòó",
+     "en": "to sit",
+     "say": "kit:jokoo_sit"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "irin": {
+   "yo": "ìrìn",
+   "en": "a walk, a journey",
+   "say": "kit:irin_walk",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "rìn",
+     "en": "to walk",
+     "say": "kit:rin_to_walk"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "abo": {
+   "yo": "àbọ̀",
+   "en": "the coming back",
+   "say": "kit:abo_arrival",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "à",
+     "en": ""
+    },
+    {
+     "yo": "bọ̀",
+     "en": "to come back",
+     "say": "kit:bo_return"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  }
+ },
+ "say": {
+  "kit:e_you": {
+   "yo": "ẹ",
+   "audio": "audio/a11ed9b6-f34c-4bfd-9d43-0e4091b9ba3f.mp3"
+  },
+  "kit:ku_greetings": {
+   "yo": "kú",
+   "audio": "audio/00fbadc6-0829-48a6-9826-60c642f799e8.mp3"
+  },
+  "cut:22a3e344:2-2": {
+   "yo": "iṣẹ́",
+   "audio": "audio/ex-22a3e344-b3ec-45a3-b6f7-711933e292dd.mp3",
+   "clip": [
+    0.89,
+    1.17
+   ]
+  },
+  "kit:nle_hi": {
+   "yo": "ǹlẹ́",
+   "audio": "audio/ee23a65f-dac8-452f-a4e7-71355e35e9b4.mp3"
+  },
+  "kit:irin_walk": {
+   "yo": "ìrìn",
+   "audio": "audio/fccf3f0b-732b-4fa7-a7d6-6e57d28a2837.mp3"
+  },
+  "kit:ni_to_be": {
+   "yo": "ni",
+   "audio": "audio/788e9071-df8c-4ad5-be5d-bfdbc086117e.mp3"
+  },
+  "kit:ile_home": {
+   "yo": "ilé",
+   "audio": "audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3"
+  },
+  "kit:oja_market": {
+   "yo": "ọjà",
+   "audio": "audio/7d32f3ee-bc77-4de6-9c57-97c5ecf970ee.mp3"
+  },
+  "kit:ojo_day": {
+   "yo": "ọjọ́",
+   "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
+  },
+  "kit:abo_arrival": {
+   "yo": "àbọ̀",
+   "audio": "audio/72f18d4a-64be-4d83-80dd-6ce0854d018c.mp3"
+  },
+  "kit:sun_to_sleep": {
+   "yo": "sùn",
+   "audio": "audio/549d88ca-3d3c-4e6f-950b-7812f0476e5e.mp3"
+  },
+  "kit:mo_i": {
+   "yo": "mo",
+   "audio": "audio/12dd4a84-d281-488e-9a4f-d48b4f7e75d6.mp3"
+  },
+  "kit:ile_land": {
+   "yo": "ilẹ̀",
+   "audio": "audio/c1886f86-13c4-47d9-868c-b6d6be0781e7.mp3"
+  },
+  "kit:mi_my": {
+   "yo": "mi",
+   "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
+  },
+  "ex:b4ee2e3c": {
+   "yo": "Ó dàbọ̀, màmá, màá rí yín lọ́la.",
+   "en": "Goodbye, mother, I will see you tomorrow.",
+   "audio": "audio/ex-b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca.mp3",
+   "at": [
+    0.01,
+    0.39,
+    0.79,
+    1.55,
+    1.93,
+    2.16,
+    2.41
+   ],
+   "end": 3.25
+  },
+  "kit:ro_soft": {
+   "yo": "rọ̀",
+   "audio": "audio/d93c782c-ca7c-4280-805d-7e7be16aef3f.mp3"
+  },
+  "kit:jokoo_sit": {
+   "yo": "jókòó",
+   "audio": "audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3"
+  },
+  "kit:rin_to_walk": {
+   "yo": "rìn",
+   "audio": "audio/8d12466d-111c-4fed-911b-edabc6b46cd8.mp3"
+  },
+  "kit:bo_return": {
+   "yo": "bọ̀",
+   "audio": "audio/e726fdc0-d46b-4b07-a984-9d88d8bfc929.mp3"
+  },
+  "kit:e_nle_hello": {
+   "yo": "ẹ ǹlẹ́",
+   "audio": "audio/753e950d-611a-4a5e-965a-dc031807a316.mp3"
+  },
+  "ex:2f890221": {
+   "yo": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
+   "en": "You are welcome to our school.",
+   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
+   "at": [
+    0.01,
+    0.32,
+    1.01,
+    1.77,
+    2.56
+   ],
+   "end": 3.24
+  },
+  "kit:beeni_yes": {
+   "yo": "bẹ́ẹ̀ni",
+   "audio": "audio/84196d2b-ea8f-4a4b-8a17-13fde6089926.mp3"
+  },
+  "ex:ed5c97b7": {
+   "yo": "Sọ orúkọ rẹ fún mi.",
+   "en": "Tell me your name.",
+   "audio": "audio/ex-ed5c97b7-75c4-4959-af85-fd34e314a722.mp3",
+   "at": [
+    0.01,
+    0.51,
+    1.01,
+    1.17,
+    1.39
+   ],
+   "end": 1.52
+  },
+  "kit:dabo_until_return": {
+   "yo": "dàbọ̀",
+   "audio": "audio/28146dd7-503a-44b3-abe5-141599f30d4f.mp3"
+  },
+  "ex:2f0e13b9": {
+   "yo": "Mo wà dáadáa.",
+   "en": "I am fine.",
+   "audio": "audio/ex-2f0e13b9-044d-403b-9210-4ec1f716d297.mp3",
+   "at": [
+    0.09,
+    0.41,
+    0.63
+   ],
+   "end": 1.32
+  },
+  "ex:d2447a76": {
+   "yo": "Ara mi yá dáadáa.",
+   "en": "I am feeling well.",
+   "audio": "audio/ex-d2447a76-dc33-471e-ad6c-7a9552e1874a.mp3",
+   "at": [
+    0.01,
+    0.48,
+    0.73,
+    0.93
+   ],
+   "end": 2
+  }
+ },
+ "day": {
+  "friend": [
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "àárọ̀",
+      "en": "the morning"
+     }
+    ],
+    "made": "káàárọ̀",
+    "is": "good morning"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "àsán",
+      "en": "the midday"
+     }
+    ],
+    "made": "káàsán",
+    "is": "good afternoon"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "ìrọ̀lẹ́",
+      "en": "the early evening"
+     }
+    ],
+    "made": "kúùrọ̀lẹ́",
+    "is": "good evening, before dark"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "alẹ́",
+      "en": "the evening"
+     }
+    ],
+    "made": "káalẹ́",
+    "is": "good evening, after dark"
+   }
+  ],
+  "elder": [
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ",
+      "en": "you",
+      "say": "kit:e_you"
+     },
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "àárọ̀",
+      "en": "the morning"
+     }
+    ],
+    "made": "ẹ káàárọ̀",
+    "is": "good morning"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ",
+      "en": "you",
+      "say": "kit:e_you"
+     },
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "àsán",
+      "en": "the midday"
+     }
+    ],
+    "made": "ẹ káàsán",
+    "is": "good afternoon"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ",
+      "en": "you",
+      "say": "kit:e_you"
+     },
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "ìrọ̀lẹ́",
+      "en": "the early evening"
+     }
+    ],
+    "made": "ẹ kúùrọ̀lẹ́",
+    "is": "good evening, before dark"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ",
+      "en": "you",
+      "say": "kit:e_you"
+     },
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "alẹ́",
+      "en": "the evening"
+     }
+    ],
+    "made": "ẹ káalẹ́",
+    "is": "good evening, after dark"
+   }
+  ],
+  "many": [
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ",
+      "en": "you",
+      "say": "kit:e_you"
+     },
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "àárọ̀",
+      "en": "the morning"
+     }
+    ],
+    "made": "ẹ káàárọ̀",
+    "is": "good morning"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ",
+      "en": "you",
+      "say": "kit:e_you"
+     },
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "àsán",
+      "en": "the midday"
+     }
+    ],
+    "made": "ẹ káàsán",
+    "is": "good afternoon"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ",
+      "en": "you",
+      "say": "kit:e_you"
+     },
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "ìrọ̀lẹ́",
+      "en": "the early evening"
+     }
+    ],
+    "made": "ẹ kúùrọ̀lẹ́",
+    "is": "good evening, before dark"
+   },
+   {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ",
+      "en": "you",
+      "say": "kit:e_you"
+     },
+     {
+      "yo": "kú",
+      "en": "greetings on",
+      "say": "kit:ku_greetings"
+     },
+     {
+      "yo": "alẹ́",
+      "en": "the evening"
+     }
+    ],
+    "made": "ẹ káalẹ́",
+    "is": "good evening, after dark"
+   }
+  ]
+ },
+ "whom": {
+  "friend": "Greet your friend",
+  "elder": "Greet Grandma",
+  "many": "Greet the three people"
+ },
+ "happens": {
+  "none": {
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ǹlẹ́",
+      "en": "hello",
+      "say": "kit:nle_hi"
+     }
+    ]
+   }
+  },
+  "things": [
+   {
+    "id": "load",
+    "name": "a heavy box",
+    "row": {
+     "en": "I see that you are carrying a load.",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ẹrù",
+       "en": "the load"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rain",
+    "name": "rain",
+    "row": {
+     "en": "I see that you are in the rain.",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "òjò",
+       "en": "the rain"
+      }
+     ]
+    }
+   },
+   {
+    "id": "broom",
+    "name": "some work",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "iṣẹ́",
+       "en": "the work"
+      }
+     ],
+     "made": "kúuṣẹ́",
+     "is": "well done, you are working"
+    }
+   },
+   {
+    "id": "bag",
+    "name": "a journey",
+    "row": {
+     "en": "I see that you are on a journey.",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ìrìn",
+       "en": "the journey",
+       "say": "kit:irin_walk"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "cold": {
+  "work": {
+   "yo": "ẹ kúuṣẹ́",
+   "en": "well done, you are working",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "iṣẹ́",
+     "en": "work"
+    }
+   ]
+  },
+  "sit": {
+   "yo": "kúùjókòó",
+   "en": "greetings on sitting there",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "ìjókòó",
+     "en": "sitting"
+    }
+   ]
+  },
+  "stand": {
+   "yo": "ẹ kú ìdúró",
+   "en": "greetings on standing there",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "ìdúró",
+     "en": "standing"
+    }
+   ]
+  },
+  "market": {
+   "yo": "ẹ kú ọjà",
+   "en": "greetings on the market",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market",
+     "say": "kit:oja_market"
+    }
+   ]
+  },
+  "load": {
+   "yo": "ẹ kú ẹrù",
+   "en": "greetings on the load",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "ẹrù",
+     "en": "load"
+    }
+   ]
+  },
+  "come": {
+   "yo": "ẹ káàbọ̀",
+   "en": "welcome",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "àbọ̀",
+     "en": "the coming back",
+     "say": "kit:abo_arrival"
+    }
+   ]
+  },
+  "rain": {
+   "yo": "kú òjò",
+   "en": "greetings on the rain",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "òjò",
+     "en": "rain"
+    }
+   ]
+  },
+  "night": {
+   "yo": "ẹ káalẹ́",
+   "en": "good evening",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greetings on",
+     "say": "kit:ku_greetings"
+    },
+    {
+     "yo": "alẹ́",
+     "en": "evening"
+    }
+   ]
+  }
+ },
+ "coldOrder": [
+  "market",
+  "rain",
+  "sit",
+  "come",
+  "work",
+  "night",
+  "load",
+  "stand"
+ ],
+ "coldAsk": "Who is it for?",
+ "moments": {
+  "elders": [
+   {
+    "t": "He is standing",
+    "pic": "stands",
+    "act": "Let the sun move on",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I see that you are standing and waiting.",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ìdúró",
+       "en": "the standing"
+      }
+     ]
+    }
+   },
+   {
+    "t": "He is sitting",
+    "pic": "sits",
+    "act": "Pull the curtain open",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ìjókòó",
+       "en": "the sitting"
+      }
+     ],
+     "made": "kúùjókòó",
+     "is": "I see that you are sitting there"
+    }
+   },
+   {
+    "t": "At the market",
+    "pic": "market",
+    "act": "Walk up to her table",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "Greetings on the market.",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ọjà",
+       "en": "the market",
+       "say": "kit:oja_market"
+      }
+     ]
+    }
+   },
+   {
+    "t": "At work",
+    "pic": "works",
+    "act": "Paint the wall with him",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "iṣẹ́",
+       "en": "the work"
+      }
+     ],
+     "made": "ẹ kúuṣẹ́",
+     "is": "well done, you are working"
+    }
+   },
+   {
+    "t": "After a long time",
+    "pic": "days",
+    "act": "Let three days go by",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "It has been a long time!",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ọjọ́",
+       "en": "day",
+       "say": "kit:ojo_day"
+      },
+      {
+       "yo": "mẹ́ta",
+       "en": "three"
+      }
+     ]
+    }
+   }
+  ],
+  "comes": [
+   {
+    "pic": "comes",
+    "act": "Bring her in through the gate",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "àbọ̀",
+       "en": "coming back",
+       "say": "kit:abo_arrival"
+      }
+     ],
+     "made": "ẹ káàbọ̀",
+     "is": "welcome"
+    },
+    "then": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ilé",
+       "en": "home",
+       "say": "kit:ile_home"
+      }
+     ],
+     "made": "ẹ kúulé",
+     "is": "greetings to you at home"
+    }
+   }
+  ],
+  "answer": [
+   {
+    "pic": "answer",
+    "act": "Make her answer long",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Yes, thank you.",
+     "words": [
+      {
+       "yo": "òo",
+       "en": "yes, thank you"
+      }
+     ]
+    },
+    "then": {
+     "en": "",
+     "words": [
+      {
+       "yo": "òo",
+       "en": "yes, thank you"
+      },
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "àárọ̀",
+       "en": "the morning"
+      },
+      {
+       "yo": "náà",
+       "en": "too"
+      }
+     ],
+     "made": "òo ẹ káàárọ̀ náà",
+     "is": "yes, good morning to you too"
+    }
+   }
+  ],
+  "how": [
+   {
+    "t": "Everybody at home",
+    "pic": "door",
+    "act": "Open the door",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "How is everybody at home?",
+     "words": [
+      {
+       "yo": "gbogbo",
+       "en": "all"
+      },
+      {
+       "yo": "ilé",
+       "en": "home",
+       "say": "kit:ile_home"
+      },
+      {
+       "yo": "ńkọ́",
+       "en": "what about?"
+      }
+     ]
+    },
+    "then": {
+     "en": "They are fine.",
+     "words": [
+      {
+       "yo": "dáadáa",
+       "en": "well"
+      },
+      {
+       "yo": "ni",
+       "en": "it is",
+       "say": "kit:ni_to_be"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Did you sleep well?",
+    "pic": "slept",
+    "act": "Pull the blanket away",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Did you sleep well?",
+     "words": [
+      {
+       "yo": "ṣé",
+       "en": "is it so?"
+      },
+      {
+       "yo": "o",
+       "en": "you"
+      },
+      {
+       "yo": "sùn",
+       "en": "sleep",
+       "say": "kit:sun_to_sleep"
+      },
+      {
+       "yo": "dáadáa",
+       "en": "well"
+      }
+     ]
+    },
+    "then": {
+     "en": "I slept well.",
+     "words": [
+      {
+       "yo": "mo",
+       "en": "I",
+       "say": "kit:mo_i"
+      },
+      {
+       "yo": "sùn",
+       "en": "sleep",
+       "say": "kit:sun_to_sleep"
+      },
+      {
+       "yo": "dáadáa",
+       "en": "well"
+      }
+     ]
+    }
+   }
+  ],
+  "body": [
+   {
+    "t": "A girl kneels",
+    "pic": "kneels",
+    "act": "Bring her down on her knees",
+    "undo": "Let her stand up again",
+    "row": {
+     "en": "To kneel to the ground.",
+     "words": [
+      {
+       "yo": "kún",
+       "en": "to kneel"
+      },
+      {
+       "yo": "ilẹ̀",
+       "en": "the ground",
+       "say": "kit:ile_land"
+      }
+     ],
+     "made": "kúnlẹ̀",
+     "is": "to kneel"
+    }
+   },
+   {
+    "t": "A boy lies down",
+    "pic": "lies",
+    "act": "Bring him down flat",
+    "undo": "Let him stand up again",
+    "row": {
+     "en": "To lie down towards the ground.",
+     "words": [
+      {
+       "yo": "dọ̀",
+       "en": "to lie"
+      },
+      {
+       "yo": "bá",
+       "en": "towards"
+      },
+      {
+       "yo": "ilẹ̀",
+       "en": "the ground",
+       "say": "kit:ile_land"
+      }
+     ],
+     "made": "dọ̀bálẹ̀",
+     "is": "to lie down flat in greeting"
+    }
+   }
+  ],
+  "name": [
+   {
+    "pic": "card",
+    "act": "Lift his card",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "What is your name?",
+     "words": [
+      {
+       "yo": "kí",
+       "en": "what"
+      },
+      {
+       "yo": "ni",
+       "en": "it is",
+       "say": "kit:ni_to_be"
+      },
+      {
+       "yo": "orúkọ",
+       "en": "name"
+      },
+      {
+       "yo": "rẹ",
+       "en": "your"
+      }
+     ]
+    },
+    "then": {
+     "en": "My name is Olufemi.",
+     "words": [
+      {
+       "yo": "orúkọ",
+       "en": "name"
+      },
+      {
+       "yo": "mi",
+       "en": "my",
+       "say": "kit:mi_my"
+      },
+      {
+       "yo": "ni",
+       "en": "it is",
+       "say": "kit:ni_to_be"
+      },
+      {
+       "yo": "Olúfẹ́mi",
+       "en": "Olufemi"
+      }
+     ]
+    }
+   }
+  ],
+  "until": [
+   {
+    "t": "Good night",
+    "pic": "dawn",
+    "act": "Pull the sun up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Until it is morning.",
+     "words": [
+      {
+       "yo": "ó",
+       "en": "it"
+      },
+      {
+       "yo": "di",
+       "en": "becomes"
+      },
+      {
+       "yo": "àárọ̀",
+       "en": "morning"
+      }
+     ],
+     "made": "ó dàárọ̀",
+     "is": "good night"
+    }
+   },
+   {
+    "t": "Goodbye",
+    "pic": "leaves",
+    "act": "Walk her to the gate",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "Goodbye, mother, I will see you tomorrow.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "dàbọ̀",
+       "en": "until coming back"
+      },
+      {
+       "yo": "màmá",
+       "en": "mother"
+      },
+      {
+       "yo": "màá",
+       "en": "I will"
+      },
+      {
+       "yo": "rí",
+       "en": "see"
+      },
+      {
+       "yo": "yín",
+       "en": "you"
+      },
+      {
+       "yo": "lọ́la",
+       "en": "tomorrow"
+      }
+     ],
+     "say": "ex:b4ee2e3c"
+    }
+   }
+  ]
+ }
+}

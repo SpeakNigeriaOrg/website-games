@@ -1,0 +1,1067 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "obi": {
+   "yo": "òbí",
+   "en": "parent",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ò",
+     "en": ""
+    },
+    {
+     "yo": "bí",
+     "en": "to give birth"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "ibeji": {
+   "yo": "ìbejì",
+   "en": "twins",
+   "lost": true,
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "bí",
+     "en": "to give birth"
+    },
+    {
+     "yo": "èjì",
+     "en": "two"
+    }
+   ],
+   "seam": [
+    1,
+    2.5
+   ]
+  },
+  "akobi": {
+   "yo": "àkọ́bí",
+   "en": "the first born",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "à",
+     "en": ""
+    },
+    {
+     "yo": "kọ́",
+     "en": "first"
+    },
+    {
+     "yo": "bí",
+     "en": "to give birth"
+    }
+   ],
+   "seam": [
+    1,
+    3
+   ]
+  },
+  "igbeyin": {
+   "yo": "àbígbẹ̀yìn",
+   "en": "the last born",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "à",
+     "en": ""
+    },
+    {
+     "yo": "bí",
+     "en": "to give birth"
+    },
+    {
+     "yo": "gbẹ̀yìn",
+     "en": "last"
+    }
+   ],
+   "seam": [
+    1,
+    3
+   ]
+  },
+  "ojoibi": {
+   "yo": "ọjọ́-ìbí",
+   "en": "birthday",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ọjọ́",
+     "en": "day",
+     "say": "kit:ojo_day"
+    },
+    {
+     "yo": "ìbí",
+     "en": "birth"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "iyekan": {
+   "yo": "iyèkan",
+   "en": "brother or sister by one mother",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "iye",
+     "en": "mother"
+    },
+    {
+     "yo": "ọ̀kan",
+     "en": "one"
+    }
+   ],
+   "seam": [
+    2.5
+   ]
+  },
+  "obakan": {
+   "yo": "ọbàkan",
+   "en": "brother or sister by one father",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ọba",
+     "en": "father"
+    },
+    {
+     "yo": "ọ̀kan",
+     "en": "one"
+    }
+   ],
+   "seam": [
+    2.5
+   ]
+  }
+ },
+ "say": {
+  "kit:egbon_older_sibling": {
+   "yo": "ẹ̀gbọ́n",
+   "audio": "audio/b6deb6e3-ba0c-43a5-9e0c-d5294eeb5679.mp3"
+  },
+  "kit:aburo_younger_sibling": {
+   "yo": "àbúrò",
+   "audio": "audio/4e31e85d-8496-4d21-abd2-4360aab69bd5.mp3"
+  },
+  "kit:iya_mother": {
+   "yo": "ìyá",
+   "audio": "audio/4e018360-0332-4293-90a9-f4e9243c93e8.mp3"
+  },
+  "kit:okunrin_man": {
+   "yo": "ọkùnrin",
+   "audio": "audio/6c0c9375-dd92-4e10-bae9-017e101d5770.mp3"
+  },
+  "kit:mi_my": {
+   "yo": "mi",
+   "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
+  },
+  "kit:e_you": {
+   "yo": "ẹ",
+   "audio": "audio/a11ed9b6-f34c-4bfd-9d43-0e4091b9ba3f.mp3"
+  },
+  "kit:egbon_baba_okunrin_older_paternal_uncle": {
+   "yo": "ẹ̀gbọ́n bàbá ọkùnrin",
+   "audio": "audio/c8e02c0d-3929-4b26-a205-0a9bea180198.mp3"
+  },
+  "kit:egbon_iya_okunrin_older_maternal_uncle": {
+   "yo": "ẹ̀gbọ́n ìyá ọkùnrin",
+   "audio": "audio/c33345f1-4094-4c89-9f42-76016b04cd0c.mp3"
+  },
+  "kit:aburo_baba_obinrin_younger_paternal_aunt": {
+   "yo": "àbúrò bàbá obìnrin",
+   "audio": "audio/47a0b821-a445-48c1-96ac-71fc91ac8b69.mp3"
+  },
+  "kit:aburo_baba_okunrin_younger_paternal_uncle": {
+   "yo": "àbúrò bàbá ọkùnrin",
+   "audio": "audio/1a7c4f56-ebc3-45fd-98e9-37ab000a471f.mp3"
+  },
+  "kit:aburo_iya_obinrin_younger_maternal_aunt": {
+   "yo": "àbúrò ìyá obìnrin",
+   "audio": "audio/dc366491-8c1a-498b-8a32-70ed536e62b2.mp3"
+  },
+  "kit:mo_i": {
+   "yo": "mo",
+   "audio": "audio/12dd4a84-d281-488e-9a4f-d48b4f7e75d6.mp3"
+  },
+  "kit:owo_hand": {
+   "yo": "ọwọ́",
+   "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
+  },
+  "kit:ni_at": {
+   "yo": "ní",
+   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  },
+  "kit:ile_home": {
+   "yo": "ilé",
+   "audio": "audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3"
+  },
+  "kit:ojo_day": {
+   "yo": "ọjọ́",
+   "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
+  },
+  "ex:81d1845f": {
+   "yo": "Ẹ̀gbọ́n ìyá mi ọkùnrin jẹ́ dókítà.",
+   "en": "My maternal uncle is a doctor.",
+   "audio": "audio/ex-81d1845f-a632-4f42-8128-d0d1471d224c.mp3",
+   "at": [
+    0.17,
+    0.89,
+    1.31,
+    1.47,
+    1.91,
+    2.13
+   ],
+   "end": 2.71
+  },
+  "ex:567b87e3": {
+   "yo": "Mo lọ kí àbúrò bàbá obìnrin mi lánàá.",
+   "en": "I went to greet my father's younger sister yesterday.",
+   "audio": "audio/ex-567b87e3-e0b4-4f8f-812a-db58927430a6.mp3",
+   "at": [
+    0.01,
+    0.25,
+    0.44,
+    0.65,
+    1.53,
+    2.05,
+    2.46,
+    2.7
+   ],
+   "end": 3.52
+  },
+  "ex:d7a79b11": {
+   "yo": "Àbúrò ìyá obìnrin mi wá sí ilé wa ní ọjọ́ Àìkú.",
+   "en": "My mother's younger sister visited our house on Sunday.",
+   "audio": "audio/ex-d7a79b11-8690-49db-be88-aaa92142595f.mp3",
+   "at": [
+    0.24,
+    1.17,
+    1.65,
+    2.11,
+    2.4,
+    2.69,
+    3.09,
+    3.51,
+    3.68,
+    3.94,
+    4.35
+   ],
+   "end": 4.89
+  },
+  "ex:b8075795": {
+   "yo": "Bàbá mi àti ẹ̀gbọ́n wọn ọkùnrin jọ lọ sí ìpàdé ìdílé.",
+   "en": "My father and his older brother went to the family meeting together.",
+   "audio": "audio/ex-b8075795-3c99-4ade-9359-8362bdecc9b0.mp3",
+   "at": [
+    0.01,
+    0.52,
+    0.85,
+    1.29,
+    1.69,
+    1.85,
+    2.28,
+    2.42,
+    2.6,
+    2.77,
+    3.81
+   ],
+   "end": 4.53
+  },
+  "ex:a30541f7": {
+   "yo": "Ẹ̀gbọ́n bàbá obìnrin mi ń gbé ní Èkó.",
+   "en": "My father's older sister lives in Lagos.",
+   "audio": "audio/ex-a30541f7-11da-48d5-873a-7e0f7ff29e30.mp3",
+   "at": [
+    0.01,
+    0.49,
+    0.85,
+    1.25,
+    1.33,
+    1.49,
+    1.71,
+    1.93
+   ],
+   "end": 2.48
+  },
+  "ex:2cb65ce6": {
+   "yo": "Ẹ̀gbọ́n ìyá obìnrin mi fún mi ní ẹ̀bùn.",
+   "en": "My mother's older sister gave me a gift.",
+   "audio": "audio/ex-2cb65ce6-f36f-4f14-bebc-3a2ce99b8600.mp3",
+   "at": [
+    0.03,
+    0.71,
+    0.97,
+    1.53,
+    1.75,
+    1.89,
+    2.09,
+    2.21
+   ],
+   "end": 2.81
+  },
+  "ex:7f5304b0": {
+   "yo": "Àbúrò ìyá mi ọkùnrin fẹ́ràn eré bọ́ọ̀lù.",
+   "en": "My maternal uncle likes football.",
+   "audio": "audio/ex-7f5304b0-d4cf-4fe2-bf6d-5f22a6a959cd.mp3",
+   "at": [
+    0.54,
+    1.6,
+    1.91,
+    2.16,
+    2.84,
+    4.28,
+    4.83
+   ],
+   "end": 5.3
+  },
+  "kit:agba_adult": {
+   "yo": "àgbà",
+   "audio": "audio/c5dad138-4ff2-4896-91eb-0d48cd4c3270.mp3"
+  },
+  "ex:9707499d": {
+   "yo": "Ọmọ ọwọ́ náà ń sunkún.",
+   "en": "The baby is crying.",
+   "audio": "audio/ex-9707499d-a330-4b29-8fdf-905ffcf08501.mp3",
+   "at": [
+    0.01,
+    0.37,
+    0.61,
+    0.83,
+    0.9
+   ],
+   "end": 1.34
+  },
+  "kit:mama_mother": {
+   "yo": "màmá",
+   "audio": "audio/1d7b0953-8b28-4d3a-a282-c15bc3203b5a.mp3"
+  },
+  "kit:aburo_lokunrin_younger_brother": {
+   "yo": "àbúrò lọ́kùnrin",
+   "audio": "audio/ba33deab-0268-4c30-ae45-4e8b6f51c796.mp3"
+  },
+  "kit:oko_husband": {
+   "yo": "ọkọ",
+   "audio": "audio/aba6e211-9b0a-4b7d-b79c-ea3eb93a2d9e.mp3"
+  },
+  "ex:aab1b437": {
+   "yo": "Ìfẹ́ àwọn òbí fún ọmọ wọn kò ní òpin.",
+   "en": "Parents' love for their child has no end.",
+   "audio": "audio/ex-aab1b437-0f64-4b95-af4d-57a70e681555.mp3",
+   "at": [
+    0.18,
+    0.99,
+    1.58,
+    2.19,
+    2.33,
+    2.83,
+    3.04,
+    3.23,
+    3.48
+   ],
+   "end": 3.99
+  },
+  "ex:a5172df1": {
+   "yo": "Ìyá rẹ́rìn-ín músẹ́ sí ọmọ rẹ̀.",
+   "en": "Mother smiled at her child.",
+   "audio": "audio/ex-a5172df1-b65e-45d7-b8a2-97b505c2102e.mp3",
+   "at": [
+    0.02,
+    0.45,
+    0.83,
+    1.71,
+    1.97,
+    2.27
+   ],
+   "end": 2.59
+  },
+  "ex:16aa1e2b": {
+   "yo": "Ó dìmọ́ màmá rẹ̀ nígbà tí ó dé ilé.",
+   "en": "He hugged his mother when he arrived home.",
+   "audio": "audio/ex-16aa1e2b-2ea9-4d19-9ea3-bfa07537380f.mp3",
+   "at": [
+    0.17,
+    0.25,
+    0.65,
+    1.09,
+    1.22,
+    1.58,
+    1.67,
+    1.89,
+    1.99
+   ],
+   "end": 2.36
+  },
+  "ex:51c1fa00": {
+   "yo": "Mo nífẹ̀ẹ́ àwọn àbúrò mi gan-an.",
+   "en": "I love my younger sibling very much.",
+   "audio": "audio/ex-51c1fa00-39f6-4c06-9096-026ad90f1a3b.mp3",
+   "at": [
+    0.01,
+    0.11,
+    0.73,
+    0.96,
+    1.53,
+    1.68
+   ],
+   "end": 2.41
+  }
+ },
+ "kin": {
+  "few": {
+   "is": "my father's older sister",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older sibling",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "bàbá",
+      "en": "father"
+     },
+     {
+      "yo": "obìnrin",
+      "en": "woman"
+     }
+    ]
+   }
+  },
+  "fem": {
+   "is": "my father's older brother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older sibling",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "bàbá",
+      "en": "father"
+     },
+     {
+      "yo": "ọkùnrin",
+      "en": "man",
+      "say": "kit:okunrin_man"
+     }
+    ],
+    "say": "kit:egbon_baba_okunrin_older_paternal_uncle"
+   }
+  },
+  "mew": {
+   "is": "my mother's older sister",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older sibling",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "ìyá",
+      "en": "mother",
+      "say": "kit:iya_mother"
+     },
+     {
+      "yo": "obìnrin",
+      "en": "woman"
+     }
+    ]
+   }
+  },
+  "mem": {
+   "is": "my mother's older brother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older sibling",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "ìyá",
+      "en": "mother",
+      "say": "kit:iya_mother"
+     },
+     {
+      "yo": "ọkùnrin",
+      "en": "man",
+      "say": "kit:okunrin_man"
+     }
+    ],
+    "say": "kit:egbon_iya_okunrin_older_maternal_uncle"
+   }
+  },
+  "fyw": {
+   "is": "my father's younger sister",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "younger sibling",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "bàbá",
+      "en": "father"
+     },
+     {
+      "yo": "obìnrin",
+      "en": "woman"
+     }
+    ],
+    "say": "kit:aburo_baba_obinrin_younger_paternal_aunt"
+   }
+  },
+  "fym": {
+   "is": "my father's younger brother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "younger sibling",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "bàbá",
+      "en": "father"
+     },
+     {
+      "yo": "ọkùnrin",
+      "en": "man",
+      "say": "kit:okunrin_man"
+     }
+    ],
+    "say": "kit:aburo_baba_okunrin_younger_paternal_uncle"
+   }
+  },
+  "myw": {
+   "is": "my mother's younger sister",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "younger sibling",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "ìyá",
+      "en": "mother",
+      "say": "kit:iya_mother"
+     },
+     {
+      "yo": "obìnrin",
+      "en": "woman"
+     }
+    ],
+    "say": "kit:aburo_iya_obinrin_younger_maternal_aunt"
+   }
+  },
+  "mym": {
+   "is": "my mother's younger brother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "younger sibling",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "ìyá",
+      "en": "mother",
+      "say": "kit:iya_mother"
+     },
+     {
+      "yo": "ọkùnrin",
+      "en": "man",
+      "say": "kit:okunrin_man"
+     }
+    ]
+   }
+  },
+  "father": {
+   "is": "my father",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "bàbá",
+      "en": "father"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "mother": {
+   "is": "my mother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ìyá",
+      "en": "mother",
+      "say": "kit:iya_mother"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "eb": {
+   "is": "my older brother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older sibling",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "eg": {
+   "is": "my older sister",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older sibling",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "yb": {
+   "is": "my younger brother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "younger sibling",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "me": {
+   "is": "me",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "mo",
+      "en": "I",
+      "say": "kit:mo_i"
+     }
+    ]
+   }
+  }
+ },
+ "build": [
+  "fyw",
+  "myw",
+  "fym",
+  "fem",
+  "mem",
+  "few",
+  "mew",
+  "mym"
+ ],
+ "find": [
+  "yb",
+  "mem",
+  "fyw",
+  "eg",
+  "mym",
+  "few",
+  "myw",
+  "fem",
+  "mew",
+  "fym"
+ ],
+ "sib": {
+  "tags": {
+   "before": "ẹ̀gbọ́n",
+   "after": "àbúrò"
+  },
+  "rows": {
+   "before": {
+    "en": "my older brother or sister",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older sibling",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "after": {
+    "en": "my younger brother or sister",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "younger sibling",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "me": {
+    "en": "",
+    "words": [
+     {
+      "yo": "mo",
+      "en": "I",
+      "say": "kit:mo_i"
+     }
+    ]
+   }
+  }
+ },
+ "bride": {
+  "tags": {
+   "before": "ìyàwó",
+   "after": "ìyá"
+  },
+  "rows": {
+   "before": {
+    "en": "This child was here before her.",
+    "words": [
+     {
+      "yo": "ìyàwó",
+      "en": "wife"
+     }
+    ]
+   },
+   "after": {
+    "en": "This child was born after she came.",
+    "words": [
+     {
+      "yo": "ìyá",
+      "en": "mother",
+      "say": "kit:iya_mother"
+     }
+    ]
+   }
+  }
+ },
+ "moments": {
+  "home": [
+   {
+    "pic": "home",
+    "act": "Open the door",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "How is your father?",
+     "words": [
+      {
+       "yo": "Bàbáà",
+       "en": "father"
+      },
+      {
+       "yo": "rẹ",
+       "en": "your"
+      },
+      {
+       "yo": "ńkọ́",
+       "en": "what about?"
+      }
+     ]
+    },
+    "then": {
+     "en": "He is fine.",
+     "words": [
+      {
+       "yo": "Wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "wà",
+       "en": "are there"
+      }
+     ]
+    }
+   }
+  ],
+  "tade": [
+   {
+    "pic": "tade",
+    "act": "Bring the boy to him",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "the father of Tade",
+     "words": [
+      {
+       "yo": "Bàbáa",
+       "en": "father of"
+      },
+      {
+       "yo": "Tádé",
+       "en": "Tade"
+      }
+     ]
+    }
+   }
+  ],
+  "grand": [
+   {
+    "t": "Father’s father",
+    "pic": "fathers",
+    "act": "Pull up his father",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "father’s father, grandfather",
+     "words": [
+      {
+       "yo": "bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "bàbá",
+       "en": "father"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Mother’s mother",
+    "pic": "mothers",
+    "act": "Pull up her mother",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "mother’s mother, grandmother",
+     "words": [
+      {
+       "yo": "ìyá",
+       "en": "mother",
+       "say": "kit:iya_mother"
+      },
+      {
+       "yo": "ìyá",
+       "en": "mother",
+       "say": "kit:iya_mother"
+      }
+     ]
+    }
+   }
+  ],
+  "twins": [
+   {
+    "t": "The first",
+    "pic": "first",
+    "act": "Send him out to look",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "Taste the world and see.",
+     "words": [
+      {
+       "yo": "Tọ́",
+       "en": "taste"
+      },
+      {
+       "yo": "ayé",
+       "en": "the world"
+      },
+      {
+       "yo": "wò",
+       "en": "look"
+      }
+     ],
+     "made": "Táíwò",
+     "is": "the twin who comes out first"
+    }
+   },
+   {
+    "t": "The second",
+    "pic": "second",
+    "act": "Now bring out the other one",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "the twin who comes out second",
+     "words": [
+      {
+       "yo": "Kẹ́hìndé",
+       "en": "the one who comes last"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The next child",
+    "pic": "third",
+    "act": "Bring her to the twins",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "the child born after twins",
+     "words": [
+      {
+       "yo": "Ìdòwú",
+       "en": "born after the twins"
+      }
+     ]
+    }
+   },
+   {
+    "t": "And the next",
+    "pic": "fourth",
+    "act": "And one more",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "the second child after twins",
+     "words": [
+      {
+       "yo": "Àlàbá",
+       "en": "born after that one"
+      }
+     ]
+    }
+   }
+  ],
+  "other": [
+   {
+    "t": "Of the hand",
+    "pic": "arms",
+    "act": "Lift the baby up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "child of the hand",
+     "words": [
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand",
+       "say": "kit:owo_hand"
+      }
+     ],
+     "made": "ọmọ-ọwọ́",
+     "is": "baby"
+    }
+   },
+   {
+    "t": "Of the mortar",
+    "pic": "pound",
+    "act": "Pound with her",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "child of the mortar",
+     "words": [
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "odó",
+       "en": "mortar"
+      }
+     ],
+     "made": "ọmọdó",
+     "is": "pestle"
+    }
+   },
+   {
+    "t": "In the house",
+    "pic": "wall",
+    "act": "Chase it along the wall",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "child in the house",
+     "words": [
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ní",
+       "en": "in",
+       "say": "kit:ni_at"
+      },
+      {
+       "yo": "ilé",
+       "en": "the house",
+       "say": "kit:ile_home"
+      }
+     ],
+     "made": "ọmọnílé",
+     "is": "gecko"
+    }
+   }
+  ],
+  "brave": [
+   {
+    "pic": "brave",
+    "act": "Bring his little brother",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "He has a younger brother.",
+     "words": [
+      {
+       "yo": "ó",
+       "en": "he"
+      },
+      {
+       "yo": "lábùúrò",
+       "en": "has a younger sibling"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

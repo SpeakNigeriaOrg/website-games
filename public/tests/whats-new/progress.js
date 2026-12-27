@@ -1,8 +1,11 @@
 // What has been done, newest first, and how every lesson page stands. The lab's first page and whats-new/ both read this file.
 // tools/progress.mjs --check stops a publish when a lesson page changed and nothing here says so, or when a link here leads nowhere.
+// `also` names other pages that the same change touched.
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-27T14:27', page: 'yoruba/family-words/', also: ['yoruba/mother-father/', 'yoruba/brother-sister/', 'yoruba/greetings/', 'yoruba/feelings/', 'yoruba/body/'], title: 'Family: a new page', text: 'Yorùbá asks who was born first. Move a light along five children and their names change, put an aunt or uncle together out of three choices, let a bride move in, send the first twin out to look at the world, and find ten people in two families.', look: [['Move the light', 'five'], ['Put somebody together', 'build'], ['A bride moves in', 'moves-in'], ['The twins', 'twins'], ['Who is it?', 'find']] },
+  { at: '2026-12-27T14:27', page: 'yoruba/greetings/', also: ['yoruba/how-are-you/', 'yoruba/thank-you-2/', 'yoruba/good-morning/', 'yoruba/body/', 'yoruba/feelings/', 'yoruba/to-read/'], title: 'Greetings: a new page', text: 'Move the sun over a street and greet Grandma, a friend or three people at once. Then see what else Yorùbá greets people for: rain, a load, work, sitting, standing and coming home. At the end there are eight people to greet. Six other lesson pages now lead here.', look: [['Do something to him', 'happens'], ['What are they in the middle of?', 'elders'], ['Slowly and fast', 'join'], ['Wait for the answer', 'answer'], ['Greet them all', 'cold']] },
   { at: '2026-12-27T13:37', page: 'yoruba/to-read/', title: 'To read: a new page about kàwé', text: 'Why does “to read” have a book in it, and when do you leave the book out? Take the book out of a girl’s hands and give her a letter, find the question that belongs to an answer, sort 57 words in four ways, and read eight words you have never been taught.', look: [['What is in her hands', 'hands'], ['Two questions', 'ask'], ['Good work, said apart', 'loose'], ['Sort the words', 'words'], ['Read eight new words', 'cold']] },
   { at: '2026-12-27T13:37', page: 'yoruba/feelings/', title: 'Feelings: a new page', text: 'The boy on the body page has a sister. Put hunger or fear on her, look inside her, turn “fear hits me” round into “I am afraid”, and find out what to say to somebody who is crying.', look: [['Touch a feeling', 'names'], ['Put it on her, then on him', 'visit'], ['Turn the sentence round', 'turn'], ['Dry his tears', 'say']] },
   { at: '2026-12-27T13:37', page: 'yoruba/body/', title: 'Body parts and Feelings lead to each other', text: 'From the boy’s inside you can go to his sister’s, and back again.', look: [['Look inside him', 'feel']] },
@@ -18,14 +21,16 @@ export const CHANGES = [
 // The lesson pages in the order I am working through them. state: done (rebuilt; still being improved), now, or small (the first short version).
 export const STATES = { now: 'Being built now', done: 'Rebuilt', small: 'First short version' };
 export const PAGES = [
+  { href: 'yoruba/family-words/', name: 'Family', state: 'done', text: 'Two families, and what you call everybody in them.' },
+  { href: 'yoruba/greetings/', name: 'Greetings', state: 'done', text: 'Good morning to good night, and a greeting for whatever somebody is in the middle of.' },
   { href: 'yoruba/to-read/', name: 'To read: kà or kàwé?', state: 'done', text: 'Read, eat, write, wash: many Yorùbá verbs have the usual thing in their hands, and let go of it when you name another.' },
   { href: 'yoruba/feelings/', name: 'Feelings', state: 'done', text: 'One girl’s day: hungry, scared, sad, glad and loved. It leads back and forth to the body page.' },
   { href: 'yoruba/body/', name: 'Body parts', state: 'done', text: 'One boy’s day, from waking to the evening with his family.' },
   { href: 'yoruba/thank-you-2/', name: 'Thank you', state: 'done', text: 'Many ways to thank people, and what they answer.' },
   { href: 'yoruba/heads-together/', name: 'Let’s put our heads together', state: 'done', text: 'One word, its story and its pieces.' },
-  { href: 'yoruba/how-are-you/', img: 'yoruba/how-are-you/thumb.jpg', name: 'Meeting somebody new', state: 'now', text: 'Four recorded lines at a door.' },
+  { href: 'yoruba/how-are-you/', img: 'yoruba/how-are-you/thumb.jpg', name: 'Meeting somebody new', state: 'small', text: 'Four recorded lines at a door. The new Greetings page covers much more.' },
   { href: 'yoruba/good-morning/', name: 'Morning and night', state: 'small', text: 'Three sentences about morning and night.' },
-  { href: 'yoruba/mother-father/', img: 'yoruba/mother-father/tile.jpg', name: 'Mother or father?', state: 'small', text: 'Two parents and a new cap.' },
+  { href: 'yoruba/mother-father/', img: 'yoruba/mother-father/tile.jpg', name: 'Mother or father?', state: 'small', text: 'Two parents and a new cap. The new Family page covers much more.' },
   { href: 'yoruba/brother-sister/', name: 'Brother or sister?', state: 'small', text: 'Four children in the order they were born.' },
   { href: 'yoruba/numbers/', img: 'yoruba/numbers/tile.jpg', name: 'Counting', state: 'small', text: 'Six eggs and two turkeys.' },
   { href: 'yoruba/food/', name: 'Food and eat', state: 'small', text: 'Six dishes and one eater.' },

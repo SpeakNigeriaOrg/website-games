@@ -10,7 +10,7 @@ CHANGES.forEach((c, i) => { if (i && c.at > CHANGES[i - 1].at) bad.push(`"${c.ti
   const src = fs.readFileSync(f, 'utf8'); for (const [name, id] of c.look ?? []) if (!src.includes(` id="${id}"`)) bad.push(`"${c.title}", "${name}": ${c.page} has no place #${id}`); });
 for (const p of PAGES) if (p.href && !fs.existsSync(`${G}${p.href}index.html`)) bad.push(`no page ${p.href}`);
 for (const n of fs.readdirSync(G + 'yoruba')) { const h = `yoruba/${n}/`; if (NOT.has(n) || !fs.existsSync(`${G}${h}index.html`)) continue;
-  const last = CHANGES.find((c) => c.page === h); if (!last && !PAGES.some((p) => p.href === h)) bad.push(`${h} is in neither list`);
+  const last = CHANGES.find((c) => c.page === h || c.also?.includes(h)); if (!last && !PAGES.some((p) => p.href === h)) bad.push(`${h} is in neither list`);
   const files = ['.', ':!*/thumb.jpg', ':!*/shots/*'].map((x) => (x === '.' ? G + h : x)), touched = git('status', '--porcelain', '--', ...files) ? day(Date.now()) : day(git('log', '-1', '--format=%cI', '--', ...files) || 0);
   if (touched >= FIRST && (!last || last.at.slice(0, 10) < touched)) bad.push(`${h} changed on ${touched} and What's new does not say so`); }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`What's new: ${CHANGES.length} changes, ${PAGES.length} lesson pages, all current`);

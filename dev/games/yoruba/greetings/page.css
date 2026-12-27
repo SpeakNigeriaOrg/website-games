@@ -1,0 +1,7 @@
+/* what this page adds to ../body/page.css and ../feelings/page.css */
+.look.first-wall { max-width: none; margin-top: 0; } .js .look.first-wall { align-self: stretch; width: 100%; }
+.look button[data-t=sun], .look button[data-t=thing] { cursor: grab; } .look button[data-t=sun]:active, .look button[data-t=thing]:active { cursor: grabbing; }
+.look[data-scene=hinge] { max-width: 560px; }
+.pairs { display: grid; gap: 12px 24px; max-width: 1100px; margin: 0 auto; } @media (min-width: 760px) { .pairs { grid-template-columns: 1fr 1fr; } } .pairs > * { min-width: 0; width: 100%; }
+main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 48px; padding: 4px 18px; border: 0; background: #234434; color: #f3ead6; font: 400 1.0625rem/1.2 Andika; cursor: pointer; } main .answer button.next[hidden] { display: none; } button.next:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
+#cold-says { min-height: 3.2em; }

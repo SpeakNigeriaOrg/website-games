@@ -73,7 +73,7 @@ const html = `<!doctype html>
 <button type="button" data-n="word" hidden><span lang="yo"></span></button>
 </div>
 </main>
-<footer><a href="../brother-sister/">Brother or sister in Yorùbá</a> <a href="../../family/">Family Photo</a> <a href="../../">All the games</a></footer>
+<footer><a href="../family-words/">Family in Yorùbá</a> <a href="../brother-sister/">Brother or sister in Yorùbá</a> <a href="../../family/">Family Photo</a> <a href="../../">All the games</a></footer>
 ${['brush', 'hand', 'rig', 'kids', 'people', 'scene', 'letters', 'first'].map((f) => `<script src="../brother-sister/${f}.js" defer></script>`).join('\n')}
 <script src="home.js" defer></script>
 <script src="page.js" defer></script>
