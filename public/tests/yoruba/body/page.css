@@ -13,3 +13,5 @@
 .answer li { min-height: 0; padding: 4px 0; }
 .look[data-scene=chart], .look[data-scene=birds], .look[data-scene=land], .look[data-scene=hurt], .look[data-scene=shoes], .look[data-scene=elder] { max-width: 1000px; }
 .verse { margin-bottom: 4px; }
+.wall .label { position: absolute; bottom: 8px; min-height: 48px; padding: 4px 14px; border: 0; background: #234434; color: #f3ead6; font: 400 1.0625rem/1.2 Andika; cursor: pointer; } .wall .label[hidden] { display: none; }
+.wall .label { z-index: 2; } .wall .turn, .wall .back { left: 8px; } .wall .all { right: 8px; } .wall .label:focus-visible { outline: 3px dashed #f3ead6; outline-offset: -5px; }

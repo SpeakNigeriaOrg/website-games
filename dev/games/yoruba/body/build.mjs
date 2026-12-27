@@ -219,7 +219,7 @@ const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'body/', tit
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: all.map((w) => w.display), learningResourceType: 'interactive picture', isAccessibleForFree: true,
   hasPart: Object.values(words).map((w) => ({ '@type': 'AudioObject', name: w.display, inLanguage: 'yo', encodingFormat: 'audio/mpeg', contentUrl: new URL(w.audio, url).href })) },
 { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Parts of the body', item: url }] }];
-const btn = (n, i = 0) => `<button type="button" data-n="${n}${i || ''}" data-w="${n}"${i ? ' tabindex="-1" aria-hidden="true"' : ''} hidden><span>${cap(words[n].en)}</span></button>`;
+const btn = (n, i = 0) => (assert(words[n] || LIST.flat().some((x) => x.en === n), n), `<button type="button" data-n="${n}${i || ''}" data-w="${n}"${i ? ' tabindex="-1" aria-hidden="true"' : ''} hidden><span>${cap(words[n]?.en ?? n)}</span></button>`);
 const html = `<!doctype html>
 <!-- Made by build.mjs. Change it there. -->
 <html lang="en">
@@ -254,9 +254,11 @@ const html = `<!doctype html>
 <div class="wall" role="group" aria-label="A boy standing by a wall. Each part of him says its name.">
 <canvas id="c" aria-hidden="true"></canvas>
 <p class="live" aria-live="polite"></p>
-${['head', 'belly', 'knee', 'foot', 'hand', 'shoulder', 'hair', 'eye', 'ear', 'nose', 'mouth', 'neck'].map((n) => btn(n)).join('\n')}
-${btn('hand', 2)}
-${btn('shoulder', 2)}
+${['head', 'shoulder', 'chest', 'belly', 'navel', 'arm', 'hand', 'thigh', 'knee', 'foot', 'toe', 'hair', 'eyebrow', 'eye', 'ear', 'cheek', 'nose', 'mouth', 'chin', 'neck', 'lip', 'tooth', 'tongue', 'nail', 'finger', 'palm', 'back', 'heel'].map((n) => btn(n)).join('\n')}
+${['hand', 'shoulder', 'arm', 'lip'].map((n) => btn(n, 2)).join('\n')}
+<button type="button" class="label turn">Turn him round</button>
+<button type="button" class="label all">All of him</button>
+<button type="button" class="label back" hidden>Go back</button>
 </div>
 ${names}
 ${more}

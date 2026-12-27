@@ -31,7 +31,21 @@ const boards = async (s, act, what, next = s.row) => {
   slim(what);
 };
 // ---- the wall and the list of names
-for (const t of $$('.wall [data-n]').filter((x) => !x.hidden)) { await order([t.dataset.w], () => t.click(), 'the wall: ' + t.dataset.w); n++; }
+const met = new Set(), wall = document.querySelector('.wall'), lab = (c) => wall.querySelector('.label.' + c), rest = async () => { await until(() => !PAGE.moving, 'the boy stands still', 5000); };
+/** every place that is open in a view: a finger must reach it, its word must sound (or stay silent when it is not recorded), and he must move */
+const view = async (name, leave = []) => {
+  must(PAGE.near === name, `the view is ${PAGE.near}, not ${name}`); window.scrollTo(0, 0); await rest();
+  for (const t of $$('.wall [data-n]').filter((x) => !x.hidden && !leave.includes(x.dataset.w))) {
+    const w = t.dataset.w, r = t.getBoundingClientRect(), y = r.top + r.height / 2, hit = document.elementFromPoint(r.left + r.width / 2, y); must(r.width >= 40 && r.height >= 24, `${name || 'far'}: ${w} is too small to touch, ${Math.round(r.width)} by ${Math.round(r.height)}`);
+    if (y < innerHeight) must(hit?.dataset?.w === w || hit?.closest('.first'), `${name || 'far'}: ${w} is covered by ${hit?.dataset?.w ?? hit?.className}`);
+    await order(D.words[w] ? [w] : [], () => t.click(), 'the wall: ' + w); await until(() => PAGE.moving, w + ' moves him', 400); met.add(w); n++; await wait(620); await shot(`wall-${name || 'far'}-${t.dataset.n}`);
+  }
+};
+const near = async (w, name) => { wall.querySelector(`[data-n=${w}]`).click(); await until(() => PAGE.near === name, `${w} brings you closer`, 4000); await rest(); }, back = async (name) => { lab('back').click(); must(PAGE.near === name, 'back leads to ' + PAGE.near); await rest(); };
+await view(false); await order(['body'], () => lab('all').click(), 'all of him'); met.add('body'); await rest();
+await near('head', 'face'); await view('face', ['shoulder', 'mouth']); await near('mouth', 'mouth'); met.add('mouth'); await view('mouth', ['nose']); await back('face'); await back(false);
+await near('hand', 'hand'); await view('hand', ['arm']); await back(false); lab('turn').click(); await rest(); await view('behind'); await back(false);
+for (const w of Object.keys(D.words)) must(met.has(w), w + ' is recorded but cannot be touched on the boy');
 for (const a of $$('a[data-k]')) { await order([a.dataset.k], () => a.click(), 'the list: ' + a.dataset.k); must(a.textContent.includes(D.words[a.dataset.k].display), a.dataset.k + ' is written differently'); n++; }
 must(new Set($$('a[data-k]').map((a) => a.dataset.k)).size === Object.keys(D.words).length, 'a recorded part is not in the list');
 // ---- the chart: every label is inside the picture
