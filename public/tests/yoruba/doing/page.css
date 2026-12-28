@@ -1,0 +1,5 @@
+/* what this page adds to ../greetings/page.css */
+.look button[data-t=lad], .look button[data-t=lorry] { cursor: grab; } .look button[data-t=lad]:active, .look button[data-t=lorry]:active { cursor: grabbing; }
+#find-says { min-height: 1.6em; }
+#bring-tells > div, #drive-tells > div, #who-tells > div { white-space: normal; }
+.names li { grid-template-columns: minmax(6.4rem, max-content) 1fr; column-gap: .6rem; }

@@ -67,7 +67,7 @@ const html = `<!doctype html>
 ${Object.entries(words).map(([n, w]) => `<button type="button" data-n="${n}"><span><span lang="yo">${w.display}</span>, ${w.en}</span></button>`).join('\n')}
 </div>
 </main>
-<footer><a href="../body/">Body parts in Yorùbá</a> <a href="../brother-sister/">Brother or sister in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../doing/">Bring, take and give in Yorùbá</a> <a href="../body/">Body parts in Yorùbá</a> <a href="../brother-sister/">Brother or sister in Yorùbá</a> <a href="../../">All the games</a></footer>
 ${['../brother-sister/brush', '../brother-sister/hand', '../brother-sister/rig', '../brother-sister/kids', 'child', 'room', '../brother-sister/letters', 'page'].map(f => `<script src="${f}.js" defer></script>`).join('\n')}
 </body>
 </html>

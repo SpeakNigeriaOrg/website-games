@@ -1,0 +1,1367 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "sare": {
+   "yo": "sáré",
+   "en": "run",
+   "say": "kit:sare_run",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "sá",
+     "en": "run, flee"
+    },
+    {
+     "yo": "eré",
+     "en": "race, play",
+     "say": "kit:ere_game"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "korin": {
+   "yo": "kọrin",
+   "en": "sing",
+   "say": "kit:korin_sing",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kọ",
+     "en": "recite",
+     "say": "kit:ko_recite"
+    },
+    {
+     "yo": "orin",
+     "en": "song",
+     "say": "kit:orin_song"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "patewo": {
+   "yo": "pàtẹ́wọ́",
+   "en": "clap",
+   "say": "kit:patewo_clap",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "pa",
+     "en": "put together"
+    },
+    {
+     "yo": "àtẹ́",
+     "en": "something flat"
+    },
+    {
+     "yo": "ọwọ́",
+     "en": "hand",
+     "say": "kit:owo_hand"
+    }
+   ],
+   "seam": [
+    1,
+    4
+   ]
+  },
+  "kunle": {
+   "yo": "kúnlẹ̀",
+   "en": "kneel",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kún",
+     "en": "kneel"
+    },
+    {
+     "yo": "ilẹ̀",
+     "en": "ground",
+     "say": "kit:ile_land"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "apeja": {
+   "yo": "apẹja",
+   "en": "fisherman",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "a",
+     "en": ""
+    },
+    {
+     "yo": "pa",
+     "en": "kill",
+     "say": "kit:pa_kill"
+    },
+    {
+     "yo": "ẹja",
+     "en": "fish"
+    }
+   ],
+   "seam": [
+    1,
+    2
+   ]
+  },
+  "aranso": {
+   "yo": "aránṣọ",
+   "en": "tailor",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "a",
+     "en": ""
+    },
+    {
+     "yo": "rán",
+     "en": "sew"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "clothes",
+     "say": "kit:aso_cloth"
+    }
+   ],
+   "seam": [
+    1,
+    4
+   ]
+  },
+  "agbaboolu": {
+   "yo": "agbábọ́ọ̀lù",
+   "en": "footballer",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "a",
+     "en": ""
+    },
+    {
+     "yo": "gbá",
+     "en": "kick",
+     "say": "kit:gba_sweep"
+    },
+    {
+     "yo": "bọ́ọ̀lù",
+     "en": "ball",
+     "say": "kit:boolu_ball"
+    }
+   ],
+   "seam": [
+    1,
+    4
+   ]
+  }
+ },
+ "say": {
+  "kit:wa_come": {
+   "yo": "wá",
+   "audio": "audio/1d802d4e-4ff9-4cb8-8bcd-29697e2ee2cf.mp3"
+  },
+  "kit:lo_go": {
+   "yo": "lọ",
+   "audio": "audio/a50a12d6-00ef-49dd-bf90-ba5f49c2f43f.mp3"
+  },
+  "kit:mu_take": {
+   "yo": "mú",
+   "audio": "audio/184f1328-812f-4468-94ee-11b991d1040a.mp3"
+  },
+  "kit:bata_shoe": {
+   "yo": "bàtà",
+   "audio": "audio/435fb847-a9e9-4896-9198-b9010f5cbf61.mp3"
+  },
+  "kit:gbe_put": {
+   "yo": "gbé",
+   "audio": "audio/96f7820c-2ba5-4e4f-89dd-b3c67c6d8599.mp3"
+  },
+  "kit:aga_chair": {
+   "yo": "àga",
+   "audio": "audio/0b0a4784-72d0-478f-88cf-ab7c12f5dfa2.mp3"
+  },
+  "cut:8028d52a:2-2": {
+   "yo": "ìwé",
+   "audio": "audio/ex-8028d52a-328a-4c7e-b215-4dc68afd5b41.mp3",
+   "clip": [
+    0.59,
+    0.95
+   ]
+  },
+  "kit:pade_shut": {
+   "yo": "padé",
+   "audio": "audio/98d4bca4-e89b-41c5-a395-6e1aa8dcc42d.mp3"
+  },
+  "cut:af14b21e:1-1": {
+   "yo": "máa",
+   "audio": "audio/ex-af14b21e-dd7c-4af3-95c6-fda614a7e889.mp3",
+   "clip": [
+    0.19,
+    0.5
+   ]
+  },
+  "kit:si_toward": {
+   "yo": "sí",
+   "audio": "audio/b9603acb-3dfb-42a8-b827-0ed2dcffa4b1.mp3"
+  },
+  "kit:oja_market": {
+   "yo": "ọjà",
+   "audio": "audio/7d32f3ee-bc77-4de6-9c57-97c5ecf970ee.mp3"
+  },
+  "ex:87762c96": {
+   "yo": "Awakọ̀ náà ń kẹ́rù lọ sí ọjà.",
+   "en": "The driver is transporting goods to the market.",
+   "audio": "audio/ex-87762c96-907e-46fa-9536-3b59e75a4419.mp3",
+   "at": [
+    0.09,
+    0.57,
+    0.95,
+    1.11,
+    1.55,
+    1.65,
+    2.39
+   ],
+   "end": 2.82
+  },
+  "kit:ti_have": {
+   "yo": "ti",
+   "audio": "audio/f2b637b8-d07c-4cf7-b7f8-5cc18f371ed1.mp3"
+  },
+  "ex:c5bd4df9": {
+   "yo": "Mú omi wá fún mi.",
+   "en": "Bring water for me.",
+   "audio": "audio/ex-c5bd4df9-a1cc-4c74-b301-ae2e94e57137.mp3",
+   "at": [
+    0.04,
+    0.48,
+    0.78,
+    1.01,
+    1.21
+   ],
+   "end": 1.36
+  },
+  "ex:b7fcb153": {
+   "yo": "Jọ̀wọ́, fà á wá síbí.",
+   "en": "Please, pull it over here.",
+   "audio": "audio/ex-b7fcb153-57c7-4b57-8775-995d1643c46a.mp3",
+   "at": [
+    0.4,
+    1.27,
+    1.46,
+    1.53,
+    1.91
+   ],
+   "end": 2.78
+  },
+  "ex:63697bc8": {
+   "yo": "Ẹyẹ náà fò lọ sí orí igi.",
+   "en": "The bird flew to the top of the tree.",
+   "audio": "audio/ex-63697bc8-d3fb-4b69-90df-407f52ebbf31.mp3",
+   "at": [
+    0.22,
+    0.58,
+    0.92,
+    1.21,
+    1.43,
+    1.65,
+    1.95
+   ],
+   "end": 2.44
+  },
+  "ex:dcf046f9": {
+   "yo": "Bàbá fún mi ní owó.",
+   "en": "Father gave me money.",
+   "audio": "audio/ex-dcf046f9-e115-4f1d-a6a3-e54ce7fd6238.mp3",
+   "at": [
+    0.08,
+    0.67,
+    0.89,
+    1.07,
+    1.18
+   ],
+   "end": 1.66
+  },
+  "ex:69695a0a": {
+   "yo": "Mo ra fìlà fún bàbá mi.",
+   "en": "I bought a cap for my father.",
+   "audio": "audio/ex-69695a0a-c107-4ebf-ac25-3c4101e299b9.mp3",
+   "at": [
+    0.06,
+    0.34,
+    0.58,
+    0.97,
+    1.37,
+    1.79
+   ],
+   "end": 1.93
+  },
+  "ex:9e5a34da": {
+   "yo": "Mo fi òòyà ya irun mi.",
+   "en": "I used a comb to comb my hair.",
+   "audio": "audio/ex-9e5a34da-b113-49c9-9b38-af1a3e52f348.mp3",
+   "at": [
+    0.08,
+    0.37,
+    0.9,
+    1.48,
+    2.11,
+    2.45
+   ],
+   "end": 2.68
+  },
+  "ex:8f6268a1": {
+   "yo": "Ó fi ọwọ́ kàn án fẹ́ẹ́rẹ́fẹ́.",
+   "en": "He/she touched it lightly.",
+   "audio": "audio/ex-8f6268a1-0db7-4d4e-bd74-4dc8b1104e92.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.78,
+    1.26,
+    1.77,
+    2.07
+   ],
+   "end": 3.48
+  },
+  "ex:50374b2f": {
+   "yo": "Olùkọ́ náà fi àwòrán hàn àwọn akẹ́kọ̀ọ́.",
+   "en": "The teacher showed the students a picture.",
+   "audio": "audio/ex-50374b2f-6eea-42ab-8f96-ff282b2a2996.mp3",
+   "at": [
+    0.07,
+    0.6,
+    0.95,
+    1.36,
+    1.93,
+    2.31,
+    2.69
+   ],
+   "end": 3.41
+  },
+  "ex:db3ef95e": {
+   "yo": "sọ ọ́ nù",
+   "en": "throw it away",
+   "audio": "audio/ex-db3ef95e-ef22-4452-8198-4e39fbcdfced.mp3",
+   "at": [
+    0.07,
+    0.54,
+    0.65
+   ],
+   "end": 0.9
+  },
+  "ex:b9f0c62e": {
+   "yo": "Mo dì í mú",
+   "en": "i held on to it",
+   "audio": "audio/ex-b9f0c62e-63b7-4fc7-a593-b6bc0408d8ff.mp3",
+   "at": [
+    0.23,
+    0.63,
+    0.8,
+    1.02
+   ],
+   "end": 1.18
+  },
+  "kit:sare_run": {
+   "yo": "sáré",
+   "audio": "audio/07d034c1-234f-49a4-8695-96bd9f594a93.mp3"
+  },
+  "kit:ere_game": {
+   "yo": "eré",
+   "audio": "audio/0be25cbd-6d5e-4e04-8163-715ca313b5a2.mp3"
+  },
+  "kit:korin_sing": {
+   "yo": "kọrin",
+   "audio": "audio/a9c48a1c-f41a-4994-af03-f4892b4d45e9.mp3"
+  },
+  "kit:ko_recite": {
+   "yo": "kọ",
+   "audio": "audio/6cde57af-e17b-40db-9665-caeafc3391ca.mp3"
+  },
+  "kit:orin_song": {
+   "yo": "orin",
+   "audio": "audio/ec4c3ced-c9d5-4929-8e0e-1f0e200f879f.mp3"
+  },
+  "kit:patewo_clap": {
+   "yo": "pàtẹ́wọ́",
+   "audio": "audio/824538e5-3f82-4aee-abc9-ab20df063b17.mp3"
+  },
+  "kit:owo_hand": {
+   "yo": "ọwọ́",
+   "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
+  },
+  "kit:ile_land": {
+   "yo": "ilẹ̀",
+   "audio": "audio/c1886f86-13c4-47d9-868c-b6d6be0781e7.mp3"
+  },
+  "kit:pa_kill": {
+   "yo": "pa",
+   "audio": "audio/e814849a-4fe3-46e5-973f-f892168a490c.mp3"
+  },
+  "kit:aso_cloth": {
+   "yo": "aṣọ",
+   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
+  },
+  "kit:gba_sweep": {
+   "yo": "gbá",
+   "audio": "audio/7c9ccd04-f79b-4ef6-bd25-f98878bade9c.mp3"
+  },
+  "kit:boolu_ball": {
+   "yo": "bọ́ọ̀lù",
+   "audio": "audio/35c91e22-7974-45fb-a656-aac182d4dbb7.mp3"
+  },
+  "ex:af7b623a": {
+   "yo": "Jọ̀wọ́, pa ìkòkò náà dé.",
+   "en": "Please, cover the pot.",
+   "audio": "audio/ex-af7b623a-9952-4f04-817b-038c24f0101b.mp3",
+   "at": [
+    0.01,
+    0.97,
+    1.71,
+    2.4,
+    2.79
+   ],
+   "end": 3.07
+  },
+  "kit:rin_to_walk": {
+   "yo": "rìn",
+   "audio": "audio/8d12466d-111c-4fed-911b-edabc6b46cd8.mp3"
+  },
+  "kit:fo_jump": {
+   "yo": "fò",
+   "audio": "audio/65d45117-5420-4df8-b821-b142d4500f6a.mp3"
+  },
+  "kit:yara_hurry": {
+   "yo": "yára",
+   "audio": "audio/218739b6-a6fe-4740-b563-3504bf481785.mp3"
+  },
+  "kit:ra_crawl": {
+   "yo": "rá",
+   "audio": "audio/e9d6401b-bfd5-46f1-abb6-64ebbb6d397f.mp3"
+  },
+  "kit:subu_to_fall": {
+   "yo": "ṣubú",
+   "audio": "audio/17a45567-451a-4461-a869-07aa1da5ebd2.mp3"
+  },
+  "kit:jokoo_sit": {
+   "yo": "jókòó",
+   "audio": "audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3"
+  },
+  "kit:dide_stand": {
+   "yo": "dìde",
+   "audio": "audio/959848c7-f114-4fe9-8a83-9baad92ab78d.mp3"
+  },
+  "kit:fa_to_pull": {
+   "yo": "fà",
+   "audio": "audio/32a0575c-fea2-478d-b5fb-fd41f8964ba2.mp3"
+  },
+  "kit:ti_push": {
+   "yo": "tì",
+   "audio": "audio/541040dd-b717-4a25-a11c-d1f0279d72f1.mp3"
+  },
+  "kit:so_throw": {
+   "yo": "sọ",
+   "audio": "audio/0ab4d57f-196d-47e4-8540-f60dbc5bf7ff.mp3"
+  },
+  "kit:ge_cut": {
+   "yo": "gé",
+   "audio": "audio/61e0158c-1502-4fe3-bd72-6561eb019d4c.mp3"
+  },
+  "kit:fo_wash": {
+   "yo": "fọ̀",
+   "audio": "audio/9238a30e-bd66-4edb-af57-792564ac5e39.mp3"
+  },
+  "kit:we_to_bathe": {
+   "yo": "wẹ̀",
+   "audio": "audio/9d42c32a-4434-4458-98bb-897ce79c1cdd.mp3"
+  },
+  "kit:si_open": {
+   "yo": "ṣí",
+   "audio": "audio/6e448bf5-7639-41d2-ac03-bc323086152b.mp3"
+  },
+  "kit:ko_write": {
+   "yo": "kọ",
+   "audio": "audio/e35177e8-ae3a-4df3-ac95-5ec9e837ccdb.mp3"
+  },
+  "kit:jeun_eat": {
+   "yo": "jẹun",
+   "audio": "audio/16c23405-11e0-40fc-b088-360c9575df7f.mp3"
+  },
+  "kit:mu_to_drink": {
+   "yo": "mu",
+   "audio": "audio/77d928ab-f654-40fd-aadc-8ded2c5bb278.mp3"
+  },
+  "kit:so_say": {
+   "yo": "sọ",
+   "audio": "audio/6255d988-e4aa-43ed-93b3-73e37feb805a.mp3"
+  },
+  "kit:ri_see": {
+   "yo": "rí",
+   "audio": "audio/daef2462-ee29-4aa8-bf6e-25ea01137894.mp3"
+  },
+  "kit:wo_to_look": {
+   "yo": "wò",
+   "audio": "audio/2ef217ce-9324-4165-b9c7-536650615199.mp3"
+  },
+  "kit:jo_dance": {
+   "yo": "jó",
+   "audio": "audio/c791fb0a-8ccc-4372-a012-cde2a6921433.mp3"
+  },
+  "kit:ka_read": {
+   "yo": "kà",
+   "audio": "audio/49dd1630-e11f-4609-a592-1f134dc4c4e7.mp3"
+  },
+  "kit:ra_buy": {
+   "yo": "rà",
+   "audio": "audio/78948508-5ae9-4017-84b8-665a0771f374.mp3"
+  },
+  "kit:fun_give": {
+   "yo": "fún",
+   "audio": "audio/9e296bf1-e50c-450e-9f07-3ba19e9fd485.mp3"
+  },
+  "kit:sun_to_sleep": {
+   "yo": "sùn",
+   "audio": "audio/549d88ca-3d3c-4e6f-950b-7812f0476e5e.mp3"
+  },
+  "ex:52170e02": {
+   "yo": "Mú bàtà rẹ wá.",
+   "en": "Bring your shoes",
+   "audio": "audio/ex-52170e02-cc16-49cb-84d4-042bab76b331.mp3",
+   "at": [
+    0.48,
+    0.77,
+    1.19,
+    1.35
+   ],
+   "end": 1.59
+  },
+  "ex:ed5c97b7": {
+   "yo": "Sọ orúkọ rẹ fún mi.",
+   "en": "Tell me your name.",
+   "audio": "audio/ex-ed5c97b7-75c4-4959-af85-fd34e314a722.mp3",
+   "at": [
+    0.01,
+    0.51,
+    1.01,
+    1.17,
+    1.39
+   ],
+   "end": 1.52
+  },
+  "ex:d81ce32f": {
+   "yo": "Ìyá mi ń dáná ìrẹsì fún wa.",
+   "en": "My mother is cooking rice for us.",
+   "audio": "audio/ex-d81ce32f-a1e3-46e4-88d2-bb92a68f1279.mp3",
+   "at": [
+    0.61,
+    0.97,
+    1.17,
+    1.27,
+    1.9,
+    2.59,
+    2.85
+   ],
+   "end": 2.96
+  },
+  "ex:c7257e12": {
+   "yo": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "en": "Please, help me.",
+   "audio": "audio/ex-c7257e12-a95a-4c52-a6fa-3769e68f3022.mp3",
+   "at": [
+    0.01,
+    0.84,
+    1.11,
+    1.31
+   ],
+   "end": 1.79
+  }
+ },
+ "things": {
+  "shoes": {
+   "en": "the shoes",
+   "wa": {
+    "en": "Bring the shoes.",
+    "words": [
+     {
+      "yo": "mú",
+      "en": "take",
+      "say": "kit:mu_take"
+     },
+     {
+      "yo": "bàtà",
+      "en": "shoes",
+      "say": "kit:bata_shoe"
+     },
+     {
+      "yo": "wá",
+      "en": "come",
+      "say": "kit:wa_come"
+     }
+    ]
+   },
+   "lo": {
+    "en": "Take the shoes away.",
+    "words": [
+     {
+      "yo": "mú",
+      "en": "take",
+      "say": "kit:mu_take"
+     },
+     {
+      "yo": "bàtà",
+      "en": "shoes",
+      "say": "kit:bata_shoe"
+     },
+     {
+      "yo": "lọ",
+      "en": "go",
+      "say": "kit:lo_go"
+     }
+    ]
+   }
+  },
+  "chair": {
+   "en": "the chair",
+   "wa": {
+    "en": "Bring the chair.",
+    "words": [
+     {
+      "yo": "gbé",
+      "en": "carry",
+      "say": "kit:gbe_put"
+     },
+     {
+      "yo": "àga",
+      "en": "chair",
+      "say": "kit:aga_chair"
+     },
+     {
+      "yo": "wá",
+      "en": "come",
+      "say": "kit:wa_come"
+     }
+    ]
+   },
+   "lo": {
+    "en": "Take the chair away.",
+    "words": [
+     {
+      "yo": "gbé",
+      "en": "carry",
+      "say": "kit:gbe_put"
+     },
+     {
+      "yo": "àga",
+      "en": "chair",
+      "say": "kit:aga_chair"
+     },
+     {
+      "yo": "lọ",
+      "en": "go",
+      "say": "kit:lo_go"
+     }
+    ]
+   }
+  },
+  "books": {
+   "en": "the books",
+   "wa": {
+    "en": "Bring the books.",
+    "words": [
+     {
+      "yo": "kó",
+      "en": "gather up"
+     },
+     {
+      "yo": "ìwé",
+      "en": "books",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "wá",
+      "en": "come",
+      "say": "kit:wa_come"
+     }
+    ]
+   },
+   "lo": {
+    "en": "Take the books away.",
+    "words": [
+     {
+      "yo": "kó",
+      "en": "gather up"
+     },
+     {
+      "yo": "ìwé",
+      "en": "books",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "lọ",
+      "en": "go",
+      "say": "kit:lo_go"
+     }
+    ]
+   }
+  }
+ },
+ "orders": [
+  [
+   "shoes",
+   "wa"
+  ],
+  [
+   "chair",
+   "lo"
+  ],
+  [
+   "books",
+   "wa"
+  ],
+  [
+   "chair",
+   "wa",
+   1
+  ],
+  [
+   "books",
+   "lo",
+   1
+  ],
+  [
+   "shoes",
+   "lo",
+   1
+  ]
+ ],
+ "drive": {
+  "will": {
+   "en": "The driver will take goods to the market.",
+   "words": [
+    {
+     "yo": "Awakọ̀",
+     "en": "driver"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "máa",
+     "en": "will",
+     "say": "cut:af14b21e:1-1"
+    },
+    {
+     "yo": "kẹ́rù",
+     "en": "pack goods"
+    },
+    {
+     "yo": "lọ",
+     "en": "go",
+     "say": "kit:lo_go"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market",
+     "say": "kit:oja_market"
+    }
+   ]
+  },
+  "now": {
+   "en": "The driver is taking goods to the market.",
+   "words": [
+    {
+     "yo": "Awakọ̀",
+     "en": "driver"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "kẹ́rù",
+     "en": "pack goods"
+    },
+    {
+     "yo": "lọ",
+     "en": "go"
+    },
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market"
+    }
+   ],
+   "say": "ex:87762c96"
+  },
+  "has": {
+   "en": "The driver has taken goods to the market.",
+   "words": [
+    {
+     "yo": "Awakọ̀",
+     "en": "driver"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "ti",
+     "en": "has",
+     "say": "kit:ti_have"
+    },
+    {
+     "yo": "kẹ́rù",
+     "en": "pack goods"
+    },
+    {
+     "yo": "lọ",
+     "en": "go",
+     "say": "kit:lo_go"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market",
+     "say": "kit:oja_market"
+    }
+   ]
+  }
+ },
+ "moments": {
+  "take": [
+   {
+    "t": "The water",
+    "pic": "water",
+    "act": "Bring the water",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Bring me some water.",
+     "words": [
+      {
+       "yo": "Mú",
+       "en": "take"
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
+      },
+      {
+       "yo": "fún",
+       "en": "give"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      }
+     ],
+     "say": "ex:c5bd4df9"
+    }
+   },
+   {
+    "t": "The box",
+    "pic": "box",
+    "act": "Pull the box over",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Please pull it over here.",
+     "words": [
+      {
+       "yo": "Jọ̀wọ́",
+       "en": "please"
+      },
+      {
+       "yo": "fà",
+       "en": "pull"
+      },
+      {
+       "yo": "á",
+       "en": "it"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
+      },
+      {
+       "yo": "síbí",
+       "en": "to here"
+      }
+     ],
+     "say": "ex:b7fcb153"
+    }
+   },
+   {
+    "t": "The bird",
+    "pic": "fly",
+    "act": "Take the bird up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The bird flew to the top of the tree.",
+     "words": [
+      {
+       "yo": "Ẹyẹ",
+       "en": "bird"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "fò",
+       "en": "fly"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "orí",
+       "en": "head"
+      },
+      {
+       "yo": "igi",
+       "en": "tree"
+      }
+     ],
+     "say": "ex:63697bc8"
+    }
+   }
+  ],
+  "give": [
+   {
+    "t": "The money",
+    "pic": "money",
+    "act": "Give her the money",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Father gave me money.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "Father"
+      },
+      {
+       "yo": "fún",
+       "en": "gave"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ní",
+       "en": ""
+      },
+      {
+       "yo": "owó",
+       "en": "money"
+      }
+     ],
+     "say": "ex:dcf046f9"
+    }
+   },
+   {
+    "t": "The cap",
+    "pic": "cap",
+    "act": "Put the cap on his head",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I bought a cap for my father.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "ra",
+       "en": "bought"
+      },
+      {
+       "yo": "fìlà",
+       "en": "cap"
+      },
+      {
+       "yo": "fún",
+       "en": "give"
+      },
+      {
+       "yo": "bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      }
+     ],
+     "say": "ex:69695a0a"
+    }
+   }
+  ],
+  "use": [
+   {
+    "t": "The comb",
+    "pic": "comb",
+    "act": "Comb his hair",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I combed my hair with a comb.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "fi",
+       "en": "used"
+      },
+      {
+       "yo": "òòyà",
+       "en": "comb"
+      },
+      {
+       "yo": "ya",
+       "en": "comb"
+      },
+      {
+       "yo": "irun",
+       "en": "hair"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      }
+     ],
+     "say": "ex:9e5a34da"
+    }
+   },
+   {
+    "t": "The bird",
+    "pic": "touch",
+    "act": "Touch it, but gently",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "He touched it lightly.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "he"
+      },
+      {
+       "yo": "fi",
+       "en": "used"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand"
+      },
+      {
+       "yo": "kàn",
+       "en": "touch"
+      },
+      {
+       "yo": "án",
+       "en": "it"
+      },
+      {
+       "yo": "fẹ́ẹ́rẹ́fẹ́",
+       "en": "lightly"
+      }
+     ],
+     "say": "ex:8f6268a1"
+    }
+   },
+   {
+    "t": "The picture",
+    "pic": "show",
+    "act": "Turn the picture round",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The teacher showed the students a picture.",
+     "words": [
+      {
+       "yo": "Olùkọ́",
+       "en": "teacher"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "fi",
+       "en": "used"
+      },
+      {
+       "yo": "àwòrán",
+       "en": "picture"
+      },
+      {
+       "yo": "hàn",
+       "en": "appear"
+      },
+      {
+       "yo": "àwọn",
+       "en": "the"
+      },
+      {
+       "yo": "akẹ́kọ̀ọ́",
+       "en": "students"
+      }
+     ],
+     "say": "ex:50374b2f"
+    }
+   }
+  ],
+  "away": [
+   {
+    "t": "Throw it away",
+    "pic": "throw",
+    "act": "Throw it in the basket",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Throw it away.",
+     "words": [
+      {
+       "yo": "sọ",
+       "en": "throw"
+      },
+      {
+       "yo": "ọ́",
+       "en": "it"
+      },
+      {
+       "yo": "nù",
+       "en": "away"
+      }
+     ],
+     "say": "ex:db3ef95e"
+    }
+   },
+   {
+    "t": "Hold on to it",
+    "pic": "grip",
+    "act": "Catch the balloon",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I held on to it.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "dì",
+       "en": "grip"
+      },
+      {
+       "yo": "í",
+       "en": "it"
+      },
+      {
+       "yo": "mú",
+       "en": "hold"
+      }
+     ],
+     "say": "ex:b9f0c62e"
+    }
+   }
+  ],
+  "who": [
+   {
+    "t": "The door",
+    "pic": "shutter",
+    "act": "Pull him into the picture",
+    "undo": "Touch him to do it again",
+    "a": {
+     "en": "The door is shut.",
+     "words": [
+      {
+       "yo": "ilẹ̀kùn",
+       "en": "door"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "padé",
+       "en": "shut"
+      }
+     ]
+    },
+    "bits": [
+     [
+      "ilẹ̀kùn",
+      0,
+      2,
+      "door"
+     ],
+     [
+      "náà",
+      1,
+      3,
+      "the"
+     ],
+     [
+      "pa",
+      2,
+      1,
+      ""
+     ],
+     [
+      "dé",
+      3,
+      4,
+      ""
+     ],
+     [
+      "Adé",
+      null,
+      0,
+      "Ade"
+     ]
+    ],
+    "say": "kit:pade_shut",
+    "row": {
+     "en": "Ade shut the door.",
+     "words": [
+      {
+       "yo": "Adé",
+       "en": "Ade"
+      },
+      {
+       "yo": "pa",
+       "en": "shut"
+      },
+      {
+       "yo": "ilẹ̀kùn",
+       "en": "door"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "dé",
+       "en": ""
+      }
+     ]
+    }
+   },
+   {
+    "t": "The yam",
+    "pic": "spoilt",
+    "act": "Pull him into the picture",
+    "undo": "Touch him to do it again",
+    "a": {
+     "en": "It is spoilt.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "bà",
+       "en": "spoil"
+      },
+      {
+       "yo": "jẹ́",
+       "en": ""
+      }
+     ]
+    },
+    "bits": [
+     [
+      "Ó",
+      0,
+      null,
+      "it"
+     ],
+     [
+      "ti",
+      1,
+      null,
+      "has"
+     ],
+     [
+      "bà",
+      2,
+      1,
+      "",
+      "ba"
+     ],
+     [
+      "jẹ́",
+      3,
+      3,
+      ""
+     ],
+     [
+      "Olú",
+      null,
+      0,
+      "Olu"
+     ],
+     [
+      "iṣu",
+      null,
+      2,
+      "yam"
+     ]
+    ],
+    "row": {
+     "en": "Olu spoilt the yam.",
+     "words": [
+      {
+       "yo": "Olú",
+       "en": "Olu"
+      },
+      {
+       "yo": "ba",
+       "en": "spoilt"
+      },
+      {
+       "yo": "iṣu",
+       "en": "yam"
+      },
+      {
+       "yo": "jẹ́",
+       "en": ""
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

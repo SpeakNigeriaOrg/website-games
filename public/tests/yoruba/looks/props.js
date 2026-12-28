@@ -1,7 +1,7 @@
 // Things that more than one explained page has in its pictures: plates and food, pots, jugs, the street and the yard. They are painted with the brush of ../thank-you/ and the
 // helpers of ./acts.js. x, y is the middle of the bottom, s the size.
 import { TAU, ground, hill, turned } from './acts.js';
-const RICE = '#cf6a35', BEAN = '#8c4a30', DOUGH = '#f5eed8', BROWN = '#5b3b2a';
+const RICE = '#cf6a35', BEAN = '#8c4a30', DOUGH = '#f5eed8', BROWN = '#5b3b2a', WOODY = '#a7603f', DARK = '#7a3f22';
 const oval = (x, y, a, b) => Array.from({ length: 24 }, (_, i) => [x + Math.cos(i / 24 * TAU) * a, y + Math.sin(i / 24 * TAU) * b]);
 const shape = (P, c, w = 2.2, o = {}) => { paint(P, c, { bw: 6, ...o }); line(P, T.black, w, { closed: 1 }); };
 const plate = (x, y, s, rim = T.blue) => { shape(oval(x, y, 34 * s, 11 * s), rim, 2.2, { dir: 2 }); paint(oval(x, y - 1 * s, 28 * s, 8 * s), T.white, { dir: 3, bw: 5 }); };
@@ -23,4 +23,10 @@ const knife = (x, y, a = 0) => turned(x, y, a, () => { shape([[-4, -30, 1], [5, 
 const meat = (x, y, w) => { shape([[x - w, y - 4], [x - w * .8, y - 16], [x, y - 20], [x + w * .8, y - 16], [x + w, y - 4], [x + w * .7, y + 2], [x - w * .7, y + 2]], '#8c4128', 2.2, { dir: 10 }); line([[x - w * .5, y - 11], [x, y - 13], [x + w * .5, y - 10]], '#c98563', 3); };
 const note = (x, y, s = 1) => { dab(x, y, 6 * s, 4.6 * s, T.black); line([[x + 5 * s, y], [x + 5 * s, y - 24 * s], [x + 15 * s, y - 18 * s]], T.black, 3 * s, { even: 1 }); };
 const hand = (x, y, z, nx, ny) => [x + nx * z, y - (334 - ny) * z];
-export { oval, shape, plate, soup, mound, heap, slice, glass, street, yard, pot, lid, log, steam, stones, pepper, jug, knife, meat, note, hand, RICE, BEAN, DOUGH, BROWN };
+const bookAt = (x, y, s = 1, a = 0) => turned(x, y, a, () => { shape(rect(-20 * s, -12 * s, 40 * s, 12 * s, .4), T.white, 2, { coat: 0 }); line([[-17 * s, -6 * s], [18 * s, -6 * s]], '#b9b09a', 1.6, { even: 1 }); for (const b of [-13, -1]) shape(rect(-22 * s, b * s, 43 * s, 3.6 * s, .3), T.red, 1.6, { coat: 0 }); shape(rect(-23 * s, -13 * s, 5 * s, 15.6 * s, .3), dk(T.red, .15), 1.6, { coat: 0 }); });
+const chairAt = (x, y, s = 1) => { for (const k of [-1, 1]) shape(rect(x + k * 18 * s - 3 * s, y - 84 * s, 6 * s, 84 * s, .3), DARK, 1.8, { dir: 88 }); for (const h of [80, 64]) shape(rect(x - 20 * s, y - h * s, 40 * s, 8 * s, .3), WOODY, 1.8, { dir: 1 }); shape(rect(x - 25 * s, y - 42 * s, 50 * s, 9 * s, .3), WOODY, 2, { dir: 1 }); };
+const shoes = (x, y, s = 1) => { for (const k of [-1, 1]) { shape([[x + k * 15 * s - 11 * s, y, 1], [x + k * 15 * s - 12 * s, y - 13 * s], [x + k * 15 * s - 3 * s, y - 13 * s], [x + k * 15 * s + 3 * s, y - 7 * s], [x + k * 15 * s + 13 * s, y - 4 * s], [x + k * 15 * s + 13 * s, y, 1]], T.red, 2); line([[x + k * 15 * s - 11 * s, y], [x + k * 15 * s + 13 * s, y]], T.white, 3 * s, { even: 1 }); } };
+const doorway = (x, y, w, h, c = '#4b2f22') => { shape(rect(x - w / 2 - 6, y - h - 6, w + 12, h + 6, .3), DARK, 2.2, { dir: 88 }); paint(rect(x - w / 2, y - h, w, h, 0), c, { dir: 88, coat: 0 }); };
+/** a door on its hinge. v: 0 shut, 1 open */
+const leaf = (x, y, w, h, v, c = T.green) => { const q = Math.max(.16, 1 - v * .84), W = w * q, sk = 12 * v, P = [[x, y - h, 1], [x + W, y - h - sk, 1], [x + W, y + sk, 1], [x, y, 1]]; shape(P, c, 2.4, { dir: 88 }); if (q > .4) for (const [a, b] of [[.56, .9], [.1, .46]]) line([[x + W * .16, y - h * b], [x + W * .84, y - h * b], [x + W * .84, y - h * a], [x + W * .16, y - h * a]], dk(c, .35), 2, { closed: 1, even: 1 }); dab(x + W * .86, y - h * .5, 3.4, 3.4, T.yellow); };
+export { bookAt, chairAt, shoes, doorway, leaf, WOODY, DARK, oval, shape, plate, soup, mound, heap, slice, glass, street, yard, pot, lid, log, steam, stones, pepper, jug, knife, meat, note, hand, RICE, BEAN, DOUGH, BROWN };
