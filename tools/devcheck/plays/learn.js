@@ -6,7 +6,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms)), $ = (s, r = document
 const until = async (f, ms = 15000, what = '') => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout ' + what + ' ' + JSON.stringify(window.__game || {})); await wait(25); } };
 const shot = async (n) => { window.__shot(n); await wait(450); }; // the harness takes the picture a moment later: hold still
 const down = (n) => n.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 1 })), out = [];
-const wide = document.documentElement.scrollWidth - innerWidth; if (wide > 1) throw new Error('page scrolls sideways by ' + wide + ' px');
+const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth; if (wide > 1) throw new Error('page scrolls sideways by ' + wide + ' px');
 if (!window.__page) throw new Error('_page.js did not run');
 // what the first view transferred, before anything is touched
 const res = () => performance.getEntriesByType('resource'), kb = (l) => (l.reduce((n, r) => n + (r.transferSize || r.encodedBodySize || 0), 0) / 1024).toFixed(0);

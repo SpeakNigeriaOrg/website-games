@@ -1246,6 +1246,160 @@
     }
    }
   ],
+  "heap": [
+   {
+    "pic": "heap",
+    "act": "Sweep the second heap over",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "two hundred",
+     "words": [
+      {
+       "yo": "igba",
+       "en": "two hundred"
+      }
+     ]
+    }
+   }
+  ],
+  "monkey": [
+   {
+    "pic": "monkey",
+    "act": "Pull the branch down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "If one monkey sees you, two hundred have seen you.",
+     "words": [
+      {
+       "yo": "Àáyá",
+       "en": "monkey"
+      },
+      {
+       "yo": "kan-án",
+       "en": "one"
+      },
+      {
+       "yo": "bẹ̀",
+       "en": "looks at"
+      },
+      {
+       "yo": "ọ́",
+       "en": "you"
+      },
+      {
+       "yo": "wò",
+       "en": ""
+      },
+      {
+       "yo": "igba",
+       "en": "two hundred"
+      },
+      {
+       "yo": "wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "ti",
+       "en": "have"
+      },
+      {
+       "yo": "rí",
+       "en": "seen"
+      },
+      {
+       "yo": "ọ",
+       "en": "you"
+      }
+     ]
+    }
+   }
+  ],
+  "books": [
+   {
+    "t": "Twenty books",
+    "pic": "books",
+    "act": "Take them all down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "twenty books",
+     "words": [
+      {
+       "yo": "ogún",
+       "en": "twenty",
+       "say": "kit:ogun_twenty"
+      },
+      {
+       "yo": "ìwé",
+       "en": "book"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The twentieth book",
+    "pic": "book20",
+    "act": "Take the last one down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "the twentieth book",
+     "words": [
+      {
+       "yo": "ìwé",
+       "en": "book"
+      },
+      {
+       "yo": "ogún",
+       "en": "twenty",
+       "say": "kit:ogun_twenty"
+      }
+     ]
+    }
+   }
+  ],
+  "rhyme": [
+   {
+    "pic": "laugh",
+    "act": "Bring her over to him",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "Four by four, you laugh at me and I laugh at you.",
+     "words": [
+      {
+       "yo": "Ẹ̀rin",
+       "en": "four"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "ẹ̀rin",
+       "en": "four"
+      },
+      {
+       "yo": "ẹni",
+       "en": "whoever"
+      },
+      {
+       "yo": "rín",
+       "en": "laughs"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      },
+      {
+       "yo": "làá",
+       "en": "one"
+      },
+      {
+       "yo": "rín",
+       "en": "laughs"
+      }
+     ]
+    }
+   }
+  ],
   "fork": [
    {
     "pic": "fork",

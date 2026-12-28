@@ -8,7 +8,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) =>
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.WALLS?.painted && window.__film, 'painted');
 const D = await (await fetch('words.json')).json(), P = WALLS.plates, { parse } = await import(new URL('../thank-you-2/tune.js', location.href).href), accents = (t) => (t.normalize('NFD').match(/[\u0300\u0301]/g) ?? []).length;
-const slim = () => must(document.documentElement.scrollWidth <= innerWidth, 'the page scrolls sideways'); slim(); await shot('top');
+const slim = () => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'the page scrolls sideways'); slim(); await shot('top');
 // ---- only recordings that may be played, never a joined stand-in
 const kit = (await (await fetch('../../content/content.json')).json()).words, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop());
 for (const [k, s] of Object.entries(D.say)) { const w = kit.find((x) => 'kit:' + x.id === k); must(w && w.audio === s.audio && w.inclusion.path !== 'excluded', k + ' is not a recording that may be played'); must(w.display.normalize('NFC') === s.yo, k + ' says ' + w.display); must(!stand.includes(s.audio.split('/').pop()), k + ' is a joined stand-in'); }

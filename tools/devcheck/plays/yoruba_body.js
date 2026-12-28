@@ -20,7 +20,7 @@
 const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { day: 'do1', help: 'do1', there: 'do1', feel: 'do3', meet: 'do3' }; // five parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
-await until(() => window.BODY?.ready, 'painted'); const { DATA: D, scenes } = BODY, slim = (w) => must(document.documentElement.scrollWidth <= innerWidth, `the page scrolls sideways (${w})`); slim('start');
+await until(() => window.BODY?.ready, 'painted'); const { DATA: D, scenes } = BODY, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
 const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop()), name = (s) => s.split('/').pop();
 // ---- every sound is a released recording and not a joined one
 const real = new Set();

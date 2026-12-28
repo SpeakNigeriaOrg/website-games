@@ -15,5 +15,5 @@ while (!F.done && performance.now() - t0 < (F.duration + 20) * 1000) {
 }
 AudioBufferSourceNode.prototype.start = start; await wait(600);
 if (!F.done) bad.push('the film did not end'); if (said.length !== planned) bad.push(`${said.length} words heard of ${planned}`); if (Math.abs((performance.now() - t0) / 1000 - F.duration) > 3) bad.push(`took ${((performance.now() - t0) / 1000).toFixed(1)} s, not ${F.duration.toFixed(1)}`);
-if (document.documentElement.scrollWidth > innerWidth) bad.push('the page is wider than the screen'); if (bad.length) throw new Error(bad.join('; '));
+if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('the page is wider than the screen'); if (bad.length) throw new Error(bad.join('; '));
 return `${document.title}: ${F.duration.toFixed(1)} s, ${said.length} words heard and read alike: ${said.join(' ')}`;

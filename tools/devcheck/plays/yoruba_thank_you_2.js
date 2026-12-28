@@ -9,7 +9,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) =>
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); }, out = [];
 await until(() => window.YARD && window.__film, 'painted'); const D = await (await fetch('words.json')).json(), { parse } = await import(location.pathname + 'tune.js');
 const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop());
-const slim = () => must(document.documentElement.scrollWidth <= innerWidth, 'the page scrolls sideways'); slim();
+const slim = () => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'the page scrolls sideways'); slim();
 // ---- every sound in the page's list is a released recording, and says what the page says it says
 const real = new Set(); for (const w of kit) if (w.audio && w.inclusion.path !== 'excluded') for (const a of [w.audio, ...w.syllables.map((s) => s.audio)]) if (a) real.add(a);
 for (const e of ex) if (e.releaseOk && !e.captureFault && !e.checks.length) real.add(e.audio);

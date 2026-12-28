@@ -5,7 +5,7 @@ const must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f
 await until(() => P.painted, 'painted'); await wait(300);
 const kit = (await (await fetch('../../../content/content.json')).json()).words, W = await (await fetch('words.json')).json();
 for (const [k, w] of Object.entries(W)) { const q = kit.find((x) => x.id === w.id); must(q.display === w.display && q.audio === w.audio && document.querySelector(`.answer [data-k=${k}]`).textContent === q.display, 'not the kit: ' + k); }
-must(document.documentElement.scrollWidth <= innerWidth, 'too wide'); for (const n of [...order, 'go']) { const r = b(n).getBoundingClientRect(); must(r.width >= 72 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1, n + ' does not fit'); }
+must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'too wide'); for (const n of [...order, 'go']) { const r = b(n).getBoundingClientRect(); must(r.width >= 72 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1, n + ' does not fit'); }
 const { PACKS } = await import('../../../curriculum/packs.js'), href = document.querySelector('footer a').href; must(PACKS.some((p) => p.id === new URL(href).searchParams.get('pack') && p.state === 'ready') && (await fetch(href)).ok, 'the way on');
 __shot('1-start'); await wait(900); const t0 = performance.now(); b('go').click(); must(P.said.length === 1, 'silent first touch');
 const seen = [];

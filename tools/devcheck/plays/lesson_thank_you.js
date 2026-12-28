@@ -33,7 +33,7 @@ const touchAll = async (k) => { // every word of every sentence and phrase answe
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
 };
 const tidy = (k) => { taught(k);
-  need(document.documentElement.scrollWidth <= innerWidth, `${k}: the page scrolls sideways (${document.documentElement.scrollWidth})`); const box = $(`#${k}`);
+  need(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `${k}: the page scrolls sideways (${document.documentElement.scrollWidth})`); const box = $(`#${k}`);
   for (const b of $$('button, summary, .next a, input', box)) { const r = b.getBoundingClientRect(); if (!r.width || getComputedStyle(b).visibility === 'hidden') continue; const rolls = b.closest('.pr-train'); /* a long train runs on past the edge of its picture */ need(r.width >= 44 && r.height >= 44, `${k}: too small to touch: ${b.textContent || b.ariaLabel} ${Math.round(r.width)}x${Math.round(r.height)}`); need(rolls || r.left >= -1 && r.right <= innerWidth + 1, `${k}: off the side: ${b.textContent}`); }
   for (const e of $$('[lang=yo], p', box)) if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).display !== 'inline' && !e.closest('.pg-gate, .ps-note, .pr-train')) need(false, `${k}: cut off: ${e.textContent} ${e.scrollWidth}>${e.clientWidth}`);
 };

@@ -19,7 +19,7 @@ const heard = async (act, want, what) => {
 await until(() => $$('[data-c]').every((b) => b.dataset.from), 6000, 'the cut recordings were not fetched'); must($('.answer .play'), 'no Hear it'); must($('.answer .play').getBoundingClientRect().bottom < innerHeight, 'Hear it is not on the first screen');
 const screens = document.documentElement.scrollHeight / innerHeight; out.push(`${screens.toFixed(2)} screens at ${innerWidth}x${innerHeight}`);
 const LONGEST = 12; if (innerWidth === 430) must(screens <= LONGEST, `the page is ${screens.toFixed(2)} screens long`);
-const slim = () => must(document.documentElement.scrollWidth - innerWidth <= 1, 'the page scrolls sideways'); slim();
+const slim = () => must(document.documentElement.scrollWidth - document.documentElement.clientWidth <= 1, 'the page scrolls sideways'); slim();
 const times = [await heard(() => $('.answer .play').click(), 'o_se_thank_you', 'Hear it')]; await wait(900);
 // who: everybody
 for (const f of $$('.fig-who .face')) {

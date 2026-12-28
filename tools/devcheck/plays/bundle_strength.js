@@ -11,7 +11,7 @@ const json = async (f) => (await fetch('../' + f)).json(), kit = Object.fromEntr
 // ---- the page
 need(all('.card').length === B.words.length, `${all('.card').length} words shown of ${B.words.length}`); for (const c of all('.card')) { need(c.querySelector('b').textContent === kit[c.dataset.id].display && usable(kit[c.dataset.id]), 'a word that may not be played, or its spelling: ' + c.dataset.id); need(c.querySelector('img').getAttribute('src'), 'no picture for ' + c.dataset.id); }
 for (const c of all('.chip')) { const v = B.vocab[c.dataset.key]; if (v?.web) need(c.querySelector('b').textContent.normalize('NFC') === web[v.web].text, 'spelling of ' + c.dataset.key); if (v?.web && !usable(kit[web[v.web].kit ?? web[v.web].will])) need(/🔇/.test(c.textContent) && c.tagName === 'DIV', 'not marked as waiting: ' + c.textContent); }
-need(all('.step').length === B.steps.length && $('.step.next a').dataset.step === B.steps[0].id, 'steps'); need(!/\bages?\b|years? old/i.test(document.body.textContent), 'an age on the page'); need(document.documentElement.scrollWidth <= innerWidth, 'wider than the screen'); need(!/girl and Father/.test($('#h-end').textContent), 'the other trail’s heading');
+need(all('.step').length === B.steps.length && $('.step.next a').dataset.step === B.steps[0].id, 'steps'); need(!/\bages?\b|years? old/i.test(document.body.textContent), 'an age on the page'); need(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'wider than the screen'); need(!/girl and Father/.test($('#h-end').textContent), 'the other trail’s heading');
 for (const i of all('img')) if (i.getAttribute('src')) need((await fetch(i.src)).ok, 'no picture at ' + i.src); window.__shot('page');
 
 // ---- the steps

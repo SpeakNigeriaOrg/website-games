@@ -6,7 +6,7 @@
 // @run yoruba/joins-lab SIZE=1280x760
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 9000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); }, out = [];
-await until(() => window.LAB?.ready, 'painted'); const { D, scenes } = LAB, slim = () => must(document.documentElement.scrollWidth <= innerWidth, 'the page scrolls sideways'); slim();
+await until(() => window.LAB?.ready, 'painted'); const { D, scenes } = LAB, slim = () => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'the page scrolls sideways'); slim();
 const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop()), real = new Set();
 for (const w of kit) if (w.audio && w.inclusion.path !== 'excluded') for (const a of [w.audio, ...w.syllables.map((s) => s.audio)]) if (a) real.add(a); for (const e of ex) if (e.releaseOk && !e.captureFault && !e.checks.length) real.add(e.audio);
 for (const [k, s] of Object.entries(D.say)) must(real.has(s.audio) && !stand.includes(s.audio.split('/').pop()), k + ' is not a recording that may be played');

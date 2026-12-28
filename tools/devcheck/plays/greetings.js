@@ -18,7 +18,7 @@ const out = [], t00 = performance.now(), fake = g.clips.fake, big = (n) => { con
 const mode = (id) => g.said.filter((s) => s.id === id).at(-1)?.mode;
 const wants = (id) => (fake.includes(id) || ['blk-e', 'blk-o', 'blk-ile', 'blk-odun', 're-omo-mi', 're-o-se'].includes(id) ? 'recording' : 'tune');
 const checkSaid = () => { for (const s of g.said) if (s.mode !== wants(s.id)) throw new Error(`${s.id} was played as a ${s.mode}, expected a ${wants(s.id)}`); };
-const noSideScroll = (where) => { if (document.documentElement.scrollWidth > innerWidth + 1) throw new Error(where + ' scrolls sideways'); };
+const noSideScroll = (where) => { if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error(where + ' scrolls sideways'); };
 
 // ---------------------------------------------------------------- 1. the day
 await until(() => g.chapter === 'day', 8000, 'the day');

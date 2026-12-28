@@ -11,7 +11,7 @@ const inside = (n, what) => { const r = n.getBoundingClientRect(); if (r.width <
 const apartFrom = (a, b, what) => { const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(); if (!(p.right <= q.left + 2 || q.right <= p.left + 2 || p.bottom <= q.top + 2 || q.bottom <= p.top + 2)) throw new Error(what + ' overlap'); };
 const test = new URLSearchParams(location.search).get('clips') === 'test', out = [], t0 = performance.now();
 const flags = () => $$('.garland i.on').length;
-if (document.documentElement.scrollWidth > innerWidth + 1) throw new Error('the page scrolls sideways');
+if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error('the page scrolls sideways');
 
 // ---- act 1
 await until(() => g.phase === 'sort' && g.item, 8000, 'the first thing');

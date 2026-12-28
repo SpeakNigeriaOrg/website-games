@@ -15,7 +15,7 @@ for (const c of all('.card')) { need(c.querySelector('b').textContent === kit[c.
 need(all('#sentences button').length === B.sentences.length, 'a sentence is missing'); for (const b of all('#sentences button')) need(b.querySelector('b').textContent === ex[b.dataset.ex].display, 'spelling of ' + b.dataset.ex);
 need(all('.step').length === B.steps.length, 'steps'); need($('.step.next a').dataset.step === B.steps[0].id, 'the first step is not the one recommended'); need(!/\bages?\b|years? old/i.test(document.body.textContent), 'an age on the page');
 for (const e of all('.step a, .card, #sentences button, button.chip, #go, #home, #forget')) { const r = e.getBoundingClientRect(); if (r.width) need(r.width >= 56 && r.height >= 56, `too small to touch: ${e.className || e.id} ${r.width | 0}x${r.height | 0}`); }
-need(document.documentElement.scrollWidth <= innerWidth, 'the page is wider than the screen'); need(B.steps.every((s) => kit && s.focus.every((id) => kit[id])), 'a step names a word the kit does not have');
+need(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'the page is wider than the screen'); need(B.steps.every((s) => kit && s.focus.every((id) => kit[id])), 'a step names a word the kit does not have');
 for (const c of all('.chip')) need(c.querySelector('b').textContent === __bundle.K.word(c.dataset.key).text, 'spelling of ' + c.dataset.key); // what is taught before it is used: tools/curriculum/bundle_check.mjs
 
 // ---- the steps

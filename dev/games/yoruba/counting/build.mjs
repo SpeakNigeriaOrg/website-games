@@ -28,6 +28,13 @@ const M = {
     { t: 'More', pic: 'more', act: 'Lift one more up', undo: 'Touch it to do it again', row: COUNT[10].row, p: ['Ten are on the string, and here comes one more. That is what the word says: one, more than ten.'] },
     { t: 'Less', pic: 'less', act: 'Pull off the last four', undo: 'Touch it to do it again', row: COUNT[15].row, p: ['Here you begin with twenty and take four off. {dín} means “to become less”. So sixteen is a number that you get to from above.'] }
   ],
+  heap: [{ pic: 'heap', act: 'Sweep the second heap over', undo: 'Touch it to do it again', row: row('two hundred', s('igba', 'two hundred')), p: ['Two heaps of a hundred cowries become one heap, and that is {igba}, two hundred. This is how traders counted their money: five and five up to a hundred, then two hundreds swept together, and then the next two hundred.'] }],
+  monkey: [{ pic: 'monkey', act: 'Pull the branch down', undo: 'Touch it to do it again', row: line('Àáyá kan-án bẹ̀ ọ́ wò igba wọ́n ti rí ọ', 'If one monkey sees you, two hundred have seen you.', 'monkey', 'one', 'looks at', 'you', '', 'two hundred', 'they', 'have', 'seen', 'you'), p: ['You saw one monkey and thought that nobody else was there. The monkey in the proverb is {àáyá}, the black and white colobus, and it does not live alone.'] }],
+  books: [
+    { t: 'Twenty books', pic: 'books', act: 'Take them all down', undo: 'Touch it to do it again', row: row('twenty books', num(20), s('ìwé', 'book')), p: ['The number stands first, and you have your arms full: {ogún ìwé}.'] },
+    { t: 'The twentieth book', pic: 'book20', act: 'Take the last one down', undo: 'Touch it to do it again', row: row('the twentieth book', s('ìwé', 'book'), num(20)), p: ['Now the number stands behind, and it is only one book, number twenty in the row: {ìwé ogún}.'] }
+  ],
+  rhyme: [{ pic: 'laugh', act: 'Bring her over to him', undo: 'Touch her to do it again', row: line('Ẹ̀rin bí ẹ̀rin ẹni rín ni làá rín', 'Four by four, you laugh at me and I laugh at you.', 'four', 'like', 'four', 'whoever', 'laughs', 'it is', 'one', 'laughs'), p: ['Say {ẹ̀rin}, four, and then {rín}, to laugh. Nobody is saying that the two words are related. They sound alike, and that is how you remember which line comes next.'] }],
   fork: [{ pic: 'fork', act: 'Walk up the road', undo: 'Touch her to do it again', row: sent('a1a3a9bf', 'The road divides into two.', ['road', 'the', 'splits', 'into', 'two']), p: ['Here {méjì} stands alone, because there is no need to say two of what.'] }],
   half: [{ pic: 'half', act: 'Cut the yam', undo: 'Touch it to do it again', row: made(row('a share of two', s('ìdá', 'share'), s('èjì', 'two')), 'ìdajì', 'half'), p: ['One yam and two shares, and so each share is a half.'] }],
   price: [
@@ -55,6 +62,9 @@ const TELL = {
 const FIND = [{ n: 4, of: [4, 14, 16] }, { n: 13, of: [17, 3, 13] }, { n: 17, of: [13, 17, 7] }, { n: 11, of: [19, 11, 1] }, { n: 19, of: [11, 9, 19] }, { n: 18, of: [18, 12, 8] }, { n: 14, of: [16, 14, 4] }, { n: 16, of: [6, 14, 16] }];
 for (const f of FIND) if (!f.of.includes(f.n)) throw new Error('find ' + f.n);
 
+const VERSE = [['Ení bí ení lọmọdé ń kawó', 'One by one, children count money.'], ['Èjì bí èjì làgbà ń tayò', 'Two by two, grown-ups play ayò.'], ['Ẹ̀ta bí ẹ̀ta ẹ jẹ́ kí a tara wa lọ́rẹ', 'Three by three, let us give each other presents.'], ['Ẹ̀rin bí ẹ̀rin, ẹni rín ni làá rín', 'Four by four, you laugh at me and I laugh at you.'], ["Àrún bí àrún, baba má ṣe wá l'árungún", 'Five by five, father, do not make idlers of us.'], ['Ẹ̀fà bí ẹ̀fà, ẹ jẹ́ ká fara wa mọ́ra', 'Six by six, let us be good to one another.'], ['Èje bí èje, olúgbọ́n ṣorò ó kìje', 'Seven by seven, the Olúgbọ́n’s festival lasts seven days.'], ['Ẹ̀jọ bí ẹ̀jọ, ẹni bíni làá jọ', 'Eight by eight, we look like the people who gave birth to us.'], ['Ẹ̀sán bí ẹ̀sán, ilé mi á san ọ̀nà mi á san', 'Nine by nine, my home will be well and my road will be well.'], ['Ẹ̀wá bí ẹ̀wá, wíwá ni a ń wá mọ́ tọwọ́ ẹni', 'Ten by ten, we look for more to add to what we have.']];
+const RHYME = `<div class="answer"><ol class="rhyme">${VERSE.map(([y, e]) => `<li>${prose(`{${y}}`)}<br>${e}</li>`).join('')}</ol></div>`;
+
 const PAGE = [
   { part: 1, h: 'How many are there?', p: ['The numbers in the ring are for counting. When you say how many of something there are, the number changes a little and goes after the thing.'] },
   { id: 'many', at: [moments('many', M.many)] },
@@ -66,19 +76,26 @@ const PAGE = [
   { part: 3, h: 'How many twenties?', p: ['In English you count in tens. Yorùbá has rings of twenty.'] },
   { id: 'tens', how: null, at: [look('tens', 'role="group" aria-label="Five rings of twenty cowries"'), tell('tens-tells', TELL.tens)], after: ['After a hundred you go on in the same way: {ọgọ́fà}, 120, is six twenties, and {àádọ́fà}, 110, is ten less. Ten twenties are two hundred, and that is a new word, {igba}.', 'Then the two hundreds are counted. {ẹgbẹ̀ta} is three of them, 600, and {ẹ̀ẹ́dẹ́gbẹ̀ta} is a hundred less, 500.'], q: 'Not everybody counts like this all day. E. C. Rowlands wrote in 1969 that many Yorùbá people used English for the bigger numbers.' },
 
+  { id: 'heap', h: 'Sweep up two hundred', at: [moments('heap', M.heap)], q: 'Adolphus Mann described the counting in 1887. He thought that the word {igba} came from the sweeping as well, but nobody has shown that it does.' },
+
   { id: 'gamble', h: 'Turn twenty into forty', at: [moments('gamble', M.gamble)] },
 
-  { part: 4, h: 'Two and one in other words' },
+  { part: 4, h: 'Numbers in other words' },
   { id: 'fork', at: [moments('fork', M.fork)], verse: ['Ọ̀nà kan ò wọjà', 'There is not only one road that goes to the market.'], after: ['Here is {kan} again. If this way does not work, there is another one.'] },
   { id: 'dog', at: [moments('dog', M.dog)] },
+  { id: 'monkey', at: [moments('monkey', M.monkey)], q: 'The proverb is from the collection of Oyekan Owomoyela.' },
   { id: 'half', at: [moments('half', M.half)] },
   { id: 'inside', how: 'Lift a cloth, then touch an old word.', at: [cloths('ibeji', 'iyemeji', 'enikan')], after: ['Somebody who doubts has two minds about it. “Doubt” in English has a two in it as well: it goes back to the Latin word for two.', '<a href="../family-words/#part-5">You can meet the twins on the family page.</a>'] },
+
+  { id: 'rhyme', h: 'A rhyme to count with', p: ['Children count with this one. In every line there is a word that sounds like the number.'], at: [moments('rhyme', M.rhyme), RHYME], q: 'The rhyme and its translation are from Àránsí Ayọ̀ọlá Ọládùnńkẹ́, 2021. Other people know other lines.' },
 
   { part: 5, h: 'Today is number one', p: ['Touch the days and watch the numbers above her.'] },
   { id: 'days', at: [look('days', 'role="group" aria-label="Five days, from yesterday on"'), tell('day-tells', TELL.day), cloths('ijeta')], after: ['So if somebody promises you something for {ọjọ́ mẹ́rin òní}, do not wait until Friday!', 'And if you have not seen a friend for a long time, you greet the three days: {Ẹ kú ọjọ́ mẹ́ta}. It may have been three years. The answer is {ọjọ́ kan pẹ̀lú}, one day more.', '<a href="../greetings/">More things to greet people for are on the greetings page.</a>'], q: 'The warning is from E. C. Rowlands, the greeting from Wiktionary.' },
 
   { part: 6, h: 'How much, and how old?' },
   { id: 'price', at: [moments('price', M.price)], after: ['Twenty, thirty and the other round numbers stand before the thing: {ogún ìyàwó} is twenty wives and {ọgọ́rùn-ún ọdún} is a hundred years. All the others come after it, as in {ọmọ mẹ́tàdínlógún}, seventeen children.'], q: 'The questions and the examples are from the textbook Yorùbá Yé Mi.' },
+
+  { id: 'books', h: 'Twenty books, or the twentieth book?', at: [moments('books', M.books)], q: 'This pair is from an article by Ọládiípọ̀ Ajíbóyè, 2010.' },
 
   { part: 7, h: 'Which number is it?', p: ['Look for {lé} or {dín} first. Then you know which way to go.'] },
   { id: 'find', at: [look('ring', 'data-mode="find" role="group" aria-label="Cowries on a ring"'), '<div class="answer"><div class="tabs picks" id="find-pick" role="group" aria-label="Three numbers"></div><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Another one</button></div>'], after: ['[[Ọmọ náà mọ bí a ṣe ń kà ní èdè Yorùbá.|ex:cd450920]] “The child knows how to count in Yorùbá.” And {kà} is also the word for reading. <a href="../to-read/">There is a page about that.</a>'] }
@@ -99,7 +116,7 @@ ${tell('ring-tells', TELL.ring)}
 </div>
 <p class="answer quiet">Zero is ${yo(w('òdo'))}. The numbers are from the textbook Yorùbá Yé Mi (University of Texas at Austin).</p>
 </section>`;
-const TOC = [['How many are there?', 'Six eggs, two turkeys, one rabbit.', 'Many'], ['More than ten, less than twenty:', 'put one on, take four off.', 'Sums'], ['How many twenties?', 'From twenty to a hundred, and a word for gambling.', 'Tens'], ['Two and one in other words:', 'a road, a dog, a yam, and doubt.', 'Words'], ['Today is number one:', 'how to count days.', 'Days'], ['How much, and how old?', 'Pepper, and a birthday.', 'Money'], ['Which number is it?', 'Eight rings.', 'Find']];
+const TOC = [['How many are there?', 'Six eggs, two turkeys, one rabbit.', 'Many'], ['More than ten, less than twenty:', 'put one on, take four off.', 'Sums'], ['How many twenties?', 'From twenty to a hundred, and a word for gambling.', 'Tens'], ['Numbers in other words:', 'a road, a dog, a monkey, and a rhyme.', 'Words'], ['Today is number one:', 'how to count days.', 'Days'], ['How much, and how old?', 'Pepper, a birthday, and twenty books.', 'Money'], ['Which number is it?', 'Eight rings.', 'Find']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'counting/', title = 'Numbers in Yorùbá';
 const desc = 'Count to 20 in Yorùbá on a ring of cowries: oókan is one, ẹẹ́wàá is ten, ogún is twenty. Sixteen is four less than twenty. All the numbers from 1 to 50, and the round ones to 2,000.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: COUNT.map((c) => c.form), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Numbers', item: url }] }];

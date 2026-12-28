@@ -9,7 +9,7 @@ const lines = () => document.querySelector('.live').textContent.trim(), said = (
 const drag = async (n, dx, dy = 0) => { const e = b(n), r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, ev = (t, k) => e.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, clientX: x + dx * k, clientY: y + dy * k })); ev('pointerdown', 0); for (let i = 1; i <= 10; i++) { ev('pointermove', i / 10); await wait(20); } ev('pointerup', 1); };
 await until(() => P.kit, 'the kit');
 // one screen, nothing cut off, everybody big enough to touch
-const wall = document.querySelector('.wall').getBoundingClientRect(); must(Math.abs(wall.height - innerHeight) <= 2 && document.documentElement.scrollWidth <= innerWidth, `the wall is ${Math.round(wall.width)}x${Math.round(wall.height)} on ${innerWidth}x${innerHeight}`);
+const wall = document.querySelector('.wall').getBoundingClientRect(); must(Math.abs(wall.height - innerHeight) <= 2 && document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the wall is ${Math.round(wall.width)}x${Math.round(wall.height)} on ${innerWidth}x${innerHeight}`);
 for (const n of ['a', 'b', 'you', 'd']) { const r = b(n).getBoundingClientRect(); must(r.width >= 72 && r.height >= 72 && r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight, n + ' does not fit'); }
 // every form in the page's text and data is the kit's, letter for letter, and leads to the kit's recording of it
 const ex = (await (await fetch('../../content/examples.json')).json()).examples, love = ex.find((e) => e.display.replace(/\.$/, '') === document.querySelector('[data-k=love]').textContent), nfc = (s) => s.normalize('NFC');

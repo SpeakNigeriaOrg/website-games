@@ -3,3 +3,5 @@
 .numbers > div { min-width: 0; } .numbers h3 { margin: 1em 0 .2em; } .numbers table { width: 100%; border-collapse: collapse; font-size: 1.125rem; } .numbers thead th { font-size: 1rem; font-weight: 400; color: #4c3a26; } .numbers th, .numbers td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid #b08d4b; vertical-align: baseline; } .numbers tbody th { font-weight: 400; width: 3.4em; } .numbers td a { color: #8f241c; text-decoration-thickness: 1px; text-underline-offset: .28em; display: inline-block; padding: 8px 0; margin: -8px 0; }
 .look button[data-id=ring] { cursor: grab; } .look button[data-id=ring]:active { cursor: grabbing; }
 #find-says { min-height: 1.6em; } .picks button:disabled { opacity: .45; } .picks button[aria-pressed=true]:disabled { opacity: 1; }
+#ring-tells > div { white-space: normal; } /* ../thank-you-2/page.css keeps [data-k=one] on one line */
+.rhyme li { padding: 7px 0; } .rhyme span[lang] { color: #a3281f; }

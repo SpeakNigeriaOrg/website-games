@@ -12,7 +12,7 @@ const inside = (n, what) => { const r = n.getBoundingClientRect(); if (r.width <
 const mem = () => JSON.parse(localStorage.getItem('yo-games-memory-v1') || '{}'), out = [], t00 = performance.now();
 
 await until(() => g.phase === 'home', 15000, 'home');
-if (document.documentElement.scrollWidth > innerWidth + 1) throw new Error('home scrolls sideways');
+if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error('home scrolls sideways');
 const tiles = $$('.deck'); if (tiles.length !== 8) throw new Error('decks: ' + tiles.length);
 if (!$('.deck[data-deck=known]').classList.contains('shut')) throw new Error('the known deck is open on a new phone');
 if (tiles.some((t) => !t.querySelector('img, .fan-empty'))) throw new Error('a deck has no picture');

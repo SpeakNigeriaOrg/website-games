@@ -6,7 +6,7 @@ const wait = async (c, what, ms = 15000) => { const t = Date.now(); while (!c())
 const tap = (e) => { if (e.__tap) e.__tap({ currentTarget: e, target: e, clientX: 0, clientY: 0 }); else e.click(); };
 const one = (q) => document.querySelector(q), many = (q) => [...document.querySelectorAll(q)];
 const fits = (what) => {
-  if (document.documentElement.scrollWidth > innerWidth) throw new Error('sideways scroll: ' + what);
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) throw new Error('sideways scroll: ' + what);
   for (const e of many('#say .sw, #say .card, .bar .plate, .replay-btn, .tag')) { const r = e.getBoundingClientRect(); if (r.width && (r.left < 0 || r.right > innerWidth + 5)) throw new Error('off the side: ' + what + ' ' + e.className); }
 };
 await wait(() => g.view === 'pick', 'pictures'); fits('pictures'); await pause(900); window.__shot('pick'); await pause(900);

@@ -7,7 +7,7 @@ const until = async (f, what, ms = 25000) => { for (let t = 0; t < ms; t += 50) 
 await until(() => document.documentElement.dataset.ready, 'the list');
 const kit = (await (await fetch('../content/content.json')).json()).words, byForm = new Map(); for (const w of kit) byForm.set(w.display, [...(byForm.get(w.display) ?? []), w]);
 const sentences = new Set((await (await fetch('../content/examples.json')).json()).examples.map((e) => e.display));
-must(document.documentElement.scrollWidth <= innerWidth, 'the list is wider than the screen');
+must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'the list is wider than the screen');
 const ids = [...document.querySelectorAll('.map h2 a')].map((a) => new URL(a.href).searchParams.get('p')); must(ids.length >= 25, 'only ' + ids.length + ' packs');
 window.__shot('list'); await wait(900);
 const open = async (id) => { document.querySelector('iframe')?.remove(); const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:9'; f.src = '?p=' + id; document.body.append(f); await until(() => f.contentDocument?.documentElement?.dataset.ready, id); return f.contentDocument; };
