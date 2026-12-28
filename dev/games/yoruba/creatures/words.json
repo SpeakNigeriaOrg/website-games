@@ -1,0 +1,879 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "ijapa": {
+   "yo": "ìjàpá",
+   "en": "tortoise",
+   "say": "kit:ijapa_tortoise",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "jàpá",
+     "en": "walking in an awkward way"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "ayekooto": {
+   "yo": "ayékòótọ́",
+   "en": "parrot",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ayé",
+     "en": "the world"
+    },
+    {
+     "yo": "kọ",
+     "en": "rejects"
+    },
+    {
+     "yo": "òótọ́",
+     "en": "the truth"
+    }
+   ],
+   "seam": [
+    3,
+    4
+   ]
+  }
+ },
+ "say": {
+  "kit:ejo_snake": {
+   "yo": "ejò",
+   "audio": "audio/20e6d2a4-33d3-4aea-aa90-e717f83c5f74.mp3"
+  },
+  "kit:kiniun_lion": {
+   "yo": "kìnìún",
+   "audio": "audio/9c529734-4ba1-4935-8e42-de606cadab8e.mp3"
+  },
+  "kit:ehoro_rabbit": {
+   "yo": "ehoro",
+   "audio": "audio/f54c0bff-7ee9-4e44-b4c1-462d7a85c7e8.mp3"
+  },
+  "kit:eye_bird": {
+   "yo": "ẹyẹ",
+   "audio": "audio/d3987d7a-29c3-42c0-97b6-605e9ca00d32.mp3"
+  },
+  "kit:aja_dog": {
+   "yo": "ajá",
+   "audio": "audio/5cb4e73e-7d34-459f-b782-c0b3b76a9a86.mp3"
+  },
+  "kit:erin_elephant": {
+   "yo": "erin",
+   "audio": "audio/c0db8072-8961-4614-b332-b5bf60d8f7c8.mp3"
+  },
+  "kit:ile_home": {
+   "yo": "ilé",
+   "audio": "audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3"
+  },
+  "kit:fo_jump": {
+   "yo": "fò",
+   "audio": "audio/65d45117-5420-4df8-b821-b142d4500f6a.mp3"
+  },
+  "kit:ina_fire": {
+   "yo": "iná",
+   "audio": "audio/f9742a3e-233a-4587-8174-2d03342bbd36.mp3"
+  },
+  "kit:fi_to_use_something_to_do_something_else": {
+   "yo": "fi",
+   "audio": "audio/e773e9da-7d0a-4bf5-9f7c-d09059d124de.mp3"
+  },
+  "kit:aya_chest": {
+   "yo": "àyà",
+   "audio": "audio/7de1ab59-1aa4-40b0-84ee-77820b0b13ed.mp3"
+  },
+  "ex:a8d2c7a3": {
+   "yo": "Ajá náà máa ń gbó ní alẹ́.",
+   "en": "The dog is always barking at night.",
+   "audio": "audio/ex-a8d2c7a3-b09f-4962-915f-090c0186e49e.mp3",
+   "at": [
+    0.07,
+    0.5,
+    0.79,
+    1.11,
+    1.19,
+    1.42,
+    1.58
+   ],
+   "end": 2.01
+  },
+  "kit:adiye_chicken": {
+   "yo": "adìyẹ",
+   "audio": "audio/609f96d7-5b9d-4248-aa1d-7f896aad6ad6.mp3"
+  },
+  "ex:b3a566bf": {
+   "yo": "Ọmọ ológbò ń ṣeré níta.",
+   "en": "The kitten is playing outside.",
+   "audio": "audio/ex-b3a566bf-c259-4e49-a485-9d96770cdb21.mp3",
+   "at": [
+    0.01,
+    0.28,
+    0.79,
+    0.89,
+    1.29
+   ],
+   "end": 1.64
+  },
+  "ex:86431366": {
+   "yo": "A rí màlúù abo kan ní oko.",
+   "en": "We saw a female cow on the farm.",
+   "audio": "audio/ex-86431366-9c07-43d1-a83a-f1db1d3336e2.mp3",
+   "at": [
+    0.01,
+    0.35,
+    0.5,
+    1.16,
+    1.56,
+    1.77,
+    2.09
+   ],
+   "end": 2.69
+  },
+  "kit:ijapa_tortoise": {
+   "yo": "ìjàpá",
+   "audio": "audio/f3ee58fd-093b-43b8-9614-180bc8b6e4f5.mp3"
+  },
+  "kit:osupa_moon": {
+   "yo": "òṣùpá",
+   "audio": "audio/0d7eee1d-3526-4165-a56c-59631bb86eb6.mp3"
+  },
+  "ex:cbb0c800": {
+   "yo": "Ọmọ ehoro náà kéré gan-an.",
+   "en": "The baby rabbit is very small.",
+   "audio": "audio/ex-cbb0c800-b670-49c5-9774-9b280560c7bd.mp3",
+   "at": [
+    0.01,
+    0.37,
+    1.01,
+    1.39,
+    1.81
+   ],
+   "end": 2.32
+  },
+  "kit:pepeye_duck": {
+   "yo": "pẹ́pẹ́yẹ",
+   "audio": "audio/41a94d7f-c3d8-426f-96ae-8b41352875f7.mp3"
+  },
+  "kit:maluu_cow": {
+   "yo": "màlúù",
+   "audio": "audio/0ed5046f-c97c-425e-89a4-5dc27844caab.mp3"
+  },
+  "kit:elede_pig": {
+   "yo": "ẹlẹ́dẹ̀",
+   "audio": "audio/178ba957-006d-43cc-9065-b655c9c05bd7.mp3"
+  },
+  "kit:esin_horse": {
+   "yo": "ẹṣin",
+   "audio": "audio/6af944de-2796-46c2-b384-f33b0c203476.mp3"
+  },
+  "kit:ketekete_donkey": {
+   "yo": "kẹ́tẹ́kẹ́tẹ́",
+   "audio": "audio/b1d66fdf-f257-4b2d-9178-49e894125a95.mp3"
+  },
+  "kit:ekun_leopard": {
+   "yo": "ẹkùn",
+   "audio": "audio/de184c42-796b-4119-949b-ac27b1ddbb0d.mp3"
+  },
+  "kit:ketekete_abila_zebra": {
+   "yo": "kẹ́tẹ́kẹ́tẹ́ abìlà",
+   "audio": "audio/96a4e7d7-0ec5-479a-92f9-fd2b71c16940.mp3"
+  },
+  "kit:agunfon_giraffe": {
+   "yo": "àgùnfon",
+   "audio": "audio/4ef940fb-ccb8-48ec-975a-a8cdb40f0f2b.mp3"
+  },
+  "kit:alangba_lizard": {
+   "yo": "aláǹgbá",
+   "audio": "audio/43384ee7-8cc6-46f8-89da-6a8200c7c550.mp3"
+  },
+  "kit:esinsin_fly": {
+   "yo": "eṣinṣin",
+   "audio": "audio/fe12cb6f-af4b-4a8c-b267-4fa95f381881.mp3"
+  },
+  "ex:fdc35eba": {
+   "yo": "Mo rí erin kan ní ọgbà ẹranko.",
+   "en": "I saw an elephant at the zoo.",
+   "audio": "audio/ex-fdc35eba-2dd5-485d-b24f-e26391fe32d9.mp3",
+   "at": [
+    0.08,
+    0.37,
+    1,
+    1.44,
+    1.62,
+    1.87,
+    2.21
+   ],
+   "end": 2.68
+  }
+ },
+ "places": {
+  "who": {
+   "eye": {
+    "en": "bird",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹyẹ",
+       "en": "bird",
+       "say": "kit:eye_bird"
+      }
+     ]
+    }
+   },
+   "aja": {
+    "en": "dog",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ajá",
+       "en": "dog",
+       "say": "kit:aja_dog"
+      }
+     ]
+    }
+   },
+   "eran": {
+    "en": "animal",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹran",
+       "en": "animal"
+      }
+     ]
+    }
+   },
+   "erin": {
+    "en": "elephant",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "erin",
+       "en": "elephant",
+       "say": "kit:erin_elephant"
+      }
+     ]
+    }
+   }
+  },
+  "where": {
+   "ile": "house",
+   "oko": "the wild",
+   "omi": "water"
+  },
+  "made": {
+   "eran": {
+    "oko": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹran",
+       "en": "animal"
+      },
+      {
+       "yo": "oko",
+       "en": "the wild"
+      }
+     ],
+     "made": "ẹranko",
+     "is": "wild animal"
+    },
+    "omi": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹran",
+       "en": "animal"
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      }
+     ],
+     "made": "ẹranmi",
+     "is": "sea animal"
+    }
+   },
+   "aja": {
+    "oko": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ajá",
+       "en": "dog",
+       "say": "kit:aja_dog"
+      },
+      {
+       "yo": "oko",
+       "en": "the wild"
+      }
+     ],
+     "made": "ajáko",
+     "is": "jackal"
+    }
+   },
+   "erin": {
+    "omi": {
+     "en": "",
+     "words": [
+      {
+       "yo": "erin",
+       "en": "elephant",
+       "say": "kit:erin_elephant"
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      }
+     ],
+     "made": "erinmi",
+     "is": "hippopotamus"
+    }
+   },
+   "eye": {
+    "ile": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹyẹ",
+       "en": "bird",
+       "say": "kit:eye_bird"
+      },
+      {
+       "yo": "ilé",
+       "en": "house",
+       "say": "kit:ile_home"
+      }
+     ],
+     "made": "ẹyẹlé",
+     "is": "pigeon"
+    }
+   }
+  }
+ },
+ "cold": {
+  "sword": {
+   "yo": "ẹja onídà",
+   "en": "swordfish",
+   "of": [
+    {
+     "yo": "ẹja",
+     "en": "fish"
+    },
+    {
+     "yo": "onídà",
+     "en": "one with a sword"
+    }
+   ]
+  },
+  "beard": {
+   "yo": "ẹja onírùngbọ̀n",
+   "en": "threadfin",
+   "of": [
+    {
+     "yo": "ẹja",
+     "en": "fish"
+    },
+    {
+     "yo": "onírùngbọ̀n",
+     "en": "one with a beard"
+    }
+   ]
+  },
+  "turtle": {
+   "yo": "ìjàpá òkun",
+   "en": "sea turtle",
+   "of": [
+    {
+     "yo": "ìjàpá",
+     "en": "tortoise",
+     "say": "kit:ijapa_tortoise"
+    },
+    {
+     "yo": "òkun",
+     "en": "sea"
+    }
+   ]
+  },
+  "puff": {
+   "yo": "ọ̀pọ̀lọ́ òkun",
+   "en": "pufferfish",
+   "of": [
+    {
+     "yo": "ọ̀pọ̀lọ́",
+     "en": "toad"
+    },
+    {
+     "yo": "òkun",
+     "en": "sea"
+    }
+   ]
+  },
+  "heron": {
+   "yo": "wádòwádò",
+   "en": "heron",
+   "of": [
+    {
+     "yo": "wá",
+     "en": "search"
+    },
+    {
+     "yo": "odò",
+     "en": "river"
+    }
+   ]
+  },
+  "venus": {
+   "yo": "ajá òṣùpá",
+   "en": "the evening star",
+   "of": [
+    {
+     "yo": "ajá",
+     "en": "dog",
+     "say": "kit:aja_dog"
+    },
+    {
+     "yo": "òṣùpá",
+     "en": "moon",
+     "say": "kit:osupa_moon"
+    }
+   ]
+  }
+ },
+ "coldOrder": [
+  "turtle",
+  "sword",
+  "heron",
+  "beard",
+  "puff",
+  "venus"
+ ],
+ "coldAsk": "What does it look like?",
+ "moments": {
+  "job": [
+   {
+    "t": "The spider",
+    "pic": "web",
+    "act": "Take the spider across",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ta",
+       "en": "weave"
+      },
+      {
+       "yo": "okùn",
+       "en": "string"
+      }
+     ],
+     "made": "aláǹtakùn",
+     "is": "spider"
+    }
+   },
+   {
+    "t": "The moth",
+    "pic": "moth",
+    "act": "Let it fly to the lamp",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "fò",
+       "en": "fly",
+       "say": "kit:fo_jump"
+      },
+      {
+       "yo": "pa",
+       "en": "put out"
+      },
+      {
+       "yo": "iná",
+       "en": "light",
+       "say": "kit:ina_fire"
+      }
+     ],
+     "made": "àfòpiná",
+     "is": "moth"
+    }
+   },
+   {
+    "t": "The snake",
+    "pic": "crawl",
+    "act": "Take it along",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "fi",
+       "en": "use",
+       "say": "kit:fi_to_use_something_to_do_something_else"
+      },
+      {
+       "yo": "àyà",
+       "en": "chest",
+       "say": "kit:aya_chest"
+      },
+      {
+       "yo": "fà",
+       "en": "crawl"
+      }
+     ],
+     "made": "afàyàfà",
+     "is": "reptile"
+    }
+   }
+  ],
+  "say": [
+   {
+    "t": "The dog",
+    "pic": "night",
+    "act": "Bring up the moon",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The dog barks at night.",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "dog"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "máa",
+       "en": "usually"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "gbó",
+       "en": "bark"
+      },
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "alẹ́",
+       "en": "night"
+      }
+     ],
+     "say": "ex:a8d2c7a3"
+    }
+   },
+   {
+    "t": "The lion",
+    "pic": "roar",
+    "act": "Open its mouth",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The lion roared.",
+     "words": [
+      {
+       "yo": "Kìnnìún",
+       "en": "lion"
+      },
+      {
+       "yo": "bú",
+       "en": "burst out"
+      },
+      {
+       "yo": "ramúramù",
+       "en": "roaring"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The hen",
+    "pic": "eggs",
+    "act": "Lift the hen",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The hen laid ten eggs.",
+     "words": [
+      {
+       "yo": "adìyẹ",
+       "en": "hen",
+       "say": "kit:adiye_chicken"
+      },
+      {
+       "yo": "yé",
+       "en": "laid"
+      },
+      {
+       "yo": "ẹyin",
+       "en": "eggs"
+      },
+      {
+       "yo": "mẹ́wàá",
+       "en": "ten"
+      }
+     ]
+    }
+   }
+  ],
+  "young": [
+   {
+    "t": "The kitten",
+    "pic": "kitten",
+    "act": "Roll the ball",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The kitten is playing outside.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ológbò",
+       "en": "cat"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "ṣeré",
+       "en": "play"
+      },
+      {
+       "yo": "níta",
+       "en": "outside"
+      }
+     ],
+     "say": "ex:b3a566bf"
+    }
+   },
+   {
+    "t": "The cow",
+    "pic": "calf",
+    "act": "Let the calf come",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "We saw a cow on the farm.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "rí",
+       "en": "saw"
+      },
+      {
+       "yo": "màlúù",
+       "en": "cattle"
+      },
+      {
+       "yo": "abo",
+       "en": "female"
+      },
+      {
+       "yo": "kan",
+       "en": "a"
+      },
+      {
+       "yo": "ní",
+       "en": "on"
+      },
+      {
+       "yo": "oko",
+       "en": "farm"
+      }
+     ],
+     "say": "ex:86431366"
+    }
+   }
+  ],
+  "sayings": [
+   {
+    "t": "The cat",
+    "pic": "drop",
+    "act": "Let the cat fall",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "A cat’s back never touches the ground.",
+     "words": [
+      {
+       "yo": "ẹ̀yìn",
+       "en": "back"
+      },
+      {
+       "yo": "ológbò",
+       "en": "cat"
+      },
+      {
+       "yo": "kì",
+       "en": "never"
+      },
+      {
+       "yo": "í",
+       "en": ""
+      },
+      {
+       "yo": "kanlẹ̀",
+       "en": "touch the ground"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The snail",
+    "pic": "climb",
+    "act": "Take the snail up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Slowly, slowly is how a snail climbs a tree.",
+     "words": [
+      {
+       "yo": "Ẹ̀sọ̀",
+       "en": "gently"
+      },
+      {
+       "yo": "ẹ̀sọ̀",
+       "en": "gently"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      },
+      {
+       "yo": "ìgbín",
+       "en": "snail"
+      },
+      {
+       "yo": "fi",
+       "en": "uses"
+      },
+      {
+       "yo": "ńgbà",
+       "en": ""
+      },
+      {
+       "yo": "gun",
+       "en": "climb"
+      },
+      {
+       "yo": "igi",
+       "en": "tree"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The cock",
+    "pic": "cock",
+    "act": "Bring up the sun",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The cock crows, and the lazy one hisses.",
+     "words": [
+      {
+       "yo": "Àkùkọ-ọ́",
+       "en": "cock"
+      },
+      {
+       "yo": "kọ",
+       "en": "crowed"
+      },
+      {
+       "yo": "ọ̀lẹ",
+       "en": "lazy person"
+      },
+      {
+       "yo": "pòṣé",
+       "en": "hissed"
+      }
+     ]
+    }
+   }
+  ],
+  "alo": [
+   {
+    "t": "The riddle",
+    "pic": "riddle",
+    "act": "Pull the bush away",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "And I am still hungry!",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "tún",
+       "en": "again"
+      },
+      {
+       "yo": "ní",
+       "en": "said"
+      },
+      {
+       "yo": "ebi",
+       "en": "hunger"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "pa",
+       "en": "kill"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ]
+    },
+    "then": {
+     "en": "It is the elephant.",
+     "words": [
+      {
+       "yo": "erin",
+       "en": "elephant",
+       "say": "kit:erin_elephant"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The tortoise",
+    "pic": "marks",
+    "act": "Let them all run",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "This is the tortoise.",
+     "words": [
+      {
+       "yo": "ìjàpá",
+       "en": "tortoise",
+       "say": "kit:ijapa_tortoise"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

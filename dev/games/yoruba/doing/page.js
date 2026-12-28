@@ -1,7 +1,7 @@
 // The pictures of the page about bringing, taking and giving. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
 import { CREAM, NOTE, Hinge, board, clamp, ease, hush, links, load, mixn, now, read, scenes, small, speak, start, still, width } from '../looks/looks.js';
 import { Cloth, Joined, Moments, PIC, arrow, bird, boy, girl, held, hill, nav, person, room, stand, table, turned } from '../looks/acts.js';
-import { DARK, WOODY, chairAt, doorway, glass, leaf, oval, pot, shape, shoes, street, yard } from '../looks/props.js';
+import { DARK, WOODY, chairAt, doorway, glass, leaf, oval, pot, shape, shoes, street, tree, yard, hut } from '../looks/props.js';
 const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 const wait = (ms) => new Promise((r) => setTimeout(r, still ? 10 : ms)), $ = (id) => document.getElementById(id), said = (r) => `${r.words.map((w) => w.yo).join(' ')}: ${r.en}`;
 const grass = (s, y) => Moments.prototype.ground.call(Object.assign(Object.create(s), { y }));
@@ -9,7 +9,6 @@ const grass = (s, y) => Moments.prototype.ground.call(Object.assign(Object.creat
 // ---- things. x, y: the middle of the bottom
 const books = (x, y, s = 1) => [[T.red, 0], [T.blue, 1], [T.yellow, 2]].forEach(([c, i]) => { const X = x + (i % 2 ? 4 : -2) * s, Y = y - i * 13 * s; shape(rect(X - 25 * s, Y - 13 * s, 50 * s, 13 * s, .4), c, 2, { coat: 0 }); line([[X + 15 * s, Y - 6.5 * s], [X + 22 * s, Y - 6.5 * s]], T.white, 7 * s, { even: 1 }); });
 const LOAD = { shoes, chair: chairAt, books }, SIZE = { shoes: 1.25, chair: .95, books: 1 }, HOLD = { shoes: [196, 2.1], chair: [186, 1.75], books: [206, 1.9] }; // in his arms: how high, and how big for his size
-const tree = (x, y, s) => { line([[x, y], [x - 3 * s, y - 84 * s]], '#6d4a2c', 12 * s, { even: 1 }); for (const [a, b] of [[-26, -92], [20, -98], [-4, -122]]) dab(x + a * s, y + b * s, 32 * s, 26 * s, mix(T.green, T.black, .1)); };
 
 // ---- a boy between you and a house far away. He takes a thing, and the last word is the way he goes: nearer to you or away from you
 const MID = .42, NEAR = 296, FAR = 128;
@@ -24,7 +23,7 @@ class Bring extends Joined {
   blank(m) { return this.seek ? !this.right && !!this.want[2] && m === 1 : m === 2 && !this.way; }
   plan() { super.plan(); this.y = NEAR; this.top = NEAR + 42; this.H = this.top + this.step + 34; this.cx = this.W / 2; const w = this.big ? 1.7 : 1; this.lie = { shoes: [this.cx - 118 * w, 268], chair: [this.cx + 116 * w, 262], books: [this.cx - 112 * w, 190] }; }
   back() { const { W, cx } = this; reseed(21); paint(rect(-4, 0, W + 8, 130, 0), '#bcd6dc', { dir: 3, bw: 20, coat: 1.4 }); hill(W, 96, mix(T.green, T.yellow, .3)); paint(rect(-4, 118, W + 8, 220, 0), '#c98a58', { dir: 1, bw: 14, coat: 1.5 }); paint([[cx - 24, 118, 1], [cx + 24, 118, 1], [cx + 104, 332, 1], [cx - 104, 332, 1]], '#dba873', { dir: 88, bw: 12 });
-    for (const [x, s] of this.big ? [[60, .9], [176, .6], [610, .7], [712, 1]] : [[30, .62], [322, .7]]) tree(x, 128, s); shape(rect(cx - 50, 52, 100, 72, .4), '#e9cd8e', 2.4, { dir: 88 }); shape([[cx - 62, 56, 1], [cx - 34, 20, 1], [cx + 34, 20, 1], [cx + 62, 56, 1]], T.red, 2.4, { dir: 4 }); doorway(cx, 124, 36, 54); grass(this, NEAR - 4); }
+    for (const [x, s] of this.big ? [[60, .9], [176, .6], [610, .7], [712, 1]] : [[30, .62], [322, .7]]) tree(x, 128, s); hut(cx, 124); grass(this, NEAR - 4); }
   Y(u) { return mixn(FAR, NEAR, u); } Z(u) { return mixn(.16, .56, u); }
   thing(k, x, y, s) { reseed(5); LOAD[k](x, y, s * SIZE[k]); }
   draw() { const { W, cx } = this, u = this.val('u', MID), y = this.Y(u), z = this.Z(u), h = this.val('h', 1), walk = Math.abs(Math.sin(u * 30)) * 5 * z, has = this.at && h > .98, back = u < .3;

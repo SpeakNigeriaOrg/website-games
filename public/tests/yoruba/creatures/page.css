@@ -1,0 +1,4 @@
+/* what this page adds to ../greetings/page.css */
+.look button[data-t=beast] { cursor: grab; } .look button[data-t=beast]:active { cursor: grabbing; }
+#place-tells > div { white-space: normal; }
+.names li { grid-template-columns: minmax(9.4rem, max-content) 1fr; column-gap: .6rem; }
