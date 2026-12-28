@@ -1,0 +1,1172 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "lo3": {
+   "yo": "ló",
+   "en": "it is that he or she",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ni",
+     "en": "it is that"
+    },
+    {
+     "yo": "ó",
+     "en": "he or she"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "la": {
+   "yo": "la",
+   "en": "it is that we",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ni",
+     "en": "it is that"
+    },
+    {
+     "yo": "a",
+     "en": "we"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "le": {
+   "yo": "lẹ",
+   "en": "it is that you, several or older",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ni",
+     "en": "it is that"
+    },
+    {
+     "yo": "ẹ",
+     "en": "you"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "rira": {
+   "yo": "rírà",
+   "en": "buying",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "rí",
+     "en": "its beginning, once more"
+    },
+    {
+     "yo": "rà",
+     "en": "to buy"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "fifo": {
+   "yo": "fífọ́",
+   "en": "breaking",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "fí",
+     "en": "its beginning, once more"
+    },
+    {
+     "yo": "fọ́",
+     "en": "to break"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "pipe": {
+   "yo": "pípẹ́",
+   "en": "taking long",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "pí",
+     "en": "its beginning, once more"
+    },
+    {
+     "yo": "pẹ́",
+     "en": "to take long"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  }
+ },
+ "say": {
+  "cut:e29574c8:2-2": {
+   "yo": "ló",
+   "audio": "audio/ex-e29574c8-fe80-4049-b592-118b3af87808.mp3",
+   "clip": [
+    0.8,
+    0.96
+   ]
+  },
+  "kit:ni_to_be": {
+   "yo": "ni",
+   "audio": "audio/788e9071-df8c-4ad5-be5d-bfdbc086117e.mp3"
+  },
+  "kit:mama_mother": {
+   "yo": "màmá",
+   "audio": "audio/1d7b0953-8b28-4d3a-a282-c15bc3203b5a.mp3"
+  },
+  "kit:aso_cloth": {
+   "yo": "aṣọ",
+   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
+  },
+  "kit:bata_shoe": {
+   "yo": "bàtà",
+   "audio": "audio/435fb847-a9e9-4896-9198-b9010f5cbf61.mp3"
+  },
+  "kit:oja_market": {
+   "yo": "ọjà",
+   "audio": "audio/7d32f3ee-bc77-4de6-9c57-97c5ecf970ee.mp3"
+  },
+  "cut:2c4d6718:1-1": {
+   "yo": "ra",
+   "audio": "audio/ex-2c4d6718-7254-461c-8e05-9fa0e52b1fc8.mp3",
+   "clip": [
+    0.51,
+    0.75
+   ]
+  },
+  "kit:ra_buy": {
+   "yo": "rà",
+   "audio": "audio/78948508-5ae9-4017-84b8-665a0771f374.mp3"
+  },
+  "kit:ni_at": {
+   "yo": "ní",
+   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  },
+  "ex:c2e96ee8": {
+   "yo": "Èmi ni mo ra aṣọ tuntun náà.",
+   "en": "I am the one who bought that new dress.",
+   "audio": "audio/ex-c2e96ee8-53c5-4eda-a609-ce0ee66f4b55.mp3",
+   "at": [
+    0.01,
+    0.39,
+    0.59,
+    0.75,
+    0.93,
+    1.23,
+    1.65
+   ],
+   "end": 2.33
+  },
+  "ex:fd574be3": {
+   "yo": "Òní ni mo dé.",
+   "en": "I arrived today.",
+   "audio": "audio/ex-fd574be3-b6ed-4c3e-af57-bd947137ff16.mp3",
+   "at": [
+    0.25,
+    0.53,
+    0.82,
+    1.09
+   ],
+   "end": 1.5
+  },
+  "ex:e29574c8": {
+   "yo": "Gbogbo ọmọ ló ní orúkọ tirẹ̀.",
+   "en": "Every child has a name of his or her own.",
+   "audio": "audio/ex-e29574c8-fe80-4049-b592-118b3af87808.mp3",
+   "at": [
+    0.07,
+    0.53,
+    0.8,
+    0.96,
+    1.49,
+    2.08
+   ],
+   "end": 2.46
+  },
+  "ex:6128c040": {
+   "yo": "Èyí ni ìwé mi.",
+   "en": "This is my book.",
+   "audio": "audio/ex-6128c040-533a-4c4a-934b-8f069cb2a52d.mp3",
+   "at": [
+    0.08,
+    0.47,
+    0.67,
+    0.95
+   ],
+   "end": 1.1
+  },
+  "ex:524a5451": {
+   "yo": "Èyí ni ilé mi.",
+   "en": "This is my house.",
+   "audio": "audio/ex-524a5451-60ef-4533-b37a-4508ae60cf16.mp3",
+   "at": [
+    0.08,
+    0.59,
+    1.37,
+    1.89
+   ],
+   "end": 2.14
+  }
+ },
+ "lamp": [
+  {
+   "en": "Mother bought cloth at the market.",
+   "words": [
+    {
+     "yo": "Màmá",
+     "en": "mother",
+     "say": "kit:mama_mother"
+    },
+    {
+     "yo": "ra",
+     "en": "bought",
+     "say": "cut:2c4d6718:1-1"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    },
+    {
+     "yo": "ní",
+     "en": "at, in",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market",
+     "say": "kit:oja_market"
+    }
+   ]
+  },
+  {
+   "en": "MOTHER bought cloth at the market.",
+   "words": [
+    {
+     "yo": "Màmá",
+     "en": "mother",
+     "say": "kit:mama_mother"
+    },
+    {
+     "yo": "ló",
+     "en": "it is that",
+     "say": "cut:e29574c8:2-2"
+    },
+    {
+     "yo": "ra",
+     "en": "bought",
+     "say": "cut:2c4d6718:1-1"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    },
+    {
+     "yo": "ní",
+     "en": "at, in",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market",
+     "say": "kit:oja_market"
+    }
+   ]
+  },
+  {
+   "en": "Mother bought CLOTH at the market.",
+   "words": [
+    {
+     "yo": "Aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    },
+    {
+     "yo": "ni",
+     "en": "it is that",
+     "say": "kit:ni_to_be"
+    },
+    {
+     "yo": "Màmá",
+     "en": "mother",
+     "say": "kit:mama_mother"
+    },
+    {
+     "yo": "rà",
+     "en": "bought",
+     "say": "kit:ra_buy"
+    },
+    {
+     "yo": "ní",
+     "en": "at, in",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market",
+     "say": "kit:oja_market"
+    }
+   ]
+  },
+  {
+   "en": "Mother bought cloth at the MARKET.",
+   "words": [
+    {
+     "yo": "Ọjà",
+     "en": "market",
+     "say": "kit:oja_market"
+    },
+    {
+     "yo": "ni",
+     "en": "it is that",
+     "say": "kit:ni_to_be"
+    },
+    {
+     "yo": "Màmá",
+     "en": "mother",
+     "say": "kit:mama_mother"
+    },
+    {
+     "yo": "ti",
+     "en": "there"
+    },
+    {
+     "yo": "ra",
+     "en": "bought",
+     "say": "cut:2c4d6718:1-1"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    }
+   ]
+  }
+ ],
+ "gate": [
+  {
+   "slot": 0,
+   "who": 0,
+   "what": 0,
+   "ask": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Ta",
+      "en": ""
+     },
+     {
+      "yo": "ló",
+      "en": "",
+      "say": "cut:e29574c8:2-2"
+     },
+     {
+      "yo": "ra",
+      "en": "",
+      "say": "cut:2c4d6718:1-1"
+     },
+     {
+      "yo": "aṣọ",
+      "en": "",
+      "say": "kit:aso_cloth"
+     }
+    ]
+   },
+   "full": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Màmá",
+      "en": "",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "ló",
+      "en": "",
+      "say": "cut:e29574c8:2-2"
+     },
+     {
+      "yo": "ra",
+      "en": "",
+      "say": "cut:2c4d6718:1-1"
+     },
+     {
+      "yo": "aṣọ",
+      "en": "",
+      "say": "kit:aso_cloth"
+     },
+     {
+      "yo": "ní",
+      "en": "",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ọjà",
+      "en": "",
+      "say": "kit:oja_market"
+     }
+    ]
+   },
+   "picks": [
+    {
+     "yo": "Màmá ni",
+     "ok": 1
+    },
+    {
+     "yo": "Aṣọ ni"
+    }
+   ],
+   "en": "It was Mother. The answer stands where the question word stood."
+  },
+  {
+   "slot": 1,
+   "who": 0,
+   "what": 0,
+   "ask": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Kí",
+      "en": ""
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     },
+     {
+      "yo": "Màmá",
+      "en": "",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "rà",
+      "en": "",
+      "say": "kit:ra_buy"
+     }
+    ]
+   },
+   "full": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Aṣọ",
+      "en": "",
+      "say": "kit:aso_cloth"
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     },
+     {
+      "yo": "Màmá",
+      "en": "",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "rà",
+      "en": "",
+      "say": "kit:ra_buy"
+     },
+     {
+      "yo": "ní",
+      "en": "",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ọjà",
+      "en": "",
+      "say": "kit:oja_market"
+     }
+    ]
+   },
+   "picks": [
+    {
+     "yo": "Aṣọ ni",
+     "ok": 1
+    },
+    {
+     "yo": "Ọjà ni"
+    }
+   ],
+   "en": "It was cloth. The answer stands where the question word stood."
+  },
+  {
+   "slot": 2,
+   "who": 1,
+   "what": 1,
+   "ask": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Níbo",
+      "en": ""
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     },
+     {
+      "yo": "Bàbá",
+      "en": ""
+     },
+     {
+      "yo": "ti",
+      "en": ""
+     },
+     {
+      "yo": "ra",
+      "en": "",
+      "say": "cut:2c4d6718:1-1"
+     },
+     {
+      "yo": "bàtà",
+      "en": "",
+      "say": "kit:bata_shoe"
+     }
+    ]
+   },
+   "full": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Ọjà",
+      "en": "",
+      "say": "kit:oja_market"
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     },
+     {
+      "yo": "Bàbá",
+      "en": ""
+     },
+     {
+      "yo": "ti",
+      "en": ""
+     },
+     {
+      "yo": "ra",
+      "en": "",
+      "say": "cut:2c4d6718:1-1"
+     },
+     {
+      "yo": "bàtà",
+      "en": "",
+      "say": "kit:bata_shoe"
+     }
+    ]
+   },
+   "picks": [
+    {
+     "yo": "Ọjà ni",
+     "ok": 1
+    },
+    {
+     "yo": "Bàbá ni"
+    }
+   ],
+   "en": "It was at the market. The answer stands where the question word stood."
+  },
+  {
+   "slot": 1,
+   "who": 1,
+   "what": 1,
+   "ask": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Kí",
+      "en": ""
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     },
+     {
+      "yo": "Bàbá",
+      "en": ""
+     },
+     {
+      "yo": "rà",
+      "en": "",
+      "say": "kit:ra_buy"
+     }
+    ]
+   },
+   "full": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Bàtà",
+      "en": "",
+      "say": "kit:bata_shoe"
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     },
+     {
+      "yo": "Bàbá",
+      "en": ""
+     },
+     {
+      "yo": "rà",
+      "en": "",
+      "say": "kit:ra_buy"
+     },
+     {
+      "yo": "ní",
+      "en": "",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ọjà",
+      "en": "",
+      "say": "kit:oja_market"
+     }
+    ]
+   },
+   "picks": [
+    {
+     "yo": "Bàtà ni",
+     "ok": 1
+    },
+    {
+     "yo": "Bàbá ni"
+    }
+   ],
+   "en": "It was shoes. The answer stands where the question word stood."
+  },
+  {
+   "slot": 0,
+   "who": 1,
+   "what": 0,
+   "ask": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Ta",
+      "en": ""
+     },
+     {
+      "yo": "ló",
+      "en": "",
+      "say": "cut:e29574c8:2-2"
+     },
+     {
+      "yo": "ra",
+      "en": "",
+      "say": "cut:2c4d6718:1-1"
+     },
+     {
+      "yo": "aṣọ",
+      "en": "",
+      "say": "kit:aso_cloth"
+     }
+    ]
+   },
+   "full": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Bàbá",
+      "en": ""
+     },
+     {
+      "yo": "ló",
+      "en": "",
+      "say": "cut:e29574c8:2-2"
+     },
+     {
+      "yo": "ra",
+      "en": "",
+      "say": "cut:2c4d6718:1-1"
+     },
+     {
+      "yo": "aṣọ",
+      "en": "",
+      "say": "kit:aso_cloth"
+     },
+     {
+      "yo": "ní",
+      "en": "",
+      "say": "kit:ni_at"
+     },
+     {
+      "yo": "ọjà",
+      "en": "",
+      "say": "kit:oja_market"
+     }
+    ]
+   },
+   "picks": [
+    {
+     "yo": "Bàbá ni",
+     "ok": 1
+    },
+    {
+     "yo": "Ọjà ni"
+    }
+   ],
+   "en": "It was Father. The answer stands where the question word stood."
+  },
+  {
+   "slot": 2,
+   "who": 0,
+   "what": 1,
+   "ask": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Níbo",
+      "en": ""
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     },
+     {
+      "yo": "Màmá",
+      "en": "",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "ti",
+      "en": ""
+     },
+     {
+      "yo": "ra",
+      "en": "",
+      "say": "cut:2c4d6718:1-1"
+     },
+     {
+      "yo": "bàtà",
+      "en": "",
+      "say": "kit:bata_shoe"
+     }
+    ]
+   },
+   "full": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Ọjà",
+      "en": "",
+      "say": "kit:oja_market"
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     },
+     {
+      "yo": "Màmá",
+      "en": "",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "ti",
+      "en": ""
+     },
+     {
+      "yo": "ra",
+      "en": "",
+      "say": "cut:2c4d6718:1-1"
+     },
+     {
+      "yo": "bàtà",
+      "en": "",
+      "say": "kit:bata_shoe"
+     }
+    ]
+   },
+   "picks": [
+    {
+     "yo": "Ọjà ni",
+     "ok": 1
+    },
+    {
+     "yo": "Bàtà ni"
+    }
+   ],
+   "en": "It was at the market. The answer stands where the question word stood."
+  }
+ ],
+ "moments": {
+  "not": [
+   {
+    "t": "The pot",
+    "pic": "broke",
+    "act": "Pull the curtain away",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Did YOU break it?",
+     "words": [
+      {
+       "yo": "Ṣé",
+       "en": "is it so"
+      },
+      {
+       "yo": "ìwọ",
+       "en": "you"
+      },
+      {
+       "yo": "lo",
+       "en": "it is that you"
+      },
+      {
+       "yo": "fọ́",
+       "en": "broke"
+      },
+      {
+       "yo": "ọ",
+       "en": "it"
+      }
+     ]
+    },
+    "then": {
+     "en": "It was not me. It was Taiwo.",
+     "words": [
+      {
+       "yo": "Èmi",
+       "en": "I"
+      },
+      {
+       "yo": "kọ́",
+       "en": "it is not"
+      },
+      {
+       "yo": "Táíwò",
+       "en": "Taiwo"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The red spot",
+    "pic": "blood",
+    "act": "Bring the tin that was knocked over",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is not blood.",
+     "words": [
+      {
+       "yo": "Ẹ̀jẹ̀",
+       "en": "blood"
+      },
+      {
+       "yo": "kọ́",
+       "en": "it is not"
+      }
+     ]
+    },
+    "then": {
+     "en": "It is paint.",
+     "words": [
+      {
+       "yo": "Ọ̀dà",
+       "en": "paint"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      }
+     ]
+    }
+   }
+  ],
+  "me": [
+   {
+    "t": "The new dress",
+    "pic": "mine",
+    "act": "Pull her to the front",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am the one who bought that new dress.",
+     "words": [
+      {
+       "yo": "Èmi",
+       "en": "I"
+      },
+      {
+       "yo": "ni",
+       "en": "it is that"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "ra",
+       "en": "bought"
+      },
+      {
+       "yo": "aṣọ",
+       "en": "cloth"
+      },
+      {
+       "yo": "tuntun",
+       "en": "new"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      }
+     ],
+     "say": "ex:c2e96ee8"
+    }
+   },
+   {
+    "t": "Today",
+    "pic": "today",
+    "act": "Tear off yesterday",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I arrived TODAY.",
+     "words": [
+      {
+       "yo": "Òní",
+       "en": "today"
+      },
+      {
+       "yo": "ni",
+       "en": "it is that"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "dé",
+       "en": "arrived"
+      }
+     ],
+     "say": "ex:fd574be3"
+    }
+   },
+   {
+    "t": "Every child",
+    "pic": "names",
+    "act": "Pull the pencil along",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Every child has a name of his or her own.",
+     "words": [
+      {
+       "yo": "Gbogbo",
+       "en": "every"
+      },
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ló",
+       "en": "it is that"
+      },
+      {
+       "yo": "ní",
+       "en": "has"
+      },
+      {
+       "yo": "orúkọ",
+       "en": "name"
+      },
+      {
+       "yo": "tirẹ̀",
+       "en": "their own"
+      }
+     ],
+     "say": "ex:e29574c8"
+    }
+   }
+  ],
+  "verb": [
+   {
+    "t": "The pot on the table",
+    "pic": "smash",
+    "act": "Push the pot off the table",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is BROKEN.",
+     "words": [
+      {
+       "yo": "Fífọ́",
+       "en": "breaking"
+      },
+      {
+       "yo": "ló",
+       "en": "it is that it"
+      },
+      {
+       "yo": "fọ́",
+       "en": "broke"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The word that will not come",
+    "pic": "papa",
+    "act": "Help the word out",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It may take long, but he will say Papa.",
+     "words": [
+      {
+       "yo": "Pípẹ́",
+       "en": "taking long"
+      },
+      {
+       "yo": "ni",
+       "en": "it is that"
+      },
+      {
+       "yo": "yó",
+       "en": "it will"
+      },
+      {
+       "yo": "pẹ̀ẹ́",
+       "en": "take long"
+      },
+      {
+       "yo": "akólòlò",
+       "en": "stammerer"
+      },
+      {
+       "yo": "á",
+       "en": "will"
+      },
+      {
+       "yo": "pe",
+       "en": "call"
+      },
+      {
+       "yo": "baba",
+       "en": "father"
+      }
+     ]
+    }
+   }
+  ],
+  "sayings": [
+   {
+    "t": "The palm oil",
+    "pic": "oil",
+    "act": "Let the other one come nearer",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "What I am carrying is OIL!",
+     "words": [
+      {
+       "yo": "Epo",
+       "en": "palm oil"
+      },
+      {
+       "yo": "ni",
+       "en": "it is that"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "rù",
+       "en": "carry"
+      }
+     ]
+    },
+    "then": {
+     "en": "You with the sand, do not spoil mine!",
+     "words": [
+      {
+       "yo": "oníyangí",
+       "en": "sand carrier"
+      },
+      {
+       "yo": "má",
+       "en": "do not"
+      },
+      {
+       "yo": "ba",
+       "en": "spoil"
+      },
+      {
+       "yo": "tèmi",
+       "en": "mine"
+      },
+      {
+       "yo": "jẹ́",
+       "en": ""
+      }
+     ]
+    }
+   },
+   {
+    "t": "The cuckoo",
+    "pic": "wet",
+    "act": "Let the bird go where it wants",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Cuckoo, YOU got yourself wet.",
+     "words": [
+      {
+       "yo": "Ẹ̀lúlùú",
+       "en": "cuckoo"
+      },
+      {
+       "yo": "ìwọ",
+       "en": "you"
+      },
+      {
+       "yo": "ló",
+       "en": "it is that"
+      },
+      {
+       "yo": "fòjò",
+       "en": "let the rain"
+      },
+      {
+       "yo": "pa",
+       "en": "beat"
+      },
+      {
+       "yo": "ara",
+       "en": "body"
+      },
+      {
+       "yo": "rẹ",
+       "en": "your"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
