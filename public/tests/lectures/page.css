@@ -1,0 +1,12 @@
+/* on top of teachers/page.css */
+.links { display: flex; flex-wrap: wrap; column-gap: 20px; margin: 8px 0 0; }
+.style h2 { margin: 28px 0 8px; }
+.links + .style { margin-top: 16px; border-top: 1px solid var(--line); }
+.clips { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 28px 22px; }
+.clips video, .clips img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #2b2118; border-radius: 8px; } .clips img { background: var(--sand); }
+.clips h4 { margin: 10px 0 2px; font-size: 1.1rem; line-height: 1.3; } .clips p { margin: 0; line-height: 1.4; } .clips i { font-style: normal; font-weight: 700; }
+.clips .facts { color: var(--muted); }
+.do { display: flex; flex-wrap: wrap; column-gap: 20px; } .do a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+.ideas { margin: 12px 0 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 32px; } .ideas div { padding: 12px 0; border-top: 1px solid var(--line); } .ideas dt { font-weight: 700; } .ideas dd { margin: 0; }
+video { cursor: pointer; } video:fullscreen { border-radius: 0; background: #000; }
+.clips .run { display: flex; gap: 10px; margin: 10px 0 0; } .run[hidden] { display: none; } .run .play { min-width: 112px; } .run .full { background: var(--sand); color: var(--ink); }

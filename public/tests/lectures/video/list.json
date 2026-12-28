@@ -1,0 +1,128 @@
+{
+ "lamp": {
+  "w": 1440,
+  "h": 880,
+  "seconds": 13.5,
+  "sound": true
+ },
+ "sun": {
+  "w": 1440,
+  "h": 1168,
+  "seconds": 21.5,
+  "sound": true
+ },
+ "cap": {
+  "w": 1440,
+  "h": 970,
+  "seconds": 12,
+  "sound": false
+ },
+ "dogs": {
+  "w": 1440,
+  "h": 738,
+  "seconds": 11,
+  "sound": true
+ },
+ "blinds": {
+  "w": 1440,
+  "h": 1092,
+  "seconds": 15.5,
+  "sound": false
+ },
+ "sit": {
+  "w": 1440,
+  "h": 864,
+  "seconds": 9,
+  "sound": true
+ },
+ "sweep": {
+  "w": 1440,
+  "h": 882,
+  "seconds": 6.5,
+  "sound": true
+ },
+ "cook": {
+  "w": 1440,
+  "h": 1160,
+  "seconds": 6.5,
+  "sound": true
+ },
+ "bring": {
+  "w": 1440,
+  "h": 962,
+  "seconds": 10.5,
+  "sound": true
+ },
+ "table": {
+  "w": 1440,
+  "h": 1186,
+  "seconds": 11,
+  "sound": true
+ },
+ "dye": {
+  "w": 1440,
+  "h": 882,
+  "seconds": 14.5,
+  "sound": true
+ },
+ "children": {
+  "w": 1440,
+  "h": 860,
+  "seconds": 11,
+  "sound": true
+ },
+ "cowries": {
+  "w": 1440,
+  "h": 990,
+  "seconds": 15.5,
+  "sound": true
+ },
+ "owner": {
+  "w": 1440,
+  "h": 712,
+  "seconds": 8,
+  "sound": false
+ },
+ "read": {
+  "w": 1440,
+  "h": 1272,
+  "seconds": 9,
+  "sound": true
+ },
+ "morning": {
+  "w": 1440,
+  "h": 1272,
+  "seconds": 9,
+  "sound": true
+ },
+ "drum-word": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 7.9,
+  "sound": true
+ },
+ "drum-heights": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 14.1,
+  "sound": true
+ },
+ "drum-sentence": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 11.1,
+  "sound": true
+ },
+ "film-car": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 40.5,
+  "sound": true
+ },
+ "film-smile": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 44.1,
+  "sound": true
+ }
+}

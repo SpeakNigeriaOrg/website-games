@@ -129,7 +129,7 @@ const html = `<!doctype html>
 <h1>Interactive pictures you can ask for</h1>
 <p class="lead">Here are the ${all.length} kinds of interactive picture we have, with examples to try. If one would suit something you teach, ask us for one like it, with your own words and sentences.</p>
 <p>In some examples, not every word has been recorded yet.</p>
-<p class="links"><a href="#ask">How to ask</a></p>
+<p class="links"><a href="#ask">How to ask</a> &nbsp; <a href="../lectures/">Videos and pictures for lectures</a></p>
 <h2>What are you teaching?</h2>
 <dl class="needs">${NEEDS.map(([n, ids]) => `<div><dt>${n}</dt><dd>${ids.map((i) => `<a href="#${i}">${no(i)}. ${called(i)}</a>`).join('')}</dd></div>`).join('\n')}</dl>
 ${GROUPS.map(([g, s]) => `<h2>${g}</h2>\n${s.map(style).join('\n')}`).join('\n')}

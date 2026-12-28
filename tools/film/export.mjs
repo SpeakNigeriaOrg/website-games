@@ -12,6 +12,7 @@
 //   --hide "<css>"  selectors to leave out of the picture, e.g. ".home-btn,#bar"; <html> also gets the class "exporting"
 //   --scale N       device pixels per CSS pixel (default 2.5 upright, 2 otherwise): larger means bigger words, fewer around them
 //   --sound page|files|none   page (default): the page's own mix, effects included. files: only the recordings, mixed again by ffmpeg.
+//   --script <file> a script put into the page once it has loaded. It may make window.__film itself (tools/film/lectures.mjs does)
 //   --max-seconds N (default 240)      --keep-frames      --crf N (default 18)
 //   Keep --fps at 20 or more for the story: its pictures move at most 50 ms a frame, so fewer frames make them lag behind the voice.
 //   CHROME_PATH, CHROME_ARGS (separated by | or spaces), PORT (default: first free from 9420)
@@ -26,7 +27,7 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HERE, '../..'), argv = process.argv.slice(2), opt = {}; let url = null;
-const FLAGS = ['keep-frames'], KNOWN = ['out', 'size', 'fps', 'click', 'until', 'seconds', 'tail', 'preroll', 'hide', 'scale', 'sound', 'max-seconds', 'crf', ...FLAGS];
+const FLAGS = ['keep-frames'], KNOWN = ['out', 'size', 'fps', 'click', 'until', 'seconds', 'tail', 'preroll', 'hide', 'scale', 'sound', 'max-seconds', 'crf', 'script', ...FLAGS];
 const die = (m) => { console.error('export: ' + m); process.exit(1); };
 for (let i = 0; i < argv.length; i++) { const m = argv[i].match(/^--([a-z-]+)(?:=(.*))?$/s); if (!m) { url = argv[i]; continue; } if (!KNOWN.includes(m[1])) die('unknown option --' + m[1]); opt[m[1]] = FLAGS.includes(m[1]) ? true : m[2] ?? argv[++i]; }
 if (!url || !opt.out) die('usage: node tools/film/export.mjs <url> --out <file.mp4> [--size 1080x1920] [--fps 30]');
@@ -73,7 +74,7 @@ const inject = fs.readFileSync(path.join(HERE, 'inject.js'), 'utf8').replace('__
 await send('Page.addScriptToEvaluateOnNewDocument', { source: inject });
 const nav = await send('Page.navigate', { url }); if (nav.errorText) die(`${url}: ${nav.errorText}`);
 for (const t = Date.now(); !loaded;) { if (Date.now() - t > PATIENCE * 3) die('the page never finished loading'); await new Promise((r) => setTimeout(r, 20)); }
-await quietNet(); const hide = opt.hide ? `const s=document.createElement('style');s.textContent=${JSON.stringify(opt.hide + '{visibility:hidden!important}')};document.head.append(s);` : ''; await js(`{document.documentElement.classList.add('exporting');${hide}}`);
+await quietNet(); const hide = opt.hide ? `const s=document.createElement('style');s.textContent=${JSON.stringify(opt.hide + '{visibility:hidden!important}')};document.head.append(s);` : ''; await js(`{document.documentElement.classList.add('exporting');${hide}}`); if (opt.script) await js(fs.readFileSync(opt.script, 'utf8'));
 
 // ---- start
 const FILM = `typeof window.__film?.start==='function'`, sel = opt.click ?? '.start-btn', BUTTON = `!!document.querySelector(${JSON.stringify(sel)})`; let own = false;
@@ -105,7 +106,7 @@ const LONG = f / FPS; if (!f) die('the film was over before its first frame'); i
 // ---- sound
 const log = (await js('__export.log')).map((x) => ({ ...x, at: (x.at - ZERO) / 1000, asked: undefined })).filter((x) => x.at < LONG && x.at + (x.duration ?? Infinity) > 0 && x.gain !== 0), warnings = [...await js('__export.warnings()'), ...errors]; if (await js('__export.frames()')) warnings.push('the page has a frame (iframe) in it: whatever moves or sounds in there was not held');
 const cat = SOUND === 'files' ? log.filter((x) => x.url) : SOUND === 'page' ? log.filter((x) => x.kind === 'element') : [], dir = KEEP ? FRAMES : work, inputs = [], chains = [], names = new Map();
-for (const x of cat) { if (!names.has(x.url)) { const name = path.join(dir, `s${names.size}${path.extname(new URL(x.url).pathname) || '.bin'}`); fs.writeFileSync(name, Buffer.from(await (await fetch(x.url)).arrayBuffer())); names.set(x.url, name); }
+for (const x of cat) { if (!names.has(x.url)) { const name = path.join(dir, `s${names.size}${path.extname(new URL(x.url).pathname) || '.bin'}`); fs.writeFileSync(name, x.url.startsWith('blob:') ? Buffer.from(await js(`fetch(${JSON.stringify(x.url)}).then((r) => r.arrayBuffer()).then((b) => { const u = new Uint8Array(b); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); })`), 'base64') : Buffer.from(await (await fetch(x.url)).arrayBuffer())); names.set(x.url, name); }
   const skip = x.offset + Math.max(0, -x.at) * (x.rate || 1), wait = Math.round(Math.max(0, x.at) * 48000), dur = Math.min(LONG, x.duration ?? Infinity) * (x.rate || 1), k = inputs.push([...(x.loop ? ['-stream_loop', '-1'] : []), '-i', names.get(x.url)]) - 1;
   chains.push(`[@${k}:a]atrim=start=${skip}:duration=${dur},asetpts=PTS-STARTPTS,aresample=48000${x.rate && x.rate !== 1 ? `,asetrate=${48000 * x.rate},aresample=48000` : ''},aformat=channel_layouts=stereo,volume=${x.gain},adelay=${wait}S:all=1`); }
 if (SOUND === 'page') for (const [i, c] of (await js('__export.contexts()')).entries()) {

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A word on the talking drum</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #161a3d; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #words { position: fixed; left: 0; right: 0; top: 2.2vh; text-align: center; font-family: "Andika", sans-serif; color: #fff6de; line-height: 1.2; text-shadow: 0 2px 6px #161a3d; }
+  #words b { font-size: 7.8vh; } #words span { display: block; font-size: 4.4vh; margin-top: -.8vh; }
+  #go { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 700 22px "Andika", sans-serif; min-height: 56px; padding: 10px 30px; border: 0; border-radius: 10px; background: #ffd65c; color: #211c1b; cursor: pointer; }
+  .exporting #go, #go[hidden] { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A talking drum plays the tune of a word"></canvas>
+<div id="words"></div>
+<button id="go" hidden>Play</button>
+<script defer src="../../media-map.bba63fc3d948.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
