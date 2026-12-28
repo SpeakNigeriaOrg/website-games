@@ -1,6 +1,128 @@
 {
  "note": "Made by build.mjs. Do not edit.",
  "history": {
+  "lagbara": {
+   "yo": "lágbára",
+   "en": "is strong",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "to have"
+    },
+    {
+     "yo": "agbára",
+     "en": "strength"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "lewa": {
+   "yo": "lẹ́wà",
+   "en": "is beautiful",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "to have"
+    },
+    {
+     "yo": "ẹwà",
+     "en": "beauty",
+     "say": "kit:ewa_beauty"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "lowo": {
+   "yo": "lówó",
+   "en": "is rich",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "to have"
+    },
+    {
+     "yo": "owó",
+     "en": "money"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "irori": {
+   "yo": "ìrọ̀rí",
+   "en": "a pillow",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "rọ̀",
+     "en": "to be soft"
+    },
+    {
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    }
+   ],
+   "seam": [
+    1,
+    3
+   ]
+  },
+  "ewedu": {
+   "yo": "ewédú",
+   "en": "a soup leaf",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ewé",
+     "en": "leaf",
+     "say": "kit:ewe_leaf"
+    },
+    {
+     "yo": "dú",
+     "en": "to be dark"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "ilera": {
+   "yo": "ìlera",
+   "en": "health",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "le",
+     "en": "to be firm"
+    },
+    {
+     "yo": "ara",
+     "en": "body",
+     "say": "kit:ara_body"
+    }
+   ],
+   "seam": [
+    1,
+    3
+   ]
+  },
   "kukuru": {
    "yo": "kúkúrú",
    "en": "short",
@@ -191,6 +313,22 @@
     1.83
    ],
    "end": 2.77
+  },
+  "kit:ewa_beauty": {
+   "yo": "ẹwà",
+   "audio": "audio/aee3d164-285c-4ea2-8b10-bef0abab8e25.mp3"
+  },
+  "kit:ori_head": {
+   "yo": "orí",
+   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
+  },
+  "kit:ewe_leaf": {
+   "yo": "ewé",
+   "audio": "audio/7f5268ea-0c81-41df-b9de-23e301c22598.mp3"
+  },
+  "kit:ara_body": {
+   "yo": "ara",
+   "audio": "audio/89310098-56ed-469f-ace6-c94f13b9714e.mp3"
   },
   "kit:mo_clean": {
    "yo": "mọ́",
@@ -1058,6 +1196,232 @@
       }
      ],
      "say": "ex:cbb0c800"
+    }
+   }
+  ],
+  "same": [
+   {
+    "t": "The palm tree",
+    "pic": "palm",
+    "act": "Pull him up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "He is as tall as a palm tree.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "he"
+      },
+      {
+       "yo": "ga",
+       "en": "is tall"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "ọ̀pẹ",
+       "en": "palm tree"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The honey",
+    "pic": "honey",
+    "act": "Give him a spoon of it",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is as sweet as honey.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "dùn",
+       "en": "is sweet"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "oyin",
+       "en": "honey"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The bitter leaf",
+    "pic": "bitter",
+    "act": "Give him a leaf",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is as bitter as bitter leaf.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "korò",
+       "en": "is bitter"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "ewúro",
+       "en": "bitter leaf"
+      }
+     ]
+    },
+    "then": {
+     "en": "The aftertaste of bitter leaf is sweet.",
+     "words": [
+      {
+       "yo": "Adùn",
+       "en": "sweetness"
+      },
+      {
+       "yo": "ní",
+       "en": "it is that"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "gbẹ̀hìn",
+       "en": "comes after"
+      },
+      {
+       "yo": "ewúro",
+       "en": "bitter leaf"
+      }
+     ]
+    }
+   }
+  ],
+  "sayings": [
+   {
+    "t": "The pepper",
+    "pic": "pepper",
+    "act": "Let him bite into it",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Pepper is small, but its fight is bigger.",
+     "words": [
+      {
+       "yo": "Ata-á",
+       "en": "pepper"
+      },
+      {
+       "yo": "kéré",
+       "en": "is small"
+      },
+      {
+       "yo": "ìjá",
+       "en": "fight"
+      },
+      {
+       "yo": "jù",
+       "en": "passes"
+      },
+      {
+       "yo": "ú",
+       "en": "it"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The toad",
+    "pic": "toad",
+    "act": "Pull the toad up as far as it goes",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The toad is only a little taller than the ground.",
+     "words": [
+      {
+       "yo": "Kékeré",
+       "en": "a little"
+      },
+      {
+       "yo": "lọ̀pọ̀lọ́",
+       "en": "it is that the toad"
+      },
+      {
+       "yo": "fi",
+       "en": "by"
+      },
+      {
+       "yo": "ga",
+       "en": "is tall"
+      },
+      {
+       "yo": "ju",
+       "en": "passes"
+      },
+      {
+       "yo": "ilẹ̀",
+       "en": "ground"
+      },
+      {
+       "yo": "lọ",
+       "en": "goes"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The dancer",
+    "pic": "dance",
+    "act": "Bring him to the drum",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Short is good for dancing.",
+     "words": [
+      {
+       "yo": "Kúkúrú",
+       "en": "short"
+      },
+      {
+       "yo": "yẹ",
+       "en": "suits"
+      },
+      {
+       "yo": "ijó",
+       "en": "dance"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The present",
+    "pic": "gift",
+    "act": "Give her the yams",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is too much!",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "pọ̀jù",
+       "en": "is too much"
+      }
+     ]
     }
    }
   ],

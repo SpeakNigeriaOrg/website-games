@@ -5,22 +5,25 @@
 // @run yoruba/describing --query=check=top
 // @run yoruba/describing --query=check=do1
 // @run yoruba/describing --query=check=do2
+// @run yoruba/describing --query=check=do3
 // @run yoruba/describing --query=check=which
 // @run yoruba/describing --query=check=gate
 // @run yoruba/describing --query=check=rest
 // @run yoruba/describing --query=check=top SIZE=360x640
 // @run yoruba/describing --query=check=do1 SIZE=360x640
 // @run yoruba/describing --query=check=do2 SIZE=360x640
+// @run yoruba/describing --query=check=do3 SIZE=360x640
 // @run yoruba/describing --query=check=which SIZE=360x640
 // @run yoruba/describing --query=check=gate SIZE=360x640
 // @run yoruba/describing --query=check=rest SIZE=360x640
 // @run yoruba/describing --query=check=top SIZE=1280x760
 // @run yoruba/describing --query=check=do1 SIZE=1280x760
 // @run yoruba/describing --query=check=do2 SIZE=1280x760
+// @run yoruba/describing --query=check=do3 SIZE=1280x760
 // @run yoruba/describing --query=check=which SIZE=1280x760
 // @run yoruba/describing --query=check=gate SIZE=1280x760
 // @run yoruba/describing --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { like: 'do1', edge: 'do2', sayings: 'do2' }; // seven parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { like: 'do1', edge: 'do2', same: 'do3', sayings: 'do3' }; // seven parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.DESCRIBING?.ready, 'painted'); const { DATA: D, scenes } = DESCRIBING, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');

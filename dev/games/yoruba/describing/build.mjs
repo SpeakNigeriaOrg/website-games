@@ -36,13 +36,30 @@ const M = {
     { t: 'The water', pic: 'hot', act: 'Put the pot on the fire', undo: again, row: sent('fd59f124', 'The water is already hot.', ['water', 'the', 'already', 'is hot']), p: ['Without {ti} you would only say that the water is hot. With {ti} you say that it has got there.'] },
     { t: 'The rabbit', pic: 'tiny', act: 'Lift the leaf', undo: again, row: sent('cbb0c800', 'The baby rabbit is very small.', ['child', 'rabbit', 'the', 'is small', 'very']), p: ['{ọmọ ehoro} is the child of a rabbit.'] }
   ],
+  same: [
+    { t: 'The palm tree', pic: 'palm', act: 'Pull him up', undo: again, row: line('Ó ga bí ọ̀pẹ', 'He is as tall as a palm tree.', 'he', 'is tall', 'like', 'palm tree'), p: ['{bí} is like. This is not said to measure anybody. For that there is {tó}, as with the tree and the house.'] },
+    { t: 'The honey', pic: 'honey', act: 'Give him a spoon of it', undo: again, row: line('Ó dùn bí oyin', 'It is as sweet as honey.', 'it', 'is sweet', 'like', 'honey'), p: ['{dùn} is for everything that is pleasant: food, a voice, and even your inside, when you are happy. <a href="../feelings/">More on the page about feelings.</a>'] },
+    { t: 'The bitter leaf', pic: 'bitter', act: 'Give him a leaf', undo: again, row: line('Ó korò bí ewúro', 'It is as bitter as bitter leaf.', 'it', 'is bitter', 'like', 'bitter leaf'), then: line('Adùn ní ń gbẹ̀hìn ewúro', 'The aftertaste of bitter leaf is sweet.', 'sweetness', 'it is that', '-ing', 'comes after', 'bitter leaf'), p: ['{ewúro} is a leaf that people eat, and the proverb says what happens when you go on chewing. {adùn}, sweetness, is made from {dùn}.'] }
+  ],
+  sayings: [
+    { t: 'The pepper', pic: 'pepper', act: 'Let him bite into it', undo: again, row: line('Ata-á kéré ìjá jù ú', 'Pepper is small, but its fight is bigger.', 'pepper', 'is small', 'fight', 'passes', 'it'), p: ['The {á} after {ata}, pepper, is only heard: the end of the word stays up for a moment before the verb. Owomoyela writes it out.'] },
+    { t: 'The toad', pic: 'toad', act: 'Pull the toad up as far as it goes', undo: again, row: line('Kékeré lọ̀pọ̀lọ́ fi ga ju ilẹ̀ lọ', 'The toad is only a little taller than the ground.', 'a little', 'it is that the toad', 'by', 'is tall', 'passes', 'ground', 'goes'), p: ['This is the sentence about the tree and the house once more, with {kékeré} at the front to say by how much.'] },
+    { t: 'The dancer', pic: 'dance', act: 'Bring him to the drum', undo: again, row: line('Kúkúrú yẹ ijó', 'Short is good for dancing.', 'short', 'suits', 'dance'), p: ['Here {kúkúrú} stands alone and means the short one, or being short.'] },
+    { t: 'The present', pic: 'gift', act: 'Give her the yams', undo: again, row: line('Ó ti pọ̀jù', 'It is too much!', 'it', 'already', 'is too much'), p: ['This is a polite thing to say when somebody gives you a present. {Ó ti dára jù} is another: it is too nice. Without {ti}, {ó pọ̀jù} is what you say to a trader about the price.'] }
+  ],
   edge: [
     { t: 'What is it?', pic: 'basket', act: 'Lift the lid', undo: again, row: line('Ajá ni', 'It is a dog.', DOG, 'it is'), p: ['To say what a thing is, there is {ni}, which stands behind it. {jẹ́} stands between two names and says that this one is one of those: [[Ẹkùn jẹ́ ẹranko tó lágbára.|ex:f36094d5]] A leopard is a strong animal.'] },
     { t: 'Where is it?', pic: 'under', act: 'Bring the dog to the table', undo: again, row: line('Ajá náà wà lábẹ́ tábìlì', 'The dog is under the table.', DOG, NAA, 'is', 'under', 'table'), then: sent('100e892b', 'The dog is lying under the table.', ['dog', 'the', 'lies', 'under', 'table']), p: ['To say where a thing is, there is {wà}. But if you say how it is there, lying or standing, that verb is enough.'] },
     { t: 'What is it like?', pic: 'grow', act: 'Pull the dog bigger', undo: again, row: line('Ajá náà tóbi', 'The dog is big.', DOG, NAA, TOBI), p: ['To say what a thing is like, there is nothing. The describing word does it alone.'] }
   ]
 };
-const HISTORY = {
+const NI = s('ní', 'to have'), I = s('ì', ''), HISTORY = {
+  lagbara: J(s('lágbára', 'is strong'), [NI, s('agbára', 'strength')], [1], { loses: 1 }),
+  lewa: J(s('lẹ́wà', 'is beautiful'), [NI, k('ewa_beauty', 'beauty', 'ẹwà')], [1], { loses: 1 }),
+  lowo: J(s('lówó', 'is rich'), [NI, s('owó', 'money')], [1], { loses: 1 }),
+  irori: J(s('ìrọ̀rí', 'a pillow'), [I, s('rọ̀', 'to be soft'), k('ori_head', 'head', 'orí')], [1, 3], { loses: 1 }),
+  ewedu: J(s('ewédú', 'a soup leaf'), [k('ewe_leaf', 'leaf', 'ewé'), s('dú', 'to be dark')], [3]),
+  ilera: J(s('ìlera', 'health'), [I, s('le', 'to be firm'), k('ara_body', 'body', 'ara')], [1, 3], { loses: 1 }),
   kukuru: J(s('kúkúrú', 'short'), [s('kú', 'its beginning, once more'), s('kúrú', 'is short')], [2]),
   giga: J(s('gíga', 'tall'), [s('gí', 'its beginning, once more'), GA], [2]),
   lile: J(s('líle', 'hard'), [s('lí', 'its beginning, once more'), s('le', 'is hard')], [2])
@@ -76,7 +93,19 @@ const PAGE = [
   { part: 5, h: 'Where there is a word for “is”' },
   { id: 'edge', before: ['One dog, three questions. For two of them Yorùbá has a word for “is”.'], at: [moments('edge', M.edge)] },
 
-  { part: 6, h: 'Look and choose', p: ['Now without any English. Look at the picture and hang up the missing word.'] },
+  { part: 6, h: 'Having it', p: ['Some qualities are things that you have. To be strong is to have strength, and to be beautiful is to have beauty. {ní}, to have, turns into {l} and runs together with the word behind it.'] },
+  { id: 'having', at: [cloths('lagbara', 'lewa', 'lowo')], after: ['These words do not get longer beside a noun. A strong person is {alágbára}, one who has strength, and a beautiful one is {arẹwà}.'], q: 'From Rowlands’ Teach Yourself Yoruba.' },
+
+  { part: 7, h: 'Describing words inside other words' },
+  { id: 'inside', at: [cloths('irori', 'ewedu', 'ilera')], after: ['To be proud is {gbéra ga}: {gbé}, to carry, {ara}, the body, and {ga}, to be tall. A proud person carries their body high.'], q: 'The parts of these words are from Wiktionary.' },
+
+  { part: 8, h: 'As sweet as honey' },
+  { id: 'same', at: [moments('same', M.same)], q: 'The three comparisons are in Wiktionary, and the proverb is in the collection of the University of Nebraska.' },
+
+  { part: 9, h: 'What people say' },
+  { id: 'sayings', at: [moments('sayings', M.sayings)], after: ['And one without a picture: {Ìwà lẹwà}. Character is beauty.'], q: 'Numbers 1363, 405, 3841 and 2750 in Oyekan Owomoyela’s collection of proverbs. The present is from Rowlands’ Teach Yourself Yoruba.' },
+
+  { part: 10, h: 'Look and choose', p: ['Now without any English. Look at the picture and hang up the missing word.'] },
   { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture, and a sentence with one word missing"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo"></button><button type="button" lang="yo"></button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`] }
 ];
 const PAIRS = [['small', '{kéré}', `[[kékeré|${KEKERE.say}]]`], ['big', '{tóbi}', `[[ńlá|${NLA.say}]]`], ['tall', `[[ga|${GA.say}]]`, '{gíga}'], ['short', '{kúrú}', '{kúkúrú}'], ['hot', '{gbóná}', '{gbígbóná}'], ['cold', `[[tutù|${COLD.say}]]`, '{tútù}'], ['hard', '{le}', '{líle}'], ['bad', '{burú}', '{búburú}']];
@@ -88,7 +117,7 @@ ${PAIRS.map(([en, v, n]) => `<tr><td>${en}</td><td>${prose(v)}</td><td>${prose(n
 </tbody></table>
 </div>
 </section>`;
-const TOC = [['What is it like?', 'Ripe, clean, dirty, hot and very small.', 'Like'], ['Taller than the house:', 'reaching and passing.', 'Taller'], ['Which one?', 'Six dogs, and the words that send them away.', 'Which'], ['Is small, and small:', 'why the word gets longer.', 'Two forms'], ['Where there is a word for “is”:', 'what it is and where it is.', 'Is'], ['Look and choose:', 'pictures without English.', 'Choose']];
+const TOC = [['What is it like?', 'Ripe, clean, dirty, hot and very small.', 'Like'], ['Taller than the house:', 'reaching and passing.', 'Taller'], ['Which one?', 'Six dogs, and the words that send them away.', 'Which'], ['Is small, and small:', 'why the word gets longer.', 'Two forms'], ['Where there is a word for “is”:', 'what it is and where it is.', 'Is'], ['Having it:', 'strong, beautiful and rich.', 'Having'], ['Describing words inside other words:', 'a pillow, a soup and health.', 'Inside'], ['As sweet as honey:', 'a palm tree, honey and a bitter leaf.', 'As … as'], ['What people say:', 'a pepper, a toad, a dancer and a present.', 'Sayings'], ['Look and choose:', 'pictures without English.', 'Choose']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'describing/', title = 'Describing things in Yorùbá';
 const desc = 'Kéré is not “small” but “is small”. In Yorùbá a describing word is a verb, so nothing stands for “is”. Pull a cap from too small to too big and watch the words change.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['kéré', 'tóbi', 'kékeré', 'ńlá', 'ga', 'jù'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Describing things', item: url }] }];
