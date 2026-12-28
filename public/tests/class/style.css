@@ -81,3 +81,4 @@ button:focus-visible, input:focus-visible { outline: 4px solid var(--blue); outl
 }
 @media (max-width: 760px) and (orientation: portrait) and (max-height: 760px) { .hole { margin: 50px 0 34px; } .teacher #says { font-size: 18px; bottom: calc(var(--floor) - 31px); } .teacher .tag { font-size: 14px; } .animal .face { width: 50px; } .row { min-height: 74px; } .moment { min-height: 56px; } .moment small { font-size: 13px; } .item { min-height: 62px; flex-basis: 270px; } }
 @media (prefers-reduced-motion: reduce) { .glow, .paw, .pop.on { animation-timing-function: steps(1); } .whose .face, .my #edge, .dots i { animation: none; } }
+.who .line { display: block; font-weight: 400; font-size: 14px; color: #4d443c; white-space: normal; } .report { align-self: flex-start; min-height: 44px; }

@@ -26,6 +26,7 @@ Every message without `r` is passed on unread: a child's to the teacher (with `f
 | | | |
 |---|---|---|
 | child | `{k:'here', animal, rtt, sound, device}` | here I am; the animal I tapped, or null; how slow my line is; whether my browser allows sound; this device's number for this class |
+| child | `{k:'line', rtt, sound, drops}` | every ten seconds: how slow my line is, whether sound is on, how often the line was lost since the page was loaded. Only for the leader's list; nothing is sent back |
 | child | `{k:'tap', thing}` | I touched this |
 | child | `{k:'drop', thing, put:{zone, at}}` | I carried this there and let go. `zone`: table, bed, floor or, for the shoes, a person, the tap or the tub; `at`: metres in the room. From the child who has the turn, or from any child with Everybody. The teacher's page checks that the thing can be carried and that there is such a place; a child's page that gets no answer in four seconds puts the thing back |
 | teacher | `{k:'room', n, mode, who, spot, names, yaw, taken, S}` | everything as it is now. `mode` watch, turn or all; `S` is The Playroom's own state. To one child it also has `you` (your animal, or null: choose), `yours` (the animal you were before your page was loaded again, the only one it then offers) and `fresh` (put your room into this state). `taken` also holds the animals of children who are away, as long as there are others to pick |

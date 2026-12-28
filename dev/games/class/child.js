@@ -2,7 +2,7 @@
 import * as R from '../space-play/room.js';
 import * as play from '../space-play/play.js';
 import { sfx } from '../engine/engine.js';
-import { connect } from './wire.js';
+import { connect, steady } from './wire.js';
 import { ANIMALS } from './words.js';
 import { find, hush, wake, awake, onAwake, play as say, LOG } from './sound.js';
 import { $, el, face, light, wobble, unlight, spotlight, names, write, pick, visible, hover } from './stage.js';
@@ -27,6 +27,8 @@ export function open(code) {
   let told = null; const here = () => { told = awake(); wire.send({ k: 'here', animal: want ?? me, rtt: Math.round(wire.rtt), sound: told, device }); };
   /** The teacher is told when this device's sound comes on or goes off. */
   const tell = () => { if (room && teacher && told !== awake()) here(); }; onAwake(tell);
+  // how this device's line is, for the leader's list; it changes nothing in the room
+  const line = () => { if (me && teacher && wire.up) wire.send({ k: 'line', rtt: Math.round(wire.rtt), sound: awake(), drops: wire.drops }); }; steady(10000, () => { if (!over) line(); });
   function choose(a) { wake().then(here); sfx.pop(); want = a; const now = wire.now(); say(find({ word: ANIMALS[a].word }), now + 60, wire.now, 'me'); here(); draw(); }
 
   function draw() {
@@ -58,7 +60,7 @@ export function open(code) {
       if (m.S) { const at = m.n; acting.then(() => { if (n === at) adopt(m.S); }); }
     }
   }
-  function bye(r) { over = true; hush(); document.body.dataset.state = 'bye'; document.body.classList.remove('my', 'all'); const [icon, text, more] = { full: ['🏠', 'This class is full', 'Six children are already here. Please tell the teacher in the call.'], over: ['👋', 'Class is over', 'See you next time! Every class has a new link from your teacher.'], out: ['👋', 'See you later', 'You have left the class. You can go on talking in the call.'] }[r]; box.replaceChildren(el('div', 'bye', el('i', '', icon), el('h1', '', text), el('p', '', more))); }
+  function bye(r) { over = true; hush(); document.body.dataset.state = 'bye'; document.body.classList.remove('my', 'all'); const [icon, text, more] = { full: ['🏠', 'This class is full', 'Six people have already joined. Please tell the teacher in the call.'], over: ['👋', 'Class is over', 'See you next time! Every class has a new link from your teacher.'], out: ['👋', 'See you later', 'You have left the class. You can go on talking in the call.'] }[r]; box.replaceChildren(el('div', 'bye', el('i', '', icon), el('h1', '', text), el('p', '', more))); }
 
   // ---- a touch counts from the touch itself: a small hand presses, slides and stays. Only on something loose it waits to see whether the
   // hand sets off with it. Then the thing hangs under the finger, on this device; where it is let go is a wish like any other

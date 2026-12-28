@@ -1,6 +1,6 @@
 # The class relay on Cloudflare
 
-Class mode (`dev/games/class/`) needs one small thing on the internet: something that passes messages between a teacher's page and up to six children's pages. This is it. It knows nothing about rooms, words or children. **It has not been deployed.** On this machine `node tools/class/relay.mjs` does the same job.
+Class mode (`dev/games/class/`) needs one small thing on the internet: something that passes messages between a teacher's page and up to six children's pages. This is it. It knows nothing about rooms, words or children. **It was put online on 28 December 2026**, at the address in `dev/games/class/config.js`. On this machine `node tools/class/relay.mjs` does the same job.
 
 ## To put it on the internet
 
@@ -8,10 +8,10 @@ You need the Cloudflare account the games site is on. No card and no paid plan.
 
 1. In `wrangler.toml`, check that `ALLOWED_ORIGINS` has the address the class page will be opened from.
 2. `cd class-relay`, then `npx wrangler login` (a browser window asks you to allow it), then `npx wrangler deploy`. It prints an address like `https://speaknigeria-class-relay.<account>.workers.dev`.
-3. In `dev/games/class/config.js`, set `RELAY` to that address with `wss://` in place of `https://`.
-4. Put the class page on the site like any other game (`node tools/assemble_site.mjs`, commit `public/`).
+3. In `dev/games/class/config.js`, `ONLINE` is that address with `wss://` in place of `https://`. It changes only if the account or the name does.
+4. Put the class page on the site with the other trial games (`node tools/assemble_site.mjs --tests`, commit `public/`).
 
-**The password:** pages under `/tests/` ask for the trial password (`functions/tests/_middleware.js`), so every family would have to type it. Either put the class page outside `/tests/`, or give the families the password with the link.
+**The password:** pages under `/tests/` ask for the trial password (`functions/tests/_middleware.js`), but a class link (`/tests/class/?c=CODE`) opens without it. The teacher who starts a class still needs the password.
 
 To take it away again: `npx wrangler delete`.
 

@@ -1,5 +1,6 @@
-// Where the class relay is: the one line to change when the class goes on the internet (class-relay/README.md), e.g. 'wss://speaknigeria-class-relay.<account>.workers.dev'.
-export const RELAY = `ws://${location.hostname}:8123`; // the relay on this machine: node tools/class/relay.mjs
+// Where the class relay is. Online it is the one on Cloudflare (class-relay/README.md); anywhere else, the one on the machine the page came from: node tools/class/relay.mjs
+const ONLINE = 'wss://speaknigeria-class-relay.morning-shadow-71a0.workers.dev';
+export const RELAY = location.hostname === 'games.speaknigeria.org' ? ONLINE : `ws://${location.hostname}:8123`;
 
 /** On this machine only, ?relay=ws://localhost:9000 tries another one (the checks do), and the link for the children carries it along. */
 const tried = ['localhost', '127.0.0.1'].includes(location.hostname) ? new URLSearchParams(location.search).get('relay') : null;
