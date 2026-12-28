@@ -1,6 +1,62 @@
 {
  "note": "Made by build.mjs. Do not edit.",
  "history": {
+  "funfun": {
+   "yo": "funfun",
+   "en": "white",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "fun",
+     "en": "to be white"
+    },
+    {
+     "yo": "fun",
+     "en": "to be white"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "dudu": {
+   "yo": "dúdú",
+   "en": "dark",
+   "say": "cut:55280e75:4-4",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "dú",
+     "en": "to be dark"
+    },
+    {
+     "yo": "dú",
+     "en": "to be dark"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "ewedu": {
+   "yo": "ewédú",
+   "en": "a green soup",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ewé",
+     "en": "leaf",
+     "say": "kit:ewe_leaf"
+    },
+    {
+     "yo": "dú",
+     "en": "to be dark"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
   "eedu": {
    "yo": "èédú",
    "en": "charcoal",
@@ -30,7 +86,7 @@
     },
     {
      "yo": "fun",
-     "en": "is white"
+     "en": "to be white"
     }
    ],
    "seam": [
@@ -226,6 +282,71 @@
   "dudu",
   "funfun"
  ],
+ "cold": {
+  "eleja": {
+   "yo": "ẹlẹ́ja",
+   "en": "a fish seller",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "ẹja",
+     "en": "fish"
+    }
+   ]
+  },
+  "onile": {
+   "yo": "onílé",
+   "en": "a landlord",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "ilé",
+     "en": "house"
+    }
+   ]
+  },
+  "elemu": {
+   "yo": "ẹlẹ́mu",
+   "en": "a palm wine seller",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "ẹmu",
+     "en": "palm wine"
+    }
+   ]
+  },
+  "oloja": {
+   "yo": "ọlọ́jà",
+   "en": "a market trader",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market"
+    }
+   ]
+  }
+ },
+ "coldOrder": [
+  "eleja",
+  "onile",
+  "elemu",
+  "oloja"
+ ],
+ "coldAsk": "What does this person have?",
  "moments": {
   "turn": [
    {
@@ -323,6 +444,214 @@
        "en": "white"
       }
      ]
+    }
+   }
+  ],
+  "birds": [
+   {
+    "t": "The white bird",
+    "pic": "egret",
+    "act": "Bring the bird down to the house",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The cattle egret goes to the house of the chalk seller.",
+     "words": [
+      {
+       "yo": "lékèélékèé",
+       "en": "cattle egret"
+      },
+      {
+       "yo": "a",
+       "en": ""
+      },
+      {
+       "yo": "yalé",
+       "en": "goes to the house"
+      },
+      {
+       "yo": "ẹlẹ́fun",
+       "en": "chalk seller"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The blue bird",
+    "pic": "turaco",
+    "act": "Bring the bird down to the house",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The blue turaco goes to the house of the indigo seller.",
+     "words": [
+      {
+       "yo": "agbe",
+       "en": "blue turaco"
+      },
+      {
+       "yo": "a",
+       "en": ""
+      },
+      {
+       "yo": "yalé",
+       "en": "goes to the house"
+      },
+      {
+       "yo": "aláró",
+       "en": "indigo seller"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The red bird",
+    "pic": "aluko",
+    "act": "Bring the bird down to the house",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The red turaco goes to the house of the camwood seller.",
+     "words": [
+      {
+       "yo": "àlùkò",
+       "en": "red turaco"
+      },
+      {
+       "yo": "a",
+       "en": ""
+      },
+      {
+       "yo": "yalé",
+       "en": "goes to the house"
+      },
+      {
+       "yo": "olósùn",
+       "en": "camwood seller"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Who owns the colour?",
+    "pic": "two",
+    "act": "Take them down to the pots",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "One bird owns the blue dye, the other the red.",
+     "words": [
+      {
+       "yo": "Agbe",
+       "en": "blue turaco"
+      },
+      {
+       "yo": "ló",
+       "en": "it is who"
+      },
+      {
+       "yo": "laró",
+       "en": "owns indigo"
+      },
+      {
+       "yo": "àlùkò",
+       "en": "red turaco"
+      },
+      {
+       "yo": "ló",
+       "en": "it is who"
+      },
+      {
+       "yo": "losùn",
+       "en": "owns camwood"
+      }
+     ]
+    }
+   }
+  ],
+  "sellers": [
+   {
+    "t": "Chalk",
+    "pic": "chalk",
+    "act": "Put the chalk on her table",
+    "undo": "Touch it to do it again",
+    "blank": 1,
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "oní",
+       "en": "one who has"
+      },
+      {
+       "yo": "ẹfun",
+       "en": "chalk"
+      }
+     ],
+     "made": "ẹlẹ́fun",
+     "is": "a chalk seller"
+    }
+   },
+   {
+    "t": "Indigo",
+    "pic": "indigo",
+    "act": "Put the indigo on his table",
+    "undo": "Touch it to do it again",
+    "blank": 1,
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "oní",
+       "en": "one who has"
+      },
+      {
+       "yo": "aró",
+       "en": "indigo"
+      }
+     ],
+     "made": "aláró",
+     "is": "an indigo seller"
+    }
+   },
+   {
+    "t": "Camwood",
+    "pic": "camwood",
+    "act": "Put the camwood on her table",
+    "undo": "Touch it to do it again",
+    "blank": 1,
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "oní",
+       "en": "one who has"
+      },
+      {
+       "yo": "osùn",
+       "en": "camwood"
+      }
+     ],
+     "made": "olósùn",
+     "is": "a camwood seller"
+    }
+   },
+   {
+    "t": "Palm oil",
+    "pic": "oilseller",
+    "act": "Put the oil on his table",
+    "undo": "Touch it to do it again",
+    "blank": 1,
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "oní",
+       "en": "one who has"
+      },
+      {
+       "yo": "epo",
+       "en": "oil"
+      }
+     ],
+     "made": "elépo",
+     "is": "a palm oil seller"
     }
    }
   ],
@@ -570,41 +899,6 @@
   ],
   "sayings": [
    {
-    "t": "Two birds",
-    "pic": "two",
-    "act": "Take them down to the pots",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "One bird owns the blue dye, the other the red.",
-     "words": [
-      {
-       "yo": "Agbe",
-       "en": "blue turaco"
-      },
-      {
-       "yo": "ló",
-       "en": "it is who"
-      },
-      {
-       "yo": "laró",
-       "en": "owns indigo"
-      },
-      {
-       "yo": "àlùkò",
-       "en": "red turaco"
-      },
-      {
-       "yo": "ló",
-       "en": "it is who"
-      },
-      {
-       "yo": "losùn",
-       "en": "owns camwood"
-      }
-     ]
-    }
-   },
-   {
     "t": "White clothes",
     "pic": "stall",
     "act": "Bring the girl to the oil seller",
@@ -639,6 +933,57 @@
       {
        "yo": "elépo",
        "en": "oil seller"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The camwood bowl",
+    "pic": "bowl",
+    "act": "Turn the bowl over",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The camwood bowl is never so empty that it cannot spoil white cloth.",
+     "words": [
+      {
+       "yo": "Kì",
+       "en": "never"
+      },
+      {
+       "yo": "í",
+       "en": ""
+      },
+      {
+       "yo": "tán",
+       "en": "is finished"
+      },
+      {
+       "yo": "nígbá",
+       "en": "in the bowl"
+      },
+      {
+       "yo": "osùn",
+       "en": "camwood"
+      },
+      {
+       "yo": "kó",
+       "en": "so that"
+      },
+      {
+       "yo": "má",
+       "en": "not"
+      },
+      {
+       "yo": "ba",
+       "en": "spoil"
+      },
+      {
+       "yo": "àlà",
+       "en": "white cloth"
+      },
+      {
+       "yo": "jẹ́",
+       "en": "spoil"
       }
      ]
     }

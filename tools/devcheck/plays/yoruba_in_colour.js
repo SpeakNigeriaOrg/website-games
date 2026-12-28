@@ -4,23 +4,26 @@
 // @realtime
 // @run yoruba/in-colour --query=check=top
 // @run yoruba/in-colour --query=check=do1
+// @run yoruba/in-colour --query=check=new
 // @run yoruba/in-colour --query=check=do2
 // @run yoruba/in-colour --query=check=do3
 // @run yoruba/in-colour --query=check=seek
 // @run yoruba/in-colour --query=check=rest
 // @run yoruba/in-colour --query=check=top SIZE=360x640
 // @run yoruba/in-colour --query=check=do1 SIZE=360x640
+// @run yoruba/in-colour --query=check=new SIZE=360x640
 // @run yoruba/in-colour --query=check=do2 SIZE=360x640
 // @run yoruba/in-colour --query=check=do3 SIZE=360x640
 // @run yoruba/in-colour --query=check=seek SIZE=360x640
 // @run yoruba/in-colour --query=check=rest SIZE=360x640
 // @run yoruba/in-colour --query=check=top SIZE=1280x760
 // @run yoruba/in-colour --query=check=do1 SIZE=1280x760
+// @run yoruba/in-colour --query=check=new SIZE=1280x760
 // @run yoruba/in-colour --query=check=do2 SIZE=1280x760
 // @run yoruba/in-colour --query=check=do3 SIZE=1280x760
 // @run yoruba/in-colour --query=check=seek SIZE=1280x760
 // @run yoruba/in-colour --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { turn: 'do1', like: 'do1', stripe: 'do2', cook: 'do2', sayings: 'do3', riddles: 'do3' }; // six parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { birds: 'new', sellers: 'new', turn: 'do1', like: 'do1', stripe: 'do2', cook: 'do2', sayings: 'do3', riddles: 'do3' }; // seven parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.COLOURS?.ready, 'painted'); const { DATA: D, scenes } = COLOURS, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
@@ -90,6 +93,8 @@ for (const s of kind('moments')) {
   }
 }
 if (does('rest')) {
+// ---- read cold: a wrong picture says what it is, the right one is taken
+for (const s of kind('cold')) { await see(s); for (let i = 0; i < 4; i++) { const w = D.cold[s.want], wrong = s.keys.find((k) => k !== s.want); reach(s, 'p-' + s.want); await order([], () => b(s, 'p-' + wrong).click(), 'a wrong picture'); must(!s.right && s.says.textContent.includes(D.cold[wrong].of[1].en), 'a wrong picture is taken'); const key = s.want; await order(w.of.map((p) => p.say).filter(Boolean), () => b(s, 'p-' + key).click(), w.yo); must(s.right && s.says.textContent.startsWith('Yes') && !s.next.hidden, w.yo + ' is not taken'); await shot('cold-' + key); s.next.click(); await wait(200); n++; } must(!s.done.size, 'it does not begin again'); }
 // ---- cloths, and the planks that open for a person
 for (const s of kind('seam')) {
   await see(s); await order(s.w.say ? [s.w.say] : [], () => b(s, 'c').click(), s.w.yo); await until(() => b(s, 'o0') && !b(s, 'o0').hidden, 'what is under ' + s.w.yo); const out = s.box.closest('.cloths').nextElementSibling;

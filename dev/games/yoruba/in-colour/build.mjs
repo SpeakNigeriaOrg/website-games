@@ -16,11 +16,24 @@ const DYE_P = [
 // ---- pictures
 const again = 'Touch it to do it again', DONKEY = k('ketekete_donkey', 'donkey', 'kẹ́tẹ́kẹ́tẹ́'), LEAF = k('ewe_leaf', 'leaf', 'ewé'), BIRD = k('eye_bird', 'bird', 'ẹyẹ');
 const ZEBRA = { ...row('A zebra', DONKEY, s('abìlà', 'striped')), say: k('ketekete_abila_zebra', 'zebra', 'kẹ́tẹ́kẹ́tẹ́ abìlà').say };
+const ONI = s('oní', 'one who has'), CHALK = s('ẹfun', 'chalk');
 const M = {
   turn: [
     { t: 'The bird', pic: 'dip', act: 'Take the bird through the dye', undo: again, row: line('Ẹyẹ yẹn dúdú', 'That bird is black.', BIRD, 'that', { ...DARK, en: 'is black' }), p: ['There is no word for “is” here. {dúdú} is used as a verb here and means “is black”.'] },
     { t: 'The plantain', pic: 'ripen', act: 'Take the sun across the sky', undo: again, row: sent('1da626ce', 'This plantain is ripe.', ['plantain', '', 'this', 'already', 'ripened']), p: ['A green one is called {ọ̀gẹ̀dẹ̀ dúdú}, a dark one. As the sun ripens it, it turns yellow, and {pọ́n} says both things at once: to ripen and to turn red. A yellow plantain has turned red, because yellow belongs to {pupa}.'] },
     { t: 'The ram', pic: 'ram', act: 'Take the ram across the river', undo: again, row: line('Àgbò dúdú kọjá odò ó di funfun', 'The black ram crossed the river and became white.', 'ram', { ...DARK, en: 'black' }, 'crossed', 'river', 'it', 'became', 'white'), p: ['The small word {di} means to become. It stands in front of what the ram is now. This is a Yorùbá proverb.'] }
+  ],
+  birds: [
+    { t: 'The white bird', pic: 'egret', act: 'Bring the bird down to the house', undo: again, row: line('lékèélékèé a yalé ẹlẹ́fun', 'The cattle egret goes to the house of the chalk seller.', 'cattle egret', '', 'goes to the house', 'chalk seller'), p: ['What is white goes to what is white. Chalk is {ẹfun}, and {funfun} has the same {fun} in it, “to be white”.'] },
+    { t: 'The blue bird', pic: 'turaco', act: 'Bring the bird down to the house', undo: again, row: line('agbe a yalé aláró', 'The blue turaco goes to the house of the indigo seller.', 'blue turaco', '', 'goes to the house', 'indigo seller'), p: ['{aró} is indigo, the plant dye that makes cloth dark blue. Deep blue belongs to {dúdú}.'] },
+    { t: 'The red bird', pic: 'aluko', act: 'Bring the bird down to the house', undo: again, row: line('àlùkò a yalé olósùn', 'The red turaco goes to the house of the camwood seller.', 'red turaco', '', 'goes to the house', 'camwood seller'), p: ['{osùn} is a red powder made from the wood of the camwood tree. It belongs to {pupa}.'] },
+    { t: 'Who owns the colour?', pic: 'two', act: 'Take them down to the pots', undo: again, row: line('Agbe ló laró àlùkò ló losùn', 'One bird owns the blue dye, the other the red.', 'blue turaco', 'it is who', 'owns indigo', 'red turaco', 'it is who', 'owns camwood'), p: ['This is a second proverb about the same birds. In {laró} and {losùn} you hear {ní}, “to have”, joined to the name of the dye.'] }
+  ],
+  sellers: [
+    { t: 'Chalk', pic: 'chalk', act: 'Put the chalk on her table', undo: again, blank: 1, row: made(row('', ONI, CHALK), 'ẹlẹ́fun', 'a chalk seller'), p: ['{oní} means “one who has”. In front of {ẹfun} three things happen to it. Its first vowel becomes {ẹ}, the vowel that {ẹfun} begins with. Its {n} becomes {l}. Its {í} is dropped, but the high tone stays and moves to the next vowel.'] },
+    { t: 'Indigo', pic: 'indigo', act: 'Put the indigo on his table', undo: again, blank: 1, row: made(row('', ONI, s('aró', 'indigo')), 'aláró', 'an indigo seller'), p: ['{aró} begins with {a}, so the word for its seller begins with {a} as well.'] },
+    { t: 'Camwood', pic: 'camwood', act: 'Put the camwood on her table', undo: again, blank: 1, row: made(row('', ONI, s('osùn', 'camwood')), 'olósùn', 'a camwood seller'), p: ['{osùn} begins with {o}, and so does {oní}. This time the first vowel can stay as it is.'] },
+    { t: 'Palm oil', pic: 'oilseller', act: 'Put the oil on his table', undo: again, blank: 1, row: made(row('', ONI, s('epo', 'oil')), 'elépo', 'a palm oil seller'), p: ['{epo} begins with {e}, so its seller is {elépo}. There is a proverb about what happens to white clothes at that table. It is <a href="#sayings">further down the page</a>.'] }
   ],
   like: [
     { t: 'The leaf', pic: 'leaf', act: 'Lay the leaf on the cloth', undo: again, row: line('Ó dúdú bí ewé', 'It is dark like a leaf.', 'it', { ...DARK, en: 'is dark' }, 'like', LEAF), p: ['If you want to say which dark colour you mean, name something that has it. {bí} is like.'] },
@@ -34,11 +47,11 @@ const M = {
   cook: [
     { t: 'The egg', pic: 'egg', act: 'Lift off the shell', undo: again, row: line('pupa ẹyin', 'The yolk', 'red', 'egg'), p: ['The yolk is the red of the egg, although nobody would call it red in English. The white is {funfun ẹyin}, just as in English.'] },
     { t: 'The oil', pic: 'oil', act: 'Pour the oil', undo: again, row: line('epo pupa', 'Palm oil', 'oil', 'red'), p: ['Palm oil is orange. In Yorùbá it is red oil.'] },
-    { t: 'The leaves', pic: 'soup', act: 'Put the leaves into the pot', undo: again, row: made(row('', LEAF, s('dú', 'be dark')), 'ewédú', 'a green soup'), p: ['{dú} is the short word from which {dúdú} is made. The leaf that cooks into a dark green soup is the dark leaf.'] }
+    { t: 'The leaves', pic: 'soup', act: 'Put the leaves into the pot', undo: again, row: made(row('', LEAF, s('dú', 'be dark')), 'ewédú', 'a green soup'), p: ['{dú}, “to be dark”, is the short word inside {dúdú}. The leaf that cooks into a dark green soup is the dark leaf.'] }
   ],
   sayings: [
-    { t: 'Two birds', pic: 'two', act: 'Take them down to the pots', undo: again, row: line('Agbe ló laró àlùkò ló losùn', 'One bird owns the blue dye, the other the red.', 'blue turaco', 'it is who', 'owns indigo', 'red turaco', 'it is who', 'owns camwood'), p: ['Two real birds, one blue and one with red wings. {aró} is indigo, the blue dye, and {osùn} is a red powder made from camwood. Each word is joined to the word before it here.'] },
-    { t: 'White clothes', pic: 'stall', act: 'Bring the girl to the oil seller', undo: again, row: line('Aláṣọ àlà kì í jókòó sísọ̀ elépo', 'Nobody in white sits down at the oil seller’s stall.', 'one who wears', 'white cloth', 'never', '', 'sits', 'at the stall', 'oil seller'), p: ['Palm oil leaves a red stain that does not come out of a white dress.'] }
+    { t: 'White clothes', pic: 'stall', act: 'Bring the girl to the oil seller', undo: again, row: line('Aláṣọ àlà kì í jókòó sísọ̀ elépo', 'Nobody in white sits down at the oil seller’s stall.', 'one who wears', 'white cloth', 'never', '', 'sits', 'at the stall', 'oil seller'), p: ['You have met {elépo}, the oil seller. {aláṣọ} is made in the same way, from {oní} and {aṣọ}, “cloth”. Palm oil leaves a red stain that does not come out of a white dress.'] },
+    { t: 'The camwood bowl', pic: 'bowl', act: 'Turn the bowl over', undo: again, row: line('Kì í tán nígbá osùn kó má ba àlà jẹ́', 'The camwood bowl is never so empty that it cannot spoil white cloth.', 'never', '', 'is finished', 'in the bowl', 'camwood', 'so that', 'not', 'spoil', 'white cloth', 'spoil'), p: ['The bowl looks empty, but there is always a little red dust left in it. {bàjẹ́}, “to spoil”, has two parts, and what is spoilt goes between them: {ba àlà jẹ́}. <a href="../feelings/#done">It is the same when somebody makes you sad.</a>'] }
   ],
   riddles: [
     { t: 'There and back', pic: 'akara', act: 'Take it into the oil and out again', undo: again, row: line('Mò ń lọ ó funfun mò ń bọ̀ ó pupa', 'I go and it is white. I come back and it is red.', 'I', '-ing', 'go', 'it', 'is white', 'I', '-ing', 'come back', 'it', 'is red'), then: row('It is a bean cake.', s('àkàrà', 'bean cake')), p: ['Somebody goes into hot oil white and comes out reddish brown. Who is it?'] },
@@ -46,33 +59,46 @@ const M = {
   ]
 };
 // ---- words with a colour in them
+const FUN = s('fun', 'to be white'), DU = s('dú', 'to be dark');
 const HISTORY = {
+  funfun: J(s('funfun', 'white'), [FUN, FUN], [1]),
+  dudu: J(s('dúdú', 'dark', { say: DARK.say }), [DU, DU], [1]),
+  ewedu: J(s('ewédú', 'a green soup'), [LEAF, DU], [2]),
   eedu: J(s('èédú', 'charcoal'), [s('è', 'the thing that'), s('dídú', 'is black')], [1], { loses: 1 }),
-  efun: J(s('ẹfun', 'chalk'), [s('ẹ', 'the thing that'), s('fun', 'is white')], [1]),
+  efun: J(s('ẹfun', 'chalk'), [s('ẹ', 'the thing that'), FUN], [1]),
   iponju: J(s('ìpọ́njú', 'trouble'), [s('ì', ''), s('pọ́n', 'to turn red'), k('oju_eye', 'eyes', 'ojú')], [1, 4], { loses: 1 })
 };
+const sells = (yo, is, thing) => ({ yo: s(yo, is).yo, en: is, of: [ONI, thing] });
+const COLD = { eleja: sells('ẹlẹ́ja', 'a fish seller', s('ẹja', 'fish')), onile: sells('onílé', 'a landlord', s('ilé', 'house')), elemu: sells('ẹlẹ́mu', 'a palm wine seller', s('ẹmu', 'palm wine')), oloja: sells('ọlọ́jà', 'a market trader', s('ọjà', 'market')) };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
   { part: 1, h: 'It is dark, it turns red, it becomes white', p: ['A colour does not have to stay as it is. These three words can also be verbs.'] },
   { id: 'turn', at: [moments('turn', M.turn)], q: 'The plantain is one of our recordings. The bird is from Wiktionary. The ram is number 4676 in Oyekan Owomoyela’s collection of proverbs.' },
 
-  { part: 2, h: 'Dark like what?' },
+  { part: 2, h: 'Three birds and their dyes', p: ['An old proverb gives each of the three colour words a bird and a material of its own. At daybreak each bird flies to the person who sells its colour.'] },
+  { id: 'birds', at: [moments('birds', M.birds)], after: ['You can also <a href="../body/#birds">send all three birds out at dawn</a>, on the page about the body.'], q: 'Numbers 2023 and 4121 in Oyekan Owomoyela’s collection of proverbs. We have not found a grammar that explains the small {a} in the first one, so it has no English under it.' },
+  { id: 'sellers', h: 'Somebody who has it', before: ['The names of the three sellers are made in the same way, and so is the name of somebody who sells palm oil. The table is still empty. Put something on it, and the person behind it gets a name.'], at: [moments('sellers', M.sellers)], after: ['So the first sound of the word already tells you something about what is for sale. Only in front of {i}, or in front of a consonant, does {oní} stay as it is: {onílé}, “one who has a house”. It does not always mean a seller. It can be somebody who owns the thing, and it can be what a person is like. <a href="../feelings/#like">Somebody who has patience is {onísùúrù}.</a>'] },
+  { id: 'read', h: 'What does this person have?', before: ['You have not met these four words on this page. Take {oní} away from the beginning, and look for what is left.'], at: [look('cold'), '<div class="answer"><p class="says" id="cold-says" aria-live="polite"></p><button type="button" class="next" id="cold-next" hidden>Another word</button></div>'], q: 'The four words and their parts are from Wiktionary.' },
+
+  { part: 3, h: 'A short word, said twice' },
+  { id: 'twice', before: ['{funfun} and {dúdú} are each made from a shorter word, said twice.'], how: 'Lift a cloth, then touch an old word to see where else it is hiding.', at: [cloths('funfun', 'dudu')], after: ['{pupa} was probably made in this way too, from an old word {pa}, “to be red”. Many other describing words double their beginning. <a href="../describing/#forms">“Tall”, “hard” and “short” do it on the page about describing things.</a>'] },
+  { id: 'inside', before: ['The short words are in the names of things as well. Chalk is what is white, and charcoal is what is black. When somebody is in trouble, their eyes turn red.'], at: [cloths('efun', 'eedu', 'ewedu', 'iponju')], q: 'The parts of these words are from Wiktionary.' },
+
+  { part: 4, h: 'Dark like what?' },
   { id: 'like', at: [moments('like', M.like)], after: ['There are also names made with {àwọ̀}, colour. They work in the same way, with something that everybody has seen. Green is {àwọ̀ ewé}, leaf colour. Grey is {àwọ̀ eérú}, ash colour. Blue is {àwọ̀ ọ̀run}, sky colour, and brown is {àwọ̀ ilẹ̀}, earth colour.'], q: 'The three sentences are from the textbook Yorùbá Yé Mi. The names with àwọ̀ are from Wiktionary.' },
 
-  { part: 3, h: 'Stripes' },
+  { part: 5, h: 'Stripes' },
   { id: 'stripe', at: [moments('stripe', M.stripe)] },
 
-  { part: 4, h: 'In the kitchen' },
+  { part: 6, h: 'In the kitchen' },
   { id: 'cook', at: [moments('cook', M.cook)] },
-  { id: 'inside', before: ['Some other words have a colour inside them. When somebody is in trouble, their eyes turn red.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('eedu', 'efun', 'iponju')], q: 'The parts of these words are from Wiktionary.' },
 
-  { part: 5, h: 'What people say' },
-  { id: 'sayings', at: [moments('sayings', M.sayings)], q: 'Numbers 4121 and 181 in Oyekan Owomoyela’s collection of proverbs.' },
+  { part: 7, h: 'Sayings and riddles' },
+  { id: 'sayings', at: [moments('sayings', M.sayings)], q: 'Numbers 181 and 1659 in Oyekan Owomoyela’s collection of proverbs.' },
 
-  { part: 6, h: 'Two riddles' },
-  { id: 'riddles', at: [moments('riddles', M.riddles)], q: 'Both riddles were written down by Babátúndé Pópóọlá, 2025.' },
+  { id: 'riddles', h: 'Two riddles', at: [moments('riddles', M.riddles)], q: 'Both riddles were written down by Babátúndé Pópóọlá, 2025.' },
 
-  { part: 7, h: 'Find every pot', p: ['Now without any English. Find all the pots that belong to the word on the board.'] },
+  { part: 8, h: 'Find every pot', p: ['Now without any English. Find all the pots that belong to the word on the board.'] },
   { id: 'seek', at: [look('dye', 'data-mode="seek" role="group" aria-label="A word, and nine pots of dye"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'] }
 ];
 const names = `<section class="part" id="names">
@@ -81,7 +107,7 @@ const names = `<section class="part" id="names">
 ${[['Three words for all of them', [['funfun', 'white, and very pale colours'], ['pupa', 'red, orange and yellow'], ['dúdú', 'black, and all dark colours']]], ['The colour of something', [['àwọ̀', 'colour'], ['àwọ̀ ewé', 'green: leaf colour'], ['àwọ̀ ọ̀run', 'blue: sky colour'], ['àwọ̀ aró', 'indigo: dye colour'], ['àwọ̀ ilẹ̀', 'brown: earth colour'], ['àwọ̀ eérú', 'grey: ash colour']]]].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([yo, en]) => `<li>${prose(yo === 'dúdú' ? `[[dúdú|${DARK.say}]]` : `{${yo}}`)} <span>${en}</span></li>`).join('')}</ul></div>`).join('\n')}
 </div>
 </section>`;
-const TOC = [['It is dark, it turns red, it becomes white:', 'a bird, a plantain and a ram.', 'Turn'], ['Dark like what?', 'A leaf, charcoal and ash.', 'Like'], ['Stripes:', 'how a donkey becomes a zebra.', 'Stripes'], ['In the kitchen:', 'an egg, palm oil and a green soup.', 'Cook'], ['What people say:', 'two birds, and a girl in white.', 'Sayings'], ['Two riddles:', 'one of them is hot.', 'Riddles'], ['Find every pot:', 'three words and nine colours.', 'Find']];
+const TOC = [['It is dark, it turns red, it becomes white:', 'a bird, a plantain and a ram.', 'Turn'], ['Three birds and their dyes:', 'chalk, indigo, camwood, and the people who sell them.', 'Birds'], ['A short word, said twice:', 'what white, chalk and charcoal are made of.', 'Twice'], ['Dark like what?', 'A leaf, charcoal and ash.', 'Like'], ['Stripes:', 'how a donkey becomes a zebra.', 'Stripes'], ['In the kitchen:', 'an egg, palm oil and a green soup.', 'Cook'], ['Sayings and riddles:', 'white clothes, a bowl of red dust and something hot.', 'Sayings'], ['Find every pot:', 'three words and nine colours.', 'Find']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'in-colour/', title = 'Colours in Yorùbá';
 const desc = 'Red in Yorùbá is pupa, black is dúdú, white is funfun, and these three words cover every other colour too. Pull a cloth along nine pots of dye and see where the word changes.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['pupa', 'dúdú', 'funfun', 'àwọ̀'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Colours', item: url }] }];
@@ -137,7 +163,7 @@ ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you
 `.replace('NAMES', () => names);
 const bare = ({ p, ...o }) => o;
 write(import.meta.url, {
-  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: plain(HISTORY), say: SAY, pots: POTS, rows: ROWS, orders: ORDERS, moments: Object.fromEntries(Object.entries(M).map(([key, l]) => [key, l.map(bare)])) }, null, 1) + '\n',
+  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: plain(HISTORY), say: SAY, pots: POTS, rows: ROWS, orders: ORDERS, cold: COLD, coldOrder: Object.keys(COLD), coldAsk: 'What does this person have?', moments: Object.fromEntries(Object.entries(M).map(([key, l]) => [key, l.map(bare)])) }, null, 1) + '\n',
   'index.html': html
 }, 'dev/games/yoruba/in-colour/build.mjs');
 console.log(`${known.size} written forms looked up, ${Object.keys(SAY).length} sounds`);
