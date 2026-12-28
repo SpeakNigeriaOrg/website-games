@@ -15,3 +15,6 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
 .look[data-scene=hinge] { max-width: 560px; }
 .pairs { display: grid; gap: 12px 24px; max-width: 1100px; margin: 0 auto; } @media (min-width: 760px) { .pairs { grid-template-columns: 1fr 1fr; } }
 .pairs > * { min-width: 0; width: 100%; }
+/* the opening is read before the picture: the picture answers the question that it asks */
+.js h1, .js.painted h1 { position: static; width: auto; height: auto; max-width: 37rem; box-sizing: border-box; margin: 0 auto; padding: 22px 16px 0; overflow: visible; clip-path: none; white-space: normal; align-self: stretch; width: 100%; }
+.js .top, .js.painted .top { display: block; }
