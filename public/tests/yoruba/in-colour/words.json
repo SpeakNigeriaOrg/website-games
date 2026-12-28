@@ -1,0 +1,751 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "eedu": {
+   "yo": "èédú",
+   "en": "charcoal",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "è",
+     "en": "the thing that"
+    },
+    {
+     "yo": "dídú",
+     "en": "is black"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "efun": {
+   "yo": "ẹfun",
+   "en": "chalk",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ẹ",
+     "en": "the thing that"
+    },
+    {
+     "yo": "fun",
+     "en": "is white"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "iponju": {
+   "yo": "ìpọ́njú",
+   "en": "trouble",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "pọ́n",
+     "en": "to turn red"
+    },
+    {
+     "yo": "ojú",
+     "en": "eyes",
+     "say": "kit:oju_eye"
+    }
+   ],
+   "seam": [
+    1,
+    4
+   ]
+  }
+ },
+ "say": {
+  "kit:aso_cloth": {
+   "yo": "aṣọ",
+   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
+  },
+  "cut:55280e75:4-4": {
+   "yo": "dúdú",
+   "audio": "audio/ex-55280e75-09ec-4aea-b979-73e4a166c678.mp3",
+   "clip": [
+    2.31,
+    2.55
+   ]
+  },
+  "kit:ketekete_donkey": {
+   "yo": "kẹ́tẹ́kẹ́tẹ́",
+   "audio": "audio/b1d66fdf-f257-4b2d-9178-49e894125a95.mp3"
+  },
+  "kit:ewe_leaf": {
+   "yo": "ewé",
+   "audio": "audio/7f5268ea-0c81-41df-b9de-23e301c22598.mp3"
+  },
+  "kit:eye_bird": {
+   "yo": "ẹyẹ",
+   "audio": "audio/d3987d7a-29c3-42c0-97b6-605e9ca00d32.mp3"
+  },
+  "kit:ketekete_abila_zebra": {
+   "yo": "kẹ́tẹ́kẹ́tẹ́ abìlà",
+   "audio": "audio/96a4e7d7-0ec5-479a-92f9-fd2b71c16940.mp3"
+  },
+  "ex:1da626ce": {
+   "yo": "Ọ̀gẹ̀dẹ̀ àgbagbà yìí ti pọ́n.",
+   "en": "This banana plantain is ripe.",
+   "audio": "audio/ex-1da626ce-5152-46ee-ad59-b9e4fc62539d.mp3",
+   "at": [
+    0.28,
+    0.74,
+    1.31,
+    1.61,
+    1.81
+   ],
+   "end": 1.96
+  },
+  "ex:55280e75": {
+   "yo": "Kẹ́tẹ́kẹ́tẹ́ abìlà ní àwọ̀ dúdú àti funfun.",
+   "en": "A zebra has black and white colours.",
+   "audio": "audio/ex-55280e75-09ec-4aea-b979-73e4a166c678.mp3",
+   "at": [
+    0.22,
+    0.94,
+    1.49,
+    1.88,
+    2.31,
+    2.55,
+    3.03
+   ],
+   "end": 3.45
+  },
+  "ex:831653a3": {
+   "yo": "Mo ra aṣọ abìlà ní ọjà.",
+   "en": "i bought a stripe cloth at the market",
+   "audio": "audio/ex-831653a3-40ba-4a17-af21-c242e3ba227e.mp3",
+   "at": [
+    0.01,
+    0.39,
+    0.55,
+    1.27,
+    1.81,
+    2.41
+   ],
+   "end": 2.83
+  },
+  "kit:oju_eye": {
+   "yo": "ojú",
+   "audio": "audio/a78c5d1d-04f9-40f0-ae11-401e98515da7.mp3"
+  }
+ },
+ "pots": [
+  [
+   "white",
+   "funfun"
+  ],
+  [
+   "cream",
+   "funfun"
+  ],
+  [
+   "yellow",
+   "pupa"
+  ],
+  [
+   "orange",
+   "pupa"
+  ],
+  [
+   "red",
+   "pupa"
+  ],
+  [
+   "purple",
+   "dudu"
+  ],
+  [
+   "deep blue",
+   "dudu"
+  ],
+  [
+   "black",
+   "dudu"
+  ],
+  [
+   "deep green",
+   "dudu"
+  ]
+ ],
+ "rows": {
+  "funfun": {
+   "en": "",
+   "words": [
+    {
+     "yo": "aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    },
+    {
+     "yo": "funfun",
+     "en": "white"
+    }
+   ]
+  },
+  "pupa": {
+   "en": "",
+   "words": [
+    {
+     "yo": "aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    },
+    {
+     "yo": "pupa",
+     "en": "red"
+    }
+   ]
+  },
+  "dudu": {
+   "en": "",
+   "words": [
+    {
+     "yo": "aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    },
+    {
+     "yo": "dúdú",
+     "en": "dark",
+     "say": "cut:55280e75:4-4"
+    }
+   ]
+  }
+ },
+ "orders": [
+  "pupa",
+  "dudu",
+  "funfun"
+ ],
+ "moments": {
+  "turn": [
+   {
+    "t": "The bird",
+    "pic": "dip",
+    "act": "Take the bird through the dye",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "That bird is black.",
+     "words": [
+      {
+       "yo": "Ẹyẹ",
+       "en": "bird",
+       "say": "kit:eye_bird"
+      },
+      {
+       "yo": "yẹn",
+       "en": "that"
+      },
+      {
+       "yo": "dúdú",
+       "en": "is black",
+       "say": "cut:55280e75:4-4"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The plantain",
+    "pic": "ripen",
+    "act": "Take the sun across the sky",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "This plantain is ripe.",
+     "words": [
+      {
+       "yo": "Ọ̀gẹ̀dẹ̀",
+       "en": "plantain"
+      },
+      {
+       "yo": "àgbagbà",
+       "en": ""
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "pọ́n",
+       "en": "ripened"
+      }
+     ],
+     "say": "ex:1da626ce"
+    }
+   },
+   {
+    "t": "The ram",
+    "pic": "ram",
+    "act": "Take the ram across the river",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The black ram crossed the river and became white.",
+     "words": [
+      {
+       "yo": "Àgbò",
+       "en": "ram"
+      },
+      {
+       "yo": "dúdú",
+       "en": "black",
+       "say": "cut:55280e75:4-4"
+      },
+      {
+       "yo": "kọjá",
+       "en": "crossed"
+      },
+      {
+       "yo": "odò",
+       "en": "river"
+      },
+      {
+       "yo": "ó",
+       "en": "it"
+      },
+      {
+       "yo": "di",
+       "en": "became"
+      },
+      {
+       "yo": "funfun",
+       "en": "white"
+      }
+     ]
+    }
+   }
+  ],
+  "like": [
+   {
+    "t": "The leaf",
+    "pic": "leaf",
+    "act": "Lay the leaf on the cloth",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is dark like a leaf.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "dúdú",
+       "en": "is dark",
+       "say": "cut:55280e75:4-4"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "ewé",
+       "en": "leaf",
+       "say": "kit:ewe_leaf"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The charcoal",
+    "pic": "coal",
+    "act": "Lay the charcoal on the cloth",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is dark like charcoal.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "dúdú",
+       "en": "is dark",
+       "say": "cut:55280e75:4-4"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "èédú",
+       "en": "charcoal"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The ash",
+    "pic": "ash",
+    "act": "Lay some ash on the cloth",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is white like ash.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "funfun",
+       "en": "is white"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "eérú",
+       "en": "ash"
+      }
+     ]
+    }
+   }
+  ],
+  "stripe": [
+   {
+    "t": "The donkey",
+    "pic": "zebra",
+    "act": "Paint the donkey",
+    "undo": "Touch it to do it again",
+    "blank": 1,
+    "row": {
+     "en": "A zebra",
+     "words": [
+      {
+       "yo": "kẹ́tẹ́kẹ́tẹ́",
+       "en": "donkey",
+       "say": "kit:ketekete_donkey"
+      },
+      {
+       "yo": "abìlà",
+       "en": "striped"
+      }
+     ],
+     "say": "kit:ketekete_abila_zebra"
+    },
+    "then": {
+     "en": "A zebra has black and white colours.",
+     "words": [
+      {
+       "yo": "Kẹ́tẹ́kẹ́tẹ́",
+       "en": "donkey"
+      },
+      {
+       "yo": "abìlà",
+       "en": "striped"
+      },
+      {
+       "yo": "ní",
+       "en": "has"
+      },
+      {
+       "yo": "àwọ̀",
+       "en": "colour"
+      },
+      {
+       "yo": "dúdú",
+       "en": "black"
+      },
+      {
+       "yo": "àti",
+       "en": "and"
+      },
+      {
+       "yo": "funfun",
+       "en": "white"
+      }
+     ],
+     "say": "ex:55280e75"
+    }
+   },
+   {
+    "t": "The cloth",
+    "pic": "unfold",
+    "act": "Unfold the cloth",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I bought a striped cloth at the market.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "ra",
+       "en": "bought"
+      },
+      {
+       "yo": "aṣọ",
+       "en": "cloth"
+      },
+      {
+       "yo": "abìlà",
+       "en": "striped"
+      },
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "ọjà",
+       "en": "market"
+      }
+     ],
+     "say": "ex:831653a3"
+    }
+   }
+  ],
+  "cook": [
+   {
+    "t": "The egg",
+    "pic": "egg",
+    "act": "Lift off the shell",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The yolk",
+     "words": [
+      {
+       "yo": "pupa",
+       "en": "red"
+      },
+      {
+       "yo": "ẹyin",
+       "en": "egg"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The oil",
+    "pic": "oil",
+    "act": "Pour the oil",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Palm oil",
+     "words": [
+      {
+       "yo": "epo",
+       "en": "oil"
+      },
+      {
+       "yo": "pupa",
+       "en": "red"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The leaves",
+    "pic": "soup",
+    "act": "Put the leaves into the pot",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ewé",
+       "en": "leaf",
+       "say": "kit:ewe_leaf"
+      },
+      {
+       "yo": "dú",
+       "en": "be dark"
+      }
+     ],
+     "made": "ewédú",
+     "is": "a green soup"
+    }
+   }
+  ],
+  "sayings": [
+   {
+    "t": "Two birds",
+    "pic": "two",
+    "act": "Take them down to the pots",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "One bird owns the blue dye, the other the red.",
+     "words": [
+      {
+       "yo": "Agbe",
+       "en": "blue turaco"
+      },
+      {
+       "yo": "ló",
+       "en": "it is who"
+      },
+      {
+       "yo": "laró",
+       "en": "owns indigo"
+      },
+      {
+       "yo": "àlùkò",
+       "en": "red turaco"
+      },
+      {
+       "yo": "ló",
+       "en": "it is who"
+      },
+      {
+       "yo": "losùn",
+       "en": "owns camwood"
+      }
+     ]
+    }
+   },
+   {
+    "t": "White clothes",
+    "pic": "stall",
+    "act": "Bring the girl to the oil seller",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Nobody in white sits down at the oil seller’s stall.",
+     "words": [
+      {
+       "yo": "Aláṣọ",
+       "en": "one who wears"
+      },
+      {
+       "yo": "àlà",
+       "en": "white cloth"
+      },
+      {
+       "yo": "kì",
+       "en": "never"
+      },
+      {
+       "yo": "í",
+       "en": ""
+      },
+      {
+       "yo": "jókòó",
+       "en": "sits"
+      },
+      {
+       "yo": "sísọ̀",
+       "en": "at the stall"
+      },
+      {
+       "yo": "elépo",
+       "en": "oil seller"
+      }
+     ]
+    }
+   }
+  ],
+  "riddles": [
+   {
+    "t": "There and back",
+    "pic": "akara",
+    "act": "Take it into the oil and out again",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I go and it is white. I come back and it is red.",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      },
+      {
+       "yo": "ó",
+       "en": "it"
+      },
+      {
+       "yo": "funfun",
+       "en": "is white"
+      },
+      {
+       "yo": "mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "bọ̀",
+       "en": "come back"
+      },
+      {
+       "yo": "ó",
+       "en": "it"
+      },
+      {
+       "yo": "pupa",
+       "en": "is red"
+      }
+     ]
+    },
+    "then": {
+     "en": "It is a bean cake.",
+     "words": [
+      {
+       "yo": "àkàrà",
+       "en": "bean cake"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The black pot",
+    "pic": "pot",
+    "act": "Pull it out of the bush",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "A black pot is leaning on the bush.",
+     "words": [
+      {
+       "yo": "Ìkòkò",
+       "en": "pot"
+      },
+      {
+       "yo": "dúdú",
+       "en": "black",
+       "say": "cut:55280e75:4-4"
+      },
+      {
+       "yo": "fẹ̀yìn",
+       "en": "leans its back"
+      },
+      {
+       "yo": "ti",
+       "en": "against"
+      },
+      {
+       "yo": "igbó",
+       "en": "bush"
+      }
+     ]
+    },
+    "then": {
+     "en": "It is a snail.",
+     "words": [
+      {
+       "yo": "ìgbín",
+       "en": "snail"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

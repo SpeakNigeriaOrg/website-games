@@ -1,7 +1,7 @@
 // The pictures of the page about animals. What the reader does is ../looks/acts.js, the animals are ../looks/animals.js, and the words are in words.json (build.mjs).
 import { CREAM, Hinge, clamp, hush, links, load, mixn, now, read, scenes, small, speak, start, still } from '../looks/looks.js';
 import { Cloth, Cold, Joined, Moments, PIC, TAU, arrow, bird, boy, flame, girl, held, hill, nav, sun, turned, veil } from '../looks/acts.js';
-import { WOODY, hut, pot, shape, street, tree } from '../looks/props.js';
+import { WOODY, bush, hut, pot, shape, street, tree } from '../looks/props.js';
 import { buck, cat, cow, dog, dolphin, elephant, fish, flutter, goatAt, hen, heron, hippo, lionFace, pigeon, rabbit, seaTurtle, snail, snake, spider, tortoise } from '../looks/animals.js';
 const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 const wait = (ms) => new Promise((r) => setTimeout(r, still ? 10 : ms)), yo = (t) => Object.assign(document.createElement('span'), { lang: 'yo', textContent: t });
@@ -46,7 +46,6 @@ const lamp = (x, y, lit) => { shape([[x - 24, y, 1], [x + 24, y, 1], [x + 16, y 
 const moon = (x, y, r) => { const R = Array.from({ length: 36 }, (_, i) => [x + Math.cos(i / 36 * TAU) * r, y + Math.sin(i / 36 * TAU) * r]); shape(R, '#f3ecd2', 2.4, { coat: 0 }); dab(x - r * .3, y - r * .2, r * .22, r * .2, '#d9cfae'); dab(x + r * .32, y + r * .3, r * .16, r * .14, '#d9cfae'); };
 const stars = (W, a) => { if (a < .03) return; g.save(); g.globalAlpha *= a; reseed(12); for (let i = 0; i < 14; i++) dab(rr(8, W - 8), rr(10, 92), 1.9, 1.9, '#f3ead6'); g.restore(); };
 const egg = (x, y, h = 0) => { dab(x, y - h, 9.4, 11.6, T.black); dab(x, y - h, 7.8, 10, '#f6ead2'); };
-const bush = (x, y, s) => { reseed(7); const c = mix(T.green, T.black, .12); for (const [a, b, r] of [[-62, -26, 40], [62, -26, 40], [-38, -72, 44], [36, -74, 46], [0, -34, 52], [0, -104, 40]]) dab(x + a * s, y + b * s, r * s + 2, r * .9 * s + 2, T.black); for (const [a, b, r] of [[-62, -26, 40], [62, -26, 40], [-38, -72, 44], [36, -74, 46], [0, -34, 52], [0, -104, 40]]) dab(x + a * s, y + b * s, r * s, r * .9 * s, c); for (let i = 0; i < 26; i++) { const X = x + rr(-84, 84) * s, Y = y - rr(10, 118) * s; if (Math.hypot((X - x) / 84, (Y - y + 60 * s) / 66) < s) stroke([[X - 7, Y + 4], [X, Y - 4], [X + 8, Y + 2]], mix(T.green, T.yellow, .4), 4, { dry: .3 }); } };
 const web = (x, y, r) => { for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .2; line([[x, y], [x + Math.cos(a) * r, y + Math.sin(a) * r]], '#fbf6e6', 1.7, { even: 1 }); } for (let q = 1; q < 6; q++) { const R = r * q / 5.4, P = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * TAU + .2, b = a - TAU / 20; if (i) P.push([x + Math.cos(b) * R * .88, y + Math.sin(b) * R * .88]); P.push([x + Math.cos(a) * R, y + Math.sin(a) * R, 1]); } line(P, '#fbf6e6', 1.9, { even: 1 }); } };
 /** side: 1 to the right, -1 to the left */
 const barks = (x, y, h, side = 1, c = T.black) => { for (const [a, b] of [[14, -14], [20, 0], [14, 13]]) line([[x + side * a * .5, y + b * .6], [x + side * a * (1.3 + h * .3), y + b * (1.3 + h * .3)]], c, 3.4, { even: 1 }); };
