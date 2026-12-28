@@ -18,10 +18,10 @@ const PLACES = {
 };
 PLACES.table.at = sent('ee6f2df5', 'The book is on the table.', ['the book', '', 'is', 'on', 'the table']);
 const HOUSE_P = [
-  { key: 'on', rows: [PLACES.table.to, PLACES.table.at], p: ['Watch the yellow letter. While the book is moving it is {sórí}. When the book lies still, the {s} turns round and it is {lórí}.'] },
+  { key: 'on', rows: [PLACES.table.to, PLACES.table.at], p: ['Watch the yellow letter. While the book is moving it is {sórí}. When the book is lying there, it is {lórí}.'] },
   { key: 'under', rows: [PLACES.under.to, PLACES.under.at], p: ['On its way there it is {sábẹ́}, and once it is there it is {lábẹ́}. In English it is “under” both times.'] },
-  { key: 'box', rows: [PLACES.box.to, PLACES.box.at], p: ['The letter turns here as well, but into an {n}: {sínú} going in, {nínú} when it is in.'] },
-  { key: 'out', rows: [PLACES.out.to, PLACES.out.at], p: ['It is {síta} on the way out and {níta} when it is out there. And please bring it in again before it rains.'] }
+  { key: 'box', rows: [PLACES.box.to, PLACES.box.at], p: ['The first letter changes here as well, but this time to {n}: {sínú} while it is going in, {nínú} when it is in.'] },
+  { key: 'out', rows: [PLACES.out.to, PLACES.out.at], p: ['It is {síta} on the way out and {níta} when it is outside.'] }
 ];
 // ---- looking for the book. at: it is dark, and the book is somewhere; to: it is day, and somebody tells you where to put it
 const SEEK = [['at', 'chair'], ['to', 'box'], ['at', 'bed'], ['to', 'under'], ['at', 'out'], ['to', 'table'], ['at', 'under'], ['to', 'out']];
@@ -63,17 +63,17 @@ const M = {
   goat: [{ pic: 'goat', act: 'Let the goat in', undo: again, row: line('Ewúrẹ́ wọlé kò kàgò', 'The goat came in and did not say hello.', 'goat', 'came in', 'did not', 'call hello'), then: line('ni wọ́n bá mú un so', 'And so they caught it and tied it up.', 'and so', 'they', 'then', 'caught', 'it', 'tied'), p: ['This is out of a poem about greeting. The poet says that grown-up people walk in without a word as well, and that nobody can tie them up.'] }],
   sweep: [
     { t: 'The broom', pic: 'sweep', act: 'Sweep the floor', undo: again, row: sent('b48a75a4', 'My mother is using a broom to sweep the house.', ['mother', 'my', '-ing', 'uses', 'broom', 'sweeps', 'house']), p: ['The verb {fi} brings in the thing that you do it with, and it comes first: she takes the broom, and then she sweeps.'] },
-    { t: 'The lamp', pic: 'lamp', act: 'Turn the lamp down', undo: again, row: sent('8e219a63', 'Father put out the lamp.', ['Father', 'put out', 'lamp', 'the']), p: ['In {paná} there is {iná}, which is fire and also light. The other half, {pa}, puts it out.'] }
+    { t: 'The lamp', pic: 'lamp', act: 'Turn the lamp down', undo: again, row: sent('8e219a63', 'Father put out the lamp.', ['Father', 'put out', 'lamp', 'the']), p: ['In {paná} there is {iná}, which is fire and also light. The verb is {pa}, “to kill”: you kill the fire.'] }
   ],
   water: [
     { t: 'The first pot', pic: 'full', act: 'Lift the lid', undo: again, row: line('Omi wà', 'There is water.', k('omi_water', 'water', 'omi'), 'is there'), p: ['{wà} is the word that you had for the book on the table. If nothing comes after it, it only says that something is there.'] },
     { t: 'The second pot', pic: 'dry', act: 'Lift the lid', undo: again, row: line('Omi kò sí', 'There is no water.', k('omi_water', 'water', 'omi'), 'not', 'there'), p: ['You might expect “not” and then {wà}. But when something is not there, the verb is another one, {sí}. It looks like the “to” from above, but it is a word of its own.'] }
   ],
   hat: [{ pic: 'hat', act: 'Look up to the top', undo: again, row: row('a skyscraper', s('ilé', 'building'), s('àwòṣífìlà', 'look up and lose your hat')), p: ['It is so tall that when you look up at it, your hat falls off behind you. That really is the word.'] }],
-  gecko: [{ pic: 'gecko', act: 'Move the picture', undo: again, row: { ...row('', k('omo_child', 'child', 'ọmọ'), in_, house), made: s('ọmọnílé', '').yo, is: 'wall gecko' }, p: ['It lives behind the picture, and nobody has asked it to pay for the room. So it belongs to the family: {ọmọnílé}, the child in the house.'] }],
+  gecko: [{ pic: 'gecko', act: 'Move the picture', undo: again, row: { ...row('', k('omo_child', 'child', 'ọmọ'), in_, house), made: s('ọmọnílé', '').yo, is: 'wall gecko' }, p: ['It lives in people’s houses, often behind a picture, and its name is “child in the house”.'] }],
   build: [
     { t: 'The builder', pic: 'brick', act: 'Lift the block onto the wall', undo: again, row: { ...row('', s('kọ́', 'build'), k('ile_home', 'house', 'ilé')), made: s('kọ́lékọ́lé', '').yo, is: 'builder' }, p: ['Somebody who builds a house, and then a house, and then a house: say it twice and you have the name of the job.'] },
-    { t: 'The other one', pic: 'thief', act: 'Go with him', undo: again, row: { ...row('', s('kó', 'pack up'), k('ile_home', 'house', 'ilé')), made: s('kólékólé', '').yo, is: 'burglar' }, p: ['The only difference is the dot under the o. Without it he does not build the house, he packs it up and takes it away. Be careful with this one when you write about your uncle.'] }
+    { t: 'The other one', pic: 'thief', act: 'Go with him', undo: again, row: { ...row('', s('kó', 'pack up'), k('ile_home', 'house', 'ilé')), made: s('kólékólé', '').yo, is: 'burglar' }, p: ['The only difference is the dot under the o. {kọ́} is to build, and {kó} is to gather things up and take them. So the first one builds houses, and the second one empties them.'] }
   ]
 };
 // ---- words that are made of older ones
@@ -98,7 +98,7 @@ const PAGE = [
   { id: 'sit', at: [moments('sit', M.sit)] },
   { id: 'made', how: 'Lift a cloth, then touch an old word.', at: [cloths('lori', 'sori', 'ninu')], after: ['So the first letter is all that is left of {ní} or {sí}. {ní} keeps its {n} in front of an {i}, and turns into {l} in front of any other vowel. {sí} is always {s}.', '“On” really is “at the head”. <a href="../body/#shoes">On the body page a boy looks for his shoes at the head, the back and the side of things.</a>'], q: 'The old words are from Wiktionary, and the rule about {n} and {l} is in the textbook Yorùbá Yé Mi.' },
   { id: 'pillow', at: [moments('pillow', M.pillow)] },
-  { id: 'outside', before: ['Not every place is a part of the body. Outside is only outside, and up has a hill in it.'], at: [cloths('nita', 'soke')] },
+  { id: 'outside', before: ['Not every place word is made from a part of the body. {òkè}, “up”, is also the word for a hill.'], at: [cloths('nita', 'soke')] },
 
   { part: 2, h: 'Somebody is at the door' },
   { id: 'door', at: [moments('door', M.door)], after: ['She is welcomed with {káàbọ̀}, and she can answer with {kúulé}, which greets you for your house. <a href="../greetings/">Welcome, and what else people are greeted for, is on the greetings page.</a>'] },

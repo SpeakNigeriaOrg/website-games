@@ -18,7 +18,7 @@ const again = 'Touch it to do it again', DONKEY = k('ketekete_donkey', 'donkey',
 const ZEBRA = { ...row('A zebra', DONKEY, s('abìlà', 'striped')), say: k('ketekete_abila_zebra', 'zebra', 'kẹ́tẹ́kẹ́tẹ́ abìlà').say };
 const M = {
   turn: [
-    { t: 'The bird', pic: 'dip', act: 'Take the bird through the dye', undo: again, row: line('Ẹyẹ yẹn dúdú', 'That bird is black.', BIRD, 'that', { ...DARK, en: 'is black' }), p: ['There is no word for “is” here. {dúdú} does that work itself, the way a verb does.'] },
+    { t: 'The bird', pic: 'dip', act: 'Take the bird through the dye', undo: again, row: line('Ẹyẹ yẹn dúdú', 'That bird is black.', BIRD, 'that', { ...DARK, en: 'is black' }), p: ['There is no word for “is” here. {dúdú} is used as a verb here and means “is black”.'] },
     { t: 'The plantain', pic: 'ripen', act: 'Take the sun across the sky', undo: again, row: sent('1da626ce', 'This plantain is ripe.', ['plantain', '', 'this', 'already', 'ripened']), p: ['A green one is called {ọ̀gẹ̀dẹ̀ dúdú}, a dark one. As the sun ripens it, it turns yellow, and {pọ́n} says both things at once: to ripen and to turn red. A yellow plantain has turned red, because yellow belongs to {pupa}.'] },
     { t: 'The ram', pic: 'ram', act: 'Take the ram across the river', undo: again, row: line('Àgbò dúdú kọjá odò ó di funfun', 'The black ram crossed the river and became white.', 'ram', { ...DARK, en: 'black' }, 'crossed', 'river', 'it', 'became', 'white'), p: ['The small word {di} means to become. It stands in front of what the ram is now. This is a Yorùbá proverb.'] }
   ],
@@ -38,7 +38,7 @@ const M = {
   ],
   sayings: [
     { t: 'Two birds', pic: 'two', act: 'Take them down to the pots', undo: again, row: line('Agbe ló laró àlùkò ló losùn', 'One bird owns the blue dye, the other the red.', 'blue turaco', 'it is who', 'owns indigo', 'red turaco', 'it is who', 'owns camwood'), p: ['Two real birds, one blue and one with red wings. {aró} is indigo, the blue dye, and {osùn} is a red powder made from camwood. Each word is joined to the word before it here.'] },
-    { t: 'White clothes', pic: 'stall', act: 'Bring the girl to the oil seller', undo: again, row: line('Aláṣọ àlà kì í jókòó sísọ̀ elépo', 'Nobody in white sits down at the oil seller’s stall.', 'one who wears', 'white cloth', 'never', '', 'sits', 'at the stall', 'oil seller'), p: ['Now you know why. The same red oil that is so good in the soup never comes out of a white dress.'] }
+    { t: 'White clothes', pic: 'stall', act: 'Bring the girl to the oil seller', undo: again, row: line('Aláṣọ àlà kì í jókòó sísọ̀ elépo', 'Nobody in white sits down at the oil seller’s stall.', 'one who wears', 'white cloth', 'never', '', 'sits', 'at the stall', 'oil seller'), p: ['Palm oil leaves a red stain that does not come out of a white dress.'] }
   ],
   riddles: [
     { t: 'There and back', pic: 'akara', act: 'Take it into the oil and out again', undo: again, row: line('Mò ń lọ ó funfun mò ń bọ̀ ó pupa', 'I go and it is white. I come back and it is red.', 'I', '-ing', 'go', 'it', 'is white', 'I', '-ing', 'come back', 'it', 'is red'), then: row('It is a bean cake.', s('àkàrà', 'bean cake')), p: ['Somebody goes into hot oil white and comes out reddish brown. Who is it?'] },

@@ -4,7 +4,7 @@ import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; imp
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const { CHANGES, PAGES } = await import('../dev/games/whats-new/progress.js'), bad = [], G = 'dev/games/', git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 const day = (d) => new Date(d).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }), FIRST = '2026-12-27'; // the list begins here; older work is only summed up
-const NOT = new Set(['looks', 'forms', 'thank-you']); // shared parts, other forms of one page, and the first thank-you page, which stays as it was made
+const NOT = new Set(['to-read', 'looks', 'forms', 'thank-you']); // shared parts, other forms of one page, and the first thank-you page, which stays as it was made
 CHANGES.forEach((c, i) => { if (i && c.at > CHANGES[i - 1].at) bad.push(`"${c.title}" is newer than the line above it`);
   const f = G + c.page + 'index.html'; if (!fs.existsSync(f)) return bad.push(`"${c.title}": no page ${c.page}`);
   const src = fs.readFileSync(f, 'utf8'); for (const [name, id] of c.look ?? []) if (!src.includes(` id="${id}"`)) bad.push(`"${c.title}", "${name}": ${c.page} has no place #${id}`); });

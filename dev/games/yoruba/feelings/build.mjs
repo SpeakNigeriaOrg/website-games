@@ -107,7 +107,7 @@ const PAGE = [
   { id: 'gentle', h: 'The gentle word', before: ['{pẹ̀lẹ́} is in a proverb too. You offer a kola nut to a guest.'], verse: SAYING.word, q: 'The proverb is on Wiktionary, under pẹ̀lẹ́.' },
 
   { part: 6, h: 'Laughing and crying', p: ['By the afternoon everybody is friends again.'] },
-  { id: 'laugh', at: [moments('laugh', M.laugh)], after: ['You will meet many more words like these two, in which a verb and its thing have grown together. <a href="../to-read/">Why “to read” has a book in it.</a>'] },
+  { id: 'laugh', at: [moments('laugh', M.laugh)], after: ['You will meet many more words like these two, in which a verb and its noun are joined. <a href="../after-the-verb/">They have a page of their own.</a>'] },
   { id: 'cheek', h: 'Where laughter lives', verse: SAYING.cheek, q: 'From The Good Person.' },
 
   { part: 7, h: 'Love', p: ['In the evening their mother comes home.'] },
@@ -187,7 +187,7 @@ const html = `<!doctype html>
 ${names}
 ${more}
 </main>
-<footer><a href="../describing/">Describing things in Yorùbá</a> <a href="../eating/">Food in Yorùbá</a> <a href="../family-words/">Family in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../body/">Parts of the body in Yorùbá</a> <a href="../to-read/">To read in Yorùbá</a> <a href="../thank-you-2/">Thank you in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../describing/">Describing things in Yorùbá</a> <a href="../eating/">Food in Yorùbá</a> <a href="../family-words/">Family in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../body/">Parts of the body in Yorùbá</a> <a href="../after-the-verb/">The word after the verb in Yorùbá</a> <a href="../thank-you-2/">Thank you in Yorùbá</a> <a href="../../">All the games</a></footer>
 ${['puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x))].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>

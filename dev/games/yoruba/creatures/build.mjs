@@ -37,8 +37,8 @@ const M = {
     { t: 'The cow', pic: 'calf', act: 'Let the calf come', undo: again, row: sent('86431366', 'We saw a cow on the farm.', ['we', 'saw', 'cattle', 'female', 'a', 'on', 'farm']), p: ['{màlúù} is a bull or a cow. If it matters which, you add {abo}, female, and here it matters to the calf.'] }
   ],
   sayings: [
-    { t: 'The cat', pic: 'drop', act: 'Let the cat fall', undo: again, row: line('ẹ̀yìn ológbò kì í kanlẹ̀', 'A cat’s back never touches the ground.', 'back', 'cat', 'never', '', 'touch the ground'), p: ['Try it as often as you like. It always turns round in time.'] },
-    { t: 'The snail', pic: 'climb', act: 'Take the snail up', undo: again, row: line('Ẹ̀sọ̀ ẹ̀sọ̀ ni ìgbín fi ńgbà gun igi', 'Slowly, slowly is how a snail climbs a tree.', 'gently', 'gently', 'it is', 'snail', 'uses', '', 'climb', 'tree'), p: ['You say this to somebody who wants everything at once. The snail has no hurry, and it gets to the top.'] },
+    { t: 'The cat', pic: 'drop', act: 'Let the cat fall', undo: again, row: line('ẹ̀yìn ológbò kì í kanlẹ̀', 'A cat’s back never touches the ground.', 'back', 'cat', 'never', '', 'touch the ground'), p: ['A falling cat always turns round and lands on its feet.'] },
+    { t: 'The snail', pic: 'climb', act: 'Take the snail up', undo: again, row: line('Ẹ̀sọ̀ ẹ̀sọ̀ ni ìgbín fi ńgbà gun igi', 'Slowly, slowly is how a snail climbs a tree.', 'gently', 'gently', 'it is', 'snail', 'uses', '', 'climb', 'tree'), p: ['You say this to somebody who wants everything at once. The snail is slow, but it gets to the top.'] },
     { t: 'The cock', pic: 'cock', act: 'Bring up the sun', undo: again, row: line('Àkùkọ-ọ́ kọ ọ̀lẹ pòṣé', 'The cock crows, and the lazy one hisses.', 'cock', 'crowed', 'lazy person', 'hissed'), p: ['The verb {kọ} is inside the name of the cock, {àkùkọ}. The hiss is the sound you make between your teeth when something annoys you, and here it is the morning.'] }
   ],
   alo: [
@@ -55,7 +55,7 @@ const HISTORY = {
 };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
-  { part: 1, h: 'What it does is in its name', p: ['Above, the name told you where the animal lives. It can also tell you what the animal does all day.'] },
+  { part: 1, h: 'What it does is in its name', p: ['The names above tell you where an animal lives. Other names tell you what the animal does.'] },
   { id: 'job', at: [moments('job', M.job)] },
   { id: 'nick', before: ['And some names are more like nicknames.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('ijapa', 'ayekooto')], after: ['The parrot repeats whatever it has heard, even when nobody wanted it repeated. That is how we read its name.'], q: 'The parts of the names on this page are from Wiktionary.' },
 

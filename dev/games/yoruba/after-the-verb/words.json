@@ -299,14 +299,6 @@
     1.6
    ]
   },
-  "cut:73327ae0:5-6": {
-   "yo": "ka ìwé",
-   "audio": "audio/ex-73327ae0-1750-4386-9189-8f07120a3fb1.mp3",
-   "clip": [
-    2.28,
-    2.89
-   ]
-  },
   "kit:isu_yam": {
    "yo": "iṣu",
    "audio": "audio/fa447583-1d7d-4f9c-a701-b9cee7974952.mp3"
@@ -319,6 +311,10 @@
    "yo": "iyán",
    "audio": "audio/dd747264-f81c-4250-9038-ed0d32bb08d5.mp3"
   },
+  "kit:eyin_tooth": {
+   "yo": "eyín",
+   "audio": "audio/a66c183a-f0b5-49ce-b06c-77b0c39deda6.mp3"
+  },
   "cut:f751b38f:2-3": {
    "yo": "kọ lẹ́tà",
    "audio": "audio/ex-f751b38f-7d2a-43f2-8883-3cea2392f10a.mp3",
@@ -327,9 +323,13 @@
     1.6
    ]
   },
-  "kit:eyin_tooth": {
-   "yo": "eyín",
-   "audio": "audio/a66c183a-f0b5-49ce-b06c-77b0c39deda6.mp3"
+  "cut:73327ae0:5-6": {
+   "yo": "ka ìwé",
+   "audio": "audio/ex-73327ae0-1750-4386-9189-8f07120a3fb1.mp3",
+   "clip": [
+    2.28,
+    2.89
+   ]
   },
   "kit:n_is": {
    "yo": "ń",
@@ -562,36 +562,6 @@
    ],
    "end": 3.36
   },
-  "ex:f751b38f": {
-   "yo": "Mo fẹ́ kọ lẹ́tà sí ọ̀rẹ́ mi.",
-   "en": "I want to write a letter to my friend.",
-   "audio": "audio/ex-f751b38f-7d2a-43f2-8883-3cea2392f10a.mp3",
-   "at": [
-    0.01,
-    0.19,
-    0.47,
-    1.01,
-    1.6,
-    1.77,
-    2.29
-   ],
-   "end": 2.85
-  },
-  "ex:143f5b4c": {
-   "yo": "Mo kọ orúkọ mi sí àtẹ́lẹwọ́ mi.",
-   "en": "I wrote my name on my palm.",
-   "audio": "audio/ex-143f5b4c-6d32-4d2d-a35a-5ad00a6e86c3.mp3",
-   "at": [
-    0.09,
-    0.29,
-    0.53,
-    1.16,
-    1.3,
-    1.94,
-    2.77
-   ],
-   "end": 2.93
-  },
   "ex:465d0445": {
    "yo": "A gbọ́dọ̀ máa fọ eyín wa lẹ́ẹ̀mejì lójúmọ́.",
    "en": "We need to brush our teeth twice daily.",
@@ -621,6 +591,36 @@
     1.95
    ],
    "end": 2.21
+  },
+  "ex:f751b38f": {
+   "yo": "Mo fẹ́ kọ lẹ́tà sí ọ̀rẹ́ mi.",
+   "en": "I want to write a letter to my friend.",
+   "audio": "audio/ex-f751b38f-7d2a-43f2-8883-3cea2392f10a.mp3",
+   "at": [
+    0.01,
+    0.19,
+    0.47,
+    1.01,
+    1.6,
+    1.77,
+    2.29
+   ],
+   "end": 2.85
+  },
+  "ex:143f5b4c": {
+   "yo": "Mo kọ orúkọ mi sí àtẹ́lẹwọ́ mi.",
+   "en": "I wrote my name on my palm.",
+   "audio": "audio/ex-143f5b4c-6d32-4d2d-a35a-5ad00a6e86c3.mp3",
+   "at": [
+    0.09,
+    0.29,
+    0.53,
+    1.16,
+    1.3,
+    1.94,
+    2.77
+   ],
+   "end": 2.93
   },
   "ex:0c8e3d10": {
    "yo": "Mo fẹ́ràn láti kọ orin.",
@@ -664,6 +664,208 @@
   }
  },
  "hands": {
+  "eat": {
+   "usual": {
+    "id": "thing",
+    "name": "food",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "jẹ",
+       "en": "eat"
+      },
+      {
+       "yo": "ohun",
+       "en": "thing"
+      }
+     ],
+     "made": "jẹun",
+     "is": "to eat"
+    }
+   },
+   "things": [
+    {
+     "id": "yam",
+     "name": "yam",
+     "row": {
+      "en": "To eat yam.",
+      "words": [
+       {
+        "yo": "jẹ",
+        "en": "eat"
+       },
+       {
+        "yo": "iṣu",
+        "en": "yam",
+        "say": "kit:isu_yam"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rice",
+     "name": "rice",
+     "row": {
+      "en": "To eat rice.",
+      "words": [
+       {
+        "yo": "jẹ",
+        "en": "eat"
+       },
+       {
+        "yo": "ìrẹsì",
+        "en": "rice",
+        "say": "kit:iresi_rice"
+       }
+      ]
+     }
+    },
+    {
+     "id": "pounded",
+     "name": "pounded yam",
+     "row": {
+      "en": "To eat pounded yam.",
+      "words": [
+       {
+        "yo": "jẹ",
+        "en": "eat"
+       },
+       {
+        "yo": "iyán",
+        "en": "pounded yam",
+        "say": "kit:iyan_pounded_yam"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "wash": {
+   "usual": {
+    "id": "clothes",
+    "name": "clothes",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "fọ",
+       "en": "wash",
+       "say": "cut:465d0445:3-3"
+      },
+      {
+       "yo": "aṣọ",
+       "en": "clothes",
+       "say": "kit:aso_cloth"
+      }
+     ],
+     "made": "fọṣọ",
+     "is": "to wash clothes"
+    }
+   },
+   "things": [
+    {
+     "id": "teeth",
+     "name": "teeth",
+     "row": {
+      "en": "To brush your teeth.",
+      "words": [
+       {
+        "yo": "fọ",
+        "en": "wash",
+        "say": "cut:465d0445:3-3"
+       },
+       {
+        "yo": "eyín",
+        "en": "teeth",
+        "say": "kit:eyin_tooth"
+       }
+      ]
+     }
+    },
+    {
+     "id": "sole",
+     "name": "the sole of a foot",
+     "row": {
+      "en": "To wash the soles of your feet.",
+      "words": [
+       {
+        "yo": "fọ",
+        "en": "wash",
+        "say": "cut:465d0445:3-3"
+       },
+       {
+        "yo": "àtẹ́lẹsẹ̀",
+        "en": "sole"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "write": {
+   "usual": {
+    "id": "pad",
+    "name": "paper",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "kọ",
+       "en": "write",
+       "say": "kit:ko_write"
+      },
+      {
+       "yo": "ìwé",
+       "en": "paper",
+       "say": "cut:73327ae0:6-6"
+      }
+     ],
+     "made": "kọ̀wé",
+     "is": "to write"
+    }
+   },
+   "things": [
+    {
+     "id": "letter",
+     "name": "a letter",
+     "row": {
+      "en": "To write a letter.",
+      "words": [
+       {
+        "yo": "kọ",
+        "en": "write",
+        "say": "kit:ko_write"
+       },
+       {
+        "yo": "lẹ́tà",
+        "en": "letter",
+        "say": "cut:f751b38f:3-3"
+       }
+      ],
+      "say": "cut:f751b38f:2-3"
+     }
+    },
+    {
+     "id": "name",
+     "name": "a name",
+     "row": {
+      "en": "To write a name.",
+      "words": [
+       {
+        "yo": "kọ",
+        "en": "write",
+        "say": "kit:ko_write"
+       },
+       {
+        "yo": "orúkọ",
+        "en": "name"
+       }
+      ]
+     }
+    }
+   ]
+  },
   "read": {
    "usual": {
     "id": "book",
@@ -744,208 +946,6 @@
        {
         "yo": "ìròyìn",
         "en": "news"
-       }
-      ]
-     }
-    }
-   ]
-  },
-  "eat": {
-   "usual": {
-    "id": "thing",
-    "name": "food",
-    "row": {
-     "en": "",
-     "words": [
-      {
-       "yo": "jẹ",
-       "en": "eat"
-      },
-      {
-       "yo": "ohun",
-       "en": "thing"
-      }
-     ],
-     "made": "jẹun",
-     "is": "to eat"
-    }
-   },
-   "things": [
-    {
-     "id": "yam",
-     "name": "yam",
-     "row": {
-      "en": "To eat yam.",
-      "words": [
-       {
-        "yo": "jẹ",
-        "en": "eat"
-       },
-       {
-        "yo": "iṣu",
-        "en": "yam",
-        "say": "kit:isu_yam"
-       }
-      ]
-     }
-    },
-    {
-     "id": "rice",
-     "name": "rice",
-     "row": {
-      "en": "To eat rice.",
-      "words": [
-       {
-        "yo": "jẹ",
-        "en": "eat"
-       },
-       {
-        "yo": "ìrẹsì",
-        "en": "rice",
-        "say": "kit:iresi_rice"
-       }
-      ]
-     }
-    },
-    {
-     "id": "pounded",
-     "name": "pounded yam",
-     "row": {
-      "en": "To eat pounded yam.",
-      "words": [
-       {
-        "yo": "jẹ",
-        "en": "eat"
-       },
-       {
-        "yo": "iyán",
-        "en": "pounded yam",
-        "say": "kit:iyan_pounded_yam"
-       }
-      ]
-     }
-    }
-   ]
-  },
-  "write": {
-   "usual": {
-    "id": "pad",
-    "name": "paper",
-    "row": {
-     "en": "",
-     "words": [
-      {
-       "yo": "kọ",
-       "en": "write",
-       "say": "kit:ko_write"
-      },
-      {
-       "yo": "ìwé",
-       "en": "paper",
-       "say": "cut:73327ae0:6-6"
-      }
-     ],
-     "made": "kọ̀wé",
-     "is": "to write"
-    }
-   },
-   "things": [
-    {
-     "id": "letter",
-     "name": "a letter",
-     "row": {
-      "en": "To write a letter.",
-      "words": [
-       {
-        "yo": "kọ",
-        "en": "write",
-        "say": "kit:ko_write"
-       },
-       {
-        "yo": "lẹ́tà",
-        "en": "letter",
-        "say": "cut:f751b38f:3-3"
-       }
-      ],
-      "say": "cut:f751b38f:2-3"
-     }
-    },
-    {
-     "id": "name",
-     "name": "a name",
-     "row": {
-      "en": "To write a name.",
-      "words": [
-       {
-        "yo": "kọ",
-        "en": "write",
-        "say": "kit:ko_write"
-       },
-       {
-        "yo": "orúkọ",
-        "en": "name"
-       }
-      ]
-     }
-    }
-   ]
-  },
-  "wash": {
-   "usual": {
-    "id": "clothes",
-    "name": "clothes",
-    "row": {
-     "en": "",
-     "words": [
-      {
-       "yo": "fọ",
-       "en": "wash",
-       "say": "cut:465d0445:3-3"
-      },
-      {
-       "yo": "aṣọ",
-       "en": "clothes",
-       "say": "kit:aso_cloth"
-      }
-     ],
-     "made": "fọṣọ",
-     "is": "to wash clothes"
-    }
-   },
-   "things": [
-    {
-     "id": "teeth",
-     "name": "teeth",
-     "row": {
-      "en": "To brush your teeth.",
-      "words": [
-       {
-        "yo": "fọ",
-        "en": "wash",
-        "say": "cut:465d0445:3-3"
-       },
-       {
-        "yo": "eyín",
-        "en": "teeth",
-        "say": "kit:eyin_tooth"
-       }
-      ]
-     }
-    },
-    {
-     "id": "sole",
-     "name": "the sole of a foot",
-     "row": {
-      "en": "To wash the soles of your feet.",
-      "words": [
-       {
-        "yo": "fọ",
-        "en": "wash",
-        "say": "cut:465d0445:3-3"
-       },
-       {
-        "yo": "àtẹ́lẹsẹ̀",
-        "en": "sole"
        }
       ]
      }
@@ -1961,7 +1961,7 @@
      }
     ],
     "say": "kit:ranti_remember",
-    "note": "When you remind somebody, the two parts are said separately. That is in part 7."
+    "note": "When you remind somebody, the two parts are said separately. That is in part 5."
    },
    {
     "id": "rọra",

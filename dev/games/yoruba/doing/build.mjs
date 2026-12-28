@@ -82,7 +82,7 @@ const PAGE = [
   { part: 5, h: 'Will take, is taking, has taken' },
   { id: 'drive', at: [look('drive', 'role="group" aria-label="A road, a lorry, and the market at the end"'), tells('drive-tells', DRIVE_P)], after: ['It is the same with the sleeper from above. In {Oorun ti gbé e lọ} there are two verbs, and one {ti}.'], q: 'The rule is in Oluseye Adesola’s Yorùbá grammar.' },
 
-  { part: 6, h: 'Verbs joined to a noun', p: ['Some verbs have a noun joined to them: the usual object of the verb. <a href="../to-read/">The page about reading explains how this works.</a>'] },
+  { part: 6, h: 'Verbs joined to a noun', p: ['Some verbs have a noun joined to them: the usual object of the verb. <a href="../after-the-verb/">The page about the word after the verb explains how this works.</a>'] },
   { id: 'inside', how: 'Lift a cloth, then touch an old word.', at: [cloths('sare', 'korin', 'patewo', 'kunle')] },
   { id: 'doer', before: ['Put an {a} in front of what somebody does, and you have the person who does it.'], at: [cloths('apeja', 'aranso', 'agbaboolu')], after: ['A footballer is literally “one who kicks a ball”, and a fisherman is “one who kills fish”.'], q: 'All of these are from Wiktionary.' },
 

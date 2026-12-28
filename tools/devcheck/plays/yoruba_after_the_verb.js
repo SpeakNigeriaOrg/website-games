@@ -1,19 +1,19 @@
-// The page about kàwé (yoruba/to-read/): what is in her hands, the two questions, the pictures, the planks, the words that the reader sorts, and the eight words read cold. Whatever is
+// The page about kàwé (yoruba/after-the-verb/): what is in her hands, the two questions, the pictures, the planks, the words that the reader sorts, and the eight words read cold. Whatever is
 // touched plays exactly the recordings the page says it plays, one at a time; a word with no recording is silent; nothing scrolls sideways.
-//   node tools/devcheck/check.mjs yoruba/to-read tools/devcheck/plays/yoruba_to_read.js
+//   node tools/devcheck/check.mjs yoruba/after-the-verb tools/devcheck/plays/yoruba_after_the_verb.js
 // @realtime
-// @run yoruba/to-read --query=check=top
-// @run yoruba/to-read --query=check=do1
-// @run yoruba/to-read --query=check=do2
-// @run yoruba/to-read --query=check=rest
-// @run yoruba/to-read --query=check=top SIZE=360x640
-// @run yoruba/to-read --query=check=do1 SIZE=360x640
-// @run yoruba/to-read --query=check=do2 SIZE=360x640
-// @run yoruba/to-read --query=check=rest SIZE=360x640
-// @run yoruba/to-read --query=check=top SIZE=1280x760
-// @run yoruba/to-read --query=check=do1 SIZE=1280x760
-// @run yoruba/to-read --query=check=do2 SIZE=1280x760
-// @run yoruba/to-read --query=check=rest SIZE=1280x760
+// @run yoruba/after-the-verb --query=check=top
+// @run yoruba/after-the-verb --query=check=do1
+// @run yoruba/after-the-verb --query=check=do2
+// @run yoruba/after-the-verb --query=check=rest
+// @run yoruba/after-the-verb --query=check=top SIZE=360x640
+// @run yoruba/after-the-verb --query=check=do1 SIZE=360x640
+// @run yoruba/after-the-verb --query=check=do2 SIZE=360x640
+// @run yoruba/after-the-verb --query=check=rest SIZE=360x640
+// @run yoruba/after-the-verb --query=check=top SIZE=1280x760
+// @run yoruba/after-the-verb --query=check=do1 SIZE=1280x760
+// @run yoruba/after-the-verb --query=check=do2 SIZE=1280x760
+// @run yoruba/after-the-verb --query=check=rest SIZE=1280x760
 const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { loose: 'do1', who: 'do1', middle: 'do1', far: 'do2', people: 'do2' }; // four parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
@@ -51,7 +51,7 @@ if (does('top')) {
       // she lets go: the place of the thing is empty, and then the usual one comes back by itself
       const last = h.things.at(-1); b(s, 't-' + last.id).click(); await wait(300); must(!s.at && (!b(s, 'b1') || b(s, 'b1').hidden || last.row.words.length > 2), 'her hands are not empty'); await until(() => s.at?.id === h.usual.id, 'the usual thing comes back', 4000); await fused(k + ', again'); n++; }
     // pulled by hand, in and out, and let go beside her
-    s.tabs[0].click(); await wait(900); const go = async (id, x, y) => { const p = s.pos[id]; await drag(b(s, 't-' + id), (x - p[0]) * s.k, (y - p[1]) * s.k); }, usual = D.hands.read.usual.id; await go('bible', s.cx + 8, s.y - 160); must(s.at?.id === 'bible', 'the Bible does not stay in her hands'); await wait(700); await go('news', s.cx + (s.big ? 220 : 122), 40); must(s.at?.id === 'bible', 'a newspaper that was let go beside her changes something'); await wait(700); await go('bible', 60, 60); must(!s.at, 'the Bible stays when it is pulled away'); await until(() => s.at?.id === usual, 'the book comes back', 4000); n += 3; }
+    s.tabs.find((t) => t.dataset.k === 'read').click(); await wait(900); const go = async (id, x, y) => { const p = s.pos[id]; await drag(b(s, 't-' + id), (x - p[0]) * s.k, (y - p[1]) * s.k); }, usual = D.hands.read.usual.id; await go('bible', s.cx + 8, s.y - 160); must(s.at?.id === 'bible', 'the Bible does not stay in her hands'); await wait(700); await go('news', s.cx + (s.big ? 220 : 122), 40); must(s.at?.id === 'bible', 'a newspaper that was let go beside her changes something'); await wait(700); await go('bible', 60, 60); must(!s.at, 'the Bible stays when it is pulled away'); await until(() => s.at?.id === usual, 'the book comes back', 4000); n += 3; }
   for (const s of kind('ask')) { await see(s); const q = (k) => s.qs.find((x) => x.dataset.k === k);
     if (!s.guess) { must(!b(s, 'b0') || b(s, 'b0').hidden, 'she answers before he asks'); for (const i of D.ask.things.keys()) { hushed(); b(s, 't' + i).click(); await wait(150); for (const k of ['doing', 'what']) { const r = k === 'doing' ? D.ask.doing : D.ask.what[i]; await order(row(r), () => q(k).click(), `${k}, ${D.ask.things[i].name}`); must(s.row === r, 'the wrong answer'); await wait(500); await shot(`ask-${k}-${i}`); n++; } } }
     else for (let i = 0; i < 5; i++) { const want = s.want, other = want === 'what' ? 'doing' : 'what'; must(s.row === (want === 'doing' ? D.ask.doing : D.ask.what[s.t]), 'the wrong answer is shown'); await order([], () => q(other).click(), 'the wrong question'); must(!s.right && s.says.textContent === D.ask.says[want].no && s.more.hidden, 'a wrong question is taken'); await order(row(s.row), () => q(want).click(), 'the right question'); must(s.right && !s.more.hidden, 'the right question is not taken'); if (!i) await shot('guess'); s.more.click(); await wait(150); n++; } }

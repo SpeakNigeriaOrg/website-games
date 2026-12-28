@@ -20,13 +20,13 @@ const HAVE_P = [
   { key: 'eat', t: 'Something to eat', rows: [HAVE.yam.row], p: ['Whatever you put in front of him, he says {Mo fẹ́ jẹ} and then its name. Now try something that you can drink.'] },
   { key: 'drink', t: 'Water', rows: [HAVE.water.row], p: ['Only one word has changed, apart from the name. For water the verb is {mu}, to drink.'] },
   { key: 'orange', t: 'An orange', rows: [HAVE.orange.row], p: ['You drink an orange! You suck the juice out of it, so Yorùbá says {mu}, the same word as for water.'] },
-  { key: 'empty', t: 'An empty plate', rows: [HAVE.empty.row], p: ['There is no food to name, and the word is longer: {jẹun}. Somebody has put “something” on the plate for you. <a href="#w-jeun">Look inside it.</a>'] }
+  { key: 'empty', t: 'An empty plate', rows: [HAVE.empty.row], p: ['There is no food to name, so the verb is longer: {jẹun}. It is {jẹ} joined to {ohun}, “thing”: to eat something. <a href="#w-jeun">Look inside the word.</a>'] }
 ];
 const FIND = ['water', 'yam', 'beans', 'orange', 'rice', 'amala', 'iyan'];
 // ---- pictures
 const food = k('ounje_food', 'food', 'oúnjẹ');
 const M = {
-  eaten: [{ pic: 'lid', act: 'Lift the lid', undo: 'Touch it to do it again', row: sent('6fa48926', 'Have you eaten? Yes, I have eaten.', ['?', 'you', 'have', 'eaten', 'yes', 'I', 'have', 'eaten']), p: ['The plate can answer for him. {ti} says that it is already done: {mo ti jẹun}. With {fẹ́} in the same place he would still be waiting for it.'] }],
+  eaten: [{ pic: 'lid', act: 'Lift the lid', undo: 'Touch it to do it again', row: sent('6fa48926', 'Have you eaten? Yes, I have eaten.', ['?', 'you', 'have', 'eaten', 'yes', 'I', 'have', 'eaten']), p: ['{ti} says that it is already done: {mo ti jẹun}. With {fẹ́} in the same place it means that he wants to eat.'] }],
   suck: [
     { t: 'The orange', pic: 'suck', act: 'Give her the orange', undo: 'Touch it to do it again', row: line('Ọmọdé ń mu ọsàn', 'The child is eating an orange.', 'child', '-ing', 'drinks', k('osan_orange', 'orange', 'ọsàn')), p: ['Orange sellers peel the skin off and cut a hole in the top. You press the orange and drink from it. What is left over is thrown away.'] },
     { t: 'The cup', pic: 'pour', act: 'Pour the water', undo: 'Touch it to do it again', row: sent('710fcc2a', 'He poured water into the cup.', ['he', 'poured', 'water', 'into', 'cup']), p: ['And here is something else to {mu}. You have to pour it first.'] }
@@ -34,12 +34,12 @@ const M = {
   cook: [
     { t: 'The fire', pic: 'fire', act: 'Push the wood under the pot', undo: 'Touch it to do it again', row: sent('d81ce32f', 'My mother is cooking rice for us.', ['mother', 'my', '-ing', 'cooks', 'rice', 'for', 'us']), p: ['Where there is no wood there is no rice. The word for cooking, {dáná}, has the fire in it.'] },
     { t: 'The pepper', pic: 'pepper', act: 'Take the pepper away', undo: 'Touch it to do it again', row: sent('62b8ba8b', 'Do not put too much pepper in the food.', ['do not', '', 'put', 'pepper', 'much', 'into', 'food', 'the']), p: ['One is in already. {Má} at the beginning says that you should not do it.'] },
-    { t: 'The lid', pic: 'cover', act: 'Put the lid on', undo: 'Touch it to do it again', row: sent('af7b623a', 'Please cover the pot.', ['please', 'cover', 'pot', 'the', '']), p: ['Look at the first and the last word after “please”: {pa} and {dé} belong together. They are one verb, and the pot stands between them, as if it had been covered from both sides.'] },
+    { t: 'The lid', pic: 'cover', act: 'Put the lid on', undo: 'Touch it to do it again', row: sent('af7b623a', 'Please cover the pot.', ['please', 'cover', 'pot', 'the', '']), p: ['Look at the first and the last word after “please”: {pa} and {dé} belong together. They are one verb, “to cover”, and the thing that is covered goes between its two parts.'] },
     { t: 'Too hot', pic: 'hot', act: 'Hold his hand back', undo: 'Touch it to do it again', row: sent('a4bcd53e', 'The food is hot. Please wait a little for it to cool down.', ['food', 'the', 'is hot', 'please', 'wait', 'a little', 'so that', 'it', '', 'cools']), p: ['Hold on until it has stopped steaming. {gbóná} is hot, and it has {iná}, fire, in it as well.'] }
   ],
-  cut: [{ pic: 'cut', act: 'Cut the meat', undo: 'Touch it to do it again', row: sent('37ee880a', 'The child cut the meat and ate it.', ['child', 'the', 'cut', 'meat', 'ate']), p: ['English needs “and” and “it”. Yorùbá does it in the order in which it happened: first {gé}, to cut, then the meat, and then {jẹ}. The meat is only named once, and both verbs have it.'] }],
+  cut: [{ pic: 'cut', act: 'Cut the meat', undo: 'Touch it to do it again', row: sent('37ee880a', 'The child cut the meat and ate it.', ['child', 'the', 'cut', 'meat', 'ate']), p: ['English needs “and” and “it”. Yorùbá does it in the order in which it happened: first {gé}, to cut, then the meat, and then {jẹ}. The meat is only named once, but it is the object of both verbs.'] }],
   share: [{ pic: 'share', act: 'Put half in the other bowl', undo: 'Touch it to do it again', row: sent('ef745362', 'The children shared the food into two bowls.', ['', 'child', 'the', 'shared', 'food', 'into', 'bowl', 'two']), p: ['{Àwọn} at the front tells you that there is more than one child. After {abọ́}, bowl, comes {méjì}, two.'] }],
-  invite: [{ pic: 'invite', act: 'Bring the visitor in', undo: 'Touch him to do it again', row: line('Ẹ wá jẹun', 'Come and eat.', 'you', 'come', 'eat'), then: line('Ẹ ṣé a ti yó', 'Thank you, we are full.', 'you', 'did it', 'we', 'have', 'are full'), p: ['Somebody arrives while you are eating, and so you call him to the food. He thanks you and says that he is full. He may not be full at all.', 'Both of them have done it well. It would be rude not to ask, and somebody who does not know the family says no at first.'] }],
+  invite: [{ pic: 'invite', act: 'Bring the visitor in', undo: 'Touch him to do it again', row: line('Ẹ wá jẹun', 'Come and eat.', 'you', 'come', 'eat'), then: line('Ẹ ṣé a ti yó', 'Thank you, we are full.', 'you', 'did it', 'we', 'have', 'are full'), p: ['Somebody arrives while you are eating, and so you call him to the food. He thanks you and says that he is full. He may not be full at all.', 'Both of them are being polite. It would be rude not to invite him, and a guest who does not know the family well says no at first.'] }],
   whistle: [{ pic: 'whistle', act: 'Whistle it to her', undo: 'Touch it to do it again', row: line('Ebi ń pa mí ò ṣéé fìfé wí', 'You cannot whistle “I am hungry”.', k('ebi_hunger', 'hunger', 'ebi'), '-ing', 'kills', 'me', 'not', 'can be', 'with a whistle', 'said'), p: ['She heard a nice tune, and he is still hungry. Whoever needs something has to say it.'] }],
   lick: [{ pic: 'lick', act: 'Let her taste the stew', undo: 'Touch it to do it again', row: row('forefinger', s('ìka', 'finger'), s('ìfábẹ̀lá', 'for scooping and licking stew')), p: ['This finger has its name from what it does in the kitchen. Nobody has to know that you were there.'] }],
   cake: [{ pic: 'cake', act: 'Give her a piece', undo: 'Touch it to do it again', row: sent('c798d25d', 'This cake is very delicious.', ['bean cake', 'foreign', 'this', 'is sweet', 'very']), p: ['{Àkàrà} is a small fried cake made of beans. When the other kind of cake arrived it was called {àkàrà òyìnbó}, foreign àkàrà. And there is no word for “is”, because {dùn} already means to be sweet, or to taste good.'] }]
@@ -58,12 +58,12 @@ const HISTORY = {
 };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
-  { part: 1, h: 'You always eat something', p: ['In English you can eat, and that is all you say. {jẹ} cannot stand alone like that. If you do not say what you eat, you say that you eat a thing.'] },
-  { id: 'thing', how: 'Lift a cloth, then touch an old word.', at: [cloths('jeun', 'ounje', 'mumi')], after: ['So you have either the thing or the food after {jẹ}. {Mo fẹ́ jẹun}: I want to eat. {Mo fẹ́ jẹ iṣu}: I want to eat yam. When the yam comes, the thing goes.', 'Food itself is made of the same two pieces, but the other way round.', '<a href="../to-read/">Reading, singing and fishing work like this too, and they have a page of their own.</a>'], q: 'Linguists call a verb like this an inherent complement verb. This is from an article by Olufunmilayọ Ogunkẹyẹ, 2004, and from Wiktionary.' },
+  { part: 1, h: 'You always eat something', p: ['In English you can say “I am eating” and stop there. {jẹ} cannot stand alone like that. If you do not say what you eat, you say that you eat a thing.'] },
+  { id: 'thing', how: 'Lift a cloth, then touch an old word.', at: [cloths('jeun', 'ounje', 'mumi')], after: ['So you have either the thing or the food after {jẹ}. {Mo fẹ́ jẹun}: I want to eat. {Mo fẹ́ jẹ iṣu}: I want to eat yam. The yam replaces the “thing”, because {jẹ} takes only one of them.', 'Food itself is made of the same two pieces, but the other way round.', '<a href="../after-the-verb/">Reading, singing and fishing work like this too, and they have a page of their own.</a>'], q: 'Linguists call a verb like this an inherent complement verb. This is from an article by Olufunmilayọ Ogunkẹyẹ, 2004, and from Wiktionary.' },
   { id: 'eaten', h: 'Have you eaten?', at: [moments('eaten', M.eaten)] },
 
-  { part: 2, h: 'Eat it or drink it?', p: ['It does not depend on what the food is called. What matters is how it goes down. If you bite it, it is {jẹ}. If you suck it or swallow it like water, it is {mu}.'] },
-  { id: 'suck', at: [moments('suck', M.suck)], after: ['A baby at the breast does {mu}, and so does somebody who smokes.'], q: 'The orange is from Wiktionary. The rule about how it goes down is our own way of putting it.' },
+  { part: 2, h: 'Eat it or drink it?', p: ['It does not depend on what the food is called. What matters is how you eat it. If you bite and chew it, it is {jẹ}. If you suck it or swallow it like water, it is {mu}.'] },
+  { id: 'suck', at: [moments('suck', M.suck)], after: ['A baby at the breast does {mu}, and so does somebody who smokes.'], q: 'The orange is from Wiktionary. The rule about biting and sucking is our own way of putting it.' },
 
   { part: 3, h: 'In the kitchen' },
   { id: 'cook', at: [moments('cook', M.cook)], verse: ['Kò sí ohun tí sùúrù-ú sè tí kò jinná', 'There is nothing that patience cooks that is not well cooked.'], q: 'The proverb is from the collection of Oyekan Owomoyela.' },
@@ -77,7 +77,7 @@ const PAGE = [
   { id: 'lick', h: 'The finger for the stew', at: [moments('lick', M.lick), cloths('ifabela')], after: ['<a href="../body/">The other names for parts of you are on the body page.</a>'], q: 'The name and its history are from Wiktionary.' },
   { id: 'cake', at: [moments('cake', M.cake)] },
 
-  { part: 5, h: 'What else can you eat?', p: ['You can eat suffering, and you can eat life. In all of these the first letter is what is left of {jẹ}.'] },
+  { part: 5, h: 'What else can you eat?', p: ['You can eat suffering, and you can eat life. All of these words are made with {jẹ}, but only its first letter is left.'] },
   { id: 'else', how: 'Lift a cloth, then touch an old word.', at: [cloths('jaye', 'jiya', 'jere')], after: ['And there is one thing that you should not eat if your mouth is sore. The sore is even called that.'], more: [cloths('majata')], q: 'This is how Wiktionary explains them.' },
 
   { part: 6, h: 'What does he want?', p: ['Now nobody tells you in English. Read the boards and give it to him.'] },
@@ -140,7 +140,7 @@ ${PAGE.map(block).join('\n')}
 </section>
 <nav class="where" aria-label="Parts of this page">${['All', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../in-colour/">Colours in Yorùbá</a> <a href="../creatures/">Animals in Yorùbá</a> <a href="../doing/">Bring, take and give in Yorùbá</a> <a href="../at-home/">House and home in Yorùbá</a> <a href="../to-read/">To read in Yorùbá</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../counting/">Numbers in Yorùbá</a> <a href="../../rush/">Lunch Rush, a game</a> <a href="../../">All the games</a></footer>
+<footer><a href="../in-colour/">Colours in Yorùbá</a> <a href="../creatures/">Animals in Yorùbá</a> <a href="../doing/">Bring, take and give in Yorùbá</a> <a href="../at-home/">House and home in Yorùbá</a> <a href="../after-the-verb/">The word after the verb in Yorùbá</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../counting/">Numbers in Yorùbá</a> <a href="../../rush/">Lunch Rush, a game</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>
