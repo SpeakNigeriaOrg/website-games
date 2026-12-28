@@ -1,0 +1,4 @@
+/* what this page adds to ../greetings/page.css */
+.look button[data-t=have] { cursor: grab; } .look button[data-t=have]:active { cursor: grabbing; }
+#find-says { min-height: 1.6em; }
+#have-tells > div { white-space: normal; }
