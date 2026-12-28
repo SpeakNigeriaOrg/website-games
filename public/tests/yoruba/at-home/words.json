@@ -1,0 +1,1689 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "lori": {
+   "yo": "lórí",
+   "en": "on",
+   "say": "kit:lori_atop",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "sori": {
+   "yo": "sórí",
+   "en": "onto",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "ninu": {
+   "yo": "nínú",
+   "en": "in",
+   "say": "kit:ninu_inside",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "inú",
+     "en": "inside, belly"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "nita": {
+   "yo": "níta",
+   "en": "outside",
+   "say": "kit:nita_outside",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "ìta",
+     "en": "outside"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "soke": {
+   "yo": "sókè",
+   "en": "up",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "òkè",
+     "en": "top, hill"
+    }
+   ],
+   "seam": [
+    1
+   ]
+  },
+  "wole": {
+   "yo": "wọlé",
+   "en": "come in",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "wọ̀",
+     "en": "enter"
+    },
+    {
+     "yo": "ilé",
+     "en": "house"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "onile": {
+   "yo": "onílé",
+   "en": "owner of the house",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "ilé",
+     "en": "house"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "igbale": {
+   "yo": "ìgbálẹ̀",
+   "en": "broom",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "gbá",
+     "en": "sweep",
+     "say": "kit:gba_sweep"
+    },
+    {
+     "yo": "ilẹ̀",
+     "en": "ground",
+     "say": "kit:ile_land"
+    }
+   ],
+   "seam": [
+    1,
+    4
+   ]
+  },
+  "dubule": {
+   "yo": "dùbúlẹ̀",
+   "en": "lie down",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "dùbú",
+     "en": "lie across"
+    },
+    {
+     "yo": "ilẹ̀",
+     "en": "ground",
+     "say": "kit:ile_land"
+    }
+   ],
+   "seam": [
+    4
+   ]
+  },
+  "ibusun": {
+   "yo": "ibùsùn",
+   "en": "bed",
+   "say": "kit:ibusun_bed",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ibi",
+     "en": "place"
+    },
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "sùn",
+     "en": "sleep",
+     "say": "kit:sun_to_sleep"
+    }
+   ],
+   "seam": [
+    2,
+    3
+   ]
+  },
+  "iyewu": {
+   "yo": "ìyẹ̀wù",
+   "en": "bedroom",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "yọ",
+     "en": "take off"
+    },
+    {
+     "yo": "ẹ̀wù",
+     "en": "clothes"
+    }
+   ],
+   "seam": [
+    1,
+    2
+   ]
+  },
+  "eyele": {
+   "yo": "ẹyẹlé",
+   "en": "pigeon",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ẹyẹ",
+     "en": "bird",
+     "say": "kit:eye_bird"
+    },
+    {
+     "yo": "ilé",
+     "en": "house"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "hatfall": {
+   "yo": "àwòṣífìlà",
+   "en": "look up and lose your hat",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "à",
+     "en": ""
+    },
+    {
+     "yo": "wò",
+     "en": "look",
+     "say": "kit:wo_to_look"
+    },
+    {
+     "yo": "ṣí",
+     "en": "fall off"
+    },
+    {
+     "yo": "fìlà",
+     "en": "hat",
+     "say": "kit:fila_hat"
+    }
+   ],
+   "seam": [
+    1,
+    3,
+    5
+   ]
+  }
+ },
+ "say": {
+  "cut:8028d52a:2-2": {
+   "yo": "ìwé",
+   "audio": "audio/ex-8028d52a-328a-4c7e-b215-4dc68afd5b41.mp3",
+   "clip": [
+    0.59,
+    0.95
+   ]
+  },
+  "cut:8028d52a:3-3": {
+   "yo": "náà",
+   "audio": "audio/ex-8028d52a-328a-4c7e-b215-4dc68afd5b41.mp3",
+   "clip": [
+    0.95,
+    1.3
+   ]
+  },
+  "cut:5bf920a9:0-0": {
+   "yo": "Fi",
+   "audio": "audio/ex-5bf920a9-1e43-4191-807d-914c18fc74bc.mp3",
+   "clip": [
+    0.04,
+    0.62
+   ]
+  },
+  "cut:48164e64:2-2": {
+   "yo": "wà",
+   "audio": "audio/ex-48164e64-5307-4d8c-9331-bc89f9d2f87b.mp3",
+   "clip": [
+    0.85,
+    1.02
+   ]
+  },
+  "kit:tabili_table": {
+   "yo": "tábìlì",
+   "audio": "audio/c5410e76-66a8-4b27-8cd0-b75800b27b34.mp3"
+  },
+  "kit:ibusun_bed": {
+   "yo": "ibùsùn",
+   "audio": "audio/02b47a84-2202-4429-8ae0-9e9868c8eca5.mp3"
+  },
+  "kit:aga_chair": {
+   "yo": "àga",
+   "audio": "audio/0b0a4784-72d0-478f-88cf-ab7c12f5dfa2.mp3"
+  },
+  "kit:lori_atop": {
+   "yo": "lórí",
+   "audio": "audio/0a67a677-5f37-449b-95bb-de6f06511cdb.mp3"
+  },
+  "kit:sabe_beneath": {
+   "yo": "sábẹ́",
+   "audio": "audio/0fd731e6-fa9b-48bf-b3bb-f96f27497846.mp3"
+  },
+  "kit:labe_under": {
+   "yo": "lábẹ́",
+   "audio": "audio/532dfe69-e872-4228-8730-7cffe09f1669.mp3"
+  },
+  "kit:sinu_into": {
+   "yo": "sínú",
+   "audio": "audio/8548cb46-dacd-422e-a4a6-914a64ea99fa.mp3"
+  },
+  "kit:ninu_inside": {
+   "yo": "nínú",
+   "audio": "audio/60adf871-d2bf-4c2b-8ff0-8118473be554.mp3"
+  },
+  "kit:nita_outside": {
+   "yo": "níta",
+   "audio": "audio/55554181-0858-475a-956e-e455cea8cd8f.mp3"
+  },
+  "ex:ee6f2df5": {
+   "yo": "Ìwé náà wà lórí tábìlì.",
+   "en": "The book is on the table.",
+   "audio": "audio/ex-ee6f2df5-8ba2-4d45-8063-c99aee8f4baf.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.66,
+    0.87,
+    1.24
+   ],
+   "end": 2.16
+  },
+  "kit:ile_home": {
+   "yo": "ilé",
+   "audio": "audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3"
+  },
+  "kit:si_toward": {
+   "yo": "sí",
+   "audio": "audio/b9603acb-3dfb-42a8-b827-0ed2dcffa4b1.mp3"
+  },
+  "kit:ni_at": {
+   "yo": "ní",
+   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  },
+  "kit:n_is": {
+   "yo": "ń",
+   "audio": "audio/e0713444-9285-436f-ac0d-fcbbe581be02.mp3"
+  },
+  "kit:lo_go": {
+   "yo": "lọ",
+   "audio": "audio/a50a12d6-00ef-49dd-bf90-ba5f49c2f43f.mp3"
+  },
+  "cut:e5e8300a:0-2": {
+   "yo": "Bàbá dé ilé",
+   "audio": "audio/ex-e5e8300a-010d-45bf-9a84-bddf8129fb24.mp3",
+   "clip": [
+    0.01,
+    1.23
+   ]
+  },
+  "kit:eye_bird": {
+   "yo": "ẹyẹ",
+   "audio": "audio/d3987d7a-29c3-42c0-97b6-605e9ca00d32.mp3"
+  },
+  "kit:ile-iwe_school": {
+   "yo": "ilé-ìwé",
+   "audio": "audio/63e23ec9-70f5-451c-b447-7e3398ba1201.mp3"
+  },
+  "kit:oba_king": {
+   "yo": "ọba",
+   "audio": "audio/e5fb0d10-45c1-4632-9b8a-e503d8a86784.mp3"
+  },
+  "kit:idana_cooking": {
+   "yo": "ìdáná",
+   "audio": "audio/fd5992e1-5ffb-4e6b-8227-6c51467793f5.mp3"
+  },
+  "kit:ile_idana_kitchen": {
+   "yo": "ilé ìdáná",
+   "audio": "audio/99c8cbb7-b841-42d4-b499-40222e0b1321.mp3"
+  },
+  "kit:ounje_food": {
+   "yo": "oúnjẹ",
+   "audio": "audio/5cc6d501-e84e-4256-bfaf-6387bd9787cc.mp3"
+  },
+  "ex:7671e05a": {
+   "yo": "Mo jókòó sórí àga.",
+   "en": "I sat on the chair.",
+   "audio": "audio/ex-7671e05a-531b-4e95-b73e-109f2d6eddb6.mp3",
+   "at": [
+    0.08,
+    0.64,
+    1.16,
+    1.66
+   ],
+   "end": 2.09
+  },
+  "ex:48d0c825": {
+   "yo": "Mo jókòó lórí àga",
+   "en": "i sat on the chair",
+   "audio": "audio/ex-48d0c825-5a2c-436a-8abc-f863586d0a6c.mp3",
+   "at": [
+    0.09,
+    0.43,
+    0.92,
+    1.44
+   ],
+   "end": 1.76
+  },
+  "ex:2a73cd08": {
+   "yo": "Má ṣe fi bàtà rẹ síta.",
+   "en": "Do not leave your shoes outside.",
+   "audio": "audio/ex-2a73cd08-ac56-40e5-8d29-1beace8662d6.mp3",
+   "at": [
+    0.01,
+    0.49,
+    0.75,
+    1.15,
+    1.47,
+    1.79
+   ],
+   "end": 2.43
+  },
+  "ex:b07dd0d0": {
+   "yo": "Bàbá gbé ìrọ̀rí sí orí ibùsùn.",
+   "en": "Father placed the pillow on the bed.",
+   "audio": "audio/ex-b07dd0d0-6855-42b7-b6ae-0dd1d9db4a2d.mp3",
+   "at": [
+    0.08,
+    0.43,
+    0.77,
+    1.17,
+    1.31,
+    1.59
+   ],
+   "end": 1.92
+  },
+  "ex:514156b0": {
+   "yo": "Jọ̀wọ́, ṣí ilẹ̀kùn náà.",
+   "en": "Please, open the door.",
+   "audio": "audio/ex-514156b0-fbbc-456e-b2f0-d841c32665c3.mp3",
+   "at": [
+    0.01,
+    0.41,
+    1.07,
+    1.58
+   ],
+   "end": 2.1
+  },
+  "ex:89d0495e": {
+   "yo": "Àlejò náà jókòó ní yàrá ìgbàlejò.",
+   "en": "The visitor sat in the sitting room.",
+   "audio": "audio/ex-89d0495e-57b7-4627-a676-df56ccf4d8aa.mp3",
+   "at": [
+    0.01,
+    0.48,
+    0.82,
+    1.45,
+    1.93,
+    2.23
+   ],
+   "end": 2.88
+  },
+  "ex:b48a75a4": {
+   "yo": "Ìyá mi ń fi ọwọ̀ gbá ilé.",
+   "en": "My mother is using a broom to sweep the house.",
+   "audio": "audio/ex-b48a75a4-827a-4bae-b8f2-8529293823ab.mp3",
+   "at": [
+    0.39,
+    0.72,
+    0.85,
+    0.98,
+    1.83,
+    2.47,
+    2.66
+   ],
+   "end": 2.94
+  },
+  "ex:8e219a63": {
+   "yo": "Bàbá paná fìtílà náà.",
+   "en": "Father put out the lamp.",
+   "audio": "audio/ex-8e219a63-fb07-49d9-bb9d-fe609d1b76eb.mp3",
+   "at": [
+    0.01,
+    0.53,
+    1.13,
+    1.82
+   ],
+   "end": 2.12
+  },
+  "kit:ori_head": {
+   "yo": "orí",
+   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
+  },
+  "kit:gba_sweep": {
+   "yo": "gbá",
+   "audio": "audio/7c9ccd04-f79b-4ef6-bd25-f98878bade9c.mp3"
+  },
+  "kit:ile_land": {
+   "yo": "ilẹ̀",
+   "audio": "audio/c1886f86-13c4-47d9-868c-b6d6be0781e7.mp3"
+  },
+  "kit:sun_to_sleep": {
+   "yo": "sùn",
+   "audio": "audio/549d88ca-3d3c-4e6f-950b-7812f0476e5e.mp3"
+  },
+  "kit:wo_to_look": {
+   "yo": "wò",
+   "audio": "audio/2ef217ce-9324-4165-b9c7-536650615199.mp3"
+  },
+  "kit:fila_hat": {
+   "yo": "fìlà",
+   "audio": "audio/c8041709-66ce-4fc5-94bb-3002794078de.mp3"
+  },
+  "kit:pade_shut": {
+   "yo": "padé",
+   "audio": "audio/98d4bca4-e89b-41c5-a395-6e1aa8dcc42d.mp3"
+  },
+  "ex:560582cc": {
+   "yo": "Ilẹ̀kùn náà tì pa",
+   "en": "The door is firmly shut.",
+   "audio": "audio/ex-560582cc-dc5d-4d43-a263-6d32b300c1ce.mp3",
+   "at": [
+    0.06,
+    0.56,
+    0.93,
+    1.26
+   ],
+   "end": 1.54
+  },
+  "kit:yara_room": {
+   "yo": "yàrá",
+   "audio": "audio/8ddca4da-b4e7-4c72-8569-0e03f5a9e1f6.mp3"
+  },
+  "kit:yara_igbalejo_living_room": {
+   "yo": "yàrá ìgbàlejò",
+   "audio": "audio/41a449e4-2f4e-4a0f-bf31-0d9d26e62e15.mp3"
+  },
+  "kit:ferese_window": {
+   "yo": "fèrèsé",
+   "audio": "audio/c0292846-b42d-4f2b-93cf-64044e2e5449.mp3"
+  },
+  "kit:irori_pillow": {
+   "yo": "ìrọ̀rí",
+   "audio": "audio/0c56a58f-c885-476d-8f85-8f20fee936b1.mp3"
+  },
+  "kit:kokoro_key": {
+   "yo": "kọ́kọ́rọ́",
+   "audio": "audio/064e73f1-59ed-4e1a-bbbe-ef37d6a91976.mp3"
+  },
+  "kit:aago_clock": {
+   "yo": "aago",
+   "audio": "audio/cfd94be1-6e85-42a2-b4e8-7f6201517f55.mp3"
+  },
+  "kit:digi_mirror": {
+   "yo": "dígí",
+   "audio": "audio/c595e4eb-cd16-44c4-ac48-f395fa1cf8ba.mp3"
+  },
+  "kit:ero_amohunmaworan_television": {
+   "yo": "ẹ̀rọ amóhùnmáwòrán",
+   "audio": "audio/17fadb46-992d-401e-91a9-68f5569a56c9.mp3"
+  },
+  "kit:nibe_there": {
+   "yo": "níbẹ̀",
+   "audio": "audio/200944c9-48e2-4d20-8788-8f8273a2a5e7.mp3"
+  },
+  "kit:si_open": {
+   "yo": "ṣí",
+   "audio": "audio/6e448bf5-7639-41d2-ac03-bc323086152b.mp3"
+  },
+  "kit:jokoo_sit": {
+   "yo": "jókòó",
+   "audio": "audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3"
+  },
+  "ex:21ad628e": {
+   "yo": "Mo wà ní ilé.",
+   "en": "I am at home.",
+   "audio": "audio/ex-21ad628e-1c66-4d6d-b98b-c0856b6b5824.mp3",
+   "at": [
+    0.09,
+    0.4,
+    0.6,
+    1.31
+   ],
+   "end": 1.76
+  },
+  "ex:625663d8": {
+   "yo": "Mi ò bá wọn ńlé",
+   "en": "i didn't meet them at home",
+   "audio": "audio/ex-625663d8-32c0-41a8-8d57-e60074e0238d.mp3",
+   "at": [
+    0.08,
+    0.41,
+    0.55,
+    0.71,
+    1.01
+   ],
+   "end": 1.32
+  }
+ },
+ "places": {
+  "bed": {
+   "en": "on the bed",
+   "to": {
+    "en": "Put the book on the bed.",
+    "words": [
+     {
+      "yo": "Fi",
+      "en": "put",
+      "say": "cut:5bf920a9:0-0"
+     },
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "sórí",
+      "en": "onto"
+     },
+     {
+      "yo": "ibùsùn",
+      "en": "the bed",
+      "say": "kit:ibusun_bed"
+     }
+    ]
+   },
+   "at": {
+    "en": "The book is on the bed.",
+    "words": [
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "wà",
+      "en": "is",
+      "say": "cut:48164e64:2-2"
+     },
+     {
+      "yo": "lórí",
+      "en": "on",
+      "say": "kit:lori_atop"
+     },
+     {
+      "yo": "ibùsùn",
+      "en": "the bed",
+      "say": "kit:ibusun_bed"
+     }
+    ]
+   }
+  },
+  "under": {
+   "en": "under the bed",
+   "to": {
+    "en": "Put the book under the bed.",
+    "words": [
+     {
+      "yo": "Fi",
+      "en": "put",
+      "say": "cut:5bf920a9:0-0"
+     },
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "sábẹ́",
+      "en": "to under",
+      "say": "kit:sabe_beneath"
+     },
+     {
+      "yo": "ibùsùn",
+      "en": "the bed",
+      "say": "kit:ibusun_bed"
+     }
+    ]
+   },
+   "at": {
+    "en": "The book is under the bed.",
+    "words": [
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "wà",
+      "en": "is",
+      "say": "cut:48164e64:2-2"
+     },
+     {
+      "yo": "lábẹ́",
+      "en": "under",
+      "say": "kit:labe_under"
+     },
+     {
+      "yo": "ibùsùn",
+      "en": "the bed",
+      "say": "kit:ibusun_bed"
+     }
+    ]
+   }
+  },
+  "box": {
+   "en": "in the box",
+   "to": {
+    "en": "Put the book in the box.",
+    "words": [
+     {
+      "yo": "Fi",
+      "en": "put",
+      "say": "cut:5bf920a9:0-0"
+     },
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "sínú",
+      "en": "into",
+      "say": "kit:sinu_into"
+     },
+     {
+      "yo": "àpótí",
+      "en": "the box"
+     }
+    ]
+   },
+   "at": {
+    "en": "The book is in the box.",
+    "words": [
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "wà",
+      "en": "is",
+      "say": "cut:48164e64:2-2"
+     },
+     {
+      "yo": "nínú",
+      "en": "in",
+      "say": "kit:ninu_inside"
+     },
+     {
+      "yo": "àpótí",
+      "en": "the box"
+     }
+    ]
+   }
+  },
+  "table": {
+   "en": "on the table",
+   "to": {
+    "en": "Put the book on the table.",
+    "words": [
+     {
+      "yo": "Fi",
+      "en": "put",
+      "say": "cut:5bf920a9:0-0"
+     },
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "sórí",
+      "en": "onto"
+     },
+     {
+      "yo": "tábìlì",
+      "en": "the table",
+      "say": "kit:tabili_table"
+     }
+    ]
+   },
+   "at": {
+    "en": "The book is on the table.",
+    "words": [
+     {
+      "yo": "Ìwé",
+      "en": "the book"
+     },
+     {
+      "yo": "náà",
+      "en": ""
+     },
+     {
+      "yo": "wà",
+      "en": "is"
+     },
+     {
+      "yo": "lórí",
+      "en": "on"
+     },
+     {
+      "yo": "tábìlì",
+      "en": "the table"
+     }
+    ],
+    "say": "ex:ee6f2df5"
+   }
+  },
+  "chair": {
+   "en": "under the chair",
+   "to": {
+    "en": "Put the book under the chair.",
+    "words": [
+     {
+      "yo": "Fi",
+      "en": "put",
+      "say": "cut:5bf920a9:0-0"
+     },
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "sábẹ́",
+      "en": "to under",
+      "say": "kit:sabe_beneath"
+     },
+     {
+      "yo": "àga",
+      "en": "the chair",
+      "say": "kit:aga_chair"
+     }
+    ]
+   },
+   "at": {
+    "en": "The book is under the chair.",
+    "words": [
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "wà",
+      "en": "is",
+      "say": "cut:48164e64:2-2"
+     },
+     {
+      "yo": "lábẹ́",
+      "en": "under",
+      "say": "kit:labe_under"
+     },
+     {
+      "yo": "àga",
+      "en": "the chair",
+      "say": "kit:aga_chair"
+     }
+    ]
+   }
+  },
+  "out": {
+   "en": "outside",
+   "to": {
+    "en": "Put the book outside.",
+    "words": [
+     {
+      "yo": "Fi",
+      "en": "put",
+      "say": "cut:5bf920a9:0-0"
+     },
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "síta",
+      "en": "to outside"
+     }
+    ]
+   },
+   "at": {
+    "en": "The book is outside.",
+    "words": [
+     {
+      "yo": "ìwé",
+      "en": "the book",
+      "say": "cut:8028d52a:2-2"
+     },
+     {
+      "yo": "náà",
+      "en": "",
+      "say": "cut:8028d52a:3-3"
+     },
+     {
+      "yo": "wà",
+      "en": "is",
+      "say": "cut:48164e64:2-2"
+     },
+     {
+      "yo": "níta",
+      "en": "outside",
+      "say": "kit:nita_outside"
+     }
+    ]
+   }
+  }
+ },
+ "seek": [
+  [
+   "at",
+   "chair"
+  ],
+  [
+   "to",
+   "box"
+  ],
+  [
+   "at",
+   "bed"
+  ],
+  [
+   "to",
+   "under"
+  ],
+  [
+   "at",
+   "out"
+  ],
+  [
+   "to",
+   "table"
+  ],
+  [
+   "at",
+   "under"
+  ],
+  [
+   "to",
+   "out"
+  ]
+ ],
+ "road": {
+  "go": {
+   "en": "Father is going home.",
+   "words": [
+    {
+     "yo": "Bàbá",
+     "en": "Father"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing",
+     "say": "kit:n_is"
+    },
+    {
+     "yo": "lọ",
+     "en": "goes",
+     "say": "kit:lo_go"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "ilé",
+     "en": "home",
+     "say": "kit:ile_home"
+    }
+   ]
+  },
+  "come": {
+   "en": "Father has arrived home.",
+   "words": [
+    {
+     "yo": "Bàbá",
+     "en": "Father"
+    },
+    {
+     "yo": "dé",
+     "en": "arrived"
+    },
+    {
+     "yo": "ilé",
+     "en": "home"
+    }
+   ],
+   "say": "cut:e5e8300a:0-2"
+  },
+  "at": {
+   "en": "Father is at home.",
+   "words": [
+    {
+     "yo": "Bàbá",
+     "en": "Father"
+    },
+    {
+     "yo": "wà",
+     "en": "is",
+     "say": "cut:48164e64:2-2"
+    },
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "ilé",
+     "en": "home",
+     "say": "kit:ile_home"
+    }
+   ]
+  }
+ },
+ "whose": {
+  "bird": {
+   "en": "a bird’s nest",
+   "row": {
+    "en": "a bird’s nest",
+    "words": [
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     },
+     {
+      "yo": "ẹyẹ",
+      "en": "bird",
+      "say": "kit:eye_bird"
+     }
+    ]
+   }
+  },
+  "bees": {
+   "en": "a beehive",
+   "row": {
+    "en": "a beehive",
+    "words": [
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     },
+     {
+      "yo": "oyin",
+      "en": "bees"
+     }
+    ]
+   }
+  },
+  "books": {
+   "en": "a school",
+   "row": {
+    "en": "a school",
+    "words": [
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     },
+     {
+      "yo": "ìwé",
+      "en": "book"
+     }
+    ],
+    "say": "kit:ile-iwe_school"
+   }
+  },
+  "king": {
+   "en": "a palace",
+   "row": {
+    "en": "a palace",
+    "words": [
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     },
+     {
+      "yo": "ọba",
+      "en": "king or queen",
+      "say": "kit:oba_king"
+     }
+    ]
+   }
+  },
+  "cook": {
+   "en": "a kitchen",
+   "row": {
+    "en": "a kitchen",
+    "words": [
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     },
+     {
+      "yo": "ìdáná",
+      "en": "making a fire",
+      "say": "kit:idana_cooking"
+     }
+    ],
+    "say": "kit:ile_idana_kitchen"
+   }
+  },
+  "food": {
+   "en": "a restaurant",
+   "row": {
+    "en": "a restaurant",
+    "words": [
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     },
+     {
+      "yo": "oúnjẹ",
+      "en": "food",
+      "say": "kit:ounje_food"
+     }
+    ]
+   }
+  }
+ },
+ "moments": {
+  "sit": [
+   {
+    "t": "The chair",
+    "pic": "sit",
+    "act": "Push him down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I sat on the chair.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "jókòó",
+       "en": "sat down"
+      },
+      {
+       "yo": "sórí",
+       "en": "onto"
+      },
+      {
+       "yo": "àga",
+       "en": "the chair"
+      }
+     ],
+     "say": "ex:7671e05a"
+    },
+    "then": {
+     "en": "I sat on the chair.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "jókòó",
+       "en": "sat"
+      },
+      {
+       "yo": "lórí",
+       "en": "on"
+      },
+      {
+       "yo": "àga",
+       "en": "the chair"
+      }
+     ],
+     "say": "ex:48d0c825"
+    }
+   },
+   {
+    "t": "The shoes",
+    "pic": "rain",
+    "act": "Bring the shoes in",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Do not leave your shoes outside.",
+     "words": [
+      {
+       "yo": "Má",
+       "en": "do not"
+      },
+      {
+       "yo": "ṣe",
+       "en": ""
+      },
+      {
+       "yo": "fi",
+       "en": "put"
+      },
+      {
+       "yo": "bàtà",
+       "en": "shoes"
+      },
+      {
+       "yo": "rẹ",
+       "en": "your"
+      },
+      {
+       "yo": "síta",
+       "en": "to outside"
+      }
+     ],
+     "say": "ex:2a73cd08"
+    }
+   }
+  ],
+  "pillow": [
+   {
+    "pic": "pillow",
+    "act": "Put the pillow on the bed",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Father placed the pillow on the bed.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "Father"
+      },
+      {
+       "yo": "gbé",
+       "en": "carried"
+      },
+      {
+       "yo": "ìrọ̀rí",
+       "en": "pillow"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "orí",
+       "en": "head"
+      },
+      {
+       "yo": "ibùsùn",
+       "en": "bed"
+      }
+     ],
+     "say": "ex:b07dd0d0"
+    }
+   }
+  ],
+  "door": [
+   {
+    "t": "Outside",
+    "pic": "call",
+    "act": "Bring her up to the door",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "Hello to the owner of this house!",
+     "words": [
+      {
+       "yo": "àgò",
+       "en": "hello"
+      },
+      {
+       "yo": "onílé",
+       "en": "owner of the house"
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      },
+      {
+       "yo": "o",
+       "en": "oh"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The door",
+    "pic": "open",
+    "act": "Open the door",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Please open the door.",
+     "words": [
+      {
+       "yo": "Jọ̀wọ́",
+       "en": "please"
+      },
+      {
+       "yo": "ṣí",
+       "en": "open"
+      },
+      {
+       "yo": "ilẹ̀kùn",
+       "en": "door"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      }
+     ],
+     "say": "ex:514156b0"
+    }
+   },
+   {
+    "t": "Inside",
+    "pic": "seat",
+    "act": "Show her to the chair",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "The visitor sat in the sitting room.",
+     "words": [
+      {
+       "yo": "Àlejò",
+       "en": "visitor"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "jókòó",
+       "en": "sat"
+      },
+      {
+       "yo": "ní",
+       "en": "in"
+      },
+      {
+       "yo": "yàrá",
+       "en": "room"
+      },
+      {
+       "yo": "ìgbàlejò",
+       "en": "for receiving visitors"
+      }
+     ],
+     "say": "ex:89d0495e"
+    }
+   }
+  ],
+  "goat": [
+   {
+    "pic": "goat",
+    "act": "Let the goat in",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The goat came in and did not say hello.",
+     "words": [
+      {
+       "yo": "Ewúrẹ́",
+       "en": "goat"
+      },
+      {
+       "yo": "wọlé",
+       "en": "came in"
+      },
+      {
+       "yo": "kò",
+       "en": "did not"
+      },
+      {
+       "yo": "kàgò",
+       "en": "call hello"
+      }
+     ]
+    },
+    "then": {
+     "en": "And so they caught it and tied it up.",
+     "words": [
+      {
+       "yo": "ni",
+       "en": "and so"
+      },
+      {
+       "yo": "wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "bá",
+       "en": "then"
+      },
+      {
+       "yo": "mú",
+       "en": "caught"
+      },
+      {
+       "yo": "un",
+       "en": "it"
+      },
+      {
+       "yo": "so",
+       "en": "tied"
+      }
+     ]
+    }
+   }
+  ],
+  "sweep": [
+   {
+    "t": "The broom",
+    "pic": "sweep",
+    "act": "Sweep the floor",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "My mother is using a broom to sweep the house.",
+     "words": [
+      {
+       "yo": "Ìyá",
+       "en": "mother"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "fi",
+       "en": "uses"
+      },
+      {
+       "yo": "ọwọ̀",
+       "en": "broom"
+      },
+      {
+       "yo": "gbá",
+       "en": "sweeps"
+      },
+      {
+       "yo": "ilé",
+       "en": "house"
+      }
+     ],
+     "say": "ex:b48a75a4"
+    }
+   },
+   {
+    "t": "The lamp",
+    "pic": "lamp",
+    "act": "Turn the lamp down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Father put out the lamp.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "Father"
+      },
+      {
+       "yo": "paná",
+       "en": "put out"
+      },
+      {
+       "yo": "fìtílà",
+       "en": "lamp"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      }
+     ],
+     "say": "ex:8e219a63"
+    }
+   }
+  ],
+  "water": [
+   {
+    "t": "The first pot",
+    "pic": "full",
+    "act": "Lift the lid",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "There is water.",
+     "words": [
+      {
+       "yo": "Omi",
+       "en": "water"
+      },
+      {
+       "yo": "wà",
+       "en": "is there"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The second pot",
+    "pic": "dry",
+    "act": "Lift the lid",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "There is no water.",
+     "words": [
+      {
+       "yo": "Omi",
+       "en": "water"
+      },
+      {
+       "yo": "kò",
+       "en": "not"
+      },
+      {
+       "yo": "sí",
+       "en": "there"
+      }
+     ]
+    }
+   }
+  ],
+  "hat": [
+   {
+    "pic": "hat",
+    "act": "Look up to the top",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "a skyscraper",
+     "words": [
+      {
+       "yo": "ilé",
+       "en": "building"
+      },
+      {
+       "yo": "àwòṣífìlà",
+       "en": "look up and lose your hat"
+      }
+     ]
+    }
+   }
+  ],
+  "gecko": [
+   {
+    "pic": "gecko",
+    "act": "Move the picture",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ní",
+       "en": "at",
+       "say": "kit:ni_at"
+      },
+      {
+       "yo": "ilé",
+       "en": "home",
+       "say": "kit:ile_home"
+      }
+     ],
+     "made": "ọmọnílé",
+     "is": "wall gecko"
+    }
+   }
+  ],
+  "build": [
+   {
+    "t": "The builder",
+    "pic": "brick",
+    "act": "Lift the block onto the wall",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "kọ́",
+       "en": "build"
+      },
+      {
+       "yo": "ilé",
+       "en": "house",
+       "say": "kit:ile_home"
+      }
+     ],
+     "made": "kọ́lékọ́lé",
+     "is": "builder"
+    }
+   },
+   {
+    "t": "The other one",
+    "pic": "thief",
+    "act": "Go with him",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "kó",
+       "en": "pack up"
+      },
+      {
+       "yo": "ilé",
+       "en": "house",
+       "say": "kit:ile_home"
+      }
+     ],
+     "made": "kólékólé",
+     "is": "burglar"
+    }
+   }
+  ]
+ }
+}

@@ -1,20 +1,12 @@
 // The pictures of the page about food. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
 import { CREAM, NOTE, Hinge, before, clamp, ease, hush, links, load, mixn, now, read, scenes, small, start, still } from '../looks/looks.js';
-import { Cloth, Joined, Moments, PIC, TAU, arrow, boy, cup, flame, girl, ground, held, hill, nav, orangeAt, person, room, stand, table, turned } from '../looks/acts.js';
+import { Cloth, Joined, Moments, PIC, arrow, boy, flame, girl, ground, held, nav, orangeAt, person, room, stand, table, turned } from '../looks/acts.js';
+import { oval, shape, plate, soup, mound, heap, slice, glass, street, yard, pot, lid, log, steam, stones, pepper, jug, knife, meat, note, hand, RICE, BEAN, DOUGH, BROWN } from '../looks/props.js';
 const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 let floor = null; before.push(() => { floor = null; }); // whoever is about to speak after a short wait stays silent if somebody else has spoken in the meantime
 const wait = (ms) => new Promise((r) => setTimeout(r, still ? 10 : ms)), $ = (id) => document.getElementById(id), yo = (t) => Object.assign(document.createElement('span'), { lang: 'yo', textContent: t });
 
 // ---- food. n: how much is left, 1 to 0
-const oval = (x, y, a, b) => Array.from({ length: 24 }, (_, i) => [x + Math.cos(i / 24 * TAU) * a, y + Math.sin(i / 24 * TAU) * b]);
-const shape = (P, c, w = 2.2, o = {}) => { paint(P, c, { bw: 6, ...o }); line(P, T.black, w, { closed: 1 }); };
-const plate = (x, y, s, rim = T.blue) => { shape(oval(x, y, 34 * s, 11 * s), rim, 2.2, { dir: 2 }); paint(oval(x, y - 1 * s, 28 * s, 8 * s), T.white, { dir: 3, bw: 5 }); };
-const soup = (x, y, s, c) => { const P = [[x - 15 * s, y - 6 * s, 1], [x + 15 * s, y - 6 * s, 1], [x + 9 * s, y + 9 * s], [x - 9 * s, y + 9 * s]]; shape(P, T.white, 2); paint(oval(x, y - 6 * s, 13 * s, 4 * s), c, { coat: 0 }); dab(x - 4 * s, y - 7 * s, 3 * s, 1.6 * s, T.red); dab(x + 5 * s, y - 5.6 * s, 3 * s, 1.6 * s, T.green); };
-const mound = (x, y, w, h) => [[x - w, y, 1], [x - w * .9, y - h * .55], [x - w * .45, y - h * .95], [x + w * .1, y - h], [x + w * .6, y - h * .82], [x + w * .93, y - h * .4], [x + w, y, 1], [x, y + w * .16]];
-const heap = (x, y, s, n, c, f) => { if (n < .06) return; const q = .45 + .55 * n, P = mound(x, y + 2 * s, 23 * s * q, 25 * s * n + 3 * s); shape(P, c, 2); if (f) inside(P, () => f(23 * s * q, 25 * s * n + 3 * s)); };
-const slice = (x, y, s, r = 0) => turned(x, y, r, () => { const P = [[-11 * s, -5 * s], [0, -8 * s], [11 * s, -5 * s], [11 * s, 5 * s], [0, 9 * s], [-11 * s, 5 * s]]; shape(P, '#6b4a30', 2); shape(oval(0, -4 * s, 10 * s, 5 * s), '#f6ecca', 1.6, { coat: 0 }); });
-const glass = (x, y, s, n) => { const P = [[x - 13 * s, y - 34 * s, 1], [x + 13 * s, y - 34 * s, 1], [x + 9 * s, y + 6 * s, 1], [x - 9 * s, y + 6 * s, 1]]; paint(P, '#e4eef0', { dir: 88, bw: 5 }); if (n > .04) { const h = 32 * n * s, w = 9 * s + 4 * s * n * .8; paint([[x - w, y + 4 * s - h, 1], [x + w, y + 4 * s - h, 1], [x + 8.4 * s, y + 4 * s, 1], [x - 8.4 * s, y + 4 * s, 1]], '#6fa9c4', { dir: 88, bw: 5 }); } line(P, T.black, 2.2, { closed: 1, even: 1 }); };
-const RICE = '#cf6a35', BEAN = '#8c4a30', DOUGH = '#f5eed8', BROWN = '#5b3b2a';
 const FOOD = {
   iyan(x, y, s, n) { plate(x - 8 * s, y, s); heap(x - 14 * s, y, s, n, DOUGH); soup(x + 26 * s, y + 3 * s, s * .9, '#c08a2e'); },
   amala(x, y, s, n) { plate(x - 8 * s, y, s, T.red); heap(x - 14 * s, y, s, n, BROWN); soup(x + 26 * s, y + 3 * s, s * .9, T.green); },
@@ -63,19 +55,6 @@ class Table extends Joined {
 }
 
 // ---- pictures in which the reader does what the words say
-const street = (W, y) => { paint(rect(-4, 0, W + 8, y, 0), '#bcd6dc', { dir: 3, bw: 20, coat: 1.4 }); hill(W, y - 62, mix(T.green, T.yellow, .3)); ground(W, y - 14, 74, '#b87a4e'); };
-const yard = (W, y) => { street(W, y); paint(rect(W / 2 + 60, 26, W, y - 40, 0), '#e2b878', { dir: 86, bw: 16 }); line([[W / 2 + 60, y - 14], [W / 2 + 60, 26, 1], [W + 4, 26]], T.black, 2.4, { even: 1 }); };
-const pot = (x, y, s, open = 1) => { const P = [[x - 34 * s, y - 52 * s, 1], [x - 48 * s, y - 28 * s], [x - 34 * s, y - 3 * s], [x, y], [x + 34 * s, y - 3 * s], [x + 48 * s, y - 28 * s], [x + 34 * s, y - 52 * s, 1]]; shape(P, '#4a3a33', 2.6, { dir: 4 }); line([[x - 38 * s, y - 22 * s], [x, y - 17 * s], [x + 38 * s, y - 22 * s]], '#7b6558', 3 * s); shape(oval(x, y - 53 * s, 36 * s, 8 * s), '#6d574b', 2.4, { coat: 0 }); if (open) paint(oval(x, y - 53 * s, 29 * s, 5 * s), '#c4562f', { coat: 0 }); };
-const lid = (x, y, s, c = '#6d574b') => { const P = [[x - 38 * s, y, 1], [x - 26 * s, y - 15 * s], [x, y - 20 * s], [x + 26 * s, y - 15 * s], [x + 38 * s, y, 1]]; shape(P, c, 2.4); shape(oval(x, y - 23 * s, 8 * s, 5 * s), c, 2.2, { coat: 0 }); };
-const log = (x, y, l, a = 0) => turned(x, y, a, () => { shape(rect(0, -6, l, 12, .5), '#8a5a34', 2.2, { dir: 2 }); shape(oval(0, 0, 4, 6), '#e0b67c', 1.8, { coat: 0 }); });
-const steam = (x, y, a, h) => { if (a < .03) return; g.save(); g.globalAlpha *= a; for (const k of [-14, 0, 14]) line([[x + k, y], [x + k + 6 + h * 4, y - 14], [x + k - 5, y - 28], [x + k + 4 + h * 4, y - 44 - 8 * a]], '#ffffff', 4.4, { even: 1 }); g.restore(); };
-const stones = (x, y) => { for (const k of [-34, 34]) shape([[x + k - 13, y, 1], [x + k - 12, y - 24], [x + k, y - 33], [x + k + 12, y - 24], [x + k + 13, y, 1]], '#8b8578', 2.2); };
-const pepper = (x, y, a, s = 1) => turned(x, y, a, () => { shape([[-11 * s, -7 * s], [0, -10 * s], [11 * s, -7 * s], [9 * s, 7 * s], [0, 13 * s], [-9 * s, 7 * s]], T.red, 1.9, { dir: 70 }); line([[0, -9 * s], [3 * s, -16 * s]], T.green, 3.6); });
-const jug = (x, y, a) => turned(x, y, a, () => { line([[24, -34], [40, -26], [38, -4], [22, 4]], '#a7603f', 7); shape([[-22, -40, 1], [-32, -44, 1], [-20, -30], [-26, 2], [-14, 20, 1], [16, 20, 1], [26, 2], [20, -40, 1]], '#a7603f', 2.4, { dir: 88 }); });
-const knife = (x, y, a = 0) => turned(x, y, a, () => { shape([[-4, -30, 1], [5, -30, 1], [4, 14, 1], [0, 22, 1], [-4, 14, 1]], '#cfd4d2', 2, { dir: 88 }); shape(rect(-6, -58, 13, 30, .5), '#7a3f22', 2); });
-const meat = (x, y, w) => { shape([[x - w, y - 4], [x - w * .8, y - 16], [x, y - 20], [x + w * .8, y - 16], [x + w, y - 4], [x + w * .7, y + 2], [x - w * .7, y + 2]], '#8c4128', 2.2, { dir: 10 }); line([[x - w * .5, y - 11], [x, y - 13], [x + w * .5, y - 10]], '#c98563', 3); };
-const note = (x, y, s = 1) => { dab(x, y, 6 * s, 4.6 * s, T.black); line([[x + 5 * s, y], [x + 5 * s, y - 24 * s], [x + 15 * s, y - 18 * s]], T.black, 3 * s, { even: 1 }); };
-const hand = (x, y, z, nx, ny) => [x + nx * z, y - (334 - ny) * z];
 Object.assign(PIC, {
   lid: { tall: 40, back: room, pull: [0, -84], free: 1, ms: 900, grip: (W, y, v) => [W / 2 + 38, y - 72 - 84 * v, 110, 70], draw(W, y, h, v) { const x = W / 2; boy(x - 104, y + 16, .46, { gx: 1, gy: v > .8 ? -.2 : .5, mouth: v > .85 ? 'beam' : 'press', belly: .1, nx: 40, ny: 74, fx: -40, fy: 74, hN: 'open', hF: 'open' }); table(x - 40, y + 14, 180, 54); g.save(); g.translate(0, 0); food('empty', x + 38, y - 54, 1.4); if (v > .3) { reseed(5); for (const [a, b] of [[-14, -2], [6, 2], [16, -3], [-4, 1]]) dab(x + 38 + a, y - 55 + b, 2.2, 1.6, RICE); } g.restore(); lid(x + 38, y - 54 - 84 * v - h * 5, 1.25, '#c9973f'); } },
   suck: { tall: 60, back: street, pull: [-66, -30], free: 1, ms: 1000, grip: (W, y, v) => [W / 2 + 80 - 66 * v, y - 92 - 34 * v, 76, 76], draw(W, y, h, v) { const x = W / 2, z = .54, gx = x - 24, gy = y + 18, e = ease(v, .55, 1), [hx, hy] = hand(gx, gy, z, mixn(58, 8, e), mixn(80, 16, e)); girl(gx, gy, z, { gx: 1 - e, nx: mixn(58, 8, e), ny: mixn(80, 16, e), hN: 'grip', bendN: -1, mouth: v > .92 ? 'smile' : 'oh' }); orangeAt(mixn(x + 80, hx - 10, v), mixn(y - 92, hy - 2, v), 15 - h); if (v > .92) { reseed(3); for (const [a, b] of [[-26, 6], [-22, 16], [12, 14]]) dab(hx + a, hy + b + h * 5, 2.8, 3.8, '#eda33c'); } } },

@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-27T21:28', page: 'yoruba/at-home/', also: ['yoruba/body/', 'yoruba/eating/', 'yoruba/greetings/'], title: 'House and home: a new page', text: 'Carry a book around a house with its front wall taken off. On the way the place word begins with s, and when you put the book down the letter turns over into l or n. Bring a visitor to the door, let in a goat that does not say hello, see who lives in six houses, and take Father home. At the end you look for the book in the dark.', look: [['Sit down', 'sit'], ['The goat', 'goat'], ['Is there any water?', 'water'], ['Whose house is it?', 'whose'], ['Lose your hat', 'hat'], ['One dot', 'build'], ['Find the book', 'seek']] },
   { at: '2026-12-27T21:09', page: 'yoruba/eating/', also: ['yoruba/feelings/', 'yoruba/body/', 'yoruba/counting/'], title: 'Food: a new page', text: 'Put yam, water, an orange or an empty plate in front of the boy. The verb changes with what he gets, and then he eats it. In the kitchen you light the fire, keep the pepper out, cover the pot and wait until the rice is cool. A visitor is called to the table, a boy tries to whistle that he is hungry, and at the end there are seven orders to serve.', look: [['In the kitchen', 'cook'], ['Cut the meat', 'cut'], ['The visitor', 'invite'], ['The whistle', 'whistle'], ['What else can you eat?', 'else'], ['Seven orders', 'serve']] },
   { at: '2026-12-27T20:59', page: 'yoruba/counting/', title: 'Numbers: more to do, and a repair', text: 'Sweep two heaps of cowries into one, pull down a branch and find out how many monkeys are watching, and take twenty books off a shelf, or only the twentieth. There is also a rhyme for counting to ten. On a phone the words under the ring ran off the screen. They fit now.', look: [['Sweep up two hundred', 'heap'], ['The monkeys', 'monkey'], ['Twenty books', 'books'], ['The rhyme', 'rhyme']] },
   { at: '2026-12-27T14:47', page: 'yoruba/counting/', also: ['yoruba/numbers/', 'yoruba/family-words/', 'yoruba/to-read/', 'yoruba/body/', 'yoruba/thank-you-2/'], title: 'Numbers: a new page', text: 'Run your finger round a ring of twenty cowries. At fifteen the word turns round and counts back from twenty. Then build the tens out of rings, count the days with today as number one, send a dog to guard two doorways, and turn twenty into forty. All the numbers from 1 to 50 are in a list, and the round ones to 2,000. Also, a lesson page that is opened while a new version is going up no longer falls apart.', look: [['How many?', 'many'], ['Take four off', 'sums'], ['Rings of twenty', 'tens'], ['The dog', 'dog'], ['Count the days', 'days'], ['Which number is it?', 'find']] },
@@ -24,6 +25,7 @@ export const CHANGES = [
 // The lesson pages in the order I am working through them. state: done (rebuilt; still being improved), now, or small (the first short version).
 export const STATES = { now: 'Being built now', done: 'Rebuilt', small: 'First short version' };
 export const PAGES = [
+  { href: 'yoruba/at-home/', name: 'House and home', state: 'done', text: 'In, on, under and outside, a visitor, a goat, and whose house it is.' },
   { href: 'yoruba/eating/', name: 'Food', state: 'done', text: 'A table with eight things on it, a kitchen, a visitor, and seven orders.' },
   { href: 'yoruba/counting/', name: 'Numbers', state: 'done', text: 'A ring of twenty cowries, the tens, the days, and a list to 50.' },
   { href: 'yoruba/family-words/', name: 'Family', state: 'done', text: 'Two families, and what you call everybody in them.' },
@@ -39,7 +41,7 @@ export const PAGES = [
   { href: 'yoruba/brother-sister/', name: 'Brother or sister?', state: 'small', text: 'Four children in the order they were born.' },
   { href: 'yoruba/numbers/', img: 'yoruba/numbers/tile.jpg', name: 'Counting', state: 'small', text: 'Six eggs and two turkeys.' },
   { href: 'yoruba/food/', name: 'Food and eat', state: 'small', text: 'Six dishes and one eater.' },
-  { href: 'yoruba/home/', name: 'House, door, water', state: 'small', text: 'Ten things in a house.' },
+  { href: 'yoruba/home/', name: 'House, door, water', state: 'small', text: 'Ten things in a house. The new House and home page covers much more.' },
   { href: 'yoruba/actions/', img: 'yoruba/actions/tile.jpg', name: 'Come, go, sit and eat', state: 'small', text: 'Touch a word and the boy does it.' },
   { href: 'yoruba/animals/', img: 'yoruba/animals/tile.jpg', name: 'Animals', state: 'small', text: 'Four animals at a yard wall.' },
   { href: 'yoruba/colours/', img: 'yoruba/colours/tile.jpg', name: 'Colours', state: 'small', text: 'A zebra and four tins.' },
