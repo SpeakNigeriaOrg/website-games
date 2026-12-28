@@ -6,3 +6,4 @@ main .answer .picks { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0;
 main .answer .picks.four button { flex: 1 1 40%; } .picks small { display: block; font-size: 1rem; }
 .pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { padding: .45rem .6rem .45rem 0; } .pairs td + td { font-size: 1.375rem; }
 @media (min-width: 700px) { main .answer .picks.four button { flex: 1; } }
+.top .aloud + .aloud { margin-bottom: .8em; }

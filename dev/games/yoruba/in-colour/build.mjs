@@ -24,7 +24,7 @@ const M = {
     { t: 'The ram', pic: 'ram', act: 'Take the ram across the river', undo: again, row: line('Àgbò dúdú kọjá odò ó di funfun', 'The black ram crossed the river and became white.', 'ram', { ...DARK, en: 'black' }, 'crossed', 'river', 'it', 'became', 'white'), p: ['The small word {di} means to become. It stands in front of what the ram is now. This is a Yorùbá proverb.'] }
   ],
   birds: [
-    { t: 'The white bird', pic: 'egret', act: 'Bring the bird down to the house', undo: again, row: line('lékèélékèé a yalé ẹlẹ́fun', 'The cattle egret goes to the house of the chalk seller.', 'cattle egret', '', 'goes to the house', 'chalk seller'), p: ['What is white goes to what is white. Chalk is {ẹfun}, and {funfun} has the same {fun} in it, “to be white”.'] },
+    { t: 'The white bird', pic: 'egret', act: 'Bring the bird down to the house', undo: again, row: line('lékèélékèé a yalé ẹlẹ́fun', 'The cattle egret goes to the house of the chalk seller.', 'cattle egret', '', 'goes to the house', 'chalk seller'), p: ['The cattle egret is a white bird, and chalk is white. Chalk is {ẹfun}, and {funfun} has the same {fun} in it, “to be white”.'] },
     { t: 'The blue bird', pic: 'turaco', act: 'Bring the bird down to the house', undo: again, row: line('agbe a yalé aláró', 'The blue turaco goes to the house of the indigo seller.', 'blue turaco', '', 'goes to the house', 'indigo seller'), p: ['{aró} is indigo, the plant dye that makes cloth dark blue. Deep blue belongs to {dúdú}.'] },
     { t: 'The red bird', pic: 'aluko', act: 'Bring the bird down to the house', undo: again, row: line('àlùkò a yalé olósùn', 'The red turaco goes to the house of the camwood seller.', 'red turaco', '', 'goes to the house', 'camwood seller'), p: ['{osùn} is a red powder made from the wood of the camwood tree. It belongs to {pupa}.'] },
     { t: 'Who owns the colour?', pic: 'two', act: 'Take them down to the pots', undo: again, row: line('Agbe ló laró àlùkò ló losùn', 'One bird owns the blue dye, the other the red.', 'blue turaco', 'it is who', 'owns indigo', 'red turaco', 'it is who', 'owns camwood'), p: ['This is a second proverb about the same birds. In {laró} and {losùn} you hear {ní}, “to have”, joined to the name of the dye.'] }
@@ -54,7 +54,7 @@ const M = {
     { t: 'The camwood bowl', pic: 'bowl', act: 'Turn the bowl over', undo: again, row: line('Kì í tán nígbá osùn kó má ba àlà jẹ́', 'The camwood bowl is never so empty that it cannot spoil white cloth.', 'never', '', 'is finished', 'in the bowl', 'camwood', 'so that', 'not', 'spoil', 'white cloth', 'spoil'), p: ['The bowl looks empty, but there is always a little red dust left in it. {bàjẹ́}, “to spoil”, has two parts, and what is spoilt goes between them: {ba àlà jẹ́}. <a href="../feelings/#done">It is the same when somebody makes you sad.</a>'] }
   ],
   riddles: [
-    { t: 'There and back', pic: 'akara', act: 'Take it into the oil and out again', undo: again, row: line('Mò ń lọ ó funfun mò ń bọ̀ ó pupa', 'I go and it is white. I come back and it is red.', 'I', '-ing', 'go', 'it', 'is white', 'I', '-ing', 'come back', 'it', 'is red'), then: row('It is a bean cake.', s('àkàrà', 'bean cake')), p: ['Somebody goes into hot oil white and comes out reddish brown. Who is it?'] },
+    { t: 'There and back', pic: 'akara', act: 'Take it into the oil and out again', undo: again, row: line('Mò ń lọ ó funfun mò ń bọ̀ ó pupa', 'I go and it is white. I come back and it is red.', 'I', '-ing', 'go', 'it', 'is white', 'I', '-ing', 'come back', 'it', 'is red'), then: row('It is a bean cake.', s('àkàrà', 'bean cake')), p: ['It is white when it goes into the hot oil, and reddish brown when it comes out.'] },
     { t: 'The black pot', pic: 'pot', act: 'Pull it out of the bush', undo: again, row: line('Ìkòkò dúdú fẹ̀yìn ti igbó', 'A black pot is leaning on the bush.', 'pot', { ...DARK, en: 'black' }, 'leans its back', 'against', 'bush'), then: row('It is a snail.', s('ìgbín', 'snail')), p: ['It is round and dark, and it carries its house wherever it goes.'] }
   ]
 };
@@ -72,12 +72,12 @@ const sells = (yo, is, thing) => ({ yo: s(yo, is).yo, en: is, of: [ONI, thing] }
 const COLD = { eleja: sells('ẹlẹ́ja', 'a fish seller', s('ẹja', 'fish')), onile: sells('onílé', 'a landlord', s('ilé', 'house')), elemu: sells('ẹlẹ́mu', 'a palm wine seller', s('ẹmu', 'palm wine')), oloja: sells('ọlọ́jà', 'a market trader', s('ọjà', 'market')) };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
-  { part: 1, h: 'It is dark, it turns red, it becomes white', p: ['A colour does not have to stay as it is. These three words can also be verbs.'] },
+  { part: 1, h: 'It is dark, it turns red, it becomes white', p: ['The three words can also be verbs. You use them to say that something is dark, or that it turns red or white.'] },
   { id: 'turn', at: [moments('turn', M.turn)], q: 'The plantain is one of our recordings. The bird is from Wiktionary. The ram is number 4676 in Oyekan Owomoyela’s collection of proverbs.' },
 
   { part: 2, h: 'Three birds and their dyes', p: ['An old proverb gives each of the three colour words a bird and a material of its own. At daybreak each bird flies to the person who sells its colour.'] },
   { id: 'birds', at: [moments('birds', M.birds)], after: ['You can also <a href="../body/#birds">send all three birds out at dawn</a>, on the page about the body.'], q: 'Numbers 2023 and 4121 in Oyekan Owomoyela’s collection of proverbs. We have not found a grammar that explains the small {a} in the first one, so it has no English under it.' },
-  { id: 'sellers', h: 'Somebody who has it', before: ['The names of the three sellers are made in the same way, and so is the name of somebody who sells palm oil. The table is still empty. Put something on it, and the person behind it gets a name.'], at: [moments('sellers', M.sellers)], after: ['So the first sound of the word already tells you something about what is for sale. Only in front of {i}, or in front of a consonant, does {oní} stay as it is: {onílé}, “one who has a house”. It does not always mean a seller. It can be somebody who owns the thing, and it can be what a person is like. <a href="../feelings/#like">Somebody who has patience is {onísùúrù}.</a>'] },
+  { id: 'sellers', h: 'Somebody who has it', before: ['The names of the three sellers are made in the same way, and so is the name of somebody who sells palm oil. The table is still empty. Put something on it, and the person behind it gets a name.'], at: [moments('sellers', M.sellers)], after: ['Only in front of {i}, or in front of a consonant, does {oní} stay as it is: {onílé}, “one who has a house”. It does not always mean a seller. It can be somebody who owns the thing, and it can be what a person is like. <a href="../feelings/#like">Somebody who has patience is {onísùúrù}.</a>'] },
   { id: 'read', h: 'What does this person have?', before: ['You have not met these four words on this page. Take {oní} away from the beginning, and look for what is left.'], at: [look('cold'), '<div class="answer"><p class="says" id="cold-says" aria-live="polite"></p><button type="button" class="next" id="cold-next" hidden>Another word</button></div>'], q: 'The four words and their parts are from Wiktionary.' },
 
   { part: 3, h: 'A short word, said twice' },
@@ -102,7 +102,7 @@ const PAGE = [
   { id: 'seek', at: [look('dye', 'data-mode="seek" role="group" aria-label="A word, and nine pots of dye"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'] }
 ];
 const names = `<section class="part" id="names">
-<div class="answer opening"><h2>Colours to say</h2></div>
+<div class="answer opening"><h2>Colours to say</h2><p>${prose('The three words come first. The names under them are for when you want to be more exact, and they begin with {àwọ̀}, “colour”. People often type all of these without the marks: pupa, dudu, funfun, awo.')}</p></div>
 <div class="names">
 ${[['Three words for all of them', [['funfun', 'white, and very pale colours'], ['pupa', 'red, orange and yellow'], ['dúdú', 'black, and all dark colours']]], ['The colour of something', [['àwọ̀', 'colour'], ['àwọ̀ ewé', 'green: leaf colour'], ['àwọ̀ ọ̀run', 'blue: sky colour'], ['àwọ̀ aró', 'indigo: dye colour'], ['àwọ̀ ilẹ̀', 'brown: earth colour'], ['àwọ̀ eérú', 'grey: ash colour']]]].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([yo, en]) => `<li>${prose(yo === 'dúdú' ? `[[dúdú|${DARK.say}]]` : `{${yo}}`)} <span>${en}</span></li>`).join('')}</ul></div>`).join('\n')}
 </div>
@@ -134,14 +134,15 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <link rel="stylesheet" href="../body/page.css">
 <link rel="stylesheet" href="../feelings/page.css">
 <link rel="stylesheet" href="../greetings/page.css">
+<link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>${prose(`Red is {pupa}, black is [[dúdú|${DARK.say}]] and white is {funfun}. The word for colour is {àwọ̀}. The colour comes after the thing: {aṣọ pupa}, a red cloth.`)}</p>
-<p>People type them without the marks: pupa, dudu, funfun, awo.</p>
+<p>${prose(`Red is {pupa}, black is [[dúdú|${DARK.say}]] and white is {funfun}. A red cloth is {aṣọ pupa}, with the colour after the cloth.`)}</p>
+<p>But what do you call a yellow cloth, or a green one? Pull the cloth along the nine pots of dye and see which word it gets in each.</p>
 </section>
 <div class="look first-wall" data-scene="dye" role="group" aria-label="A cloth on a line, and nine pots of dye"></div>
 ${tells('dye-tells', DYE_P)}

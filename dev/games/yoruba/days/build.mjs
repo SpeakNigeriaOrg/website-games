@@ -13,11 +13,11 @@ const PATH = [
   sent('1d0cfb91', 'I met my friend yesterday.', ['I', 'met', 'friend', 'my', 'on', 'yesterday'])
 ];
 const PATH_P = [
-  ['{òní} is today. It comes first here, with {ni} behind it, because the sentence is about the day: he arrived today, and not on another day. <a href="../first/">There is a page about putting a word first.</a>'],
-  ['{ọ̀la} is tomorrow. In a sentence you usually say {ní}, “on”, in front of it, and the two are joined: {ní ọ̀la} becomes {lọ́la}. {màá} means “I will”.'],
-  ['{ọ̀túnla} is the day after tomorrow. With {ní} in front of it, it becomes {lọ́túnla}.'],
-  ['{ìjẹta} is the day before yesterday. It has {ẹ̀ta} in it, although English would say “two days ago”. Yorùbá counts today as the first day, yesterday as the second, and the day before yesterday as the third. <a href="../counting/#days">Count the days with her on the numbers page.</a>'.replace('{ẹ̀ta}', 'the number three')],
-  ['{àná} is yesterday. {pàdé} can mean “meet” or “met”, because a Yorùbá verb does not change for the past. Here you know that it is past because the sentence says {àná}.']
+  ['{òní} is “today”. It comes first here, with {ni} behind it, because the day is what matters: he arrived today, and not on another day. <a href="../first/">There is a page about putting a word first.</a>'],
+  ['This is the sentence from above. In front of a day you usually say {ní}, “on”. {ní} and {ọ̀la} run together: the vowel of {ní} is lost, its {n} turns into {l}, and its high tone moves on to the next vowel. That makes {lọ́la}. {màá} is “I will”.'],
+  ['{ọ̀túnla} is “the day after tomorrow”. With {ní} it becomes {lọ́túnla}, just as {ọ̀la} became {lọ́la}.'],
+  ['{ìjẹta} is “the day before yesterday”. With {ní} it becomes {níjẹta}. In front of an {i} the {n} stays, so there is no {l} this time.', 'The word has {ẹ̀ta} in it, although English would say “two days ago”. Yorùbá counts today as the first day, yesterday as the second, and the day before yesterday as the third. <a href="../counting/#days">Count the days with her on the numbers page.</a>'.replace('{ẹ̀ta}', 'the number three')],
+  ['{àná} is “yesterday”. Here {ní} and {àná} are said one after the other. You will also hear them run together, {lánàá}, and “today” becomes {lónìí} in the same way. {pàdé} can mean “meet” or “met”, because a Yorùbá verb does not change for the past. The word for yesterday is what tells you.']
 ].map((p, i) => ({ key: i, rows: [PATH[i]], p }));
 // ---- one day
 const SKY = [
@@ -28,7 +28,7 @@ const SKY = [
   sent('a8d2c7a3', 'The dog is always barking at night.', ['dog', 'the', 'usually', 'is', 'barking', 'at', 'night'])
 ];
 const SKY_P = [
-  ['Morning is {òwúrọ̀} or {àárọ̀}.'],
+  ['Morning is {òwúrọ̀} or {àárọ̀}. The {ní} in front of it is the one that you met on the path.'],
   ['{ọ̀sán} is the middle of the day and the afternoon.'],
   ['{rọ̀} means to become soft. The sentence says that the day has become soft, because the strong heat of the afternoon is over. The same {rọ̀} is in {ìrọ̀lẹ́}, late afternoon or early evening.'],
   ['{alẹ́} begins when it gets dark. It covers the evening and the part of the night when people are still awake.'],
@@ -114,7 +114,7 @@ const PAGE = [
   { id: 'late', at: [moments('late', M.late)] },
 
   { part: 6, h: 'The older words inside yesterday, daybreak and minute' },
-  { id: 'inside', how: 'Lift a cloth, then touch an old word.', at: [cloths('ana', 'ojumo', 'idaji', 'iseju')], after: ['{àná}, yesterday, has {ná} in it, “to spend”, which is also the verb for spending money: yesterday is time that has been spent. {ojúmọ́} is daybreak, when the face of the day becomes clean. {ìdájí} is the last part of the night, when somebody who wakes up is awake alone. {ìṣẹ́jú}, a minute, comes from {ṣẹ́jú}, to blink.'], q: 'These explanations are from Wiktionary.' },
+  { id: 'inside', before: ['You have already used three of these four words on this page.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('ana', 'ojumo', 'idaji', 'iseju')], after: ['{àná}, yesterday, has {ná} in it, “to spend”, which is also the verb for spending money: yesterday is time that has been spent. {ojúmọ́} is daybreak, when the face of the day becomes clean. {ìdájí} is the last part of the night, when somebody who wakes up is awake alone. {ìṣẹ́jú}, a minute, comes from {ṣẹ́jú}, to blink.'], q: 'These explanations are from Wiktionary.' },
 
   { part: 7, h: 'The year' },
   { id: 'birth', at: [moments('birth', M.birth)] },
@@ -128,7 +128,7 @@ const PAGE = [
 ];
 const WEEK = [['Monday', 'Ọjọ́ Ajé', 'Mọ́ńdè'], ['Tuesday', 'Ọjọ́ Ìṣẹ́gun', 'Túsìdeè'], ['Wednesday', 'Ọjọ́rú', 'Wẹ́sìdeè'], ['Thursday', 'Ọjọ́bọ̀', 'Tọ́sìdeè'], ['Friday', 'Ọjọ́ Ẹtì', 'Jímọ́ọ̀'], ['Saturday', 'Ọjọ́ Àbámẹ́ta', 'Sátidé'], ['Sunday', 'Ọjọ́ Àìkú', 'Sánńdè']];
 const names = `<section class="part" id="names">
-<div class="answer opening"><h2>The days of the week</h2></div>
+<div class="answer opening"><h2>The days of the week</h2><p>Every day has a Yorùbá name, and beside it one that came from English or Arabic. What the Yorùbá names say is in part 2. People often type all these words without the marks: oni, ana, ola, ojo.</p></div>
 <div class="names pairs">
 <table><thead><tr><th></th><th>In Yorùbá</th><th>Also said</th></tr></thead><tbody>
 ${WEEK.map(([en, a, b]) => `<tr><td>${en}</td><td>${prose(`{${a}}`)}</td><td>${prose(`{${b}}`)}</td></tr>`).join('\n')}
@@ -162,14 +162,17 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <link rel="stylesheet" href="../body/page.css">
 <link rel="stylesheet" href="../feelings/page.css">
 <link rel="stylesheet" href="../greetings/page.css">
+<link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>${prose('Today is {òní}, yesterday is {àná} and tomorrow is {ọ̀la}. Inside a sentence you often hear them with {ní} grown on to the front: {lónìí}, {lánàá}, {lọ́la}.')}</p>
-<p>${prose('People type them without the marks: oni, ana, ola.')}</p>
+<p>${prose('Today is {òní}, yesterday is {àná} and tomorrow is {ọ̀la}. Now listen for “tomorrow” in a sentence.')}</p>
+<p class="aloud">${prose('[[Màá lọ sí ọjà lọ́la.|ex:463df2e7]]')}</p>
+<p>I will go to the market tomorrow.</p>
+<p>${prose('It is the last word, but it is {lọ́la} and not {ọ̀la}. Where does the {l} come from? Pull the boy along the path to tomorrow.')}</p>
 </section>
 <div class="look first-wall" data-scene="path" role="group" aria-label="A boy on a path with five days on it, whom you can pull along, and a sentence"></div>
 ${tells('path-tells', PATH_P)}

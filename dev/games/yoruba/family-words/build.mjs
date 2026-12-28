@@ -30,13 +30,13 @@ const there = [s('wọ́n', 'they'), s('wà', 'are there')], M = {
   twins: [
     { t: 'The first', pic: 'first', act: 'Send him out to look', undo: 'Touch him to do it again', row: made(line('Tọ́ ayé wò', 'Taste the world and see.', s('tọ́', 'taste'), s('ayé', 'the world'), s('wò', 'look')), 'Táíwò', 'the twin who comes out first'), p: ['The first twin goes out to see what the world is like. That is {Táíwò}, whether it is a girl or a boy.'] },
     { t: 'The second', pic: 'second', act: 'Now bring out the other one', undo: 'Touch him to do it again', row: line('Kẹ́hìndé', 'the twin who comes out second', 'the one who comes last'), p: ['{Kẹ́hìndé} waited inside until {Táíwò} called that it was all right. Now, who is the {ẹ̀gbọ́n}? It is {Kẹ́hìndé}, who was born second! It is the elder who sends the younger one ahead.'] },
-    { t: 'The next child', pic: 'third', act: 'Bring her to the twins', undo: 'Touch her to do it again', row: line('Ìdòwú', 'the child born after twins', 'born after the twins'), p: ['The child who comes after twins has a name waiting as well: {Ìdòwú}.'] },
+    { t: 'The next child', pic: 'third', act: 'Bring her to the twins', undo: 'Touch her to do it again', row: line('Ìdòwú', 'the child born after twins', 'born after the twins'), p: ['The next child after twins has a fixed name as well: {Ìdòwú}.'] },
     { t: 'And the next', pic: 'fourth', act: 'And one more', undo: 'Touch him to do it again', row: line('Àlàbá', 'the second child after twins', 'born after that one'), p: ['And the one after {Ìdòwú} is {Àlàbá}. So if you meet somebody called {Àlàbá}, you already know something about three brothers and sisters.'] }
   ],
   other: [
     { t: 'Of the hand', pic: 'arms', act: 'Lift the baby up', undo: 'Touch it to do it again', row: made(row('child of the hand', child, k('owo_hand', 'hand', 'ọwọ́')), 'ọmọ-ọwọ́', 'baby'), p: ['A baby is a child of the hand, because it still has to be carried. Here is one: [[Ọmọ ọwọ́ náà ń sunkún.|ex:9707499d]] “The baby is crying.”'] },
-    { t: 'Of the mortar', pic: 'pound', act: 'Pound with her', undo: 'Touch it to do it again', row: made(row('child of the mortar', child, s('odó', 'mortar')), 'ọmọdó', 'pestle'), p: ['The big wooden mortar has a child too: the pestle that goes into it.'] },
-    { t: 'In the house', pic: 'wall', act: 'Chase it along the wall', undo: 'Touch it to do it again', row: made(row('child in the house', child, k('ni_at', 'in', 'ní'), k('ile_home', 'the house', 'ilé')), 'ọmọnílé', 'gecko'), p: ['It lives with you and nobody invited it. And the eardrum is the child in the ear, {ọmọlétí}. <a href="../body/">You can find it on the body page.</a>'] }
+    { t: 'Of the mortar', pic: 'pound', act: 'Pound with her', undo: 'Touch it to do it again', row: made(row('child of the mortar', child, s('odó', 'mortar')), 'ọmọdó', 'pestle'), p: ['The pestle that goes into the big wooden mortar is called its child.'] },
+    { t: 'In the house', pic: 'wall', act: 'Chase it along the wall', undo: 'Touch it to do it again', row: made(row('child in the house', child, k('ni_at', 'in', 'ní'), k('ile_home', 'the house', 'ilé')), 'ọmọnílé', 'gecko'), p: ['The gecko lives in people’s houses. The eardrum is the child in the ear, {ọmọlétí}. <a href="../body/">You can find it on the body page.</a>'] }
   ],
   brave: [{ pic: 'brave', act: 'Bring his little brother', undo: 'Touch him to do it again', row: line('ó lábùúrò', 'He has a younger brother.', s('ó', 'he'), 'has a younger sibling'), p: ['{Dàda} is a name for children who are born with a lot of hair. The big boy wants to fight, and {Dàda} cannot. But look who is coming.'] }]
 };
@@ -67,14 +67,14 @@ const PAGE = [
   { part: 4, h: 'Words with a birth in them', p: ['{bí} is “to give birth”. Many family words are made from it.'] },
   { id: 'birth', how: 'Cloth with a seam is one word that was sewn together from older words. Touch it to lift the cloth, then touch an old word.', at: [cloths('obi', 'akobi', 'igbeyin', 'ibeji', 'ojoibi')], after: ['A parent is somebody who gives birth, and fathers are {òbí} too. Here are both of them: [[Ìfẹ́ àwọn òbí fún ọmọ wọn kò ní òpin.|ex:aab1b437]] “Parents’ love for their child has no end.”'], q: 'From Wiktionary. {ẹbí}, “family”, looks as if it belonged here too, but nobody there says so, and so we leave it out.' },
   { id: 'half', h: 'One mother or one father', at: [cloths('iyekan', 'obakan')], after: ['In a family with several wives this was an important difference. Children of one mother stick together. {iye} and {ọba} are old words for mother and father.'], q: 'The words are from Wiktionary. That children of one mother feel closer to each other is what Oyeronke Oyewumi writes.' },
-  { id: 'other', h: 'Children of other things', before: ['{ọmọ} is “child”. Not only people have one.'], at: [moments('other', M.other)] },
+  { id: 'other', h: 'Children of other things', before: ['{ọmọ} is “child”. It is also in the names of things and animals that belong to something bigger.'], at: [moments('other', M.other)] },
 
-  { part: 5, h: 'The twins, and who comes after them', p: ['More twins are born among the Yorùbá than almost anywhere else in the world. They bring their names with them.'] },
+  { part: 5, h: 'The twins, and who comes after them', p: ['More twins are born among the Yorùbá than almost anywhere else in the world. Their names are given in advance: there is one for the twin who comes out first and one for the second.'] },
   { id: 'twins', at: [moments('twins', M.twins)], q: 'From E. C. Rowlands and Augustine Agwuele. Rowlands gives another reason why the second twin is the elder: in a procession the most important person walks at the back.' },
 
   { part: 6, h: 'What a little brother is good for' },
   { id: 'brave', at: [moments('brave', M.brave)], verse: [VERSE.dada, 'Dàda cannot fight, but he has a brave younger brother.'], after: ['People say it when somebody is not strong, but has a family that is.'] },
-  { id: 'history', h: 'And what he should not do', verse: [VERSE.history, 'The younger one does not tell the older one what happened in the past.'], after: ['After all, the older one was there.'], q: 'Both proverbs are from Oyekan Owomoyela’s collection. He translates “younger brother” and “younger person”. The remarks behind them are ours.' },
+  { id: 'history', h: 'And what he should not do', verse: [VERSE.history, 'The younger one does not tell the older one what happened in the past.'], after: ['The older one was already there, and knows it better.'], q: 'Both proverbs are from Oyekan Owomoyela’s collection. He translates “younger brother” and “younger person”. The remarks behind them are ours.' },
 
   { part: 7, h: 'Who is it?', p: ['You hear the words, and you look for the person. Begin at yourself and follow the way.'] },
   { id: 'find', at: [look('tree', 'data-mode="find"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Another one</button></div>'], after: ['And now some of them in one evening at home: [[Ìyá rẹ́rìn-ín músẹ́ sí ọmọ rẹ̀.|ex:a5172df1]] “Mother smiled at her child.” [[Ó dìmọ́ màmá rẹ̀ nígbà tí ó dé ilé.|ex:16aa1e2b]] “He hugged his mother when he came home.” [[Mo nífẹ̀ẹ́ àwọn àbúrò mi gan-an.|ex:51c1fa00]] “I love my younger brothers and sisters very much.” <a href="../feelings/">More about love is on the page about feelings.</a>'] }
@@ -84,7 +84,7 @@ for (const v of Object.values(VERSE)) s(v, '');
 const LIST = [['Parents and children', ['Mother', 'ìyá', '', 'kit:iya_mother'], ['Mum', 'màmá', '', 'kit:mama_mother'], ['Father', 'bàbá'], ['Parent', 'òbí'], ['Child, son, daughter', 'ọmọ'], ['Baby', 'ọmọ-ọwọ́'], ['Twins', 'ìbejì']], ['Brothers and sisters', ['Older brother or sister', 'ẹ̀gbọ́n', '', 'kit:egbon_older_sibling'], ['Younger brother or sister', 'àbúrò', '', 'kit:aburo_younger_sibling'], ['Younger brother', 'àbúrò lọ́kùnrin', '', 'kit:aburo_lokunrin_younger_brother'], ['First born', 'àkọ́bí'], ['Last born', 'àbígbẹ̀yìn']], ['The others', ['Husband', 'ọkọ', '', 'kit:oko_husband'], ['Wife', 'ìyàwó'], ['Grandfather', 'bàbá àgbà'], ['Grandmother', 'ìyá àgbà'], ['Family', 'ẹbí'], ['Family, household', 'ìdílé'], ['The whole wide family', 'mọ̀lẹ́bí']]];
 const names = `<section class="part" id="names">
 <div class="answer opening"><h2>Family words in Yorùbá and English</h2>
-<p>Touch anybody in the picture. The yellow line shows how you get from yourself to them. In the list, touch a red word to hear it. The black ones are not recorded yet.</p></div>
+<p>Touch anybody in the picture. The yellow line shows how you get from yourself to them. In the list, touch a red word to hear it. The black ones are not recorded yet. People often type them without the marks: iya, baba, egbon, aburo.</p></div>
 ${tell('touch-tells', { fyw: TELL.fyw, ...TELL })}
 <div class="names says">
 ${LIST.map(([h, ...l]) => `<div><h3>${h}</h3><ul>\n${l.map(([en, t, , key]) => { if (!key) s(t, ''); return `<li><span class="en">${en}</span> ${key ? prose(`[[${t}|${key}]]`) : `<b lang="yo">${t.normalize('NFC')}</b>`}</li>`; }).join('\n')}\n</ul></div>`).join('\n')}
@@ -117,14 +117,15 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <link rel="stylesheet" href="../body/page.css">
 <link rel="stylesheet" href="../feelings/page.css">
 <link rel="stylesheet" href="../greetings/page.css">
+<link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>“Mother” is ${yo(w('ìyá'))}, “father” is ${yo(w('bàbá'))}. A brother or sister who was born before you is your ${yo(older.yo)}, and one who was born after you is your ${yo(younger.yo)}.</p>
-<p>People type them without the marks: iya, baba, egbon, aburo.</p>
+<p>“Mother” is ${yo(w('ìyá'))} and “father” is ${yo(w('bàbá'))}. “Sister” is not so simple. The girl marked “me” has a sister and two brothers, and Yorùbá has two words for the three of them.</p>
+<p>Touch the children beside her and see who shares a word. Then touch the grown-ups.</p>
 </section>
 <div class="look first-wall" data-scene="tree" data-mode="touch" role="group" aria-label="Two families. Touch somebody to hear what you call them."></div>
 ${'NAMES'}

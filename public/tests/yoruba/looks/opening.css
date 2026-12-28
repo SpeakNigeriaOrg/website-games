@@ -1,0 +1,4 @@
+/* for a page whose heading and first sentences are read before the picture, because the picture answers the question that they ask. Linked after ../body/page.css, which hides them */
+.js h1, .js.painted h1 { position: static; width: 100%; height: auto; max-width: 37rem; box-sizing: border-box; margin: 0 auto; padding: 22px 16px 0; overflow: visible; clip-path: none; white-space: normal; align-self: stretch; }
+.js .top, .js.painted .top { display: block; }
+.top .aloud { margin: .2em 0; font-size: 1.25rem; } .top .aloud b { color: #a3281f; }

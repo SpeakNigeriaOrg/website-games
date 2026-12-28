@@ -25,7 +25,7 @@ const VISIT = {
 const VISIT_P = {
   hunger: ['Hunger, {ebi}, is doing something to somebody, and what it does is {pa}, “to kill”. Nobody is dying. It is simply how you say it: [[Ebi ń pa mí.|ex:b52f48dd]]', 'In English you are hungry, as if it were a thing about you. In Yorùbá hunger is the one that acts, and you are the one it acts on.'],
   thirst: ['{gbẹ} is what the sun does to a wet cloth: it dries it. Listen, and you will find it a second time, at the end of the name of the thirst itself, {òǹgbẹ}.'],
-  cold: ['{mú} is the word for catching something and holding on to it. The cold has caught her, and it will not let go.'],
+  cold: ['{mú} is the word for catching something and holding on to it. The cold has caught her.'],
   fear: ['{bà} is “to hit”. Fear hits you.']
 };
 const it = s('ó', 'it'), tires = s('rẹ̀', 'tires');
@@ -67,7 +67,7 @@ const M = {
   love: [
     { t: 'I love you', pic: 'give', act: 'Give her your heart', undo: 'Touch it to do it again', row: sent('83ede680', 'I love you.', ['I', 'love', 'you']), p: ['This is the sentence most people come to this page for. You can say it to your mother, to a friend, or to the person you are going to marry.'] },
     { t: 'Very much', pic: 'gather', act: 'Bring the little ones to her', undo: 'Touch them to do it again', row: sent('51c1fa00', 'I love my younger brothers and sisters very much.', ['I', 'love', 'several', 'younger sibling', 'my', 'very much']), p: ['{nífẹ̀ẹ́} is “to have love”. The noun [[ìfẹ́|kit:ife_love]], “love”, comes from [[fẹ́|kit:fe_want]], which is “to want” and also “to love”.'] },
-    { t: 'Without end', pic: 'endless', act: 'Pull out the cloth until you find its end', undo: 'Touch it to do it again', row: sent('aab1b437', 'Parents’ love for their child has no end.', ['love', 'several', 'parent', 'for', 'child', 'their', 'not', 'have', 'end']), p: ['You can go on pulling. {òpin} is “the end”, and this love does not have one.'] }
+    { t: 'Without end', pic: 'endless', act: 'Pull out the cloth until you find its end', undo: 'Touch it to do it again', row: sent('aab1b437', 'Parents’ love for their child has no end.', ['love', 'several', 'parent', 'for', 'child', 'their', 'not', 'have', 'end']), p: ['{òpin} is “the end”, and {kò ní òpin} is “it has no end”.'] }
   ],
   stone: [{ pic: 'stone', act: 'Let him throw it', undo: 'Touch the stone to throw it again', row: line('Òkò àbínújù kì í pẹyẹ', 'A stone thrown in anger does not kill a bird.', 'thrown stone', 'of too much anger', 'does', 'not', 'kill a bird'), p: ['You have met most of these words already. {bínú} is hidden inside {àbínújù}, and {pẹyẹ} is {pa}, “to kill”, with {ẹyẹ}, “bird”: the same {pa} that hunger does to you.', 'The proverb means that what you do in great anger usually fails.'] }]
 };
@@ -89,10 +89,10 @@ const seams = 'Cloth with a seam is one word that was sewn together from older w
 const PAGE = [
   { part: 1, h: 'It comes to you', p: ['The boy on <a href="../body/">the body page</a> has a sister. This is her day, and it begins before breakfast. She is hungry, or as Yorùbá says it, hunger has come to her.'] },
   { id: 'visit', h: 'Put it on her, then on him', before: ['Hunger, thirst, cold and fear are waiting at the top. Pull one of them onto somebody.'], at: [look('visit'), tells('visit-tells', Object.keys(VISIT).map((key) => ({ key, t: VISIT[key].name, rows: [VISIT[key].me, VISIT[key].him], p: VISIT_P[key] })))], after: ['Now listen to the last word when it is on him. After {pa} it is {á}, after {gbẹ} it is {ẹ́}, and after {mú} it is {u}. “Him” and “her” are a small word that repeats the vowel before it, so you do not have to learn a list. You only have to listen to the verb.'], q: 'Only the sentence about hunger is recorded whole. In the others you hear the words that we have.' },
-  { id: 'whistle', h: 'Do not whistle it', before: ['You could whistle the tune of {Ebi ń pa mí}, and people would hear the ups and downs of it. But many sentences have the same tune. So there is a proverb for somebody who needs help and only hints at it.'], verse: SAYING.whistle, after: ['When you are hungry, say it.'], q: 'From Oyekan Owomoyela’s collection, The Good Person.' },
+  { id: 'whistle', h: 'Do not whistle it', before: ['You could whistle the tune of {Ebi ń pa mí}, and people would hear the ups and downs of it. But many sentences have the same tune. So there is a proverb for somebody who needs help and only hints at it.'], verse: SAYING.whistle, after: ['If you need help, say so.'], q: 'From Oyekan Owomoyela’s collection, The Good Person.' },
   { id: 'load', h: 'How tired are you?', before: ['She fetches the water. Put the basins on her head, one by one.'], at: [look('load')], after: ['Nobody says who is doing it. {Ó} is only “it”: it has tired me. {díẹ̀}, “a little”, and {gan-an}, “very”, stand at the end.'] },
 
-  { part: 2, h: 'It happens inside you', p: ['Hunger comes from outside. Most other feelings happen in a place, and the place is inside you: your {inú}, your {àyà} or your {ọkàn}.'] },
+  { part: 2, h: 'It happens inside you', p: ['Hunger, cold and fear come to you. For most other feelings, Yorùbá names a place inside you: your {inú}, your {àyà} or your {ọkàn}.'] },
   { id: 'inside', h: 'Look into her', before: ['The round window shows her inside. Do something to it, and see what she says.'], at: [moments('inside', M.inside)], after: ['The boy has an inside too, and his grandmother can hide hers. <a href="../body/#feel">Look inside him</a>, or see <a href="../body/#elder">how Grandma keeps her face</a>.'], q: 'From two textbooks, by E. C. Rowlands and the University of Texas, from Mark Dingemanse’s study of Yorùbá body words, and from Wiktionary. None of the four is recorded yet.' },
 
   { part: 3, h: 'Somebody does it to you', p: ['Her brother comes running through the room, and her book is lying on the floor.'] },
@@ -127,7 +127,7 @@ const cap = (t) => t[0].toUpperCase() + t.slice(1), snd = (t, key) => (key ? pro
 const item = ([key, ...nouns]) => { const f = FEEL[key]; return `<li><span class="en">${key === 'love' ? 'I love you' : 'I am ' + f.name}</span> ${f.say ? prose(`[[${f.yo}|${f.say}]]`) : `<b lang="yo">${f.yo}</b>`} ${nouns.map((n) => `<i>${n.en}: ${n.say ? prose(`[[${n.yo}|${n.say}]]`) : yo(n.yo)}</i>`).join(' ')}</li>`; };
 const names = `<section class="part" id="names">
 <div class="answer opening"><h2>Feelings in Yorùbá and English</h2>
-<p>Touch a red word to hear it. The black ones are not recorded yet. Under each sentence is the name of the feeling itself.</p></div>
+<p>Touch a red word to hear it. The black ones are not recorded yet. Under each sentence is the name of the feeling itself. People often type them without the marks: Ebi n pa mi, Inu mi dun, Inu mi baje, Eru n ba mi, Mo feran re.</p></div>
 <div class="names says">
 ${LIST.map(([h, ...l]) => `<div><h3>${h}</h3><ul>\n${l.map(item).join('\n')}\n</ul></div>`).join('\n')}
 <div><h3>More names of feelings</h3><ul class="short">
@@ -174,14 +174,16 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="../thank-you-2/page.css">
 <link rel="stylesheet" href="../looks/looks.css">
 <link rel="stylesheet" href="../body/page.css">
+<link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>“I am hungry” is ${f('hungry')}, “I am happy” is ${f('happy')}, “I am sad” is ${f('sad')}, “I am scared” is ${f('scared')}, and “I love you” is ${f('love')}.</p>
-<p>People type them without the marks: ${['hungry', 'happy', 'sad', 'scared', 'love'].map((x) => bare(FEEL[x].yo)).join(', ')}.</p>
+<p>“I am happy” is ${f('happy')}, “I am sad” is ${f('sad')}, and “I love you” is ${f('love')}. This is “I am hungry”:</p>
+<p class="aloud">${f('hungry')}</p>
+<p>${prose('{ebi} is “hunger” and {mí} is “me”. The sentence begins with the hunger, and “me” comes last. So what is the hunger doing? Touch “hungry” beside the girl and see.')}</p>
 </section>
 <div class="look mirror" data-scene="mirror" role="group" aria-label="A girl by a wall. Touch a feeling and she has it."></div>
 ${names}

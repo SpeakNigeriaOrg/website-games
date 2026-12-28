@@ -48,7 +48,7 @@ s('dáadáa ni', ''); const M = {
   name: [{ pic: 'card', act: 'Lift his card', undo: 'Touch it to do it again', row: line('kí ni orúkọ rẹ', 'What is your name?', s('kí', 'what'), ni, s('orúkọ', 'name'), 'your'), then: line('orúkọ mi ni Olúfẹ́mi', 'My name is Olufemi.', s('orúkọ', 'name'), k('mi_my', 'my'), ni, 'Olufemi'), p: ['Look at where {ni} stands. In the question it comes straight after {kí}, “what”, and in the answer it comes straight before the name.', 'You can also ask in this way: [[Sọ orúkọ rẹ fún mi.|ex:ed5c97b7]] “Tell me your name.”'] }],
   until: [
     { t: 'Good night', pic: 'dawn', act: 'Pull the sun up', undo: 'Touch it to do it again', row: made(row('Until it is morning.', s('ó', 'it'), s('di', 'becomes'), s('àárọ̀', 'morning')), 'ó dàárọ̀', 'good night'), p: ['Literally it says “until it is morning”, because that is when you will see each other again.'] },
-    { t: 'Goodbye', pic: 'leaves', act: 'Walk her to the gate', undo: 'Touch her to do it again', row: sent('b4ee2e3c', 'Goodbye, mother, I will see you tomorrow.', ['it', 'until coming back', 'mother', 'I will', 'see', 'you', 'tomorrow']), p: ['In [[dàbọ̀|kit:dabo_until_return]] there is {àbọ̀}, the coming back. It is the same one as in {káàbọ̀}, “welcome”. When you leave, people speak of the day you come back, and when you come back, they greet you for it.'] }
+    { t: 'Goodbye', pic: 'leaves', act: 'Walk her to the gate', undo: 'Touch her to do it again', row: sent('b4ee2e3c', 'Goodbye, mother, I will see you tomorrow.', ['it', 'until coming back', 'mother', 'I will', 'see', 'you', 'tomorrow']), p: ['In [[dàbọ̀|kit:dabo_until_return]] there is {àbọ̀}, the coming back. It is the same one as in {káàbọ̀}, “welcome”.'] }
   ]
 };
 
@@ -72,9 +72,9 @@ const PAGE = [
 
   { part: 3, h: 'How the greeting grows together', p: ['You have seen the boards run together. Two vowels meet, the {ú} of {kú} and the first one of the next word, and one of them changes to be like the other.'] },
   { id: 'join', h: 'Slowly and fast', before: ['Move the slider and watch which vowel wins.'], at: [pair('kaaro', 'kuuse', 'kaale', 'kuule')], after: ['If the next word begins with {i}, the {i} changes into {u}, and you hear a long {u}: {kúuṣẹ́}, {kúulé}. If it begins with any other vowel, it is the {u} of {kú} that changes: {káàárọ̀}, {káalẹ́}.', 'You can also leave the two words apart. Rowlands says that {káàbọ̀} may be no more than a quick “hello”, and that {kú àbọ̀}, said slowly, is more like “I am very glad to see you”.'] },
-  { id: 'made', h: 'The words inside', how: 'Cloth with a seam is one word that was sewn together from older words. Touch it to lift the cloth, then touch an old word.', at: [cloths('irole', 'ijokoo', 'irin', 'abo')], after: ['Many of the words after {kú} are nouns made from verbs: “to sit” becomes “sitting”, and “to walk” becomes “walking”. Yorùbá makes such a noun by putting a vowel in front of the verb. So if you know the verb, you can often recognise the greeting.', '<a href="../body/#day">The day itself begins with a word that has an eye in it.</a>'] },
+  { id: 'made', h: 'The words inside', how: 'Cloth with a seam is one word that was sewn together from older words. Touch it to lift the cloth, then touch an old word.', at: [cloths('irole', 'ijokoo', 'irin', 'abo')], after: ['Many of the words after {kú} are nouns made from verbs: “to sit” becomes “sitting”, and “to walk” becomes “walking”. Yorùbá makes such a noun by putting a vowel in front of the verb. So if you know the verb, you can often recognise the greeting.', '<a href="../body/#day">The word for daybreak is made in a different way, from “eye” and “clear”. You can see it on the page about the body.</a>'] },
 
-  { part: 4, h: 'And what do they say?', p: ['A greeting is not finished until it has been answered.'] },
+  { part: 4, h: 'And what do they say?', p: ['When somebody greets you, you answer. Here is how.'] },
   { id: 'answer', h: 'Wait for the answer', at: [moments('answer', M.answer)] },
   { id: 'comes', h: 'Welcome, and the answer to it', at: [moments('comes', M.comes)] },
 
@@ -97,7 +97,7 @@ const LIST = [['By the time of day', ['Good morning', 'ẹ káàárọ̀', 'unti
 const cap = (t) => t[0].toLocaleUpperCase('yo') + t.slice(1), q_ = (en, t) => (en.endsWith('?') ? t + '?' : en.endsWith('…') ? t + ' …' : t);
 const names = `<section class="part" id="names">
 <div class="answer opening"><h2>Greetings in Yorùbá and English</h2>
-<p>Move the sun, or touch somebody in the street. In the list, touch a red word to hear it. The black ones are not recorded yet.</p></div>
+<p>Move the sun, or touch somebody in the street. In the list, touch a red word to hear it. The black ones are not recorded yet. People often type them without the marks: e kaaaro, e kaasan, e kuurole, e kaale, e kaabo.</p></div>
 ${tells('street-tells', DAY_P.map((p, i) => ({ key: i, t: '', rows: [DAY.elder[i]], p })))}
 <div class="names says">
 ${LIST.map(([h, ...l]) => `<div><h3>${h}</h3><ul>\n${l.map(([en, t, when, key]) => { if (!key) s(t, ''); return `<li><span class="en">${en}${when ? `, ${when}` : ''}</span> ${key ? prose(`[[${t}|${key}]]`) : `<b lang="yo">${q_(en, cap(t).normalize('NFC'))}</b>`}</li>`; }).join('\n')}\n</ul></div>`).join('\n')}
@@ -129,14 +129,15 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <link rel="stylesheet" href="../looks/looks.css">
 <link rel="stylesheet" href="../body/page.css">
 <link rel="stylesheet" href="../feelings/page.css">
+<link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>“Good morning” is ${yo(G4[0])}, “good afternoon” is ${yo(G4[1])}, “good evening” is ${yo(G4[3])}, and “welcome” is ${yo('Ẹ ' + w('káàbọ̀'))}. To one friend you leave out the ${yo('ẹ')}.</p>
-<p>People type them without the marks: ${G4.map((t) => bare_(t).toLowerCase()).join(', ')}, e kaabo.</p>
+<p>“Good morning” is ${yo(G4[0])}, “good afternoon” is ${yo(G4[1])}, “good evening” is ${yo(G4[3])}, and “welcome” is ${yo('Ẹ ' + w('káàbọ̀'))}.</p>
+<p>All four begin in the same way. What is the part that they share? Move the sun across the sky, and watch the greeting being put together.</p>
 </section>
 <div class="look first-wall" data-scene="street" role="group" aria-label="A street with the sun above it. Move the sun, or touch somebody to greet them."></div>
 ${names}

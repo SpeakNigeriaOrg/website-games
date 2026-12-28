@@ -74,7 +74,7 @@ const PAGE = [
   { id: 'sums', at: [moments('sums', M.sums)], after: ['And this goes on. At {eéjìlélógún}, 22, you are two more than twenty. At {eéjìdínlọ́gbọ̀n}, 28, you are two less than thirty. Whenever you see {lé} in the middle, somebody has added, and whenever you see {dín}, somebody has taken away.', 'Fifteen has a short name too, {ẹ̀ẹ́dógún}.'] },
 
   { part: 3, h: 'How many twenties?', p: ['In English you count in tens. Yorùbá has rings of twenty.'] },
-  { id: 'tens', how: null, at: [look('tens', 'role="group" aria-label="Five rings of twenty cowries"'), tell('tens-tells', TELL.tens)], after: ['After a hundred you go on in the same way: {ọgọ́fà}, 120, is six twenties, and {àádọ́fà}, 110, is ten less. Ten twenties are two hundred, and that is a new word, {igba}.', 'Then the two hundreds are counted. {ẹgbẹ̀ta} is three of them, 600, and {ẹ̀ẹ́dẹ́gbẹ̀ta} is a hundred less, 500.'], q: 'Not everybody counts like this all day. E. C. Rowlands wrote in 1969 that many Yorùbá people used English for the bigger numbers.' },
+  { id: 'tens', how: null, at: [look('tens', 'role="group" aria-label="Five rings of twenty cowries"'), tell('tens-tells', TELL.tens)], after: ['After a hundred you go on in the same way: {ọgọ́fà}, 120, is six twenties, and {àádọ́fà}, 110, is ten less. Ten twenties are two hundred, and that is a new word, {igba}.', 'Then the two hundreds are counted. {ẹgbẹ̀ta} is three of them, 600, and {ẹ̀ẹ́dẹ́gbẹ̀ta} is a hundred less, 500.'], q: 'E. C. Rowlands wrote in 1969 that many Yorùbá people used English for the bigger numbers.' },
 
   { id: 'heap', h: 'Sweep up two hundred', at: [moments('heap', M.heap)], q: 'Adolphus Mann described the counting in 1887. He thought that the word {igba} came from the sweeping as well, but nobody has shown that it does.' },
 
@@ -106,7 +106,7 @@ const SRC = (await import('node:fs')).readFileSync(new URL('../../../../plan/pro
 const cell = (n) => (n === 1 ? prose('[[oókan|kit:ookan_one]]') : n === 20 ? prose('[[ogún|kit:ogun_twenty]]') : yo(w(LIST[n]))), rows = (l, how) => `<table><thead><tr><th scope="col">Number</th><th scope="col">To count</th>${how ? '<th scope="col">How many</th>' : ''}</tr></thead><tbody>${l.map((n) => `<tr><th scope="row">${n.toLocaleString('en')}</th><td>${cell(n)}</td>${how ? `<td>${MANY[n] ? yo(w(MANY[n])) : ''}</td>` : ''}</tr>`).join('')}</tbody></table>`, span = (a, z) => Array.from({ length: z - a + 1 }, (_, i) => a + i);
 const names = `<section class="part" id="names">
 <div class="answer opening"><h2>Yorùbá numbers from 1 to 100, and more</h2>
-<p>Two red words can be heard. The others are not recorded yet.</p></div>
+<p>Two red words can be heard. The others are not recorded yet. People often type them without the marks: ookan, eeji, eeta, eewaa, ogun.</p></div>
 ${tell('ring-tells', TELL.ring)}
 <div class="numbers">
 <div><h3>1 to 13</h3>${rows(span(1, 13), 1)}</div>
@@ -143,14 +143,16 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <link rel="stylesheet" href="../body/page.css">
 <link rel="stylesheet" href="../feelings/page.css">
 <link rel="stylesheet" href="../greetings/page.css">
+<link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>One is ${cell(1)}, two is ${cell(2)}, three is ${cell(3)}, ten is ${cell(10)} and twenty is ${cell(20)}. From fifteen on, you count back from twenty: sixteen is ${cell(16)}, four less than twenty.</p>
-<p>People type them without the marks: ookan, eeji, eeta, eewaa, ogun.</p>
+<p>Four is ${cell(4)}, and twenty is ${cell(20)}. Now look at the word for sixteen:</p>
+<p class="aloud">${cell(16)}</p>
+<p>It begins with four and ends with twenty. What are they doing in sixteen? The ring has room for twenty cowries, the shells that people used to pay with. Move round it, and look at the empty places.</p>
 </section>
 <div class="look first-wall" data-scene="ring" role="group" aria-label="Twenty places for cowries on a ring. Move round it to count."></div>
 NAMES

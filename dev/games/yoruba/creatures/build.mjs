@@ -12,12 +12,12 @@ const WHERE = { ile: k('ile_home', 'house', 'ilé'), oko: s('oko', 'the wild'), 
 const NEW = { eran: { oko: ['ẹranko', 'wild animal'], omi: ['ẹranmi', 'sea animal'] }, aja: { oko: ['ajáko', 'jackal'] }, erin: { omi: ['erinmi', 'hippopotamus'] }, eye: { ile: ['ẹyẹlé', 'pigeon'] } };
 const PLACES = { who: Object.fromEntries(Object.entries(WHO).map(([a, w]) => [a, { en: w.en, row: row('', w) }])), where: Object.fromEntries(Object.entries(WHERE).map(([p, w]) => [p, w.en])), made: Object.fromEntries(Object.entries(NEW).map(([a, l]) => [a, Object.fromEntries(Object.entries(l).map(([p, [form, is]]) => [p, made(row('', WHO[a], WHERE[p]), form, is)]))])) };
 const PLACES_P = [
-  { key: 'none', rows: [PLACES.who.aja.row], p: ['Take an animal to the house, to the wild or into the water. In some places it keeps its name. In others it turns into another animal.'] },
+  { key: 'none', rows: [PLACES.who.aja.row], p: ['In some places an animal keeps its name. In others its name is joined to the name of the place, and together they name another animal.'] },
   { key: 'aja-oko', rows: [PLACES.made.aja.oko], p: ['The jackal is the dog that lives out in the wild. {oko} is the farm, and also the wild land beyond it.'] },
   { key: 'eran-oko', rows: [PLACES.made.eran.oko], p: ['{ẹran} is an animal, and it is also meat. With {oko} it can only be a wild animal, and this is the word you will see at the zoo: [[Mo rí erin kan ní ọgbà ẹranko.|ex:fdc35eba]] I saw an elephant at the zoo.'] },
   { key: 'eran-omi', rows: [PLACES.made.eran.omi], p: ['A dolphin swims like a fish, but it is an animal that breathes air and feeds its young with milk. So it is an animal of the water.'] },
   { key: 'erin-omi', rows: [PLACES.made.erin.omi], p: ['A hippopotamus is an elephant of the water. The Greeks looked at the same animal and called it a river horse.'] },
-  { key: 'eye-ile', rows: [PLACES.made.eye.ile], p: ['The pigeon is the bird of the house. Some other animals live with you too. <a href="../at-home/#gecko">Behind a picture on the page about the house there is a child of the house.</a>'] }
+  { key: 'eye-ile', rows: [PLACES.made.eye.ile], p: ['The pigeon is the bird of the house. The wall gecko is named after the house too: it is “the child in the house”. <a href="../at-home/#gecko">You can find it on the page about the house.</a>'] }
 ];
 // ---- pictures
 const again = 'Touch it to do it again';
@@ -34,12 +34,12 @@ const M = {
   ],
   young: [
     { t: 'The kitten', pic: 'kitten', act: 'Roll the ball', undo: again, row: sent('b3a566bf', 'The kitten is playing outside.', ['child', 'cat', '-ing', 'play', 'outside']), p: ['English has a new word for almost every young animal. In Yorùbá it is simply the child of the cat, {ọmọ ológbò}. A baby rabbit is {ọmọ ehoro}: [[Ọmọ ehoro náà kéré gan-an.|ex:cbb0c800]] The baby rabbit is very small.'] },
-    { t: 'The cow', pic: 'calf', act: 'Let the calf come', undo: again, row: sent('86431366', 'We saw a cow on the farm.', ['we', 'saw', 'cattle', 'female', 'a', 'on', 'farm']), p: ['{màlúù} is a bull or a cow. If it matters which, you add {abo}, female, and here it matters to the calf.'] }
+    { t: 'The cow', pic: 'calf', act: 'Let the calf come', undo: again, row: sent('86431366', 'We saw a cow on the farm.', ['we', 'saw', 'cattle', 'female', 'a', 'on', 'farm']), p: ['{màlúù} is a bull or a cow. To say that it is a cow and not a bull, you add {abo}, “female”.'] }
   ],
   sayings: [
     { t: 'The cat', pic: 'drop', act: 'Let the cat fall', undo: again, row: line('ẹ̀yìn ológbò kì í kanlẹ̀', 'A cat’s back never touches the ground.', 'back', 'cat', 'never', '', 'touch the ground'), p: ['A falling cat always turns round and lands on its feet.'] },
     { t: 'The snail', pic: 'climb', act: 'Take the snail up', undo: again, row: line('Ẹ̀sọ̀ ẹ̀sọ̀ ni ìgbín fi ńgbà gun igi', 'Slowly, slowly is how a snail climbs a tree.', 'gently', 'gently', 'it is', 'snail', 'uses', '', 'climb', 'tree'), p: ['You say this to somebody who wants everything at once. The snail is slow, but it gets to the top.'] },
-    { t: 'The cock', pic: 'cock', act: 'Bring up the sun', undo: again, row: line('Àkùkọ-ọ́ kọ ọ̀lẹ pòṣé', 'The cock crows, and the lazy one hisses.', 'cock', 'crowed', 'lazy person', 'hissed'), p: ['The verb {kọ} is inside the name of the cock, {àkùkọ}. The hiss is the sound you make between your teeth when something annoys you, and here it is the morning.'] }
+    { t: 'The cock', pic: 'cock', act: 'Bring up the sun', undo: again, row: line('Àkùkọ-ọ́ kọ ọ̀lẹ pòṣé', 'The cock crows, and the lazy one hisses.', 'cock', 'crowed', 'lazy person', 'hissed'), p: ['The verb {kọ} is inside the name of the cock, {àkùkọ}. The hiss is the sound you make between your teeth when something annoys you. The lazy one is annoyed that it is morning.'] }
   ],
   alo: [
     { t: 'The riddle', pic: 'riddle', act: 'Pull the bush away', undo: again, row: line('Mo tún ní ebi ń pa mí', 'And I am still hungry!', 'I', 'again', 'said', 'hunger', '-ing', 'kill', 'me'), then: row('It is the elephant.', WHO.erin), p: ['Somebody is behind the bush. It says: I ate two hundred yams, I ate four hundred bananas, and I am still hungry. Who is it?'] },
@@ -76,7 +76,7 @@ const PAGE = [
 ];
 const HEAR = (id, yo, en) => { const w = k(id, en, yo); return `<li>${prose(w.say ? `[[${yo}|kit:${id}]]` : `{${yo}}`)} <span>${en}</span></li>`; }, list = (h, l) => `<div><h3>${h}</h3><ul>${l.map((x) => HEAR(...x)).join('')}</ul></div>`;
 const names = `<section class="part" id="names">
-<div class="answer opening"><h2>Animals to hear</h2></div>
+<div class="answer opening"><h2>Animals to hear</h2><p>People often type them without the marks: aja, eye, erin, ijapa, eranko.</p></div>
 <div class="names">
 ${list('At home and on the farm', [['aja_dog', 'ajá', 'dog'], ['olongbo_cat', 'ológbò', 'cat'], ['adiye_chicken', 'adìyẹ', 'chicken'], ['pepeye_duck', 'pẹ́pẹ́yẹ', 'duck'], ['tolotolo_turkey', 'tòlótòló', 'turkey'], ['maluu_cow', 'màlúù', 'cow'], ['elede_pig', 'ẹlẹ́dẹ̀', 'pig'], ['esin_horse', 'ẹṣin', 'horse'], ['ketekete_donkey', 'kẹ́tẹ́kẹ́tẹ́', 'donkey']])}
 ${list('In the wild', [['erin_elephant', 'erin', 'elephant'], ['kiniun_lion', 'kìnìún', 'lion'], ['ekun_leopard', 'ẹkùn', 'leopard'], ['ehoro_rabbit', 'ehoro', 'rabbit'], ['ketekete_abila_zebra', 'kẹ́tẹ́kẹ́tẹ́ abìlà', 'zebra'], ['agunfon_giraffe', 'àgùnfon', 'giraffe']])}
@@ -110,14 +110,15 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <link rel="stylesheet" href="../body/page.css">
 <link rel="stylesheet" href="../feelings/page.css">
 <link rel="stylesheet" href="../greetings/page.css">
+<link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>${prose('Dog is [[ajá|kit:aja_dog]], bird is [[ẹyẹ|kit:eye_bird]], elephant is [[erin|kit:erin_elephant]] and tortoise is [[ìjàpá|kit:ijapa_tortoise]]. A wild animal is {ẹranko}.')}</p>
-<p>People type them without the marks: aja, eye, erin, ijapa, eranko.</p>
+<p>${prose('Dog is [[ajá|kit:aja_dog]], bird is [[ẹyẹ|kit:eye_bird]] and elephant is [[erin|kit:erin_elephant]]. Water is {omi}.')}</p>
+<p>Which animal would you call an elephant of the water? Carry the elephant into the river and see. Then try the other animals and the other places.</p>
 </section>
 <div class="look first-wall" data-scene="places" role="group" aria-label="A house, a forest and a river, and four animals to carry there"></div>
 ${tells('place-tells', PLACES_P)}

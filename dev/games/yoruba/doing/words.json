@@ -343,6 +343,34 @@
    ],
    "end": 3.41
   },
+  "ex:625663d8": {
+   "yo": "Mi ò bá wọn ńlé",
+   "en": "i didn't meet them at home",
+   "audio": "audio/ex-625663d8-32c0-41a8-8d57-e60074e0238d.mp3",
+   "at": [
+    0.08,
+    0.41,
+    0.55,
+    0.71,
+    1.01
+   ],
+   "end": 1.32
+  },
+  "ex:190ef0a5": {
+   "yo": "Má ṣe bá àwọn ọ̀rẹ́ rẹ jà.",
+   "en": "Don't fight with your friends.",
+   "audio": "audio/ex-190ef0a5-a6b1-40ae-b147-0efbacf90621.mp3",
+   "at": [
+    0.71,
+    1.04,
+    1.39,
+    1.9,
+    2.68,
+    3.13,
+    3.3
+   ],
+   "end": 3.55
+  },
   "ex:db3ef95e": {
    "yo": "sọ ọ́ nù",
    "en": "throw it away",
@@ -1136,6 +1164,146 @@
       }
      ],
      "say": "ex:50374b2f"
+    }
+   }
+  ],
+  "with": [
+   {
+    "t": "At their house",
+    "pic": "gone",
+    "act": "Open the door",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I didn’t meet them at home.",
+     "words": [
+      {
+       "yo": "Mi",
+       "en": "I"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "bá",
+       "en": "meet"
+      },
+      {
+       "yo": "wọn",
+       "en": "them"
+      },
+      {
+       "yo": "ńlé",
+       "en": "at home"
+      }
+     ],
+     "say": "ex:625663d8"
+    }
+   },
+   {
+    "t": "The cloth",
+    "pic": "fold",
+    "act": "Bring Fola to the other end",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Fola, come and help me fold the cloth.",
+     "words": [
+      {
+       "yo": "Fọlá,",
+       "en": "Fola"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
+      },
+      {
+       "yo": "bá",
+       "en": "meet"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ká",
+       "en": "fold"
+      },
+      {
+       "yo": "aṣọ",
+       "en": "cloth"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The fight",
+    "pic": "fight",
+    "act": "Pull them apart",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Don’t fight with your friends.",
+     "words": [
+      {
+       "yo": "Má",
+       "en": "do not"
+      },
+      {
+       "yo": "ṣe",
+       "en": ""
+      },
+      {
+       "yo": "bá",
+       "en": "meet"
+      },
+      {
+       "yo": "àwọn",
+       "en": "the"
+      },
+      {
+       "yo": "ọ̀rẹ́",
+       "en": "friends"
+      },
+      {
+       "yo": "rẹ",
+       "en": "your"
+      },
+      {
+       "yo": "jà",
+       "en": "fight"
+      }
+     ],
+     "say": "ex:190ef0a5"
+    }
+   },
+   {
+    "t": "The umbrella",
+    "pic": "rainy",
+    "act": "Open it for her",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Help me open this umbrella.",
+     "words": [
+      {
+       "yo": "Bá",
+       "en": "meet"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ga",
+       "en": "raise"
+      },
+      {
+       "yo": "agbòjò",
+       "en": "umbrella"
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      }
+     ]
     }
    }
   ],

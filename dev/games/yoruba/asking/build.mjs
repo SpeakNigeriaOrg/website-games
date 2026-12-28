@@ -15,16 +15,16 @@ const WALL = {
 const has = (yo) => s(yo, '').yo; ['Ta ló ra aṣọ ní ọjà', 'Kí ni Màmá rà ní ọjà', 'Níbo ni Màmá ti ra aṣọ', 'Màmá ra aṣọ ní ọjà'].forEach(has);
 const some = (...w) => row('', ...w), W0 = WALL, W1 = WALL.small;
 const WALL_P = [
-  { key: 'all', rows: [some(W0.who[0], W1.bought, W0.what[0], W1.at, W0.where[0])], p: ['This is the whole sentence. Pull down a blind to hide one part of it, and ask about that part.'] },
-  { key: 'who', rows: [some(W1.ta, W1.lo)], p: ['{ta} is who. {ló} is two words joined together: {ni}, “is”, and {ó}, “he” or “she”.'] },
-  { key: 'what', rows: [some(W1.ki, W1.ni)], p: ['{kí} is what. “To buy” is {rà}, with a low tone. In front of a noun its tone rises to the middle: {ra}. In this question the noun is gone from behind the verb, so the tone is low again.'] },
-  { key: 'where', rows: [some(W1.nibo, W1.ni)], p: ['{níbo} is where. When you ask about a place in this way, you leave out {ní}, “at”, and put {ti} before the verb.'] }
+  { key: 'all', rows: [some(W0.who[0], W1.bought, W0.what[0], W1.at, W0.where[0])], p: ['Nothing is hidden yet, and this is the whole sentence. Pull down a blind to ask about one part of it.'] },
+  { key: 'who', rows: [some(W1.ta, W1.lo)], p: ['You cannot see who it was. {ta} is “who”, and it stands where the person stood. Behind it is {ló}, which is two words run together: {ni}, “is it”, and {ó}, “he” or “she”. Who is it that bought cloth?'] },
+  { key: 'what', rows: [some(W1.ki, W1.ni)], p: ['{kí} is “what”. The cloth stood behind the verb, but {kí} goes to the front of the sentence, with {ni} behind it.', '“Bought” also sounds lower now. It is {rà}, and it becomes {ra} only when the thing you buy comes straight after it.'] },
+  { key: 'where', rows: [some(W1.nibo, W1.ni)], p: ['{níbo} is “where”, and it goes to the front with {ni} behind it, like “what”. With a place, you also leave out {ní}, “at”, and put {ti} before the verb.'] }
 ];
 // ---- one window: did he come?
 const OLU = s('Olú', 'a man’s name'), WA = k('wa_come', 'came', 'wá'), SE = s('Ṣé', 'is it so?'), BI = s('bí', 'is it so?');
 const CAME = { yes: row('He came.', OLU, WA), sure: row('Yes, he came.', { ...YES, yo: 'Bẹ́ẹ̀ni' }), no: row('No.', s('Rárá', 'no')), ask: [row('Did he come?', SE, OLU, WA), row('Did he come?', OLU, WA, BI), row('Did he come?', SE, OLU, WA, BI)] };
 const CAME_P = [
-  { key: 'see', rows: [CAME.yes], p: ['Olú is here, and everybody can see it.'] },
+  { key: 'see', rows: [CAME.yes], p: ['Olú is here, and everybody can see it. {wá} is “came”. Pull down the blind.'] },
   { key: 'ask-0', rows: [CAME.ask[0]], p: ['Now nobody can see whether he came. {ṣé} goes to the very front, and no other word moves.'] },
   { key: 'ask-1', rows: [CAME.ask[1]], p: ['{bí} asks the same thing, but it stands at the very end.'] },
   { key: 'ask-2', rows: [CAME.ask[2]], p: ['They can also both be there. {ṣé} never goes to the end, and {bí} never goes to the front.'] },
@@ -35,14 +35,14 @@ const CAME_P = [
 const again = 'Touch it to ask again';
 const M = {
   who: [
-    { t: 'The door', pic: 'door', act: 'Open the door', undo: again, row: line('Ìwọ ta ni', 'Who are you?', 'you', 'who', 'is'), then: sent('6bd1161f', 'A visitor came to our house.', ['visitor', 'one', 'came', 'to', 'house', 'our']), p: ['Somebody is standing outside. An older visitor would be {ẹ}, not {ìwọ}, and you would not ask for their name in this way.'] },
-    { t: 'The cup', pic: 'cup', act: 'Hold out the cup', undo: again, row: line('Kí ni o fẹ́', 'What do you want?', 'what', 'is it that', 'you', 'want'), then: sent('a2921261', 'I want to drink water.', ['I', 'want', 'drink', 'water']), p: ['The answer uses {fẹ́}, “want”, again. In the question {kí} is at the front, but in the answer the thing that he wants comes after the verb.'] },
-    { t: 'The book', pic: 'book', act: 'Ask him to step aside', undo: again, row: line('Ìwé mi dà', 'Where is my book?', 'book', 'my', 'where is it?'), then: sent('6128c040', 'This is my book.', ['this', 'is', 'book', 'my']), p: ['{dà} stands at the end, behind the thing that you miss. It asks what has become of something that ought to be here, so it can sound a little cross. If you only want to know the place, there is {níbo ni} … {wà}.'] }
+    { t: 'The door', pic: 'door', act: 'Open the door', undo: again, row: line('Ìwọ ta ni', 'Who are you?', 'you', 'who', 'is'), then: sent('6bd1161f', 'A visitor came to our house.', ['visitor', 'one', 'came', 'to', 'house', 'our']), p: ['{ìwọ} is “you”. It comes before {ta ni}, “who is it?”. An older visitor would be {ẹ}, not {ìwọ}, and you would not ask for their name in this way.'] },
+    { t: 'The cup', pic: 'cup', act: 'Hold out the cup', undo: again, row: line('Kí ni o fẹ́', 'What do you want?', 'what', 'is it that', 'you', 'want'), then: sent('a2921261', 'I want to drink water.', ['I', 'want', 'drink', 'water']), p: ['{fẹ́} is “want”. {kí} is at the front with {ni} behind it, just as when you asked what Mother bought. In the answer the thing that he wants is back in its place after the verb.'] },
+    { t: 'The book', pic: 'book', act: 'Ask him to step aside', undo: again, row: line('Ìwé mi dà', 'Where is my book?', 'book', 'my', 'where is it?'), then: sent('6128c040', 'This is my book.', ['this', 'is', 'book', 'my']), p: ['{dà} never goes to the front. It stands at the end, behind the thing that you miss. It asks what has become of something that ought to be here, so it can sound a little cross. If you only want to know the place, there is {níbo ni} … {wà}.'] }
   ],
   count: [
-    { t: 'The books', pic: 'books', act: 'Take the cloth away', undo: again, row: line('Ìwé mélòó ni ó wà ní oríi tábìlì', 'How many books are on the table?', 'book', 'how many', 'is it that', 'it', 'is', 'at', 'top', 'table'), then: line('Ìwé mẹ́ta ni ó wà lóríi tábìlì', 'There are three books on the table.', 'book', 'three', 'it is that', 'it', 'is', 'on top', 'table'), p: ['{mélòó} is how many. It stands behind the books, exactly where the number will be, and the number simply takes its place.'] },
+    { t: 'The books', pic: 'books', act: 'Take the cloth away', undo: again, row: line('Ìwé mélòó ni ó wà ní oríi tábìlì', 'How many books are on the table?', 'book', 'how many', 'is it that', 'it', 'is', 'at', 'top', 'table'), then: line('Ìwé mẹ́ta ni ó wà lóríi tábìlì', 'There are three books on the table.', 'book', 'three', 'it is that', 'it', 'is', 'on top', 'table'), p: ['{mélòó} is “how many”. It stands behind the books, exactly where the number stands in the answer. “How many books” goes to the front as one piece, with {ni} behind it.'] },
     { t: 'The pepper', pic: 'price', act: 'Pay for the pepper', undo: again, row: line('Eélòó ni ata yìí', 'How much is this pepper?', 'how much', 'is', 'pepper', 'this'), then: line('Ogúnun náírà ni', 'It is twenty naira.', 'twenty', 'naira', 'it is'), p: ['{eélòó} is how much, when you ask for a price.'] },
-    { t: 'The cloth', pic: 'cloth', act: 'Pull out the black one', undo: again, row: line('Aṣọ wo lẹ fẹ́ rà', 'Which cloth do you want to buy?', 'cloth', 'which', 'is it that you', 'want', 'buy'), then: line('Dúdú ni mo fẹ́', 'I want the black one.', 'black', 'it is that', 'I', 'want'), p: ['{wo} is which. {lẹ} is {ni} and {ẹ}, the polite “you”, run together. <a href="../in-colour/">More about black, red and white.</a>'] }
+    { t: 'The cloth', pic: 'cloth', act: 'Pull out the black one', undo: again, row: line('Aṣọ wo lẹ fẹ́ rà', 'Which cloth do you want to buy?', 'cloth', 'which', 'is it that you', 'want', 'buy'), then: line('Dúdú ni mo fẹ́', 'I want the black one.', 'black', 'it is that', 'I', 'want'), p: ['{wo} is which. {lẹ} is {ni} and {ẹ}, the polite “you”, run together, just as {ló} was {ni} and {ó}. <a href="../in-colour/">More about black, red and white.</a>'] }
   ],
   how: [
     { t: 'The day', pic: 'day', act: 'Pull the sky along to her birthday', undo: again, row: line('Ọjọ́ wo ni ọjọ́-ìbí rẹ', 'When is your birthday?', 'day', 'which', 'is', 'day of birth', 'your'), then: line('Ọ̀la ni', 'It is tomorrow.', 'tomorrow', 'it is'), p: ['To ask when, you ask which day it is, as here, or which time: {nígbà wo}.'] },
@@ -56,8 +56,8 @@ const M = {
   ],
   radio: [{ t: 'The radio', pic: 'radio', act: 'Turn it on', undo: again, row: made(row('', s('a', 'one that'), s('sọ̀rọ̀', 'talks'), s('má', 'does not'), k('gba_to_take', 'take', 'gbà'), k('esi_answer', 'answer', 'èsì')), 'asọ̀rọ̀mágbèsì', 'a radio'), then: sent('c068018d', 'The radio is on the table.', ['radio', 'is', 'on top of', 'table']), p: ['Literally it is “one who speaks and does not take an answer”.'] }],
   sayings: [
-    { t: 'The way', pic: 'way', act: 'Bring her along the road', undo: again, row: line('Abèèrè kì í ṣìnà', 'One who asks does not get lost.', 'one who asks', 'never', '', 'misses the way'), p: ['{béèrè} is to ask, and {abèèrè} is a person who asks. Nobody should be ashamed of a question.'] },
-    { t: 'The water pot', pic: 'stream', act: 'Walk on past the neighbour', undo: again, row: line('Oko lò ń lọ tàbí odò', 'To the farm, or to the stream?', 'farm', 'is it that you', '-ing', 'go', 'or', 'stream'), p: ['But some questions need no asking. In the proverb the people of Ọ̀yọ́ see you with a water pot on your head, and still they ask. {tàbí} is or.'] },
+    { t: 'The way', pic: 'way', act: 'Bring her along the road', undo: again, row: line('Abèèrè kì í ṣìnà', 'One who asks does not get lost.', 'one who asks', 'never', '', 'misses the way'), p: ['{béèrè} is to ask, and {abèèrè} is a person who asks.'] },
+    { t: 'The water pot', pic: 'stream', act: 'Walk on past the neighbour', undo: again, row: line('Oko lò ń lọ tàbí odò', 'To the farm, or to the stream?', 'farm', 'is it that you', '-ing', 'go', 'or', 'stream'), p: ['This proverb is about a question that has an obvious answer. The people of Ọ̀yọ́ see you with a water pot on your head, and still they ask. {tàbí} is or.'] },
     { t: 'The hairdresser', pic: 'vulture', act: 'Bring in the next customer', undo: again, row: line('Kí ni ìbá mú igún dé ọ̀dọ̀ onídìrí', 'What brings a vulture to the hairdresser?', 'what', 'is it that', 'would', 'take', 'vulture', 'arrive', 'place of', 'hairdresser'), p: ['A vulture has no feathers on its head. This is said of somebody who has no business being where they are.'] }
   ],
   riddles: [
@@ -81,7 +81,7 @@ const GATE = [Q('3ae3aaca', 'dog', 'The dog is sleeping.', 'The dog is awake.', 
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
   { part: 1, h: 'Who, what and where' },
-  { id: 'who', at: [moments('who', M.who)], q: 'The questions are from Oyekan Owomoyela’s collection of proverbs, the textbook Yorùbá Yé Mi and the Journal of West African Languages.' },
+  { id: 'who', before: ['Here are three real questions, each with its answer. In two of them the question word is not at the very front.'], at: [moments('who', M.who)], q: 'The questions are from Oyekan Owomoyela’s collection of proverbs, the textbook Yorùbá Yé Mi and the Journal of West African Languages.' },
 
   { part: 2, h: 'How many, how much and which' },
   { id: 'count', at: [moments('count', M.count)], q: 'The first two are from Yorùbá Yé Mi, which writes some vowels double, the way they are spoken: {oríi}, {ogúnun}. The cloth is from Wiktionary.' },
@@ -89,13 +89,13 @@ const PAGE = [
   { part: 3, h: 'When, how and why' },
   { id: 'how', at: [moments('how', M.how)], q: 'The birthday is from Wiktionary, the other two are from Yorùbá Yé Mi.' },
 
-  { part: 4, h: 'Yes or no?', p: ['Sometimes there is no question word at all. You only want to know whether it is true.'] },
+  { part: 4, h: 'Yes or no?', p: ['So far something was missing from the sentence, and you asked for it. But sometimes you know the whole sentence and only want to know whether it is true.'] },
   { id: 'came', at: [look('hide', 'data-mode="came" role="group" aria-label="A window with a blind, and a sentence"'), tells('came-tells', CAME_P)] },
   { id: 'yes', at: [moments('yes', M.yes)], q: 'From Yorùbá Yé Mi, and from Stevick and Aremu’s Yoruba Basic Course.' },
 
   { part: 5, h: 'Words made of questions and answers' },
-  { id: 'inside', before: ['{báwo}, how, has {èwo}, which, inside it. {ìdáhùn}, an answer, has {ohùn}, a voice.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('bawo', 'nibo', 'ibeere', 'idahun')] },
-  { id: 'any', before: ['Say a word twice with {kí} in the middle, and it means any at all. We do not know whether this {kí} is the same word as {kí}, what.'], at: [cloths('enikeni', 'ohunkohun', 'ibikibi')] },
+  { id: 'inside', before: ['Some of the words that you have used on this page have older words inside them. {báwo}, “how”, has {èwo}, “which”, in it, and {níbo}, “where”, has {ní}, “at”. {ìdáhùn}, an answer, has {ohùn}, a voice.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('bawo', 'nibo', 'ibeere', 'idahun')] },
+  { id: 'any', before: ['{ẹni} is “person”. Say it twice with {kí} in the middle, and it means anyone at all. The same works for a thing and a place. We do not know whether this {kí} is the same word as {kí}, what.'], at: [cloths('enikeni', 'ohunkohun', 'ibikibi')] },
   { id: 'radio', at: [moments('radio', M.radio)], after: ['A Yorùbá king is called {Kábíyèsí}. Wiktionary gives two explanations of the name, and both are about asking: “Who can dare question?” and “There is no one who shall question you.”'], q: 'The parts of these words are from Wiktionary.' },
 
   { part: 6, h: 'What people say about asking' },
@@ -108,7 +108,7 @@ const PAGE = [
   { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture and a question"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo" data-a="yes">${YES.yo}</button><button type="button" lang="yo" data-a="no">rárá</button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`], q: 'We made these questions by putting {ṣé} in front of sentences that we have recorded.' }
 ];
 const names = `<section class="part" id="names">
-<div class="answer opening"><h2>All the question words</h2></div>
+<div class="answer opening"><h2>All the question words</h2><p>You have just used the first three. The others come up in the pictures below. People often type them without the marks: ta ni, ki ni, nibo, se.</p></div>
 <div class="names">
 ${[['Something is missing', [['ta', 'who'], ['kí', 'what'], ['níbo', 'where'], ['dà', 'where is it? Behind the thing you miss'], ['èwo', 'which one'], ['mélòó', 'how many'], ['eélòó', 'how much'], ['báwo', 'how'], ['nígbà wo', 'when'], ['kí ló dé', 'why; what is the matter']]], ['Yes or no', [['ṣé', 'is it so? At the front'], ['bí', 'is it so? At the very end'], ['bẹ́ẹ̀ni', 'yes'], ['rárá', 'no']]]].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([yo, en]) => `<li>${prose(yo === 'bẹ́ẹ̀ni' ? `[[bẹ́ẹ̀ni|${YES.say}]]` : `{${yo}}`)} <span>${en}</span></li>`).join('')}</ul></div>`).join('\n')}
 </div>
@@ -140,18 +140,20 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <link rel="stylesheet" href="../body/page.css">
 <link rel="stylesheet" href="../feelings/page.css">
 <link rel="stylesheet" href="../greetings/page.css">
+<link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>${prose(`Who is {ta}, what is {kí} and where is {níbo}. The question word goes to the front, with {ni} behind it: {Kí ni o fẹ́}? What do you want? For a yes or a no, put {ṣé} in front of the sentence and leave the rest as it is.`)}</p>
-<p>People type them without the marks: ta ni, ki ni, nibo, se.</p>
+<p class="aloud">${prose('{Màmá ra aṣọ ní ọjà.}')}</p>
+<p>Mother bought cloth at the market.</p>
+<p>Somebody tells you this, but there is one part that you did not catch. In English you ask “Who bought cloth?”, “What did Mother buy?” or “Where did Mother buy cloth?”. What do you ask in Yorùbá? Pull a blind down over the part that you want to ask about.</p>
 </section>
 <div class="look first-wall" data-scene="hide" data-mode="wall" role="group" aria-label="Three windows with blinds, and a sentence"></div>
 ${tells('wall-tells', WALL_P)}
-<div class="answer"><p>${prose('A question is a sentence with one part that you cannot see. The word for that part goes to the front.')}</p></div>
+<div class="answer"><p>${prose('Whichever blind you pull down, the question word is at the front with {ni} behind it, and there is no word like “did”. The answer can go to the front in the same way. <a href="../first/">There is a page about putting a word first.</a>')}</p></div>
 NAMES
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
