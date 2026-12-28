@@ -96,46 +96,37 @@ const months = `<div class="answer"><div class="names pairs months"><table><tbod
 ${YEAR.map(([en, yo, id]) => `<tr><td>${en}</td><td>${prose(`[[${yo}|kit:${id}]]`)}</td></tr>`).join('\n')}
 </tbody></table></div></div>`;
 const PAGE = [
-  { part: 1, h: 'One day' },
-  { id: 'day', at: [look('sky', 'role="group" aria-label="A house, a farm, and the sun that you can pull along"'), tells('sky-tells', SKY_P)], after: ['The greeting changes with the sun as well. <a href="../greetings/">Good morning, good afternoon and good night are on the greetings page.</a>'] },
-
-  { part: 2, h: 'Seven days, and what their names say' },
+  { part: 1, h: 'Seven days, and what their names say' },
   { id: 'week', at: [moments('week', M.week)], after: ['These seven names are the ones that are taught, written and sung. In 1969 Rowlands wrote that not many people used them, and today you will hear them side by side with the names from English and Arabic.', 'Before there was a week of seven days there was the market week. Its markets are four days apart, and it is called a week of five, because the first market day is counted again at the end: {lọ́rọọrún}, every five days.'], q: 'The meanings are from Wiktionary, Yorùbá Yé Mi and Rowlands’ Teach Yourself Yoruba. The market week is described by A. B. Ellis (1894) and Samuel Johnson (1897).' },
-
+  { part: 2, h: 'Morning, afternoon and night' },
+  { id: 'day', at: [look('sky', 'role="group" aria-label="A house, a farm, and the sun that you can pull along"'), tells('sky-tells', SKY_P)], after: ['The greeting changes with the sun as well. <a href="../greetings/">Good morning, good afternoon and good night are on the greetings page.</a>'] },
   { part: 3, h: 'What time is it?' },
   { id: 'clock', at: [look('clock', 'role="group" aria-label="A clock with a hand that you can pull"'), tells('clock-tells', CLOCK_P)], after: ['You can ask in two ways. {Aago mélòó ni ó lù?} How many has the clock struck? {Kí ni aago wí?} What does the clock say?'], q: 'From Rowlands, Yorùbá Yé Mi and Wiktionary.' },
-
-  { part: 4, h: 'Last year and next year' },
+  { part: 4, h: 'Last year, next year, every day' },
   { id: 'pass', at: [moments('pass', M.pass)] },
-
-  { part: 5, h: 'Every, after, before, too late' },
   { id: 'again', at: [moments('again', M.again)] },
+  { part: 5, h: 'Before, after, too late' },
   { id: 'order', at: [moments('order', M.order)] },
   { id: 'late', at: [moments('late', M.late)] },
-
-  { part: 6, h: 'The older words inside yesterday, daybreak and minute' },
-  { id: 'inside', before: ['You have already used three of these four words on this page.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('ana', 'ojumo', 'idaji', 'iseju')], after: ['{àná}, yesterday, has {ná} in it, “to spend”, which is also the verb for spending money: yesterday is time that has been spent. {ojúmọ́} is daybreak, when the face of the day becomes clean. {ìdájí} is the last part of the night, when somebody who wakes up is awake alone. {ìṣẹ́jú}, a minute, comes from {ṣẹ́jú}, to blink.'], q: 'These explanations are from Wiktionary.' },
-
-  { part: 7, h: 'The year' },
+  { part: 6, h: 'The year' },
   { id: 'birth', at: [moments('birth', M.birth)] },
   { id: 'months', h: 'The months', before: ['Touch a name to hear it. {oṣù} is a month and also the new moon.'], at: [months], after: ['The old year begins in June. In July there is the festival of {Agẹmọ}, and in August there are many festivals for {Ògún}. Rowlands wrote in 1969 that these names were not in common use, and you will find them spelled in several ways.'] },
-
-  { part: 8, h: 'What people say' },
+  { part: 7, h: 'What people say, and some older words' },
   { id: 'sayings', at: [moments('sayings', M.sayings)], after: ['There is also a proverb about how to treat time: {Ìgbà tí a bá dóko làárọ̀ ẹni}, “the time at which you get to your farm is your morning”. Owomoyela explains that you should use time as it suits you and not be its slave.'], q: 'Numbers 846, 1973, 1156 and 1008 in Oyekan Owomoyela’s collection of proverbs.' },
-
-  { part: 9, h: 'Set the clock', p: ['This time there is no English. Read the time on the boards, and pull the long hand until the clock shows it.'] },
+  { id: 'inside', h: 'Yesterday, daybreak and minute', before: ['You have already used three of these four words on this page.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('ana', 'ojumo', 'idaji', 'iseju')], after: ['{àná}, yesterday, has {ná} in it, “to spend”, which is also the verb for spending money: yesterday is time that has been spent. {ojúmọ́} is daybreak, when the face of the day becomes clean. {ìdájí} is the last part of the night, when somebody who wakes up is awake alone. {ìṣẹ́jú}, a minute, comes from {ṣẹ́jú}, to blink.'], q: 'These explanations are from Wiktionary.' },
+  { part: 8, h: 'Set the clock', p: ['This time there is no English. Read the time on the boards, and pull the long hand until the clock shows it.'] },
   { id: 'gate', at: [look('set', 'role="group" aria-label="A clock to set, and a time in Yorùbá"'), `<div class="answer"><p class="says" id="set-says" aria-live="polite"></p><button type="button" class="next" id="set-next" hidden>Next</button></div>`] }
 ];
 const WEEK = [['Monday', 'Ọjọ́ Ajé', 'Mọ́ńdè'], ['Tuesday', 'Ọjọ́ Ìṣẹ́gun', 'Túsìdeè'], ['Wednesday', 'Ọjọ́rú', 'Wẹ́sìdeè'], ['Thursday', 'Ọjọ́bọ̀', 'Tọ́sìdeè'], ['Friday', 'Ọjọ́ Ẹtì', 'Jímọ́ọ̀'], ['Saturday', 'Ọjọ́ Àbámẹ́ta', 'Sátidé'], ['Sunday', 'Ọjọ́ Àìkú', 'Sánńdè']];
 const names = `<section class="part" id="names">
-<div class="answer opening"><h2>The days of the week</h2><p>Every day has a Yorùbá name, and beside it one that came from English or Arabic. What the Yorùbá names say is in part 2. People often type all these words without the marks: oni, ana, ola, ojo.</p></div>
+<div class="answer opening"><h2>The days of the week</h2><p>Every day has a Yorùbá name, and beside it one that came from English or Arabic. What the Yorùbá names say is in part 1. People often type all these words without the marks: oni, ana, ola, ojo.</p></div>
 <div class="names pairs">
 <table><thead><tr><th></th><th>In Yorùbá</th><th>Also said</th></tr></thead><tbody>
 ${WEEK.map(([en, a, b]) => `<tr><td>${en}</td><td>${prose(`{${a}}`)}</td><td>${prose(`{${b}}`)}</td></tr>`).join('\n')}
 </tbody></table>
 </div>
 </section>`;
-const TOC = [['One day:', 'a farmer, the sun and a dog.', 'Day'], ['Seven days, and what their names say:', 'trade, victory, a tablecloth.', 'Week'], ['What time is it?', 'Pull the hand of the clock.', 'Clock'], ['Last year and next year:', 'two lorries, and the words for past and coming.', 'Pass'], ['Every, after, before, too late:', 'water, rain, and a closed market.', 'Every'], ['The older words inside', 'yesterday, daybreak and minute.', 'Words'], ['The year:', 'a birthday and twelve months.', 'Year'], ['What people say:', 'a bat, a cock and a crooked moon.', 'Say'], ['Set the clock:', 'six times to read, without English.', 'Set']];
+const TOC = [['Seven days, and what their names say:', 'trade, victory, a tablecloth.', 'Week'], ['Morning, afternoon and night:', 'a farmer, the sun and a dog.', 'Day'], ['What time is it?', 'Pull the hand of the clock.', 'Clock'], ['Last year, next year, every day:', 'two lorries and a jug of water.', 'Pass'], ['Before, after, too late:', 'rain, a hug and a closed market.', 'Before'], ['The year:', 'a birthday and twelve months.', 'Year'], ['What people say, and some older words:', 'a bat, a cock and a crooked moon.', 'Say'], ['Set the clock:', 'six times to read, without English.', 'Set']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'days/', title = 'Days and time in Yorùbá';
 const desc = 'Today is òní, yesterday is àná, tomorrow is ọ̀la. The seven days of the week and what their names mean, telling the time, and the months, in pictures you can pull.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['òní', 'àná', 'ọ̀la', 'ọjọ́', 'aago'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Days and time', item: url }] }];
@@ -179,6 +170,7 @@ ${tells('path-tells', PATH_P)}
 NAMES
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
+<p>If you want the words you will use every day, begin with the first three parts.</p>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>

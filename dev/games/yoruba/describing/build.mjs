@@ -80,32 +80,20 @@ const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${a
 const PAGE = [
   { part: 1, h: 'What is it like?' },
   { id: 'like', before: ['Change what you see until the sentence is true. In each sentence, look for the describing word: it stands where a verb stands, and there is no other word for “is”.'], at: [moments('like', M.like)], q: 'All of these are sentences that we have recorded.' },
-
-  { part: 2, h: 'Taller than the house' },
-  { id: 'pass', before: ['“Too big” was “big” with a verb behind it that means “to pass”. You compare two things in the same way: one of them reaches the other, or passes it.'], at: [look('pass', 'role="group" aria-label="A house and a tree that you can pull up, and a sentence"'), tells('pass-tells', PASS_P)], q: 'We made these sentences on the pattern of others in Stevick and Aremu’s Yoruba Basic Course and in Rowlands’ Teach Yourself Yoruba.' },
-
-  { part: 3, h: 'Which one? Name it first', p: ['{ajá} is “dog”. If that is all you say, you could mean any of these six. Add a word behind it, and the dogs that it does not describe go away.'] },
+  { part: 2, h: 'Which one?', p: ['{ajá} is “dog”. If that is all you say, you could mean any of these six. Add a word behind it, and the dogs that it does not describe go away.'] },
   { id: 'which', at: [look('which', 'role="group" aria-label="Six dogs, and the words for them"'), `<div class="answer"><div class="picks four" id="which-picks">${['kekere', 'nla', 'dudu', 'funfun'].map((a) => `<button type="button" data-a="${a}" aria-pressed="false"><span lang="yo">${WHICH[a].yo}</span> <small>${WHICH[a].name}</small></button>`).join('')}</div></div>`], after: ['The dog is always named first, and everything about it follows: size and colour in either order, then a number, then “this” or “the”. {àwọn ọmọ kékeré méjì yìí} is “these two little children”. Word for word it says children, little, two, these.', 'There is no ending for many. {ajá kékeré} can be one small dog or three.'], q: 'The two children are from Rowlands’ Teach Yourself Yoruba.' },
-
-  { part: 4, h: 'Two forms: “is small” and “small”', p: ['The cap was {kéré}, but the small dog was {kékeré}. The two forms do different work. {ajá náà kéré} is a whole sentence: the dog is small. {ajá kékeré} only says which dog you mean, a small dog, and the sentence still has to come. For that second use the word usually gets longer.'] },
-  { id: 'forms', how: 'Lift a cloth, then touch an old word.', at: [cloths('giga', 'lile', 'kukuru')], after: ['Each time, the beginning of the verb is said twice, often with a high {í}. In {kékeré} the tones change as well: {kéré} has two high tones, but in {kékeré} the syllable in the middle has a mid tone. “Big” has a word of its own beside a noun, {ńlá}, and black, white and red stay as they are. <a href="../in-colour/">The colours have a page of their own.</a>'], q: 'From Yorùbá Yé Mi and from Rowlands’ Teach Yourself Yoruba.' },
-
-  { part: 5, h: 'Where there is a word for “is”' },
+  { id: 'forms', h: 'Two forms: “is small” and “small”', before: ['The cap was {kéré}, but the small dog was {kékeré}. The two forms do different work. {ajá náà kéré} is a whole sentence: the dog is small. {ajá kékeré} only says which dog you mean, a small dog, and the sentence still has to come. For that second use the word usually gets longer.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('giga', 'lile', 'kukuru')], after: ['Each time, the beginning of the verb is said twice, often with a high {í}. In {kékeré} the tones change as well: {kéré} has two high tones, but in {kékeré} the syllable in the middle has a mid tone. “Big” has a word of its own beside a noun, {ńlá}, and black, white and red stay as they are. <a href="../in-colour/">The colours have a page of their own.</a>'], q: 'From Yorùbá Yé Mi and from Rowlands’ Teach Yourself Yoruba.' },
+  { part: 3, h: 'Where there is a word for “is”' },
   { id: 'edge', before: ['{kéré} has its “is” inside it. But English also uses “is” to say what something is and where it is, and for those two Yorùbá does have a word: a different one for each.'], at: [moments('edge', M.edge)] },
-
-  { part: 6, h: 'Having strength, having beauty', p: ['Not every quality has a verb like {kéré}. Some are things that you have. To be strong is to have strength, and to be beautiful is to have beauty. {ní}, “to have”, runs together with the word behind it, and its {n} turns into {l}.'] },
+  { part: 4, h: 'Taller than the house, as sweet as honey' },
+  { id: 'pass', before: ['At the top of the page, “too big” was “big” with a verb behind it that means “to pass”. You compare two things in the same way: one of them reaches the other, or passes it.'], at: [look('pass', 'role="group" aria-label="A house and a tree that you can pull up, and a sentence"'), tells('pass-tells', PASS_P)], q: 'We made these sentences on the pattern of others in Stevick and Aremu’s Yoruba Basic Course and in Rowlands’ Teach Yourself Yoruba.' },
+  { id: 'same', h: 'Like a palm tree, like honey', at: [moments('same', M.same)], q: 'The three comparisons are in Wiktionary, and the proverb is in the collection of the University of Nebraska.' },
+  { part: 5, h: 'Strong, beautiful and rich', p: ['Not every quality has a verb like {kéré}. Some are things that you have. To be strong is to have strength, and to be beautiful is to have beauty. {ní}, “to have”, runs together with the word behind it, and its {n} turns into {l}.'] },
   { id: 'having', at: [cloths('lagbara', 'lewa', 'lowo')], after: ['These words do not get longer beside a noun. A strong person is {alágbára}, one who has strength, and a beautiful one is {arẹwà}.'], q: 'From Rowlands’ Teach Yourself Yoruba.' },
-
-  { part: 7, h: 'Describing words inside other words' },
-  { id: 'inside', before: ['You can also find describing words inside longer words. {le}, which was “is hard” in the list above, also means “to be firm”, and it is in the word for health.'], at: [cloths('irori', 'ewedu', 'ilera')], after: ['To be proud is {gbéra ga}: {gbé}, to carry, {ara}, the body, and {ga}, to be tall. A proud person carries their body high.'], q: 'The parts of these words are from Wiktionary.' },
-
-  { part: 8, h: 'As sweet as honey' },
-  { id: 'same', at: [moments('same', M.same)], q: 'The three comparisons are in Wiktionary, and the proverb is in the collection of the University of Nebraska.' },
-
-  { part: 9, h: 'What people say' },
+  { id: 'inside', h: 'Describing words inside other words', before: ['You can also find describing words inside longer words. {le}, which was “is hard” in the list above, also means “to be firm”, and it is in the word for health.'], at: [cloths('irori', 'ewedu', 'ilera')], after: ['To be proud is {gbéra ga}: {gbé}, to carry, {ara}, the body, and {ga}, to be tall. A proud person carries their body high.'], q: 'The parts of these words are from Wiktionary.' },
+  { part: 6, h: 'What people say' },
   { id: 'sayings', at: [moments('sayings', M.sayings)], after: ['And one without a picture: {Ìwà lẹwà}. Character is beauty.'], q: 'Numbers 1363, 405, 3841 and 2750 in Oyekan Owomoyela’s collection of proverbs. The present is from Rowlands’ Teach Yourself Yoruba.' },
-
-  { part: 10, h: 'Look and choose', p: ['Now without any English. Look at the picture and hang up the missing word. In the last rounds you also choose between the short form and the long one.'] },
+  { part: 7, h: 'Look and choose', p: ['Now without any English. Look at the picture and hang up the missing word. In the last rounds you also choose between the short form and the long one.'] },
   { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture, and a sentence with one word missing"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo"></button><button type="button" lang="yo"></button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`] }
 ];
 const PAIRS = [['small', '{kéré}', `[[kékeré|${KEKERE.say}]]`], ['big', '{tóbi}', `[[ńlá|${NLA.say}]]`], ['tall', `[[ga|${GA.say}]]`, '{gíga}'], ['short', '{kúrú}', '{kúkúrú}'], ['hot', '{gbóná}', '{gbígbóná}'], ['cold', `[[tutù|${COLD.say}]]`, '{tútù}'], ['hard', '{le}', '{líle}'], ['bad', '{burú}', '{búburú}']];
@@ -117,7 +105,7 @@ ${PAIRS.map(([en, v, n]) => `<tr><td>${en}</td><td>${prose(v)}</td><td>${prose(n
 </tbody></table>
 </div>
 </section>`;
-const TOC = [['What is it like?', 'Ripe, clean, dirty, hot and very small.', 'Like'], ['Taller than the house:', 'reaching and passing.', 'Taller'], ['Which one?', 'Six dogs, and the words that send them away.', 'Which'], ['Two forms:', 'why the word gets longer.', 'Two forms'], ['Where there is a word for “is”:', 'what it is and where it is.', 'Is'], ['Having strength, having beauty:', 'strong, beautiful and rich.', 'Having'], ['Describing words inside other words:', 'a pillow, a soup and health.', 'Inside'], ['As sweet as honey:', 'a palm tree, honey and a bitter leaf.', 'As … as'], ['What people say:', 'a pepper, a toad, a dancer and a present.', 'Sayings'], ['Look and choose:', 'pictures without English.', 'Look']];
+const TOC = [['What is it like?', 'Ripe, clean, dirty, hot and very small.', 'Like'], ['Which one?', 'Six dogs, and why the word gets longer beside a noun.', 'Which'], ['Where there is a word for “is”:', 'what it is and where it is.', 'Is'], ['Taller than the house, as sweet as honey:', 'comparing things.', 'Compare'], ['Strong, beautiful and rich:', 'qualities that you have.', 'Having'], ['What people say:', 'a pepper, a toad, a dancer and a present.', 'Sayings'], ['Look and choose:', 'pictures without English.', 'Look']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'describing/', title = 'Describing things in Yorùbá';
 const desc = 'Kéré is not “small” but “is small”. In Yorùbá a describing word is a verb, so nothing stands for “is”. Pull a cap from too small to too big and watch the words change.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['kéré', 'tóbi', 'kékeré', 'ńlá', 'ga', 'jù'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Describing things', item: url }] }];
@@ -160,6 +148,7 @@ ${tells('size-tells', SIZE_P)}
 NAMES
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
+<p>If you want the sentences you will use most often, begin with the first three parts.</p>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>
