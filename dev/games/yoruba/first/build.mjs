@@ -10,30 +10,30 @@ const WHO = [k('mama_mother', 'mother', 'màmá'), k('baba_father', 'father', 'b
 const full = (slot, who, what, up) => { const [a, b] = [WHO[who], WHAT[what]], [A, B] = [a.en, b.en]; return slot === undefined ? row(`${A[0].toUpperCase() + A.slice(1)} bought ${B} at the market.`, cap(a), RA, b, AT, PLACE) : slot === 0 ? row(`${A.toUpperCase()} bought ${B} at the market.`, cap(a), LO, RA, b, AT, PLACE) : slot === 1 ? row(`${A[0].toUpperCase() + A.slice(1)} bought ${B.toUpperCase()} at the market.`, cap(b), NI, cap(a), GONE, AT, PLACE) : row(`${A[0].toUpperCase() + A.slice(1)} bought ${B} at the MARKET.`, cap(PLACE), NI, cap(a), FROM, RA, b); };
 const LAMP = [full(undefined, 0, 0), full(0, 0, 0), full(1, 0, 0), full(2, 0, 0)];
 const LAMP_P = [
-  ['Nothing is more important than anything else here. You are only telling what happened.'],
-  ['It was Mother, and nobody else. {ló} is {ni} and {ó} run together.'],
-  ['It was cloth. Now that {aṣọ} has left its place behind the verb, the verb sounds lower: {ra} becomes {rà}.'],
-  ['It was at the market. {ti} stands before the verb and keeps the place that the market has left.']
+  ['This is the ordinary sentence. It tells what happened and does not stress any part of it.'],
+  ['It was Mother, and nobody else. {ló} is two words joined together: {ni} and {ó}, “she”.'],
+  ['It was cloth, and not something else. “To buy” is {rà}, with a low tone. When a noun follows it directly, the tone rises to the middle: {ra aṣọ}. Here {aṣọ} has moved to the front, so nothing follows the verb and it is {rà} again.'],
+  ['It was at the market, and not somewhere else. When you move a place to the front, you leave out {ní}, “at”, and put {ti} before the verb.']
 ].map((p, i) => ({ key: i, rows: [LAMP[i]], p }));
 // ---- pictures
 const again = 'Touch it to do it again';
 const M = {
   not: [
     { t: 'The pot', pic: 'broke', act: 'Pull the curtain away', undo: again, row: line('Ṣé ìwọ lo fọ́ ọ', 'Did YOU break it?', 'is it so', 'you', 'it is that you', 'broke', 'it'), then: line('Èmi kọ́ Táíwò ni', 'It was not me. It was Taiwo.', 'I', 'it is not', 'Taiwo', 'it is'), p: ['{kọ́} is the opposite of {ni}. It says that it was not this one, and that there is another one.'] },
-    { t: 'The red spot', pic: 'blood', act: 'Bring the tin that was knocked over', undo: again, row: line('Ẹ̀jẹ̀ kọ́', 'It is not blood.', 'blood', 'it is not'), then: line('Ọ̀dà ni', 'It is paint.', 'paint', 'it is'), p: ['{kọ́} has a dot and a high tune. {kò}, not, is another word, and it stands before a verb.'] }
+    { t: 'The red spot', pic: 'blood', act: 'Bring the tin that was knocked over', undo: again, row: line('Ẹ̀jẹ̀ kọ́', 'It is not blood.', 'blood', 'it is not'), then: line('Ọ̀dà ni', 'It is paint.', 'paint', 'it is'), p: ['{kọ́} comes after the word that is wrong: not blood. {kò} also means “not”, but it is another word, and it goes before a verb.'] }
   ],
   me: [
-    { t: 'The new dress', pic: 'mine', act: 'Pull her to the front', undo: again, row: sent('c2e96ee8', 'I am the one who bought that new dress.', ['I', 'it is that', 'I', 'bought', 'cloth', 'new', 'the']), p: ['{mo} is too small a word to stand at the front, so {èmi} stands there for it. {mo} keeps its old place before the verb as well.'] },
-    { t: 'Today', pic: 'today', act: 'Tear off yesterday', undo: again, row: sent('fd574be3', 'I arrived TODAY.', ['today', 'it is that', 'I', 'arrived']), p: ['A day can go to the front like anything else.'] },
+    { t: 'The new dress', pic: 'mine', act: 'Pull her to the front', undo: again, row: sent('c2e96ee8', 'I am the one who bought that new dress.', ['I', 'it is that', 'I', 'bought', 'cloth', 'new', 'the']), p: ['{mo} can only be used directly before a verb. When “I” moves to the front you need its full form, {èmi}. You still say {mo} before the verb as well, so “I” is in the sentence twice.'] },
+    { t: 'Today', pic: 'today', act: 'Tear off yesterday', undo: again, row: sent('fd574be3', 'I arrived TODAY.', ['today', 'it is that', 'I', 'arrived']), p: ['Words for time can move to the front too.'] },
     { t: 'Every child', pic: 'names', act: 'Pull the pencil along', undo: again, row: sent('e29574c8', 'Every child has a name of his or her own.', ['every', 'child', 'it is that', 'has', 'name', 'their own']), p: ['{ló} has {ó} in it, he or she, even though these are many children.'] }
   ],
   verb: [
-    { t: 'The pot on the table', pic: 'smash', act: 'Push the pot off the table', undo: again, row: line('Fífọ́ ló fọ́', 'It is BROKEN.', 'breaking', 'it is that it', 'broke'), p: ['The verb goes to the front, and it also stays where it was. The one at the front gets its beginning twice, with a high {í}: {fọ́}, {fífọ́}.'] },
+    { t: 'The pot on the table', pic: 'smash', act: 'Push the pot off the table', undo: again, row: line('Fífọ́ ló fọ́', 'It is BROKEN.', 'breaking', 'it is that it', 'broke'), p: ['{fọ́} is to break. It is said twice here. The first time it has been made into a noun, “breaking”: you repeat its first consonant with a high {í}, and {fọ́} becomes {fífọ́}. The second time it is the ordinary verb.'] },
     { t: 'The word that will not come', pic: 'papa', act: 'Help the word out', undo: again, row: line('Pípẹ́ ni yó pẹ̀ẹ́ akólòlò á pe baba', 'It may take long, but he will say Papa.', 'taking long', 'it is that', 'it will', 'take long', 'stammerer', 'will', 'call', 'father'), p: ['The {akólòlò} is somebody who stammers. This is said to anybody who needs a little longer.'] }
   ],
   sayings: [
     { t: 'The palm oil', pic: 'oil', act: 'Let the other one come nearer', undo: again, row: line('Epo ni mo rù', 'What I am carrying is OIL!', 'palm oil', 'it is that', 'I', 'carry'), then: line('oníyangí má ba tèmi jẹ́', 'You with the sand, do not spoil mine!', 'sand carrier', 'do not', 'spoil', 'mine', ''), p: ['Whoever has something that is easily spoilt should say so in time. {epo} is at the front, because that is what the other one has to hear.'] },
-    { t: 'The cuckoo', pic: 'wet', act: 'Let the bird go where it wants', undo: again, row: line('Ẹ̀lúlùú ìwọ ló fòjò pa ara rẹ', 'Cuckoo, YOU got yourself wet.', 'cuckoo', 'you', 'it is that', 'let the rain', 'beat', 'body', 'your'), p: ['It is nobody else’s fault.'] }
+    { t: 'The cuckoo', pic: 'wet', act: 'Let the bird go where it wants', undo: again, row: line('Ẹ̀lúlùú ìwọ ló fòjò pa ara rẹ', 'Cuckoo, YOU got yourself wet.', 'cuckoo', 'you', 'it is that', 'let the rain', 'beat', 'body', 'your'), p: ['{ìwọ}, “you”, is at the front with {ló}. The speaker is blaming the cuckoo and nobody else.'] }
   ]
 };
 const N = s('ni', 'it is that'), HISTORY = {
@@ -61,13 +61,13 @@ const PAGE = [
   { id: 'joins', how: 'Lift a cloth, then touch an old word.', at: [cloths('lo3', 'la', 'le')], after: ['Before a vowel the {n} of {ni} turns into {l}, and its own vowel is gone. Before {mo} and {wọ́n} nothing happens: {ni} stays as it is.'], q: 'From Rowlands’ Teach Yourself Yoruba.' },
 
   { part: 4, h: 'What happened, and not who did it' },
-  { id: 'verb', before: ['A verb can be the important word too. But without a verb there is no sentence, so it is copied and not moved.'], at: [moments('verb', M.verb)] },
-  { id: 'copies', at: [cloths('rira', 'fifo', 'pipe')], after: ['So Father bought shoes, and bought is what he did: {Rírà ni bàbá ra bàtà}.'], q: 'The broken pot is from Rowlands, the stammerer is number 1879 in Oyekan Owomoyela’s collection of proverbs, and the shoes are from the Universal Dependencies notes on Yorùbá.' },
+  { id: 'verb', before: ['You can stress a verb as well. A noun moves to the front and leaves its old place empty. A verb cannot do that, because the sentence still needs a verb. So you make a noun from the verb, put that at the front, and say the verb again in its usual place.'], at: [moments('verb', M.verb)] },
+  { id: 'copies', at: [cloths('rira', 'fifo', 'pipe')], after: ['In the same way you can say {Rírà ni bàbá ra bàtà}: Father bought the shoes, and did not get them in another way.'], q: 'The broken pot is from Rowlands, the stammerer is number 1879 in Oyekan Owomoyela’s collection of proverbs, and the shoes are from the Universal Dependencies notes on Yorùbá.' },
 
   { part: 5, h: 'What people say' },
   { id: 'sayings', at: [moments('sayings', M.sayings)], q: 'Numbers 290 and 1496 in Oyekan Owomoyela’s collection of proverbs.' },
 
-  { part: 6, h: 'You have met it already' },
+  { part: 6, h: 'Everyday sentences with ni' },
   { id: 'met', before: ['Many small everyday sentences are built in this way, although nobody is being contradicted: [[Èyí ni ìwé mi.|ex:6128c040]] This is my book. [[Èyí ni ilé mi.|ex:524a5451]] This is my house. {Àlàáfíà ni}: all is well. And {bẹ́ẹ̀ ni}, yes, says “it is so”.', 'Questions are built like this too. <a href="../asking/">The question word stands in the same place, with {ni} behind it.</a>'] },
 
   { part: 7, h: 'Answer what was asked', p: ['Now without any English. Both answers are true, but only one of them is an answer to the question.'] },
@@ -82,7 +82,7 @@ ${LONG.map(([en, v, n]) => `<tr><td>${en}</td><td>${prose(v)}</td><td>${prose(n)
 </tbody></table>
 </div>
 </section>`;
-const TOC = [['Not me, him:', 'a broken pot and a red spot.', 'Not me'], ['I, today, and every child:', 'three sentences with something at the front.', 'Today'], ['Small words that run together:', 'ló, la and lẹ.', 'Joined'], ['What happened, and not who did it:', 'a verb at the front.', 'Verbs'], ['What people say:', 'palm oil and a wet cuckoo.', 'Sayings'], ['You have met it already:', 'my book, my house and yes.', 'Daily'], ['Answer what was asked:', 'questions without English.', 'Answer']];
+const TOC = [['Not me, him:', 'a broken pot and a red spot.', 'Not me'], ['I, today, and every child:', 'three sentences with something at the front.', 'Today'], ['Small words that run together:', 'ló, la and lẹ.', 'Joined'], ['What happened, and not who did it:', 'a verb at the front.', 'Verbs'], ['What people say:', 'palm oil and a wet cuckoo.', 'Sayings'], ['Everyday sentences with ni:', 'my book, my house and yes.', 'Daily'], ['Answer what was asked:', 'questions without English.', 'Answer']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'first/', title = 'The important word first in Yorùbá';
 const desc = 'English says the important word louder. Yorùbá puts it first, with ni behind it: Màmá ló ra aṣọ, it was Mother who bought cloth. Pull a lamp over the picture and watch the words move.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['ni', 'ló', 'kọ́', 'èmi'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'The important word first', item: url }] }];
@@ -115,7 +115,7 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>${prose(`In English you say the important word louder: MOTHER bought cloth. In Yorùbá the voice is busy with the tune of every word, so the important word goes to the front, with {ni} behind it: {Màmá ló ra aṣọ}.`)}</p>
+<p>${prose(`In English you say the important word louder: MOTHER bought cloth. In Yorùbá every word already has its own tones, so you do not show importance with your voice. You move the important word to the front of the sentence and put {ni} behind it: {Màmá ló ra aṣọ}.`)}</p>
 <p>${prose('“Not this one” is {kọ́}. People type them without the marks: ni, lo, ko.')}</p>
 </section>
 <div class="look first-wall" data-scene="lamp" role="group" aria-label="Mother, cloth and a market, a lamp that you can pull along, and a sentence"></div>
@@ -130,7 +130,7 @@ ${PAGE.map(block).join('\n')}
 </section>
 <nav class="where" aria-label="Parts of this page">${['All', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../asking/">Questions in Yorùbá</a> <a href="../describing/">Describing things in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../days/">Days and time in Yorùbá</a> <a href="../asking/">Questions in Yorùbá</a> <a href="../describing/">Describing things in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>

@@ -1039,11 +1039,11 @@
   "says": {
    "what": {
     "yes": "Yes. He asked what she was reading, and she told him.",
-    "no": "If he had asked that, she would only say that she is busy reading. But she has named the thing in her hands."
+    "no": "No. If he had asked that, she would only have said that she is reading. But she has said what she is reading."
    },
    "doing": {
-    "yes": "Yes. He asked what she was doing. She did not say what was in her hands, because he did not ask.",
-    "no": "If he had asked that, she would have to name the thing. But she has only said what she is busy with."
+    "yes": "Yes. He asked what she was doing, so she did not say what she was reading.",
+    "no": "No. If he had asked that, she would have to say what she is reading. But she has only said that she is reading."
    }
   }
  },
@@ -1444,7 +1444,7 @@
       "en": "town"
      }
     ],
-    "note": "To govern is to do the town."
+    "note": "Literally: to do the town."
    },
    {
     "id": "jẹun",
@@ -1539,7 +1539,7 @@
       "en": "sweetness"
      }
     ],
-    "note": "To enjoy something is to carry its sweetness."
+    "note": "Literally: to carry sweetness."
    },
    {
     "id": "mutí",
@@ -1588,7 +1588,7 @@
      }
     ],
     "say": "kit:dana_cook",
-    "note": "First you make a fire, and then there is something to eat."
+    "note": "Literally: to make a fire. It is the ordinary word for cooking."
    },
    {
     "id": "paná",
@@ -1607,7 +1607,7 @@
      }
     ],
     "say": "kit:pana_extinguish_fire",
-    "note": "You kill the fire. A lamp can be killed as well."
+    "note": "Literally: to kill the fire. You can say it of a lamp too."
    },
    {
     "id": "pẹja",
@@ -1867,7 +1867,7 @@
       "en": "outside"
      }
     ],
-    "note": "We have not found out what já is doing here."
+    "note": "We have not found out what já means here."
    },
    {
     "id": "tọ́jú",
@@ -1934,7 +1934,7 @@
      }
     ],
     "say": "kit:ranti_remember",
-    "note": "You saw it open when somebody was reminded."
+    "note": "When you remind somebody, the two parts are said separately. That is in part 7."
    },
    {
     "id": "rọra",
@@ -1952,7 +1952,7 @@
       "say": "kit:ara_body"
      }
     ],
-    "note": "Make your body soft, and nothing breaks."
+    "note": "Literally: to make your body soft."
    },
    {
     "id": "gbéra",
@@ -1970,7 +1970,7 @@
       "say": "kit:ara_body"
      }
     ],
-    "note": "You lift your body, and you are on your way. An aeroplane does it too."
+    "note": "Literally: to lift your body. You can also say it of an aeroplane taking off."
    }
   ],
   "orders": {
@@ -2182,7 +2182,7 @@
    ],
    "far": [
     {
-     "t": "You could have guessed it",
+     "t": "Easy to guess from the two words",
      "ids": [
       "kàwé",
       "kọ̀wé",
@@ -2222,7 +2222,7 @@
      ]
     },
     {
-     "t": "One step further",
+     "t": "Harder to guess",
      "ids": [
       "tẹ̀wé",
       "mọ̀wé",
@@ -2242,7 +2242,7 @@
      ]
     },
     {
-     "t": "You would never have guessed it",
+     "t": "Very hard to guess",
      "ids": [
       "jọba",
       "ṣẹlẹ̀",
@@ -2256,7 +2256,7 @@
    ],
    "opens": [
     {
-     "t": "It opens: somebody says the two words apart as well",
+     "t": "People also say the two words separately",
      "ids": [
       "kàwé",
       "kọrin",
@@ -2278,7 +2278,7 @@
      ]
     },
     {
-     "t": "It stays shut",
+     "t": "It is always one word",
      "ids": [
       "jáde",
       "tọ́jú"

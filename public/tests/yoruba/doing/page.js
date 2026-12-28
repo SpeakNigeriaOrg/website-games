@@ -1,7 +1,7 @@
 // The pictures of the page about bringing, taking and giving. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
 import { CREAM, NOTE, Hinge, board, clamp, ease, hush, links, load, mixn, now, read, scenes, small, speak, start, still, width } from '../looks/looks.js';
 import { Cloth, Joined, Moments, PIC, arrow, bird, boy, girl, held, hill, nav, person, room, stand, table, turned } from '../looks/acts.js';
-import { DARK, WOODY, chairAt, doorway, glass, leaf, oval, pot, shape, shoes, street, tree, yard, hut } from '../looks/props.js';
+import { DARK, WOODY, chairAt, doorway, glass, leaf, oval, pot, shape, shoes, street, tree, yard, hut, lorry } from '../looks/props.js';
 const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 const wait = (ms) => new Promise((r) => setTimeout(r, still ? 10 : ms)), $ = (id) => document.getElementById(id), said = (r) => `${r.words.map((w) => w.yo).join(' ')}: ${r.en}`;
 const grass = (s, y) => Moments.prototype.ground.call(Object.assign(Object.create(s), { y }));
@@ -65,8 +65,6 @@ class Who extends Moments {
 
 // ---- a lorry on its way. Only one board changes with where it is
 const STOP = { will: 0, now: .5, has: 1 };
-const lorry = (x, y, s, u, full = 1) => { const c = T.blue; if (full) for (const [a, b, q] of [[-44, 0, '#c9a872'], [-16, 0, '#b79a6b'], [10, 0, '#c9a872'], [-30, 19, '#b79a6b'], [-3, 19, '#d2b27e']]) shape(oval(x + a * s, y - (44 + b) * s, 16 * s, 12 * s), q, 2, { dir: 60 }); shape(rect(x - 66 * s, y - 38 * s, 94 * s, 22 * s, .4), WOODY, 2.4, { dir: 2 }); shape([[x + 30 * s, y - 14 * s, 1], [x + 30 * s, y - 68 * s, 1], [x + 56 * s, y - 68 * s, 1], [x + 70 * s, y - 42 * s, 1], [x + 74 * s, y - 14 * s, 1]], c, 2.6, { dir: 88 }); shape([[x + 38 * s, y - 42 * s, 1], [x + 38 * s, y - 61 * s, 1], [x + 53 * s, y - 61 * s, 1], [x + 62 * s, y - 42 * s, 1]], '#dfeaec', 2, { coat: 0 }); dab(x + 48 * s, y - 49 * s, 6 * s, 7 * s, '#5b3423');
-  for (const k of [-44, 50]) { const X = x + k * s, Y = y - 10 * s; dab(X, Y, 14 * s, 14 * s, T.black); dab(X, Y, 6.6 * s, 6.6 * s, T.white); const a = u * 40; line([[X - Math.cos(a) * 6 * s, Y - Math.sin(a) * 6 * s], [X + Math.cos(a) * 6 * s, Y + Math.sin(a) * 6 * s]], T.black, 2, { even: 1 }); } };
 class Drive extends Joined {
   init() { this.at = 'will'; this.row = DATA.drive.will; this.tells = [...document.querySelectorAll('#drive-tells > div')]; this.anim.u = held(0); }
   fold(ws) { return this.big || ws.length < 7 ? [ws] : [ws.slice(0, 3), ws.slice(3)]; }

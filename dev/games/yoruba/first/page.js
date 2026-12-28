@@ -1,13 +1,12 @@
 // The pictures of the page about the important word first. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
 import { CREAM, Hinge, clamp, ease, hush, links, load, mixn, now, read, scenes, small, start } from '../looks/looks.js';
 import { Cloth, Joined, Moments, PIC, boy, girl, hill, nav, person, room, stand, sun, table, turned } from '../looks/acts.js';
-import { DARK, WOODY, bush, hut, oval, pot, shape, shoes, street, tree } from '../looks/props.js';
+import { DARK, WOODY, bush, hut, oval, pot, shape, shoes, street, tree, stall } from '../looks/props.js';
 import { Pull } from '../looks/pull.js';
 const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 const $ = (id) => document.getElementById(id), RED1 = '#a52a1f';
 const clipped = (P, fn) => { g.save(); g.beginPath(); g.rect(...P); g.clip(); fn(); g.restore(); };
 const folded = (x, y, s, c) => { for (let i = 0; i < 3; i++) shape([[x - 32 * s, y - i * 9 * s, 1], [x + 32 * s, y - i * 9 * s, 1], [x + 34 * s, y - (i * 9 + 5) * s], [x + 31 * s, y - (i * 9 + 9) * s, 1], [x - 31 * s, y - (i * 9 + 9) * s, 1]], i % 2 ? lt(c, .2) : c, 2, { dir: 2 }); };
-const stall = (x, y, s, c) => { for (const k of [-30, 30]) line([[x + k * s, y], [x + k * s, y - 74 * s]], DARK, 4 * s, { even: 1 }); shape(rect(x - 34 * s, y - 32 * s, 68 * s, 8 * s, .3), WOODY, 1.8, { dir: 1 }); for (const [k, q] of [[-18, T.red], [0, T.yellow], [18, T.green]]) dab(x + k * s, y - 38 * s, 9 * s, 7 * s, q); shape([[x - 42 * s, y - 70 * s, 1], [x - 28 * s, y - 94 * s, 1], [x + 28 * s, y - 94 * s, 1], [x + 42 * s, y - 70 * s, 1]], c, 2.2, { dir: 88 }); };
 
 // ---- a stage with one lamp. What the lamp shines on comes to the front of the sentence
 const who = (x, y, i, h) => stand(person(['k_mother', 'k_father'][i], .27), x, y, 0, h);
