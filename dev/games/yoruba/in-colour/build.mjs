@@ -129,7 +129,7 @@ ${PAGE.map(block).join('\n')}
 </section>
 <nav class="where" aria-label="Parts of this page">${['All', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../asking/">Questions in Yorùbá</a> <a href="../creatures/">Animals in Yorùbá</a> <a href="../eating/">Food in Yorùbá</a> <a href="../body/">The body in Yorùbá</a> <a href="../colours/">Paint a zebra</a> <a href="../../">All the games</a></footer>
+<footer><a href="../describing/">Describing things in Yorùbá</a> <a href="../asking/">Questions in Yorùbá</a> <a href="../creatures/">Animals in Yorùbá</a> <a href="../eating/">Food in Yorùbá</a> <a href="../body/">The body in Yorùbá</a> <a href="../colours/">Paint a zebra</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>

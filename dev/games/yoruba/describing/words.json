@@ -1,0 +1,1171 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "kukuru": {
+   "yo": "kúkúrú",
+   "en": "short",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "its beginning, once more"
+    },
+    {
+     "yo": "kúrú",
+     "en": "is short"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "giga": {
+   "yo": "gíga",
+   "en": "tall",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "gí",
+     "en": "its beginning, once more"
+    },
+    {
+     "yo": "ga",
+     "en": "is tall",
+     "say": "cut:8efa3cc3:2-2"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "lile": {
+   "yo": "líle",
+   "en": "hard",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "lí",
+     "en": "its beginning, once more"
+    },
+    {
+     "yo": "le",
+     "en": "is hard"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  }
+ },
+ "say": {
+  "cut:fe915f5d:1-1": {
+   "yo": "náà",
+   "audio": "audio/ex-fe915f5d-2493-4163-b577-9229cbc386b5.mp3",
+   "clip": [
+    0.45,
+    0.68
+   ]
+  },
+  "cut:8efa3cc3:2-2": {
+   "yo": "ga",
+   "audio": "audio/ex-8efa3cc3-b4b9-458c-8ca2-1195b5048613.mp3",
+   "clip": [
+    0.75,
+    1.02
+   ]
+  },
+  "kit:kekere_small": {
+   "yo": "kékeré",
+   "audio": "audio/51a47839-cc99-42cf-bbc9-c6c27d01d7a7.mp3"
+  },
+  "cut:1b3efc73:3-3": {
+   "yo": "ńlá",
+   "audio": "audio/ex-1b3efc73-041c-42c3-bed1-89ee34e9b494.mp3",
+   "clip": [
+    1.72,
+    2.1
+   ]
+  },
+  "kit:fila_hat": {
+   "yo": "fìlà",
+   "audio": "audio/c8041709-66ce-4fc5-94bb-3002794078de.mp3"
+  },
+  "kit:ile_home": {
+   "yo": "ilé",
+   "audio": "audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3"
+  },
+  "cut:aab1b437:6-6": {
+   "yo": "kò",
+   "audio": "audio/ex-aab1b437-0f64-4b95-af4d-57a70e681555.mp3",
+   "clip": [
+    3.04,
+    3.23
+   ]
+  },
+  "kit:lo_go": {
+   "yo": "lọ",
+   "audio": "audio/a50a12d6-00ef-49dd-bf90-ba5f49c2f43f.mp3"
+  },
+  "kit:aja_dog": {
+   "yo": "ajá",
+   "audio": "audio/5cb4e73e-7d34-459f-b782-c0b3b76a9a86.mp3"
+  },
+  "cut:55280e75:4-4": {
+   "yo": "dúdú",
+   "audio": "audio/ex-55280e75-09ec-4aea-b979-73e4a166c678.mp3",
+   "clip": [
+    2.31,
+    2.55
+   ]
+  },
+  "ex:1da626ce": {
+   "yo": "Ọ̀gẹ̀dẹ̀ àgbagbà yìí ti pọ́n.",
+   "en": "This banana plantain is ripe.",
+   "audio": "audio/ex-1da626ce-5152-46ee-ad59-b9e4fc62539d.mp3",
+   "at": [
+    0.28,
+    0.74,
+    1.31,
+    1.61,
+    1.81
+   ],
+   "end": 1.96
+  },
+  "ex:0625c53f": {
+   "yo": "Yàrá mi mọ́ gan-an.",
+   "en": "My room is very clean.",
+   "audio": "audio/ex-0625c53f-ac7a-412c-bf5c-aa33c5f0c831.mp3",
+   "at": [
+    0.01,
+    0.4,
+    0.67,
+    0.99
+   ],
+   "end": 1.56
+  },
+  "ex:dc7d1ecc": {
+   "yo": "Aṣọ náà dọ̀tí",
+   "en": "the cloth is dirty",
+   "audio": "audio/ex-dc7d1ecc-7755-4b55-b26b-c9457a0c6aee.mp3",
+   "at": [
+    1.27,
+    1.75,
+    2.17
+   ],
+   "end": 2.66
+  },
+  "ex:fd59f124": {
+   "yo": "omi náà ti gbóná",
+   "en": "the water is already hot",
+   "audio": "audio/ex-fd59f124-f5a2-476d-b027-e3c90a71bc59.mp3",
+   "at": [
+    0.04,
+    0.51,
+    0.77,
+    0.97
+   ],
+   "end": 1.3
+  },
+  "ex:cbb0c800": {
+   "yo": "Ọmọ ehoro náà kéré gan-an.",
+   "en": "The baby rabbit is very small.",
+   "audio": "audio/ex-cbb0c800-b670-49c5-9774-9b280560c7bd.mp3",
+   "at": [
+    0.01,
+    0.37,
+    1.01,
+    1.39,
+    1.81
+   ],
+   "end": 2.32
+  },
+  "ex:100e892b": {
+   "yo": "Ajá náà dùbúlẹ̀ lábẹ́ tábìlì.",
+   "en": "The dog is lying under the table.",
+   "audio": "audio/ex-100e892b-ad6f-4583-bd0b-2f0480747c35.mp3",
+   "at": [
+    0.01,
+    0.53,
+    0.85,
+    1.43,
+    1.83
+   ],
+   "end": 2.77
+  },
+  "kit:mo_clean": {
+   "yo": "mọ́",
+   "audio": "audio/71109592-7727-4f5f-a339-746dfcbeebee.mp3"
+  },
+  "kit:doti_dirty": {
+   "yo": "dọ̀tí",
+   "audio": "audio/95e9837d-a681-481e-9a17-255348dd7f84.mp3"
+  },
+  "cut:a4bcd53e:9-9": {
+   "yo": "tutù",
+   "audio": "audio/ex-a4bcd53e-247e-48e2-88c5-8824ca105f24.mp3",
+   "clip": [
+    4.09,
+    4.46
+   ]
+  },
+  "ex:3db20d05": {
+   "yo": "Mo ní ajá kékeré kan.",
+   "en": "I have a little dog.",
+   "audio": "audio/ex-3db20d05-be26-41a8-a241-265108d64b3e.mp3",
+   "at": [
+    0.01,
+    0.18,
+    0.48,
+    0.93,
+    1.4
+   ],
+   "end": 1.64
+  },
+  "kit:aso_cloth": {
+   "yo": "aṣọ",
+   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
+  },
+  "kit:egbon_older_sibling": {
+   "yo": "ẹ̀gbọ́n",
+   "audio": "audio/b6deb6e3-ba0c-43a5-9e0c-d5294eeb5679.mp3"
+  },
+  "kit:mi_my": {
+   "yo": "mi",
+   "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
+  },
+  "ex:f36094d5": {
+   "yo": "Ẹkùn jẹ́ ẹranko tó lágbára.",
+   "en": "A leopard is a strong animal.",
+   "audio": "audio/ex-f36094d5-cc68-490e-9d77-79676652e020.mp3",
+   "at": [
+    0.07,
+    0.5,
+    0.66,
+    1.08,
+    1.28
+   ],
+   "end": 1.8
+  }
+ },
+ "size": [
+  {
+   "en": "The cap is too small.",
+   "words": [
+    {
+     "yo": "Fìlà",
+     "en": "cap",
+     "say": "kit:fila_hat"
+    },
+    {
+     "yo": "náà",
+     "en": "the",
+     "say": "cut:fe915f5d:1-1"
+    },
+    {
+     "yo": "kéré",
+     "en": "is small"
+    },
+    {
+     "yo": "jù",
+     "en": "too much"
+    }
+   ]
+  },
+  {
+   "en": "The cap is small.",
+   "words": [
+    {
+     "yo": "Fìlà",
+     "en": "cap",
+     "say": "kit:fila_hat"
+    },
+    {
+     "yo": "náà",
+     "en": "the",
+     "say": "cut:fe915f5d:1-1"
+    },
+    {
+     "yo": "kéré",
+     "en": "is small"
+    }
+   ]
+  },
+  {
+   "en": "The cap fits me.",
+   "words": [
+    {
+     "yo": "Fìlà",
+     "en": "cap",
+     "say": "kit:fila_hat"
+    },
+    {
+     "yo": "náà",
+     "en": "the",
+     "say": "cut:fe915f5d:1-1"
+    },
+    {
+     "yo": "wọ̀",
+     "en": "fits"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ]
+  },
+  {
+   "en": "The cap is big.",
+   "words": [
+    {
+     "yo": "Fìlà",
+     "en": "cap",
+     "say": "kit:fila_hat"
+    },
+    {
+     "yo": "náà",
+     "en": "the",
+     "say": "cut:fe915f5d:1-1"
+    },
+    {
+     "yo": "tóbi",
+     "en": "is big"
+    }
+   ]
+  },
+  {
+   "en": "The cap is too big.",
+   "words": [
+    {
+     "yo": "Fìlà",
+     "en": "cap",
+     "say": "kit:fila_hat"
+    },
+    {
+     "yo": "náà",
+     "en": "the",
+     "say": "cut:fe915f5d:1-1"
+    },
+    {
+     "yo": "tóbi",
+     "en": "is big"
+    },
+    {
+     "yo": "jù",
+     "en": "too much"
+    }
+   ]
+  }
+ ],
+ "pass": [
+  {
+   "en": "The tree is not as tall as the house.",
+   "words": [
+    {
+     "yo": "Igi",
+     "en": "tree"
+    },
+    {
+     "yo": "náà",
+     "en": "the",
+     "say": "cut:fe915f5d:1-1"
+    },
+    {
+     "yo": "kò",
+     "en": "not",
+     "say": "cut:aab1b437:6-6"
+    },
+    {
+     "yo": "ga",
+     "en": "is tall",
+     "say": "cut:8efa3cc3:2-2"
+    },
+    {
+     "yo": "tó",
+     "en": "reaches"
+    },
+    {
+     "yo": "ilé",
+     "en": "house",
+     "say": "kit:ile_home"
+    }
+   ]
+  },
+  {
+   "en": "The tree is as tall as the house.",
+   "words": [
+    {
+     "yo": "Igi",
+     "en": "tree"
+    },
+    {
+     "yo": "náà",
+     "en": "the",
+     "say": "cut:fe915f5d:1-1"
+    },
+    {
+     "yo": "ga",
+     "en": "is tall",
+     "say": "cut:8efa3cc3:2-2"
+    },
+    {
+     "yo": "tó",
+     "en": "reaches"
+    },
+    {
+     "yo": "ilé",
+     "en": "house",
+     "say": "kit:ile_home"
+    }
+   ]
+  },
+  {
+   "en": "The tree is taller than the house.",
+   "words": [
+    {
+     "yo": "Igi",
+     "en": "tree"
+    },
+    {
+     "yo": "náà",
+     "en": "the",
+     "say": "cut:fe915f5d:1-1"
+    },
+    {
+     "yo": "ga",
+     "en": "is tall",
+     "say": "cut:8efa3cc3:2-2"
+    },
+    {
+     "yo": "ju",
+     "en": "passes"
+    },
+    {
+     "yo": "ilé",
+     "en": "house",
+     "say": "kit:ile_home"
+    },
+    {
+     "yo": "lọ",
+     "en": "goes",
+     "say": "kit:lo_go"
+    }
+   ]
+  }
+ ],
+ "which": {
+  "dog": {
+   "yo": "Ajá",
+   "en": "dog",
+   "say": "kit:aja_dog"
+  },
+  "kekere": {
+   "yo": "kékeré",
+   "en": "small",
+   "say": "kit:kekere_small",
+   "name": "small"
+  },
+  "nla": {
+   "yo": "ńlá",
+   "en": "big",
+   "say": "cut:1b3efc73:3-3",
+   "name": "big"
+  },
+  "dudu": {
+   "yo": "dúdú",
+   "en": "black",
+   "say": "cut:55280e75:4-4",
+   "name": "black"
+  },
+  "funfun": {
+   "yo": "funfun",
+   "en": "white",
+   "name": "white"
+  }
+ },
+ "gate": [
+  {
+   "pic": "house",
+   "at": 2,
+   "rows": [
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Ilé",
+       "en": "",
+       "say": "kit:ile_home"
+      },
+      {
+       "yo": "náà",
+       "en": "",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "kéré",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Ilé",
+       "en": "",
+       "say": "kit:ile_home"
+      },
+      {
+       "yo": "náà",
+       "en": "",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "tóbi",
+       "en": ""
+      }
+     ]
+    }
+   ],
+   "picks": [
+    [
+     {
+      "yo": "kéré",
+      "ok": 1
+     },
+     {
+      "yo": "tóbi"
+     }
+    ],
+    [
+     {
+      "yo": "tóbi",
+      "ok": 1
+     },
+     {
+      "yo": "kéré"
+     }
+    ]
+   ],
+   "en": [
+    "The house is small.",
+    "The house is big."
+   ],
+   "hint": "Look at the picture again."
+  },
+  {
+   "pic": "cloth",
+   "at": 2,
+   "rows": [
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Aṣọ",
+       "en": "",
+       "say": "kit:aso_cloth"
+      },
+      {
+       "yo": "náà",
+       "en": "",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "mọ́",
+       "en": "",
+       "say": "kit:mo_clean"
+      }
+     ]
+    },
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Aṣọ",
+       "en": "",
+       "say": "kit:aso_cloth"
+      },
+      {
+       "yo": "náà",
+       "en": "",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "dọ̀tí",
+       "en": "",
+       "say": "kit:doti_dirty"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    [
+     {
+      "yo": "mọ́",
+      "ok": 1
+     },
+     {
+      "yo": "dọ̀tí"
+     }
+    ],
+    [
+     {
+      "yo": "dọ̀tí",
+      "ok": 1
+     },
+     {
+      "yo": "mọ́"
+     }
+    ]
+   ],
+   "en": [
+    "The cloth is clean.",
+    "The cloth is dirty."
+   ],
+   "hint": "Look at the picture again."
+  },
+  {
+   "pic": "water",
+   "at": 2,
+   "rows": [
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Omi",
+       "en": ""
+      },
+      {
+       "yo": "náà",
+       "en": "",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "tutù",
+       "en": "",
+       "say": "cut:a4bcd53e:9-9"
+      }
+     ]
+    },
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Omi",
+       "en": ""
+      },
+      {
+       "yo": "náà",
+       "en": "",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "gbóná",
+       "en": ""
+      }
+     ]
+    }
+   ],
+   "picks": [
+    [
+     {
+      "yo": "tutù",
+      "ok": 1
+     },
+     {
+      "yo": "gbóná"
+     }
+    ],
+    [
+     {
+      "yo": "gbóná",
+      "ok": 1
+     },
+     {
+      "yo": "tutù"
+     }
+    ]
+   ],
+   "en": [
+    "The water is cold.",
+    "The water is hot."
+   ],
+   "hint": "Look at the picture again."
+  },
+  {
+   "pic": "sibling",
+   "at": 2,
+   "rows": [
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Ẹ̀gbọ́n",
+       "en": "",
+       "say": "kit:egbon_older_sibling"
+      },
+      {
+       "yo": "mi",
+       "en": "",
+       "say": "kit:mi_my"
+      },
+      {
+       "yo": "kúrú",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Ẹ̀gbọ́n",
+       "en": "",
+       "say": "kit:egbon_older_sibling"
+      },
+      {
+       "yo": "mi",
+       "en": "",
+       "say": "kit:mi_my"
+      },
+      {
+       "yo": "ga",
+       "en": "",
+       "say": "cut:8efa3cc3:2-2"
+      }
+     ]
+    }
+   ],
+   "picks": [
+    [
+     {
+      "yo": "kúrú",
+      "ok": 1
+     },
+     {
+      "yo": "ga"
+     }
+    ],
+    [
+     {
+      "yo": "ga",
+      "ok": 1
+     },
+     {
+      "yo": "kúrú"
+     }
+    ]
+   ],
+   "en": [
+    "My older brother is short.",
+    "My older brother is tall."
+   ],
+   "hint": "Look at the picture again."
+  },
+  {
+   "pic": "dog",
+   "at": 2,
+   "rows": [
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "",
+       "say": "kit:aja_dog"
+      },
+      {
+       "yo": "náà",
+       "en": "",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "kéré",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "",
+       "say": "kit:aja_dog"
+      },
+      {
+       "yo": "náà",
+       "en": "",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "tóbi",
+       "en": ""
+      }
+     ]
+    }
+   ],
+   "picks": [
+    [
+     {
+      "yo": "kéré",
+      "ok": 1
+     },
+     {
+      "yo": "kékeré"
+     }
+    ],
+    [
+     {
+      "yo": "tóbi",
+      "ok": 1
+     },
+     {
+      "yo": "ńlá"
+     }
+    ]
+   ],
+   "en": [
+    "The dog is small.",
+    "The dog is big."
+   ],
+   "hint": "That one can only stand beside the dog. Here you need the verb."
+  },
+  {
+   "pic": "mine",
+   "at": 3,
+   "rows": [
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": ""
+      },
+      {
+       "yo": "ní",
+       "en": ""
+      },
+      {
+       "yo": "ajá",
+       "en": ""
+      },
+      {
+       "yo": "kékeré",
+       "en": "",
+       "say": "kit:kekere_small"
+      },
+      {
+       "yo": "kan",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "en": "",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": ""
+      },
+      {
+       "yo": "ní",
+       "en": ""
+      },
+      {
+       "yo": "ajá",
+       "en": ""
+      },
+      {
+       "yo": "ńlá",
+       "en": "",
+       "say": "cut:1b3efc73:3-3"
+      },
+      {
+       "yo": "kan",
+       "en": ""
+      }
+     ]
+    }
+   ],
+   "picks": [
+    [
+     {
+      "yo": "kékeré",
+      "ok": 1
+     },
+     {
+      "yo": "kéré"
+     }
+    ],
+    [
+     {
+      "yo": "ńlá",
+      "ok": 1
+     },
+     {
+      "yo": "tóbi"
+     }
+    ]
+   ],
+   "en": [
+    "I have a small dog.",
+    "I have a big dog."
+   ],
+   "hint": "That one is a verb. Here you need the word that stands beside the dog."
+  }
+ ],
+ "moments": {
+  "like": [
+   {
+    "t": "The plantain",
+    "pic": "ripe",
+    "act": "Pull the sun across the sky",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "This plantain is ripe.",
+     "words": [
+      {
+       "yo": "Ọ̀gẹ̀dẹ̀",
+       "en": "plantain"
+      },
+      {
+       "yo": "àgbagbà",
+       "en": ""
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      },
+      {
+       "yo": "ti",
+       "en": "has already"
+      },
+      {
+       "yo": "pọ́n",
+       "en": "got ripe"
+      }
+     ],
+     "say": "ex:1da626ce"
+    }
+   },
+   {
+    "t": "The room",
+    "pic": "clean",
+    "act": "Sweep the room",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "My room is very clean.",
+     "words": [
+      {
+       "yo": "Yàrá",
+       "en": "room"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "mọ́",
+       "en": "is clean"
+      },
+      {
+       "yo": "gan-an",
+       "en": "very"
+      }
+     ],
+     "say": "ex:0625c53f"
+    }
+   },
+   {
+    "t": "The cloth",
+    "pic": "dirty",
+    "act": "Pull the cloth down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The cloth is dirty.",
+     "words": [
+      {
+       "yo": "Aṣọ",
+       "en": "cloth"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "dọ̀tí",
+       "en": "is dirty"
+      }
+     ],
+     "say": "ex:dc7d1ecc"
+    }
+   },
+   {
+    "t": "The water",
+    "pic": "hot",
+    "act": "Put the pot on the fire",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The water is already hot.",
+     "words": [
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "gbóná",
+       "en": "is hot"
+      }
+     ],
+     "say": "ex:fd59f124"
+    }
+   },
+   {
+    "t": "The rabbit",
+    "pic": "tiny",
+    "act": "Lift the leaf",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The baby rabbit is very small.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ehoro",
+       "en": "rabbit"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "kéré",
+       "en": "is small"
+      },
+      {
+       "yo": "gan-an",
+       "en": "very"
+      }
+     ],
+     "say": "ex:cbb0c800"
+    }
+   }
+  ],
+  "edge": [
+   {
+    "t": "What is it?",
+    "pic": "basket",
+    "act": "Lift the lid",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is a dog.",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "dog",
+       "say": "kit:aja_dog"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Where is it?",
+    "pic": "under",
+    "act": "Bring the dog to the table",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The dog is under the table.",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "dog",
+       "say": "kit:aja_dog"
+      },
+      {
+       "yo": "náà",
+       "en": "the",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "wà",
+       "en": "is"
+      },
+      {
+       "yo": "lábẹ́",
+       "en": "under"
+      },
+      {
+       "yo": "tábìlì",
+       "en": "table"
+      }
+     ]
+    },
+    "then": {
+     "en": "The dog is lying under the table.",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "dog"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "dùbúlẹ̀",
+       "en": "lies"
+      },
+      {
+       "yo": "lábẹ́",
+       "en": "under"
+      },
+      {
+       "yo": "tábìlì",
+       "en": "table"
+      }
+     ],
+     "say": "ex:100e892b"
+    }
+   },
+   {
+    "t": "What is it like?",
+    "pic": "grow",
+    "act": "Pull the dog bigger",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The dog is big.",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "dog",
+       "say": "kit:aja_dog"
+      },
+      {
+       "yo": "náà",
+       "en": "the",
+       "say": "cut:fe915f5d:1-1"
+      },
+      {
+       "yo": "tóbi",
+       "en": "is big"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
