@@ -15,10 +15,10 @@ const WALL = {
 const has = (yo) => s(yo, '').yo; ['Ta ló ra aṣọ ní ọjà', 'Kí ni Màmá rà ní ọjà', 'Níbo ni Màmá ti ra aṣọ', 'Màmá ra aṣọ ní ọjà'].forEach(has);
 const some = (...w) => row('', ...w), W0 = WALL, W1 = WALL.small;
 const WALL_P = [
-  { key: 'all', rows: [some(W0.who[0], W1.bought, W0.what[0], W1.at, W0.where[0])], p: ['You can see all of it, so there is nothing to ask. Pull down one of the blinds.'] },
-  { key: 'who', rows: [some(W1.ta, W1.lo)], p: ['{ta} is who. {ló} is two small words that have run together: {ni}, “is”, and {ó}, “he” or “she”.'] },
-  { key: 'what', rows: [some(W1.ki, W1.ni)], p: ['{kí} is what. The thing that was bought has left its place behind {ra}, and now the verb sounds lower: {rà}.'] },
-  { key: 'where', rows: [some(W1.nibo, W1.ni)], p: ['{níbo} is where. {ti} stands in front of the verb and keeps the place from which {ní ọjà} has gone.'] }
+  { key: 'all', rows: [some(W0.who[0], W1.bought, W0.what[0], W1.at, W0.where[0])], p: ['This is the whole sentence. Pull down a blind to hide one part of it, and ask about that part.'] },
+  { key: 'who', rows: [some(W1.ta, W1.lo)], p: ['{ta} is who. {ló} is two words joined together: {ni}, “is”, and {ó}, “he” or “she”.'] },
+  { key: 'what', rows: [some(W1.ki, W1.ni)], p: ['{kí} is what. “To buy” is {rà}, with a low tone. In front of a noun its tone rises to the middle: {ra}. In this question the noun is gone from behind the verb, so the tone is low again.'] },
+  { key: 'where', rows: [some(W1.nibo, W1.ni)], p: ['{níbo} is where. When you ask about a place in this way, you leave out {ní}, “at”, and put {ti} before the verb.'] }
 ];
 // ---- one window: did he come?
 const OLU = s('Olú', 'a man’s name'), WA = k('wa_come', 'came', 'wá'), SE = s('Ṣé', 'is it so?'), BI = s('bí', 'is it so?');
@@ -36,7 +36,7 @@ const again = 'Touch it to ask again';
 const M = {
   who: [
     { t: 'The door', pic: 'door', act: 'Open the door', undo: again, row: line('Ìwọ ta ni', 'Who are you?', 'you', 'who', 'is'), then: sent('6bd1161f', 'A visitor came to our house.', ['visitor', 'one', 'came', 'to', 'house', 'our']), p: ['Somebody is standing outside. An older visitor would be {ẹ}, not {ìwọ}, and you would not ask for their name in this way.'] },
-    { t: 'The cup', pic: 'cup', act: 'Hold out the cup', undo: again, row: line('Kí ni o fẹ́', 'What do you want?', 'what', 'is it that', 'you', 'want'), then: sent('a2921261', 'I want to drink water.', ['I', 'want', 'drink', 'water']), p: ['The answer has {fẹ́} in it again. What he wants stands behind it, in its usual place.'] },
+    { t: 'The cup', pic: 'cup', act: 'Hold out the cup', undo: again, row: line('Kí ni o fẹ́', 'What do you want?', 'what', 'is it that', 'you', 'want'), then: sent('a2921261', 'I want to drink water.', ['I', 'want', 'drink', 'water']), p: ['The answer uses {fẹ́}, “want”, again. In the question {kí} is at the front, but in the answer the thing that he wants comes after the verb.'] },
     { t: 'The book', pic: 'book', act: 'Ask him to step aside', undo: again, row: line('Ìwé mi dà', 'Where is my book?', 'book', 'my', 'where is it?'), then: sent('6128c040', 'This is my book.', ['this', 'is', 'book', 'my']), p: ['{dà} stands at the end, behind the thing that you miss. It asks what has become of something that ought to be here, so it can sound a little cross. If you only want to know the place, there is {níbo ni} … {wà}.'] }
   ],
   count: [
@@ -54,14 +54,14 @@ const M = {
     { t: 'The night', pic: 'night', act: 'Take the night away', undo: again, row: line('Ṣé ẹ sùn dáadáa', 'Did you sleep well?', SE, 'you', 'slept', 'well'), then: line('Bẹ́ẹ̀ ni mà', 'Yes, ma’am.', 'yes', '', 'ma’am'), p: ['Many greetings are questions. The usual answer to this one is yes. <a href="../greetings/">The greetings have a page of their own.</a>'] },
     { t: 'The brother', pic: 'cross', act: 'Take the tray away from his face', undo: again, row: line('Ṣé kò bínú', 'Isn’t he annoyed?', SE, 'he is not', 'annoyed'), then: line('kò bínú', 'He is not annoyed.', 'he is not', 'annoyed'), p: ['If there is a “not” in the question, a bare yes or no can be misunderstood. Answer with the whole sentence, as here.'] }
   ],
-  radio: [{ t: 'The radio', pic: 'radio', act: 'Turn it on', undo: again, row: made(row('', s('a', 'one that'), s('sọ̀rọ̀', 'talks'), s('má', 'does not'), k('gba_to_take', 'take', 'gbà'), k('esi_answer', 'answer', 'èsì')), 'asọ̀rọ̀mágbèsì', 'a radio'), then: sent('c068018d', 'The radio is on the table.', ['radio', 'is', 'on top of', 'table']), p: ['A radio is somebody who talks and takes no answer.'] }],
+  radio: [{ t: 'The radio', pic: 'radio', act: 'Turn it on', undo: again, row: made(row('', s('a', 'one that'), s('sọ̀rọ̀', 'talks'), s('má', 'does not'), k('gba_to_take', 'take', 'gbà'), k('esi_answer', 'answer', 'èsì')), 'asọ̀rọ̀mágbèsì', 'a radio'), then: sent('c068018d', 'The radio is on the table.', ['radio', 'is', 'on top of', 'table']), p: ['Literally it is “one who speaks and does not take an answer”.'] }],
   sayings: [
     { t: 'The way', pic: 'way', act: 'Bring her along the road', undo: again, row: line('Abèèrè kì í ṣìnà', 'One who asks does not get lost.', 'one who asks', 'never', '', 'misses the way'), p: ['{béèrè} is to ask, and {abèèrè} is a person who asks. Nobody should be ashamed of a question.'] },
     { t: 'The water pot', pic: 'stream', act: 'Walk on past the neighbour', undo: again, row: line('Oko lò ń lọ tàbí odò', 'To the farm, or to the stream?', 'farm', 'is it that you', '-ing', 'go', 'or', 'stream'), p: ['But some questions need no asking. In the proverb the people of Ọ̀yọ́ see you with a water pot on your head, and still they ask. {tàbí} is or.'] },
     { t: 'The hairdresser', pic: 'vulture', act: 'Bring in the next customer', undo: again, row: line('Kí ni ìbá mú igún dé ọ̀dọ̀ onídìrí', 'What brings a vulture to the hairdresser?', 'what', 'is it that', 'would', 'take', 'vulture', 'arrive', 'place of', 'hairdresser'), p: ['A vulture has no feathers on its head. This is said of somebody who has no business being where they are.'] }
   ],
   riddles: [
-    { t: 'The cup of the king', pic: 'fly', act: 'Lift the cup', undo: again, row: line('Kín ni ń bá ọba mutí', 'What drinks with the king?', 'what', 'is it that', '-ing', 'joins', 'king', 'drinks'), then: row('It is a fly.', s('eṣinṣin', 'fly')), p: ['It was never invited, and it does not wait until he has finished.'] },
+    { t: 'The cup of the king', pic: 'fly', act: 'Lift the cup', undo: again, row: line('Kín ni ń bá ọba mutí', 'What drinks with the king?', 'what', 'is it that', '-ing', 'joins', 'king', 'drinks'), then: row('It is a fly.', s('eṣinṣin', 'fly')), p: ['A fly drinks from anybody’s cup, even from the king’s.'] },
     { t: 'The palace', pic: 'rain', act: 'Pull the cloud over the palace', undo: again, row: line('Kín ló ń kọjá lójúde ọba tí kò kí ọba o', 'What passes the king and does not greet him?', 'what', 'is it that', '-ing', 'passes', 'outside the home of', 'king', 'that', 'does not', 'greet', 'king', ''), then: row('It is rainwater.', s('Àgbàrá', 'torrent'), s('òjò', 'rain')), p: ['{kí} is here twice as two different words. In {kín ló} it is what, and in {kò kí ọba} it is to greet.'] }
   ]
 };

@@ -14,7 +14,7 @@
 // @run yoruba/to-read --query=check=do1 SIZE=1280x760
 // @run yoruba/to-read --query=check=do2 SIZE=1280x760
 // @run yoruba/to-read --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { loose: 'do1', who: 'do1', far: 'do2', people: 'do2' }; // four parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { loose: 'do1', who: 'do1', middle: 'do1', far: 'do2', people: 'do2' }; // four parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.READ?.ready, 'painted'); const { DATA: D, scenes } = READ, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');

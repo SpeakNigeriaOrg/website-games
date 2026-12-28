@@ -10,11 +10,11 @@ const KERE = s('kéré', 'is small'), TOBI = s('tóbi', 'is big'), GA = s('ga', 
 const CAP = put(k('fila_hat', 'cap', 'fìlà'), 'Fìlà');
 const SIZE = [row('The cap is too small.', CAP, NAA, KERE, JU), row('The cap is small.', CAP, NAA, KERE), row('The cap fits me.', CAP, NAA, s('wọ̀', 'fits'), s('mí', 'me')), row('The cap is big.', CAP, NAA, TOBI), row('The cap is too big.', CAP, NAA, TOBI, JU)];
 const SIZE_P = [
-  ['{jù} is to pass, to go beyond. The cap has gone beyond small.'],
-  ['{kéré} is the whole of “is small”. There is no separate word for “is”.'],
-  ['English does it here too. “Fits” is a verb, and nobody says “is fits”.'],
-  ['{tóbi} is the whole of “is big”.'],
-  ['It has gone beyond big, and now he cannot see anything.']
+  ['{jù} after a describing word means “too”. As a verb of its own it means to pass or go beyond something.'],
+  ['{kéré} means “is small”. There is no separate word for “is”.'],
+  ['{wọ̀} is a verb, “to fit”. The describing words in the other sentences work in the same way: they are verbs too.'],
+  ['{tóbi} means “is big”. Like {kéré}, it needs no word for “is”.'],
+  ['{tóbi jù}, “is too big”, is made in the same way as {kéré jù}, “is too small”.']
 ].map((p, i) => ({ key: i, rows: [SIZE[i]], p }));
 // ---- a tree beside a house
 const TREE = s('Igi', 'tree'), HOUSE = k('ile_home', 'house', 'ilé'), REACH = s('tó', 'reaches');
@@ -33,16 +33,16 @@ const M = {
     { t: 'The plantain', pic: 'ripe', act: 'Pull the sun across the sky', undo: again, row: sent('1da626ce', 'This plantain is ripe.', ['plantain', '', 'this', 'has already', 'got ripe']), p: ['{ti} says that something has already happened, as in “he has already come”. Here it stands in front of “ripe”, because being ripe is a verb.'] },
     { t: 'The room', pic: 'clean', act: 'Sweep the room', undo: again, row: sent('0625c53f', 'My room is very clean.', ['room', 'my', 'is clean', 'very']), p: ['{gan-an}, very, comes after the describing word.'] },
     { t: 'The cloth', pic: 'dirty', act: 'Pull the cloth down', undo: again, row: sent('dc7d1ecc', 'The cloth is dirty.', ['cloth', 'the', 'is dirty']), p: ['{ìdọ̀tí} is dirt, and {dọ̀tí} is to be dirty.'] },
-    { t: 'The water', pic: 'hot', act: 'Put the pot on the fire', undo: again, row: sent('fd59f124', 'The water is already hot.', ['water', 'the', 'already', 'is hot']), p: ['Without {ti} you would only say that the water is hot. With {ti} you say that it has got there.'] },
+    { t: 'The water', pic: 'hot', act: 'Put the pot on the fire', undo: again, row: sent('fd59f124', 'The water is already hot.', ['water', 'the', 'already', 'is hot']), p: ['Without {ti} you would only say that the water is hot. With {ti} you say that it has become hot.'] },
     { t: 'The rabbit', pic: 'tiny', act: 'Lift the leaf', undo: again, row: sent('cbb0c800', 'The baby rabbit is very small.', ['child', 'rabbit', 'the', 'is small', 'very']), p: ['{ọmọ ehoro} is the child of a rabbit.'] }
   ],
   same: [
-    { t: 'The palm tree', pic: 'palm', act: 'Pull him up', undo: again, row: line('Ó ga bí ọ̀pẹ', 'He is as tall as a palm tree.', 'he', 'is tall', 'like', 'palm tree'), p: ['{bí} is like. This is not said to measure anybody. For that there is {tó}, as with the tree and the house.'] },
+    { t: 'The palm tree', pic: 'palm', act: 'Pull him up', undo: again, row: line('Ó ga bí ọ̀pẹ', 'He is as tall as a palm tree.', 'he', 'is tall', 'like', 'palm tree'), p: ['{bí} is like. You use it for a comparison that nobody takes literally. To say that two things really have the same height, you use {tó}, as with the tree and the house.'] },
     { t: 'The honey', pic: 'honey', act: 'Give him a spoon of it', undo: again, row: line('Ó dùn bí oyin', 'It is as sweet as honey.', 'it', 'is sweet', 'like', 'honey'), p: ['{dùn} is for everything that is pleasant: food, a voice, and even your inside, when you are happy. <a href="../feelings/">More on the page about feelings.</a>'] },
     { t: 'The bitter leaf', pic: 'bitter', act: 'Give him a leaf', undo: again, row: line('Ó korò bí ewúro', 'It is as bitter as bitter leaf.', 'it', 'is bitter', 'like', 'bitter leaf'), then: line('Adùn ní ń gbẹ̀hìn ewúro', 'The aftertaste of bitter leaf is sweet.', 'sweetness', 'it is that', '-ing', 'comes after', 'bitter leaf'), p: ['{ewúro} is a leaf that people eat, and the proverb says what happens when you go on chewing. {adùn}, sweetness, is made from {dùn}.'] }
   ],
   sayings: [
-    { t: 'The pepper', pic: 'pepper', act: 'Let him bite into it', undo: again, row: line('Ata-á kéré ìjá jù ú', 'Pepper is small, but its fight is bigger.', 'pepper', 'is small', 'fight', 'passes', 'it'), p: ['The {á} after {ata}, pepper, is only heard: the end of the word stays up for a moment before the verb. Owomoyela writes it out.'] },
+    { t: 'The pepper', pic: 'pepper', act: 'Let him bite into it', undo: again, row: line('Ata-á kéré ìjá jù ú', 'Pepper is small, but its fight is bigger.', 'pepper', 'is small', 'fight', 'passes', 'it'), p: ['The {á} after {ata}, pepper, is not a separate word. The voice goes up at the end of the subject, just before the verb, and Owomoyela writes that as an extra vowel.'] },
     { t: 'The toad', pic: 'toad', act: 'Pull the toad up as far as it goes', undo: again, row: line('Kékeré lọ̀pọ̀lọ́ fi ga ju ilẹ̀ lọ', 'The toad is only a little taller than the ground.', 'a little', 'it is that the toad', 'by', 'is tall', 'passes', 'ground', 'goes'), p: ['This is the sentence about the tree and the house once more, with {kékeré} at the front to say by how much.'] },
     { t: 'The dancer', pic: 'dance', act: 'Bring him to the drum', undo: again, row: line('Kúkúrú yẹ ijó', 'Short is good for dancing.', 'short', 'suits', 'dance'), p: ['Here {kúkúrú} stands alone and means the short one, or being short.'] },
     { t: 'The present', pic: 'gift', act: 'Give her the yams', undo: again, row: line('Ó ti pọ̀jù', 'It is too much!', 'it', 'already', 'is too much'), p: ['This is a polite thing to say when somebody gives you a present. {Ó ti dára jù} is another: it is too nice. Without {ti}, {ó pọ̀jù} is what you say to a trader about the price.'] }
@@ -50,7 +50,7 @@ const M = {
   edge: [
     { t: 'What is it?', pic: 'basket', act: 'Lift the lid', undo: again, row: line('Ajá ni', 'It is a dog.', DOG, 'it is'), p: ['To say what a thing is, there is {ni}, which stands behind it. {jẹ́} stands between two names and says that this one is one of those: [[Ẹkùn jẹ́ ẹranko tó lágbára.|ex:f36094d5]] A leopard is a strong animal.'] },
     { t: 'Where is it?', pic: 'under', act: 'Bring the dog to the table', undo: again, row: line('Ajá náà wà lábẹ́ tábìlì', 'The dog is under the table.', DOG, NAA, 'is', 'under', 'table'), then: sent('100e892b', 'The dog is lying under the table.', ['dog', 'the', 'lies', 'under', 'table']), p: ['To say where a thing is, there is {wà}. But if you say how it is there, lying or standing, that verb is enough.'] },
-    { t: 'What is it like?', pic: 'grow', act: 'Pull the dog bigger', undo: again, row: line('Ajá náà tóbi', 'The dog is big.', DOG, NAA, TOBI), p: ['To say what a thing is like, there is nothing. The describing word does it alone.'] }
+    { t: 'What is it like?', pic: 'grow', act: 'Pull the dog bigger', undo: again, row: line('Ajá náà tóbi', 'The dog is big.', DOG, NAA, TOBI), p: ['To say what a thing is like, you need no word for “is”, because the describing word is a verb.'] }
   ]
 };
 const NI = s('ní', 'to have'), I = s('ì', ''), HISTORY = {
@@ -84,16 +84,16 @@ const PAGE = [
   { part: 2, h: 'Taller than the house' },
   { id: 'pass', at: [look('pass', 'role="group" aria-label="A house and a tree that you can pull up, and a sentence"'), tells('pass-tells', PASS_P)], q: 'We made these sentences on the pattern of others in Stevick and Aremu’s Yoruba Basic Course and in Rowlands’ Teach Yourself Yoruba.' },
 
-  { part: 3, h: 'Which one? Name it first', p: ['Say {ajá}, and all six dogs are meant. Hang another word behind it, and the dogs that it does not fit go away.'] },
+  { part: 3, h: 'Which one? Name it first', p: ['If you only say {ajá}, you could mean any of the six dogs. Add a word behind it, and the dogs that it does not describe go away.'] },
   { id: 'which', at: [look('which', 'role="group" aria-label="Six dogs, and the words for them"'), `<div class="answer"><div class="picks four" id="which-picks">${['kekere', 'nla', 'dudu', 'funfun'].map((a) => `<button type="button" data-a="${a}" aria-pressed="false"><span lang="yo">${WHICH[a].yo}</span> <small>${WHICH[a].name}</small></button>`).join('')}</div></div>`], after: ['The dog is always named first, and everything about it follows: size and colour in either order, then a number, then “this” or “the”. {àwọn ọmọ kékeré méjì yìí} is “these two little children”. Word for word it says children, little, two, these.', 'There is no ending for many. {ajá kékeré} can be one small dog or three.'], q: 'The two children are from Rowlands’ Teach Yourself Yoruba.' },
 
-  { part: 4, h: 'Is small, and small', p: ['A describing word is a verb when it tells you something about the dog: {ajá náà kéré}, the dog is small. When it only says which dog you mean, it usually gets longer: {ajá kékeré}, a small dog.'] },
-  { id: 'forms', how: 'Lift a cloth, then touch an old word.', at: [cloths('giga', 'lile', 'kukuru')], after: ['The beginning is said twice, often with a high {í}. In {kékeré} the tune changes as well: {kéré} is high and high, but in {kékeré} the middle comes down. “Big” has a word of its own beside a noun, {ńlá}, and black, white and red stay as they are. <a href="../in-colour/">The colours have a page of their own.</a>'], q: 'From Yorùbá Yé Mi and from Rowlands’ Teach Yourself Yoruba.' },
+  { part: 4, h: 'Two forms: “is small” and “small”', p: ['A describing word is a verb when it tells you something about the dog: {ajá náà kéré}, the dog is small. When it only says which dog you mean, it usually gets longer: {ajá kékeré}, a small dog.'] },
+  { id: 'forms', how: 'Lift a cloth, then touch an old word.', at: [cloths('giga', 'lile', 'kukuru')], after: ['The beginning is said twice, often with a high {í}. In {kékeré} the tones change as well: {kéré} has two high tones, but in {kékeré} the syllable in the middle has a mid tone. “Big” has a word of its own beside a noun, {ńlá}, and black, white and red stay as they are. <a href="../in-colour/">The colours have a page of their own.</a>'], q: 'From Yorùbá Yé Mi and from Rowlands’ Teach Yourself Yoruba.' },
 
   { part: 5, h: 'Where there is a word for “is”' },
-  { id: 'edge', before: ['One dog, three questions. For two of them Yorùbá has a word for “is”.'], at: [moments('edge', M.edge)] },
+  { id: 'edge', before: ['English uses “is” to say what something is, where it is and what it is like. Yorùbá uses a different word for the first two, and no extra word for the third.'], at: [moments('edge', M.edge)] },
 
-  { part: 6, h: 'Having it', p: ['Some qualities are things that you have. To be strong is to have strength, and to be beautiful is to have beauty. {ní}, to have, turns into {l} and runs together with the word behind it.'] },
+  { part: 6, h: 'Having strength, having beauty', p: ['Some qualities are things that you have. To be strong is to have strength, and to be beautiful is to have beauty. {ní}, to have, turns into {l} and runs together with the word behind it.'] },
   { id: 'having', at: [cloths('lagbara', 'lewa', 'lowo')], after: ['These words do not get longer beside a noun. A strong person is {alágbára}, one who has strength, and a beautiful one is {arẹwà}.'], q: 'From Rowlands’ Teach Yourself Yoruba.' },
 
   { part: 7, h: 'Describing words inside other words' },
@@ -117,7 +117,7 @@ ${PAIRS.map(([en, v, n]) => `<tr><td>${en}</td><td>${prose(v)}</td><td>${prose(n
 </tbody></table>
 </div>
 </section>`;
-const TOC = [['What is it like?', 'Ripe, clean, dirty, hot and very small.', 'Like'], ['Taller than the house:', 'reaching and passing.', 'Taller'], ['Which one?', 'Six dogs, and the words that send them away.', 'Which'], ['Is small, and small:', 'why the word gets longer.', 'Two forms'], ['Where there is a word for “is”:', 'what it is and where it is.', 'Is'], ['Having it:', 'strong, beautiful and rich.', 'Having'], ['Describing words inside other words:', 'a pillow, a soup and health.', 'Inside'], ['As sweet as honey:', 'a palm tree, honey and a bitter leaf.', 'As … as'], ['What people say:', 'a pepper, a toad, a dancer and a present.', 'Sayings'], ['Look and choose:', 'pictures without English.', 'Look']];
+const TOC = [['What is it like?', 'Ripe, clean, dirty, hot and very small.', 'Like'], ['Taller than the house:', 'reaching and passing.', 'Taller'], ['Which one?', 'Six dogs, and the words that send them away.', 'Which'], ['Two forms:', 'why the word gets longer.', 'Two forms'], ['Where there is a word for “is”:', 'what it is and where it is.', 'Is'], ['Having strength, having beauty:', 'strong, beautiful and rich.', 'Having'], ['Describing words inside other words:', 'a pillow, a soup and health.', 'Inside'], ['As sweet as honey:', 'a palm tree, honey and a bitter leaf.', 'As … as'], ['What people say:', 'a pepper, a toad, a dancer and a present.', 'Sayings'], ['Look and choose:', 'pictures without English.', 'Look']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'describing/', title = 'Describing things in Yorùbá';
 const desc = 'Kéré is not “small” but “is small”. In Yorùbá a describing word is a verb, so nothing stands for “is”. Pull a cap from too small to too big and watch the words change.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['kéré', 'tóbi', 'kékeré', 'ńlá', 'ga', 'jù'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Describing things', item: url }] }];

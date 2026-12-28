@@ -15,22 +15,22 @@ const THINGS = {
 const BRING_P = [
   { key: 'shoes', rows: [THINGS.shoes.wa, THINGS.shoes.lo], p: ['English has the two verbs “bring” and “take away”. In Yorùbá he takes the shoes, and then he comes or goes. {mú} is for something light, or for a person whom you bring along.'] },
   { key: 'chair', rows: [THINGS.chair.wa, THINGS.chair.lo], p: ['A chair has to be lifted and carried, and so the first verb is {gbé}. The last one is still {wá} or {lọ}.'] },
-  { key: 'books', rows: [THINGS.books.wa, THINGS.books.lo], p: ['There are several books, and {kó} is for picking up several things. The word for the book itself stays the same.'] }
+  { key: 'books', rows: [THINGS.books.wa, THINGS.books.lo], p: ['{kó} is for picking up several things at once. The word {ìwé} does not change, so it is the verb that tells you that there are several books.'] }
 ];
 // ---- orders without English. In the last three the board in the middle is bare, and the first verb has to tell what to take
 const ORDERS = [['shoes', 'wa'], ['chair', 'lo'], ['books', 'wa'], ['chair', 'wa', 1], ['books', 'lo', 1], ['shoes', 'lo', 1]];
 // ---- a verb that opens. The pieces, and where each of them stands before (a) and after (b)
 const WHO = {
-  door: { t: 'The door', pic: 'shutter', act: 'Pull him into the picture', undo: 'Touch him to do it again', a: { ...line('ilẹ̀kùn náà padé', 'The door is shut.', 'door', 'the', 'shut') }, b: { ...line('Adé pa ilẹ̀kùn náà dé', 'Ade shut the door.', 'Ade', 'shut', 'door', 'the', '') }, bits: [['ilẹ̀kùn', 0, 2, 'door'], ['náà', 1, 3, 'the'], ['pa', 2, 1, ''], ['dé', 3, 4, ''], ['Adé', null, 0, 'Ade']], say: k('pade_shut', 'shut', 'padé').say, p: ['The door is shut, and nobody says who did it. The verb is one word, {padé}. Then {Adé} comes into it, and the verb opens: {pa} stands before the door and {dé} after it.', 'The same happens with a pot: [[Jọ̀wọ́, pa ìkòkò náà dé.|ex:af7b623a]] Please, cover the pot.'] },
-  yam: { t: 'The yam', pic: 'spoilt', act: 'Pull him into the picture', undo: 'Touch him to do it again', a: { ...line('Ó ti bà jẹ́', 'It is spoilt.', 'it', 'has', 'spoil', '') }, b: { ...line('Olú ba iṣu jẹ́', 'Olu spoilt the yam.', 'Olu', 'spoilt', 'yam', '') }, bits: [['Ó', 0, null, 'it'], ['ti', 1, null, 'has'], ['bà', 2, 1, '', 'ba'], ['jẹ́', 3, 3, ''], ['Olú', null, 0, 'Olu'], ['iṣu', null, 2, 'yam']], p: ['So it was {Olú}. The two halves of the verb stood next to each other, and now the yam is between them. The first half has also lost its low tone: {bà}, but {ba} in front of the yam.'] }
+  door: { t: 'The door', pic: 'shutter', act: 'Pull him into the picture', undo: 'Touch him to do it again', a: { ...line('ilẹ̀kùn náà padé', 'The door is shut.', 'door', 'the', 'shut') }, b: { ...line('Adé pa ilẹ̀kùn náà dé', 'Ade shut the door.', 'Ade', 'shut', 'door', 'the', '') }, bits: [['ilẹ̀kùn', 0, 2, 'door'], ['náà', 1, 3, 'the'], ['pa', 2, 1, ''], ['dé', 3, 4, ''], ['Adé', null, 0, 'Ade']], say: k('pade_shut', 'shut', 'padé').say, p: ['The door is shut, and nobody says who did it. There is no object, and the verb is one word, {padé}. In the second sentence {Adé} shuts something, so there is an object, the door. It goes between {pa} and {dé}.', 'The same happens with a pot: [[Jọ̀wọ́, pa ìkòkò náà dé.|ex:af7b623a]] Please, cover the pot.'] },
+  yam: { t: 'The yam', pic: 'spoilt', act: 'Pull him into the picture', undo: 'Touch him to do it again', a: { ...line('Ó ti bà jẹ́', 'It is spoilt.', 'it', 'has', 'spoil', '') }, b: { ...line('Olú ba iṣu jẹ́', 'Olu spoilt the yam.', 'Olu', 'spoilt', 'yam', '') }, bits: [['Ó', 0, null, 'it'], ['ti', 1, null, 'has'], ['bà', 2, 1, '', 'ba'], ['jẹ́', 3, 3, ''], ['Olú', null, 0, 'Olu'], ['iṣu', null, 2, 'yam']], p: ['In the second sentence the yam is the object, and it goes between {ba} and {jẹ́}. The tone changes as well: {bà} has a low tone, but in front of a noun it becomes {ba}, with a mid tone.'] }
 };
 // ---- one small word for the whole row
 const goods = (en, w) => row(en, s('Awakọ̀', 'driver'), s('náà', 'the'), w, s('kẹ́rù', 'pack goods'), GO, k('si_toward', 'to', 'sí'), k('oja_market', 'market', 'ọjà'));
 const DRIVE = { will: goods('The driver will take goods to the market.', s('máa', 'will', { say: cut('af14b21e', 1) })), now: sent('87762c96', 'The driver is taking goods to the market.', ['driver', 'the', '-ing', 'pack goods', 'go', 'to', 'market']), has: goods('The driver has taken goods to the market.', k('ti_have', 'has', 'ti')) };
 const DRIVE_P = [
-  { key: 'will', rows: [DRIVE.will], p: ['He has not left yet, and the small word is {máa}. Drive him to the market and watch that board. None of the others will change.'] },
-  { key: 'now', rows: [DRIVE.now], p: ['He is on the road, and the small word is {ń}. He packs and he goes, but {ń} is there only once, in front of the first verb.'] },
-  { key: 'has', rows: [DRIVE.has], p: ['He is there. {ti} says that it is done, and it is enough for both verbs.'] }
+  { key: 'will', rows: [DRIVE.will], p: ['{máa} says that he is going to do it. Drive him to the market and watch that word. It is the only one that changes.'] },
+  { key: 'now', rows: [DRIVE.now], p: ['{ń} says that he is doing it now. There are two verbs, to load and to go, but you say {ń} only once, before the first one.'] },
+  { key: 'has', rows: [DRIVE.has], p: ['{ti} says that he has done it. It is said once and counts for both verbs.'] }
 ];
 // ---- pictures
 const again = 'Touch it to do it again';
@@ -42,7 +42,7 @@ const M = {
   ],
   give: [
     { t: 'The money', pic: 'money', act: 'Give her the money', undo: again, row: sent('dcf046f9', 'Father gave me money.', ['Father', 'gave', 'me', '', 'money']), p: ['Here {fún} is the only verb, and it is “give”. The person comes straight after it, and the thing comes later, after {ní}.'] },
-    { t: 'The cap', pic: 'cap', act: 'Put the cap on his head', undo: again, row: sent('69695a0a', 'I bought a cap for my father.', ['I', 'bought', 'cap', 'give', 'father', 'my']), p: ['First he buys the cap, and then he gives it. So {fún} has become the word for “for”, but it still stands where the giving happens, at the end.'] }
+    { t: 'The cap', pic: 'cap', act: 'Put the cap on his head', undo: again, row: sent('69695a0a', 'I bought a cap for my father.', ['I', 'bought', 'cap', 'give', 'father', 'my']), p: ['First he buys the cap, and then he gives it. {fún} is the verb “to give”, and in sentences like this it does the work of the English word “for”.'] }
   ],
   use: [
     { t: 'The comb', pic: 'comb', act: 'Comb his hair', undo: again, row: sent('9e5a34da', 'I combed my hair with a comb.', ['I', 'used', 'comb', 'comb', 'hair', 'my']), p: ['He takes the comb, and then he combs. If you say it in this order, you do not need a word for “with”.'] },
@@ -50,8 +50,8 @@ const M = {
     { t: 'The picture', pic: 'show', act: 'Turn the picture round', undo: again, row: sent('50374b2f', 'The teacher showed the students a picture.', ['teacher', 'the', 'used', 'picture', 'appear', 'the', 'students']), p: ['The teacher takes a picture and lets it be seen. {fi} and {hàn} together are the usual way to say “show”.'] }
   ],
   away: [
-    { t: 'Throw it away', pic: 'throw', act: 'Throw it in the basket', undo: again, row: sent('db3ef95e', 'Throw it away.', ['throw', 'it', 'away']), p: ['{sọ} is to throw, and {nù} is away. {nù} never stands alone. It always waits behind another verb, and what you throw goes between them.'] },
-    { t: 'Hold on to it', pic: 'grip', act: 'Catch the balloon', undo: again, row: sent('b9f0c62e', 'I held on to it.', ['I', 'grip', 'it', 'hold']), p: ['The balloon is on its way up, and he closes his hand round the string. “It” is only one vowel, and it is well held between two verbs.'] }
+    { t: 'Throw it away', pic: 'throw', act: 'Throw it in the basket', undo: again, row: sent('db3ef95e', 'Throw it away.', ['throw', 'it', 'away']), p: ['{sọ} is to throw, and {nù} is away. {nù} never stands alone. It always comes after another verb, and the thing that you throw away goes between the two.'] },
+    { t: 'Hold on to it', pic: 'grip', act: 'Catch the balloon', undo: again, row: sent('b9f0c62e', 'I held on to it.', ['I', 'grip', 'it', 'hold']), p: ['“To hold on to” is made of two verbs, {dì} and {mú}. “It” goes between them, and here it is only one vowel, {í}.'] }
   ]
 };
 // ---- words that are made of older ones
@@ -66,7 +66,7 @@ const HISTORY = {
 };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
-  { part: 1, h: 'Take, then come', p: ['In English one verb often does a whole job. In Yorùbá each step can have a verb of its own, and the verbs stand in the order in which things happen.'] },
+  { part: 1, h: 'Take, then come', p: ['In English one verb often covers several steps. In Yorùbá each step can have a verb of its own, and the verbs stand in the order in which things happen.'] },
   { id: 'take', at: [moments('take', M.take)], after: ['It can be a longer way as well: {Wá gbé àpò yìí sí yàrá ìyá ẹ}. Come and take this bag to your mother’s room. First you come, then you lift it, and the room is where it ends up.', 'And somebody who is fast asleep has been carried off: {Oorun ti gbé e lọ}. Sleep has picked her up and gone.'], q: 'Which verb goes with which load is in Rowlands’ textbook. The bag and the sleep are from Wiktionary.' },
 
   { part: 2, h: 'Do it, then give it' },
@@ -75,16 +75,16 @@ const PAGE = [
   { part: 3, h: 'Take it, then use it', p: ['{fi} is to use something. It brings in the comb or the broom or the spoon, and then a second verb says what is done with it.'] },
   { id: 'use', at: [moments('use', M.use)], after: ['{fi} always wants that second verb. {Mo fi ṣíbí jẹ ìrẹsì}: I used a spoon and ate rice. If you only want to say that you used one, the verb is {lò}: {Mo lo ṣíbí}.', '<a href="../at-home/#sweep">On the page about the house, a mother takes a broom and sweeps.</a>'], q: 'The two sentences about the spoon are from Wiktionary.' },
 
-  { part: 4, h: 'Who did it?', p: ['Some verbs have two halves. As long as nobody is blamed, the halves stay together. When somebody did it to something, the verb opens and lets that thing in.'] },
+  { part: 4, h: 'Who did it?', p: ['Some verbs have two parts. When there is no object, the two parts stand together. When somebody does it to something, the object goes between the two parts.'] },
   { id: 'who', at: [`<div class="moments" id="m-who"><div class="answer"><div class="tabs"><button type="button" aria-pressed="true">The door</button><button type="button" aria-pressed="false">The yam</button></div></div>${look('who', 'data-key="who" role="group" aria-label="Something has happened, and somebody is hiding"')}\n${tells('who-tells', Object.entries(WHO).map(([key, w]) => ({ key, rows: [w.a, w.b], p: w.p })))}</div>`], after: ['The Yorùbá name for such a verb is {ọ̀rọ̀-ìṣe ẹlẹ́là}, a verb that is split.'], q: 'The door is from an article by Parrish and Feldscher, 2019. The yam and the name are from Wiktionary.' },
   { id: 'away', at: [moments('away', M.away)], after: ['“Help” opens too: [[Jọ̀wọ́, ràn mí lọ́wọ́.|ex:c7257e12]] Please, help me. <a href="../thank-you-2/#help">On the thank-you page you can open that one yourself.</a>'] },
 
-  { part: 5, h: 'One small word' },
+  { part: 5, h: 'Will take, is taking, has taken' },
   { id: 'drive', at: [look('drive', 'role="group" aria-label="A road, a lorry, and the market at the end"'), tells('drive-tells', DRIVE_P)], after: ['It is the same with the sleeper from above. In {Oorun ti gbé e lọ} there are two verbs, and one {ti}.'], q: 'The rule is in Oluseye Adesola’s Yorùbá grammar.' },
 
-  { part: 6, h: 'Verbs with something inside', p: ['Some verbs have already swallowed the thing that they are about.'] },
+  { part: 6, h: 'Verbs joined to a noun', p: ['Some verbs have a noun joined to them: the usual object of the verb. <a href="../to-read/">The page about reading explains how this works.</a>'] },
   { id: 'inside', how: 'Lift a cloth, then touch an old word.', at: [cloths('sare', 'korin', 'patewo', 'kunle')] },
-  { id: 'doer', before: ['Put an {a} in front of what somebody does, and you have the person who does it.'], at: [cloths('apeja', 'aranso', 'agbaboolu')], after: ['So a footballer is a kick-ball, and a fisherman is a kill-fish.'], q: 'All of these are from Wiktionary.' },
+  { id: 'doer', before: ['Put an {a} in front of what somebody does, and you have the person who does it.'], at: [cloths('apeja', 'aranso', 'agbaboolu')], after: ['A footballer is literally “one who kicks a ball”, and a fisherman is “one who kills fish”.'], q: 'All of these are from Wiktionary.' },
 
   { part: 7, h: 'Do what it says', p: ['Now there is no English. Read the boards, touch the right thing, and then bring it here or take it away. In the last three the board in the middle is bare, but the first verb still tells you what to pick up.'] },
   { id: 'orders', at: [look('bring', 'data-mode="seek" role="group" aria-label="A boy, three things to carry, and a house far away"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'] }
@@ -99,7 +99,7 @@ ${list('And the rest of the day', [['jeun_eat', 'jẹun', 'to eat'], ['mu_to_dri
 </div>
 <div class="answer"><p><a href="../actions/">Touch a verb and a boy does it.</a></p></div>
 </section>`;
-const TOC = [['Take, then come:', 'some water, a box and a bird.', 'Come'], ['Do it, then give it:', 'money and a cap.', 'Give'], ['Take it, then use it:', 'a comb, a finger and a picture.', 'Use'], ['Who did it?', 'A door and a yam, and somebody who is hiding.', 'Who'], ['One small word:', 'a lorry on its way to the market.', 'When'], ['Verbs with something inside:', 'run, sing, clap, and the people who do it.', 'Inside'], ['Do what it says:', 'six orders without English.', 'Do it']];
+const TOC = [['Take, then come:', 'some water, a box and a bird.', 'Come'], ['Do it, then give it:', 'money and a cap.', 'Give'], ['Take it, then use it:', 'a comb, a finger and a picture.', 'Use'], ['Who did it?', 'A door and a yam, and somebody who is hiding.', 'Who'], ['Will take, is taking, has taken:', 'a lorry on its way to the market.', 'When'], ['Verbs joined to a noun:', 'run, sing, clap, and the people who do it.', 'Inside'], ['Do what it says:', 'six orders without English.', 'Do it']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'doing/', title = 'Bring, take and give in Yorùbá';
 const desc = 'Bring in Yorùbá is two verbs, mú and wá: take, then come. Take away is mú and lọ. Pull a boy towards you or send him away and see the verbs change, with recordings.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['mú wá', 'mú lọ', 'gbé', 'fún', 'fi', 'padé'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Bring, take and give', item: url }] }];
