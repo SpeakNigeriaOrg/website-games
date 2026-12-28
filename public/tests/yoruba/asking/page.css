@@ -1,0 +1,6 @@
+/* what this page adds to ../greetings/page.css */
+.look button[data-t=blind] { cursor: grab; } .look button[data-t=blind]:active { cursor: grabbing; }
+#wall-tells > div, #came-tells > div { white-space: normal; }
+.names li { grid-template-columns: minmax(5.6rem, max-content) 1fr; column-gap: .6rem; }
+#gate-says { min-height: 1.6em; }
+main .answer .picks { display: flex; gap: 12px; margin: 14px 0; } main .answer .picks button { flex: 1; margin: 0; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; background: #234434; }

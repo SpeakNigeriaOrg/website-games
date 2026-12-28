@@ -9,3 +9,5 @@
 .knob { position: absolute; top: 3px; left: calc(var(--at) * (100% - 46px)); width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; background: #a3281f; border: 3px solid #211c1b; } .knob::after { content: ""; position: absolute; inset: 11px 13px; border: solid #ece4d0; border-width: 0 3px; }
 .track:active { cursor: grabbing; } .track:focus-visible { outline: 3px dashed #211c1b; }
 .lab button[data-t=hinge], .look button[data-t=hinge] { touch-action: pan-y; cursor: grab; }
+/* the wide touch area of a link at the end of a line may reach past the edge of a narrow phone: it must not make the page wider */
+main { overflow-x: clip; }
