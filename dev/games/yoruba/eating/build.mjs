@@ -73,7 +73,7 @@ const PAGE = [
   { part: 4, h: 'Come and eat' },
   { id: 'invite', at: [moments('invite', M.invite)], after: ['The {Ẹ} is for somebody older than you, or for several people. <a href="../greetings/">There is more about it on the greetings page.</a>', 'And if you are the one who walks in on somebody eating, you greet them for it: {Ẹ kú ìjẹun}.'], q: 'The invitation and the answer are from a study by Reuben Ikọtun, 2011, the greeting from the textbook Yorùbá Yé Mi.' },
   { id: 'share', at: [moments('share', M.share)] },
-  { id: 'whistle', h: 'Say it if you are hungry', at: [moments('whistle', M.whistle)], after: ['In Yorùbá hunger does something to you: [[Ebi ń pa mí.|ex:b52f48dd]] <a href="../feelings/#visit">On the feelings page you can put it on somebody.</a>', 'A farmer is called {olóògùn ebi}, the one who has the medicine for hunger.'], q: 'The proverb is from the collection of Oyekan Owomoyela.' },
+  { id: 'whistle', h: 'Say it if you are hungry', at: [moments('whistle', M.whistle)], after: ['“I am hungry” is [[Ebi ń pa mí.|ex:b52f48dd]] Word for word it says that hunger is killing me. <a href="../feelings/#visit">Thirst, cold and fear work in the same way, and they are on the page about feelings.</a>', 'A farmer is called {olóògùn ebi}, the one who has the medicine for hunger.'], q: 'The proverb is from the collection of Oyekan Owomoyela.' },
   { id: 'lick', h: 'The finger for the stew', at: [moments('lick', M.lick), cloths('ifabela')], after: ['<a href="../body/">The other names for parts of you are on the body page.</a>'], q: 'The name and its history are from Wiktionary.' },
   { id: 'cake', at: [moments('cake', M.cake)] },
 

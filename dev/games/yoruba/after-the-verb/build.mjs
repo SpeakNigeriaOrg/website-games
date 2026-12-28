@@ -131,14 +131,14 @@ const PAGE = [
   { part: 7, h: `${WORDS.length} words, and four ways to put them in order`, p: ['Many Yorùbá verbs are made in this way. Here are some that you will meet often.'] },
   { id: 'words', h: 'Move them yourself', before: ['Put them in order by the verb, then by the noun. Touch a word to open it, and touch one of its pieces to find everything else that has the same piece.'], at: [field], after: ['{pa}, “to tell”, is used with a story, a proverb or a lie. {ìwé} is used with verbs for reading, writing, selling, printing and knowing.', 'Some words look just the same but are made of two verbs. {gbàgbọ́}, “to believe”, is {gbà}, “to accept”, and {gbọ́}, “to hear”. There is no noun in it that you could replace with another one.'], q: 'The pieces are from Wiktionary and from the grammars of Ayọ̀ Bámgbóṣé and E. C. Rowlands. How easy a word is to guess is our own judgement. A word is in the group that separates if a textbook says so or if we have found the two words used separately.' },
 
-  { part: 8, h: 'Words that are harder to guess', p: ['If you know {kọ}, “sing”, and {orin}, “song”, you can guess what {kọrin} means. In other words the meaning has changed more, and the two parts only help you to remember it.'] },
+  { id: 'harder', h: 'Words that are harder to guess', before: ['If you know {kọ}, “sing”, and {orin}, “song”, you can guess what {kọrin} means. In other words the meaning has changed more, and the two parts only help you to remember it.'], at: [] },
   { id: 'far', at: [moments('far', M.far)], q: 'The pieces are from Wiktionary, and {jọba} is also in a study of Yorùbá compounds. The explanations of blinking and deciding are our own understanding.' },
 
-  { part: 9, h: 'Words you have never been taught', p: ['Here are eight words that have not been explained, although you may have seen them in the list. Read each one, look for the noun at its end, and choose the picture.'] },
+  { part: 8, h: 'Words you have never been taught', p: ['Here are eight words that have not been explained, although you may have seen them in the list. Read each one, look for the noun at its end, and choose the picture.'] },
   { id: 'cold', at: [look('cold'), '<div class="answer"><p class="says" id="cold-says" aria-live="polite"></p><button type="button" class="next" id="cold-next" hidden>Another word</button></div>'] }
 ];
 
-const TOC = [['When you do not say what:', 'eating, washing, singing and reading.', 'Eat'], ['When you do say what:', 'two questions and two answers.', 'Ask'], ['How the two words are joined:', 'which vowel is dropped, and what happens to the tones.', 'Join'], ['When they separate again:', 'good work, breakfast and a song.', 'Apart'], ['When a person needs the same place:', 'to rob them, to blind him, to remind me.', 'Whom'], ['Words for people and for activities:', 'a singer, a fisherman, a writer.', 'Nouns'], [`${WORDS.length} words:`, 'put them in order in four ways.', 'Words'], ['Words that are harder to guess:', 'ruling, blinking and deciding.', 'Guess'], ['Words you have never been taught:', 'read them and find the picture.', 'Read']];
+const TOC = [['When you do not say what:', 'eating, washing, singing and reading.', 'Eat'], ['When you do say what:', 'two questions and two answers.', 'Ask'], ['How the two words are joined:', 'which vowel is dropped, and what happens to the tones.', 'Join'], ['When they separate again:', 'good work, breakfast and a song.', 'Apart'], ['When a person needs the same place:', 'to rob them, to blind him, to remind me.', 'Whom'], ['Words for people and for activities:', 'a singer, a fisherman, a writer.', 'Nouns'], [`${WORDS.length} words:`, 'put them in order in four ways, and see which are harder to guess.', 'Words'], ['Words you have never been taught:', 'read them and find the picture.', 'Read']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'after-the-verb/', title = 'The word after the verb in Yorùbá', w = (t) => { s(t, ''); return t; };
 const desc = `Why “to eat” is ${w('jẹun')} but “to eat yam” is ${w('jẹ iṣu')}: many Yorùbá verbs need a word directly after them. See what goes there, how the two words are joined, and what happens when a person needs the same place.`;
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: WORDS.map((x) => x.yo), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'The word after the verb', item: url }] }];
@@ -183,6 +183,7 @@ ${tells('hands-tells', HANDS_T)}
 </section>
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
+<p>The first two parts are the main idea. The others show what follows from it.</p>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>

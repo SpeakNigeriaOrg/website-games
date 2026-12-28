@@ -98,7 +98,7 @@ const PAGE = [
   { id: 'books', h: 'Twenty books, or the twentieth book?', at: [moments('books', M.books)], q: 'This pair is from an article by Ọládiípọ̀ Ajíbóyè, 2010.' },
 
   { part: 7, h: 'Which number is it?', p: ['Look for {lé} or {dín} first. Then you know which way to go.'] },
-  { id: 'find', at: [look('ring', 'data-mode="find" role="group" aria-label="Cowries on a ring"'), '<div class="answer"><div class="tabs picks" id="find-pick" role="group" aria-label="Three numbers"></div><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Another one</button></div>'], after: ['[[Ọmọ náà mọ bí a ṣe ń kà ní èdè Yorùbá.|ex:cd450920]] “The child knows how to count in Yorùbá.” And {kà} is also the word for reading. <a href="../after-the-verb/">There is a page about that.</a>'] }
+  { id: 'find', at: [look('ring', 'data-mode="find" role="group" aria-label="Cowries on a ring"'), '<div class="answer"><div class="tabs picks" id="find-pick" role="group" aria-label="Three numbers"></div><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Another one</button></div>'], after: ['[[Ọmọ náà mọ bí a ṣe ń kà ní èdè Yorùbá.|ex:cd450920]] “The child knows how to count in Yorùbá.” {kà} is “to count”, and it is also “to read”. <a href="../after-the-verb/">Reading is on the page about the word after the verb.</a>'] }
 ];
 
 // ---- the list: every number up to fifty, then the round ones

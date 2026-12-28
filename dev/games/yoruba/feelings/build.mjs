@@ -87,13 +87,13 @@ for (const [t] of Object.values(SAYING)) s(t.replace(/[.;“”]/g, ''), '');
 const look = (n) => `<div class="look" data-scene="${n}"></div>`;
 const seams = 'Cloth with a seam is one word that was sewn together from older words. Touch it to lift the cloth, then touch an old word to find out where else on this page it is hiding.';
 const PAGE = [
-  { part: 1, h: 'It comes to you', p: ['The boy on <a href="../body/">the body page</a> has a sister. This is her day, and it begins before breakfast. She is hungry, or as Yorùbá says it, hunger has come to her.'] },
+  { part: 1, h: 'It comes to you', p: ['The day begins before breakfast, and she is hungry. In Yorùbá the sentence is about the hunger: it has come to her and is doing something to her.'] },
   { id: 'visit', h: 'Put it on her, then on him', before: ['Hunger, thirst, cold and fear are waiting at the top. Pull one of them onto somebody.'], at: [look('visit'), tells('visit-tells', Object.keys(VISIT).map((key) => ({ key, t: VISIT[key].name, rows: [VISIT[key].me, VISIT[key].him], p: VISIT_P[key] })))], after: ['Now listen to the last word when it is on him. After {pa} it is {á}, after {gbẹ} it is {ẹ́}, and after {mú} it is {u}. “Him” and “her” are a small word that repeats the vowel before it, so you do not have to learn a list. You only have to listen to the verb.'], q: 'Only the sentence about hunger is recorded whole. In the others you hear the words that we have.' },
   { id: 'whistle', h: 'Do not whistle it', before: ['You could whistle the tune of {Ebi ń pa mí}, and people would hear the ups and downs of it. But many sentences have the same tune. So there is a proverb for somebody who needs help and only hints at it.'], verse: SAYING.whistle, after: ['If you need help, say so.'], q: 'From Oyekan Owomoyela’s collection, The Good Person.' },
   { id: 'load', h: 'How tired are you?', before: ['She fetches the water. Put the basins on her head, one by one.'], at: [look('load')], after: ['Nobody says who is doing it. {Ó} is only “it”: it has tired me. {díẹ̀}, “a little”, and {gan-an}, “very”, stand at the end.'] },
 
   { part: 2, h: 'It happens inside you', p: ['Hunger, cold and fear come to you. For most other feelings, Yorùbá names a place inside you: your {inú}, your {àyà} or your {ọkàn}.'] },
-  { id: 'inside', h: 'Look into her', before: ['The round window shows her inside. Do something to it, and see what she says.'], at: [moments('inside', M.inside)], after: ['The boy has an inside too, and his grandmother can hide hers. <a href="../body/#feel">Look inside him</a>, or see <a href="../body/#elder">how Grandma keeps her face</a>.'], q: 'From two textbooks, by E. C. Rowlands and the University of Texas, from Mark Dingemanse’s study of Yorùbá body words, and from Wiktionary. None of the four is recorded yet.' },
+  { id: 'inside', h: 'Look into her', before: ['The round window shows her inside. Do something to it, and see what she says.'], at: [moments('inside', M.inside)], after: ['On the page about the body there is a proverb about <a href="../body/#elder">an elder who does not let others see how they feel inside</a>.'], q: 'From two textbooks, by E. C. Rowlands and the University of Texas, from Mark Dingemanse’s study of Yorùbá body words, and from Wiktionary. None of the four is recorded yet.' },
 
   { part: 3, h: 'Somebody does it to you', p: ['Her brother comes running through the room, and her book is lying on the floor.'] },
   { id: 'done', h: 'The person goes into the middle', at: [moments('done', M.done)], after: ['When somebody helps you or surprises you, it works in the same way: first you, then the part of you. <a href="../body/#help">See help at the hand and surprise at the mouth.</a>'], q: 'The sentence about the book and the one about laughter are recorded. The other two are from Rowlands.' },
@@ -141,7 +141,7 @@ const TOC = [['It comes to you:', 'hungry, thirsty, cold, scared and tired.', 'C
 TOC[4][1] = 'sorry, don’t cry, don’t be afraid.';
 const more = `<section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
-<p>We follow a girl through one day and see what each feeling does to her.</p>
+<p>We follow a girl through one day and see what each feeling does to her. If you came for “I love you”, <a href="#part-7">go straight to part 7</a>.</p>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>

@@ -68,7 +68,7 @@ const PAGE = [
 
   { part: 2, h: 'It is not only about the time', p: ['In English you greet people by the clock: good morning, good evening. In Yorùbá the morning is only one of the things that can be going on. You notice what somebody is doing, or what is happening to them, and you greet them for that.'] },
   { id: 'happens', h: 'Do something to him', before: ['Your friend is standing in the street, and you can decide what happens to him.'], at: [look('happens'), tells('happens-tells', HAPPENS_T)], after: ['The first board never changes. {kú} is only used for greeting, and what comes behind it is whatever is happening.'], q: 'The greetings for the rain and for work are from the textbook Yorùbá Yé Mi. The one for the load is printed with {ẹ}, for an elder. We left it out for a friend, as E. C. Rowlands says one can.' },
-  { id: 'elders', h: 'What are they in the middle of?', before: ['Now go down the street and look at everybody.'], at: [moments('elders', M.elders)], after: ['Nobody has a complete list. A hundred and seventy years ago a traveller wrote that he had come to a hundred of these greetings and more. In Sierra Leone people called the Yorùbá the Aku, because they heard them say it so often.', 'Some of them also say thank you, or that you are sorry for somebody. <a href="../thank-you-2/#feast">Go to a party and thank people for what they did.</a>'], q: 'From Rowlands, from Armstrong and Awujọọla’s Book of Greetings and Responses (1969) and from Wiktionary. The traveller was T. J. Bowen, in 1857.' },
+  { id: 'elders', h: 'What are they in the middle of?', before: ['Now go down the street and look at everybody.'], at: [moments('elders', M.elders)], after: ['Nobody has a complete list. A hundred and seventy years ago a traveller wrote that he had come to a hundred of these greetings and more. In Sierra Leone people called the Yorùbá the Aku, because they heard them say it so often.', 'Some of them also say thank you, or that you are sorry for somebody. <a href="../thank-you-2/#feast">The ones for thanking people after a party are on the thank-you page.</a>'], q: 'From Rowlands, from Armstrong and Awujọọla’s Book of Greetings and Responses (1969) and from Wiktionary. The traveller was T. J. Bowen, in 1857.' },
 
   { part: 3, h: 'How the greeting grows together', p: ['You have seen the boards run together. Two vowels meet, the {ú} of {kú} and the first one of the next word, and one of them changes to be like the other.'] },
   { id: 'join', h: 'Slowly and fast', before: ['Move the slider and watch which vowel wins.'], at: [pair('kaaro', 'kuuse', 'kaale', 'kuule')], after: ['If the next word begins with {i}, the {i} changes into {u}, and you hear a long {u}: {kúuṣẹ́}, {kúulé}. If it begins with any other vowel, it is the {u} of {kú} that changes: {káàárọ̀}, {káalẹ́}.', 'You can also leave the two words apart. Rowlands says that {káàbọ̀} may be no more than a quick “hello”, and that {kú àbọ̀}, said slowly, is more like “I am very glad to see you”.'] },
@@ -78,7 +78,7 @@ const PAGE = [
   { id: 'answer', h: 'Wait for the answer', at: [moments('answer', M.answer)] },
   { id: 'comes', h: 'Welcome, and the answer to it', at: [moments('comes', M.comes)] },
 
-  { part: 5, h: 'How are you?', p: ['After the greeting come the questions. {Ṣé àlàáfíà ni?} is “is it peace?”, and you can answer with the same word: {Àlàáfíà ni}. If they ask with {dáadáa}, “well”, you answer with that: {Ṣé dáadáa ni?} {Dáadáa ni}.', 'You will also hear {A dúpẹ́}, “we give thanks”. <a href="../thank-you-2/#film">See why somebody who is asked how he is gives thanks.</a>'] },
+  { part: 5, h: 'How are you?', p: ['After the greeting come the questions. {Ṣé àlàáfíà ni?} is “is it peace?”, and you can answer with the same word: {Àlàáfíà ni}. If they ask with {dáadáa}, “well”, you answer with that: {Ṣé dáadáa ni?} {Dáadáa ni}.', 'You will also hear {A dúpẹ́}, “we give thanks”. <a href="../thank-you-2/#film">The thank-you page explains why that is an answer to “how are you?”.</a>'] },
   { id: 'how', h: 'Ask after them', at: [moments('how', M.how)], after: ['These answers are recorded: [[Mo wà dáadáa.|ex:2f0e13b9]] “I am fine.” And [[Ara mi yá dáadáa.|ex:d2447a76]] “I am feeling well.” When somebody is not fine, <a href="../feelings/">they can tell you what is wrong</a>.'], q: 'The questions and answers in the pictures are from Yorùbá Yé Mi.' },
 
   { part: 6, h: 'With your body, and with your name', p: ['When children greet somebody older, they also kneel or lie down.'] },
@@ -143,6 +143,7 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 ${names}
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
+<p>Parts 1 and 2 show you how to greet almost anybody. Part 5 is for the questions that come after the greeting.</p>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>

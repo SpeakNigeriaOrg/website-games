@@ -98,13 +98,12 @@ const PAGE = [
   { id: 'any', before: ['{ẹni} is “person”. Say it twice with {kí} in the middle, and it means anyone at all. The same works for a thing and a place. We do not know whether this {kí} is the same word as {kí}, what.'], at: [cloths('enikeni', 'ohunkohun', 'ibikibi')] },
   { id: 'radio', at: [moments('radio', M.radio)], after: ['A Yorùbá king is called {Kábíyèsí}. Wiktionary gives two explanations of the name, and both are about asking: “Who can dare question?” and “There is no one who shall question you.”'], q: 'The parts of these words are from Wiktionary.' },
 
-  { part: 6, h: 'What people say about asking' },
+  { part: 6, h: 'What people say about asking, and two riddles' },
   { id: 'sayings', at: [moments('sayings', M.sayings)], q: 'Numbers 73, 764 and 412 in Oyekan Owomoyela’s collection of proverbs.' },
 
-  { part: 7, h: 'Two riddles', p: ['A riddle is a question that somebody asks for fun.'] },
-  { id: 'riddles', at: [moments('riddles', M.riddles)], q: 'Both riddles were written down by Adegbodu.' },
+  { id: 'riddles', h: 'Two riddles', before: ['A riddle is a question that somebody asks for fun.'], at: [moments('riddles', M.riddles)], q: 'Both riddles were written down by Adegbodu.' },
 
-  { part: 8, h: 'Look and answer', p: ['Now without any English. Read the question, look at the picture, and answer.'] },
+  { part: 7, h: 'Look and answer', p: ['Now without any English. Read the question, look at the picture, and answer.'] },
   { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture and a question"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo" data-a="yes">${YES.yo}</button><button type="button" lang="yo" data-a="no">rárá</button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`], q: 'We made these questions by putting {ṣé} in front of sentences that we have recorded.' }
 ];
 const names = `<section class="part" id="names">
@@ -113,7 +112,7 @@ const names = `<section class="part" id="names">
 ${[['Something is missing', [['ta', 'who'], ['kí', 'what'], ['níbo', 'where'], ['dà', 'where is it? Behind the thing you miss'], ['èwo', 'which one'], ['mélòó', 'how many'], ['eélòó', 'how much'], ['báwo', 'how'], ['nígbà wo', 'when'], ['kí ló dé', 'why; what is the matter']]], ['Yes or no', [['ṣé', 'is it so? At the front'], ['bí', 'is it so? At the very end'], ['bẹ́ẹ̀ni', 'yes'], ['rárá', 'no']]]].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([yo, en]) => `<li>${prose(yo === 'bẹ́ẹ̀ni' ? `[[bẹ́ẹ̀ni|${YES.say}]]` : `{${yo}}`)} <span>${en}</span></li>`).join('')}</ul></div>`).join('\n')}
 </div>
 </section>`;
-const TOC = [['Who, what and where:', 'a door, a cup and a lost book.', 'Who'], ['How many, how much and which:', 'on the table and at the market.', 'Count'], ['When, how and why:', 'a birthday, a bicycle and a knee.', 'Why'], ['Yes or no?', 'A word at the front, or a word at the end.', 'Yes'], ['Words made of questions and answers:', 'anyone, anywhere, and a radio.', 'Inside'], ['What people say about asking:', 'a road, a water pot and a vulture.', 'Sayings'], ['Two riddles:', 'both of them about a king.', 'Riddles'], ['Look and answer:', 'five pictures without English.', 'Answer']];
+const TOC = [['Who, what and where:', 'a door, a cup and a lost book.', 'Who'], ['How many, how much and which:', 'on the table and at the market.', 'Count'], ['When, how and why:', 'a birthday, a bicycle and a knee.', 'Why'], ['Yes or no?', 'A word at the front, or a word at the end.', 'Yes'], ['Words made of questions and answers:', 'anyone, anywhere, and a radio.', 'Inside'], ['What people say about asking, and two riddles:', 'a road, a water pot, a vulture and a king.', 'Sayings'], ['Look and answer:', 'five pictures without English.', 'Answer']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'asking/', title = 'Questions in Yorùbá';
 const desc = 'Who is ta, what is kí, where is níbo, and the question word goes to the front. For yes or no you put ṣé before the sentence. Pull a blind over part of a picture and see the question appear.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['ta', 'kí', 'níbo', 'mélòó', 'báwo', 'ṣé'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Questions', item: url }] }];
@@ -157,6 +156,7 @@ ${tells('wall-tells', WALL_P)}
 NAMES
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
+<p>To ask your first questions you need parts 1 and 4: who, what and where, and then yes or no.</p>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>

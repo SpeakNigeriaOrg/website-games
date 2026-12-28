@@ -151,6 +151,7 @@ ${tells('bring-tells', BRING_P)}
 NAMES
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
+<p>Begin with the first two parts. You need them whenever you ask somebody to bring you something or do something for you.</p>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>
