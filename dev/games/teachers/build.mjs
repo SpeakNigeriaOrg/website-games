@@ -56,7 +56,9 @@ const GROUPS = [
       ['space-words/thumb.jpg', 'space-words/', 'The house of words', 'Walk from room to room. Each room is a family of words.']]],
     ['join', 'Say it slowly, say it fast', 'The student moves a slider. Two words said slowly become one word said fast.', 'Words that run together in speech, and sounds that disappear.', [
       ['join', Y + 'after-the-verb/#join', 'Read + book', 'Close the gap between “read” and “book”.'],
-      ['kaaro', Y + 'greetings/#join', 'Good morning', 'See how the greeting is made from two words.']]],
+      ['kaaro', Y + 'greetings/#join', 'Good morning', 'See how the greeting is made from two words.'],
+      ['lectures/video/turn-fear.jpg', Y + 'feelings/#turn', 'Fear hits me', 'Turn the sentence round, and see two of its words close into one.'],
+      ['lectures/video/build-fire.jpg', 'sandbox/', 'Kill + fire', 'Drop one word on another. When they make a new word, the thing itself appears.']]],
     ['tone', 'See and play the tones', 'The student sees how high or low each syllable is, and plays or moves it.', 'Tone marks, and words with the same letters but different tones.', [
       ['tonelesson/thumb.jpg', 'tonelesson/', 'Low, middle, high', 'See two words drawn on three lines, then sort sounds by ear.'],
       ['dundun/thumb.jpg', 'dundun/', 'Talking drum', 'Play the tune of a word on a drum.'],

@@ -95,6 +95,84 @@
   "seconds": 9,
   "sound": true
  },
+ "turn-fear": {
+  "w": 1440,
+  "h": 954,
+  "seconds": 11.5,
+  "sound": false
+ },
+ "turn-anger": {
+  "w": 1440,
+  "h": 954,
+  "seconds": 11.5,
+  "sound": false
+ },
+ "turn-shame": {
+  "w": 1440,
+  "h": 954,
+  "seconds": 11.5,
+  "sound": false
+ },
+ "build-fire": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 30,
+  "sound": true
+ },
+ "build-fish": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 22.8,
+  "sound": true
+ },
+ "build-kitchen": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 28.9,
+  "sound": true
+ },
+ "build-two": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 21.8,
+  "sound": true
+ },
+ "build-school": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 9,
+  "sound": true
+ },
+ "build-zebra": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 10,
+  "sound": true
+ },
+ "build-young": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 22.6,
+  "sound": true
+ },
+ "build-sing": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 8.9,
+  "sound": true
+ },
+ "build-boat": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 21.5,
+  "sound": true
+ },
+ "turn-hunger": {
+  "w": 1280,
+  "h": 720,
+  "seconds": 16.4,
+  "sound": true
+ },
  "drum-word": {
   "w": 1280,
   "h": 720,

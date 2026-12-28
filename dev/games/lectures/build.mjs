@@ -4,6 +4,25 @@ import fs from 'node:fs'; import path from 'node:path';
 const HERE = import.meta.dirname, G = path.join(HERE, '..'), LIST = JSON.parse(fs.readFileSync(path.join(HERE, 'video/list.json'), 'utf8')), Y = 'yoruba/';
 // [id, name, what it shows, what it is good for, [video, title, what happens, the page it came from]]
 const KINDS = [
+  ['build', 'Two ideas make a new word', 'Each piece comes with its picture. The two pictures come together, the letters close up, and a new word is left. The colour of a letter shows which piece it came from. Some words are silent because we have not recorded them yet.', 'How Yorùbá builds words. Sounds that disappear when two words join.', [
+    ['build-fire', 'From “kill” to “fire truck”', '<i lang="yo">Pa</i> is “kill” and <i lang="yo">iná</i> is “fire”. Together they are <i lang="yo">paná</i>, “put out a fire”. Say it twice and it is a firefighter, <i lang="yo">panápaná</i>. Add <i lang="yo">ọkọ̀</i>, “vehicle”, and it is a fire truck.', 'sandbox/'],
+    ['build-two', 'One fire, two verbs', 'Kill the fire and you put it out. Make a fire and you cook.', 'sandbox/'],
+    ['build-kitchen', 'From “make fire” to “kitchen”', '“Make fire” is “cook”. “Cook” becomes “cooking”. The house of cooking is the kitchen.', 'sandbox/'],
+    ['build-fish', 'From “kill fish” to “fisherman”', '<i lang="yo">Pa</i> and <i lang="yo">ẹja</i>, “fish”, make <i lang="yo">pẹja</i>, “go fishing”. A small <i lang="yo">a-</i> in front makes the person who does it.', 'wordweb/?from=apeja_fisherman'],
+    ['build-boat', 'A vehicle for the face of the water', '<i lang="yo">Ojú omi</i> is the face of the water. The vehicle that goes on it is a boat.', 'wordweb/?from=oko_oju_omi_boat'],
+    ['build-school', 'House + book', 'The book goes into the house, and the house becomes a school.', 'sandbox/'],
+    ['build-zebra', 'Donkey + striped', 'The donkey gets its stripes and becomes a zebra.', 'sandbox/'],
+    ['build-young', 'The child of a rabbit, the child of a dog', '<i lang="yo">Ọmọ</i>, “child”, in front of an animal makes the word for its young.', 'sandbox/'],
+    ['build-sing', 'Recite + song', '<i lang="yo">Kọ</i> and <i lang="yo">orin</i> become <i lang="yo">kọrin</i>, “sing”. One vowel falls away.', 'sandbox/']]],
+  ['turn', 'A sentence turned round', 'The words of the sentence change places, so you can see who or what is doing something. In the last three, two words then join into one.', 'Hunger, fear and other feelings. Subject and object. How a verb and its noun become one word.', [
+    ['turn-hunger', 'Hunger is killing me', '“I am hungry” turns round, and hunger comes first. Then hunger moves to somebody else, and only the last word changes.', 'lessons/feelings/'],
+    ['turn-fear', 'Fear hits me, I am afraid', '<i lang="yo">Ẹ̀rù bà mí</i> turns round. Then <i lang="yo">bà</i> and <i lang="yo">ẹ̀rù</i> join and become <i lang="yo">bẹ̀rù</i>. At the end she is told not to be afraid.', Y + 'feelings/#turn'],
+    ['turn-anger', 'My inside angers me, I am angry', '<i lang="yo">Bí</i> and <i lang="yo">inú</i> join and become <i lang="yo">bínú</i>.', Y + 'feelings/#turn'],
+    ['turn-shame', 'My face shames me, I am shy', '<i lang="yo">Tì</i> and <i lang="yo">ojú</i> join and become <i lang="yo">tijú</i>.', Y + 'feelings/#turn']]],
+  ['words', 'A word taken apart', 'A word opens to show the words inside it, or two words close up into one.', 'How words are made, and sounds that disappear.', [
+    ['read', 'Read + book', '<i lang="yo">Ka</i> and <i lang="yo">ìwé</i> become <i lang="yo">kàwé</i>, “to read”.', Y + 'after-the-verb/#join'],
+    ['morning', 'Good morning', 'The greeting, slowly and then fast.', Y + 'greetings/#join'],
+    ['owner', 'The owner of the house', 'The cloth lifts to show the two words inside.', Y + 'at-home/#comein']]],
   ['drum', 'Tone on the talking drum', 'A voice says a word, and each syllable hangs at the height of its tone: high, middle or low. Then the drum plays the same tune.', 'What tone is, tone marks, how a drum can speak.', [
     ['drum-word', 'One word', '<i lang="yo">Kẹ̀kẹ́</i>, “bicycle”: low, then high.', 'dundun/'],
     ['drum-heights', 'Same letters, two words', '<i lang="yo">Mú</i> is “take” and <i lang="yo">mu</i> is “drink”. Only the height is different.', 'dundun/'],
@@ -21,10 +40,6 @@ const KINDS = [
     ['sun', 'Morning to night', 'The sun crosses the sky, with a sentence for each time of day.', Y + 'days/#day'],
     ['cap', 'Too small to too big', 'A cap grows through five sizes.', Y + 'describing/'],
     ['dye', 'Three colour words', 'A cloth goes through the dye pots. The colour changes more often than the word.', Y + 'in-colour/']]],
-  ['words', 'A word taken apart', 'A word opens to show the words inside it, or two words close up into one.', 'How words are made, and sounds that disappear.', [
-    ['read', 'Read + book', '<i lang="yo">Ka</i> and <i lang="yo">ìwé</i> become <i lang="yo">kàwé</i>, “to read”.', Y + 'after-the-verb/#join'],
-    ['morning', 'Good morning', 'The greeting, slowly and then fast.', Y + 'greetings/#join'],
-    ['owner', 'The owner of the house', 'The cloth lifts to show the two words inside.', Y + 'at-home/#comein']]],
   ['compare', 'Count and compare', 'Things are added, taken away or pointed out, and the words change.', 'Numbers, describing words, family words.', [
     ['cowries', 'Counting back from twenty', 'Cowries on a ring, from sixteen down to fourteen and up again.', Y + 'counting/'],
     ['dogs', 'Six dogs', 'The small ones, the one that is small and white, and all the white ones.', Y + 'describing/#which'],
@@ -36,7 +51,7 @@ const KINDS = [
 const STILLS = [['body', 'Parts of the body', 'The names in red have a recording.'], ['family', 'Two families', 'The father’s side and the mother’s side.'], ['feelings', 'Feelings', 'We can make one for each of twelve feelings.'], ['numbers', 'Sixteen', 'Four less than twenty.'], ['pots', 'Dye pots', 'We can make one for each pot.'], ['street', 'A street in the morning', 'We can make one for each time of day.']];
 // Not made yet. Each uses something that already works.
 const IDEAS = [['Your own sentence on the drum', 'The drum plays the tune of a sentence you choose. We need a clear recording of it.'], ['The line of the voice', 'A line is drawn while somebody speaks, so that students see the voice rise and fall.'], ['English beside Yorùbá', 'Two sentences side by side, with lines from each word to its match.'], ['A family that grows', 'People appear one at a time, each with the word for them.'],
-  ['One verb, many meanings', 'The same verb with one object after another, and a picture for each.'], ['A walk through a 3D room', 'The view moves round a room and stops at each thing as it is named.'], ['A proverb', 'The proverb is acted out first. Then its words appear.'], ['A story behind a word', 'A folk tale told in a few scenes, and the word that came from it.']];
+  ['Another word built from its pieces', 'Send us any word made of smaller words. We need the pieces, and an idea of what each one looks like.'], ['One verb, many meanings', 'The same verb with one object after another, and a picture for each.'], ['A walk through a 3D room', 'The view moves round a room and stops at each thing as it is named.'], ['A proverb', 'The proverb is acted out first. Then its words appear.'], ['A story behind a word', 'A folk tale told in a few scenes, and the word that came from it.']];
 const bad = [], first = new Set();
 const place = (href) => { const [file, hash] = href.split('#'), f = path.join(G, file.split('?')[0], 'index.html'); if (!fs.existsSync(f)) bad.push('no page ' + href); else if (hash && !fs.readFileSync(f, 'utf8').includes(`id="${hash}"`)) bad.push('no place ' + href); return '../' + href; };
 const clip = ([id, name, does, from]) => { const v = LIST[id]; if (!v || !fs.existsSync(path.join(HERE, 'video', id + '.mp4'))) { bad.push('no video ' + id); return ''; } first.add(id);
