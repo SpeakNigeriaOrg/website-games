@@ -1,0 +1,23 @@
+// The numbers from 1 to 20, copied by script from ../yoruba/counting/words.json; nothing here is typed by hand. Only 1 and 20 are recorded.
+export const NUMBERS = [
+  {"yo": "oókan", "en": "one", "voice": "content/audio/9b12ffd7-db6a-4ded-b7bf-e049985837d7.mp3"},
+  {"yo": "eéjì", "en": "two"},
+  {"yo": "ẹẹ́ta", "en": "three"},
+  {"yo": "ẹẹ́rin", "en": "four"},
+  {"yo": "aárùn-ún", "en": "five"},
+  {"yo": "ẹẹ́fà", "en": "six"},
+  {"yo": "eéje", "en": "seven"},
+  {"yo": "ẹẹ́jọ", "en": "eight"},
+  {"yo": "ẹẹ́sàn-án", "en": "nine"},
+  {"yo": "ẹẹ́wàá", "en": "ten"},
+  {"yo": "oókànlá", "en": "eleven", "how": "one more than ten", "of": [["oókan", "one"], ["lé", "more than"], ["ẹẹ́wàá", "ten"]]},
+  {"yo": "eéjìlá", "en": "twelve", "how": "two more than ten", "of": [["eéjì", "two"], ["lé", "more than"], ["ẹẹ́wàá", "ten"]]},
+  {"yo": "ẹẹ́tàlá", "en": "thirteen", "how": "three more than ten", "of": [["ẹẹ́ta", "three"], ["lé", "more than"], ["ẹẹ́wàá", "ten"]]},
+  {"yo": "ẹẹ́rìnlá", "en": "fourteen", "how": "four more than ten", "of": [["ẹẹ́rin", "four"], ["lé", "more than"], ["ẹẹ́wàá", "ten"]]},
+  {"yo": "aárùn-úndínlógún", "en": "fifteen", "how": "five less than twenty", "of": [["aárùn-ún", "five"], ["dín", "less"], ["ní", "in"], ["ogún", "twenty"]]},
+  {"yo": "ẹẹ́rìndínlógún", "en": "sixteen", "how": "four less than twenty", "of": [["ẹẹ́rin", "four"], ["dín", "less"], ["ní", "in"], ["ogún", "twenty"]]},
+  {"yo": "ẹẹ́tàdínlógún", "en": "seventeen", "how": "three less than twenty", "of": [["ẹẹ́ta", "three"], ["dín", "less"], ["ní", "in"], ["ogún", "twenty"]]},
+  {"yo": "eéjìdínlógún", "en": "eighteen", "how": "two less than twenty", "of": [["eéjì", "two"], ["dín", "less"], ["ní", "in"], ["ogún", "twenty"]]},
+  {"yo": "oókàndínlógún", "en": "nineteen", "how": "one less than twenty", "of": [["oókan", "one"], ["dín", "less"], ["ní", "in"], ["ogún", "twenty"]]},
+  {"yo": "ogún", "en": "twenty", "voice": "content/audio/98ce73e4-9b36-400b-8761-c0ef4ba32c8c.mp3"},
+];

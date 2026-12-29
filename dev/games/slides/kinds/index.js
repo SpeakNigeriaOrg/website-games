@@ -1,0 +1,6 @@
+// Every kind of slide. start(d) the state it begins with; build(box, d, x) draws it and returns what to do when the state changes; wish() what a touch does (teacher's page only);
+// strip() what the teacher alone sees; turns: the slide is done by turns ('one': never everybody at once); keeps: answers given while the teacher's page was away still count.
+import * as show from './show.js';
+import * as say from './say.js';
+import * as play from './play.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds };

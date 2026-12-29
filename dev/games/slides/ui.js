@@ -1,0 +1,26 @@
+// Small things every slide is made of, so that they look the same in all the classes.
+import { media } from '../engine/media.js';
+import { W } from './words.js';
+import { STATES, AROUND } from './map.js';
+import { draw } from './draw.js';
+import { still, stillPart } from './people.js';
+import { partPic } from './figures.js';
+export const at = (f) => media(new URL('../' + f, import.meta.url).href), $ = (id) => document.getElementById(id);
+export const el = (t, o = {}, ...kids) => { const { data, css, ...p } = o ?? {}, e = Object.assign(document.createElement(t), p); Object.assign(e.dataset, data); if (css) for (const k in css) e.style.setProperty(k, css[k]); e.append(...kids.flat().filter((x) => x != null && x !== false)); return e; };
+export const button = (text, go, className = '', o = {}) => el('button', { type: 'button', className, onclick: go, ...o }, text);
+export const word = (id) => { const w = W[id]; if (!w) throw new Error(`no word called "${id}" in words.js`); return { id, ...w }; };
+/** Yorùbá, coloured by what each word is: a string, a word's id as { w: id }, or a list of them: ['Orúkọ', 'mi', 'ni', { n: 'Dara' }]. n thing, v doing-word, w looked up. */
+export function yo(what, tag = 'span', className = 'yo') { const e = el(tag, { className, lang: 'yo' }); [what].flat().forEach((x, i, all) => { const t = typeof x === 'string' ? ['', x] : 'w' in x ? [W[x.w].k ?? 'n', W[x.w].yo] : 'v' in x ? ['v', x.v] : 'n' in x ? ['n', x.n] : ['blank', x.blank]; if (i && !/^[.,!?…]/.test(t[1] || '_')) e.append(' '); e.append(el('span', { className: t[0], textContent: t[1] })); }); return e; }
+export const wordYo = (id, tag = 'span', className = 'yo') => yo([{ w: id }], tag, className);
+export const plain = (what) => [what].flat().map((x) => typeof x === 'string' ? x : 'w' in x ? W[x.w].yo : x.v ?? x.n ?? x.blank).join(' ').replace(/ ([.,!?…])/g, '$1');
+/** The map of the six states: small, with one of them lit, or big, to touch. */
+export const map = (lit, big) => `<svg viewBox="0 0 500 456" class="map" aria-hidden="true"><path d="${AROUND}" class="round"/>${Object.entries(STATES).map(([k, [, , d]], i) => `<path d="${d}" class="state s${i}${lit && lit !== k ? ' dim' : ''}" data-w="${k}"/>`).join('')}${big ? Object.entries(STATES).map(([k, [x, y]]) => `<text x="${k === 'eko' ? 215 : x}" y="${k === 'eko' ? 425 : y + 8}">${W[k].yo}</text>`).join('') : ''}</svg>`;
+/** The picture of a word: a drawing of ours, or an approved picture of the dictionary's. */
+export function pic(id, className = 'pic') { const w = W[id], b = el('span', { className }); if (w?.draw) b.innerHTML = draw(w.draw); else if (w?.pic) b.append(el('img', { src: at('content/img/' + w.pic + '.webp'), alt: '', draggable: false })); else if (w?.part) { const s = partPic(w.part); if (s) b.innerHTML = s; else b.append(el('img', { src: stillPart(w.part), alt: '', draggable: false })); } else if (w?.state) b.innerHTML = map(id); else if (w?.act && still(w.act, w.cast?.[0])) b.append(el('img', { src: still(w.act, w.cast?.[0]), alt: '', draggable: false })); else b.append(el('span', { className: 'nopic', lang: 'yo', textContent: w?.yo ?? id })); return b; }
+export const move = (e, frames, o) => { try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null; return e.animate(frames, o); } catch { return null; } };
+export const bounce = (e) => move(e, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' }), wobble = (e) => move(e, [0, -9, 9, -6, 6, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 420 });
+export function confetti(host, n = 46) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = el('div', { className: 'confetti' }); host.append(c); for (let i = 0; i < n; i++) { const b = el('i', { css: { left: Math.random() * 100 + '%', background: ['#e4412e', '#f7c21c', '#2f6fd6', '#2f9e8f', '#7a3fb5'][i % 5] } }); c.append(b); b.animate([{ transform: 'translateY(-10%) rotate(0)', opacity: 1 }, { transform: `translate(${Math.random() * 120 - 60}px, ${innerHeight * .95}px) rotate(${Math.random() * 900}deg)`, opacity: .9 }], { duration: 1500 + Math.random() * 1400, delay: Math.random() * 350, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'both' }); } setTimeout(() => c.remove(), 3400); }
+/** A row of pictures to touch. */
+export function tiles(ids, go, { names = true, className = 'tiles' } = {}) { const n = ids.length, box = el('div', { className, data: { n }, css: { '--cols': n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : n <= 10 ? 5 : 6, '--tall': n <= 2 ? 1 : n <= 6 ? 2 : n <= 9 ? 3 : 3 } }, ids.map((id) => { const b = button('', () => go(id, b), 'tile'); b.dataset.w = id; if (W[id]?.yo) b.setAttribute('aria-label', names ? W[id].yo : 'Picture ' + (ids.indexOf(id) + 1)); b.append(pic(id)); if (names) b.append(wordYo(id)); return b; })); return box; }
+/** The same order on every device: shuffled by a number, not by chance. */
+export function mixed(list, seed) { const a = [...list]; let s = (seed + 1) * 9301 + 49297; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
