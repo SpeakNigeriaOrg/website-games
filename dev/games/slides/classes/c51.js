@@ -1,0 +1,18 @@
+// Class 51, standard: please, excuse me, welcome, I won’t do it again; the aeroplane song. Curriculum slides 121 to 126. The song has no tone marks in the curriculum; words that no dictionary of ours has stay as they were written.
+export default [
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Ask: “What do you say when you want something?”' },
+  { kind: 'bubble', scenes: [
+    { cast: ['friend', 'child'], acts: ['drink', 'call'], by: 1, en: 'I want some water too.', right: ['Jọ̀ọ́!'], mean: 'Please!' },
+    { cast: ['dad', 'child'], acts: ['talk', 'hand'], by: 1, en: 'I want to say something to Father.', right: ['Ẹ', 'jọ̀ọ́!'], mean: 'Excuse me, please! (to an older person)' },
+    { cast: ['child', 'miss'], acts: ['wave', 'walk'], by: 0, en: 'Somebody comes to our house.', right: ['Ẹ', 'káàbọ̀!'], mean: 'Welcome!' },
+    { cast: ['mum', 'child'], acts: ['look', 'shake'], by: 1, thing: 'brokenbowl', en: 'I broke a bowl again.', right: ['Mi', 'ò', 'ní', { v: 'ṣe' }, 'bẹ́ẹ̀', 'mọ́.'], mean: 'I won’t do it again.' }] },
+  { kind: 'cards', words: [{ w: 'joo', s: [{ w: 'aburo' }, 'mi,', 'jọ̀ọ́', 'bá', 'mi', { v: 'bu' }, { w: 'omi' }, { v: 'wá' }, '.'], se: 'Little one, please bring me some water.' }, { w: 'ejoo', s: ['Ẹ', 'jọ̀ọ́,', 'mo', { v: 'fẹ́' }, { v: 'sọ̀rọ̀' }, '.'], se: 'Excuse me, I want to talk.' }, { w: 'kaabo', s: ['Ẹ', 'káàbọ̀,', 'ẹ̀yin', { w: 'ore' }, 'mi', '.'], se: 'Welcome, my friends.' }] },
+  { kind: 'change', title: 'Ask for it! Pull a picture', line: ['Jọ̀ọ́,', 'fún', 'mi', 'ní', { r: 0 }, '.'], en: ['Please give me', { r: 0 }, '.'], bg: 'kitchen', rails: [{ ids: ['omi', 'dodo', 'iwe', 'sibi', 'ose', 'aso'], en: { omi: 'some water', dodo: 'some fried plantain', iwe: 'a book', sibi: 'a spoon', ose: 'some soap', aso: 'some clothes' } }], scene: { cast: ['friend'], act: 'call', thing: { r: 0 } }, tell: 'The child pulls a picture and asks for it. Everybody pretends to give it: “Gbà!”' },
+  { kind: 'song', title: 'Goodbye, aeroplane!', cast: ['child', 'friend'], tell: 'Sing the line. The children sing it after you. Children sing this when an aeroplane passes.', lines: [
+    [['Eropileni', 'ó', 'dàbọ̀!'], 'Goodbye, aeroplane!', 'wave', null, 'plane'], [['Bá', 'mi', { v: 'kí' }, { n: 'ìyá' }, 'mi', 'eleko.'], 'Greet my mother for me, who sells ẹ̀kọ, corn pap.', 'wave', null, 'plane'], [[{ n: 'Ẹ̀kọ' }, 'méjì', 'tó', 'fún', 'mi,'], 'The two pieces of ẹ̀kọ that she gave me', 'hand', null, 'pap'], [['ó', { v: 'yó' }, 'mi', 'o,', 'ó', { v: 'yó' }, 'mi.'], 'filled my tummy.', 'laugh', null, 'pap'], [['Mo', { v: 'rí' }, { n: 'ẹmọ́' }, 'l’Agege.'], 'I saw a bush rat in Agege.', 'look', null, 'bushrat'], [[{ n: 'Ajá' }, 'wẹ̀wù,', 'ó', { v: 'ró' }, { n: 'aṣọ.' }], 'A dog put on a shirt and tied a wrapper.', 'laugh', null, 'dogclothes'], [['Ó', { v: 'gbé' }, 'baagi', 's’ápá', 'kan.'], 'It carried a bag on one arm.', 'dance', null, 'dogclothes']] },
+  { kind: 'ask', asks: [{ right: 'gbe', from: ['gbe', 'fun', 'ki'] }, { right: 'aja', from: ['ologbo', 'aja', 'ewure'] }, { right: 'omi', from: ['omi', 'isu', 'dodo'] }] },
+  { kind: 'bubble', scenes: [
+    { cast: ['mum', 'child'], acts: ['cook', 'hand'], by: 1, en: 'I want to ask Mother something.', right: ['Ẹ', 'jọ̀ọ́!'], mean: 'Excuse me, please!', from: [['Ẹ', 'jọ̀ọ́!'], ['Ẹ', 'ṣe', 'é!'], ['Jọ̀ọ́!']] },
+    { cast: ['child', 'friend'], acts: ['wave', 'walk'], by: 0, en: 'My friend comes to our house.', right: ['Káàbọ̀!'], mean: 'Welcome! (to a friend)', from: [['Pẹ̀lẹ́!'], ['Káàbọ̀!'], ['Ó', 'dàbọ̀!']] }] },
+  { kind: 'bye', title: 'Magic words we know', words: ['joo', 'ejoo', 'kaabo', 'pele', 'mabinu', 'ose', 'ese'] },
+];

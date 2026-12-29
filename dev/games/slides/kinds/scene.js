@@ -1,5 +1,5 @@
 // Games with a scene and a reason, in which everybody answers at once: windows (light up the house), stage (what will the curtain show?).
-import { el, button, wordYo, pic, bounce, confetti, mixed, moves, sentence } from '../ui.js';
+import { el, button, wordYo, pic, bounce, confetti, mixed, moves, sentence, plain, yo } from '../ui.js';
 import { people } from '../people.js';
 import { W } from '../words.js';
 import { place } from '../places.js';
@@ -36,6 +36,20 @@ export const kinds = {
         if (s.done !== done) { clearTimeout(wait); if (s.done) { set(a); if (done === false) { x.sound.whoosh(); const ok = !mine.n || !mine.v || (mine.n === a[0] && mine.v === a[1]); wait = setTimeout(() => { x.sound[ok ? 'right' : 'oops'](); if (s.q === d.plays.length - 1) { confetti(box); x.sound.win(); } else x.sound.clap(); }, 900); } } else wait = setTimeout(() => { P?.stop(); P = null; scene.replaceChildren(); }, 1100); } done = s.done; }, stop() { clearTimeout(wait); P?.stop(); } }; },
     wish(s, from, a, d, x) { const [who, act] = String(a.w).split('/'); if (s.done || a.r !== s.r || !d.who.includes(who) || !d.verbs.includes(act)) return false; x.answers.set(from, a.w); s.got = x.answers.size; },
     strip(s, d, x) { const a = d.plays[s.q], n = d.plays.length; return { say: said(a), en: saidEn(a), tell: s.done ? 'Everybody says it and does it.' : `Say it two or three times. They choose the person and the action. ${count(x)}`, seen: seen(x, a.join('/')), next: !s.done ? ['Open the curtain', () => reveal(x, a.join('/'))] : s.q + 1 < n ? [`Next scene (${s.q + 2} of ${n})`, () => onward(x)] : null }; } },
+
+  // What do you say? Something happens, and one of the people has an empty speech bubble. scenes: [{ bg, cast, acts, by: who speaks (0, 1), thing, en: what happened, right: what they say, mean, from: the choices }]. Without from the teacher shows what is said
+  bubble: { keeps: true, start: () => ({ q: 0, r: 0, ...fresh }), enter,
+    build(box, d, x) { const head = el('h1'), art = el('div', { className: 'art says' }), talk = el('div', { className: 'speech' }), picks = el('div', { className: 'sayings' }), foot = el('p', { className: 'foot2' }); box.append(head, art, picks, foot); let mine = null, key = '', done = null, P = null, q = null;
+      return { update(s) { const c = d.scenes[s.q], n = c.from ? wordsOf(c, d) : []; if (key !== s.q + '/' + s.r) { key = s.q + '/' + s.r; mine = null; }
+        if (q !== s.q) { q = s.q; P?.stop(); art.replaceChildren(); P = people(art, c.cast, { gap: 1.1, close: .8 }); c.acts.forEach((v, i) => P.act(i, v)); if (c.thing) art.append(el('div', { className: 'near-it' }, pic(c.thing))); talk.className = 'speech ' + (c.cast.length < 2 ? 'mid' : c.by ? 'r' : 'l'); art.append(talk); picks.replaceChildren(...n.map((w, i) => { const b = button('', () => { if (x.lead || x.s.done) return; mine = i; x.sound.tap(); bounce(b); x.wish({ r: x.s.r, w: i }); x.draw(); }, 'saying'); b.append(yo(w, 'b', 'yo')); return b; })); picks.hidden = !n.length; done = null; }
+        head.textContent = c.en; talk.replaceChildren(...(s.done ? [yo(c.right, 'b', 'yo'), el('small', { textContent: c.mean })] : [el('b', { textContent: '…' })])); talk.classList.toggle('said', s.done);
+        [...picks.children].forEach((b, i) => { b.disabled = x.lead || s.done; b.setAttribute('aria-pressed', !s.done && mine === i); b.classList.toggle('right', s.done && plain(n[i]) === plain(c.right)); b.classList.toggle('wrong', s.done && plain(n[i]) !== plain(c.right)); b.querySelector('.count')?.remove(); if (s.done && s.tally[i]) b.append(el('span', { className: 'count', textContent: s.tally[i] })); });
+        foot.textContent = !n.length ? '' : s.done ? c.why ?? '' : mine !== null ? 'You can still change it.' : `What do they say? ${s.got} answered`;
+        if (s.done && done === false) { x.sound[!n.length ? 'pop' : mine !== null && plain(n[mine]) !== plain(c.right) ? 'oops' : 'right'](); bounce(talk); if (s.q === d.scenes.length - 1 && n.length) { confetti(box); x.sound.win(); } } done = s.done; }, stop() { P?.stop(); } }; },
+    wish(s, from, a, d, x) { const c = d.scenes[s.q]; if (s.done || a.r !== s.r || !c.from?.[a.w]) return false; x.answers.set(from, a.w); s.got = x.answers.size; },
+    strip(s, d, x) { const c = d.scenes[s.q], n = d.scenes.length, w = c.from && wordsOf(c, d); return { say: s.done || !w ? c.right : null, en: s.done || !w ? c.mean : '', tell: s.done ? c.tell ?? 'Everybody says it together, with the right face and hands.' : w ? `Read the choices aloud. What do they say? ${count(x)}` : c.tell ?? 'Ask what happened. Then say what they say.', seen: w ? [...x.answers].map(([id, i]) => [x.name(id), plain(w[i]) === plain(c.right)]) : [], next: !s.done ? [w ? 'Show what they say' : 'Say it', () => reveal(x)] : s.q + 1 < n ? [`Next one (${s.q + 2} of ${n})`, () => onward(x)] : null }; } },
 };
+/** the choices, in the same order on every screen; the right one is in every place about equally often */
+const wordsOf = (c, d) => { const r = plain(c.right), rest = c.from.filter((w) => plain(w) !== r), n = c.from.length, at = [1, 0, 2, 0, 2, 1, 1, 2, 0][(d.scenes.indexOf(c) + d.scenes[0].en.length) % 9] % n; return [...rest.slice(0, at), c.right, ...rest.slice(at)]; };
 /** the order in which the windows are called: not the order in which they stand */
 function calls(d) { return d.calls ?? mixed(d.items, d.items.join().length); }
