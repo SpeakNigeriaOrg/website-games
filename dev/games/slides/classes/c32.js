@@ -6,6 +6,6 @@ export default [
   { kind: 'sort', title: 'Which greeting? Touch a card, then its box', boxes: [{ yo: ['Káàbọ̀!'], en: 'one friend' }, { yo: ['Ẹ', 'káàbọ̀!'], en: 'somebody older' }], cards: [{ w: 'ore', b: 0 }, { w: 'iyaagba', b: 1 }, { w: 'omokunrin', b: 0 }, { w: 'babaagba', b: 1 }, { w: 'omobinrin', b: 0 }, { w: 'oluko', b: 1 }, { w: 'ogbeni', b: 1 }] },
   { kind: 'mime', words: ['kunle', 'dobale', 'ki', 'sun', 'jeun', 'we'], turns: 5 },
   { kind: 'board', words: ['kaaaro', 'kaasan', 'kurole', 'kaale', 'kaabo', 'ore', 'iya', 'baba', 'iyaagba', 'babaagba', 'oluko', 'ki'] },
-  { kind: 'ask', road: true, car: '🚌', title: 'Listen, touch the picture, and the bus drives on', asks: [{ right: 'kurole', from: ['kaaaro', 'kurole', 'kaasan'] }, { right: 'kunle', from: ['kunle', 'dobale', 'jokoo'] }, { right: 'kaabo', from: ['kaale', 'kaabo', 'kaasan'] }, { right: 'babaagba', from: ['iyaagba', 'baba', 'babaagba'] }, { right: 'dobale', from: ['dobale', 'dide', 'kunle'] }, { right: 'kaaaro', from: ['kaaaro', 'kaale', 'kurole'] }] },
+  { kind: 'stage', bg: 'yard', who: ['omokunrin', 'omobinrin', 'baba', 'iya'], verbs: ['ki', 'sun', 'jeun', 'we'], plays: [['omobinrin', 'ki'], ['baba', 'sun'], ['iya', 'jeun'], ['omokunrin', 'we'], ['iya', 'ki'], ['omobinrin', 'sun']] },
   { kind: 'bye', title: 'We know all of these!', words: ['ki', 'kunle', 'dobale', 'kaaaro', 'kaasan', 'kurole', 'kaale', 'kaabo', 'ore'] },
 ];

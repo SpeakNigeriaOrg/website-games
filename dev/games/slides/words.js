@@ -14,7 +14,7 @@ export const W = {
   baba: N('bàbá', 'father', { the: 'Father', cast: ['dad'], act: 'smile' }), mama: N('màmá', 'mother', { the: 'Mother', cast: ['mum'], act: 'smile' }), iya: N('ìyá', 'mother', { the: 'Mother', cast: ['mum'], act: 'smile' }), omo: N('ọmọ', 'child', { the: 'The child', cast: ['child'], act: 'smile' }),
   // where we come from
   eko: N('Èkó', 'Lagos State', { src: 'w', state: 1 }), ogunst: N('Ògùn', 'Ogun State', { src: 'w', state: 1 }), oyo: N('Ọ̀yọ́', 'Oyo State', { src: 'w', state: 1 }), osun: N('Ọ̀ṣun', 'Osun State', { src: 'w', state: 1 }), ondo: N('Oǹdó', 'Ondo State', { src: 'w', state: 1 }), ekiti: N('Èkìtì', 'Ekiti State', { src: 'w', state: 1 }),
-  obi: N('òbí', 'parent', { src: 'w', the: 'The parent', cast: ['mum', 'dad'], act: 'smile' }),
+  obi: N('òbí', 'parent', { src: 'w', the: 'The parent', cast: ['mum', 'dad'], act: 'smile', draw: 'parents' }),
   // the body
   ori: B('orí', 'head', 'head'), irun: B('irun', 'hair', 'hair'), oju: B('ojú', 'eye', 'eye'), eti: B('etí', 'ear', 'ear'), imu: B('imú', 'nose', 'nose'), enu: B('ẹnu', 'mouth', 'mouth'), eyin: B('eyín', 'tooth', 'tooth'), ete: B('ètè', 'lip', 'lip'), ereke: B('ẹ̀rẹ̀kẹ́', 'cheek', 'cheek'), agbon: B('àgbọ̀n', 'chin', 'chin', { src: 'w' }), orun: B('ọrùn', 'neck', 'neck'), ihoimu: B('ihò imú', 'nostril', 'nostril'),
   ejika: B('èjìká', 'shoulder', 'shoulder'), aya_: B('àyà', 'chest', 'chest'), apa: B('apá', 'arm', 'arm'), igunpa: B('ìgúnpá', 'elbow', 'elbow', { src: 'w' }), abiya: B('abíyá', 'armpit', 'armpit', { src: 'w' }), owo: B('ọwọ́', 'hand', 'hand'), ika: B('ìka ọwọ́', 'finger', 'finger'), eekanna: B('èékánná', 'nail', 'nail'), orunowo: B('ọrùn ọwọ́', 'wrist', 'wrist', { src: 's' }),

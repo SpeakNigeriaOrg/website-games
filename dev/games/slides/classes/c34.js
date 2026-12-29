@@ -6,6 +6,6 @@ export default [
   { kind: 'mime', words: ['gba', 'fo_', 'we', 'foyin', 'jeun', 'ko_'], turns: 5 },
   { kind: 'pairs', title: 'Find a picture and its word', words: ['gba', 'fo_', 'we', 'foyin', 'igbale', 'ose'] },
   { kind: 'simon', cmds: [{ w: 'gba', yo: ['Ẹ', { w: 'gba' }, '!'], en: 'Sweep, everybody!' }, { w: 'fo_', yo: ['Ẹ', { v: 'fọ' }, { w: 'owo' }, '!'], en: 'Wash your hands!' }, { w: 'foyin', yo: ['Ẹ', { w: 'foyin' }, '!'], en: 'Brush your teeth!' }, { w: 'we', yo: ['Ẹ', { w: 'we' }, '!'], en: 'Bathe, everybody!' }, { w: 'jo', yo: ['Ẹ', { w: 'jo' }, '!'], en: 'Now dance!' }] },
-  { kind: 'ask', road: true, title: 'Listen, touch the picture, and the car drives on', asks: [{ right: 'ose', from: ['ose', 'pako', 'igbale'] }, { right: 'gba', from: ['gba', 'we', 'foyin'] }, { right: 'garawa', from: ['garawa', 'igo', 'abo'] }, { right: 'pako', from: ['pako', 'sibi', 'igbale', 'ose'] }, { right: 'we', from: ['fo_', 'we', 'gba', 'mu'] }, { right: 'igbale', from: ['ikole', 'akisa', 'igbale'] }] },
+  { kind: 'windows', items: ['ose', 'gba', 'garawa', 'pako', 'we', 'igbale'] },
   { kind: 'bye', title: 'We know all of these!', words: ['gba', 'fo_', 'we', 'foyin', 'ose', 'pako', 'igbale', 'garawa', 'owo', 'enu'] },
 ];

@@ -6,6 +6,6 @@ export default [
   { kind: 'act', title: 'Who does what?', who: ['baba', 'iya', 'omo'], verbs: ['we', 'foyin', 'fo_', 'gba', 'wo_'], turns: 6 },
   { kind: 'board', words: ['pako', 'pakooyinbo', 'osefoyin', 'ose', 'osewe', 'kainkain', 'garawa', 'ife', 'sibi', 'igbale', 'bata', 'aso'] },
   { kind: 'mime', words: ['foyin', 'we', 'fo_', 'wo_', 'gba', 'dana'], turns: 5 },
-  { kind: 'ask', road: true, car: '🐢', title: 'Listen, touch the picture, and the tortoise walks on', asks: [{ right: 'pakooyinbo', from: ['pako', 'pakooyinbo', 'osefoyin', 'sibi'] }, { right: 'we', from: ['we', 'fo_', 'foyin', 'mu'] }, { right: 'kainkain', from: ['kainkain', 'akisa', 'ose', 'osewe'] }, { right: 'foyin', from: ['foyin', 'jeun', 'we', 'wo_'] }, { right: 'ose', from: ['ose', 'igo', 'ife', 'garawa'] }, { right: 'garawa', from: ['garawa', 'ikoko', 'ife', 'igo'] }] },
+  { kind: 'windows', items: ['pakooyinbo', 'we', 'kainkain', 'foyin', 'ose', 'garawa'] },
   { kind: 'bye', title: 'We know all of these!', words: ['pako', 'pakooyinbo', 'osefoyin', 'ose', 'osewe', 'kainkain', 'garawa', 'we', 'foyin', 'fo_'] },
 ];

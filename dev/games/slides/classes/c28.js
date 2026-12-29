@@ -6,6 +6,6 @@ export default [
   { kind: 'act', bg: 'forest', title: 'Who does what?', who: ['obo', 'ekun', 'ijapa', 'ejo'], verbs: ['fo', 'sare', 'rin', 'sun', 'jeun'], turns: 6 },
   { kind: 'board', words: ['erin', 'kiniun', 'ekun', 'esin', 'obo', 'ijapa', 'ehoro', 'aja', 'ologbo', 'maluu', 'ewure', 'adie', 'ejo', 'opolo', 'owiwi'] },
   { kind: 'missing', rounds: [{ show: ['erin', 'kiniun', 'ekun', 'esin'], gone: 'ekun' }, { show: ['obo', 'ijapa', 'ehoro', 'opolo'], gone: 'ehoro' }, { show: ['erin', 'obo', 'kiniun', 'ijapa', 'ejo'], gone: 'obo' }] },
-  { kind: 'ask', road: true, car: '🐢', title: 'Listen, touch the picture, and the tortoise walks on', asks: [{ right: 'kiniun', from: ['kiniun', 'ekun', 'ologbo', 'aja'] }, { right: 'ehoro', from: ['ehoro', 'okere', 'obo', 'ijapa'] }, { right: 'esin', from: ['esin', 'maluu', 'ewure', 'rakunmi'] }, { right: 'ijapa', from: ['ijapa', 'ejo', 'opolo', 'alangba'] }, { right: 'erin', from: ['erin', 'maluu', 'esin', 'kiniun'] }, { right: 'ekun', from: ['ekun', 'kiniun', 'aja', 'obo'] }] },
+  { kind: 'windows', items: ['kiniun', 'ehoro', 'esin', 'ijapa', 'erin', 'ekun'] },
   { kind: 'bye', title: 'We know all of these!', words: ['erin', 'kiniun', 'ekun', 'esin', 'obo', 'ijapa', 'ehoro', 'aja', 'ologbo', 'maluu', 'ewure', 'ejo'] },
 ];

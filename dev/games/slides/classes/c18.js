@@ -6,6 +6,6 @@ export default [
   { kind: 'mime', words: ['dana', 'jeun', 'mu', 'fo_', 'gba', 'si'], turns: 5 },
   { kind: 'missing', rounds: [{ show: ['ife', 'sibi', 'abo', 'awo'], gone: 'sibi' }, { show: ['idana', 'firiji', 'ikoko', 'igo'], gone: 'firiji' }, { show: ['ife', 'abo', 'ikoko', 'awo', 'idana'], gone: 'ikoko' }] },
   { kind: 'pairs', title: 'Find a picture and its word', words: ['ife', 'sibi', 'abo', 'idana', 'firiji', 'dana'] },
-  { kind: 'ask', road: true, car: '🐢', title: 'Listen, touch the picture, and the tortoise walks on', asks: [{ right: 'ife', from: ['ife', 'igo', 'abo', 'sibi'] }, { right: 'dana', from: ['jeun', 'dana', 'mu', 'fo_'] }, { right: 'awo', from: ['awo', 'abo', 'ikoko', 'ife'] }, { right: 'mu', from: ['mu', 'jeun', 'gba', 'dana'] }, { right: 'firiji', from: ['idana', 'firiji', 'igo', 'ikoko'] }, { right: 'sibi', from: ['ife', 'sibi', 'awo', 'igo'] }] },
+  { kind: 'stage', bg: 'kitchen', who: ['baba', 'iya', 'omo'], verbs: ['dana', 'jeun', 'mu', 'fo_'], plays: [['baba', 'dana'], ['omo', 'jeun'], ['iya', 'mu'], ['omo', 'fo_'], ['iya', 'dana'], ['baba', 'jeun']] },
   { kind: 'bye', title: 'We know all of these!', words: ['ife', 'sibi', 'abo', 'awo', 'idana', 'firiji', 'ikoko', 'igo', 'dana', 'jeun', 'mu'] },
 ];

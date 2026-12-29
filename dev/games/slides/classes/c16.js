@@ -2,7 +2,7 @@
 export default [
   { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today we play.', act: 'dance', tell: 'Everybody shows something they are wearing. Say its name if it is aṣọ or bàtà.' },
   { kind: 'sort', title: 'What do we need? Touch a card, then its box', boxes: [{ w: 'gba', yo: [{ w: 'gba' }], en: 'to sweep' }, { w: 'fo_', yo: [{ w: 'fo_' }], en: 'to wash' }, { w: 'wo_', yo: [{ w: 'wo_' }], en: 'to wear' }], cards: [{ w: 'igbale', b: 0 }, { w: 'garawa', b: 1 }, { w: 'aso', b: 2 }, { w: 'ikole', b: 0 }, { w: 'akisa', b: 1 }, { w: 'bata', b: 2 }, { w: 'ose', b: 1 }] },
-  { kind: 'act', title: 'Who does what?', who: ['baba', 'iya', 'omo'], verbs: ['gba', 'ko_', 'fo_', 'wo_', 'ra'], turns: 6 },
+  { kind: 'stage', bg: 'room', who: ['baba', 'iya', 'omo'], verbs: ['gba', 'ko_', 'fo_', 'wo_'], plays: [['baba', 'gba'], ['omo', 'wo_'], ['iya', 'fo_'], ['omo', 'ko_'], ['baba', 'fo_'], ['iya', 'wo_']] },
   { kind: 'torch', bg: 'yard', items: ['igbale', 'ikole', 'garawa', 'akisa', 'bata', 'aso', 'ose', 'ile'], find: ['bata', 'igbale', 'garawa', 'aso', 'ikole'], turns: 5 },
   { kind: 'mime', words: ['gba', 'ko_', 'fo_', 'wo_', 'si', 'ra'], turns: 5 },
   { kind: 'board', words: ['igbale', 'ikole', 'garawa', 'akisa', 'bata', 'aso', 'redio', 'foonu', 'ferese', 'gba', 'fo_', 'wo_'] },

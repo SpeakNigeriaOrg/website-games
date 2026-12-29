@@ -9,8 +9,8 @@ import { STATES } from '../map.js';
 import { place } from '../places.js';
 const filled = (d, s, x) => d.line.map((p) => (typeof p === 'object' && 'blank' in p ? (s.who && s.who !== 'all' && !d.open ? { n: x.name(s.who) } : { blank: ' ' }) : p));
 /** a verb with the thing it needs in a sentence */
-const flies = ['adan', 'adaba', 'owiwi', 'eye', 'labalaba'], ing = (p, v) => (W[v].fly && flies.includes(p) ? 'flying' : W[v].ing);
-const verb = (id) => !id ? [{ blank: ' ' }] : W[id].obj ? [{ v: W[id].obj[0] }, { n: W[id].obj[1] }] : [{ w: id }];
+export const flies = ['adan', 'adaba', 'owiwi', 'eye', 'labalaba'], ing = (p, v) => (W[v].fly && flies.includes(p) ? 'flying' : W[v].ing);
+export const verb = (id) => !id ? [{ blank: ' ' }] : W[id].obj ? [{ v: W[id].obj[0] }, { n: W[id].obj[1] }] : [{ w: id }];
 export const kinds = {
   // a sentence with a gap for the child's own name or word: each child says it about themselves
   line: { turns: 'one', start: () => ({ who: null, k: 0 }), build(box, d, x) { const art = el('div', { className: 'art' }), side = el('div', { className: 'words' }); const P = d.pic ? null : people(art, d.cast ?? ['child', 'friend'], { gap: .95 }); if (d.pic) art.append(pic(d.pic)); const head = el('p', { className: 'turn' }), say = el('div'), b = button('👋', () => x.wish({ hi: 1 }), 'wave'); b.setAttribute('aria-label', 'Wave'); box.append(art, side); side.append(head, say, b); let who, k = null;

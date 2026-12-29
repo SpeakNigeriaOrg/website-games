@@ -6,6 +6,6 @@ export default [
   { kind: 'act', bg: 'water', title: 'Who does what?', who: ['pepeye', 'ewure', 'maluu', 'akuko'], verbs: ['we', 'rin', 'mu', 'jeun', 'sare'], turns: 6 },
   { kind: 'pairs', title: 'Find a picture and its word', words: ['ologbo', 'aja', 'pepeye', 'akuko', 'ewure', 'maluu'] },
   { kind: 'missing', rounds: [{ show: ['ologbo', 'aja', 'okere', 'ewure'], gone: 'okere' }, { show: ['akuko', 'adie', 'pepeye', 'maluu'], gone: 'adie' }, { show: ['aja', 'maluu', 'ewure', 'ologbo', 'pepeye'], gone: 'ewure' }] },
-  { kind: 'ask', road: true, car: '🐢', title: 'Listen, touch the picture, and the tortoise walks on', asks: [{ right: 'ewure', from: ['ewure', 'aja', 'maluu', 'okere'] }, { right: 'akuko', from: ['adie', 'akuko', 'pepeye', 'ologbo'] }, { right: 'sun', from: ['sun', 'sare', 'fo', 'rin'] }, { right: 'ologbo', from: ['okere', 'ologbo', 'aja', 'ewure'] }, { right: 'adie', from: ['akuko', 'pepeye', 'adie', 'maluu'] }, { right: 'okere', from: ['okere', 'aja', 'ologbo', 'maluu'] }] },
+  { kind: 'windows', items: ['ewure', 'akuko', 'sun', 'ologbo', 'adie', 'okere'] },
   { kind: 'bye', title: 'We know all of these!', words: ['ologbo', 'aja', 'pepeye', 'okere', 'akuko', 'adie', 'ewure', 'maluu'] },
 ];

@@ -7,4 +7,5 @@ import * as look from './look.js';
 import * as words from './words.js';
 import * as film from './film.js';
 import * as change from './change.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds };
+import * as scene from './scene.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds };
