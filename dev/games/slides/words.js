@@ -4,7 +4,11 @@
 const V = (yo, en, ing, act, o = {}) => ({ yo, en, ing, act, k: 'v', src: 'd', ...o }), N = (yo, en, o = {}) => ({ yo, en, k: 'n', src: 'd', ...o }), B = (yo, en, part, o = {}) => ({ yo, en, part, k: 'n', src: 'd', ...o });
 /** a greeting: a whole saying, in the dark colour of the small words */
 const G = (yo, en, o = {}) => ({ yo, en, k: 'p', src: 'c', ...o });
+/** the letters, as words of their own: their picture is the letter */
+export const letter = (l) => 'l_' + l.toLowerCase().normalize('NFD').replace('\u0323', '_');
+const LETTERS = Object.fromEntries('A B D E Ẹ F G GB H I J K L M N O Ọ P R S Ṣ T U W Y'.split(' ').map((l) => [letter(l), { yo: l, en: 'the letter ' + l, k: 'n', src: 'c', letter: l }]));
 export const W = {
+  ...LETTERS,
   // the rules of the class (pictures only)
   r_hand: { yo: '', act: 'hand', k: 'v' }, r_camera: { yo: '', draw: 'camera' }, r_quiet: { yo: '', act: 'listen', k: 'v' }, r_one: { yo: '', draw: 'onewindow' }, r_yoruba: { yo: '', act: 'talk', k: 'v' }, r_joy: { yo: '', act: 'dance', k: 'v' },
   // people

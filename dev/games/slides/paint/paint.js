@@ -5,6 +5,8 @@ import { ACTS, FAMILY, measures, still } from './acts.js';
 import { FIGS } from './figs.js';
 import { PLACES } from './scenes.js';
 import { W } from '../words.js';
+import { drum } from './drum.js';
+import { makeScene } from '../../dundun/scene.js';
 await document.fonts.load('700 60px Andika');
 const url = (c, q = .78) => c.toDataURL('image/webp', q);
 const INK = 'stroke="#2b1a10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
@@ -15,6 +17,7 @@ const FOLK = {
   beard: ['grandpa', 'smile', 100, 6, 560], headwrap: ['grandma', 'smile', 100, 6, 560],
   nurse: ['nurse', 'barehold', 100, 24, 330, '', `<g transform="translate(2 16)"><path d="M78 30L82 8H122L126 30Q102 22 78 30Z" fill="#f3ead6" ${INK}/><path d="M102 11V23M96 17H108" stroke="#a9341f" stroke-width="5"/></g><g transform="translate(2 14) rotate(20 48 122)"><rect x="42" y="96" width="12" height="38" fill="#cfe3ee" ${INK}/><path d="M48 96V82M48 134V146M40 146H56" ${INK}/></g>`],
   firefighter: ['fire', 'barehold', 116, 22, 330, `<path d="M6 178Q-4 140 24 112Q28 130 38 122Q36 100 50 88Q56 122 70 136Q82 160 66 190H16Z" fill="#d8662c" ${INK}/><path d="M24 182Q18 154 38 142Q58 160 52 184Z" fill="#dfa32c"/>`, `<g transform="translate(2 12)"><path d="M78 44Q76 8 114 6Q152 8 150 44Q160 46 162 54Q114 40 66 54Q68 46 78 44Z" fill="#dfa32c" ${INK}/><rect x="102" y="16" width="24" height="20" rx="4" fill="#a9341f" ${INK}/></g>`],
+  fireman: ['fire', 'barehold', 116, 22, 330, '', `<g transform="translate(2 12)"><path d="M78 44Q76 8 114 6Q152 8 150 44Q160 46 162 54Q114 40 66 54Q68 46 78 44Z" fill="#dfa32c" ${INK}/><rect x="102" y="16" width="24" height="20" rx="4" fill="#a9341f" ${INK}/></g>`],
   warrior: ['warrior', 'barehold', 100, 16, 330, `<path d="M172 200V34" stroke="#2b1a10" stroke-width="13"/><path d="M172 200V34" stroke="#8a5633" stroke-width="7"/><path d="M172 4L186 40H158Z" fill="#9a9a94" ${INK}/>`, `<ellipse cx="52" cy="142" rx="36" ry="48" fill="#8a5633" ${INK}/><ellipse cx="52" cy="142" rx="22" ry="31" fill="#a9341f" ${INK}/><ellipse cx="52" cy="142" rx="8" ry="12" fill="#dfa32c" ${INK}/>`],
   hausa: ['hausa', 'smile', 100, 24, 470, '', `<g transform="translate(4 9)"><path d="M58 62Q56 14 102 12Q146 14 144 62Q102 48 58 62Z" fill="#a9341f" ${INK}/><path d="M66 48Q102 34 138 48" fill="none" stroke="#dfa32c" stroke-width="5" stroke-dasharray="9 7"/></g>`],
 };
@@ -43,4 +46,8 @@ JOBS.orbs = { names: () => ['sun', 'moon'], make: (n) => ({ [`orb-${n}.webp`]: u
 /** both parents side by side, for the word that means either or both of them */
 function parents() { const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = cv.height = 360; for (const [who, x] of [['dad', 118], ['mum', 240]]) { const H = measures(who).H, k = 520 / H, v = [-H * .8, -H * 1.3, H * 1.6, H * 1.36]; small(still(who, 'smile', 0, v, k), v[2] * k, v[3] * k, cv, x - 520 * .8, 30 - 520 * .3); } return url(cv); }
 JOBS.folk = { names: () => [...Object.keys(FOLK), 'parents'], make: (n) => n === 'parents' ? parents() : folk(n) };
+// the yard at night and its drum, out of the Talking Drum game: six drums side by side, low, middle, high, each at rest and struck
+JOBS.yard = { names: () => ['yard', 'yardwide', 'drum'], make(n) { const cv = document.createElement('canvas');
+  if (n === 'drum') { const w = 420, h = 260; cv.width = w * 6; cv.height = h; const g = cv.getContext('2d'); [0, .5, 1].forEach((t, i) => [0, 1].forEach((hit) => { g.save(); g.beginPath(); g.rect(w * (i * 2 + hit), 0, w, h); g.clip(); drum(g, w * (i * 2 + hit + .5) - 24, h * .5, 92, t, hit * .9, hit ? ['low', 'mid', 'high'][i] : null, 1.4); g.restore(); })); return { 'drumstrip.webp': url(cv, .84) }; }
+  const wide = n === 'yardwide'; Object.defineProperty(window, 'innerWidth', { value: wide ? 1500 : 1000, configurable: true }); Object.defineProperty(window, 'innerHeight', { value: wide ? 540 : 600, configurable: true }); const scene = makeScene(cv), L = scene.layout(); scene.S.people = 0; scene.S.level = 4; L.pads = []; L.drum = [-9999, 0, 10]; scene.draw(0); const o = document.createElement('canvas'); o.width = wide ? 1500 : 1000; o.height = Math.round(1200 * cv.height / cv.width); small(cv, o.width, o.height, o); return { [`place-night${n}.webp`]: url(o, .74) }; } };
 window.shop = { names: (j) => JOBS[j].names(), make: (j, n) => JOBS[j].make(n), ready: true };

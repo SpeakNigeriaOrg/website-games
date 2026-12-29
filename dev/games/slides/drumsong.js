@@ -1,0 +1,19 @@
+// A word sung with the talking drum: the yard at night, the drum, the family, and one lantern for each syllable, hanging as high as the voice goes. No names for the heights, nothing to get right: the class listens, then sings along.
+import { el, yo, pic, move } from './ui.js';
+import { art, performer } from './people.js';
+const HIGH = [44, 28, 12], calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LAMP = '<svg viewBox="0 0 100 96" aria-hidden="true"><path class="paper" d="M23 10H77Q104 48 77 86H23Q-4 48 23 10Z"/><path class="wood" d="M30 3H70V11H30ZM30 85H70V93H30Z"/></svg>';
+/** drumsong(host, words, { mode, sound, live }) -> stop(). words: [{ syl: [[text, height]], p, d }]; mode: 'listen' the drum says it slowly and each lantern floats to its place; 'sing' it goes round and round, and everybody sings with it */
+export function drumsong(host, words, { mode, sound, live }) {
+  const timers = [], later = (ms, f) => timers.push(setTimeout(f, ms)), cast = ['grandma', 'mum', 'child', 'friend', 'dad', 'grandpa'], drum = el('i', { className: 'bigdrum' }), sky = el('div', { className: 'lamps' }), fly = el('i', { className: 'firefly' }), moon = el('div', { className: 'moonpic' }), folk = cast.map((w, i) => { const P = performer(w); P.e.classList.add('sing' + i); return P; });
+  const scene = el('div', { className: 'yard' }, moon, sky, ...folk.map((p) => p.e), drum); host.append(scene); let lamps = [], over = false;
+  const face = (h, hit) => { drum.style.backgroundPosition = `${(h * 2 + (hit ? 1 : 0)) * 20}% 0`; }, all = (a) => folk.forEach((p, i) => later(live ? (i * 137) % 400 : 0, () => p.act(a))); face(1, false);
+  const hang = (w, floated) => { lamps = w.syl.map(([t, h], i) => { const e = el('div', { className: 'lamp', css: { '--i': i } }); e.innerHTML = LAMP; e.append(yo(t, 'b', 'yo')); e.style.top = HIGH[floated ? h : 1] + '%'; if (!floated) e.classList.add('shut'); return e; }); sky.style.setProperty('--n', w.syl.length); sky.replaceChildren(...lamps, fly); fly.style.opacity = 0; moon.replaceChildren(w.d ? el('img', { src: art(w.d), alt: '' }) : w.w ? pic(w.w) : ''); moon.hidden = !w.d && !w.w; };
+  const strike = (w, i, sing) => { const [, h] = w.syl[i], e = lamps[i]; sound.drum(h); face(h, true); later(140, () => face(h, false)); e.classList.remove('shut'); e.style.top = HIGH[h] + '%'; e.classList.add('aglow'); later(sing ? 330 : 700, () => e.classList.remove('aglow')); move(e, [{ scale: 1 }, { scale: 1.18 }, { scale: 1 }], { duration: 320, easing: 'ease-out' }); if (sing) { fly.style.opacity = 1; fly.style.setProperty('--i', i); fly.style.top = HIGH[h] + '%'; move(fly, [{ translate: '-50% -130%' }, { translate: '-50% -60%' }], { duration: 200, easing: 'ease-in' }); } };
+  all(mode === 'sing' ? 'dance' : 'smile'); hang(words[0], !live || mode === 'sing');
+  if (live) {
+    if (mode === 'listen') { const w = words[0]; w.syl.forEach((_, i) => later(900 + i * 900, () => strike(w, i))); const t = 900 + w.syl.length * 900 + 500; w.syl.forEach((_, i) => later(t + i * 520, () => strike(w, i))); later(t + w.syl.length * 520, () => all('clap')); }
+    else { const beat = calm() ? 620 : 460; let at = 500, last = null; for (let round = 0; round < 8; round++) { const w = words[Math.floor(round / 2) % words.length], n = w.syl.length, bar = n <= 3 ? 4 : n + (n % 2 ? 1 : 2); if (w !== last) { const show = w; if (last) later(at - 200, () => { hang(show, true); sound.whoosh(); }); last = w; } w.syl.forEach((_, i) => later(at + i * beat, () => strike(w, i, true))); for (let i = n; i < bar; i++) later(at + i * beat, () => sound.clap()); at += bar * beat; } later(at, () => { fly.style.opacity = 0; sound.cheer(); all('clap'); }); }
+  }
+  return () => { if (over) return; over = true; timers.forEach(clearTimeout); folk.forEach((p) => p.stop()); scene.remove(); };
+}
