@@ -6,7 +6,7 @@ export default [
   { kind: 'cards', words: ['gba', 'ko_', 'fo_', 'wo_'] },
   { kind: 'build', title: 'What is inside the word for broom?', parts: [['ì', 'a thing that…'], ['gbá', 'sweeps', 'v'], ['ilẹ̀', 'the ground']], whole: 'ìgbálẹ̀', w: 'igbale', en: 'broom: it sweeps the ground' },
   { kind: 'build', title: 'And the word for dustpan?', parts: [['ì', 'a thing that…'], ['kó', 'picks up', 'v'], ['ilẹ̀', 'from the ground']], whole: 'ìkólẹ̀', w: 'ikole', en: 'dustpan: it picks up from the ground', why: 'Only one little word is different: gbá, kó.' },
-  { kind: 'simon', cmds: [{ w: 'gba', yo: ['Ẹ', { w: 'gba' }, '!'], en: 'Sweep, everybody!' }, { w: 'ko_', yo: ['Ẹ', { w: 'ko_' }, '!'], en: 'Pick up, everybody!' }, { w: 'fo_', yo: ['Ẹ', { w: 'fo_' }, '!'], en: 'Wash, everybody!' }, { w: 'wo_', yo: ['Ẹ', { w: 'wo_' }, { w: 'aso' }, '!'], en: 'Put on your clothes, everybody!' }] },
+  { kind: 'simon', cmds: [{ w: 'gba', yo: ['Ẹ', { w: 'gba' }, '!'], en: 'Sweep, everybody!' }, { w: 'ko_', yo: ['Ẹ', { w: 'ko_' }, '!'], en: 'Pick up, everybody!' }, { w: 'fo_', yo: ['Ẹ', { w: 'fo_' }, '!'], en: 'Wash, everybody!' }, { w: 'wo_', yo: ['Ẹ', { v: 'wọ' }, { w: 'aso' }, '!'], en: 'Put on your clothes, everybody!' }] },
   { kind: 'scene', bg: 'yard', title: 'Cleaning day', items: ['igbale', 'ikole', 'garawa', 'akisa', 'bata', 'aso'], turns: 5 },
   { kind: 'ask', asks: [{ right: 'igbale', from: ['igbale', 'ikole', 'akisa'] }, { right: 'fo_', from: ['gba', 'fo_', 'wo_'] }, { right: 'bata', from: ['aso', 'bata', 'akisa'] }, { right: 'ko_', from: ['ko_', 'gba', 'fo_', 'wo_'] }] },
   { kind: 'bye', words: ['igbale', 'ikole', 'garawa', 'akisa', 'bata', 'aso', 'gba', 'ko_', 'fo_', 'wo_'] },
