@@ -5,7 +5,7 @@
 // The kinds of slide are in kinds/: { start(d), build(box, d, x) -> update(s), wish(s, from, a, d, x), strip(s, d, x) -> { say, tell, seen, turn, next, more } }.
 import { CLASSES } from './classes/index.js';
 import { KINDS } from './kinds/index.js';
-import { $, el, button, plain } from './ui.js';
+import { $, el, button, plain, fetchAhead } from './ui.js';
 import { sound } from './sound.js';
 import { connect } from './link.js';
 let S = null, me = null, users = [], lesson = null, shown = '', update = null, empty = false, choosing = false, asked = 0, stop = null;
@@ -47,7 +47,7 @@ function draw() {
   const box = $('slide');
   if (!me || !S || !S.c || lesson?.c !== S.c) { if (shown !== 'wait') { stop?.(); stop = null; shown = 'wait'; box.className = 'wait'; box.replaceChildren(el('p', { textContent: 'Your teacher is choosing today’s class.' })); } if (S?.c && lesson?.c !== S.c) open(S.c).then((ok) => { if (ok) draw(); }); strip(); return; }
   const id = `${S.c}/${S.i}`; if (!st()) { strip(); return; }
-  if (shown !== id) { stop?.(); shown = id; box.replaceChildren(); box.className = slide().kind + (slide().look ? ' ' + slide().look : ''); const made = kind().build(box, slide(), x); update = made.update ?? made; stop = made.stop ?? null; }
+  if (shown !== id) { stop?.(); shown = id; box.replaceChildren(); box.className = slide().kind + (slide().look ? ' ' + slide().look : ''); const made = kind().build(box, slide(), x); update = made.update ?? made; stop = made.stop ?? null; fetchAhead(lesson.slides[S.i + 1]); }
   box.classList.toggle('mine', x.mine()); update(st()); strip();
 }
 const link = connect({

@@ -6,6 +6,7 @@ export default [
   { kind: 'scene', bg: 'farm', title: 'Animals at home', items: ['ologbo', 'aja', 'pepeye', 'okere', 'akuko', 'adie', 'ewure', 'maluu'], turns: 5 },
   { kind: 'act', bg: 'farm', title: 'Who does what?', who: ['aja', 'ologbo', 'adie', 'okere'], verbs: ['sare', 'rin', 'fo', 'sun', 'jeun'], turns: 6 },
   { kind: 'build', title: 'Listen to the rooster’s name!', parts: [['à', 'the one that…'], ['kùkọ', 'crows and crows', 'v']], whole: 'àkùkọ', w: 'akuko', en: 'rooster: the one that crows', why: 'Can you hear “cock-a-doodle-doo” in it?' },
+  { kind: 'build', title: 'What do we call a baby dog?', parts: [['ọmọ', 'a child'], ['ajá', 'a dog']], whole: 'ọmọ ajá', draw: 'puppy', en: 'puppy: the child of a dog', then: [{ title: 'And a baby hare?', parts: [['ọmọ', 'a child'], ['ehoro', 'a hare']], whole: 'ọmọ ehoro', draw: 'leveret', en: 'baby hare: the child of a hare' }] },
   { kind: 'simon', cmds: [{ w: 'sare', yo: ['Ẹ', { w: 'sare' }, 'bí', { w: 'aja' }, '!'], en: 'Run like a dog!' }, { w: 'fo', yo: ['Ẹ', { w: 'fo' }, 'bí', { w: 'okere' }, '!'], en: 'Jump like a squirrel!' }, { w: 'sun', yo: ['Ẹ', { w: 'sun' }, '!'], en: 'Sleep, everybody!' }] },
   { kind: 'ask', asks: [{ right: 'aja', from: ['aja', 'ologbo', 'ewure'] }, { right: 'pepeye', from: ['adie', 'pepeye', 'akuko'] }, { right: 'maluu', from: ['maluu', 'ewure', 'aja'] }, { right: 'okere', from: ['okere', 'ologbo', 'aja', 'adie'] }] },
   { kind: 'bye', words: ['ologbo', 'aja', 'pepeye', 'okere', 'akuko', 'adie', 'ewure', 'maluu', 'sare', 'fo'] },

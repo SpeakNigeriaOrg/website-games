@@ -6,6 +6,7 @@ export default [
   { kind: 'cards', words: ['gun', 'gbe', 'ka', 'ko'] },
   { kind: 'scene', bg: 'school', title: 'In the classroom', items: ['apoiwe', 'iwe', 'aago', 'aagoowo', 'apoti', 'akaba', 'aga', 'tabili'], turns: 5 },
   { kind: 'build', title: 'What is a school bag?', parts: [['àpò', 'a bag'], ['ìwé', 'a book']], whole: 'àpò ìwé', w: 'apoiwe', en: 'school bag: a bag for books' },
+  { kind: 'build', title: 'Where do books live?', parts: [['ilé', 'a house'], ['ìwé', 'a book']], whole: 'ilé ìwé', draw: 'school', en: 'school: the house of books' },
   { kind: 'build', title: 'And a wrist watch?', parts: [['aago', 'a clock'], ['ọwọ́', 'the hand']], whole: 'aago ọwọ́', w: 'aagoowo', en: 'wrist watch: a clock for the hand' },
   { kind: 'line', open: true, cast: ['child', 'friend'], line: ['Mo', { v: 'ní' }, { blank: 1 }], en: 'I have ….', title: 'What do you have at home?', tell: 'The curriculum’s homework, done together: each child shows or names a thing at home. Say its Yorùbá name for them, or look it up together.', ask: ['Kí', 'ni', 'èyí?'], askEn: 'What is this?', turns: 10 },
   { kind: 'ask', asks: [{ right: 'akaba', from: ['akaba', 'apoti', 'aga'] }, { right: 'iwe', from: ['apoiwe', 'iwe', 'tabili'] }, { right: 'gun', from: ['gun', 'gbe', 'ka'] }, { right: 'aago', from: ['aago', 'aagoowo', 'iwe', 'apoti'] }] },
