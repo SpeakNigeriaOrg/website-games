@@ -1,54 +1,51 @@
 // The page for teachers: interactive pictures, sorted by when they are used and what a student has to know.   node dev/games/teachers/build.mjs [--check]
-// Everything on the page is written here; index.html is made from it. One part is open at a time, and a card is a picture, a title, one sentence and links: teachers do not read long pages.
-// A part: [id, name, when, what students know, when to use it, kinds]. A kind: [id, title, why a teacher would choose it, examples]. A title says what a teacher can do with it, with any words: never what is in the example.
-// The sentence on a card says what students learn or what is checked, and when to choose it. It never lists what is in the example.
+// Everything on the page is written here; index.html is made from it. One part is open at a time, and a card is a picture, a title and links: teachers do not read long pages.
+// A part: [id, name, when, what students know, kinds]. A kind: [id, title, examples]. A title says what a teacher can do with it, with any words: never what is in the example.
 // An example: [picture, link, name]. The simplest comes first, and its picture is the card's. A picture without a slash is in teachers/img/.
 import fs from 'node:fs'; import path from 'node:path';
 const HERE = import.meta.dirname, G = path.join(HERE, '..'), Y = 'yoruba/';
 const PARTS = [
-  ['show', 'Introduce', 'in class', 'No knowledge needed', 'Use these when you teach something for the first time. Students help you show it, and there are no wrong answers.', [
-    ['two', 'Combine verbs and nouns', 'Use this to teach verbs together with the nouns they go with. Students change one at a time and see how the meaning changes.', [['two', 'pairs/', 'Wash and put on'], ['pair', 'pairs/?s=animals', 'Sleep and eat']]],
-    ['change', 'Swap one word in a sentence', 'Use this to teach a sentence pattern. The rest of the sentence stays the same, so students can see which word carries the change.', [['table', Y + 'eating/', 'Food'], ['bring', Y + 'doing/', 'Bring and take'], ['art/proto_patterns.png', 'patterns/', 'Full or empty']]],
-    ['do', 'Act out a sentence', 'Use this when you want students to understand a sentence from the action, without translating it first.', [['sweep', Y + 'at-home/#sweep', 'Sweeping'], ['cook', Y + 'eating/#cook', 'Cooking'], ['with', Y + 'doing/#with', 'Visiting']]],
-    ['cover', 'Turn a sentence into a question', 'Use this to teach question words. Students see which part of a statement each question asks about.', [['hide', Y + 'asking/', 'Who, what, where'], ['came', Y + 'asking/#came', 'Yes or no'], ['lessons/questions/thumb.jpg', 'lessons/questions/', 'More questions']]],
-    ['light', 'Stress one part of a sentence', 'Use this to teach emphasis. Students see how the word order changes when a different part of the sentence matters most.', [['lamp', Y + 'first/', 'Buying cloth'], ['lessons/feelings/thumb.jpg', 'lessons/feelings/', 'I am hungry']]],
-    ['touch', 'Label a picture', 'Use this to introduce a set of nouns that belong together. Students choose the order and can hear a word as often as they need.', [['chart', Y + 'body/#names', 'Body'], ['tree', Y + 'family-words/', 'Family'], ['mirror', Y + 'feelings/', 'Feelings'], ['yoruba/home/thumb.jpg', Y + 'home/', 'House']]],
-    ['fit', 'Describe things', 'Use this to teach adjectives. Students choose one and see everything it is true of.', [['which', Y + 'describing/#which', 'Size and colour']]],
-    ['slide', 'Show an order or a scale', 'Use this for words that only make sense next to each other, such as sizes, days or times of day.', [['size', Y + 'describing/', 'Size'], ['path', Y + 'days/', 'Days'], ['street', Y + 'greetings/', 'Time of day'], ['dye', Y + 'in-colour/', 'Colours']]],
-    ['count', 'Build numbers', 'Use this to show how larger numbers are made by adding to and subtracting from smaller ones.', [['ring', Y + 'counting/', '1 to 20'], ['tens', Y + 'counting/#tens', 'Tens to 100']]],
-    ['whose', 'Change who is speaking', 'Use this when the right word depends on who is speaking and to whom, as with family words and respect for elders.', [['five', Y + 'family-words/#five', 'Older and younger'], ['yoruba/brother-sister/thumb.jpg', Y + 'brother-sister/', 'Brother or sister?'], ['yoruba/thank-you/thumb.jpg', Y + 'thank-you/', 'Thank you']]],
-    ['open', 'Break a word into parts', 'Use this to explain a long word. Students who know the parts find it easier to remember.', [['seam', Y + 'at-home/#comein', 'Owner of the house'], ['art/proto_blocks.png', 'blocks/', 'More words']]],
-    ['join', 'Join two words', 'Use this when words sound different in fast speech from how they are written separately.', [['join', Y + 'after-the-verb/#join', 'Read + book'], ['kaaro', Y + 'greetings/#join', 'Good morning'], ['lectures/video/turn-fear.jpg', Y + 'feelings/#turn', 'I am afraid'], ['lectures/video/build-fire.jpg', 'sandbox/?make=pana,panapana', 'Put out a fire']]],
-    ['tone', 'Compare tones', 'Use this when students confuse words that differ only in tone.', [['tonelesson/thumb.jpg', 'tonelesson/', 'Low, middle, high'], ['agbara-tones/thumb.jpg', 'agbara-tones/', 'Sing up a storm']]],
-    ['film', 'Start with a short film', 'Use this to open a lesson or explain one point, when you do not need students to respond.', [['films/tones/thumb-smile.png', 'films/tones/?f=smile', 'Smile, please!'], ['films/drum/thumb.png', 'films/drum/', 'The drum says it'], ['films/words/thumbs/jo_dance.jpg', 'films/words/', 'Word films']]]]],
-  ['check', 'Check', 'in class', 'They know today’s words', 'Use these after you have taught something, to see who has understood. The first ones are easiest.', [
-    ['build', 'Match a sentence to pictures', 'Checks that students understand the verb and the noun, not just one of them. They do not have to speak yet.', [['two-make', 'pairs/?s=clothes&m=make', 'Wash and put on'], ['pair-make', 'pairs/?s=animals&m=make', 'Sleep and eat']]],
-    ['missing', 'Fill in the missing word', 'Checks one word or form at a time. It is quick enough for the end of a lesson.', [['gate', Y + 'asking/#gate', 'Yes or no'], ['dgate', Y + 'describing/#gate', 'Describing'], ['set', Y + 'days/#gate', 'Clock times']]],
-    ['request', 'Follow an instruction', 'Checks understanding of commands and place words. Students answer by acting, so shy students can take part.', [['orders', Y + 'doing/#orders', 'Bring and take'], ['space-where/thumb.jpg', 'space-where/', 'Place words']]],
-    ['say', 'Describe what is happening', 'Checks whether students can produce the sentence themselves. Use it after they can match sentences to pictures.', [['two-say', 'pairs/?s=clothes&m=say', 'Wash and put on'], ['pair-say', 'pairs/?s=animals&m=say', 'Sleep and eat']]],
-    ['guess', 'Work out a new word', 'Checks whether students have understood how words are built, and not only memorized the examples.', [['cold', Y + 'creatures/#cold', 'Animals'], ['gcold', Y + 'greetings/#cold', 'Greetings']]],
-    ['make', 'Make new sentences', 'Lets students use a pattern with words you did not practise together.', [['art/proto_studio.png', 'studio/', 'Sticker studio'], ['art/game_magic.png', 'magic/', 'Word magic']]]]],
-  ['before', 'Prepare', 'at home, before class', 'They only listen', 'Assign these before a lesson. When you teach what the words mean, students will already be able to hear them.', [
-    ['syllables', 'Hear the syllables', 'Helps students catch every part of a new word, so that it is easier to recognize and say in class.', [['climb/thumb.jpg', 'climb/', 'Up, Goat!'], ['art/game_train.png', 'train/', 'Word train'], ['stack/thumb.jpg', 'stack/', 'Stack the cloth'], ['art/game_river.png', 'river/', 'River crossing'], ['art/game_drum.png', 'drum/', 'Beat the drum']]],
-    ['tune', 'Hear the tones', 'Helps students notice when the voice goes up or down, before you teach the tone marks.', [['dundun/thumb.jpg', 'dundun/', 'Talking drum'], ['tonerun/thumb.jpg', 'tonerun/', 'Run the tune']]],
-    ['meet', 'Match new words to pictures', 'Gives students a first idea of what the new words mean, so you can spend class time using them.', [['art/game_visit.png', 'visit/', 'Who came to visit?'], ['art/game_fish.png', 'fish/', 'Fishing with Grandma'], ['window/thumb.png', 'window/', 'At the window']]]]],
-  ['after', 'Review', 'at home, after class', 'They know earlier words', 'Assign these after a lesson, so that students do not forget earlier words while they learn new ones.', [
-    ['choose', 'Recognize words by ear', 'Tests single words from earlier lessons. Assign it when students need more practice with vocabulary.', [['art/game_rally.png', 'rally/', 'Gate rally'], ['art/game_giant.png', 'giant/', 'Tickle the giant'], ['art/game_errand.png', 'errand/', 'Grandma’s errand'], ['art/game_where.png', 'where/', 'Where it happens']]],
-    ['sentence', 'Understand sentences by ear', 'Tests known words inside sentences. Assign it when students know the words but cannot yet follow speech.', [['art/game_windows.png', 'windows/', 'Windows'], ['art/game_theatre.png', 'theatre/', 'Puppet theatre'], ['rush/thumb.jpg', 'rush/', 'Lunch rush'], ['space-kitchen/thumb.jpg', 'space-kitchen/', 'Help Father cook']]],
-    ['parts', 'Combine known words', 'Tests whether students can use words they know to understand a longer one.', [['art/game_family.png', 'family/', 'Family photo'], ['art/game_together.png', 'together/', 'Put it together']]],
-    ['group', 'Play with other people', 'Gives students a reason to use Yorùbá with family or friends.', [['ayo/thumb.png', 'ayo/', 'Sowing board'], ['art/proto_forehead.png', 'forehead/', 'Orí!'], ['packs/thumb.jpg', 'packs/', 'Word sheets']]]]],
-  ['long', 'Explore', 'longer activities', 'They know many words', 'These need more time and mix several skills, so they are not suited to a single slide.', [
-    ['room', 'Explore a 3D scene', 'Brings many words from one topic together. Use it at the end of a unit, or for students who finish early.', [['room3d/thumb.jpg', 'room3d/', 'The room'], ['space-day/thumb.jpg', 'space-day/', 'A day at home'], ['space-street/thumb.jpg', 'space-street/', 'The street'], ['space-change/thumb.jpg', 'space-change/', 'Change one thing, in a room']]],
-    ['story', 'Follow a story', 'Practises following several sentences in a row. Use it when students are comfortable with single sentences.', [['story/thumb-dog.jpg', 'story/?s=dog', 'The little dog'], ['space-story/thumb.jpg', 'space-story/', 'The little dog, on stage'], ['yoruba/heads-together/thumb.jpg', Y + 'heads-together/', 'Let’s put our heads together']]],
-    ['words', 'Explore word families', 'Shows how words from different lessons are related. Best for students who already know some of them.', [['wordweb/thumb.jpg', 'wordweb/', 'The word web'], ['space-words/thumb.jpg', 'space-words/', 'The house of words'], ['space-class/thumb.jpg', 'space-class/', 'The classroom'], ['sandbox/thumb.jpg', 'sandbox/', 'The yard'], ['words', Y + 'after-the-verb/#words', '57 words']]],
-    ['class', 'Teach a class online', 'For online lessons. You lead, and up to six students take turns on their own screens.', [['class/thumb.jpg', 'class/', 'Our class']]]]]
+  ['show', 'Introduce', 'in class', 'No knowledge needed', [
+    ['two', 'Combine verbs and nouns', [['two', 'pairs/', 'Wash and put on'], ['pair', 'pairs/?s=animals', 'Sleep and eat']]],
+    ['change', 'Swap one word in a sentence', [['table', Y + 'eating/', 'Food'], ['bring', Y + 'doing/', 'Bring and take'], ['art/proto_patterns.png', 'patterns/', 'Full or empty']]],
+    ['do', 'Act out a sentence', [['sweep', Y + 'at-home/#sweep', 'Sweeping'], ['cook', Y + 'eating/#cook', 'Cooking'], ['with', Y + 'doing/#with', 'Visiting']]],
+    ['touch', 'Label a picture', [['chart', Y + 'body/#names', 'Body'], ['tree', Y + 'family-words/', 'Family'], ['mirror', Y + 'feelings/', 'Feelings'], ['yoruba/home/thumb.jpg', Y + 'home/', 'House']]],
+    ['fit', 'Describe and compare', [['which', Y + 'describing/#which', 'Size and colour']]],
+    ['slide', 'Show an order or a scale', [['size', Y + 'describing/', 'Size'], ['path', Y + 'days/', 'Days'], ['street', Y + 'greetings/', 'Time of day'], ['dye', Y + 'in-colour/', 'Colours']]],
+    ['count', 'Build numbers', [['ring', Y + 'counting/', '1 to 20'], ['tens', Y + 'counting/#tens', 'Tens to 100']]],
+    ['whose', 'Change who is speaking', [['five', Y + 'family-words/#five', 'Older and younger'], ['yoruba/brother-sister/thumb.jpg', Y + 'brother-sister/', 'Brother or sister?'], ['yoruba/thank-you/thumb.jpg', Y + 'thank-you/', 'Thank you']]],
+    ['cover', 'Turn a sentence into a question', [['hide', Y + 'asking/', 'Who, what, where'], ['came', Y + 'asking/#came', 'Yes or no'], ['lessons/questions/thumb.jpg', 'lessons/questions/', 'More questions']]],
+    ['light', 'Stress one part of a sentence', [['lamp', Y + 'first/', 'Buying cloth'], ['lessons/feelings/thumb.jpg', 'lessons/feelings/', 'I am hungry']]],
+    ['open', 'Break a word into parts', [['seam', Y + 'at-home/#comein', 'Owner of the house'], ['art/proto_blocks.png', 'blocks/', 'More words']]],
+    ['join', 'Join two words', [['join', Y + 'after-the-verb/#join', 'Read + book'], ['kaaro', Y + 'greetings/#join', 'Good morning'], ['lectures/video/turn-fear.jpg', Y + 'feelings/#turn', 'I am afraid'], ['lectures/video/build-fire.jpg', 'sandbox/?make=pana,panapana', 'Put out a fire']]],
+    ['tone', 'Compare tones', [['tonelesson/thumb.jpg', 'tonelesson/', 'Low, middle, high'], ['agbara-tones/thumb.jpg', 'agbara-tones/', 'Sing up a storm']]],
+    ['film', 'Start with a short film', [['films/tones/thumb-smile.png', 'films/tones/?f=smile', 'Smile, please!'], ['films/drum/thumb.png', 'films/drum/', 'The drum says it'], ['films/words/thumbs/jo_dance.jpg', 'films/words/', 'Word films']]]]],
+  ['check', 'Check', 'in class', 'They know today’s words', [
+    ['build', 'Match a sentence to pictures', [['two-make', 'pairs/?s=clothes&m=make', 'Wash and put on'], ['pair-make', 'pairs/?s=animals&m=make', 'Sleep and eat']]],
+    ['missing', 'Fill in the missing word', [['gate', Y + 'asking/#gate', 'Yes or no'], ['dgate', Y + 'describing/#gate', 'Describing'], ['set', Y + 'days/#gate', 'Clock times']]],
+    ['request', 'Follow an instruction', [['orders', Y + 'doing/#orders', 'Bring and take'], ['space-where/thumb.jpg', 'space-where/', 'Place words']]],
+    ['say', 'Describe what is happening', [['two-say', 'pairs/?s=clothes&m=say', 'Wash and put on'], ['pair-say', 'pairs/?s=animals&m=say', 'Sleep and eat']]],
+    ['guess', 'Work out a new word', [['cold', Y + 'creatures/#cold', 'Animals'], ['gcold', Y + 'greetings/#cold', 'Greetings']]],
+    ['make', 'Make new sentences', [['art/proto_studio.png', 'studio/', 'Sticker studio'], ['art/game_magic.png', 'magic/', 'Word magic']]]]],
+  ['before', 'Prepare', 'at home, before class', 'They only listen', [
+    ['syllables', 'Hear the syllables', [['climb/thumb.jpg', 'climb/', 'Up, Goat!'], ['art/game_train.png', 'train/', 'Word train'], ['stack/thumb.jpg', 'stack/', 'Stack the cloth'], ['art/game_river.png', 'river/', 'River crossing'], ['art/game_drum.png', 'drum/', 'Beat the drum']]],
+    ['tune', 'Hear the tones', [['dundun/thumb.jpg', 'dundun/', 'Talking drum'], ['tonerun/thumb.jpg', 'tonerun/', 'Run the tune']]],
+    ['meet', 'Match new words to pictures', [['art/game_visit.png', 'visit/', 'Who came to visit?'], ['art/game_fish.png', 'fish/', 'Fishing with Grandma'], ['window/thumb.png', 'window/', 'At the window']]]]],
+  ['after', 'Review', 'at home, after class', 'They know earlier words', [
+    ['choose', 'Recognize words by ear', [['art/game_rally.png', 'rally/', 'Gate rally'], ['art/game_giant.png', 'giant/', 'Tickle the giant'], ['art/game_errand.png', 'errand/', 'Grandma’s errand'], ['art/game_where.png', 'where/', 'Where it happens']]],
+    ['sentence', 'Understand sentences by ear', [['art/game_windows.png', 'windows/', 'Windows'], ['art/game_theatre.png', 'theatre/', 'Puppet theatre'], ['rush/thumb.jpg', 'rush/', 'Lunch rush'], ['space-kitchen/thumb.jpg', 'space-kitchen/', 'Help Father cook']]],
+    ['parts', 'Combine known words', [['art/game_family.png', 'family/', 'Family photo'], ['art/game_together.png', 'together/', 'Put it together']]],
+    ['group', 'Play with other people', [['ayo/thumb.png', 'ayo/', 'Sowing board'], ['art/proto_forehead.png', 'forehead/', 'Orí!'], ['packs/thumb.jpg', 'packs/', 'Word sheets']]]]],
+  ['long', 'Explore', 'longer activities', 'They know many words', [
+    ['room', 'Explore a 3D scene', [['room3d/thumb.jpg', 'room3d/', 'The room'], ['space-day/thumb.jpg', 'space-day/', 'A day at home'], ['space-street/thumb.jpg', 'space-street/', 'The street'], ['space-change/thumb.jpg', 'space-change/', 'Change one thing, in a room']]],
+    ['story', 'Follow a story', [['story/thumb-dog.jpg', 'story/?s=dog', 'The little dog'], ['space-story/thumb.jpg', 'space-story/', 'The little dog, on stage'], ['yoruba/heads-together/thumb.jpg', Y + 'heads-together/', 'Let’s put our heads together']]],
+    ['words', 'Explore word families', [['wordweb/thumb.jpg', 'wordweb/', 'The word web'], ['space-words/thumb.jpg', 'space-words/', 'The house of words'], ['space-class/thumb.jpg', 'space-class/', 'The classroom'], ['sandbox/thumb.jpg', 'sandbox/', 'The yard'], ['words', Y + 'after-the-verb/#words', '57 words']]],
+    ['class', 'Teach a class online', [['class/thumb.jpg', 'class/', 'Our class']]]]]
 ];
-// Headings inside a long part, each before the kind named.
-const HEADS = { two: 'Sentences', touch: 'Vocabulary', open: 'How words are built and said' };
-const all = PARTS.flatMap((p) => p[5]), bad = []; if (new Set([...all, ...PARTS].map((s) => s[0])).size !== all.length + PARTS.length) bad.push('an id is used twice');
+const all = PARTS.flatMap((p) => p[4]), bad = []; if (new Set([...all, ...PARTS].map((s) => s[0])).size !== all.length + PARTS.length) bad.push('an id is used twice');
 const src = (p) => (p.includes('/') ? '../' + p : `img/${p}.jpg`);
 const check = ([pic, href]) => { const [file, hash] = href.split('#'), dir = path.join(G, file.split('?')[0], 'index.html'); if (!fs.existsSync(path.join(HERE, src(pic)))) bad.push('no picture ' + pic); if (!fs.existsSync(dir)) bad.push('no page ' + href); else if (hash && !fs.readFileSync(dir, 'utf8').includes(`id="${hash}"`)) bad.push('no place ' + href); };
-const card = ([id, title, use, ex]) => { ex.forEach(check); return `<li id="${id}"><a class="pic" href="../${ex[0][1]}" tabindex="-1" aria-hidden="true"><img src="${src(ex[0][0])}" alt="" loading="lazy"></a><div><h4>${title}</h4><p>${use}</p><p class="ex"><span>${ex.length > 1 ? 'Examples' : 'Example'}:</span>${ex.map(([, href, name]) => `<a href="../${href}">${name}</a>`).join('')}</p></div></li>`; };
+const card = ([id, title, ex]) => { ex.forEach(check); return `<li id="${id}"><a class="pic" href="../${ex[0][1]}" tabindex="-1" aria-hidden="true"><img src="${src(ex[0][0])}" alt="" loading="lazy"></a><h3>${title}</h3><p>${ex.map(([, href, name]) => `<a href="../${href}">${name}</a>`).join('')}</p></li>`; };
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -64,7 +61,7 @@ const html = `<!doctype html>
 <h1>Interactive pictures for teachers</h1>
 <p>Each can be made again with other words.</p>
 <nav class="tabs" aria-label="When you use it">${PARTS.map(([id, name, when, know]) => `<a href="#${id}"><b>${name}</b><span>${when}</span><i>${know}</i></a>`).join('')}</nav>
-${PARTS.map(([id, name, when, , use, kinds]) => `<section id="${id}" class="part"><h2>${name}, ${when}</h2>\n<p class="use">${use}</p>\n${kinds.map((k, i) => `${HEADS[k[0]] ? `${i ? '</ul>\n' : ''}<h3 class="group">${HEADS[k[0]]}</h3>\n` : ''}${HEADS[k[0]] || !i ? '<ul class="cards">' : ''}${card(k)}`).join('\n')}</ul></section>`).join('\n')}
+${PARTS.map(([id, name, when, , kinds]) => `<section id="${id}" class="part"><h2>${name}, ${when}</h2>\n<ul class="cards">${kinds.map(card).join('\n')}</ul></section>`).join('\n')}
 <script>
 // One part at a time. A link to a card opens the part it is in. Without this script every part is shown.
 document.documentElement.classList.add('one');
@@ -78,4 +75,4 @@ for (const t of tabs) t.onclick = (e) => { e.preventDefault(); history.replaceSt
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 const out = path.join(HERE, 'index.html');
 if (process.argv.includes('--check')) { if (fs.readFileSync(out, 'utf8') !== html) { console.error('index.html is out of date'); process.exit(1); } } else fs.writeFileSync(out, html);
-console.log(`${all.length} kinds, ${all.reduce((n, s) => n + s[3].length, 0)} examples`);
+console.log(`${all.length} kinds, ${all.reduce((n, s) => n + s[2].length, 0)} examples`);

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive slides for a live class</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root { color-scheme: light; } * { box-sizing: border-box; }
+body { margin: 0; padding: 12px 20px 24px; font: 1.05rem/1.45 "Andika", system-ui, sans-serif; background: #fff8ec; color: #2b2118; } a { color: #1f5b95; } h1 { font-size: 1.6rem; margin: 4px 0; } p { max-width: 62em; margin: 6px 0 14px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 300px 300px; gap: 18px; align-items: start; } h2 { font-size: 1.1rem; margin: 0 0 6px; } iframe { display: block; width: 100%; border: 3px solid #2b2118; border-radius: 12px; background: #fff; } #t { height: min(76vh, 640px); } .s { height: 520px; }
+@media (max-width: 1100px) { main { grid-template-columns: 1fr 1fr; } main section:first-child { grid-column: 1 / -1; } } @media (max-width: 560px) { body { padding: 10px; } main { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a href="../teachers/">For teachers</a>
+<h1>Interactive slides for a live class</h1>
+<p>Five slides of five kinds: a standard slide, an animation the teacher plays, one student choosing for everybody, a question everybody answers, and one board for the whole class. Here you can try the teacher’s screen and two students’ screens side by side. In a real class they are on different devices.</p>
+<main>
+<section><h2>The teacher</h2><iframe id="t" title="The teacher’s screen" allow="autoplay"></iframe></section>
+<section><h2>Student 1</h2><iframe class="s" title="Student 1’s screen" allow="autoplay"></iframe></section>
+<section><h2>Student 2</h2><iframe class="s" title="Student 2’s screen" allow="autoplay"></iframe></section>
+</main>
+<script defer src="../media-map.08457471118a.js"></script>
+<script>
+{ const room = Math.random().toString(36).slice(2), [t, a, b] = document.querySelectorAll('iframe'); t.src = 'deck.html?as=teacher&room=' + room; a.src = 'deck.html?as=student&n=1&room=' + room; b.src = 'deck.html?as=student&n=2&room=' + room; }
+</script>
+</body>
+</html>
