@@ -5,4 +5,6 @@ import * as say from './say.js';
 import * as play from './play.js';
 import * as look from './look.js';
 import * as words from './words.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds };
+import * as film from './film.js';
+import * as change from './change.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds };

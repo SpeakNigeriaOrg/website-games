@@ -1,6 +1,7 @@
 // Slides for a live class. Everybody's screen shows the same slide, drawn by the same code from the same small state S:
 //   S.c the class (classes/index.js), S.i the slide, S.s[i] what has happened on it, S.t how many turns each child has had.
 // The teacher's page holds the one true state. A child's touch is a wish: it goes to the teacher's page, which decides and tells everybody.
+// A kind with once: true gives one move a turn.
 // What only the teacher may see stands in one place, the lilac strip under the slide, and nowhere else. In it one orange button is always the next thing to do.
 // The kinds of slide are in kinds/: { start(d), build(box, d, x) -> update(s), wish(s, from, a, d, x), strip(s, d, x) -> { say, tell, seen, turn, next, more } }.
 import { CLASSES } from './classes/index.js';
@@ -16,19 +17,21 @@ const change = (f) => { if (!lead() || !S || !lesson) return; f(st()); tell(); }
 const x = { get lead() { return lead(); }, get me() { return me; }, get users() { return users; }, get turns() { return S.t; }, name, sound, change, draw: () => draw(), plain, get s() { return S && st(); },
   wish(a) { a = { ...a, i: S.i, c: S.c }; if (lead()) heard(me.id, a, false); else link.wish(a); },
   /** may this device touch the slide? The teacher always may. */
-  may: (s = st()) => lead() || s.who === 'all' || (!!s.who && s.who === me?.id), mine: (s = st()) => !!s.who && s.who === me?.id && !lead(),
+  may: (s = st()) => lead() || ((s.who === 'all' || (!!s.who && s.who === me?.id)) && !x.spent(s)),
+  /** in some games a turn is one move (once: true). A child who has made it waits for another turn; the teacher's own touches do not count */
+  spent: (s = st(), id = me?.id) => !!kind().once && !!s.had?.includes(id), mine: (s = st()) => !!s.who && s.who === me?.id && !lead(),
   /** the line at the top of a slide that is done by turns; the same words for everybody but the child whose turn it is */
-  whose: (s, all = 'Everybody') => s.who === 'all' ? `${all}!` : s.who ? (x.mine(s) ? 'Your turn!' : `${name(s.who)}’s turn`) : '',
+  whose: (s, all = 'Everybody') => x.spent(s) && !lead() && (s.who === 'all' || s.who === me?.id) ? 'Thank you! Now watch.' : s.who === 'all' ? `${all}!` : s.who ? (x.mine(s) ? 'Your turn!' : `${name(s.who)}’s turn`) : '',
   /** the child who has had the fewest turns, in the order in which they came */
   nextChild(s) { const others = users.filter((u) => u.id !== s?.who); return (others.length ? others : users).reduce((a, b) => (!a || (S.t[b.id] ?? 0) < (S.t[a.id] ?? 0) ? b : a), null)?.id ?? null; },
-  give(who, more) { change((s) => { s.who = who; s.did = 0; s.given = (s.given ?? 0) + 1; if (who && who !== 'all') S.t[who] = (S.t[who] ?? 0) + 1; more?.(s); }); }, answers: new Map() };
+  give(who, more) { change((s) => { s.who = who; s.did = 0; s.had = []; s.given = (s.given ?? 0) + 1; if (who && who !== 'all') S.t[who] = (S.t[who] ?? 0) + 1; more?.(s); }); }, answers: new Map() };
 
-async function open(c) { if (lesson?.c === c) return true; const n = ++asked, info = CLASSES[c - 1]; if (!info) return false; const m = await info.load().catch(() => null); if (n !== asked) return false; if (!m) { setTimeout(() => { if (S?.c === c && lesson?.c !== c) open(c).then(draw); }, 1500); return false; } lesson = { c, info, slides: m.default }; return true; }
+async function open(c) { if (lesson?.c === c) return true; const n = ++asked, info = CLASSES[c - 1]; if (!info) return false; const m = await info.load().catch(() => null); if (n !== asked) return false; if (!m) { setTimeout(() => { if (S?.c === c && lesson?.c !== c) open(c).then(draw); }, 1500); return false; } if (m.default.some((d) => !KINDS[d.kind]) && !sessionStorage.fresh) { sessionStorage.fresh = 1; location.reload(); return false; } delete sessionStorage.fresh; /* the page is older than the class: fetch the page again */ lesson = { c, info, slides: m.default }; return true; }
 async function choose(c) { if (!lead()) return; choosing = false; if (!await open(c)) return; x.answers.clear(); S = { c, i: 0, s: {}, t: S?.t ?? {}, n: S?.n, v: 2 }; begin(); tell(); }
 function begin() { if (!st()) S.s[S.i] = { ...KINDS[slide().kind].start(slide(), x) }; }
 function go(i) { if (!lesson || i < 0 || i >= lesson.slides.length) return; x.answers.clear(); S.i = i; begin(); const s = st(); if (s.who) s.who = null; kind().enter?.(s, slide(), x); tell(); }
 /** old: sent before this page was loaded; only answers to an open question still count then */
-function heard(from, a, old) { if (!lead() || !S || !lesson || !a || a.i !== S.i || a.c !== S.c) return; const s = st(), k = kind(); if (old && !k.keeps) return; if (k.turns && from !== me.id && s.who !== 'all' && s.who !== from) return; if (k.wish?.(s, from, a, slide(), x) !== false) tell(); }
+function heard(from, a, old) { if (!lead() || !S || !lesson || !a || a.i !== S.i || a.c !== S.c) return; const s = st(), k = kind(); if (old && !k.keeps) return; if (k.turns && from !== me.id && s.who !== 'all' && s.who !== from) return; if (from !== me.id && x.spent(s, from)) return; const did = s.did; s.did = 0; const heeded = k.wish?.(s, from, a, slide(), x) !== false; if (k.once && s.did && from !== me.id) s.had = [...(s.had ?? []), from]; s.did ||= did; if (heeded) tell(); }
 
 // ---------------------------------------------------------------- the strip: everything that only the teacher sees
 function strip() {
@@ -48,7 +51,7 @@ function draw() {
   if (!me || !S || !S.c || lesson?.c !== S.c) { if (shown !== 'wait') { stop?.(); stop = null; shown = 'wait'; box.className = 'wait'; box.replaceChildren(el('p', { textContent: 'Your teacher is choosing today’s class.' })); } if (S?.c && lesson?.c !== S.c) open(S.c).then((ok) => { if (ok) draw(); }); strip(); return; }
   const id = `${S.c}/${S.i}`; if (!st()) { strip(); return; }
   if (shown !== id) { stop?.(); shown = id; box.replaceChildren(); box.className = slide().kind + (slide().look ? ' ' + slide().look : ''); const made = kind().build(box, slide(), x); update = made.update ?? made; stop = made.stop ?? null; fetchAhead(lesson.slides[S.i + 1]); }
-  box.classList.toggle('mine', x.mine()); update(st()); strip();
+  box.classList.toggle('mine', x.mine() && x.may()); update(st()); strip();
 }
 const link = connect({
   state(s, first) { if (lead() && S) return; if (s && s.v !== 2) s = null; empty = !s; if (s) S = s; else if (lead()) S = { c: null, i: 0, s: {}, t: {}, v: 2 }; draw(); if (lead() && !s) tell(); },
