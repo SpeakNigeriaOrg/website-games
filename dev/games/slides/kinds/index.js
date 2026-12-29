@@ -9,4 +9,5 @@ import * as film from './film.js';
 import * as change from './change.js';
 import * as scene from './scene.js';
 import * as tree from './tree.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds };
+import * as year from './year.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds };

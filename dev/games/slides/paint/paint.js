@@ -56,6 +56,8 @@ JOBS.on = { names: () => Object.keys(CLOSE), make(part) { const who = 'child', H
 const closeUps = {};
 /** portraits for the family tree: head and shoulders */
 JOBS.faces = { names: () => ['dad', 'mum', 'grandpa', 'grandma', 'oldman', 'oldwoman', 'child', 'friend', 'small', 'tall', 'uncle', 'miss', 'cousin', 'cousin2'], make(who) { const H = measures(who).H, kid = /child|friend|small|tall|cousin/.test(who), k = 520 / H; return { [`face-${who}.webp`]: url(crop(still(who, 'smile', 0, [-H * .85, -H * 1.4, H * 1.7, H * 1.5], k), kid ? .56 : .42, 240)) }; } };
+/** the year: the twelve months in a ring */
+JOBS.ring = { names: () => ['yearring'], make() { const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = cv.height = 360; for (let i = 0; i < 12; i++) { const a = (i - 3) * Math.PI / 6; g.drawImage(painted('month' + (i + 1), draw('month' + (i + 1)), [0, 0, 200, 200], 1.8), 180 + Math.cos(a) * 138 - 38, 180 + Math.sin(a) * 138 - 38, 76, 76); } return url(cv); } };
 JOBS.folk = { names: () => [...Object.keys(FOLK), ...Object.keys(GROUPS), ...Object.keys(KIN)], make: (n) => GROUPS[n] ? together(GROUPS[n]) : KIN[n] ? kin(n) : folk(n) };
 // the yard at night and its drum, out of the Talking Drum game: six drums side by side, low, middle, high, each at rest and struck
 JOBS.yard = { names: () => ['yard', 'yardwide', 'drum'], make(n) { const cv = document.createElement('canvas');

@@ -4,11 +4,11 @@ import { people } from '../people.js';
 import { W } from '../words.js';
 import { place } from '../places.js';
 import { verb, ing, flies } from './say.js';
-const fresh = { got: 0, done: false, tally: {} }, seen = (x, right) => [...x.answers].map(([id, w]) => [x.name(id), w === right]), count = (x) => `${x.answers.size} of ${x.users.length} have answered.`;
+export const fresh = { got: 0, done: false, tally: {} }, seen = (x, right) => [...x.answers].map(([id, w]) => [x.name(id), w === right]), count = (x) => `${x.answers.size} of ${x.users.length} have answered.`;
 /** the answers are shown to everybody together */
-const reveal = (x, right, more) => x.change((t) => { t.done = true; t.tally = {}; for (const w of x.answers.values()) t.tally[w] = (t.tally[w] ?? 0) + 1; more?.(t, right); });
-const onward = (x) => x.change((t) => { x.answers.clear(); Object.assign(t, fresh, { q: t.q + 1, r: t.r + 1 }); });
-const enter = (s) => { if (!s.done) { s.got = 0; s.r++; } };
+export const reveal = (x, right, more) => x.change((t) => { t.done = true; t.tally = {}; for (const w of x.answers.values()) t.tally[w] = (t.tally[w] ?? 0) + 1; more?.(t, right); });
+export const onward = (x) => x.change((t) => { x.answers.clear(); Object.assign(t, fresh, { q: t.q + 1, r: t.r + 1 }); });
+export const enter = (s) => { if (!s.done) { s.got = 0; s.r++; } };
 const said = ([who, act]) => [{ w: who }, 'ń', ...verb(act)], saidEn = ([who, act]) => `${W[who].the ?? W[who].en} is ${ing(who, act)}.`;
 export const kinds = {
   // Night has come and the house is dark. The teacher says a word; its window lights up when the class has found it. items: six words
