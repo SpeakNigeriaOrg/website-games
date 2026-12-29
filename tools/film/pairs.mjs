@@ -1,4 +1,4 @@
-// Makes the short films and the button pictures of the slide "Two verbs" (dev/games/pairs/): one film for every verb with every thing.
+// Makes the short films and the button pictures of the slide "Combine verbs and nouns" (dev/games/pairs/): one film for every verb with every thing.
 //   node tools/film/pairs.mjs [verb-thing ...]     (the dev server must be running: node tools/devcheck/serve.mjs dev/games 8000)
 import { spawn, spawnSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { openPage, sleep, BASE } from '../devcheck/measure.mjs';

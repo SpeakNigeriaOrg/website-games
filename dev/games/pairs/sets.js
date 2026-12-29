@@ -1,4 +1,4 @@
-// The sets of the slide "Two verbs". A new set is two verbs, a few nouns, and one film for every verb with every noun: <films>/<file(verb, noun)>.mp4 and .jpg.
+// The sets of the slide "Combine verbs and nouns". A new set is two verbs, a few nouns, and one film for every verb with every noun: <films>/<file(verb, noun)>.mp4 and .jpg.
 // id: the word in the kit, for its recording. A verb's `said` is its form in the sentence, when that is not the form it has alone: fọ̀, but fọ aṣọ.
 // Forms: fọ aṣọ, a recorded example of the dictionary; wọ aṣọ, Wiktionary; wọ bàtà, dé fìlà, Yorùbá Yé Mi; wọ ṣòkòtò, the same book (notes-yemi.md).
 import { SAY } from '../combo_say.js';
