@@ -128,25 +128,13 @@ const html = `<!doctype html>
 </head>
 <body>
 <a class="back" href="../">All the games and lessons</a>
-<h1>Interactive pictures you can ask for</h1>
-<p class="lead">Here are the ${all.length} kinds of interactive picture we have, with examples to try. If one would suit something you teach, ask us for one like it, with your own words and sentences.</p>
+<h1>Interactive pictures for teachers</h1>
+<p class="lead">Here are the ${all.length} kinds of interactive picture we have, with examples to try. Any of them can be made again with other words and sentences.</p>
 <p>In some examples, not every word has been recorded yet.</p>
-<p class="links"><a href="#ask">How to ask</a> &nbsp; <a href="../lectures/">Videos and pictures for lectures</a></p>
+<p class="links"><a href="../lectures/">Videos and pictures for lectures</a></p>
 <h2>What are you teaching?</h2>
 <dl class="needs">${NEEDS.map(([n, ids]) => `<div><dt>${n}</dt><dd>${ids.map((i) => `<a href="#${i}">${no(i)}. ${called(i)}</a>`).join('')}</dd></div>`).join('\n')}</dl>
 ${GROUPS.map(([g, s]) => `<h2>${g}</h2>\n${s.map(style).join('\n')}`).join('\n')}
-<section id="ask"><h2>How to ask for one</h2>
-<p>Send us these four things:</p>
-<ol><li><b>The kind of picture.</b> Give its number and name.</li><li><b>Your words or sentences.</b> Write them in Yorùbá with tone marks, and in English.</li><li><b>What the student should notice.</b> One thing is best.</li><li><b>What the picture should show.</b> Who is in it, where they are and what they do.</li></ol>
-<div class="sample"><h3>An example</h3><dl><dt>Kind</dt><dd>${no('cover')}. ${called('cover')}</dd><dt>Sentence</dt><dd><span lang="yo">Màmá ra aṣọ ní ọjà.</span> Mother bought cloth at the market.</dd><dt>Notice</dt><dd>To ask who did it, <span lang="yo">ta ló</span> goes where <span lang="yo">Màmá</span> was.</dd><dt>Picture</dt><dd>A mother, some cloth and a market, each with a blind that covers it.</dd></dl><a href="../yoruba/asking/">See what this became</a></div>
-<p><button type="button" id="copy">Copy a blank form</button> <span id="copied" role="status"></span></p>
-<p>If none of these fit, tell us what you want students to understand. We can work out a new kind.</p>
-<p>We can make a picture before its words are recorded. Until then, it shows the words without sound.</p></section>
-<script>
-const form = ${JSON.stringify('Kind of picture (number and name):\n\nWords or sentences, in Yorùbá with tone marks and in English:\n\nWhat the student should notice:\n\nWhat the picture should show:\n')};
-document.getElementById('copy').onclick = async () => { const says = document.getElementById('copied');
-  try { await navigator.clipboard.writeText(form); says.textContent = 'Copied. Paste it into an email or a message.'; } catch { says.textContent = 'It could not be copied. The four things are listed above.'; } };
-</script>
 </body>
 </html>
 `;

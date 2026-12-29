@@ -51,7 +51,7 @@ const KINDS = [
 const STILLS = [['body', 'Parts of the body', 'The names in red have a recording.'], ['family', 'Two families', 'The father’s side and the mother’s side.'], ['feelings', 'Feelings', 'We can make one for each of twelve feelings.'], ['numbers', 'Sixteen', 'Four less than twenty.'], ['pots', 'Dye pots', 'We can make one for each pot.'], ['street', 'A street in the morning', 'We can make one for each time of day.']];
 // Not made yet. Each uses something that already works.
 const IDEAS = [['Your own sentence on the drum', 'The drum plays the tune of a sentence you choose. We need a clear recording of it.'], ['The line of the voice', 'A line is drawn while somebody speaks, so that students see the voice rise and fall.'], ['English beside Yorùbá', 'Two sentences side by side, with lines from each word to its match.'], ['A family that grows', 'People appear one at a time, each with the word for them.'],
-  ['Another word built from its pieces', 'Send us any word made of smaller words. We need the pieces, and an idea of what each one looks like.'], ['One verb, many meanings', 'The same verb with one object after another, and a picture for each.'], ['A walk through a 3D room', 'The view moves round a room and stops at each thing as it is named.'], ['A proverb', 'The proverb is acted out first. Then its words appear.'], ['A story behind a word', 'A folk tale told in a few scenes, and the word that came from it.']];
+  ['Another word built from its pieces', 'Any word made of smaller words, with a picture for each piece.'], ['One verb, many meanings', 'The same verb with one object after another, and a picture for each.'], ['A walk through a 3D room', 'The view moves round a room and stops at each thing as it is named.'], ['A proverb', 'The proverb is acted out first. Then its words appear.'], ['A story behind a word', 'A folk tale told in a few scenes, and the word that came from it.']];
 const bad = [], first = new Set();
 const place = (href) => { const [file, hash] = href.split('#'), f = path.join(G, file.split('?')[0], 'index.html'); if (!fs.existsSync(f)) bad.push('no page ' + href); else if (hash && !fs.readFileSync(f, 'utf8').includes(`id="${hash}"`)) bad.push('no place ' + href); return '../' + href; };
 const clip = ([id, name, does, from]) => { const v = LIST[id]; if (!v || !fs.existsSync(path.join(HERE, 'video', id + '.mp4'))) { bad.push('no video ' + id); return ''; } first.add(id);
@@ -75,9 +75,9 @@ const html = `<!doctype html>
 <body>
 <a class="back" href="../">All the games and lessons</a>
 <h1>Videos and pictures for lectures</h1>
-<p class="lead">These ${videos} short videos play by themselves. Show them from this page, or download them and put them in your slides. If one would suit your lecture, ask us for one like it, with your own words and sentences.</p>
+<p class="lead">These ${videos} short videos play by themselves. Show them from this page, or download them and put them in your slides. Any of them can be made again with other words and sentences.</p>
 <p>Most take less than 20 seconds. Where there is no sound, you can talk over the video. Click a video to stop it on any picture.</p>
-<nav class="links" aria-label="On this page">${KINDS.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}<a href="#stills">Pictures for slides</a><a href="#ideas">What else we could make</a><a href="#ask">How to ask</a></nav>
+<nav class="links" aria-label="On this page">${KINDS.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}<a href="#stills">Pictures for slides</a><a href="#ideas">What else we could make</a></nav>
 ${KINDS.map(([id, name, does, suits, clips]) => `<section class="style" id="${id}"><h2>${name}</h2>
 <p>${does}</p><p class="suits"><b>Good for:</b> ${suits}</p>
 <ul class="clips">${clips.map(clip).join('\n')}</ul></section>`).join('\n')}
@@ -88,14 +88,7 @@ ${KINDS.map(([id, name, does, suits, clips]) => `<section class="style" id="${id
 <p>We have not made these yet. The tools we have can do most of the work.</p>
 <dl class="ideas">${IDEAS.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('\n')}</dl>
 <p>Almost everything on <a href="../teachers/">the page of interactive pictures</a> can also be turned into a video.</p></section>
-<section id="ask"><h2>How to ask for one</h2>
-<p>Send us these five things:</p>
-<ol><li><b>The kind of video or picture.</b> Give its name on this page.</li><li><b>Your words or sentences.</b> Write them in Yorùbá with tone marks, and in English.</li><li><b>The point you are making.</b> Say what students should notice.</li><li><b>Sound.</b> Say if you want a voice, or if you will talk over it.</li><li><b>Length.</b> Say how many seconds you have for it.</li></ol>
-<p><button type="button" id="copy">Copy a blank form</button> <span id="copied" role="status"></span></p></section>
 <script>
-const form = ${JSON.stringify('Kind of video or picture:\n\nWords or sentences, in Yorùbá with tone marks and in English:\n\nThe point I am making:\n\nVoice, or no sound:\n\nLength in seconds:\n')};
-document.getElementById('copy').onclick = async () => { const says = document.getElementById('copied');
-  try { await navigator.clipboard.writeText(form); says.textContent = 'Copied. Paste it into an email or a message.'; } catch { says.textContent = 'It could not be copied. The five things are listed above.'; } };
 // The buttons are under the video, because the browser's own controls cover the words when it is stopped.
 for (const v of document.querySelectorAll('video')) { const [play, full] = v.nextElementSibling.children, name = v.getAttribute('aria-label'); v.controls = false; v.nextElementSibling.hidden = false; full.setAttribute('aria-label', 'Full screen: ' + name);
   const flip = () => (v.paused ? v.play().catch(() => {}) : v.pause()), say = () => { play.textContent = v.paused ? (v.ended ? 'Play again' : 'Play') : 'Stop here'; play.setAttribute('aria-label', play.textContent + ': ' + name); }; say();

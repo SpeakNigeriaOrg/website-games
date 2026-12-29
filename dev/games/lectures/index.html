@@ -12,9 +12,9 @@
 <body>
 <a class="back" href="../">All the games and lessons</a>
 <h1>Videos and pictures for lectures</h1>
-<p class="lead">These 34 short videos play by themselves. Show them from this page, or download them and put them in your slides. If one would suit your lecture, ask us for one like it, with your own words and sentences.</p>
+<p class="lead">These 34 short videos play by themselves. Show them from this page, or download them and put them in your slides. Any of them can be made again with other words and sentences.</p>
 <p>Most take less than 20 seconds. Where there is no sound, you can talk over the video. Click a video to stop it on any picture.</p>
-<nav class="links" aria-label="On this page"><a href="#build">Two ideas make a new word</a><a href="#turn">A sentence turned round</a><a href="#words">A word taken apart</a><a href="#drum">Tone on the talking drum</a><a href="#tone-story">A wrong tone, as a story</a><a href="#step">One sentence, changed step by step</a><a href="#line">Things in order</a><a href="#compare">Count and compare</a><a href="#act">A sentence acted out</a><a href="#stills">Pictures for slides</a><a href="#ideas">What else we could make</a><a href="#ask">How to ask</a></nav>
+<nav class="links" aria-label="On this page"><a href="#build">Two ideas make a new word</a><a href="#turn">A sentence turned round</a><a href="#words">A word taken apart</a><a href="#drum">Tone on the talking drum</a><a href="#tone-story">A wrong tone, as a story</a><a href="#step">One sentence, changed step by step</a><a href="#line">Things in order</a><a href="#compare">Count and compare</a><a href="#act">A sentence acted out</a><a href="#stills">Pictures for slides</a><a href="#ideas">What else we could make</a></nav>
 <section class="style" id="build"><h2>Two ideas make a new word</h2>
 <p>Each piece comes with its picture. The two pictures come together, the letters close up, and a new word is left. The colour of a letter shows which piece it came from. Some words are silent because we have not recorded them yet.</p><p class="suits"><b>Good for:</b> How Yorùbá builds words. Sounds that disappear when two words join.</p>
 <ul class="clips"><li><video controls playsinline preload="none" width="1280" height="720" poster="video/build-fire.jpg" src="video/build-fire.mp4" aria-label="From “kill” to “fire truck”"></video>
@@ -183,20 +183,13 @@
 <div><dt>The line of the voice</dt><dd>A line is drawn while somebody speaks, so that students see the voice rise and fall.</dd></div>
 <div><dt>English beside Yorùbá</dt><dd>Two sentences side by side, with lines from each word to its match.</dd></div>
 <div><dt>A family that grows</dt><dd>People appear one at a time, each with the word for them.</dd></div>
-<div><dt>Another word built from its pieces</dt><dd>Send us any word made of smaller words. We need the pieces, and an idea of what each one looks like.</dd></div>
+<div><dt>Another word built from its pieces</dt><dd>Any word made of smaller words, with a picture for each piece.</dd></div>
 <div><dt>One verb, many meanings</dt><dd>The same verb with one object after another, and a picture for each.</dd></div>
 <div><dt>A walk through a 3D room</dt><dd>The view moves round a room and stops at each thing as it is named.</dd></div>
 <div><dt>A proverb</dt><dd>The proverb is acted out first. Then its words appear.</dd></div>
 <div><dt>A story behind a word</dt><dd>A folk tale told in a few scenes, and the word that came from it.</dd></div></dl>
 <p>Almost everything on <a href="../teachers/">the page of interactive pictures</a> can also be turned into a video.</p></section>
-<section id="ask"><h2>How to ask for one</h2>
-<p>Send us these five things:</p>
-<ol><li><b>The kind of video or picture.</b> Give its name on this page.</li><li><b>Your words or sentences.</b> Write them in Yorùbá with tone marks, and in English.</li><li><b>The point you are making.</b> Say what students should notice.</li><li><b>Sound.</b> Say if you want a voice, or if you will talk over it.</li><li><b>Length.</b> Say how many seconds you have for it.</li></ol>
-<p><button type="button" id="copy">Copy a blank form</button> <span id="copied" role="status"></span></p></section>
 <script>
-const form = "Kind of video or picture:\n\nWords or sentences, in Yorùbá with tone marks and in English:\n\nThe point I am making:\n\nVoice, or no sound:\n\nLength in seconds:\n";
-document.getElementById('copy').onclick = async () => { const says = document.getElementById('copied');
-  try { await navigator.clipboard.writeText(form); says.textContent = 'Copied. Paste it into an email or a message.'; } catch { says.textContent = 'It could not be copied. The five things are listed above.'; } };
 // The buttons are under the video, because the browser's own controls cover the words when it is stopped.
 for (const v of document.querySelectorAll('video')) { const [play, full] = v.nextElementSibling.children, name = v.getAttribute('aria-label'); v.controls = false; v.nextElementSibling.hidden = false; full.setAttribute('aria-label', 'Full screen: ' + name);
   const flip = () => (v.paused ? v.play().catch(() => {}) : v.pause()), say = () => { play.textContent = v.paused ? (v.ended ? 'Play again' : 'Play') : 'Stop here'; play.setAttribute('aria-label', play.textContent + ': ' + name); }; say();
