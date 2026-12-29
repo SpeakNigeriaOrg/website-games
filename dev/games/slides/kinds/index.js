@@ -8,4 +8,5 @@ import * as words from './words.js';
 import * as film from './film.js';
 import * as change from './change.js';
 import * as scene from './scene.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds };
+import * as tree from './tree.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds };

@@ -1,0 +1,2 @@
+// Written by tools/slides/paint.mjs on: do not edit. Where each close-up is in the picture of the whole child (left, top, width, height; 0 to 1).
+export const NEAR = {"nose":[0.3756,0.2744,0.2195,0.2647],"mouth":[0.3756,0.2968,0.2195,0.2647],"chin":[0.3756,0.3113,0.2195,0.2647],"ear":[0.4462,0.2583,0.2195,0.2647],"head":[0.3198,0.1445,0.2805,0.3382],"hair":[0.3997,0.1702,0.2805,0.3382],"shoulder":[0.401,0.3275,0.2805,0.3382],"elbow":[0.4478,0.3612,0.2805,0.3382],"belly":[0.3476,0.4304,0.3049,0.3676],"knee":[0.2172,0.5924,0.3049,0.3676]};

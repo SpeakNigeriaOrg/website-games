@@ -1,5 +1,6 @@
 // The family that acts in every class. Each action is a strip of painted pictures side by side (art/<action>-<who>.webp), shown one after another. They are painted ahead of time (paint/acts.js), so a class loads pictures only and runs on any phone.
 import { TALL, STRIPS, BODY } from './art/meta.js';
+import { NEAR } from './art/near.js';
 export const art = (name) => new URL(`./art/${name}.webp`, import.meta.url).href;
 // how far apart two people must be while they do something wide, in heights of the tallest
 const REACH = { open: 1.2, sleep: 1.25, prostrate: 1.2, cook: 1.05, climb: .95, play: .95, sweep: .85, pack: .85, fall: 1.2, wash: .9 };
@@ -32,3 +33,11 @@ export function people(host, cast, { gap = 1.05, close = 1 } = {}) {
 }
 /** one person alone, as big as the box they are put in: { e, act(id), stop() } */
 export function performer(who) { const e = document.createElement('div'), p = document.createElement('i'); e.className = 'person alone'; e.append(p); let run = null, n = 0; return { e, who, act(id) { const S = STRIPS[id]; if (!S) return; const turn = ++n, img = new Image(), src = strip(id, who); const go = () => { if (turn !== n) return; img.onload = null; run?.cancel(); run = null; p.style.backgroundImage = `url("${src}")`; p.style.backgroundSize = S[0] * 100 + '% 100%'; if (calm.matches || S[0] < 2) return; run = p.animate([...Array(S[0]).keys(), S[0] - 1].map((k, j) => ({ backgroundPosition: k * 100 / (S[0] - 1) + '% 0', offset: j / S[0], easing: 'steps(1, end)' })), { duration: S[0] * S[1], iterations: Infinity }); }; img.onload = go; img.src = src; if (img.complete) go(); }, stop() { n++; run?.cancel(); } }; }
+
+/** a child whose hand goes to a part of the body, and then the picture comes closer until the part is easy to see */
+export function handOn(host, part) { const at = NEAR[part]; if (!at) return null; const box = document.createElement('div'), who = document.createElement('div'), far = document.createElement('i'), near = document.createElement('i'), [x, y, w, h] = at; box.className = 'handon'; who.className = 'person'; near.className = 'near'; who.append(far, near); box.append(who); host.append(box);
+  const url = (n) => `url("${art(n)}")`, timers = []; let close = calm.matches; far.style.cssText = `background-image:${url('on-' + part)};background-size:300% 100%`; near.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;background-image:${url('near-' + part)};background-size:200% 100%`;
+  const frame = (n) => { far.style.backgroundPosition = n * 50 + '% 0'; }, fit = () => { const W = host.clientWidth, H = host.clientHeight; if (!W || !H) return; const u = Math.min(H * .92 / 1.16, W / .8), pw = u * WIDE, ph = u * HIGH, z = close ? Math.max(1, Math.min(W, H) * 1.02 / (w * pw)) : 1; // the whole child first; then the close-up fills the smaller side
+    Object.assign(who.style, { width: pw + 'px', height: ph + 'px', left: (W - pw) / 2 + 'px', top: H * .97 - ph * SOLE + 'px', transform: close ? `translate(${W / 2 - (W - pw) / 2 - (x + w / 2) * pw * z}px, ${H / 2 - (H * .97 - ph * SOLE) - (y + h / 2) * ph * z}px) scale(${z})` : 'none' }); };
+  const watch = new ResizeObserver(fit); watch.observe(host); frame(close ? 2 : 0); fit(); box.classList.toggle('close', close); if (!close) { const after = (ms, f) => timers.push(setTimeout(f, ms)); after(350, () => frame(1)); after(600, () => frame(2)); after(1300, () => { close = true; box.classList.add('close'); fit(); }); }
+  return { stop() { timers.forEach(clearTimeout); watch.disconnect(); box.remove(); } }; }

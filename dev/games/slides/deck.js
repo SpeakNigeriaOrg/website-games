@@ -1,7 +1,7 @@
 // Slides for a live class. Everybody's screen shows the same slide, drawn by the same code from the same small state S:
 //   S.c the class (classes/index.js), S.i the slide, S.s[i] what has happened on it, S.t how many turns each child has had.
 // The teacher's page holds the one true state. A child's touch is a wish: it goes to the teacher's page, which decides and tells everybody.
-// A kind with once: true gives one move a turn.
+// A kind with once: true gives one move a turn. With guess: true the others answer while one child has the turn.
 // What only the teacher may see stands in one place, the lilac strip under the slide, and nowhere else. In it one orange button is always the next thing to do.
 // The kinds of slide are in kinds/: { start(d), build(box, d, x) -> update(s), wish(s, from, a, d, x), strip(s, d, x) -> { say, tell, seen, turn, next, more } }.
 import { CLASSES } from './classes/index.js';
@@ -15,7 +15,7 @@ let due = 0; const tell = () => { if (!due) due = setTimeout(() => { due = 0; li
 const names = () => { if (!lead() || !S) return; let more = false; for (const u of users) if ((S.n ??= {})[u.id] !== u.name) { S.n[u.id] = u.name; more = true; } if (more) tell(); }; // the children's screens show whose turn it is by name
 const change = (f) => { if (!lead() || !S || !lesson) return; f(st()); tell(); };
 const x = { get lead() { return lead(); }, get me() { return me; }, get users() { return users; }, get turns() { return S.t; }, name, sound, change, draw: () => draw(), plain, get s() { return S && st(); },
-  wish(a) { a = { ...a, i: S.i, c: S.c }; if (lead()) heard(me.id, a, false); else link.wish(a); },
+  wish(a) { if ('i' in a || 'c' in a) throw new Error('a wish may not use i or c: they are the slide and the class'); a = { ...a, i: S.i, c: S.c }; if (lead()) heard(me.id, a, false); else link.wish(a); },
   /** may this device touch the slide? The teacher always may. */
   may: (s = st()) => lead() || ((s.who === 'all' || (!!s.who && s.who === me?.id)) && !x.spent(s)),
   /** in some games a turn is one move (once: true). A child who has made it waits for another turn; the teacher's own touches do not count */
@@ -31,7 +31,7 @@ async function choose(c) { if (!lead()) return; choosing = false; if (!await ope
 function begin() { if (!st()) S.s[S.i] = { ...KINDS[slide().kind].start(slide(), x) }; }
 function go(i) { if (!lesson || i < 0 || i >= lesson.slides.length) return; x.answers.clear(); S.i = i; begin(); const s = st(); if (s.who) s.who = null; kind().enter?.(s, slide(), x); tell(); }
 /** old: sent before this page was loaded; only answers to an open question still count then */
-function heard(from, a, old) { if (!lead() || !S || !lesson || !a || a.i !== S.i || a.c !== S.c) return; const s = st(), k = kind(); if (old && !k.keeps) return; if (k.turns && from !== me.id && s.who !== 'all' && s.who !== from) return; if (from !== me.id && x.spent(s, from)) return; const did = s.did; s.did = 0; const heeded = k.wish?.(s, from, a, slide(), x) !== false; if (k.once && s.did && from !== me.id) s.had = [...(s.had ?? []), from]; s.did ||= did; if (heeded) tell(); }
+function heard(from, a, old) { if (!lead() || !S || !lesson || !a || a.i !== S.i || a.c !== S.c) return; const s = st(), k = kind(); if (old && !k.keeps) return; if (k.turns && !k.guess && from !== me.id && s.who !== 'all' && s.who !== from) return; if (from !== me.id && x.spent(s, from)) return; const did = s.did; s.did = 0; const heeded = k.wish?.(s, from, a, slide(), x) !== false; if (k.once && s.did && from !== me.id) s.had = [...(s.had ?? []), from]; s.did ||= did; if (heeded) tell(); }
 
 // ---------------------------------------------------------------- the strip: everything that only the teacher sees
 function strip() {
