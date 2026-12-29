@@ -1,5 +1,5 @@
 // Slides that show something: hello, cards, steps, wall, body, bye.
-import { el, button, yo, wordYo, pic, tiles, bounce, word, confetti, plain } from '../ui.js';
+import { el, button, yo, wordYo, pic, tiles, bounce, moves, sentence, word, confetti, plain } from '../ui.js';
 import { people } from '../people.js';
 import { figure } from '../figures.js';
 import { W } from '../words.js';
@@ -12,7 +12,7 @@ export const kinds = {
 
   // new words, one after another: picture, word, English, and a sentence that uses it
   cards: { start: () => ({ n: 0 }), build(box, d) { const L = words(d), art = el('div', { className: 'art' }), big = bigPicture(art), side = el('div', { className: 'words' }), dots = el('div', { className: 'dots' }, L.map(() => el('i'))); box.append(art, side); let was = -1;
-      return { update(s) { if (s.n === was) return; was = s.n; const c = L[s.n], w = word(c.w); big.show(c.w, c.cast); side.replaceChildren(wordYo(c.w, 'h1'), el('p', { className: 'en', textContent: c.en ?? w.en }), ...(c.s ? [el('div', { className: 'line' }, yo(c.s, 'p', 'yo'), el('p', { className: 'en', textContent: c.se }))] : []), dots); [...dots.children].forEach((e, i) => e.classList.toggle('on', i <= s.n)); }, stop: big.stop }; },
+      return { update(s) { if (s.n === was) return; was = s.n; const c = L[s.n], w = word(c.w); big.show(c.w, c.cast); if (c.do) moves(art.querySelector('.pic'), c.do); side.replaceChildren(wordYo(c.w, 'h1'), el('p', { className: 'en', textContent: c.en ?? w.en }), ...(c.s ? [el('div', { className: 'line' }, sentence(c.s), el('p', { className: 'en', textContent: c.se }))] : []), dots); [...dots.children].forEach((e, i) => e.classList.toggle('on', i <= s.n)); }, stop: big.stop }; },
     strip(s, d, x) { const L = words(d), c = L[s.n]; return { say: c.s && s.n >= 0 ? [{ w: c.w }] : [{ w: c.w }], en: c.en ?? W[c.w].en, tell: 'Say it. The children say it after you.' + (c.s ? ' Then read the sentence.' : ''), next: s.n < L.length - 1 ? ['Next word', () => { x.sound.pop(); x.change((t) => { t.n++; }); }] : null, more: [s.n > 0 && ['Word before', () => x.change((t) => { t.n--; })]] }; } },
 
   // a few points, lit one after another

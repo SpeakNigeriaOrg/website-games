@@ -3,4 +3,5 @@
 import * as show from './show.js';
 import * as say from './say.js';
 import * as play from './play.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds };
+import * as look from './look.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds };
