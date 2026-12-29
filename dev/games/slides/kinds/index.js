@@ -10,4 +10,6 @@ import * as change from './change.js';
 import * as scene from './scene.js';
 import * as tree from './tree.js';
 import * as year from './year.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds };
+import * as like from './like.js';
+import * as now from './now.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds };
