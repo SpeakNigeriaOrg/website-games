@@ -5,20 +5,20 @@ const HERE = import.meta.dirname, G = path.join(HERE, '..'), LIST = JSON.parse(f
 // [id, name, what it shows, what it is good for, [video, title, what happens, the page it came from]]
 const KINDS = [
   ['build', 'Two ideas make a new word', 'Each piece comes with its picture. The two pictures come together, the letters close up, and a new word is left. The colour of a letter shows which piece it came from. Some words are silent because we have not recorded them yet.', 'How Yorùbá builds words. Sounds that disappear when two words join.', [
-    ['build-fire', 'From “kill” to “fire truck”', '<i lang="yo">Pa</i> is “kill” and <i lang="yo">iná</i> is “fire”. Together they are <i lang="yo">paná</i>, “put out a fire”. Say it twice and it is a firefighter, <i lang="yo">panápaná</i>. Add <i lang="yo">ọkọ̀</i>, “vehicle”, and it is a fire truck.', 'sandbox/'],
-    ['build-two', 'One fire, two verbs', 'Kill the fire and you put it out. Make a fire and you cook.', 'sandbox/'],
-    ['build-kitchen', 'From “make fire” to “kitchen”', '“Make fire” is “cook”. “Cook” becomes “cooking”. The house of cooking is the kitchen.', 'sandbox/'],
+    ['build-fire', 'From “kill” to “fire truck”', '<i lang="yo">Pa</i> is “kill” and <i lang="yo">iná</i> is “fire”. Together they are <i lang="yo">paná</i>, “put out a fire”. Say it twice and it is a firefighter, <i lang="yo">panápaná</i>. Add <i lang="yo">ọkọ̀</i>, “vehicle”, and it is a fire truck.', 'sandbox/?make=pana,panapana'],
+    ['build-two', 'One fire, two verbs', 'Kill the fire and you put it out. Make a fire and you cook.', 'sandbox/?make=pana,dana'],
+    ['build-kitchen', 'From “make fire” to “kitchen”', '“Make fire” is “cook”. “Cook” becomes “cooking”. The house of cooking is the kitchen.', 'sandbox/?make=dana,ileidana'],
     ['build-fish', 'From “kill fish” to “fisherman”', '<i lang="yo">Pa</i> and <i lang="yo">ẹja</i>, “fish”, make <i lang="yo">pẹja</i>, “go fishing”. A small <i lang="yo">a-</i> in front makes the person who does it.', 'wordweb/?from=apeja_fisherman'],
     ['build-boat', 'A vehicle for the face of the water', '<i lang="yo">Ojú omi</i> is the face of the water. The vehicle that goes on it is a boat.', 'wordweb/?from=oko_oju_omi_boat'],
-    ['build-school', 'House + book', 'The book goes into the house, and the house becomes a school.', 'sandbox/'],
-    ['build-zebra', 'Donkey + striped', 'The donkey gets its stripes and becomes a zebra.', 'sandbox/'],
-    ['build-young', 'The child of a rabbit, the child of a dog', '<i lang="yo">Ọmọ</i>, “child”, in front of an animal makes the word for its young.', 'sandbox/'],
-    ['build-sing', 'Recite + song', '<i lang="yo">Kọ</i> and <i lang="yo">orin</i> become <i lang="yo">kọrin</i>, “sing”. One vowel falls away.', 'sandbox/']]],
+    ['build-school', 'House + book', 'The book goes into the house, and the house becomes a school.', 'sandbox/?make=ileiwe'],
+    ['build-zebra', 'Donkey + striped', 'The donkey gets its stripes and becomes a zebra.', 'sandbox/?make=abilak'],
+    ['build-young', 'The child of a rabbit, the child of a dog', '<i lang="yo">Ọmọ</i>, “child”, in front of an animal makes the word for its young.', 'sandbox/?make=omoehoro,omoaja'],
+    ['build-sing', 'Recite + song', '<i lang="yo">Kọ</i> and <i lang="yo">orin</i> become <i lang="yo">kọrin</i>, “sing”. One vowel falls away.', 'sandbox/?make=korin']]],
   ['turn', 'A sentence turned round', 'The words of the sentence change places, so you can see who or what is doing something. In the last three, two words then join into one.', 'Hunger, fear and other feelings. Subject and object. How a verb and its noun become one word.', [
     ['turn-hunger', 'Hunger is killing me', '“I am hungry” turns round, and hunger comes first. Then hunger moves to somebody else, and only the last word changes.', 'lessons/feelings/'],
     ['turn-fear', 'Fear hits me, I am afraid', '<i lang="yo">Ẹ̀rù bà mí</i> turns round. Then <i lang="yo">bà</i> and <i lang="yo">ẹ̀rù</i> join and become <i lang="yo">bẹ̀rù</i>. At the end she is told not to be afraid.', Y + 'feelings/#turn'],
-    ['turn-anger', 'My inside angers me, I am angry', '<i lang="yo">Bí</i> and <i lang="yo">inú</i> join and become <i lang="yo">bínú</i>.', Y + 'feelings/#turn'],
-    ['turn-shame', 'My face shames me, I am shy', '<i lang="yo">Tì</i> and <i lang="yo">ojú</i> join and become <i lang="yo">tijú</i>.', Y + 'feelings/#turn']]],
+    ['turn-anger', 'My inside angers me, I am angry', '<i lang="yo">Bí</i> and <i lang="yo">inú</i> join and become <i lang="yo">bínú</i>.', Y + 'feelings/?turn=anger#turn'],
+    ['turn-shame', 'My face shames me, I am shy', '<i lang="yo">Tì</i> and <i lang="yo">ojú</i> join and become <i lang="yo">tijú</i>.', Y + 'feelings/?turn=shame#turn']]],
   ['words', 'A word taken apart', 'A word opens to show the words inside it, or two words close up into one.', 'How words are made, and sounds that disappear.', [
     ['read', 'Read + book', '<i lang="yo">Ka</i> and <i lang="yo">ìwé</i> become <i lang="yo">kàwé</i>, “to read”.', Y + 'after-the-verb/#join'],
     ['morning', 'Good morning', 'The greeting, slowly and then fast.', Y + 'greetings/#join'],

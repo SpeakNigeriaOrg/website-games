@@ -58,7 +58,7 @@ const GROUPS = [
       ['join', Y + 'after-the-verb/#join', 'Read + book', 'Close the gap between “read” and “book”.'],
       ['kaaro', Y + 'greetings/#join', 'Good morning', 'See how the greeting is made from two words.'],
       ['lectures/video/turn-fear.jpg', Y + 'feelings/#turn', 'Fear hits me', 'Turn the sentence round, and see two of its words close into one.'],
-      ['lectures/video/build-fire.jpg', 'sandbox/', 'Kill + fire', 'Drop one word on another. When they make a new word, the thing itself appears.']]],
+      ['lectures/video/build-fire.jpg', 'sandbox/?make=pana,panapana', 'Kill + fire', 'Drop “kill” on the fire, then the new word on the truck.']]],
     ['tone', 'See and play the tones', 'The student sees how high or low each syllable is, and plays or moves it.', 'Tone marks, and words with the same letters but different tones.', [
       ['tonelesson/thumb.jpg', 'tonelesson/', 'Low, middle, high', 'See two words drawn on three lines, then sort sounds by ear.'],
       ['dundun/thumb.jpg', 'dundun/', 'Talking drum', 'Play the tune of a word on a drum.'],

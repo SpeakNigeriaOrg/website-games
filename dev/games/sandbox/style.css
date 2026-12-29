@@ -53,3 +53,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe0dc; fon
 @media (max-height: 500px) { .gift { font-size: 22px; } .gift canvas { width: 62px; height: 48px; } }
 .bubble.row { flex-direction: column; align-items: flex-start; gap: 2px; max-width: min(300px, 78vw); } .bubble.row canvas { max-width: 100%; }
 @media (max-height: 500px) { .bubble { padding: 4px 12px 5px; font-size: 19px; } .bubble small { font-size: 14px; } }
+/* the yard opened for one word (task.js): what it is made of, and what to do */
+#task { position: fixed; left: 8px; top: calc(8px + env(safe-area-inset-top, 0px)); max-width: calc(100vw - 92px); box-sizing: border-box; padding: 6px 12px 4px; background: var(--cream); border: 2.5px solid var(--ink); border-radius: 10px; font: 500 16px/1.25 Andika, sans-serif; pointer-events: none; }
+#task ol { margin: 0; padding: 0; list-style: none; } #task li { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; } #task li.later { display: none; } #task li.made + li { margin-top: 4px; }
+#task span { text-align: center; } #task b { font-size: 21px; } #task small { display: block; font-size: 13px; line-height: 1.1; } #task i { font-style: normal; font-weight: 700; } #task .q { font-size: 24px; font-weight: 700; }
+#task p { margin: 4px 0 0; } #task p b { font-size: 17px; } #task a { display: inline-flex; align-items: center; min-height: 40px; color: #27609c; pointer-events: auto; } #task.done a { font-weight: 700; }
+.slot[hidden] { display: none; }
+@media (max-width: 500px) { #task li.made:not(:last-child) { display: none; } }
