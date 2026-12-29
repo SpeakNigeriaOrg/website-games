@@ -1,6 +1,6 @@
 {
  "about": "What is in the media bucket: path -> fingerprint. Written by tools/kit/publish.mjs, read by tools/assemble_site.mjs. Do not edit; commit it.",
- "version": "8afd760befb5",
+ "version": "73165ec57da7",
  "list": {
   "agbara-tones/thumb.jpg": "cdc9f1ad",
   "art/basket.png": "f9b0eca0",
@@ -2378,6 +2378,7 @@
   "sentences/art/start.webp": "9f6184ae",
   "sentences/art/tick.webp": "9e0bc7a4",
   "sentences/thumb.jpg": "acbe273f",
+  "slides/thumb.jpg": "686cb460",
   "soundslesson/thumb.jpg": "c2ef300d",
   "space-change/thumb.jpg": "0e3c7157",
   "space-class/thumb.jpg": "ace29a69",
