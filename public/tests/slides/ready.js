@@ -50,3 +50,5 @@ function listen() {
 $('go').onclick = $('again').onclick = begin; $('again1').onclick = () => { note('The person said something is wrong'); stuck('wrong'); };
 $('done').onclick = () => { stop(); show('well'); };
 $('anyway').onclick = () => { $('listen').hidden = false; $('anyway').hidden = true; };
+// on the class server: while a parent tries the phone out, it already fetches what the first class needs
+if (location.pathname.startsWith('/class-slides/')) addEventListener('load', () => fetch('/trial/ahead').then((r) => r.json()).then(async (l) => { for (const f of l) await fetch(f).then((r) => r.blob()).catch(() => 0); }).catch(() => 0));

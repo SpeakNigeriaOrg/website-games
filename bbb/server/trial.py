@@ -11,6 +11,15 @@ SECRET = os.environ.get('SECRET') or [l.split('=', 1)[1].strip() for l in open('
 API, MAIN = os.environ.get('API', f'https://{HOST}/bigbluebutton/api'), 'Trial class'
 MP, AP = hashlib.sha256(b'm' + LEAD.encode()).hexdigest()[:20], hashlib.sha256(b'a' + GUEST.encode()).hexdigest()[:20]
 STYLE = '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:20px system-ui;max-width:24em;margin:8vh auto;padding:0 1em;color:#2b2118;background:#fff8ec}input,button{font:inherit;width:100%;box-sizing:border-box;padding:.7em;margin:.4em 0;border-radius:.5em;border:2px solid #333}button{background:#28609f;color:#fff}label{display:block;margin:.8em 0 0}.r{display:flex;gap:.6em;align-items:flex-start;border:2px solid #d8c7a5;border-radius:.5em;padding:.6em .8em;margin:.5em 0;background:#fff}.r input{width:auto;margin:.3em 0}.r small{display:block;color:#6b5d4d}</style>'
+AHEAD = '''<script>addEventListener('load',()=>fetch('/trial/ahead').then(r=>r.json()).then(async l=>{const u=navigator.userAgent,v=/^((?!chrome|android).)*safari/i.test(u)&&+(/Version\\/(\\d+)/.exec(u)||[])[1];for(const f of l){const g=v&&v<16?f.replace(/(bundle\\.[0-9a-f]+)\\.js$/,'$1.safari.js'):f;await fetch(g).then(r=>r.blob()).catch(()=>0)}}).catch(()=>0))</script>'''
+def ahead(): # what a device needs for the class: fetched while somebody types their name, or tries out their phone (slides/ready.js)
+    out, at = [], os.environ.get('FILES', '')
+    try:
+        s = open(at + '/usr/share/bigbluebutton/html5-client/index.html', encoding='utf-8').read(); m = re.search(r"bundleHash = '([0-9a-f]{20})'", s); out += [f'/html5client/bundle.{m[1]}.js'] if m else []
+        d = '/var/www/class-slides/'; s = open(at + d + 'slides/deck.html', encoding='utf-8').read(); out += ['/class-slides/' + f for f in re.findall(r'"\.\./((?:b|p)/[^"]+)"', s)]
+        out.append('/class-slides/' + json.load(open(at + d + 'plugin/manifest.json'))['javascriptEntrypointUrl'].removeprefix('../'))
+    except (OSError, KeyError, ValueError): pass
+    return out
 def url(call, **q):
     s = urllib.parse.urlencode(q); return f'{API}/{call}?{s}&checksum=' + hashlib.sha256((call + s + SECRET).encode()).hexdigest()
 def ask(call, **q):
@@ -31,8 +40,8 @@ def running():
 def who(teachers, n): return (' and '.join(filter(None, [', '.join(teachers[:4]), f'{n} student' + 's' * (n != 1) if n else ''])) + (' is' if len(teachers) + n == 1 else ' are') + ' there now') if teachers or n else 'Nobody is there now'
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
-    def out(self, status, body='', to=None):
-        self.send_response(status); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Cache-Control', 'no-store'); self.send_header('X-Robots-Tag', 'noindex'); self.send_header('Referrer-Policy', 'no-referrer')
+    def out(self, status, body='', to=None, kind='text/html; charset=utf-8'):
+        self.send_response(status); self.send_header('Content-Type', kind); self.send_header('Cache-Control', 'no-store'); self.send_header('X-Robots-Tag', 'noindex'); self.send_header('Referrer-Policy', 'no-referrer')
         if to: self.send_header('Location', to)
         self.end_headers(); self.wfile.write(body.encode())
     def do_GET(self):
@@ -40,20 +49,21 @@ class H(BaseHTTPRequestHandler):
         except (OSError, X.ParseError): self.out(503, STYLE + '<meta http-equiv=refresh content=8><title>One moment</title><h1>One moment</h1><p>The class server is still starting. This page tries again by itself.</p>')
     def answer(self):
         u = urllib.parse.urlparse(self.path); q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}; name = tidy(q.get('name', '')); parts = u.path.strip('/').split('/')
+        if parts == ['trial', 'ahead']: return self.out(200, json.dumps(ahead()), kind='application/json')
         teacher, student = parts == ['trial', LEAD], parts[:2] == ['trial', GUEST] and len(parts) in (2, 3)
         if not teacher and not student: return self.out(404, 'Not found')
         if student:
             c = parts[2] if len(parts) == 3 else ''
             if c and not re.fullmatch(r'[0-9a-f]{10}', c): return self.out(404, 'Not found')
-            if not name: return self.out(200, STYLE + '<title>Class</title><h1>Your class</h1><form><input name=name placeholder="Your name" required maxlength=40 aria-label="Your name"><button>Join</button></form>')
-            if c and c not in running(): return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>')
+            if not name: return self.out(200, STYLE + '<title>Class</title><h1>Your class</h1><form><input name=name placeholder="Your name" required maxlength=40 aria-label="Your name"><button>Join</button></form>' + AHEAD)
+            if c and c not in running(): return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>' + AHEAD)
             title = MAIN
         else:
             title = tidy(q.get('other', '')) or tidy(q.get('class', ''))
             if not name or not title:
                 R = running(); R.setdefault('', (MAIN, [], 0)); busy = [k for k, v in R.items() if v[1]]; pick = busy[0] if len(busy) == 1 else ''
                 rows = ''.join(f'<label class=r><input type=radio name=class value="{html.escape(v[0], True)}"{" checked" if k == pick else ""}><span>{html.escape(v[0])}<small>{html.escape(who(v[1], v[2]))}</small></span></label>' for k, v in sorted(R.items(), key=lambda e: (e[0] != '', e[1][0])))
-                return self.out(200, STYLE + f'<title>Teachers</title><h1>Teach a class</h1><form><input name=name placeholder="Your name" required maxlength=40 aria-label="Your name" value="{html.escape(name, True)}"><label>Which class?</label>{rows}<label>Or a class of your own: give it a name<input name=other maxlength=40 placeholder="For example: Tuesday beginners"></label><button>Join</button></form><p><small>For a class of your own, the next page shows the link for your students. The same class name always has the same link.</small></p>')
+                return self.out(200, STYLE + f'<title>Teachers</title><h1>Teach a class</h1><form><input name=name placeholder="Your name" required maxlength=40 aria-label="Your name" value="{html.escape(name, True)}"><label>Which class?</label>{rows}<label>Or a class of your own: give it a name<input name=other maxlength=40 placeholder="For example: Tuesday beginners"></label><button>Join</button></form><p><small>For a class of your own, the next page shows the link for your students. The same class name always has the same link.</small></p>' + AHEAD)
             c = code(title); title = title if c else MAIN
             if c and 'go' not in q: # the link for the students, before the teacher goes in
                 e = lambda v: html.escape(v, True)

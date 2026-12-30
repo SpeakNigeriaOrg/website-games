@@ -11,7 +11,7 @@ BigBlueButton carries the call: faces, voices, joining. The lesson in `dev/games
 | `bbb/build.mjs` | `cd bbb/plugin && npm install`, then `node bbb/build.mjs <folder>`: one folder with everything a server needs |
 | `bbb/server/setup.sh` | A fresh Ubuntu 24.04 (8 cores, 16 GB) into a server with recording off. Needs `bbb-install.sh` (v4.0.x-release) and `trial.py` beside it in `/root/bbb` |
 | `bbb/server/update.sh`, `class-update.service` | On the server as `/opt/class-update.sh`: builds the newest slides and plugin from this repository each time the server starts, or with `systemctl start class-update`. Runs as the user `classes`, who owns `/var/www/class-slides` and nothing else |
-| `bbb/server/tune.sh`, `class-tune.service`, `slides.nginx` | On the server as `/opt/class-tune.sh` and `/opt/class-slides.nginx`: small, long-kept files. BigBlueButton 4.0.8 sends iPhones 33 MB uncompressed; with this it is 4.7 MB, once |
+| `bbb/server/tune.sh`, `class-tune.service`, `slides.nginx` | On the server as `/opt/class-tune.sh` and `/opt/class-slides.nginx`: small, long-kept files. BigBlueButton 4.0.8 sends older iPhones (Safari 14 and 15) 33 MB uncompressed; with this it is 4.7 MB, once, and 1.7 MB for everybody else. `smallfonts.py` (as `/opt/class-smallfonts.py`) makes its fonts small |
 | `bbb/server/trial.py` | Lasting links: one for teachers, who choose a class or name a new one, and one for the students of each class. Several classes can run at once. The words in the links are given at setup and are not kept here |
 
 On the server the built folder is `/var/www/class-slides`, served at `/class-slides/` (an nginx file in `/usr/share/bigbluebutton/nginx/`). Open ports: TCP 22, 80, 443, 3478; UDP 443, 3478, 16384-32768.
