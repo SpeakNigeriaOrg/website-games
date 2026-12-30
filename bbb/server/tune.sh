@@ -25,3 +25,14 @@ echo tuned
 for t in "apt-daily 22:15" "apt-daily-upgrade 22:30"; do set -- $t; d=/etc/systemd/system/$1.timer.d; mkdir -p $d
   printf '[Timer]\nOnCalendar=\nOnCalendar=*-*-* %s America/Chicago\nRandomizedDelaySec=0\nPersistent=false\n' $2 > $d/when.conf; done
 systemctl daemon-reload; systemctl restart apt-daily.timer apt-daily-upgrade.timer
+# HTTP/2: one connection for all the small files. An update of BigBlueButton may bring its own files back, so this looks each time.
+H=/etc/haproxy/haproxy.cfg; B=/etc/nginx/sites-available/bigbluebutton
+if grep -q 'alpn http/1.1,stun.turn' $H || grep -qE 'listen (127.0.0.1|\[::1\]):82( proxy_protocol)?;' $B; then cp -p $H /root/haproxy.last; cp -p $B /root/nginx.last
+  sed -i 's#alpn http/1.1,stun.turn#alpn h2,http/1.1,stun.turn#' $H; sed -i -E 's/listen (127.0.0.1|\[::1\]):82( proxy_protocol)?;/listen \1:82 http2\2;/' $B
+  if haproxy -c -q -f $H && nginx -t; then systemctl reload nginx haproxy; else cp -p /root/haproxy.last $H; cp -p /root/nginx.last $B; echo 'HTTP/2 was taken back'; fi; fi
+# The certificate lasts 90 days. BigBlueButton was set up with one that nobody renews; this one is renewed by certbot.timer, and given to haproxy each time.
+D=/etc/letsencrypt/renewal-hooks/deploy; N=$(sed -n 's#^bigbluebutton.web.serverURL=https://##p' /etc/bigbluebutton/bbb-web.properties)
+if [ -x $D/haproxy ] && [ -d /local/certs ]; then
+  printf '#!/bin/bash -e\n# before "haproxy", which takes them from here\ncp -L /etc/letsencrypt/live/class/fullchain.pem /etc/letsencrypt/live/class/privkey.pem /local/certs/; chmod 600 /local/certs/privkey.pem\n' > $D/class; chmod 755 $D/class
+  if [ ! -s /etc/letsencrypt/renewal/class.conf ]; then certbot certonly --webroot -w /var/www/bigbluebutton-default/assets --non-interactive --agree-tos --register-unsafely-without-email --cert-name class -d "$N" && $D/class && $D/haproxy && echo 'a certificate that renews itself'; fi; fi
+echo tuned: all
