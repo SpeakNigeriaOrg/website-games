@@ -79,5 +79,7 @@ class H(BaseHTTPRequestHandler):
         if not (student and c):
             made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation', meetingExpireWhenLastUserLeftInMinutes=10, moderatorOnlyMessage=f'The link for your students: {guests(c)}', pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
             if made.findtext('returncode') != 'SUCCESS': return self.out(502, 'The class could not be started. Please try again in a minute.')
-        self.out(302, to=url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true', **IN, **({} if teacher else CHILD)))
+        # by way of a small page: the tab remembers how it came in, so that it can go in again by itself if the server loses the class (first.py)
+        to = url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true', **IN, **({} if teacher else CHILD))
+        self.out(200, '<!doctype html><title>Class</title><body style="background:#102133"><script>try{sessionStorage.setItem("sn-way",location.pathname+location.search)}catch(e){}location.replace(' + json.dumps(to).replace('<', '\\u003c') + ')</script><noscript><a href="' + html.escape(to, True) + '">Go into the class</a></noscript>')
 if __name__ == '__main__': ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', 8099))), H).serve_forever()
