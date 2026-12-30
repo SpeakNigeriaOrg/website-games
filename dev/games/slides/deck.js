@@ -1,11 +1,11 @@
 // Slides for a live class. Everybody's screen shows the same slide, drawn by the same code from the same small state S:
-//   S.c the class (classes/index.js), S.i the slide, S.s[i] what has happened on it, S.t how many turns each child has had.
+//   S.c the class (course/index.js), S.i the slide, S.s[i] what has happened on it, S.t how many turns each child has had.
 // The teacher's page holds the one true state. A child's touch is a wish: it goes to the teacher's page, which decides and tells everybody.
 // A kind with once: true gives one move a turn. With guess: true the others answer while one child has the turn.
 // What only the teacher may see stands in one place, the lilac strip under the slide, and nowhere else. In it one orange button is always the next thing to do.
 // lead: on any slide, what the teacher says before it, to join it to what came before.
 // The kinds of slide are in kinds/: { start(d), build(box, d, x) -> update(s), wish(s, from, a, d, x), strip(s, d, x) -> { say, tell, seen, turn, next, more } }.
-const { CLASSES } = await import(new URLSearchParams(location.search).get('course') === 'new' ? './course/index.js' : './classes/index.js');
+const { CLASSES } = await import(new URLSearchParams(location.search).get('course') === 'old' ? './classes/index.js' : './course/index.js');
 import { KINDS } from './kinds/index.js';
 import { $, el, button, plain, fetchAhead } from './ui.js';
 import { sound } from './sound.js';

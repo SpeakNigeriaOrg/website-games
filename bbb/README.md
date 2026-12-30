@@ -4,7 +4,8 @@ BigBlueButton carries the call: faces, voices, joining. The lesson in `dev/games
 
 | | |
 |---|---|
-| `dev/games/slides/classes/` | One file for each class: a list of its slides. `index.js` has the titles and how many are ready |
+| `dev/games/slides/course/` | One file for each class: a list of its slides. `index.js` has the titles and how many are ready |
+| `dev/games/slides/classes/` | The first set of 91 classes, in the order of the old slides. `deck.html?course=old` still opens it |
 | `dev/games/slides/deck.js`, `kinds/` | The kinds of slide. The teacher’s page holds the one true state; a student’s touch is a wish |
 | `bbb/plugin/` | The plugin: puts the slides in the main area and carries their messages over the meeting's data channels |
 | `bbb/build.mjs` | `cd bbb/plugin && npm install`, then `node bbb/build.mjs <folder>`: one folder with everything a server needs |
