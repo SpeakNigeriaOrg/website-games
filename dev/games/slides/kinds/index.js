@@ -18,4 +18,5 @@ import * as meant from './meant.js';
 import * as cnt from './count.js';
 import * as shop from './shop.js';
 import * as river from './river.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds, ...season.kinds, ...meant.kinds, ...cnt.kinds, ...shop.kinds, ...river.kinds };
+import * as parrot from './parrot.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds, ...season.kinds, ...meant.kinds, ...cnt.kinds, ...shop.kinds, ...river.kinds, ...parrot.kinds };

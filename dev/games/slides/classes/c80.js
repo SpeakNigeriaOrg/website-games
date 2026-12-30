@@ -5,7 +5,7 @@ export default [
   { kind: 'sort', title: 'More than ten, or less than twenty? Touch a card, then its box', boxes: [{ yo: '10 +', en: 'ten and more' }, { yo: '20 −', en: 'twenty less some' }], cards: [11, 16, 13, 19, 12, 15, 14, 18].map((n) => ({ yo: [{ w: 'n' + n }], b: n < 15 ? 0 : 1 })) },
   { kind: 'pairs', title: 'Find a number and its word', words: ['n11', 'n13', 'n15', 'n16', 'n18', 'n20'] },
   { kind: 'lay', thing: 'iwe', one: 'book', many: 'books', calls: [4, 8, 3, 10] },
-  { kind: 'windows', items: ['n12', 'n17', 'n14', 'n19', 'n11', 'n20'] },
+  { kind: 'river', items: ['n12', 'n17', 'n14', 'n19', 'n11', 'n20'], ways: [['n11', 'n12'], ['n20', 'n19'], ['n12', 'n14', 'n17'], ['n19', 'n11', 'n14'], ['n20', 'n17', 'n12', 'n11']] },
   { kind: 'board', words: ['n3', 'n7', 'n10', 'n11', 'n12', 'n13', 'n14', 'n15', 'n16', 'n17', 'n19', 'n20'] },
   { kind: 'bye', title: 'We can count to twenty!', words: ['n10', 'n11', 'n12', 'n13', 'n14', 'n15', 'n16', 'n17', 'n18', 'n19', 'n20'] },
 ];

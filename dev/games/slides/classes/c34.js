@@ -6,6 +6,6 @@ export default [
   { kind: 'mime', words: ['gba', 'fo_', 'we', 'foyin', 'jeun', 'ko_'], turns: 5 },
   { kind: 'pairs', title: 'Find a picture and its word', words: ['gba', 'fo_', 'we', 'foyin', 'igbale', 'ose'] },
   { kind: 'simon', cmds: [{ w: 'gba', yo: ['Ẹ', { w: 'gba' }, '!'], en: 'Sweep, everybody!' }, { w: 'fo_', yo: ['Ẹ', { v: 'fọ' }, { w: 'owo' }, '!'], en: 'Wash your hands!' }, { w: 'foyin', yo: ['Ẹ', { w: 'foyin' }, '!'], en: 'Brush your teeth!' }, { w: 'we', yo: ['Ẹ', { w: 'we' }, '!'], en: 'Bathe, everybody!' }, { w: 'jo', yo: ['Ẹ', { w: 'jo' }, '!'], en: 'Now dance!' }] },
-  { kind: 'windows', items: ['ose', 'gba', 'garawa', 'pako', 'we', 'igbale'] },
+  { kind: 'parrot', bg: 'bath', calls: [{ see: ['omo', 'we'], says: ['omo', 'we'] }, { see: ['baba', 'foyin'], says: ['baba', 'we'] }, { see: ['iya', 'gba'], says: ['baba', 'gba'] }, { see: ['omo', 'fo_'], says: ['omo', 'fo_'] }, { see: ['iya', 'foyin'], says: ['iya', 'fo_'] }, { see: ['baba', 'gba'], says: ['baba', 'gba'] }] },
   { kind: 'bye', title: 'We know all of these!', words: ['gba', 'fo_', 'we', 'foyin', 'ose', 'pako', 'igbale', 'garawa', 'owo', 'enu'] },
 ];
