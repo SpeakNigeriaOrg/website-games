@@ -219,3 +219,4 @@ div.sky { flex: 1; min-height: 0; position: relative; border-radius: 16px; overf
 .car { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff); }
 @container (max-aspect-ratio: 1/1) { .pieces:is([data-n="4"], [data-n="5"]) { flex-wrap: nowrap; gap: 3px; } .pieces:is([data-n="4"], [data-n="5"]) .piece { flex: 1 1 0; min-width: 0; padding: 4px 2px; border-width: 3px; } .pieces:is([data-n="4"], [data-n="5"]) .piece b { font-size: clamp(.95rem, 5cqw, 2rem); } .pieces:is([data-n="4"], [data-n="5"]) .piece small { font-size: clamp(.72rem, 3cqw, 1.2rem); }
  #slide.caller .replies[data-n="3"] { grid-template-columns: 1fr; } }
+@container (min-aspect-ratio: 14/10) { .speech.l { left: 15%; } .speech.r { right: 15%; } }
