@@ -12,6 +12,8 @@ API, MAIN = os.environ.get('API', f'https://{HOST}/bigbluebutton/api'), 'Trial c
 MP, AP = hashlib.sha256(b'm' + LEAD.encode()).hexdigest()[:20], hashlib.sha256(b'a' + GUEST.encode()).hexdigest()[:20]
 STYLE = '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:20px system-ui;max-width:24em;margin:8vh auto;padding:0 1em;color:#2b2118;background:#fff8ec}input,button{font:inherit;width:100%;box-sizing:border-box;padding:.7em;margin:.4em 0;border-radius:.5em;border:2px solid #333}button{background:#28609f;color:#fff}label{display:block;margin:.8em 0 0}.r{display:flex;gap:.6em;align-items:flex-start;border:2px solid #d8c7a5;border-radius:.5em;padding:.6em .8em;margin:.5em 0;background:#fff}.r input{width:auto;margin:.3em 0}.r small{display:block;color:#6b5d4d}</style>'
 AHEAD = '''<script>addEventListener('load',()=>fetch('/trial/ahead').then(r=>r.json()).then(async l=>{const u=navigator.userAgent,v=/^((?!chrome|android).)*safari/i.test(u)&&+(/Version\\/(\\d+)/.exec(u)||[])[1];for(const f of l){const g=v&&v<16?f.replace(/(bundle\\.[0-9a-f]+)\\.js$/,'$1.safari.js'):f;await fetch(g).then(r=>r.blob()).catch(()=>0)}}).catch(()=>0))</script>'''
+# the name typed last time stands there already, on the same device and nowhere else
+AHEAD += '''<script>{const i=document.querySelector('input[name=name]'),k='class-name';if(i)try{i.value||=localStorage[k]||'';i.form.addEventListener('submit',()=>{localStorage[k]=i.value})}catch{}}</script>'''
 def ahead(): # what a device needs for the class: fetched while somebody types their name, or tries out their phone (slides/ready.js)
     out, at = [], os.environ.get('FILES', '')
     try:
