@@ -40,6 +40,12 @@ def running():
         out[i[6:]] = (m.findtext('meetingName') or MAIN, [n for n, r in people if r == 'MODERATOR'], sum(r != 'MODERATOR' for _, r in people))
     return out
 def who(teachers, n): return (' and '.join(filter(None, [', '.join(teachers[:4]), f'{n} student' + 's' * (n != 1) if n else ''])) + (' is' if len(teachers) + n == 1 else ' are') + ' there now') if teachers or n else 'Nobody is there now'
+# Going in with one press: straight to the microphone (no question, no sound test), then your own picture with one button to send it.
+# Nobody's camera is ever sent before they press that button. A child's screen starts with the slides, not with the messages.
+IN = {'userdata-bbb_listen_only_mode': 'false', 'userdata-bbb_skip_check_audio': 'true', 'userdata-bbb_auto_share_webcam': 'true'}
+CAM = '[data-test=webcamSettingsModal]'
+CHILD = {'userdata-bbb_show_public_chat_on_login': 'false', 'userdata-bbb_show_participants_on_login': 'false', 'userdata-bbb_custom_style':  # the camera window: your picture, which camera, one big button
+  f'{CAM} ul[role=tablist],{CAM} #setQuality,{CAM} label[for=setQuality],{CAM} [role=tabpanel]>div>div+div{{display:none!important}}{CAM} [data-test=startSharingWebcam]{{font-size:1.25rem!important;padding:1rem 1.5rem!important;height:auto!important}}'}
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def out(self, status, body='', to=None, kind='text/html; charset=utf-8'):
@@ -73,5 +79,5 @@ class H(BaseHTTPRequestHandler):
         if not (student and c):
             made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation', meetingExpireWhenLastUserLeftInMinutes=10, moderatorOnlyMessage=f'The link for your students: {guests(c)}', pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
             if made.findtext('returncode') != 'SUCCESS': return self.out(502, 'The class could not be started. Please try again in a minute.')
-        self.out(302, to=url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true'))
+        self.out(302, to=url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true', **IN, **({} if teacher else CHILD)))
 if __name__ == '__main__': ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', 8099))), H).serve_forever()

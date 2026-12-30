@@ -21,3 +21,7 @@ X
 install -m 644 /opt/class-slides.nginx $N/class-slides.nginx
 if nginx -t; then systemctl reload nginx; else rm -f $N/class-tune.nginx; nginx -t && systemctl reload nginx; echo 'the new nginx file was taken back'; exit 1; fi
 echo tuned
+# System updates (they may restart services) in the late evening, never at the morning start or during a class.
+for t in "apt-daily 22:15" "apt-daily-upgrade 22:30"; do set -- $t; d=/etc/systemd/system/$1.timer.d; mkdir -p $d
+  printf '[Timer]\nOnCalendar=\nOnCalendar=*-*-* %s America/Chicago\nRandomizedDelaySec=0\nPersistent=false\n' $2 > $d/when.conf; done
+systemctl daemon-reload; systemctl restart apt-daily.timer apt-daily-upgrade.timer
