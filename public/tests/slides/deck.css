@@ -235,3 +235,4 @@ div.sky { flex: 1; min-height: 0; position: relative; border-radius: 16px; overf
 @container (max-aspect-ratio: 1/1) { .thinker.cloud .whole-body .person.alone { left: 24%; } }
 /* a second teacher: the same strip, to read, and one quiet button to take the lead */
 .news { font-weight: 700; color: var(--only2); }
+#bar.open .goon { flex: none; align-self: center; max-width: calc(100% - 12px); margin: 0 0 8px; padding-inline: 14px; }

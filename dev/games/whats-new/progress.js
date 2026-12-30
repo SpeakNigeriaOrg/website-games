@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-30T14:21', page: 'slides/', title: 'Go on where you stopped', text: 'If a class is cut off, the teacher\'s list of classes starts with one button: go on with the same class, the same slide and everybody\'s turns.' },
   { at: '2026-12-30T14:15', page: 'slides/', title: 'Going into a class takes one press', text: 'The microphone connects by itself. Then a student sees their own picture and presses one big button to share it. No camera is ever shown before that press.' },
   { at: '2026-12-30T13:48', page: 'slides/', title: 'Live classes: coming back, and small screens', text: 'A child who loses the connection and comes back keeps their turn. Two children with the same name are told apart. On a teacher’s phone the last slide now shows every word whole, and nobody stands outside the picture in class 57.' },
   { at: '2026-12-30T13:29', page: 'slides/', title: 'The live classes are lighter', text: 'Each class now loads about a fifth less. After the camera and microphone check, a phone can keep all the classes, so that a weak connection matters less.' },
