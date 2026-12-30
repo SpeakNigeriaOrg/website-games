@@ -1,6 +1,6 @@
 // Class 13, standard, new: feelings that come to you. In Yorùbá you are not hungry: hunger comes and does something to you. Ebi ń pa mí.
 import { COMES } from './feelings.js';
-const come = (g, act, say, en, tell, more) => ({ items: [{ who: 'child', acts: [[0, 'play'], [1500, act]], size: 78, key: [[0, { x: 42, y: 64 }]] }, { p: g, size: 34, key: [[0, { x: 112, y: 78, r: 8 }], [700, { x: 84, y: 70, r: -8 }], [1500, { x: 56, y: 58, r: 0 }], [1700, { s: 1.12 }], [1900, { s: 1 }]] }, { say, size: 9, key: [[0, { x: 44, y: 12, o: 0, s: .5 }], [2000, { o: 0 }], [2300, { o: 1, s: 1 }]] }], sounds: [[1500, 'boing'], [2100, 'pop']], end: 2500, en, say, sayEn: en, tell, ...more });
+const come = (g, act, say, en, tell, more) => ({ items: [{ who: 'child', acts: [[0, 'play'], [1500, act]], size: 74, key: [[0, { x: 42, y: 58 }]] }, { p: g, size: 34, key: [[0, { x: 112, y: 78, r: 8 }], [700, { x: 84, y: 70, r: -8 }], [1500, { x: 56, y: 58, r: 0 }], [1700, { s: 1.12 }], [1900, { s: 1 }]] }, { say, size: 9, key: [[0, { x: 44, y: 12, o: 0, s: .5 }], [2000, { o: 0 }], [2300, { o: 1, s: 1 }]] }], sounds: [[1500, 'boing'], [2100, 'pop']], end: 2500, en, say, sayEn: en, tell, ...more });
 export default [
   { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Ask: “Kí ló ń ṣe ẹ́?” Two or three children say what hurts. Then: “Is it always the body that hurts? Sometimes something else comes to us…”' },
   { kind: 'film', title: 'Who is coming?', shots: [

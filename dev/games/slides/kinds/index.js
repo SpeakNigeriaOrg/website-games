@@ -20,5 +20,6 @@ import * as shop from './shop.js';
 import * as river from './river.js';
 import * as parrot from './parrot.js';
 import * as talk from './talk.js';
+import * as seek from './seek.js';
 import * as visit from './visit.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds, ...season.kinds, ...meant.kinds, ...cnt.kinds, ...shop.kinds, ...river.kinds, ...parrot.kinds, ...talk.kinds, ...visit.kinds };
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds, ...season.kinds, ...meant.kinds, ...cnt.kinds, ...shop.kinds, ...river.kinds, ...parrot.kinds, ...talk.kinds, ...visit.kinds, ...seek.kinds };
