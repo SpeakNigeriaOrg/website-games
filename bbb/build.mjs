@@ -8,7 +8,7 @@ const files = new Set(), add = (f) => { f = path.normalize(f).replace(/[?#].*/, 
   if (/\.js$/.test(f)) for (const [, x] of fs.readFileSync(from, 'utf8').matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["'](\.[^"'`]+)["']/g)) near(x); };
 add('slides/deck.html'); add('slides/ready.html'); for (const f of fs.readdirSync(path.join(GAMES, 'slides/course'))) add('slides/course/' + f);
 const { W } = await import(path.join(GAMES, 'slides/words.js')); for (const w of Object.values(W)) if (w.pic) add(`content/img/${w.pic}.webp`);
-for (const f of fs.readdirSync(path.join(GAMES, 'slides/art'))) add('slides/art/' + f);
+for (const d of ['art', 'music']) for (const f of fs.readdirSync(path.join(GAMES, 'slides', d))) add(`slides/${d}/${f}`);
 for (const f of files) { const to = path.join(OUT, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(GAMES, f), to); }
 const kit = path.join(HERE, 'plugin/node_modules/esbuild/lib/main.js'); if (fs.existsSync(kit)) { const { build } = await import(kit).then((m) => m.default ?? m); fs.mkdirSync(path.join(OUT, 'plugin'), { recursive: true });
   await build({ entryPoints: [path.join(HERE, 'plugin/plugin.js')], bundle: true, minify: true, format: 'iife', target: 'es2020', define: { 'process.env.NODE_ENV': '"production"' }, outfile: path.join(OUT, 'plugin/plugin.js') }); fs.copyFileSync(path.join(HERE, 'plugin/manifest.json'), path.join(OUT, 'plugin/manifest.json')); } else console.log('the plugin is left as it is on the server');
