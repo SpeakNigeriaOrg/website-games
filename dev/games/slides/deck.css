@@ -212,3 +212,4 @@ div.sky { flex: 1; min-height: 0; position: relative; border-radius: 16px; overf
 @container (max-aspect-ratio: 1/1) { #slide .wordpick[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* many choices on a wide screen: two rows of big pictures, not four rows of small ones */
 @container (min-aspect-ratio: 1/1) { #slide.ours .replies:is([data-n="9"], [data-n="10"]) { grid-template-columns: repeat(5, minmax(0, 1fr)); } #slide.ours .replies:is([data-n="11"], [data-n="12"]) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.feeling, .heardone { position: relative; } .heartmark { position: absolute; left: 6px; top: 6px; width: clamp(26px, 9cqmin, 54px); } .heartmark svg { display: block; width: 100%; }
