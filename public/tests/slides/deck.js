@@ -12,6 +12,7 @@ import { $, el, button, plain } from './ui.js';
 import { ahead, fetched } from './ahead.js';
 import { sound } from './sound.js';
 import { connect } from './link.js';
+import { worker } from './keep/start.js';
 const { CLASSES } = new URLSearchParams(location.search).get('course') === 'old' ? await import('./classes/index.js') : course;
 let S = null, me = null, users = [], teachers = [], lesson = null, shown = '', update = null, empty = false, choosing = false, asked = 0, stop = null;
 const lead = () => !!me?.lead, co = () => !!me?.teacher && !me.lead, slide = () => lesson?.slides[S.i], st = () => S.s[S.i], kind = () => KINDS[slide().kind], name = (id) => id === me?.id && lead() ? 'Teacher' : id === 'all' ? 'Everybody' : users.find((u) => u.id === id)?.name ?? S?.n?.[id] ?? 'Somebody';
@@ -79,3 +80,4 @@ const link = connect({
 addEventListener('keydown', (e) => { if (!lead() || !lesson || choosing || /INPUT|TEXTAREA/.test(e.target.tagName)) return; if (['ArrowRight', 'PageDown'].includes(e.key)) go(S.i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) go(S.i - 1); });
 const want = new URLSearchParams(location.search).get('class'); if (want) { const t = setInterval(() => { if (lead() && S) { clearInterval(t); if (!S.c) choose(+want).then(() => { const i = +new URLSearchParams(location.search).get('slide'); if (i) go(i - 1); }); } }, 60); }
 window.__deck = { get S() { return S; }, get me() { return me; }, get users() { return users; }, get teachers() { return teachers; }, get lesson() { return lesson; }, get ahead() { return fetched; }, get answers() { return Object.fromEntries(x.answers); }, go, choose };
+worker();

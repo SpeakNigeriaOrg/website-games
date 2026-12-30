@@ -16,7 +16,9 @@
 // or has changed since, or that may not be published, is copied like the code and served beside the pages, so a page never plays an old recording
 // or asks for a missing one. When they do not, the copy is complete.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { RECORD, fingerprint, isMedia, notOfTheSite, packed, readConfig, readRecord, rewrite } from './kit/media_lib.mjs';
 
@@ -76,6 +78,14 @@ function report(dst) {
   if (stayed.length) console.log(`${stayed.length} are served beside the pages instead: they are not published as they now are. node tools/kit/publish.mjs --dry-run says which are new and which may not be published`);
 }
 
+/** The live classes open in seconds on a weak phone only when their code is put together in a few files (bbb/build.mjs, the same as on the class server). That needs `npm ci` in bbb/plugin once;
+ * without it the pages stay as they are in dev/games/slides, which work too, but slowly. */
+function slides(dst) {
+  const build = path.join(REPO, 'bbb/build.mjs'), kit = path.join(REPO, 'bbb/plugin/node_modules/esbuild'); if (!fs.existsSync(build) || path.resolve(SRC) !== path.join(REPO, 'dev', 'games')) return;
+  if (!fs.existsSync(kit)) { try { execFileSync('npm', ['ci', '--no-audit', '--no-fund', '--ignore-scripts'], { cwd: path.join(REPO, 'bbb/plugin'), stdio: 'ignore' }); } catch { console.log('The live classes were not put together (npm ci in bbb/plugin did not work): they are copied as they are.'); return; } }
+  const to = fs.mkdtempSync(path.join(os.tmpdir(), 'slides-')); try { execFileSync(process.execPath, [build, to, '--plain'], { stdio: ['ignore', 'ignore', 'inherit'] }); fs.rmSync(path.join(to, 'plugin'), { recursive: true }); for (const f of fs.readdirSync(path.join(to, 'b'))) if (f.startsWith('plugin-')) fs.rmSync(path.join(to, 'b', f)); fs.cpSync(to, dst, { recursive: true }); } finally { fs.rmSync(to, { recursive: true, force: true }); }
+}
+
 // --tests: the whole Games Lab, its own index included, goes to public/tests/ for trial behind a password
 // (functions/tests/_middleware.js asks for it and tells search engines to stay out). Nothing else in public/ is touched.
 if (TESTS) {
@@ -84,6 +94,7 @@ if (TESTS) {
   fs.mkdirSync(dst, { recursive: true });
   for (const name of fs.readdirSync(SRC)) if (!notOfTheSite(name)) copy(path.join(SRC, name), path.join(dst, name));
   pointAt(dst, [dst]);
+  slides(dst);
   report(dst);
   process.exit(0);
 }

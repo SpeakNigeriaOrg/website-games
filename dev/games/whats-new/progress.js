@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-30T12:03', page: 'slides/', title: 'Keep the live classes on your phone or computer', text: 'The list of live classes now has a button that keeps all 91 classes on your device (about 12 MB). After that they open at once, even without the internet. When something in a class changes, only that part is fetched, by itself.' },
   { at: '2026-12-30T11:37', page: 'slides/', title: 'Two teachers, and a faster start', text: 'Two teachers can now share a class: one leads the slides, the other sees the same notes and answers and can take over. The slides also open about twice as fast on a weak connection, and pictures arrive before they are needed.' },
   { at: '2026-12-30T10:45', page: 'slides/', title: 'What do we say to our teacher?', text: 'Classes 2 to 12 now teach the sentences children need in class: Bẹ́ẹ̀ni, Rárá, Ẹ jọ̀ọ́, ẹ tún un sọ, Mi ò mọ̀, Kò yé mi, and Mò ń ronú. Class 12 builds ronú from rò and inú, and a new game gives every child time to think.' },
   { at: '2026-12-30T10:14', page: 'slides/', title: 'A song for the welcome slide', text: 'A song plays on every screen while the children come in. The teacher has a button to stop it, and it fades away on the next slide.' },

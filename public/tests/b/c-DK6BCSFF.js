@@ -1,0 +1,1 @@
+function t(){if(!navigator.serviceWorker)return;let e=()=>setTimeout(()=>navigator.serviceWorker.register(new URL("sw.js",location.href),{updateViaCache:"none"}).catch(()=>0),3e3);document.readyState==="complete"?e():addEventListener("load",e)}export{t as a};

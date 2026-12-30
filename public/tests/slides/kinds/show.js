@@ -3,7 +3,8 @@ import { el, button, yo, wordYo, pic, tiles, bounce, moves, sentence, word, conf
 import { people } from '../people.js';
 import { figure } from '../figures.js';
 import { W } from '../words.js';
-const SONG = new URL('../music/welcome.m4a', import.meta.url).href;
+import { file } from '../files.js';
+const SONG = file('slides/music/welcome.m4a');
 const words = (d) => d.words.map((w) => typeof w === 'string' ? { w } : w);
 /** The big picture of a word: somebody doing it when it is a doing-word, the drawing or picture when it is not. One 3D stage is kept while the slide lasts. */
 export function bigPicture(host, who = ['child']) { let P = null, was = null, on = ''; return { show(id, cast = who) { const w = W[id]; if (was === id) return; was = id; if (w.act) { const c = w.cast ?? cast; if (!P || on !== c.join()) { P?.stop(); on = c.join(); host.replaceChildren(); P = people(host, c); } P.all(w.act); host.classList.add('stage'); } else { P?.stop(); P = null; host.classList.remove('stage'); host.replaceChildren(pic(id)); bounce(host.firstChild); } }, clear() { if (was === null) return; was = null; P?.stop(); P = null; host.classList.remove('stage'); host.replaceChildren(); }, stop() { P?.stop(); } }; }

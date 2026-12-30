@@ -1,10 +1,11 @@
 // Small things every slide is made of, so that they look the same in all the classes.
 import { media } from '../engine/media.js';
+import { file } from './files.js';
 import { W } from './words.js';
 import { STATES, AROUND } from './map.js';
 import { art, still, fetchPic } from './people.js';
 import { partPic } from './figures.js';
-export const at = (f) => media(new URL('../' + f, import.meta.url).href), $ = (id) => document.getElementById(id);
+export const at = (f) => media(file(f)), $ = (id) => document.getElementById(id);
 export const el = (t, o = {}, ...kids) => { const { data, css, ...p } = o ?? {}, e = Object.assign(document.createElement(t), p); Object.assign(e.dataset, data); if (css) for (const k in css) e.style.setProperty(k, css[k]); e.append(...kids.flat().filter((x) => x != null && x !== false)); return e; };
 export const button = (text, go, className = '', o = {}) => el('button', { type: 'button', className, onclick: go, ...o }, text);
 export const word = (id) => { const w = W[id]; if (!w) throw new Error(`no word called "${id}" in words.js`); return { id, ...w }; };

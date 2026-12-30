@@ -1,7 +1,8 @@
 // The family that acts in every class. Each action is a strip of painted pictures side by side (art/<action>-<who>.webp), shown one after another. They are painted ahead of time (paint/acts.js), so a class loads pictures only and runs on any phone.
+import { file } from './files.js';
 import { TALL, STRIPS, BODY } from './art/meta.js';
 import { NEAR } from './art/near.js';
-export const art = (name) => new URL(`./art/${name}.webp`, import.meta.url).href;
+export const art = (name) => file(`slides/art/${name}.webp`);
 // how far apart two people must be while they do something wide, in heights of the tallest
 const REACH = { open: 1.2, sleep: 1.25, prostrate: 1.2, cook: 1.05, climb: .95, play: .95, sweep: .85, pack: .85, fall: 1.2, wash: .9 };
 const LEFT = /^(open|cook|sweep|pack|wash|play)$/; // what they work at stands on their left, so they stand a little to the right
