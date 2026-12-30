@@ -1,0 +1,11 @@
+// Class 46, game day: pieces of words (from the two old game days about them).
+export default [
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today we play.', act: 'clap', tell: 'Clap a word without saying it. Who can say a word with as many pieces?' },
+  { kind: 'spell', title: 'Put the pieces in order', unit: 'piece', rounds: [{ w: 'eja', letters: ['ẹ', 'ja'] }, { w: 'okere', letters: ['ọ̀', 'kẹ́', 'rẹ́'] }, { w: 'labalaba', letters: ['la', 'ba', 'lá', 'bá'] }, { w: 'alangba', letters: ['a', 'lá', 'ǹ', 'gbá'] }] },
+  { kind: 'windows', items: ['jo', 'ada', 'omode', 'isu', 'omi', 'agbalagba'] },
+  { kind: 'sort', look: true, title: 'How many claps? Touch a card, then its box', boxes: [{ yo: '👏', en: 'one' }, { yo: '👏👏', en: 'two' }, { yo: '👏👏👏', en: 'three' }], cards: [{ w: 'opolo', b: 2 }, { w: 'jo', b: 0 }, { w: 'isu', b: 1 }, { w: 'tabili', b: 2 }, { w: 'ka', b: 0 }, { w: 'omi', b: 1 }, { w: 'omode', b: 2 }, { w: 'fo', b: 0 }] },
+  { kind: 'friends', hidden: true, title: 'At the market: what do you want?', bg: 'market', q: ['Kí', 'ni', 'o', { v: 'fẹ́' }, '?'], qEn: 'What do you want?', p: ['isu', 'eja', 'omi', 'dodo', 'aso', 'sokoto'], line: ['Mo', { v: 'fẹ́' }, { p: 0 }, '.'], lineEn: 'I want {0}.', en: { isu: 'yam', eja: 'fish', omi: 'water', dodo: 'fried plantain', aso: 'clothes', sokoto: 'trousers' }, start: ['Mo', { v: 'fẹ́' }], turns: 5, tell: 'One child is the seller and asks. The other one says what they want, clapping its pieces. The class finds it.' },
+  { kind: 'stage', bg: 'kitchen', who: ['omode', 'iyawo', 'agbalagba'], verbs: ['jeun', 'mu', 'dana', 'jo'], plays: [['omode', 'mu'], ['iyawo', 'dana'], ['agbalagba', 'jeun'], ['omode', 'jo'], ['iyawo', 'mu'], ['agbalagba', 'jo']] },
+  { kind: 'ask', road: true, title: 'Listen, touch the picture, and the car drives on', asks: [{ right: 'omi', from: ['isu', 'omi', 'iwe', 'ife'] }, { right: 'ilekun', from: ['ogiri', 'ferese', 'ilekun', 'ile'] }, { right: 'ada', from: ['ada', 'aja', 'aso', 'awo'] }, { right: 'omode', from: ['agbalagba', 'omode', 'oluko', 'baba'] }, { right: 'enu', from: ['eti', 'imu', 'enu', 'oju'] }, { right: 'isu', from: ['isu', 'gbaguuda', 'dodo', 'eja'] }] },
+  { kind: 'bye', title: 'We know all of these!', words: ['isu', 'omi', 'ada', 'iyawo', 'omode', 'agbalagba', 'ogiri', 'ilekun', 'ologbo', 'tabili'] },
+];
