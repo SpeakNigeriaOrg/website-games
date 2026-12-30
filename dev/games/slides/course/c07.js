@@ -1,4 +1,4 @@
-// Class 7, standard: my face and neck. Curriculum slides 9, 12, 17, 18, 25, 28. Added: laugh, cry, sing; Mo ń …: what I am doing; a beard is hair of the chin.
+// Class 7, standard: my face and neck. Curriculum slides 9, 12, 17, 18, 25, 28. Added: laugh, cry, sing; Mò ń …: what I am doing; a beard is hair of the chin.
 export default [
   { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Say: “Fi ọwọ́ sí imú!” The children do it. Do the ear, the hair and the mouth too.' },
   { kind: 'cards', lead: '“We know the big places on the head. Now come closer: what else is there?”', words: ['eyin', 'ete', 'ereke', 'agbon', 'orun', 'ihoimu'] },

@@ -8,5 +8,5 @@ export default [
   { kind: 'meant', calls: [{ p: 'mo', v: 'jo', or: ['o', 'korin'] }, { p: 'oo', v: 'jeun', or: ['mo', 'jo'] }, { p: 'a', v: 'sare', or: ['won', 'rerin'] }, { p: 'e', v: 'korin', or: ['a', 'jo'] }] },
   { kind: 'act', title: 'Say it about the family', who: ['iya', 'baba', 'omokunrin', 'omobinrin'], verbs: ['jo', 'korin', 'jeun', 'ka', 'sare', 'sun'], tell: 'First the child says “Ìyá ń jó.” Then everybody says it with the small word: “Wọ́n ń jó.” About a child: “Ó ń jó.”' },
   { kind: 'friends', hidden: true, lead: '“Two friends look into the yard. Many people are there!”', title: 'What are they doing?', bg: 'yard', q: ['Kí', 'ni', 'wọ́n', 'ń', { v: 'ṣe' }, '?'], qEn: 'What are they doing?', p: ['jo', 'korin', 'jeun', 'ka', 'sare', 'rerin'], line: ['Wọ́n', 'ń', { p: 0 }, '.'], lineEn: 'They are {0}.', en: { jo: 'dancing', korin: 'singing', jeun: 'eating', ka: 'reading', sare: 'running', rerin: 'laughing' }, start: ['Wọ́n', 'ń'], turns: 4 },
-  { kind: 'bye', title: 'What can you do? Say: Mo ń …', words: ['jo', 'korin', 'jeun', 'ka', 'sare', 'rerin', 'jokoo'] },
+  { kind: 'bye', title: 'What can you do? Say: Mò ń …', words: ['jo', 'korin', 'jeun', 'ka', 'sare', 'rerin', 'jokoo'] },
 ];

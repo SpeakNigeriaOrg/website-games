@@ -5,6 +5,6 @@ export default [
   { kind: 'likes', items: ['iresi', 'iyan', 'akara', 'moinmoin'] },
   { kind: 'heard', calls: [{ w: 'iresi', f: 'y', or: 'ewa' }, { w: 'asaro', f: 'n', or: 'iyan' }, { w: 'akara', f: 'y', or: 'booli' }, { w: 'ogi', f: 'n', or: 'iresi' }] },
   { kind: 'pairs', title: 'Find a picture and its word', words: ['iresi', 'ewa', 'iyan', 'moinmoin', 'akara', 'booli'] },
-  { kind: 'spell', title: 'Put the words in order', unit: 'word', rounds: [{ w: 'iresi', en: 'I am eating rice.', say: ['Mo', 'ń', { v: 'jẹ' }, { w: 'iresi' }, '.'], letters: ['Mo', 'ń', 'jẹ', 'ìrẹsì'] }, { w: 'akara', en: 'I want to buy fried bean balls.', say: ['Mo', { v: 'fẹ́' }, { v: 'ra' }, { w: 'akara' }, '.'], letters: ['Mo', 'fẹ́', 'ra', 'àkàrà'] }] },
+  { kind: 'spell', title: 'Put the words in order', unit: 'word', rounds: [{ w: 'iresi', en: 'I am eating rice.', say: ['Mò', 'ń', { v: 'jẹ' }, { w: 'iresi' }, '.'], letters: ['Mò', 'ń', 'jẹ', 'ìrẹsì'] }, { w: 'akara', en: 'I want to buy fried bean balls.', say: ['Mo', { v: 'fẹ́' }, { v: 'ra' }, { w: 'akara' }, '.'], letters: ['Mo', 'fẹ́', 'ra', 'àkàrà'] }] },
   { kind: 'bye', words: ['iresi', 'ewa', 'isu', 'iyan', 'asaro', 'moinmoin', 'akara', 'ogi', 'booli'] },
 ];

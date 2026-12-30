@@ -1,5 +1,5 @@
 // The small words for people: I, you, he, she, we, they. A girl speaks. Whom she means stands in the light and does it. persons: a child chooses the small word and what is done; meant: the teacher says a sentence, and the class finds the one picture that fits.
-// mode: 'sub' mo ń jó, I am dancing; 'mine' ìwé mi, my book; 'obj' olùkọ́ fún mi ní ìwé, the teacher gave me a book.
+// mode: 'sub' mò ń jó, I am dancing; 'mine' ìwé mi, my book; 'obj' olùkọ́ fún mi ní ìwé, the teacher gave me a book.
 import { el, button, pic, bounce, confetti, mixed, sentence, yo } from '../ui.js';
 import { strip } from '../people.js';
 import { TALL, STRIPS } from '../art/meta.js';
@@ -18,8 +18,10 @@ export const WHO = {
   e1: { near: ['child', 'grandma'], lit: ['grandma'], sub: 'Ẹ', strong: 'Ẹ̀yin', mine: 'yín', obj: 'yín', en: ['You', 'are', 'your', 'you'], chip: ['you, Grandma', 'your, Grandma', 'you, Grandma'] },
   won1: { near: ['child', 'friend'], far: ['grandpa'], lit: ['grandpa'], sub: 'Wọ́n', strong: 'Àwọn', mine: 'wọn', obj: 'wọn', en: ['He', 'is', 'his', 'him'], chip: ['he: Grandpa', 'his: Grandpa’s', 'him: Grandpa'] },
 };
+/** mo, o, a and ẹ go down before ń: mò ń, ò ń, à ń, ẹ̀ ń (so the dictionary writes them); ó and wọ́n stay up */
+export const lower = (p) => ({ Mo: 'Mò', O: 'Ò', A: 'À', Ẹ: 'Ẹ̀' })[p] ?? p;
 const the = (v) => W[v].en.split(',')[0], some = (v) => (/s$/.test(the(v)) ? '' : 'a ') + the(v);
-export const told = (m, p, v) => { const R = WHO[p]; return m === 'mine' ? [{ w: v }, R.mine] : m === 'obj' ? [{ n: 'Olùkọ́' }, { v: 'fún' }, R.obj, 'ní', { w: v }, '.'] : [R.sub, 'ń', ...verb(v), '.']; };
+export const told = (m, p, v) => { const R = WHO[p]; return m === 'mine' ? [{ w: v }, R.mine] : m === 'obj' ? [{ n: 'Olùkọ́' }, { v: 'fún' }, R.obj, 'ní', { w: v }, '.'] : [lower(R.sub), 'ń', ...verb(v), '.']; };
 export const toldEn = (m, p, v) => { const [I, am, my, me] = WHO[p].en; return m === 'mine' ? `${my} ${the(v)}` : m === 'obj' ? `The teacher gave ${me} ${some(v)}.` : `${I} ${am} ${W[v].ing}.`; };
 const small = (m, p) => WHO[p][m] , smallEn = (m, p) => { const i = m === 'mine' ? 1 : m === 'obj' ? 2 : 0; return WHO[p].chip?.[i] ?? (p === 'mo' && !i ? 'I' : WHO[p].en[[0, 2, 3][i]].toLowerCase()); };
 const GAP = .84, FAR = .8;

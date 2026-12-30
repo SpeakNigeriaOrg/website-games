@@ -1,7 +1,7 @@
 // Class 77, standard: the numbers from 1 to 10. Curriculum slides 199 and 200. Added: we count with cowries, the old money, and see why eéjì is “two” when we count things.
 export default [
   { kind: 'hello', yo: ['Ení,', 'èjì,', 'ẹ̀ta!'], en: 'One, two, three!', act: 'clap', tell: 'Everybody shows ten fingers. Say the chant from ení to ẹ̀wá, one finger for each number. Again, faster!' },
-  { kind: 'cards', title: 'One verb: count, and read', words: [{ w: 'owo_', s: ['Mo', 'ń', { v: 'ka' }, { w: 'owo_' }, '.'], se: 'I am counting money.' }, { w: 'iwe', s: ['Mo', 'ń', { v: 'ka' }, { w: 'iwe' }, '.'], se: 'I am reading a book. Reading and counting are the same word!' }] },
+  { kind: 'cards', title: 'One verb: count, and read', words: [{ w: 'owo_', s: ['Mò', 'ń', { v: 'ka' }, { w: 'owo_' }, '.'], se: 'I am counting money.' }, { w: 'iwe', s: ['Mò', 'ń', { v: 'ka' }, { w: 'iwe' }, '.'], se: 'I am reading a book. Reading and counting are the same word!' }] },
   { kind: 'cowries', to: 5, title: 'These shells were money once: owó ẹyọ' },
   { kind: 'cowries', from: 5, to: 10 },
   { kind: 'lay', calls: [3, 5, 2, 7, 10] },
