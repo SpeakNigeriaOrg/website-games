@@ -35,7 +35,8 @@ export async function onRequest({ request, env, next }) {
   // Trial pages change many times a day. Without this a phone keeps a script for four hours and runs yesterday's code
   // under today's page. no-cache still lets the browser keep the file, but it must ask whether it has changed.
   out.headers.set('Cache-Control', 'no-cache');
-  // the rest of the site switches the microphone off; the speaking turns of the trial games need it
-  out.headers.set('Permissions-Policy', 'geolocation=(), microphone=(self), camera=()');
+  // the rest of the site switches the microphone off; the speaking turns of the trial games need it. One page alone may use the camera: the check before a live class
+  const camera = /^\/tests\/slides\/ready(\.html)?$/.test(new URL(request.url).pathname) ? '(self)' : '()';
+  out.headers.set('Permissions-Policy', `geolocation=(), microphone=(self), camera=${camera}`);
   return out;
 }

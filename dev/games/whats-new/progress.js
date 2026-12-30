@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-29T22:12', page: 'slides/', title: 'Check your camera and microphone', text: 'A page for families to open before class: it shows which button to touch, then lets you see yourself and hear that the microphone works. Please try it on your phone.' },
   { at: '2026-12-29T20:48', page: 'slides/', title: 'Teachers can now lead a live class from a phone', text: 'The list of classes was out of sight on a phone, and the lilac strip was cut off on some slides. Both now fit, with the big buttons always at the bottom. Classes 52, 82 and 88 have more variety too.' },
   { at: '2026-12-29T19:59', page: 'slides/', title: 'A new game for live classes: is the parrot right?', text: 'The teacher says a sentence, the parrot repeats it, and the children look at the picture and answer Bẹ́ẹ̀ ni (yes) or Rárá (no). It is in classes 14, 16, 20, 34, 36, 40, 46 and 60. The river game is now in class 80 too, with numbers.' },
   { at: '2026-12-29T19:46', page: 'slides/', title: 'A new game for live classes: across the river', text: 'The teacher says two, three or four words, the children touch those stones in the same order, and the frog hops over the river. It is in classes 18, 22, 24, 38, 42, 60, 66, 74 and 88, in place of games that came too often.' },

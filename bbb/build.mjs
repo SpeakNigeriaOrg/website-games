@@ -6,7 +6,7 @@ const files = new Set(), add = (f) => { f = path.normalize(f).replace(/[?#].*/, 
   if (/\.html$/.test(f)) for (const [, x] of fs.readFileSync(from, 'utf8').matchAll(/(?:src|href)="([^":]+)"/g)) near(x);
   if (/\.css$/.test(f)) for (const [, x] of fs.readFileSync(from, 'utf8').matchAll(/url\(["']?([^"')]+)/g)) if (!/^(data|https?):|^#/.test(x)) near(x);
   if (/\.js$/.test(f)) for (const [, x] of fs.readFileSync(from, 'utf8').matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["'](\.[^"'`]+)["']/g)) near(x); };
-add('slides/deck.html'); for (const f of fs.readdirSync(path.join(GAMES, 'slides/classes'))) add('slides/classes/' + f);
+add('slides/deck.html'); add('slides/ready.html'); for (const f of fs.readdirSync(path.join(GAMES, 'slides/classes'))) add('slides/classes/' + f);
 const { W } = await import(path.join(GAMES, 'slides/words.js')); for (const w of Object.values(W)) if (w.pic) add(`content/img/${w.pic}.webp`);
 for (const f of fs.readdirSync(path.join(GAMES, 'slides/art'))) add('slides/art/' + f);
 for (const f of files) { const to = path.join(OUT, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(GAMES, f), to); }
