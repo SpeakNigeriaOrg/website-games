@@ -1,13 +1,16 @@
 // The words of the classes. Spelling: ours (the site's dictionary), then Wiktionary's tone-marked forms, then the curriculum's own spelling. Never typed from memory:
 //   src d our dictionary, w Wiktionary, c the curriculum (no dictionary has it), s two dictionary words put together.
 // obj what the verb needs in a sentence (a low verb is said level before it: rà, ra bàtà). k n a thing or person (blue), v a doing-word (red), p a small word (dark). pic an approved picture, draw a drawing of ours (draw.js), act what the family does, part a part of the body in figures.js.
+import { NUMS } from './nums.js';
 const V = (yo, en, ing, act, o = {}) => ({ yo, en, ing, act, k: 'v', src: 'd', ...o }), N = (yo, en, o = {}) => ({ yo, en, k: 'n', src: 'd', ...o }), B = (yo, en, part, o = {}) => ({ yo, en, part, k: 'n', src: 'd', ...o });
 /** a greeting: a whole saying, in the dark colour of the small words */
 const G = (yo, en, o = {}) => ({ yo, en, k: 'p', src: 'c', ...o });
 /** the letters, as words of their own: their picture is the letter */
 export const letter = (l) => 'l_' + l.toLowerCase().normalize('NFD').replace('\u0323', '_');
 const LETTERS = Object.fromEntries('A B D E Ẹ F G GB H I J K L M N O Ọ P R S Ṣ T U W Y'.split(' ').map((l) => [letter(l), { yo: l, en: 'the letter ' + l, k: 'n', src: 'c', letter: l }]));
+const DIGITS = Object.fromEntries(Object.values(NUMS).map((t) => ['n' + t.n, { yo: t.yo, en: t.en, k: 'n', src: 'w', letter: String(t.n) }]));
 export const W = {
+  ...DIGITS, plus: { yo: 'lé', en: 'more than', k: 'p', src: 'd', letter: '+' }, minus: { yo: 'dín', en: 'less', k: 'p', src: 'd', letter: '−' },
   ...LETTERS,
   // the rules of the class (pictures only)
   r_hand: { yo: '', act: 'hand', k: 'v' }, r_camera: { yo: '', draw: 'camera' }, r_quiet: { yo: '', act: 'listen', k: 'v' }, r_one: { yo: '', draw: 'onewindow' }, r_yoruba: { yo: '', act: 'talk', k: 'v' }, r_joy: { yo: '', act: 'dance', k: 'v' },

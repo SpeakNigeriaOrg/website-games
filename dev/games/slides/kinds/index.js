@@ -14,4 +14,6 @@ import * as like from './like.js';
 import * as now from './now.js';
 import * as riddle from './riddle.js';
 import * as season from './season.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds, ...season.kinds };
+import * as meant from './meant.js';
+import * as cnt from './count.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds, ...season.kinds, ...meant.kinds, ...cnt.kinds };
