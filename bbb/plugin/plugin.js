@@ -13,22 +13,28 @@ const when = (e) => Date.parse(e.createdAt), KEEP = 60; // so many wishes stay o
 function Slides() {
   BbbPluginSdk.initialize(uuid); const api = BbbPluginSdk.getPluginApi(uuid);
   const me = api.useCurrentUser().data, people = api.useUsersBasicInfo().data?.user, states = api.useDataChannel('state', DataChannelTypes.LATEST_ITEM), wishes = api.useDataChannel('wish', DataChannelTypes.ALL_ITEMS);
+  const voice = api.useCustomSubscription('subscription MyVoice($me: String!) { user_voice(where: { userId: { _eq: $me } }) { joined muted listenOnly } }', { variables: { me: me?.userId ?? '' } }).data?.user_voice?.[0], muted = voice?.joined && !voice.listenOnly ? !!voice.muted : null;
+  const [setMuted] = api.useCustomMutation('mutation MyMute($userId: String, $muted: Boolean!) { userSetMuted(userId: $userId, muted: $muted) }'), [setPinned] = api.useCustomMutation('mutation MyPin($userId: String!, $pinned: Boolean!) { userSetCameraPinned(userId: $userId, pinned: $pinned) }');
   const R = useRef({ frame: null, ready: false, seen: new Set(), told: null, best: null, was: false }).current;
   const entry = states.data?.data?.[0], came = entry?.payloadJson, stale = !!came && newer(R.best, came) !== came; if (came && !stale) R.best = came;
   const now = R.best, open = now?.open !== false, teachers = (people ?? []).filter((u) => u.isModerator && !u.bot).map((u) => ({ id: u.userId, name: u.name, presenter: u.presenter })), first = leader(now, teachers), lead = !!me && first === me.userId, teacher = teachers.some((t) => t.id === me?.userId);
-  Object.assign(R, { lead, now, push: states.pushEntry, wish: wishes.pushEntry, clear: wishes.deleteEntry });
+  Object.assign(R, { lead, now, push: states.pushEntry, wish: wishes.pushEntry, clear: wishes.deleteEntry, mute: (off) => setMuted?.({ variables: { userId: me?.userId, muted: off } }) });
   const post = (m) => R.frame?.contentWindow?.postMessage({ slides: 1, ...m }, location.origin), loaded = !!me && !!people && !states.data?.loading, put = (o) => R.push?.({ deck: R.now?.deck ?? null, open: R.now?.open !== false, lead: me.userId, n: R.now?.n ?? 0, ...o }); R.put = put;
   const who = () => post({ t: 'who', me: { id: me.userId, lead, teacher }, users: people.filter((u) => !u.isModerator && u.userId !== me.userId && !u.bot).map((u) => ({ id: u.userId, name: u.name })), teachers: teachers.map((t) => ({ id: t.id, name: t.name, lead: t.id === first })) });
-  R.hello = () => { if (!loaded) return; who(); post({ t: 'state', state: now?.deck ?? null, first: true }); R.told = entry?.entryId ?? null; R.pass(); };
+  R.hello = () => { if (!loaded) return; who(); post({ t: 'state', state: now?.deck ?? null, first: true }); R.told = entry?.entryId ?? null; post({ t: 'mic', muted }); R.pass(); };
 
   useEffect(() => { const hear = ({ data: m, source, origin }) => { if (origin !== location.origin || !R.frame || source !== R.frame.contentWindow || !m?.slides) return;
-    if (m.t === 'ready') { R.ready = true; R.hello(); } if (m.t === 'state' && R.lead) R.put({ deck: m.state, open: true }); if (m.t === 'lead') R.put({ n: (R.now?.n ?? 0) + 1 }); if (m.t === 'wish' && !R.lead) R.wish?.(m.a, { receivers: [{ role: DataChannelPushEntryFunctionUserRole.MODERATOR }] }); };
+    if (m.t === 'ready') { R.ready = true; R.hello(); } if (m.t === 'state' && R.lead) R.put({ deck: m.state, open: true }); if (m.t === 'lead') R.put({ n: (R.now?.n ?? 0) + 1 }); if (m.t === 'mic') R.mute(!m.on); if (m.t === 'wish' && !R.lead) R.wish?.(m.a, { receivers: [{ role: DataChannelPushEntryFunctionUserRole.MODERATOR }] }); };
     addEventListener('message', hear); return () => removeEventListener('message', hear); }, []);
   // a page that never started (the connection was lost while it was coming) is fetched again
   useEffect(() => { const t = setInterval(() => { if (!R.frame || R.ready) { R.idle = 0; return; } if ((R.idle = (R.idle ?? 0) + 1) >= 4) { R.idle = 0; R.frame.src = DECK; } }, 10000); return () => clearInterval(t); }, []);
   const names = people?.map((u) => u.userId + u.name + u.isModerator).join('|');
   useEffect(() => { if (R.ready && loaded) { if (!R.greeted) { R.greeted = true; R.hello(); } else who(); } }, [loaded, names, me?.userId, first]);
   useEffect(() => { if (!R.ready || !loaded || !entry || entry.entryId === R.told) return; R.told = entry.entryId; if (!stale) post({ t: 'state', state: now.deck, first: false }); else if (lead) put(); }, [entry?.entryId]);
+  // everybody comes in muted; the slides have a button for whose turn it is. It is always the person's own press that opens a microphone, and only their own
+  useEffect(() => { if (R.ready) post({ t: 'mic', muted }); }, [muted, loaded]);
+  // a phone shows three cameras of a whole class: a teacher's is pinned, so that it is always one of them
+  useEffect(() => { if (teacher && me && setPinned && !R.pinned) { R.pinned = true; setPinned({ variables: { userId: me.userId, pinned: true } }); } }, [teacher, me?.userId, !!setPinned]);
   // the teacher who led has gone: whoever is next says so, and stays the leader when the other one comes back
   useEffect(() => { if (loaded && lead && now?.deck && now.lead !== me.userId) put({ n: (now.n ?? 0) + 1 }); }, [loaded, lead, now?.lead]);
   R.pass = () => { if (!teacher || !R.ready || !loaded || wishes.data?.loading) return; const all = [...(wishes.data?.data ?? [])].sort((a, b) => when(a) - when(b)); for (const e of all) { if (R.seen.has(e.entryId)) continue; R.seen.add(e.entryId); post({ t: 'wish', from: e.createdBy, a: e.payloadJson, old: !R.live }); } R.live = true;

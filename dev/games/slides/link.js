@@ -3,14 +3,15 @@
 //   on its own             ?as=teacher (&n=2 for a second teacher) or ?as=student&n=1: the frames of index.html, in one browser, over a BroadcastChannel
 // One teacher leads, and that page holds the one true state. A student's touch is a wish: it goes to the teachers' pages; the one that leads decides and tells everybody.
 //   link.state(s)  the leading teacher: this is how things are     link.wish(a)  student: I touched this     link.lead()  another teacher: I lead from now on
+//   link.mic(on)  inside BigBlueButton: turn my own microphone on or off     on.mic(muted)  true, false, or null while this device has no microphone in the class
 //   on.state(s, first)   on.wish(userId, a, old)   on.who(me, users, teachers)      me: { id, lead, teacher }, users: the students [{ id, name }], teachers: [{ id, name, lead }]
 import { leader, newer } from './lead.js';
 export function connect(on) {
   const q = new URLSearchParams(location.search);
   if (!q.has('as')) {
     const to = (m) => parent.postMessage({ slides: 1, ...m }, location.origin);
-    addEventListener('message', ({ data: m, origin, source }) => { if (origin !== location.origin || source !== parent || !m?.slides) return; if (m.t === 'state') on.state(m.state, m.first); if (m.t === 'wish') on.wish(m.from, m.a, m.old); if (m.t === 'who') on.who(m.me, m.users, m.teachers ?? []); });
-    to({ t: 'ready' }); return { state: (state) => to({ t: 'state', state }), wish: (a) => to({ t: 'wish', a }), lead: () => to({ t: 'lead' }) };
+    addEventListener('message', ({ data: m, origin, source }) => { if (origin !== location.origin || source !== parent || !m?.slides) return; if (m.t === 'state') on.state(m.state, m.first); if (m.t === 'wish') on.wish(m.from, m.a, m.old); if (m.t === 'who') on.who(m.me, m.users, m.teachers ?? []); if (m.t === 'mic') on.mic?.(m.muted); });
+    to({ t: 'ready' }); return { state: (state) => to({ t: 'state', state }), wish: (a) => to({ t: 'wish', a }), lead: () => to({ t: 'lead' }), mic: (on) => to({ t: 'mic', on }) };
   }
   const teacher = q.get('as') === 'teacher', n = q.get('n') ?? '1', id = teacher ? (n === '1' ? 'teacher' : 'teacher-' + n) : 'student-' + n, name = (teacher ? 'Teacher ' : 'Student ') + n, line = new BroadcastChannel('class-slides-' + (q.get('room') ?? '')), all = new Map([[id, { id, name, teacher }]]); let now = null, had = false, was = null;
   const teachers = () => [...all.values()].filter((p) => p.teacher), leads = () => leader(now, teachers()), send = (deck, more) => { now = { deck, lead: id, n: now?.n ?? 0, ...more }; line.postMessage({ t: 'state', ...now }); };
@@ -24,5 +25,5 @@ export function connect(on) {
   addEventListener('pagehide', () => line.postMessage({ t: 'bye', id })); addEventListener('pageshow', (e) => { if (e.persisted) hello(true); });
   // a teacher waits a moment to hear whether somebody leads already
   queueMicrotask(() => { hello(true); setTimeout(() => { who(); if (teacher && !now) on.state(null, true); }, teacher ? 120 : 0); });
-  return { state: (deck) => { if (leads() === id) send(deck); }, wish: (a) => line.postMessage({ t: 'wish', from: id, a }), lead: () => { send(now?.deck ?? null, { n: (now?.n ?? 0) + 1 }); who(); } };
+  return { state: (deck) => { if (leads() === id) send(deck); }, wish: (a) => line.postMessage({ t: 'wish', from: id, a }), lead: () => { send(now?.deck ?? null, { n: (now?.n ?? 0) + 1 }); who(); }, mic() {} };
 }

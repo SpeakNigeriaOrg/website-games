@@ -70,7 +70,13 @@ function coStrip(b, label) { const l = teachers.find((t) => t.lead)?.name ?? 'An
 }
 const chip = (text, who, s) => { const b = button(text, () => x.give(s.who === who ? null : who, kind().pass), 'chip'); b.setAttribute('aria-pressed', s.who === who); return b; };
 
-function draw() {
+/** Everybody comes into a class with the microphone off. Whose turn it is finds one big button under the slide, and is off again when somebody else's turn comes or the slide changes; the teacher who leads sees when nobody can hear them. */
+let muted = null, mineOn = ''; const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/></svg>';
+function mic() { const b = $('mic'), s = S?.c && lesson?.c === S.c ? st() : null, turn = !!s && !me?.teacher && (s.who === 'all' || s.who === me?.id), here = `${S?.c}/${S?.i}`; if (mineOn && !me?.teacher && !muted && (mineOn !== here || (s?.who && !turn))) { mineOn = ''; link.mic(false); } if (muted) mineOn = '';
+  const show = muted !== null && (turn || (lead() && muted)); b.hidden = !show; if (!show) return; const is = `${muted} ${!!me.teacher}`; if (b.dataset.is === is) return; b.dataset.is = is; b.className = muted ? '' : 'on'; const say = el(muted ? 'button' : 'span', { innerHTML: MIC }); say.append(muted ? me.teacher ? 'Your microphone is off. Turn it on' : 'Press here, then speak' : 'We can hear you'); if (muted) say.onclick = () => { mineOn = `${S?.c}/${S?.i}`; link.mic(true); }; b.replaceChildren(say); }
+
+function draw() { slideNow(); mic(); }
+function slideNow() {
   const box = $('slide'); box.inert = co();
   if (!me || !S || !S.c || lesson?.c !== S.c) { if (shown !== 'wait') { stop?.(); stop = null; shown = 'wait'; box.className = 'wait'; box.replaceChildren(el('p', { textContent: 'Your teacher is choosing today’s class.' })); } if (S?.c && lesson?.c !== S.c) open(S.c).then((ok) => { if (ok) draw(); }); strip(); return; }
   const id = `${S.c}/${S.i}`; if (!st()) { strip(); return; }
@@ -78,6 +84,7 @@ function draw() {
   box.classList.toggle('mine', x.mine() && x.may()); update(st()); strip();
 }
 const link = connect({
+  mic(m) { muted = m; mic(); },
   state(s, first) { if (lead() && S) return; if (s && s.v !== 2) s = null; empty = !s; if (s) { if (co() && (s.i !== S?.i || s.c !== S?.c || !s.s?.[s.i]?.got)) x.answers.clear(); S = s; } else if (lead()) S = { c: null, i: 0, s: {}, t: {}, v: 2 }; draw(); if (lead() && !s) tell(); },
   wish: heard,
   who(m, list, others = []) { const was = lead(), led = teachers.find((t) => t.lead)?.id; me = m; users = apart(list); teachers = others; if (me.teacher && led && S?.c) { const t = teachers.find((y) => y.lead); if (t && t.id !== led) { news = t.id === me.id ? 'You are leading the slides now.' : ''; clearTimeout(newsOut); newsOut = setTimeout(() => { news = ''; strip(); }, 8000); } } if (!me.lead) choosing = false; if (lead() && !was && !S && empty) { S = { c: null, i: 0, s: {}, t: {}, v: 2 }; tell(); } if (was && !lead() && !co()) x.answers.clear(); names(); draw(); },
