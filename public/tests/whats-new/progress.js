@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-30T10:14', page: 'slides/', title: 'A song for the welcome slide', text: 'A song plays on every screen while the children come in. The teacher has a button to stop it, and it fades away on the next slide.' },
   { at: '2026-12-30T09:43', page: 'slides/', title: 'New body pictures', text: 'One smiling child now shows all the parts of the body, from the hair to the toes. The face is always in the picture, and a ring of light shows the part. Try class 5, 7, 9 or 11.' },
   { at: '2026-12-30T09:32', page: 'slides/', title: 'The talking drum, between two voices', text: 'In the live classes the drum now lies between a man’s voice and a woman’s.' },
   { at: '2026-12-30T09:26', page: 'slides/', title: 'The talking drum is lower, with even steps', text: 'In the live classes the drum is now as low as a grown man’s voice. Low to middle and middle to high are the same size, and the lanterns hang at three evenly spaced heights.' },
