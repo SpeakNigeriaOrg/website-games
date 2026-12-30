@@ -222,3 +222,6 @@ div.sky { flex: 1; min-height: 0; position: relative; border-radius: 16px; overf
 @container (min-aspect-ratio: 14/10) { .speech.l { left: 15%; } .speech.r { right: 15%; } }
 /* the drum song: what the children do now, and the hands that show when to clap */
 .film h1.todo { color: var(--go); } .clapnow { position: absolute; left: 50%; top: 81%; z-index: 4; translate: -50% -50%; font-size: min(20cqh, 22cqw); line-height: 1; opacity: 0; pointer-events: none; }
+/* building blocks: all the pieces can be read from the start; the question mark stands where the new word will be */
+.piece:not(.joined) :is(.pic, b), .piece.next :is(.pic, b) { opacity: 1; } .task { margin: 0; font-weight: 700; font-size: clamp(1rem, 4cqmin, 1.6rem); text-align: center; } .task[hidden] { display: none; } .mine .task { color: var(--go); } #slide.build.mine > h1:not(.yo) { color: var(--ink); }
+.build:not(.done) .whole { flex: .5; } .mystery { display: grid; place-items: center; height: 100%; max-height: 24cqmin; aspect-ratio: 1; border: 4px dashed var(--gold, #f7c21c); border-radius: 16px; background: #fff8df; font-size: clamp(1.6rem, 11cqmin, 5rem); font-weight: 700; }

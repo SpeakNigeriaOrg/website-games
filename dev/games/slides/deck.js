@@ -15,6 +15,9 @@ const lead = () => !!me?.lead, slide = () => lesson?.slides[S.i], st = () => S.s
 let due = 0; const tell = () => { if (!due) due = setTimeout(() => { due = 0; link.state(S); }, 50); draw(); };
 const names = () => { if (!lead() || !S) return; let more = false; for (const u of users) if ((S.n ??= {})[u.id] !== u.name) { S.n[u.id] = u.name; more = true; } if (more) tell(); }; // the children's screens show whose turn it is by name
 const change = (f) => { if (!lead() || !S || !lesson) return; f(st()); tell(); };
+/** what a child does with a turn, at the top of that child's screen; a slide may have its own words for it: todo */
+const TODO = { change: 'Pull a picture, then say it', size: 'Pull it, then say it', put: 'Put it somewhere, then say where', scene: 'Listen, then touch it', wall: 'Touch a picture, then say it', body: 'Touch a place, then say it', sums: 'Touch a number, then say it', persons: 'Choose who and what, then say it', act: 'Choose who and what, then say it', moving: 'Touch ń, then say it', pairs: 'Turn over two cards', build: 'Touch the next piece', from: 'Touch your place, then say it', line: 'Say it, then press the hand', season: 'Touch a season, then say it', visit: 'Pull a picture, then say it', abc: 'Listen, then touch the letter', beats: 'Clap, and touch each piece', sky: 'Move the sun, then greet us', spell: 'Which one comes next?', birthday: 'Touch your month' };
+const todo = () => slide().todo ?? TODO[slide().kind] ?? '';
 const x = { get lead() { return lead(); }, get me() { return me; }, get users() { return users; }, get turns() { return S.t; }, name, sound, change, draw: () => draw(), plain, get s() { return S && st(); },
   wish(a) { if ('i' in a || 'c' in a) throw new Error('a wish may not use i or c: they are the slide and the class'); a = { ...a, i: S.i, c: S.c }; if (lead()) heard(me.id, a, false); else link.wish(a); },
   /** may this device touch the slide? The teacher always may. */
@@ -22,7 +25,7 @@ const x = { get lead() { return lead(); }, get me() { return me; }, get users() 
   /** in some games a turn is one move (once: true). A child who has made it waits for another turn; the teacher's own touches do not count */
   spent: (s = st(), id = me?.id) => !!kind().once && !!s.had?.includes(id), mine: (s = st()) => !!s.who && s.who === me?.id && !lead(),
   /** the line at the top of a slide that is done by turns; the same words for everybody but the child whose turn it is */
-  whose: (s, all = 'Everybody') => x.spent(s) && !lead() && (s.who === 'all' || s.who === me?.id) ? 'Thank you! Now watch.' : s.who === 'all' ? `${all}!` : s.who ? (x.mine(s) ? 'Your turn!' : `${name(s.who)}’s turn`) : '',
+  whose: (s, all = 'Everybody') => x.spent(s) && !lead() && (s.who === 'all' || s.who === me?.id) ? 'Thank you! Now watch.' : s.who === 'all' ? `${all}! ${todo()}`.trim() : s.who ? (x.mine(s) ? `Your turn! ${todo()}`.trim() : `${name(s.who)}’s turn`) : '',
   /** the child who has had the fewest turns, in the order in which they came */
   nextChild(s) { const others = users.filter((u) => u.id !== s?.who); return (others.length ? others : users).reduce((a, b) => (!a || (S.t[b.id] ?? 0) < (S.t[a.id] ?? 0) ? b : a), null)?.id ?? null; },
   give(who, more) { change((s) => { s.who = who; s.did = 0; s.had = []; s.given = (s.given ?? 0) + 1; if (who && who !== 'all') S.t[who] = (S.t[who] ?? 0) + 1; more?.(s, x); }); }, answers: new Map() };

@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-30T08:58', page: 'slides/', title: 'Guess the word, then join it', text: 'In the building-block games all the pieces show from the start. One child guesses aloud what they make, the next child joins them, and the word appears. In every game that goes by turns, the screen now says what to do with the turn.' },
   { at: '2026-12-30T08:41', page: 'slides/', title: 'Hum, sing and clap with the talking drum', text: 'In the drum songs the children\'s screens now say what to do: hum with the drum, sing and clap, with two hands that show when. At the end the drum is quiet, and everybody says both words with the teacher. Classes 3, 7, 29 and 31.' },
   { at: '2026-12-30T08:32', page: 'slides/', title: 'The cloth game asks you to guess', text: 'When a child takes a cloth away, their screen now says: Now guess! What is it? The others see who is guessing. In the pairs game, the child is asked to say what is on their two cards.' },
   { at: '2026-12-30T00:38', page: 'slides/', title: 'The 91 live classes, in a new order', text: 'Children now ask each other questions from the first class. Feelings follow the body, every month has a day for conversation, and words come back again and again. When the subject changes, the teacher has a line to say and often a short film to show. The first set is one link away on the page.' },
