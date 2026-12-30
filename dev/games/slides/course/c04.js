@@ -6,6 +6,6 @@ export default [
   { kind: 'missing', rounds: [{ show: ['baba', 'iya', 'oluko', 'akekoo'], gone: 'iya' }, { show: ['soro', 'gbo', 'dide', 'jokoo'], gone: 'gbo' }, { show: ['obi', 'baba', 'wa', 'lo', 'soro'], gone: 'obi' }] },
   { kind: 'windows', items: ['baba', 'soro', 'obi', 'wa', 'iya', 'gbo'], calls: ['iya', 'gbo', 'baba', 'wa', 'obi', 'soro'] },
   { kind: 'mime', words: ['soro', 'gbo', 'dide', 'jokoo', 'wa', 'lo'], turns: 5 },
-  { kind: 'caller', title: 'Who wants to be the teacher?', r: ['soro', 'gbo', 'dide', 'jokoo', 'wa', 'lo'], line: ['Ẹ', { r: 0 }, '!'], lineEn: '{r}, everybody!', turns: 4 },
+  { kind: 'caller', title: 'Who wants to be the teacher?', r: ['soro', 'gbo', 'dide', 'jokoo', 'wa', 'lo'], line: ['Ẹ', { r: 0 }, '!'], lineEn: '{r}, everybody!', en: { gbo: 'listen' }, turns: 4 },
   { kind: 'bye', title: 'We know all of these!', words: ['baba', 'iya', 'obi', 'oluko', 'akekoo', 'soro', 'gbo', 'wa', 'lo', 'dide', 'jokoo'] },
 ];
