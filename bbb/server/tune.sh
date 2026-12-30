@@ -10,7 +10,7 @@ python3 - $I <<'X'
 import re, sys
 f = sys.argv[1]; was = open(f + '.first', encoding='utf-8').read(); v = re.search(r'\?v=\w+', was).group(0)
 s = re.sub(r'<link rel="preload"[^>]*SourceSansPro-(?:Light|LightItalic|Italic|SemiboldItalic|BoldItalic)\.[^>]*>', '', was)
-s = s.replace('</head>', f'<link rel="icon" href="/class-slides/slides/tab.png"><link rel="prefetch" href="locales/" as="fetch" crossorigin="anonymous"><link rel="prefetch" href="locales/en.json{v}" as="fetch" crossorigin="anonymous"></head>', 1)
+s = s.replace('</head>', f'<link rel="icon" href="/class-slides/slides/tab.png"><link rel="prefetch" href="locales/" as="fetch" crossorigin="anonymous"><link rel="prefetch" href="locales/en.json{v}" as="fetch" crossorigin="anonymous"><script>fetch("/trial/ahead").then(function(r){{return r.json()}}).then(function(l){{l.forEach(function(f){{if(!f.indexOf("/class-slides/"))fetch(f,{{priority:"low"}}).catch(function(){{}})}})}}).catch(function(){{}})</script></head>', 1) # the class slides come while the program is starting, when the connection has nothing to do
 if s != open(f, encoding='utf-8').read(): open(f, 'w', encoding='utf-8').write(s)
 X
 small $C

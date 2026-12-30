@@ -2,6 +2,13 @@
   "name": "class-slides-plugin",
   "private": true,
   "type": "module",
-  "dependencies": { "bigbluebutton-html-plugin-sdk": "1.0.0-beta.4", "react": "^18.2.0", "react-dom": "^18.2.0" },
-  "devDependencies": { "esbuild": "^0.25.0" }
+  "dependencies": {
+    "bigbluebutton-html-plugin-sdk": "1.0.0-beta.4",
+    "preact": "^11.3.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
 }

@@ -17,7 +17,7 @@ def ahead(): # what a device needs for the class: fetched while somebody types t
     try:
         s = open(at + '/usr/share/bigbluebutton/html5-client/index.html', encoding='utf-8').read(); m = re.search(r"bundleHash = '([0-9a-f]{20})'", s); out += [f'/html5client/bundle.{m[1]}.js'] if m else []
         d = '/var/www/class-slides/'; s = open(at + d + 'slides/deck.html', encoding='utf-8').read(); out += ['/class-slides/' + f for f in re.findall(r'"\.\./((?:b|p)/[^"]+)"', s)]
-        out.append('/class-slides/' + json.load(open(at + d + 'plugin/manifest.json'))['javascriptEntrypointUrl'].removeprefix('../'))
+        m = json.load(open(at + d + 'plugin/manifest.json')); out.append('/class-slides/' + m['javascriptEntrypointUrl'].removeprefix('../') + '?version=' + m['version']) # as BigBlueButton asks for it
     except (OSError, KeyError, ValueError): pass
     return out
 def url(call, **q):
