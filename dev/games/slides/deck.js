@@ -74,7 +74,7 @@ function draw() {
   const box = $('slide'); box.inert = co();
   if (!me || !S || !S.c || lesson?.c !== S.c) { if (shown !== 'wait') { stop?.(); stop = null; shown = 'wait'; box.className = 'wait'; box.replaceChildren(el('p', { textContent: 'Your teacher is choosing today’s class.' })); } if (S?.c && lesson?.c !== S.c) open(S.c).then((ok) => { if (ok) draw(); }); strip(); return; }
   const id = `${S.c}/${S.i}`; if (!st()) { strip(); return; }
-  if (shown !== id) { stop?.(); shown = id; box.replaceChildren(); box.className = slide().kind + (slide().look ? ' ' + slide().look : ''); const made = kind().build(box, slide(), x); update = made.update ?? made; stop = made.stop ?? null; ahead(lesson.slides, S.i); }
+  if (shown !== id) { stop?.(); shown = id; box.replaceChildren(); box.className = slide().kind + (slide().look ? ' ' + slide().look : ''); const made = kind().build(box, slide(), x); update = made.update ?? made; stop = made.stop ?? null; ahead(lesson.slides, S.i); if (S.i === lesson.slides.length - 1) CLASSES[lesson.c]?.load().then((m) => { if (shown === id) ahead([...lesson.slides, ...m.default], S.i); }).catch(() => {}); /* at the goodbye the next class comes, so that it opens at once next time */ }
   box.classList.toggle('mine', x.mine() && x.may()); update(st()); strip();
 }
 const link = connect({
