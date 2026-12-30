@@ -1,0 +1,19 @@
+// Class 65, standard: the parts of the day, and what we do then.
+export const HAB = { foyin: 'brush my teeth', we: 'bathe', wo_: 'put on my clothes', jeun: 'eat', kawe: 'read', sere: 'play', sun: 'sleep' }, WHEN = { aaro: 'in the morning', iyaleta: 'in the late morning', osan: 'in the afternoon', irole: 'in the evening', ale: 'at night' };
+export default [
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Look at your watch: “Wá ṣeré! Come and play! But when? Is it day or night where you are?” Children in other countries may have another time than you.' },
+  { kind: 'cards', words: [{ w: 'idaji', s: [{ n: 'Àkùkọ' }, 'ń', { v: 'kọ' }, 'ní', { w: 'idaji' }, '.'], se: 'The cock crows at dawn.' }, { w: 'iyaleta', s: ['Mo', 'ń', { w: 'kawe' }, 'ní', { w: 'iyaleta' }, '.'], se: 'I read in the late morning.' }, { w: 'irole', s: ['A', 'ń', { w: 'sere' }, 'ní', { w: 'irole' }, '.'], se: 'We play in the evening.' }, { w: 'oru', s: ['Mo', 'ń', { w: 'sun' }, 'ní', { w: 'oru' }, '.'], se: 'I sleep in the middle of the night.' }] },
+  { kind: 'sky', lead: '“You know Ẹ káàárọ̀, káàsán, káalẹ́. The day has more parts than that, and each part has its greeting.”', title: 'Move the sun through the whole day', tell: 'Press the orange button to move the sun. Say each greeting. Then give turns.', stops: [
+    { w: 'idaji', sky: 'dawn', time: 'before 6', yo: ['Ẹ', 'kú', 'ìdájí!'], en: 'Good morning, very early!' },
+    { w: 'aaro', sky: 'morning', time: '5 to 10', yo: ['Ẹ', 'káàárọ̀!'], en: 'Good morning!' },
+    { w: 'iyaleta', sky: 'morning', time: '10 to 12', yo: ['Ẹ', 'kú', 'ìyálẹ̀ta!'], en: 'Good late morning!' },
+    { w: 'osan', sky: 'noon', time: '12 to 4', yo: ['Ẹ', 'káàsán!'], en: 'Good afternoon!' },
+    { w: 'irole', sky: 'evening', time: '4 to 6:30', yo: ['Ẹ', 'kúrọ̀lẹ́!'], en: 'Good evening!' },
+    { w: 'ale', sky: 'night', time: '6:30 to 12', yo: ['Ẹ', 'káalẹ́!'], en: 'Good evening! (at night)' },
+    { w: 'oru', sky: 'deep', time: 'after 12', yo: ['Ẹ', 'kú', 'ààjìn!'], en: 'A greeting for the middle of the night' }] },
+  { kind: 'build', title: 'What is a new day?', parts: [['ojú', 'face'], ['mọ́', 'be clean', 'v']], whole: 'ojúmọ́', w: 'aaro', en: 'daybreak: the face of the day is clean', why: 'So we greet: “Ẹ kú ojúmọ́!”', then: [{ title: 'And ìrọ̀lẹ́?', parts: [['ì', 'the thing that…'], ['rọ̀', 'be soft', 'v'], ['alẹ́', 'night']], whole: 'ìrọ̀lẹ́', w: 'irole', en: 'evening: when the day grows soft' }] },
+  { kind: 'change', lead: '“The sun has gone round. And what did you do all day?”', title: 'What do you do, and when? Pull the pictures', line: ['Mo', 'ń', { r: 0 }, 'ní', { r: 1 }, '.'], en: ['I', { r: 0 }, { r: 1 }, '.'], rails: [{ ids: ['foyin', 'jeun', 'kawe', 'sere', 'sun'], en: { foyin: 'brush my teeth', jeun: 'eat', kawe: 'read', sere: 'play', sun: 'sleep' } }, { ids: ['aaro', 'iyaleta', 'osan', 'irole', 'ale'], en: { aaro: 'in the morning', iyaleta: 'in the late morning', osan: 'in the afternoon', irole: 'in the evening', ale: 'at night' } }], scene: { cast: ['child'], act: { r: 0 }, thing: { r: 1 } }, tell: 'The child pulls both pictures and says the sentence. Is it true?' },
+  { kind: 'friends', title: 'Ask a friend: what do you do then?', q: ['Kí', 'ni', 'o', 'máa', 'ń', { v: 'ṣe' }, 'ní', { r: 0 }, '?'], qEn: 'What do you do {r}?', r: ['aaro', 'iyaleta', 'osan', 'irole', 'ale'], p: ['foyin', 'we', 'jeun', 'kawe', 'sere', 'sun'], line: ['Mo', 'máa', 'ń', { p: 0 }, 'ní', { r: 0 }, '.'], lineEn: 'I {0} {r}.', en: { ...HAB, ...WHEN }, start: ['Mo', 'máa', 'ń'], turns: 5, tell: 'Máa ń: every day again. The friend tells what they really do.' },
+  { kind: 'ask', asks: [{ right: 'iyaleta', from: ['iyaleta', 'irole', 'oru'] }, { right: 'irole', from: ['aaro', 'irole', 'ale'] }, { right: 'idaji', from: ['oru', 'osan', 'idaji'] }, { right: 'oru', from: ['oru', 'idaji', 'irole'] }] },
+  { kind: 'bye', words: ['idaji', 'aaro', 'iyaleta', 'osan', 'irole', 'ale', 'oru'] },
+];
