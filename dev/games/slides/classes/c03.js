@@ -5,7 +5,7 @@ export default [
   { kind: 'cards', words: ['baba', 'iya', { w: 'obi', s: ['Orúkọ', 'àwọn', { w: 'obi' }, 'mi', 'ni', '…'], se: 'My parents’ names are ….' }] },
   { kind: 'line', open: true, cast: ['mum', 'child', 'dad'], line: ['Orúkọ', 'àwọn', { w: 'obi' }, 'mi', 'ni', { blank: 1 }], en: 'My parents’ names are ….', title: 'Tell us your parents’ names', tell: 'The child says the sentence with their parents’ names, then presses the hand. One name is fine.', turns: 10 },
   { kind: 'change', title: 'Whose name is it? Pull a picture', line: [{ n: 'Orúkọ' }, { r: 0 }, 'mi', 'ni', '…'], en: ['The name of my', { r: 0 }, 'is …'], rails: [{ ids: ['baba', 'iya'], en: { baba: 'father', iya: 'mother' } }], scene: { who: { r: 0 }, act: 'smile' }, tell: 'The child pulls to Father or Mother, says the sentence and adds the name.' },
-  { kind: 'film', title: 'Listen: the voice goes up and down', tone: { drum: true, a: { w: 'baba', syl: [['bà', 0], ['bá', 2]] }, b: { w: 'omo', syl: [['ọ', 1], ['mọ', 1]] } }, why: 'Bàbá starts low and jumps up. Ọmọ stays level.' },
+  { kind: 'film', title: 'The voice goes up and down', tone: { drum: true, a: { w: 'baba', syl: [['bà', 0], ['bá', 2]] }, b: { w: 'omo', syl: [['ọ', 1], ['mọ', 1]] } }, why: 'Bàbá starts low and jumps up. Ọmọ stays level.' },
   { kind: 'cards', words: ['ogbeni', 'aya', 'omidan'] },
   { kind: 'cards', words: ['soro', 'gbo'] },
   { kind: 'build', title: 'What is inside the word for teacher?', parts: [['olù', 'somebody who…'], ['kọ́', 'teach', 'v']], whole: 'olùkọ́', w: 'oluko', en: 'teacher: somebody who teaches' },
