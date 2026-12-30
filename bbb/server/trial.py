@@ -40,9 +40,9 @@ def running():
         out[i[6:]] = (m.findtext('meetingName') or MAIN, [n for n, r in people if r == 'MODERATOR'], sum(r != 'MODERATOR' for _, r in people))
     return out
 def who(teachers, n): return (' and '.join(filter(None, [', '.join(teachers[:4]), f'{n} student' + 's' * (n != 1) if n else ''])) + (' is' if len(teachers) + n == 1 else ' are') + ' there now') if teachers or n else 'Nobody is there now'
-# Going in with one press: straight to the microphone (no question, no sound test), then your own picture with one button to send it.
-# Nobody's camera is ever sent before they press that button. A child's screen starts with the slides, not with the messages.
-IN = {'userdata-bbb_listen_only_mode': 'false', 'userdata-bbb_skip_check_audio': 'true', 'userdata-bbb_auto_share_webcam': 'true'}
+# Going in without a press: the microphone is connected but off (BigBlueButton's muteOnStart), and the camera is on, as the owner decided on 2026-12-30.
+# The browser itself still asks for both the first time. A child's screen starts with the slides, not with the messages.
+IN = {'userdata-bbb_listen_only_mode': 'false', 'userdata-bbb_skip_check_audio': 'true', 'userdata-bbb_auto_share_webcam': 'true', 'userdata-bbb_skip_video_preview': 'true'}
 CAM = '[data-test=webcamSettingsModal]'
 CHILD = {'userdata-bbb_show_public_chat_on_login': 'false', 'userdata-bbb_show_participants_on_login': 'false', 'userdata-bbb_custom_style':  # the camera window: your picture, which camera, one big button
   f'{CAM} ul[role=tablist],{CAM} #setQuality,{CAM} label[for=setQuality],{CAM} [role=tabpanel]>div>div+div{{display:none!important}}{CAM} [data-test=startSharingWebcam]{{font-size:1.25rem!important;padding:1rem 1.5rem!important;height:auto!important}}'}
@@ -80,7 +80,7 @@ class H(BaseHTTPRequestHandler):
                 e = lambda v: html.escape(v, True)
                 return self.out(200, STYLE + f'<title>{e(title)}</title><h1>{e(title)}</h1><p>Send this link to your students. It is always the same for this class.</p><input id=l readonly value="{e(guests(c))}" aria-label="Link for students"><button type=button onclick="l.select();navigator.clipboard.writeText(l.value).then(()=>this.textContent=\'Copied\')">Copy the link</button><form><input type=hidden name=name value="{e(name)}"><input type=hidden name=class value="{e(title)}"><input type=hidden name=go value=1><button>Go into the class</button></form>')
         if not (student and c):
-            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation', meetingExpireWhenLastUserLeftInMinutes=10, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=f'The link for your students: {guests(c)}', pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
+            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation', audioBridge='bbb-webrtc-sfu', meetingExpireWhenLastUserLeftInMinutes=10, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=f'The link for your students: {guests(c)}', pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
             if made.findtext('returncode') != 'SUCCESS': return self.out(502, 'The class could not be started. Please try again in a minute.')
         # by way of a small page: the tab remembers how it came in, so that it can go in again by itself if the server loses the class (first.py)
         to = url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true', **IN, **({} if teacher else CHILD))

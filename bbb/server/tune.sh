@@ -35,4 +35,8 @@ D=/etc/letsencrypt/renewal-hooks/deploy; N=$(sed -n 's#^bigbluebutton.web.server
 if [ -x $D/haproxy ] && [ -d /local/certs ]; then
   printf '#!/bin/bash -e\n# before "haproxy", which takes them from here\ncp -L /etc/letsencrypt/live/class/fullchain.pem /etc/letsencrypt/live/class/privkey.pem /local/certs/; chmod 600 /local/certs/privkey.pem\n' > $D/class; chmod 755 $D/class
   if [ ! -s /etc/letsencrypt/renewal/class.conf ]; then certbot certonly --webroot -w /var/www/bigbluebutton-default/assets --non-interactive --agree-tos --register-unsafely-without-email --cert-name class -d "$N" && $D/class && $D/haproxy && echo 'a certificate that renews itself'; fi; fi
+# Voices and pictures on weak lines. The first time (setup) BigBlueButton starts again for it; later runs change nothing.
+if [ "$(python3 /opt/class-media.py)" = changed ]; then echo 'new settings for voices and pictures'; bbb-conf --restart >/dev/null 2>&1; fi
+# BBR: slides and files come through a line that loses packets much better than with the usual method
+printf 'net.core.default_qdisc=fq\nnet.ipv4.tcp_congestion_control=bbr\n' > /etc/sysctl.d/60-class.conf; modprobe tcp_bbr; echo tcp_bbr > /etc/modules-load.d/class.conf; sysctl -q -p /etc/sysctl.d/60-class.conf
 echo tuned: all

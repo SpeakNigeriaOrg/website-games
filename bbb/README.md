@@ -21,4 +21,5 @@ On the server the built folder is `/var/www/class-slides`, served at `/class-sli
 - Every moderator is a teacher. One leads the slides; the others see the same strip, with the answers, and can take the lead. If the one who leads drops out, another teacher leads from the same place (`dev/games/slides/lead.js`). A student who is made presenter does not get the teacher's strip.
 - The right answers are in the class files, which every device loads: enough for a class, not for an examination.
 - If the server loses a class (it starts again, or its machine does), every page waits for it and goes in again by the link it came by; the teacher’s list of classes then offers to go on at the same slide (`first.py`, `keepPlace` in `deck.js`).
-- Joining takes one press: the microphone connects by itself, and a camera is sent only after its owner has seen the picture and pressed the button (`IN` and `CHILD` in `trial.py`).
+- Joining takes no press: the camera is on, the microphone connected but off (`IN` in `trial.py`); a student’s slide has a button to speak when it is their turn.
+- The server mixes all voices into one stream, so that a weak phone gets one voice’s worth of data however many speak, and pictures give way before voices and slides do (`media.py`, `audioBridge` in `trial.py`).
