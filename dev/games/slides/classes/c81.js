@@ -1,7 +1,7 @@
 // Class 81, standard: 21 to 100, and the big numbers. Curriculum slides 202 to 204 (there “10000” stands beside ẹgbẹ̀rún, which is 1000). Added: the slide’s own rule, that forty is two twenties, as pictures.
 const how = { 40: 'Ogún méjì: two twenties.', 60: 'Three twenties.', 80: 'Four twenties.', 100: 'Five twenties.', 50: 'Ten less than sixty.', 70: 'Ten less than eighty.', 90: 'Ten less than a hundred.' };
 export default [
-  { kind: 'hello', yo: [{ w: 'n20' }, '!'], en: 'Twenty! Today we count as far as a thousand.', act: 'clap', tell: 'Ten children have a hundred fingers. How do we count them all? In Yorùbá we count in twenties: fingers and toes!' },
+  { kind: 'hello', yo: ['A', 'ń', { v: 'ka' }, { w: 'owo_' }, '!'], en: 'We are counting money! Today we count as far as a thousand.', act: 'clap', tell: 'Ten children have a hundred fingers. How do we count them all? In Yorùbá we count in twenties: fingers and toes!' },
   { kind: 'sums', title: 'More than twenty, less than thirty', set: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30], tell: 'It goes as before: up to four we add to twenty, from five we take away from thirty. Do two or three together, then give turns.' },
   { kind: 'build', title: 'What is forty?', parts: [['ogún', 'twenty'], ['èjì', 'two']], whole: 'ogójì', w: 'n40', en: 'forty: two twenties', then: [{ title: 'And sixty?', parts: [['ogún', 'twenty'], ['ẹ̀ta', 'three']], whole: 'ọgọ́ta', w: 'n60', en: 'sixty: three twenties' }] },
   { kind: 'sums', title: 'Sacks of twenty. Touch a number', set: [40, 60, 80, 100, 50, 70, 90], notes: how, tell: 'In every sack are twenty shells. Press the orange button to go through them. First the whole sacks, then the ones with ten taken away.' },

@@ -5,6 +5,7 @@ export default [
   { kind: 'sort', title: 'Smaller or bigger than fifty? Touch a card, then its box', boxes: [{ yo: '< 50', en: 'smaller' }, { yo: '> 50', en: 'bigger' }], cards: [20, 60, 40, 100, 30, 80, 25, 90].map((n) => ({ yo: [{ w: 'n' + n }], b: n < 50 ? 0 : 1 })) },
   { kind: 'pairs', title: 'Find a number and its word', words: ['n20', 'n30', 'n40', 'n60', 'n80', 'n100'] },
   { kind: 'spell', title: 'Put the numbers in order, from small to big', unit: 'word', rounds: [{ w: 'n20', en: 'twenty, forty, sixty, eighty, a hundred', say: ['ogún,', 'ogójì,', 'ọgọ́ta,', 'ọgọ́rin,', 'ọgọ́rùn-ún'], letters: ['ogún', 'ogójì', 'ọgọ́ta', 'ọgọ́rin', 'ọgọ́rùn-ún'] }] },
+  { kind: 'lay', thing: 'adie', one: 'hen', many: 'hens', calls: [5, 2, 9, 7] },
   { kind: 'board', words: ['n5', 'n10', 'n15', 'n20', 'n25', 'n30', 'n40', 'n50', 'n60', 'n80', 'n90', 'n100'] },
   { kind: 'bye', title: 'We can count to a hundred!', words: ['n20', 'n30', 'n40', 'n50', 'n60', 'n70', 'n80', 'n90', 'n100', 'n200', 'n1000'] },
 ];
