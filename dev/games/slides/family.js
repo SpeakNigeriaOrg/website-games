@@ -1,6 +1,6 @@
 // The family trees of the classes. A person: [id, Yorùbá, English, portrait, x, y] in hundredths of the slide; me: the one who is speaking. links: [the couple, their children].
 const n = (...t) => t.map((x) => ({ n: x }));
-const top = (a, b, c, e) => [['bb', n('bàbá', 'bàbá'), 'father’s father', 'grandpa', a, 15], ['ib', n('ìyá', 'bàbá'), 'father’s mother', 'grandma', b, 15], ['bi', n('bàbá', 'ìyá'), 'mother’s father', 'oldman', c, 15], ['ii', n('ìyá', 'ìyá'), 'mother’s mother', 'oldwoman', e, 15]];
+const top = (a, b, c, e) => [['bb', n('bàbá', 'bàbá'), 'father’s father', 'grandpa', a, 15], ['ib', n('ìyá', 'bàbá'), 'father’s mother', 'oldwoman', b, 15], ['bi', n('bàbá', 'ìyá'), 'mother’s father', 'oldman', c, 15], ['ii', n('ìyá', 'ìyá'), 'mother’s mother', 'grandma', e, 15]];
 export const TREES = {
   // parents and children
   small: { size: 34, people: [['b', n('bàbá'), 'father', 'dad', 28, 24], ['i', n('ìyá'), 'mother', 'mum', 72, 24], ['ok', n('ọmọ', 'ọkùnrin'), 'boy child, son', 'friend', 28, 72], ['ob', n('ọmọ', 'obìnrin'), 'girl child, daughter', 'child', 72, 72]], links: [['b', 'i', ['ok', 'ob']]] },
