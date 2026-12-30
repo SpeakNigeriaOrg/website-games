@@ -2,11 +2,14 @@
 const I = '#2b1a10', L = `stroke="${I}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
 const R = (x, y, w, h, r, f, o = L) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`, C = (x, y, r, f, o = L) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`, E = (x, y, a, b, f, o = L) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`, P = (d, f = 'none', o = L) => `<path d="${d}" fill="${f}" ${o}/>`, S = (d, c, w = 5) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, G = (t, ...k) => `<g transform="${t}">${k.join('')}</g>`, N = 'stroke="none"';
 const shade = 'rgba(0,0,0,.14)', shine = 'rgba(255,255,255,.55)';
-const sky = (c, more) => `<clipPath id="day"><rect x="12" y="8" width="176" height="184" rx="22"/></clipPath><g clip-path="url(#day)">` + R(12, 8, 176, 184, 22, c, N) + more + P('M0 144Q60 116 120 142T210 130V200H0Z', c === '#1f2a5c' ? '#24523f' : '#7dbb68') + '</g>' + R(12, 8, 176, 184, 22, 'none');
+const sky = (c, more) => `<clipPath id="day"><rect x="12" y="8" width="176" height="184" rx="22"/></clipPath><g clip-path="url(#day)">` + R(12, 8, 176, 184, 22, c, N) + more + P('M0 144Q60 116 120 142T210 130V200H0Z', /^#(1f2a5c|0b1230)$/.test(c) ? '#24523f' : '#7dbb68') + '</g>' + R(12, 8, 176, 184, 22, 'none');
 const drops = (L, c = '#3f8fc4') => S(L.map(([x, y]) => `M${x} ${y}l-7 18`).join(''), c, 6), cloud = (x, y, k, c = '#fff') => G(`translate(${x} ${y}) scale(${k})`, P('M-46 22Q-66 20-62 0-56-18-38-14-30-40-4-36 18-46 30-22 58-24 58 2 58 22 40 22Z', c));
 /** a month: a round window on the sky and the land, and what we see in it then */
 const month = (skyc, land, inside) => `<clipPath id="mo"><circle cx="100" cy="100" r="88"/></clipPath><g clip-path="url(#mo)">` + R(8, 8, 184, 184, 0, skyc, N) + P('M0 138Q60 122 110 138T210 130V200H0Z', land, N) + inside + '</g>' + S('M188 100A88 88 0 1 1 12 100A88 88 0 1 1 188 100A88 88 0 0 1 186 118', I, 6);
 export const THINGS = {
+  sun: () => C(100, 100, 46, '#f7c21c') + S(Array.from({ length: 10 }, (_, i) => { const t = i * Math.PI / 5; return `M${(100 + Math.cos(t) * 62).toFixed()} ${(100 + Math.sin(t) * 62).toFixed()}L${(100 + Math.cos(t) * 88).toFixed()} ${(100 + Math.sin(t) * 88).toFixed()}`; }).join(''), '#f7a31c', 11),
+  darkcloud: () => cloud(100, 104, 1.42, '#cfe3ee'),
+  umbrella: () => S('M100 40V160q0 20 17 20t17-17', I, 8) + P('M16 104Q22 26 100 22Q178 26 184 104Q164 86 142 104Q122 86 100 104Q80 86 59 104Q36 86 16 104Z', '#e4412e') + S('M100 22Q66 52 59 104M100 22Q134 52 142 104') + S('M100 22V10', I, 7),
   // riddles: what they say, and what they mean
   rain: () => cloud(100, 62, 1.5, '#cfe3ee') + drops([[46, 110], [74, 104], [102, 112], [130, 104], [158, 110], [60, 142], [90, 146], [120, 140], [146, 146], [76, 172], [108, 174], [136, 170]]),
   flood: () => P('M6 60Q40 40 74 56T140 52T194 58V110Q160 124 124 112T60 118T6 108Z', '#a3713a') + P('M6 92Q36 74 70 90T136 86T194 90V178Q150 190 100 178T6 180Z', '#4b8fc4') + S('M22 116q18-12 36 0t36 0M100 138q18-12 36 0t36 0M26 158q18-12 36 0t36 0M126 108q14-10 28 0t28 0', '#d5ecf7', 7) + G('translate(118 118) rotate(-18)', R(-26, -7, 52, 14, 5, '#8a5633') + S('M8-7l10-14', '#8a5633', 6)),
@@ -101,6 +104,9 @@ export const THINGS = {
   leaf: () => P('M30 170Q20 60 172 28Q180 150 72 160Q52 160 30 170Z', '#5fae5d') + S('M34 166Q80 110 150 52', '#2f7a4b', 6) + S('M72 126L66 92M98 100L96 62M84 118l40 8M112 88l40 4', '#2f7a4b', 4),
   // the four parts of the day
   skymorning: () => sky('#8fd3f0', C(58, 112, 26, '#f7c21c') + S('M58 74v-14M24 90l-10-8M92 90l10-8M18 118H8', '#f7c21c', 6)),
+  skydawn: () => sky('#8a6fa8', C(100, 134, 27, '#f7a31c') + S('M100 96v-14M66 108l-10-10M134 108l10-10', '#f7c21c', 6) + [[36, 34], [160, 28], [124, 48]].map(([x, y]) => C(x, y, 4, '#fff', N)).join('') + S('M26 78h40M138 72h38', '#e9b8c4', 7)),
+  skylate: () => sky('#7cc8ea', C(66, 72, 27, '#f7c21c') + S('M66 34v-12M28 72H18M104 72h10M40 46l-8-8M92 46l8-8M40 98l-8 8M92 98l8 8', '#f7c21c', 6) + cloud(144, 60, .5)),
+  skydeep: () => sky('#0b1230', C(52, 104, 20, '#fff2c4') + [[40, 32], [70, 56], [98, 28], [122, 66], [152, 30], [168, 78], [104, 98], [138, 108], [30, 66]].map(([x, y], i) => C(x, y, i % 2 ? 3 : 5, '#fff', N)).join('')),
   skynoon: () => sky('#4fb4e8', C(100, 54, 28, '#f7c21c') + S('M100 14v-4M60 54H48M140 54h12M72 26l-8-8M128 26l8-8M72 82l-8 8M128 82l8 8', '#f7c21c', 6)),
   skyevening: () => sky('#f08a5b', C(148, 116, 28, '#f7c21c') + S('M30 50h46M52 66h40M112 40h30', '#fbd9b0', 7)),
   skynight: () => sky('#1f2a5c', P('M128 28A34 34 0 1 0 156 82A28 28 0 0 1 128 28Z', '#fff2c4') + [[40, 36], [70, 66], [36, 84], [92, 32], [168, 34]].map(([x, y]) => C(x, y, 4, '#fff', N)).join('')),

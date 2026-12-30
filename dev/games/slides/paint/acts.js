@@ -28,6 +28,7 @@ export const ACTS = {
   look: { ms: 900, of: ({ M }) => [0, 1].map((i) => f(i ? 'surprised' : N, { fx: M.x - 50, fy: M.y - 72, hF: 'flat', rF: -28, bend: -1, lean: -6, gx: i ? .4 : -1, hr: i ? 8 : 0 })) },
   listen: { ms: 900, of: ({ M, w }) => [0, 1].map((i) => f(S, { nx: w + 24, ny: M.y - 18, hN: 'open', rN: -100, bendN: 1, hr: 12 + i * 4, lean: 3, gx: .6 })) },
   shake: { ms: 260, of: () => [0, 1].map((i) => f('unsure', { hx: i ? 11 : -11, hr: i ? 16 : -10 })) },
+  shiver: { ms: 110, of: ({ w, h, L }) => [0, 1].map((i) => f('unsure', { fx: w * .25, fy: h + L * .3 + i * 3, hF: 'fist', nx: -w * .35, ny: h + L * .38 + i * 3, hN: 'fist', hx: i ? 5 : -5, hr: i ? 4 : -3, lean: i ? 2 : -2 })) },
   touch: { ms: 900, of: ({ w, h, L }) => [0, 1].map((i) => f(S, { fx: -w * .1, fy: h + L * .34 + i * 4, hF: 'flat', rF: 10, bend: 1 })) },
   read: { ms: 1300, of: ({ w, h, L }) => [0, 1].map((i) => f(i ? S : TK, { ...both(-w * .75, h + L * .5), gy: .9, hr: -6 + i * 4 }, [P('book', L * 1.2, [-w * .8, h + L * .4, 'n'])])) },
   write: { ms: 300, of: ({ w, h, L }) => [0, 1].map((i) => f(N, { nx: w * .1, ny: h + L * .62, hN: 'up', rN: 180, bendN: -1, fx: -w * (1.5 - i * .5), fy: h + L * .32, hF: 'fist', gy: 1, hr: -8 }, [P('book', L * 1.15, [-w * .75, h + L * .56, 'n']), P('pen', L * .62, [-w * (1.5 - i * .5) - 6, h + L * .24, 'n'])])) },
