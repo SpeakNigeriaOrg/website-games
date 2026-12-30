@@ -2,14 +2,14 @@
 import { el, button, bounce, confetti, mixed, move, sentence, yo } from '../ui.js';
 import { W } from '../words.js';
 import { STRIPS } from '../art/meta.js';
-import { strip } from '../people.js';
+import { strip, film } from '../people.js';
 import { place } from '../places.js';
 import { fresh, reveal, onward, enter, count, seen } from './scene.js';
 import { verb } from './say.js';
 import { lower } from './meant.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 /** somebody doing something: live moves, otherwise it is a photograph with a tick on it */
-function clip(act, who, live) { const [n, ms] = STRIPS[act], p = el('i', { className: 'clip' + (live ? '' : ' over1') }); p.style.backgroundImage = `url("${strip(act, who)}")`; p.style.backgroundSize = n * 100 + '% 100%'; const at = (k) => (n > 1 ? k * 100 / (n - 1) : 0) + '% 0'; if (live && n > 1 && !calm.matches) p.animate([...Array(n).keys(), n - 1].map((k, j) => ({ backgroundPosition: at(k), offset: j / n, easing: 'steps(1, end)' })), { duration: n * ms, iterations: Infinity }); else p.style.backgroundPosition = at(Math.min(1, n - 1)); return p; }
+function clip(act, who, live) { const [n, ms] = STRIPS[act], p = el('i', { className: 'clip' + (live ? '' : ' over1') }); p.style.backgroundImage = `url("${strip(act, who)}")`; p.style.backgroundSize = n * 100 + '% 100%'; const at = (k) => (n > 1 ? k * 100 / (n - 1) : 0) + '% 0'; if (live && n > 1 && !calm.matches) film(p, n, ms); else p.style.backgroundPosition = at(Math.min(1, n - 1)); return p; }
 export const told = (c, on) => [...(on ? c.who.map(lower) : c.who), ...(on ? ['ń'] : []), ...verb(c.v), '.'];
 const actOf = (c) => W[c.v].act;
 export const kinds = {

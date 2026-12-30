@@ -46,6 +46,8 @@ IN = {'userdata-bbb_listen_only_mode': 'false', 'userdata-bbb_skip_check_audio':
 CAM = '[data-test=webcamSettingsModal]'
 CHILD = {'userdata-bbb_show_public_chat_on_login': 'false', 'userdata-bbb_show_participants_on_login': 'false', 'userdata-bbb_custom_style':  # the camera window: your picture, which camera, one big button
   f'{CAM} ul[role=tablist],{CAM} #setQuality,{CAM} label[for=setQuality],{CAM} [role=tabpanel]>div>div+div{{display:none!important}}{CAM} [data-test=startSharingWebcam]{{font-size:1.25rem!important;padding:1rem 1.5rem!important;height:auto!important}}'}
+# where everybody comes when the class is over, or when somebody pressed the red button by accident
+BYE = STYLE + '''<title>Ó dàbọ̀!</title><h1 lang="yo">Ó dàbọ̀!</h1><p>You have left the class.</p><button id=b hidden>Go back into the class</button><script>try{const w=sessionStorage.getItem('sn-way');if(w&&w.startsWith('/trial/')){b.hidden=false;b.onclick=()=>location.replace(w)}}catch(e){}</script>'''
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def out(self, status, body='', to=None, kind='text/html; charset=utf-8'):
@@ -58,6 +60,7 @@ class H(BaseHTTPRequestHandler):
     def answer(self):
         u = urllib.parse.urlparse(self.path); q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}; name = tidy(q.get('name', '')); parts = u.path.strip('/').split('/')
         if parts == ['trial', 'ahead']: return self.out(200, json.dumps(ahead()), kind='application/json')
+        if parts == ['trial', 'bye']: return self.out(200, BYE)
         teacher, student = parts == ['trial', LEAD], parts[:2] == ['trial', GUEST] and len(parts) in (2, 3)
         if not teacher and not student: return self.out(404, 'Not found')
         if student:
@@ -77,7 +80,7 @@ class H(BaseHTTPRequestHandler):
                 e = lambda v: html.escape(v, True)
                 return self.out(200, STYLE + f'<title>{e(title)}</title><h1>{e(title)}</h1><p>Send this link to your students. It is always the same for this class.</p><input id=l readonly value="{e(guests(c))}" aria-label="Link for students"><button type=button onclick="l.select();navigator.clipboard.writeText(l.value).then(()=>this.textContent=\'Copied\')">Copy the link</button><form><input type=hidden name=name value="{e(name)}"><input type=hidden name=class value="{e(title)}"><input type=hidden name=go value=1><button>Go into the class</button></form>')
         if not (student and c):
-            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation', meetingExpireWhenLastUserLeftInMinutes=10, moderatorOnlyMessage=f'The link for your students: {guests(c)}', pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
+            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation', meetingExpireWhenLastUserLeftInMinutes=10, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=f'The link for your students: {guests(c)}', pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
             if made.findtext('returncode') != 'SUCCESS': return self.out(502, 'The class could not be started. Please try again in a minute.')
         # by way of a small page: the tab remembers how it came in, so that it can go in again by itself if the server loses the class (first.py)
         to = url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true', **IN, **({} if teacher else CHILD))

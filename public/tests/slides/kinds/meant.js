@@ -1,7 +1,7 @@
 // The small words for people: I, you, he, she, we, they. A girl speaks. Whom she means stands in the light and does it. persons: a child chooses the small word and what is done; meant: the teacher says a sentence, and the class finds the one picture that fits.
 // mode: 'sub' mò ń jó, I am dancing; 'mine' ìwé mi, my book; 'obj' olùkọ́ fún mi ní ìwé, the teacher gave me a book.
 import { el, button, pic, bounce, confetti, mixed, sentence, yo } from '../ui.js';
-import { strip } from '../people.js';
+import { strip, film } from '../people.js';
 import { TALL, STRIPS } from '../art/meta.js';
 import { W } from '../words.js';
 import { fresh, reveal, onward, enter, count, seen } from './scene.js';
@@ -31,7 +31,7 @@ export function talkers(m, p, v, live) {
   box.style.setProperty('--span', wide + .86); box.style.setProperty('--spant', tall + .86); if (m !== 'sub') box.classList.add('with'); const runs = [], at = [];
   const put = (who, x, X, far) => { const lit = R.lit.includes(who) && (far || !R.far), k = far ? FAR : 1, e = el('div', { className: 'talker' + (lit ? ' inlight' : '') + (far ? ' far' : '') }), pose = !lit ? (who === 'child' ? 'talk' : 'listen') : m === 'sub' && v ? W[v].act : m === 'sub' ? 'smile' : 'laugh', [n, ms] = STRIPS[pose], i = el('i');
     e.style.cssText = `--x:${x - wide / 2};--xt:${X};--t:${TALL[who] * k}`; Object.assign(i.style, { backgroundImage: `url("${strip(pose, who)}")`, backgroundSize: n * 100 + '% 100%' }); e.append(i); box.append(e); if (lit) at.push([x - wide / 2, TALL[who] * k, X]);
-    if (live && !matchMedia('(prefers-reduced-motion: reduce)').matches) runs.push(i.animate([...Array(n).keys(), n - 1].map((q, j) => ({ backgroundPosition: q * 100 / (n - 1) + '% 0', offset: j / n, easing: 'steps(1, end)' })), { duration: n * ms, iterations: Infinity })); };
+    if (live && !matchMedia('(prefers-reduced-motion: reduce)').matches) runs.push(film(i, n, ms)); };
   far.forEach((w, i) => put(w, (R.near.length - 1) * GAP + 1.05 + i * GAP * FAR, (i - (far.length - 1) / 2) * GAP * FAR, true)); R.near.forEach((w, i) => put(w, i * GAP, (i - (R.near.length - 1) / 2) * GAP));
   const mean = (i) => at.reduce((a, t) => a + t[i], 0) / at.length, mid = mean(0), midT = mean(2), wideLit = at.at(-1)[0] - at[0][0] + .95 * (R.far ? FAR : 1), glow = el('div', { className: 'beam' + (R.far ? ' far' : '') }); glow.style.cssText = `--x:${mid};--xt:${midT};--w:${Math.abs(wideLit)}`; box.prepend(glow);
   if (m !== 'sub' && v) { const t = el('div', { className: 'theirs' + (R.far ? ' far' : '') }, pic(v)); t.style.cssText = `--x:${mid};--xt:${midT};--t:${Math.max(...at.map((a) => a[1]))}`; box.append(t); if (live) bounce(t.firstChild); const left = R.lit.includes('child'); t.style.setProperty('--xo', left ? -wide / 2 - .98 : wide / 2 + .98); box.style.setProperty('--shift', left ? .56 : -.56); }
