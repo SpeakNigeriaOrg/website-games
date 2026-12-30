@@ -8,7 +8,7 @@ import { W } from '../words.js';
 import { drum } from './drum.js';
 import { makeScene } from '../../dundun/scene.js';
 await document.fonts.load('700 60px Andika');
-const url = (c, q = .78) => c.toDataURL('image/webp', q);
+const url = (c, q = .78) => `${Math.round(q * 100)}|${c.toDataURL('image/png')}`; // tools/slides/paint.mjs makes the webp file of it
 const INK = 'stroke="#2b1a10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
 /** pictures of somebody: [who, action, x of the middle, y of the top of the head, how tall the whole person would be, what is painted behind, what in front], in a box of 200 */
 const FOLK = {

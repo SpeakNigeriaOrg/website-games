@@ -1,4 +1,5 @@
 import { worker } from './keep/start.js';
+import { keeper } from './keep/keep.js';
 // Before class: does this phone's camera and microphone work? Both are asked for in one question. Nothing is recorded or sent anywhere.
 const $ = (id) => document.getElementById(id), ua = navigator.userAgent, facts = [];
 const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
@@ -54,3 +55,4 @@ $('anyway').onclick = () => { $('listen').hidden = false; $('anyway').hidden = t
 // on the class server: while a parent tries the phone out, it already fetches what the first class needs
 if (location.pathname.startsWith('/class-slides/')) addEventListener('load', () => fetch('/trial/ahead').then((r) => r.json()).then(async (l) => { for (const f of l) await fetch(f).then((r) => r.blob()).catch(() => 0); }).catch(() => 0));
 worker();
+keeper($('keep'), 'Best on Wi-Fi. Then class opens faster, and the pictures are there even when the connection is weak.');
