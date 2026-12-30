@@ -6,7 +6,7 @@ export const STORE = 'class-files', KEPT = 'kept';
 const read = async (c, name) => (await c.match(name))?.json().catch(() => null), write = (c, name, v) => c.put(name, new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } }));
 /** what is kept here: { v, at, bytes } or null. at: when it was last compared with what is new */
 export const kept = async (base) => globalThis.caches ? (await read(await caches.open(STORE), new URL(KEPT, base).href)) ?? null : null;
-async function get(url) { for (let n = 0; ; n++) { try { const r = await fetch(url); if (r.ok) return r; if (r.status === 404) throw new Error('gone: ' + url); throw 0; } catch (e) { if (n > 4 || e?.message?.startsWith('gone')) throw e; await new Promise((ok) => setTimeout(ok, 500 * 2 ** n)); } } }
+async function get(url) { for (let n = 0; ; n++) { try { const r = await fetch(url); if (r.ok && !/html/.test(r.headers.get('Content-Type'))) return r; if (r.ok || r.status === 404) throw new Error('gone: ' + url); throw 0; } catch (e) { if (n > 4 || e?.message?.startsWith('gone')) throw e; await new Promise((ok) => setTimeout(ok, 500 * 2 ** n)); } } }
 /** base: the address of the folder with the pages. tell(done, all): how many bytes of what is new are here. Returns { v, bytes, fresh: how many files were fetched } */
 export async function sync(base, tell = () => {}) {
   const r = await fetch(new URL('keep.json', base), { cache: 'no-cache' }); if (!r.ok) throw new Error('no list: ' + r.status); const list = await r.json(), c = await caches.open(STORE), key = new URL(KEPT, base).href, was = await read(c, key);
