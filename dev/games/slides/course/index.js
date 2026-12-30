@@ -12,6 +12,6 @@ const T = [
   "Greetings for hard days", "Happy days and hard days", "Numbers 1 to 10", "Count to ten", "Numbers 11 to 20", "Count to twenty", "Big numbers", "How many do you have?",
   "Food we cook", "In the pot", "Food from the farm", "From the farm", "Things we drink", "Eat and drink", "Fruits", "Market and dinner",
   "Riddles", "Riddle day", "Look what I can say!"];
-export const READY = 56;
+export const READY = 64;
 export const kindOf = (n) => n === 91 ? 'talk' : n % 8 === 0 ? 'talk' : n === 90 || (n < 89 && n % 2 === 0) ? 'game' : 'standard';
 export const CLASSES = T.map((title, i) => { const n = i + 1; return { n, kind: kindOf(n), title, ready: n <= READY, load: () => import(`./c${String(n).padStart(2, '0')}.js`) }; });
