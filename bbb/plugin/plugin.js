@@ -13,7 +13,7 @@ const when = (e) => Date.parse(e.createdAt), KEEP = 60; // so many wishes stay o
 function Slides() {
   BbbPluginSdk.initialize(uuid); const api = BbbPluginSdk.getPluginApi(uuid);
   const me = api.useCurrentUser().data, people = api.useUsersBasicInfo().data?.user, states = api.useDataChannel('state', DataChannelTypes.LATEST_ITEM), wishes = api.useDataChannel('wish', DataChannelTypes.ALL_ITEMS);
-  const voice = api.useCustomSubscription('subscription MyVoice($me: String!) { user_voice(where: { userId: { _eq: $me } }) { joined muted listenOnly } }', { variables: { me: me?.userId ?? '' } }).data?.user_voice?.[0], muted = voice?.joined && !voice.listenOnly ? !!voice.muted : null;
+  const [muted, setMine] = React.useState(null);
   const [setMuted] = api.useCustomMutation('mutation MyMute($userId: String, $muted: Boolean!) { userSetMuted(userId: $userId, muted: $muted) }'), [setPinned] = api.useCustomMutation('mutation MyPin($userId: String!, $pinned: Boolean!) { userSetCameraPinned(userId: $userId, pinned: $pinned) }');
   const R = useRef({ frame: null, ready: false, seen: new Set(), told: null, best: null, was: false }).current;
   const entry = states.data?.data?.[0], came = entry?.payloadJson, stale = !!came && newer(R.best, came) !== came; if (came && !stale) R.best = came;
@@ -46,6 +46,11 @@ function Slides() {
     api.setGenericContentItems([new GenericContentMainArea({ id: 'class-slides', dataTest: 'classSlides', contentFunction: (box) => { box.style.height = '100%'; const root = ReactDOM.createRoot(box); R.ready = R.greeted = R.live = false; R.seen.clear(); root.render(React.createElement('iframe', { ref: (f) => { if (f) R.frame = f; }, src: DECK, title: 'Class slides', allow: 'autoplay', style: { display: 'block', width: '100%', height: '100%', border: 0, borderRadius: 12, background: '#fff8ec' } })); return root; } })]);
   }, [loaded, open]);
   useEffect(() => { api.setMediaAreaItems(lead ? [new MediaAreaOption({ label: open ? 'Close the interactive slides' : 'Open the interactive slides', icon: { iconName: 'presentation' }, tooltip: 'Interactive slides', dataTest: 'toggleClassSlides', allowed: true, onClick: () => R.put?.({ open: !(R.now?.open !== false) }) })] : []); }, [lead, open]);
-  return null;
+  return me ? React.createElement(Voice, { key: me.userId, api, id: me.userId, on: setMine }) : null;
+}
+/** this person's own microphone: true while it is off, false while others hear it, null while there is none in the class. (A component of its own: the kit loses the answer if the id comes later than the question.) */
+function Voice({ api, id, on }) {
+  const v = api.useCustomSubscription('subscription MyVoice($me: String!) { user_voice(where: { userId: { _eq: $me } }) { joined muted listenOnly } }', { variables: { me: id } }).data?.user_voice?.[0], muted = v?.joined && !v.listenOnly ? !!v.muted : null;
+  useEffect(() => { on(muted); }, [muted]); return null;
 }
 ReactDOM.createRoot(document.getElementById(uuid)).render(React.createElement(Slides));
