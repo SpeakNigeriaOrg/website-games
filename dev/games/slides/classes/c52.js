@@ -10,7 +10,7 @@ export default [
     { cast: ['friend', 'child'], acts: ['wave', 'wave'], by: 1, en: 'My friend goes home.', right: S.odabo, mean: 'Goodbye!', from: [S.kaabo, S.odabo, S.pele] }] },
   { kind: 'mime', words: ['subu', 'fun', 'mu', 'ki', 'kunle', 'gbe'], turns: 5 },
   { kind: 'sort', title: 'To one friend, or to an older person?', boxes: [{ w: 'ore', yo: [{ w: 'ore' }], en: 'a friend' }, { w: 'babaagba', yo: [{ w: 'babaagba' }], en: 'grandfather' }], cards: [{ yo: S.ejoo, b: 1 }, { yo: S.joo, b: 0 }, { yo: S.kaabo, b: 0 }, { yo: S.ese, b: 1 }, { yo: S.pele, b: 0 }, { yo: S.ema, b: 1 }, { yo: S.ose, b: 0 }, { yo: S.ekaabo, b: 1 }] },
-  { kind: 'stage', bg: 'room', who: ['iya', 'omokunrin', 'iyaagba', 'omobinrin'], verbs: ['fun', 'mu', 'ki', 'gbe'], plays: [['omokunrin', 'ki'], ['iya', 'fun'], ['omobinrin', 'gbe'], ['iyaagba', 'mu'], ['omokunrin', 'fun']] },
+  { kind: 'parrot', bg: 'room', calls: [{ see: ['iyaagba', 'mu'], says: ['iyaagba', 'mu'] }, { see: ['omobinrin', 'gbe'], says: ['omobinrin', 'kunle'] }, { see: ['omokunrin', 'kunle'], says: ['omobinrin', 'kunle'] }, { see: ['iya', 'gbe'], says: ['iya', 'gbe'] }, { see: ['omokunrin', 'subu'], says: ['omokunrin', 'subu'] }, { see: ['iya', 'mu'], says: ['iya', 'gbe'] }] },
   { kind: 'missing', rounds: [{ show: ['omi', 'iwe', 'aso', 'sibi'], gone: 'iwe' }, { show: ['aja', 'omi', 'fila', 'bata'], gone: 'fila' }, { show: ['isu', 'dodo', 'ose', 'aso', 'ife'], gone: 'ose' }] },
   { kind: 'bye', title: 'Magic words we know', words: ['joo', 'ejoo', 'kaabo', 'pele', 'epele', 'mabinu', 'emabinu', 'ose_e', 'ese_e'] },
 ];

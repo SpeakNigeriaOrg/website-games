@@ -35,7 +35,7 @@ function heard(from, a, old) { if (!lead() || !S || !lesson || !a || a.i !== S.i
 
 // ---------------------------------------------------------------- the strip: everything that only the teacher sees
 function strip() {
-  const b = $('bar'); b.hidden = !lead(); if (!lead()) return; const label = el('span', { className: 'only', innerHTML: '<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 10Q16-7 30 10Q16 27 2 10Z"/><circle cx="16" cy="10" r="4.6"/></svg><span>Only you<br>see this</span>' });
+  const b = $('bar'); b.hidden = !lead(); if (!lead()) return; const label = el('span', { className: 'only', innerHTML: '<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 10Q16-7 30 10Q16 27 2 10Z"/><circle cx="16" cy="10" r="4.6"/></svg><span>Only you <br>see this</span>' });
   if (!S?.c || choosing || !lesson) { b.className = 'open'; const now = S?.c, list = el('div', { className: 'classes' }, CLASSES.map((c) => button('', () => choose(c.n), (c.kind === 'game' ? 'game' : '') + (c.n === now ? ' now' : '') + (c.ready ? '' : ' later'), { disabled: !c.ready })).map((e, i) => { const c = CLASSES[i]; e.append(el('b', { textContent: c.n }), el('span', { textContent: c.title }), el('small', { textContent: c.ready ? (c.kind === 'game' ? 'Game day' : '') : 'Not ready yet' })); return e; }));
     b.replaceChildren(el('div', { className: 'head' }, label, el('strong', { textContent: 'Which class are you teaching today?' }), now ? button('Go back', () => { choosing = false; draw(); }) : null), list); list.querySelector('.now')?.scrollIntoView({ block: 'center' }); return; }
   b.className = ''; const s = st(), k = kind(), t = k.strip?.(s, slide(), x) ?? {}, last = S.i === lesson.slides.length - 1, side = [];
