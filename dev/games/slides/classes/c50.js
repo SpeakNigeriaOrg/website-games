@@ -12,5 +12,5 @@ export default [
   { kind: 'spell', title: 'Put the pieces in order', unit: 'piece', rounds: [{ w: 'dupe', letters: ['dú', 'pẹ́'] }, { w: 'pele', letters: ['Pẹ̀', 'lẹ́'] }, { w: 'mabinu', letters: ['Má', 'bí', 'nú'] }, { w: 'emabinu', letters: ['Ẹ', 'má', 'bí', 'nú'] }] },
   { kind: 'stage', bg: 'yard', who: ['omokunrin', 'omobinrin', 'iya', 'babaagba'], verbs: ['subu', 'fun', 'sunkun', 'kunle'], plays: [['omokunrin', 'subu'], ['iya', 'fun'], ['omobinrin', 'kunle'], ['babaagba', 'fun'], ['omobinrin', 'sunkun']] },
   { kind: 'windows', items: ['subu', 'fun', 'bo', 'dide', 'sunkun', 'kunle'] },
-  { kind: 'bye', title: 'Magic words we know', words: ['pele', 'epele', 'mabinu', 'emabinu', 'ose', 'ese', 'dupe'] },
+  { kind: 'bye', title: 'Magic words we know', words: ['pele', 'epele', 'mabinu', 'emabinu', 'ose_e', 'ese_e', 'dupe'] },
 ];

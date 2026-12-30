@@ -12,5 +12,5 @@ export default [
   { kind: 'sort', title: 'To one friend, or to an older person?', boxes: [{ w: 'ore', yo: [{ w: 'ore' }], en: 'a friend' }, { w: 'babaagba', yo: [{ w: 'babaagba' }], en: 'grandfather' }], cards: [{ yo: S.ejoo, b: 1 }, { yo: S.joo, b: 0 }, { yo: S.kaabo, b: 0 }, { yo: S.ese, b: 1 }, { yo: S.pele, b: 0 }, { yo: S.ema, b: 1 }, { yo: S.ose, b: 0 }, { yo: S.ekaabo, b: 1 }] },
   { kind: 'stage', bg: 'room', who: ['iya', 'omokunrin', 'iyaagba', 'omobinrin'], verbs: ['fun', 'mu', 'ki', 'gbe'], plays: [['omokunrin', 'ki'], ['iya', 'fun'], ['omobinrin', 'gbe'], ['iyaagba', 'mu'], ['omokunrin', 'fun']] },
   { kind: 'missing', rounds: [{ show: ['omi', 'iwe', 'aso', 'sibi'], gone: 'iwe' }, { show: ['aja', 'omi', 'fila', 'bata'], gone: 'fila' }, { show: ['isu', 'dodo', 'ose', 'aso', 'ife'], gone: 'ose' }] },
-  { kind: 'bye', title: 'Magic words we know', words: ['joo', 'ejoo', 'kaabo', 'pele', 'epele', 'mabinu', 'emabinu', 'ose', 'ese'] },
+  { kind: 'bye', title: 'Magic words we know', words: ['joo', 'ejoo', 'kaabo', 'pele', 'epele', 'mabinu', 'emabinu', 'ose_e', 'ese_e'] },
 ];

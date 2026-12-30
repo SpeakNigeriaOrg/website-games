@@ -14,5 +14,5 @@ export default [
   { kind: 'bubble', scenes: [
     { cast: ['mum', 'child'], acts: ['cook', 'hand'], by: 1, en: 'I want to ask Mother something.', right: ['Ẹ', 'jọ̀ọ́!'], mean: 'Excuse me, please!', from: [['Ẹ', 'jọ̀ọ́!'], ['Ẹ', 'ṣe', 'é!'], ['Jọ̀ọ́!']] },
     { cast: ['child', 'friend'], acts: ['wave', 'walk'], by: 0, en: 'My friend comes to our house.', right: ['Káàbọ̀!'], mean: 'Welcome! (to a friend)', from: [['Pẹ̀lẹ́!'], ['Káàbọ̀!'], ['Ó', 'dàbọ̀!']] }] },
-  { kind: 'bye', title: 'Magic words we know', words: ['joo', 'ejoo', 'kaabo', 'pele', 'mabinu', 'ose', 'ese'] },
+  { kind: 'bye', title: 'Magic words we know', words: ['joo', 'ejoo', 'kaabo', 'pele', 'mabinu', 'ose_e', 'ese_e'] },
 ];
