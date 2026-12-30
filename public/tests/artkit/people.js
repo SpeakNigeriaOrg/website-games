@@ -343,7 +343,7 @@ function cast(who) {
     try {
       shadeSide(native === facing ? 1 : -1); H.paint(k, false); as(c.key + 'h.', () => H.paint(k, true)); faceCels(c.face); helmetCel(...HELMETS[hel]);
       shadeSide(bodySide === facing ? 1 : -1); const [A, B] = c.b.arm, big = build !== 'child', sl = wr.cut === 'wrapper' ? wr.col : wr.cut === 'shirt' ? wr.col : null, f = wr.cut === 'shirt';
-      if (!big) { armPart('ua', k, A + 2, 9.5, 8); armPart('fa', k, B + 2, 8.5, 6.6); } else { armPart('ua', k, A + 4, f ? 17 : 15, f ? 15 : 13, sl); armPart('fa', k, B + 2, f ? 13.5 : 11.5, f ? 11 : 8.5, f ? sl : null); }
+      if (!big) { armPart('ua', k, A + 2, 9.5, 8); armPart('fa', k, B + 2, 8.5, 6.6); for (const s of ['', 'd']) cel('elbow' + s, [-14, -14, 14, 14], () => { const c = s ? mix(k[0], k[1], .55) : k[0], D = Array.from({ length: 12 }, (_, i) => [8.4 * Math.cos(i * Math.PI / 6), 8.4 * Math.sin(i * Math.PI / 6)]); paint(D, c, { coat: 0 }); line(D, k[2], 3, { closed: 1, even: 1 }); }); } else { armPart('ua', k, A + 4, f ? 17 : 15, f ? 15 : 13, sl); armPart('fa', k, B + 2, f ? 13.5 : 11.5, f ? 11 : 8.5, f ? sl : null); }
       handCels(k); pointCel(k); c.has = CUTS[wr.cut](k, wr); const N = wr.low; legCels(c.has.legs === 3 ? [N, dk(N, .3), T.black, lt(N, .2)] : k, ...c.b.leg, c.b.w); foot('foot', k, wr.shoe ? null : wr.slip || T.red); if (wr.shoe) shoeCel(k, wr.shoe, wr.sock); foot('bare', k);
       if (big) { cel('fan', [-34, -72, 34, 12], () => { line('0,8 0,-14', mix(T.earth, T.black, .3), 6, { even: 1 }); const D = '-4,-10! -26,-26 -30,-48 -16,-66 4,-69 24,-58 30,-40 20,-20 4,-10!', c = mix(T.yellow, T.earth, .3); paint(D, c, { coat: .3 }); inside(D, () => { for (let i = -6; i <= 6; i++) { line([[i * 6 - 40, -72], [i * 6 + 30, 0]], dk(c, .25), 2.4, { even: 1 }); line([[i * 6 + 40, -72], [i * 6 - 30, 0]], T.red, 1.8, { even: 1 }); } }); line(D, T.black, 2.8, { closed: 1 }); }); }
     } finally { shadeSide(1); }
@@ -396,8 +396,10 @@ function personFrame(who, p, L = STILL) {
   return frame(() => as(c.key, () => on(p.x, p.y - (base - hy) * c.small, p.rot, c.small * c.flip, c.small, () => on(0, -hy - p.up, 0, 1, 1, () => {
     const arm = (far) => {
       const s0 = c.b.sh, sx = far ? -s0[0] : s0[0], r = p.lean * .0174533, X = sx * Math.cos(r) - (s0[1] - hy) * Math.sin(r), Y = hy + sx * Math.sin(r) + (s0[1] - hy) * Math.cos(r) + by, tx = far ? p.fx : p.nx, ty = far ? p.fy : p.ny, q = ik(X, Y, tx, ty, ...c.b.arm, far ? p.bend : p.bendN), d = far ? '' : 'd', hr = (far ? p.rF : p.rN) ?? q.B * DG, k = c.b.hand;
-      on(X, Y, q.A * DG, q.k, 1, () => put('ua' + d)); on(q.ex, q.ey, q.B * DG, q.k, 1, () => put('fa' + d)); if (far && p.hold) on(tx, ty, p.holdR, 1, 1, () => typeof p.hold === 'string' ? put(p.hold) : place(p.hold)); on(tx, ty, hr, k, Math.abs(hr) > 90 ? -k : k, () => put('h_' + (far ? p.hF : p.hN)));
-      if (c.build === 'child') on(X, Y - 2, p.lean + (q.A * DG - 90) * .25, far ? -1 : 1, 1, () => put('sleeve'));
+      const sleeve = () => { if (c.build === 'child') on(X, Y - 2, p.lean + (q.A * DG - 90) * .25, far ? -1 : 1, 1, () => put('sleeve')); };
+      if (p.reach) on(q.ex, q.ey, 0, 1, 1, () => put('elbow' + d)); // a hand that reaches for the face: a round elbow, and the forearm in front of the sleeve
+      on(X, Y, q.A * DG, q.k, 1, () => put('ua' + d)); if (p.reach) sleeve(); on(q.ex, q.ey, q.B * DG, q.k, 1, () => put('fa' + d)); if (far && p.hold) on(tx, ty, p.holdR, 1, 1, () => typeof p.hold === 'string' ? put(p.hold) : place(p.hold)); on(tx, ty, hr, k, Math.abs(hr) > 90 ? -k : k, () => put('h_' + (far ? p.hF : p.hN)));
+      if (!p.reach) sleeve();
     }, leg = (near) => {
       const x = (near ? 1 : -1) * c.b.hip[0], q = ik(x, hy, near ? p.rx : p.lx, near ? p.ry : p.ly, ...c.b.leg, near ? p.kN : p.kF);
       on(x, hy, q.A * DG, q.k, 1, () => put('thigh')); on(near ? p.rx : p.lx, near ? p.ry : p.ly, (q.B * DG - 90) * .75 + (near ? p.aN : p.aF), 1, 1, () => put(p.shoes ? 'foot' : 'bare')); on(q.ex, q.ey, q.B * DG, q.k, 1, () => put('shin')); if (w.legs === 2) on(q.ex, q.ey, q.B * DG, q.k, 1, () => put('shinc')); if (w.legs === 1 || w.legs === 2) on(x, hy, q.A * DG, q.k, 1, () => put('thighc'));
@@ -405,7 +407,7 @@ function personFrame(who, p, L = STILL) {
     const torso = () => on(0, hy, p.lean, 1, 1, () => on(0, -hy + by, 0, 1, 1, () => put(p.sit && w.sat ? 'sat' : 'torso')));
     if (p.sit) { torso(); leg(0); leg(1); if (w.hips) put('hips'); if (w.lap) put(has(c.key + p.lapk) ? p.lapk : 'lap'); }
     else { leg(0); leg(1); if (w.hips) on(0, hy, p.lean * .3, 1, 1, () => on(0, -hy, 0, 1, 1, () => put('hips'))); if (w.skirt) on(0, hy, p.lean * .3, 1, 1, () => on(0, -hy, 0, 1, 1, () => put('skirt'))); torso(); }
-    arm(0); on(0, hy, p.lean, 1, 1, () => on(p.hx, -hy - 4 + by + p.hy, p.hr - p.lean * .5, c.face.hs, c.face.hs, () => headOn(c, p, L))); arm(1);
+    if (p.reach !== 'near') arm(0); on(0, hy, p.lean, 1, 1, () => on(p.hx, -hy - 4 + by + p.hy, p.hr - p.lean * .5, c.face.hs, c.face.hs, () => headOn(c, p, L))); if (p.reach === 'near') arm(0); arm(1);
   }))));
 }
 /** person('beads', { pose: 'wave', face: 'smile', joints: { hr: 10 }, height: 200 }): an <svg> string. Everything cast() takes may go in o as well. */

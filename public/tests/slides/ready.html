@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get ready for class</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root { color-scheme: light; --ink: #2b2118; --go: #28609f; --good: #2c7a3c; } * { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 30rem; padding: 16px 18px 32px; font: 1.15rem/1.45 "Andika", system-ui, sans-serif; background: #fff8ec; color: var(--ink); } h1 { font-size: 1.7rem; line-height: 1.2; margin: 6px 0 10px; } p { margin: 0 0 14px; }
+button { display: block; width: 100%; font: inherit; font-weight: 700; padding: 14px; margin: 12px 0; border-radius: 14px; border: 3px solid var(--ink); background: var(--go); color: #fff; cursor: pointer; } button.quiet { background: #fff; color: var(--ink); font-weight: 400; } :focus-visible { outline: 4px solid #d9480f; outline-offset: 3px; }
+.ask { background: #fff; border: 2px solid #b9a888; border-radius: 16px; padding: 14px; margin: 14px 0; font: 1rem/1.4 system-ui, sans-serif; } .ask b { display: block; margin-bottom: 8px; } .ask span { display: block; padding: 9px; margin-top: 6px; border-radius: 10px; background: #ece7de; text-align: center; color: #6b5d4f; } .ask .yes { background: #d7efdb; color: #14461f; font-weight: 700; outline: 3px solid var(--good); } .ask .yes::after { content: '  ← touch this'; }
+video { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; border: 3px solid var(--ink); background: #2b2118; transform: scaleX(-1); } .bar { height: 26px; border: 3px solid var(--ink); border-radius: 13px; background: #fff; overflow: hidden; margin: 6px 0 14px; } .bar i { display: block; height: 100%; width: 100%; background: var(--good); transform: scaleX(0); transform-origin: left; }
+ol { padding-left: 1.4em; margin: 0 0 14px; } li { margin: 6px 0; } .ok { color: var(--good); font-weight: 700; } small, details { font-size: .95rem; color: #5a4c3f; } pre { white-space: pre-wrap; font: .9rem/1.5 ui-monospace, monospace; background: #fff; padding: 10px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<main aria-live="polite">
+<section id="start">
+<h1>Get ready for class</h1>
+<p>In class, your teacher and friends see and hear you. Let’s check that the camera and microphone work.</p>
+<p id="told">This phone will ask a question. It looks something like this:</p>
+<div class="ask" id="ask" aria-label="A picture of the question"></div>
+<button id="go">Turn on camera and microphone</button>
+<small>This is only a check. Nothing is recorded, and nobody else can see you.</small>
+</section>
+<section id="live" hidden>
+<h1>Can you see yourself?</h1>
+<video id="v" autoplay playsinline muted></video>
+<p id="cam" hidden>The camera is not on. The microphone works.</p>
+<p id="say">Now say your name. The green bar should move.</p>
+<div class="bar"><i id="level"></i></div>
+<p id="heard" class="ok" hidden>We can hear you!</p>
+<button id="done">It works</button>
+<button id="again1" class="quiet">Something is wrong</button>
+</section>
+<section id="well" hidden>
+<h1>You are ready!</h1>
+<p>Use this same phone or computer, and the same browser, when class begins.</p>
+</section>
+<section id="stuck" hidden>
+<h1 id="why"></h1>
+<ol id="steps"></ol>
+<button id="again">Try again</button>
+<button id="anyway" class="quiet">Join anyway</button>
+<p id="listen" hidden>That’s fine. You can still see the slides, hear your teacher and touch the answers. Ask a grown-up to help with the camera after class.</p>
+</section>
+<details id="more"><summary>For whoever is testing</summary><p>Please send this to us, with the kind of phone:</p><pre id="facts"></pre></details>
+</main>
+<script defer src="../media-map.08457471118a.js"></script>
+<script type="module" src="ready.js"></script>
+</body>
+</html>

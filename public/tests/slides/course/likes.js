@@ -1,0 +1,2 @@
+/** what people like, in English */
+export const L = { aja: 'dogs', ologbo: 'cats', keke: 'the bicycle', asotuntun: 'new clothes', dodo: 'fried plantain', iwe: 'books', ejo: 'snakes', eja: 'fish', isu: 'yam', bata: 'shoes', ewure: 'goats', esin: 'horses', erin: 'elephants', redio: 'the radio', opolo: 'frogs', owiwi: 'owls', aso_pupa: 'red clothes', aso_dudu: 'black clothes', aso_funfun: 'white clothes', bata_pupa: 'red shoes', fila_dudu: 'the black cap', fila_pupa: 'the red cap', aja_dudu: 'black dogs', aja_funfun: 'white dogs' };

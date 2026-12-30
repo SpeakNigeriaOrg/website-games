@@ -1,0 +1,11 @@
+// Class 46, game day: grandparents, brothers and sisters.
+export default [
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today we play.', act: 'clap', cast: ['grandpa', 'grandma', 'child', 'friend'], tell: 'Each child says: “Mo fẹ́ràn … mi.”' },
+  { kind: 'tree', tree: 'grand', calls: ['ii', 'eg', 'bb', 'ab', 'bi', 'ib', 'b'] },
+  { kind: 'spell', title: 'Put the pieces in order', unit: 'piece', rounds: [{ w: 'aburo', letters: ['à', 'bú', 'rò'] }, { w: 'obinrin', letters: ['o', 'bìn', 'rin'] }, { w: 'iyaagba', letters: ['ì', 'yá', 'ì', 'yá'] }] },
+  { kind: 'parrot', calls: [{ see: ['iyaagba', 'jo'], says: ['iyaagba', 'jo'] }, { see: ['babaagba', 'ka'], says: ['iyaagba', 'ka'] }, { see: ['omokunrin', 'sun'], says: ['omokunrin', 'rerin'] }, { see: ['omobinrin', 'rerin'], says: ['omobinrin', 'rerin'] }, { see: ['iyaagba', 'ka'], says: ['iyaagba', 'ka'] }, { see: ['babaagba', 'sun'], says: ['babaagba', 'jo'] }] },
+  { kind: 'stage', bg: 'yard', who: ['babaagba', 'iyaagba', 'omokunrin', 'omobinrin'], verbs: ['jo', 'sun', 'ka', 'rerin'], plays: [['babaagba', 'jo'], ['omobinrin', 'ka'], ['iyaagba', 'rerin'], ['omokunrin', 'sun'], ['iyaagba', 'jo']] },
+  { kind: 'missing', rounds: [{ show: ['egbonk', 'egbonb', 'aburok', 'aburob'], gone: 'egbonb' }, { show: ['babaagba', 'iyaagba', 'baba', 'iya'], gone: 'babaagba' }, { show: ['egbonk', 'aburob', 'iyaagba', 'ore', 'oluko'], gone: 'aburob' }] },
+  { kind: 'mime', words: ['jo', 'rerin', 'sun', 'ka', 'sere', 'korin'], turns: 5 },
+  { kind: 'bye', title: 'We know all of these!', words: ['babaagba', 'iyaagba', 'baba', 'iya', 'egbonk', 'egbonb', 'aburok', 'aburob'] },
+];

@@ -1,0 +1,12 @@
+// Class 55, standard: the small words for people, right after the family: whom do I mean? With respect for older people.
+const notes = { oo: 'Yorùbá has one word for he, she and it: ó.', e: 'More than one person: ẹ.', e1: 'One older person is also ẹ. That is respect.', won1: 'We also say wọ́n for one older person. That is respect.' };
+export default [
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today: I, you, he and she.', act: 'wave', tell: '“At the party I said ẹ̀gbọ́n, ẹ̀gbọ́n, ẹ̀gbọ́n all the time. There are shorter words!” Point to yourself: “Èmi!” Point to the children: “Ẹ̀yin!” They copy you.' },
+  { kind: 'persons', title: 'Whom does the girl mean?', set: ['mo', 'o', 'oo'], things: ['jo', 'korin', 'jeun'], notes, tell: 'Press the orange button: the light shows whom she means. Then give turns.' },
+  { kind: 'persons', lead: '“That was one person. But a family is never only one!”', title: 'More than one person', set: ['a', 'e', 'won'], things: ['jo', 'sare', 'rerin'], notes, tell: 'Now there are two or more. Press the orange button, then give turns.' },
+  { kind: 'persons', lead: '“Remember Ẹ káàárọ̀, with Ẹ for older people? The same respect is in these small words.”', title: 'Respect: one older person', set: ['o', 'e1', 'oo', 'won1'], things: ['jeun', 'ka', 'jokoo'], notes, tell: 'To a friend we say o, to Grandmother ẹ. About a friend we say ó, about Grandfather wọ́n. A big word for a big person!' },
+  { kind: 'meant', calls: [{ p: 'mo', v: 'jo', or: ['o', 'korin'] }, { p: 'oo', v: 'jeun', or: ['mo', 'jo'] }, { p: 'a', v: 'sare', or: ['won', 'rerin'] }, { p: 'e', v: 'korin', or: ['a', 'jo'] }] },
+  { kind: 'act', title: 'Say it about the family', who: ['iya', 'baba', 'omokunrin', 'omobinrin'], verbs: ['jo', 'korin', 'jeun', 'ka', 'sare', 'sun'], tell: 'First the child says “Ìyá ń jó.” Then everybody says it with the small word: “Wọ́n ń jó.” About a child: “Ó ń jó.”' },
+  { kind: 'friends', hidden: true, lead: '“Two friends look into the yard. Many people are there!”', title: 'What are they doing?', bg: 'yard', q: ['Kí', 'ni', 'wọ́n', 'ń', { v: 'ṣe' }, '?'], qEn: 'What are they doing?', p: ['jo', 'korin', 'jeun', 'ka', 'sare', 'rerin'], line: ['Wọ́n', 'ń', { p: 0 }, '.'], lineEn: 'They are {0}.', en: { jo: 'dancing', korin: 'singing', jeun: 'eating', ka: 'reading', sare: 'running', rerin: 'laughing' }, start: ['Wọ́n', 'ń'], turns: 4 },
+  { kind: 'bye', title: 'What can you do? Say: Mò ń …', words: ['jo', 'korin', 'jeun', 'ka', 'sare', 'rerin', 'jokoo'] },
+];

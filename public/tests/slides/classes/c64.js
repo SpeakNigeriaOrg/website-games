@@ -1,0 +1,13 @@
+// Class 64, game day: the times of the day.
+const G = { aaro: ['Ẹ', 'káàárọ̀!'], late: ['Ẹ', 'kú', 'ìyálẹ̀ta!'], osan: ['Ẹ', 'káàsán!'], irole: ['Ẹ', 'kúrọ̀lẹ́!'], ale: ['Ẹ', 'káalẹ́!'], deep: ['Ẹ', 'kú', 'ààjìn!'], dawn: ['Ẹ', 'kú', 'ìdájí!'] };
+const visit = (sky, who, right, mean, ...from) => ({ sky, cast: ['child', who], acts: ['wave', 'walk'], by: 0, en: 'Somebody comes to visit. Look at the sky!', right, mean, from });
+export default [
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today we play.', act: 'wave', tell: 'Everybody greets you with the right greeting for the time where they are now.' },
+  { kind: 'bubble', scenes: [visit('morning', 'uncle', G.aaro, 'Good morning!', G.ale, G.aaro, G.osan), visit('evening', 'grandma', G.irole, 'Good evening!', G.irole, G.late, G.dawn), visit('noon', 'miss', G.osan, 'Good afternoon!', G.irole, G.deep, G.osan), visit('night', 'grandpa', G.ale, 'Good evening! (at night)', G.aaro, G.ale, G.osan), visit('late', 'dad', G.late, 'Good late morning!', G.ale, G.deep, G.late)] },
+  { kind: 'windows', items: ['idaji', 'osan', 'irole', 'ale', 'iyaleta', 'oru'] },
+  { kind: 'sort', title: 'By day, or by night? Touch a card, then its box', boxes: [{ yo: '☀️', en: 'the sun is up' }, { yo: '🌙', en: 'it is dark' }], cards: [{ yo: [{ w: 'osan' }], b: 0 }, { yo: [{ w: 'oru' }], b: 1 }, { yo: [{ w: 'aaro' }], b: 0 }, { yo: [{ w: 'ale' }], b: 1 }, { yo: [{ w: 'iyaleta' }], b: 0 }, { yo: G.ale, b: 1 }, { yo: G.osan, b: 0 }] },
+  { kind: 'pairs', title: 'Find a picture and its word', words: ['idaji', 'aaro', 'osan', 'irole', 'ale', 'oru'] },
+  { kind: 'spell', title: 'Put the pieces in order', unit: 'piece', rounds: [{ w: 'irole', letters: ['ì', 'rọ̀', 'lẹ́'] }, { w: 'idaji', letters: ['ì', 'dá', 'jí'] }, { w: 'iyaleta', letters: ['ì', 'yá', 'lẹ̀', 'ta'] }] },
+  { kind: 'change', title: 'What do you do, and when? Tell us something silly!', line: ['Mò', 'ń', { r: 0 }, 'ní', { r: 1 }, '.'], en: ['I', { r: 0 }, { r: 1 }, '.'], rails: [{ ids: ['foyin', 'jeun', 'kawe', 'sere', 'sun'], en: { foyin: 'brush my teeth', jeun: 'eat', kawe: 'read', sere: 'play', sun: 'sleep' } }, { ids: ['aaro', 'iyaleta', 'osan', 'irole', 'ale'], en: { aaro: 'in the morning', iyaleta: 'in the late morning', osan: 'in the afternoon', irole: 'in the evening', ale: 'at night' } }], scene: { cast: ['child'], act: { r: 0 }, thing: { r: 1 } }, tell: 'The child pulls both pictures and says the sentence, true or silly: “I sleep in the morning!” The others say bẹ́ẹ̀ ni (yes) or rárá (no).' },
+  { kind: 'bye', words: ['idaji', 'aaro', 'iyaleta', 'osan', 'irole', 'ale', 'oru'] },
+];

@@ -1,0 +1,11 @@
+// Class 77, standard: how old are you? And eleven to twenty.
+export default [
+  { kind: 'hello', yo: ['À', 'ń', { v: 'ka' }, { w: 'owo_' }, '!'], en: 'We are counting money! Today we count past ten.', act: 'clap', tell: 'Count from ení to ẹ̀wá together on ten fingers. Then ask: “And now? No more fingers!”' },
+  { kind: 'friends', lead: '“We know when you were born. And how many years ago is that?” Show your fingers for a child you know.', title: 'How old are you?', q: [{ n: 'Ọmọ' }, { n: 'ọdún' }, 'mélòó', 'ni', 'ọ́', '?'], qEn: 'How old are you?', p: ['k6', 'k7', 'k8', 'k9', 'k10'], line: [{ n: 'Ọmọ' }, { n: 'ọdún' }, { p: 0 }, 'ni', 'mí', '.'], lineEn: 'I am {0} years old.', start: [{ n: 'Ọmọ' }, { n: 'ọdún' }], turns: 5, tell: 'Ọmọ ọdún mẹ́jọ: a child of eight years. If somebody is older than ten, say: “Wait, that number is coming now!”' },
+  { kind: 'cowries', lead: '“And next year, and the year after that? One day ten is not enough!”', from: 10, to: 14, title: 'Ten, and one more …' },
+  { kind: 'build', title: 'Ten and one more', parts: [['oókan', 'one'], ['lé', 'more than'], ['ẹ̀wá', 'ten']], sign: '', whole: 'oókànlá', w: 'n11', en: 'eleven: one more than ten', why: 'The little lá at the end says “more than ten”.', then: [{ title: 'From fifteen we look at twenty', parts: [['aárùn-ún', 'five'], ['dín', 'less'], ['ní', 'in'], ['ogún', 'twenty']], sign: '', whole: 'aárùn-úndínlógún', w: 'n15', en: 'fifteen: five less than twenty', why: 'It is like the clock: a quarter to four.' }] },
+  { kind: 'sums', lead: '“Fifteen looks up at twenty. And sixteen? And seventeen? Count what is missing!”', title: 'How many are missing from twenty? Touch a number', set: [15, 16, 17, 18, 19, 20], tell: 'Two mats hold twenty. Press the orange button: count the empty places together. Five are missing: aárùn-ún dín ní ogún. Then give turns.' },
+  { kind: 'lay', title: 'Listen! Lay down that many shells', max: 20, calls: [11, 15, 13, 20] },
+  { kind: 'ask', title: 'Listen, and touch the number', asks: [{ right: 'n12', from: ['n12', 'n2', 'n18'] }, { right: 'n19', from: ['n11', 'n19', 'n16'] }, { right: 'n14', from: ['n16', 'n4', 'n14'] }, { right: 'n20', from: ['n10', 'n20', 'n12'] }] },
+  { kind: 'bye', title: 'Count with me!', words: ['n11', 'n12', 'n13', 'n14', 'n15', 'n16', 'n17', 'n18', 'n19', 'n20'] },
+];
