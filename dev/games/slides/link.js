@@ -16,6 +16,7 @@ export function connect(on) {
   const teacher = q.get('as') === 'teacher', n = q.get('n') ?? '1', id = teacher ? (n === '1' ? 'teacher' : 'teacher-' + n) : 'student-' + n, name = (teacher ? 'Teacher ' : 'Student ') + n, line = new BroadcastChannel('class-slides-' + (q.get('room') ?? '')), all = new Map([[id, { id, name, teacher }]]); let now = null, had = false, was = null;
   const teachers = () => [...all.values()].filter((p) => p.teacher), leads = () => leader(now, teachers()), send = (deck, more) => { now = { deck, lead: id, n: now?.n ?? 0, ...more }; line.postMessage({ t: 'state', ...now }); };
   const who = () => { const l = leads(); on.who({ id, lead: l === id, teacher }, [...all.values()].filter((p) => !p.teacher && p.id !== id), teachers().map((t) => ({ ...t, lead: t.id === l }))); if (l === id && was !== id && now && now.lead !== id) send(now.deck, { n: now.n + 1 }); was = l; };
+  const mute = (off) => on.mic?.(off); if (q.has('mic')) setTimeout(() => mute(true), 200); // ?mic : try the button to speak without a class
   const hello = (back) => line.postMessage({ t: 'hello', id, name, teacher, back });
   line.onmessage = ({ data: m }) => {
     if (m.t === 'state') { const mine = was === id, next = newer(now, m); if (next !== m) { if (mine) send(now.deck); return; } now = { deck: m.state ?? m.deck, lead: m.lead, n: m.n ?? 0 }; if (teacher && leads() !== was) who(); if (leads() !== id) { on.state(now.deck, !had); had = true; } }
@@ -25,5 +26,5 @@ export function connect(on) {
   addEventListener('pagehide', () => line.postMessage({ t: 'bye', id })); addEventListener('pageshow', (e) => { if (e.persisted) hello(true); });
   // a teacher waits a moment to hear whether somebody leads already
   queueMicrotask(() => { hello(true); setTimeout(() => { who(); if (teacher && !now) on.state(null, true); }, teacher ? 120 : 0); });
-  return { state: (deck) => { if (leads() === id) send(deck); }, wish: (a) => line.postMessage({ t: 'wish', from: id, a }), lead: () => { send(now?.deck ?? null, { n: (now?.n ?? 0) + 1 }); who(); }, mic() {} };
+  return { state: (deck) => { if (leads() === id) send(deck); }, wish: (a) => line.postMessage({ t: 'wish', from: id, a }), lead: () => { send(now?.deck ?? null, { n: (now?.n ?? 0) + 1 }); who(); }, mic: (open) => { if (q.has('mic')) mute(!open); } };
 }
