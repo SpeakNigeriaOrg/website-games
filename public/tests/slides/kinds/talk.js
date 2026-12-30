@@ -11,7 +11,7 @@ const formOf = (w, as, name) => !w ? [{ blank: ' ' }] : as === 'of' ? W[w].of({ 
 export const fillIn = (line, { r, p = [], name = '…' }) => line.flatMap((q) => typeof q !== 'object' ? [q] : q.as ? formOf('r' in q ? r : p[q.p], q.as, name) : 'r' in q ? (r ? (q.bare ? [{ w: r }] : verb(r)) : [{ blank: ' ' }]) : 'p' in q ? (p[q.p] ? (q.bare ? [{ w: p[q.p] }] : verb(p[q.p])) : [{ blank: ' ' }]) : 'name' in q ? [{ n: name }] : [q]);
 export const enIn = (t, { r, p = [], name = '…' }, en = {}) => { const m = (w) => w ? en[w] ?? W[w].en.split(',')[0] : '…', one = r === 'k1' || p.includes('k1'), said = t.replace(/\{r\}/g, () => m(r)).replace(/\{(\d)\}/g, (_, i) => m(p[+i])).replace(/\{name\}/g, name).replace('don’t have some ', 'don’t have any ').replace(/^./u, (c) => c.toUpperCase()); return one ? said.replace(/\bone [^.:]*/, (q) => q.replace(/(\w{3,})s\b/g, '$1')) : said; };
 /** these have a cloud beside the head: the friend on the right turns round, so that it is not cut off at the edge */
-const THOUGHT = new Set(['hungry', 'thirsty', 'think']);
+const THOUGHT = new Set(['hungry', 'thirsty', 'think', 'puzzled']);
 /** friends with asks: the same two children go through a few questions */
 const nowD = (d, s) => d.asks ? { ...d, ...d.asks[s.n ?? 0] } : d;
 const tile = (w, go, named) => { const b = button('', go, 'tile'); b.dataset.w = w; b.append(pic(w)); if (named) b.append(yo([{ w }], 'b', 'yo')); else b.setAttribute('aria-label', 'Picture'); return b; };

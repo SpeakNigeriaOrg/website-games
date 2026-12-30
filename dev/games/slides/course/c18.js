@@ -7,6 +7,6 @@ export default [
   { kind: 'friends', hidden: true, title: 'What did Father buy?', q: ['Kí', 'ni', { w: 'baba' }, { v: 'rà' }, '?'], qEn: 'What did Father buy?', p: ['redio', 'tv', 'faanu', 'abebe', 'foonu', 'ile'], line: ['Ó', { v: 'ra' }, { p: 0 }, '.'], lineEn: 'He bought {0}.', en: A, turns: 5, tell: 'One child asks. The other one chooses what Father bought and says it; only the two of them and you see it. The class listens and finds it.' },
   { kind: 'parrot', bg: 'room', en: A, calls: [{ see: 'redio', says: 'redio' }, { see: 'ferese', says: 'ilekun' }, { see: 'faanu', says: 'abebe' }, { see: 'foonu', says: 'foonu' }, { see: 'ogiri', says: 'ferese' }, { see: 'tv', says: 'tv' }] },
   { kind: 'stage', bg: 'room', who: ['baba', 'iya', 'omo'], verbs: ['ra', 'si', 'sun', 'jeun'], plays: [['iya', 'si'], ['omo', 'sun'], ['baba', 'ra'], ['iya', 'jeun'], ['omo', 'si'], ['baba', 'sun']] },
-  { kind: 'pairs', title: 'Find a picture and its word', words: ['redio', 'tv', 'abebe', 'ferese', 'foonu', 'ogiri'] },
+  { kind: 'think', lead: '“Do you remember what to say when you need time?” (Mò ń ronú.)', title: 'What is under the cloth?', words: ['foonu', 'abebe', 'ilekun', 'redio'] },
   { kind: 'bye', title: 'We know all of these!', words: ['redio', 'tv', 'faanu', 'abebe', 'ogiri', 'ferese', 'foonu', 'ilekun', 'ra', 'si', 'fe'] },
 ];

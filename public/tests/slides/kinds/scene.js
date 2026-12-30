@@ -22,7 +22,7 @@ export const kinds = {
         foot.replaceChildren(...(s.done ? [wordYo(right, 'b'), ' ' + W[right].en] : [mine ? 'You can still change it.' : `${s.got} answered`]));
         if (s.done && done === false) { x.sound[mine && mine !== right ? 'oops' : 'right'](); bounce(wins[d.items.indexOf(right)]); if (all) { confetti(box); x.sound.win(); } } done = s.done; }; },
     wish(s, from, a, d, x) { if (s.done || a.r !== s.r || !d.items.includes(a.w)) return false; x.answers.set(from, a.w); s.got = x.answers.size; },
-    strip(s, d, x) { const order = calls(d), w = order[s.q], n = order.length; return { say: [{ w }], en: W[w].en, tell: s.done ? 'Everybody says the word together.' : `Say it two or three times. ${count(x)}`, seen: seen(x, w), next: !s.done ? ['Light the window', () => reveal(x, w, (t) => { t.lit = [...t.lit, w]; })] : s.q + 1 < n ? [`Next window (${s.q + 2} of ${n})`, () => onward(x)] : null }; } },
+    strip(s, d, x) { const order = calls(d), w = order[s.q], n = order.length; return { say: [{ w }], en: W[w].en, tell: s.done ? 'Everybody says the word together.' : `${d.tell ?? 'Say it two or three times.'} ${count(x)}`, seen: seen(x, w), next: !s.done ? ['Light the window', () => reveal(x, w, (t) => { t.lit = [...t.lit, w]; })] : s.q + 1 < n ? [`Next window (${s.q + 2} of ${n})`, () => onward(x)] : null }; } },
 
   // The curtain is closed. The teacher says who is doing what; everybody chooses the person and the action; then the curtain opens. who, verbs, plays: [[who, verb]…]
   stage: { keeps: true, start: () => ({ q: 0, r: 0, ...fresh }), enter,

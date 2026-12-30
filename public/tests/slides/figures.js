@@ -4,7 +4,7 @@ import { FIG, TILE } from './body-shapes.js';
 let count = 0;
 const image = (which, more = '') => `<image href="${art('fig-' + ({ armup: 'child', foot: 'sit' }[which] ?? which))}" width="500" height="600" ${more}/>`;
 /** one part in a ring of light: the light is behind it, and the part itself keeps its own colours */
-const lit = (which, { d, hole = '' }, more) => { const id = `part${++count}`; return `<g class="lit" ${more}><clipPath id="${id}"><path clip-rule="${hole ? 'evenodd' : 'nonzero'}" d="${d}${hole}"/></clipPath><path class="halo" d="${d}"/><path class="glow" d="${d}"/><g clip-path="url(#${id})">${image(which)}</g>${hole ? `<path class="tint" fill-rule="evenodd" d="${d}${hole}"/><path class="edge" d="${hole}"/>` : ''}</g>`; };
+const lit = (which, { d, hole = '', glow }, more) => { const id = `part${++count}`; return `<g class="lit" ${more}><clipPath id="${id}"><path clip-rule="${hole ? 'evenodd' : 'nonzero'}" d="${d}${hole}"/></clipPath><path class="halo" d="${d}"/><path class="glow" d="${d}"/><g clip-path="url(#${id})">${image(which)}</g>${glow ? `<path class="warm" d="${d}"/>` : ''}${hole ? `<path class="tint" fill-rule="evenodd" d="${d}${hole}"/><path class="edge" d="${hole}"/>` : ''}</g>`; };
 /** A small picture of one part, lit. */
 export function partPic(part) { const [which, [x, y, z]] = TILE[part]; return `<svg viewBox="${x} ${y} ${z} ${z}" aria-hidden="true">${image(which)}${lit(which, FIG[which][part], 'data-on="1"')}</svg>`; }
 /** figure(host, which, [{ id, part }], touched) -> { light(id), stop() } */

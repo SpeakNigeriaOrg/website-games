@@ -1,4 +1,4 @@
-// Is the parrot right? Something can be seen; the teacher says a sentence, and the parrot repeats it. Every child answers bẹ́ẹ̀ ni or rárá. If it was true the parrot dances, and if not it hangs its head and the right sentence is said.
+// Is the parrot right? Something can be seen; the teacher says a sentence, and the parrot repeats it. Every child answers bẹ́ẹ̀ni or rárá. If it was true the parrot dances, and if not it hangs its head and the right sentence is said.
 import { el, button, pic, bounce, move, confetti, sentence, yo, moves } from '../ui.js';
 import { people, art as painted } from '../people.js';
 import { W } from '../words.js';
@@ -6,7 +6,7 @@ import { place } from '../places.js';
 import { fresh, reveal, onward, enter, count, seen, said, saidEn } from './scene.js';
 import { flies } from './say.js';
 const line = (a) => [...(Array.isArray(a) ? said(a) : [{ w: a }, 'ni']), '.'], lineEn = (a, d) => Array.isArray(a) ? saidEn(a) : `It is ${d.en?.[a] ?? W[a].en.split(',')[0]}.`, same = (c) => String(c.see) === String(c.says);
-const ANSWERS = [['y', ['Bẹ́ẹ̀', 'ni!'], 'yes'], ['n', ['Rárá!'], 'no']];
+const ANSWERS = [['y', ['Bẹ́ẹ̀ni!'], 'yes'], ['n', ['Rárá!'], 'no']];
 export const kinds = {
   // calls: [{ see, says }]: each is a word ('tv': Tẹlifíṣọ̀n ni) or somebody and what they do (['iya', 'jo']: Ìyá ń jó)
   parrot: { keeps: true, start: () => ({ q: 0, r: 0, ...fresh }), enter, build(box, d, x) { let mine = null, at = '', q = null, done = null, P = null; const head = el('h1'), scene = el('div', { className: 'scene' }), bird = el('img', { className: 'polly', src: painted('parrot'), alt: '', draggable: false }), talk = el('div', { className: 'squawk' }), foot = el('p', { className: 'foot2' });
