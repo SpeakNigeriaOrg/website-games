@@ -12,4 +12,5 @@ import * as tree from './tree.js';
 import * as year from './year.js';
 import * as like from './like.js';
 import * as now from './now.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds };
+import * as riddle from './riddle.js';
+export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds };
