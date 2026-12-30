@@ -3,7 +3,7 @@ import { el, button, yo, wordYo, pic, tiles, bounce, moves, sentence, word, conf
 import { people } from '../people.js';
 import { figure } from '../figures.js';
 import { W } from '../words.js';
-const SONG = new URL('../music/welcome.mp3', import.meta.url).href;
+const SONG = new URL('../music/welcome.m4a', import.meta.url).href;
 const words = (d) => d.words.map((w) => typeof w === 'string' ? { w } : w);
 /** The big picture of a word: somebody doing it when it is a doing-word, the drawing or picture when it is not. One 3D stage is kept while the slide lasts. */
 export function bigPicture(host, who = ['child']) { let P = null, was = null, on = ''; return { show(id, cast = who) { const w = W[id]; if (was === id) return; was = id; if (w.act) { const c = w.cast ?? cast; if (!P || on !== c.join()) { P?.stop(); on = c.join(); host.replaceChildren(); P = people(host, c); } P.all(w.act); host.classList.add('stage'); } else { P?.stop(); P = null; host.classList.remove('stage'); host.replaceChildren(pic(id)); bounce(host.firstChild); } }, clear() { if (was === null) return; was = null; P?.stop(); P = null; host.classList.remove('stage'); host.replaceChildren(); }, stop() { P?.stop(); } }; }
@@ -14,7 +14,7 @@ export const kinds = {
   hello: { start: () => ({ song: true }), build(box, d, x) { const art = el('div', { className: 'art wide' }), P = (box.append(art, el('div', { className: 'under' }, yo(d.yo, 'h1', 'yo'), el('p', { className: 'en', textContent: d.en }))), people(art, d.cast ?? ['dad', 'child', 'mum', 'friend', 'grandma'], { gap: .95, indoors: d.indoors })); P.all(d.act ?? 'wave');
       // the welcome song plays on every screen until the teacher stops it or goes on. On the page where three screens stand side by side, only the teacher's plays it
       const touch = el('p', { className: 'touch-song', textContent: '♪ Tap to hear the song', hidden: true }), quiet = !x.lead && new URLSearchParams(location.search).has('as') && parent !== window; art.append(touch); let song = null;
-      return { update(s) { if (s.song && !song && !quiet) song = x.sound.song(SONG, (held) => { touch.hidden = !held; }); if (!s.song && song) { song.stop(); song = null; } }, stop() { song?.stop(); P.stop(); } }; },
+      return { update(s) { if (s.song && !song && !quiet) song = x.sound.song(SONG, (held) => { touch.hidden = !held; }, () => !art.querySelector('.person:not([data-act])')); if (!s.song && song) { song.stop(); song = null; } }, stop() { song?.stop(); P.stop(); } }; },
     strip: (s, d, x) => ({ say: d.say ?? d.yo, en: d.en, tell: d.tell, more: [[s.song ? 'Stop the song' : 'Play the song', () => x.change((t) => { t.song = !t.song; })]] }) },
 
   // new words, one after another: picture, word, English, and a sentence that uses it

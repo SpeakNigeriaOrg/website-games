@@ -1,0 +1,6 @@
+// node tools/slides/ahead.mjs : every picture that slides/ahead.js fetches before it is needed exists, and how large a class is
+import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
+globalThis.matchMedia = () => ({ matches: false }); globalThis.addEventListener = () => {}; globalThis.document = { getElementById: () => null };
+const R = new URL('../../dev/games/slides/', import.meta.url), { needs } = await import(new URL('ahead.js', R)); let bad = 0; const size = [], file = (s) => fileURLToPath(s.replace(/[?#].*/, ''));
+for (const f of fs.readdirSync(new URL('course', R)).filter((n) => /^c\d+\.js$/.test(n)).sort()) { const all = new Set(); for (const d of (await import(new URL('course/' + f, R))).default) for (const s of needs(d).flat()) { if (!fs.existsSync(file(s))) { bad++; console.log(f, d.kind, 'asks for', s.split('/').pop()); } else all.add(s); } size.push([[...all].reduce((n, s) => n + fs.statSync(file(s)).size, 0) / 1024, f]); }
+size.sort((a, b) => b[0] - a[0]); console.log(`pictures of a class: ${Math.round(size.reduce((n, [k]) => n + k, 0) / size.length)} KB on average, most ${size.slice(0, 3).map(([k, f]) => `${f} ${Math.round(k)} KB`).join(', ')}`); process.exit(bad ? 1 : 0);

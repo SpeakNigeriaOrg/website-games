@@ -1,0 +1,12 @@
+[Unit]
+Description=Newest class slides
+Wants=network-online.target
+After=network-online.target
+[Service]
+Type=oneshot
+User=classes
+Nice=10
+ExecStart=/bin/bash /opt/class-update.sh https://github.com/SpeakNigeriaOrg/website-games.git
+TimeoutStartSec=600
+[Install]
+WantedBy=multi-user.target

@@ -1,24 +1,62 @@
-# Two lasting links to one trial class. The class is made again whenever nobody is in it. Listens on this machine only; nginx passes /trial/ to it.
-import hashlib, json, os, urllib.parse, urllib.request
+# Lasting links to the trial classes. Listens on this machine only; nginx passes /trial/ to it.
+#   /trial/LEAD          teachers: their name, and which class. Any number of classes can run at the same time; each has a name, and its name always gives the same class and the same link
+#   /trial/GUEST         students of the first class ("Trial class")
+#   /trial/GUEST/<code>  students of any other class. It opens when a teacher is there
+# Several teachers may be in one class: the slides (dev/games/slides/lead.js) sort out who leads.
+import hashlib, hmac, html, json, os, re, urllib.parse, urllib.request
+import xml.etree.ElementTree as X
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HOST, LEAD, GUEST = os.environ['HOST'], os.environ['LEAD'], os.environ['GUEST']
-SECRET = [l.split('=', 1)[1].strip() for l in open('/etc/bigbluebutton/bbb-web.properties') if l.startswith('securitySalt=')][0]
+SECRET = os.environ.get('SECRET') or [l.split('=', 1)[1].strip() for l in open('/etc/bigbluebutton/bbb-web.properties') if l.startswith('securitySalt=')][0]
+API, MAIN = os.environ.get('API', f'https://{HOST}/bigbluebutton/api'), 'Trial class'
 MP, AP = hashlib.sha256(b'm' + LEAD.encode()).hexdigest()[:20], hashlib.sha256(b'a' + GUEST.encode()).hexdigest()[:20]
+STYLE = '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:20px system-ui;max-width:24em;margin:8vh auto;padding:0 1em;color:#2b2118;background:#fff8ec}input,button{font:inherit;width:100%;box-sizing:border-box;padding:.7em;margin:.4em 0;border-radius:.5em;border:2px solid #333}button{background:#28609f;color:#fff}label{display:block;margin:.8em 0 0}.r{display:flex;gap:.6em;align-items:flex-start;border:2px solid #d8c7a5;border-radius:.5em;padding:.6em .8em;margin:.5em 0;background:#fff}.r input{width:auto;margin:.3em 0}.r small{display:block;color:#6b5d4d}</style>'
 def url(call, **q):
-    s = urllib.parse.urlencode(q); return f'https://{HOST}/bigbluebutton/api/{call}?{s}&checksum=' + hashlib.sha256((call + s + SECRET).encode()).hexdigest()
+    s = urllib.parse.urlencode(q); return f'{API}/{call}?{s}&checksum=' + hashlib.sha256((call + s + SECRET).encode()).hexdigest()
+def ask(call, **q):
+    with urllib.request.urlopen(url(call, **q), timeout=20) as r: return X.fromstring(r.read())
+def tidy(name): return re.sub(r'\s+', ' ', name).strip()[:40]
+def code(name): # the same name in any capitals is the same class
+    n = tidy(name).casefold(); return '' if n in ('', MAIN.casefold()) else hmac.new(SECRET.encode(), b'class ' + n.encode(), hashlib.sha256).hexdigest()[:10]
+def meeting(c): return 'trial-' + c if c else 'trial'
+def guests(c): return f'https://{HOST}/trial/{GUEST}' + (f'/{c}' if c else '')
+def running():
+    out = {}
+    for m in ask('getMeetings').iter('meeting'):
+        i = m.findtext('meetingID') or ''
+        if i != 'trial' and not i.startswith('trial-'): continue
+        people = [(a.findtext('fullName') or '', a.findtext('role')) for a in m.iter('attendee')]
+        out[i[6:]] = (m.findtext('meetingName') or MAIN, [n for n, r in people if r == 'MODERATOR'], sum(r != 'MODERATOR' for _, r in people))
+    return out
+def who(teachers, n): return (' and '.join(filter(None, [', '.join(teachers[:4]), f'{n} student' + 's' * (n != 1) if n else ''])) + (' is' if len(teachers) + n == 1 else ' are') + ' there now') if teachers or n else 'Nobody is there now'
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
-    def out(self, code, body='', to=None):
-        self.send_response(code); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Cache-Control', 'no-store'); self.send_header('X-Robots-Tag', 'noindex')
+    def out(self, status, body='', to=None):
+        self.send_response(status); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Cache-Control', 'no-store'); self.send_header('X-Robots-Tag', 'noindex'); self.send_header('Referrer-Policy', 'no-referrer')
         if to: self.send_header('Location', to)
         self.end_headers(); self.wfile.write(body.encode())
     def do_GET(self):
-        u = urllib.parse.urlparse(self.path); role = {f'/trial/{LEAD}': 'teacher', f'/trial/{GUEST}': 'student'}.get(u.path)
-        if not role: return self.out(404, 'Not found')
-        name = urllib.parse.parse_qs(u.query).get('name', [''])[0].strip()[:40]
-        if not name:
-            return self.out(200, f'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Trial class</title><style>body{{font:20px system-ui;max-width:22em;margin:12vh auto;padding:0 1em}}input,button{{font:inherit;width:100%;box-sizing:border-box;padding:.7em;margin:.4em 0;border-radius:.5em;border:2px solid #333}}button{{background:#28609f;color:#fff}}</style><h1>Trial class</h1><p>You are joining as a {role}.</p><form><input name=name placeholder="Your name" required maxlength=40 aria-label="Your name"><button>Join</button></form>')
-        with urllib.request.urlopen(url('create', meetingID='trial', name='Trial class', moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', maxParticipants=10, meetingExpireWhenLastUserLeftInMinutes=10, pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}])), timeout=20) as r: made = r.read().decode()
-        if '<returncode>SUCCESS' not in made: return self.out(502, 'The class could not be started. Please try again in a minute.')
-        self.out(302, to=url('join', meetingID='trial', fullName=name, password=MP if role == 'teacher' else AP, redirect='true'))
-ThreadingHTTPServer(('127.0.0.1', 8099), H).serve_forever()
+        try: self.answer()
+        except (OSError, X.ParseError): self.out(503, STYLE + '<meta http-equiv=refresh content=8><title>One moment</title><h1>One moment</h1><p>The class server is still starting. This page tries again by itself.</p>')
+    def answer(self):
+        u = urllib.parse.urlparse(self.path); q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}; name = tidy(q.get('name', '')); parts = u.path.strip('/').split('/')
+        teacher, student = parts == ['trial', LEAD], parts[:2] == ['trial', GUEST] and len(parts) in (2, 3)
+        if not teacher and not student: return self.out(404, 'Not found')
+        if student:
+            c = parts[2] if len(parts) == 3 else ''
+            if c and not re.fullmatch(r'[0-9a-f]{10}', c): return self.out(404, 'Not found')
+            if not name: return self.out(200, STYLE + '<title>Class</title><h1>Your class</h1><form><input name=name placeholder="Your name" required maxlength=40 aria-label="Your name"><button>Join</button></form>')
+            if c and c not in running(): return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>')
+            title = MAIN
+        else:
+            title = tidy(q.get('other', '')) or tidy(q.get('class', ''))
+            if not name or not title:
+                R = running(); R.setdefault('', (MAIN, [], 0)); busy = [k for k, v in R.items() if v[1]]; pick = busy[0] if len(busy) == 1 else ''
+                rows = ''.join(f'<label class=r><input type=radio name=class value="{html.escape(v[0], True)}"{" checked" if k == pick else ""}><span>{html.escape(v[0])}<small>{html.escape(who(v[1], v[2]))}</small></span></label>' for k, v in sorted(R.items(), key=lambda e: (e[0] != '', e[1][0])))
+                return self.out(200, STYLE + f'<title>Teachers</title><h1>Teach a class</h1><form><input name=name placeholder="Your name" required maxlength=40 aria-label="Your name" value="{html.escape(name, True)}"><label>Which class?</label>{rows}<label>Or a class of your own: give it a name<input name=other maxlength=40 placeholder="For example: Tuesday beginners"></label><button>Join</button></form><p><small>In the class, the chat shows you the link for your students. The same class name always has the same link.</small></p>')
+            c = code(title); title = title if c else MAIN
+        if not (student and c):
+            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, meetingExpireWhenLastUserLeftInMinutes=10, moderatorOnlyMessage=f'The link for your students: {guests(c)}', pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
+            if made.findtext('returncode') != 'SUCCESS': return self.out(502, 'The class could not be started. Please try again in a minute.')
+        self.out(302, to=url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true'))
+if __name__ == '__main__': ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', 8099))), H).serve_forever()

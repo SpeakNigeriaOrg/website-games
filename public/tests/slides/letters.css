@@ -1,0 +1,3 @@
+/* The letters of the class slides: Andika with only what Nigerian languages and English need (tools/slides/fonts.py), so that a class opens fast on a weak connection. */
+@font-face { font-family: 'ClassLetters'; font-weight: 400; font-display: swap; src: url("fonts/class-regular.woff2") format("woff2"); }
+@font-face { font-family: 'ClassLetters'; font-weight: 700; font-display: swap; src: url("fonts/class-bold.woff2") format("woff2"); }

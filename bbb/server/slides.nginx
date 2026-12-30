@@ -1,0 +1,4 @@
+# The class slides. The pages are asked for again every time; everything else has a name that changes with its contents, and is kept for a year
+location /class-slides/ { alias /var/www/class-slides/; brotli_static on; gzip_static on; add_header Cache-Control no-cache; add_header X-Robots-Tag noindex; }
+location /class-slides/b/ { alias /var/www/class-slides/b/; brotli_static on; gzip_static on; add_header Cache-Control "public, max-age=31536000, immutable"; }
+location /class-slides/p/ { alias /var/www/class-slides/p/; add_header Cache-Control "public, max-age=31536000, immutable"; }

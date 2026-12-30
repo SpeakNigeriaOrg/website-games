@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-30T11:37', page: 'slides/', title: 'Two teachers, and a faster start', text: 'Two teachers can now share a class: one leads the slides, the other sees the same notes and answers and can take over. The slides also open about twice as fast on a weak connection, and pictures arrive before they are needed.' },
   { at: '2026-12-30T10:45', page: 'slides/', title: 'What do we say to our teacher?', text: 'Classes 2 to 12 now teach the sentences children need in class: Bẹ́ẹ̀ni, Rárá, Ẹ jọ̀ọ́, ẹ tún un sọ, Mi ò mọ̀, Kò yé mi, and Mò ń ronú. Class 12 builds ronú from rò and inú, and a new game gives every child time to think.' },
   { at: '2026-12-30T10:14', page: 'slides/', title: 'A song for the welcome slide', text: 'A song plays on every screen while the children come in. The teacher has a button to stop it, and it fades away on the next slide.' },
   { at: '2026-12-30T09:43', page: 'slides/', title: 'New body pictures', text: 'One smiling child now shows all the parts of the body, from the hair to the toes. The face is always in the picture, and a ring of light shows the part. Try class 5, 7, 9 or 11.' },

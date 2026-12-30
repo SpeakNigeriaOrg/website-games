@@ -9,7 +9,7 @@
 <style>
 :root { color-scheme: light; } * { box-sizing: border-box; }
 body { margin: 0; padding: 12px 20px 24px; font: 1.05rem/1.45 "Andika", system-ui, sans-serif; background: #fff8ec; color: #2b2118; } a { color: #1f5b95; } h1 { font-size: 1.6rem; margin: 4px 0; } p { max-width: 62em; margin: 6px 0 14px; }
-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px 300px; gap: 18px; align-items: start; } h2 { font-size: 1.1rem; margin: 0 0 6px; } iframe { display: block; width: 100%; border: 3px solid #2b2118; border-radius: 12px; background: #fff; } #t { height: min(76vh, 640px); } .s { height: 520px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 300px 300px; gap: 18px; align-items: start; } h2 { font-size: 1.1rem; margin: 0 0 6px; } iframe { display: block; width: 100%; border: 3px solid #2b2118; border-radius: 12px; background: #fff; } #t, #t2 { height: min(76vh, 640px); } [hidden] { display: none; } main.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s { height: 520px; }
 @media (max-width: 1100px) { main { grid-template-columns: 1fr 1fr; } main section:first-child { grid-column: 1 / -1; } } @media (max-width: 560px) { body { padding: 10px; } main { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
@@ -17,16 +17,17 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 300px 300px; gap: 18
 <a href="../teachers/">For teachers</a>
 <h1>Live classes</h1>
 <p>Slides for a class of 30 minutes, for the teacher and up to ten children on their own screens. Press “Classes” on the teacher’s screen to choose one; then the orange button always goes to the next thing. Here you can try the teacher’s screen and two students’ screens side by side. In a real class they are on different devices. <a href="ready.html">Check a phone’s camera and microphone before class</a>.</p>
-<p>These are the new 91 classes, with more talking between children. <a href="?course=old" id="other">Open the first set of 91 classes</a></p>
+<p>These are the new 91 classes, with more talking between children. <a href="?course=old" id="other">Open the first set of 91 classes</a> · <a href="?teachers=2" id="pair">Try a class with two teachers</a></p>
 <main>
 <section><h2>The teacher</h2><iframe id="t" title="The teacher’s screen" allow="autoplay"></iframe></section>
+<section id="two" hidden><h2>A second teacher</h2><iframe id="t2" title="The second teacher’s screen" allow="autoplay"></iframe></section>
 <section><h2>Student 1</h2><iframe class="s" title="Student 1’s screen" allow="autoplay"></iframe></section>
 <section><h2>Student 2</h2><iframe class="s" title="Student 2’s screen" allow="autoplay"></iframe></section>
 </main>
 <script defer src="../media-map.08457471118a.js"></script>
 <script>
 { const old = new URLSearchParams(location.search).get('course') === 'old', more = old ? '&course=old' : '', other = document.querySelector('#other'); if (old) { other.previousSibling.textContent = 'This is the first set of 91 classes. '; other.href = './'; other.textContent = 'Go to the new classes'; }
-  const room = Math.random().toString(36).slice(2), [t, a, b] = document.querySelectorAll('iframe'); t.src = 'deck.html?as=teacher&room=' + room + more; a.src = 'deck.html?as=student&n=1&room=' + room + more; b.src = 'deck.html?as=student&n=2&room=' + room + more; }
+  const room = Math.random().toString(36).slice(2), [t, t2, a, b] = document.querySelectorAll('iframe'), q = new URLSearchParams(location.search); if (q.get('teachers') === '2') { document.querySelector('#two').hidden = false; document.querySelector('main').className = 'pair'; t2.src = 'deck.html?as=teacher&n=2&room=' + room + more; const p = document.querySelector('#pair'); p.href = old ? '?course=old' : './'; p.textContent = 'Back to one teacher'; } t.src = 'deck.html?as=teacher&room=' + room + more; a.src = 'deck.html?as=student&n=1&room=' + room + more; b.src = 'deck.html?as=student&n=2&room=' + room + more; }
 </script>
 </body>
 </html>

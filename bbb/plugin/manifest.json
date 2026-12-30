@@ -1,10 +1,10 @@
 {
   "requiredSdkVersion": "~1.0.0-beta.4",
   "name": "ClassSlides",
-  "version": "2",
+  "version": "3",
   "javascriptEntrypointUrl": "plugin.js",
   "dataChannels": [
-    { "name": "state", "pushPermission": ["presenter"], "replaceOrDeletePermission": ["presenter"] },
-    { "name": "wish", "pushPermission": ["all"], "replaceOrDeletePermission": ["presenter"] }
+    { "name": "state", "pushPermission": ["moderator"], "replaceOrDeletePermission": ["moderator"] },
+    { "name": "wish", "pushPermission": ["all"], "replaceOrDeletePermission": ["moderator"] }
   ]
 }
