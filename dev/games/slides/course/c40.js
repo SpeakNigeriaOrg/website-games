@@ -1,0 +1,15 @@
+// Class 40, conversation day: what do you like? Greeting, then asking and answering; colours, animals and things. Nothing new.
+import { L } from './likes.js';
+export default [
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today we talk.', act: 'talk', tell: 'Greet every child by name with the greeting for the time it is now. They answer with Ẹ.' },
+  { kind: 'friends', title: 'Two friends meet', asks: [
+    { q: ['Káàárọ̀!'], qEn: 'Good morning!', answers: [{ yo: ['Káàárọ̀', ',', 'ọ̀rẹ́', 'mi', '!'], en: 'Good morning, my friend!', act: 'wave', cover: 1 }], start: ['Káàárọ̀'] },
+    { q: ['Ṣé', { n: 'inú' }, 'rẹ', { v: 'dùn' }, '?'], qEn: 'Are you happy?', answers: [{ yo: ['Bẹ́ẹ̀', 'ni', ',', 'inú', 'mi', { v: 'dùn' }, '.'], en: 'Yes, I am happy.', act: 'glad' }, { yo: ['Rárá', ',', 'ebi', 'ń', { v: 'pa' }, 'mí', '!'], en: 'No, I am hungry!', act: 'hungry' }] },
+    { q: ['Kí', 'ni', 'o', { v: 'fẹ́ràn' }, '?'], qEn: 'What do you like?', answers: [{ yo: ['Mo', { v: 'fẹ́ràn' }, '…'], en: 'I like ….', act: 'glad', cover: 1 }], start: ['Mo', { v: 'fẹ́ràn' }] }], turns: 5, tell: 'First do it with one child. If it is not morning, say the greeting for now. In the last question every answer is right; help with the word if it is missing.' },
+  { kind: 'likes', lead: '“We heard what our friends like. And all of us?”', items: ['aja_dudu', 'aso_pupa', 'opolo', 'dodo'], en: L, tell: 'First everybody touches a face. Then ask: “Who likes it?” Those children say the sentence together; then the others.' },
+  { kind: 'friends', hidden: true, lead: '“A present for your friend! But you must know which one they like.”', title: 'Which one do you like?', q: ['Èwo', 'ni', 'o', { v: 'fẹ́ràn' }, '?'], qEn: 'Which one do you like?', p: ['aso_pupa', 'bata_dudu', 'fila_pupa', 'aja_funfun', 'keke', 'iwe'], line: ['Mo', { v: 'fẹ́ràn' }, { p: 0 }, '.'], lineEn: 'I like {0}.', en: L, start: ['Mo', { v: 'fẹ́ràn' }], hear: [{ name: 1 }, { v: 'fẹ́ràn' }, { p: 0 }, '.'], hearEn: '{name} likes {0}.', turns: 5 },
+  { kind: 'heard', en: L, calls: [{ w: 'aso_pupa', f: 'y', or: 'aso_dudu' }, { w: 'ejo', f: 'n', or: 'erin' }, { w: 'bata_pupa', f: 'n', or: 'aso_pupa' }] },
+  { kind: 'ours', title: 'About me: something I like, something I have', q: ['Kí', 'ni', 'o', { v: 'ní' }, '?'], qEn: 'What do you have?', rows: [['aja', 'ologbo', 'keke', 'dodo'], ['iwe', 'bata_pupa', 'fila_dudu', 'foonu']], line: ['Mo', { v: 'fẹ́ràn' }, { p: 0 }, '.', 'Mo', { v: 'ní' }, { p: 1 }, '.'], lineEn: 'I like {0}. I have {1}.', hear: [{ name: 1 }, { v: 'fẹ́ràn' }, { p: 0 }, '.', 'Ó', { v: 'ní' }, { p: 1 }, '.'], hearEn: '{name} likes {0} and has {1}.', en: { ...L, iwe: 'a book', bata_pupa: 'red shoes', fila_dudu: 'a black cap', foonu: 'a phone' } },
+  { kind: 'mime', words: ['ki', 'kunle', 'dobale', 'foyin', 'sun', 'feran'], turns: 3 },
+  { kind: 'bye', title: 'We talked in Yorùbá today!', words: ['feran', 'aja_dudu', 'aso_pupa', 'keke', 'dodo', 'iwe', 'kaaaro', 'kaasan', 'kaale', 'ki', 'ore', 'pupa'] },
+];

@@ -3,8 +3,8 @@
 import { el, button, pic, bounce, plain, sentence } from '../ui.js';
 import { W } from '../words.js';
 import { place as ground } from '../places.js';
-const thing = (s, d) => d.things[s.t % d.things.length], theOf = (w) => W[w].the ?? 'The ' + W[w].en, says = (s, d) => ['Ó', { v: 'wà' }, ...d.spots[s.a].yo, '.'], saysEn = (s, d) => `It is ${d.spots[s.a].en}.`;
-const asks = (w) => ['Níbo', 'ni', { w }, { v: 'wà' }, '?'], asksEn = (w) => `Where is ${theOf(w).replace(/^The /, 'the ')}?`, fresh = { a: null, step: 0, got: 0, tally: {} };
+const thing = (s, d) => d.things[s.t % d.things.length], theOf = (w) => W[w].the ?? 'The ' + W[w].en, says = (s, d) => ['Ó', { v: 'wà' }, ...d.spots[s.a].yo, '.'], saysEn = (s, d) => `${/shoes|clothes/.test(W[thing(s, d)].en) ? 'They are' : 'It is'} ${d.spots[s.a].en}.`;
+const asks = (w) => ['Níbo', 'ni', { w }, { v: 'wà' }, '?'], asksEn = (w) => `Where ${/shoes|clothes/.test(W[w].en) ? 'are' : 'is'} ${theOf(w).replace(/^The /, 'the ')}?`, fresh = { a: null, step: 0, got: 0, tally: {} };
 export const kinds = {
   seek: { turns: 'one', guess: true, keeps: true, start: () => ({ who: null, t: 0, r: 0, k: 0, n: 0, ...fresh }), pass(s, x) { if (s.n++) s.t++; Object.assign(s, fresh, { tally: {} }); s.r++; x.answers.clear(); },
     build(box, d, x) { const head = el('p', { className: 'turn' }), line = el('div', { className: 'made' }), art = el('div', { className: 'art spots seek' }), foot = el('p', { className: 'foot2' }); art.innerHTML = ground(d.bg ?? 'room');

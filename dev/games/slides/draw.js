@@ -1,5 +1,6 @@
 import { THINGS } from './things.js';
 import { ANIMALS } from './animals.js';
+import { COLOURED } from './colours.js';
 // Drawings of our own for words that have no good picture. All on a 200 by 200 sheet, flat colours, one dark line, light from the left.
 const I = '#2b1a10', S = '#8a5636', S2 = '#6b3f27', H = '#1c120c';
 const line = `stroke="${I}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
@@ -19,5 +20,5 @@ const P = {
   puppy: () => baby('dog'), leveret: () => baby('rabbit'), wild: () => THINGS.bush() + `<g transform="translate(34 44) scale(.68)">${ANIMALS.leopard()}</g>`,
   student: () => `${bust(100, 62, 1.15, { hair: 'puffs' })}<path d="M36 148q32-13 64 2q32-15 64-2v38q-32-11-64 3q-32-14-64-3Z" fill="#fffaf0" ${line}/><path d="M100 150v38" ${line}/><path d="M50 160q18-5 36 2M50 172q18-5 36 2M114 162q18-7 36-2M114 174q18-7 36-2" fill="none" stroke="#a79a86" stroke-width="3"/><path d="M34 142h132" stroke="#c98f4e" stroke-width="0"/>`,
 };
-export const draw = (name) => { const f = P[name] ?? THINGS[name] ?? ANIMALS[name]; if (!f) throw new Error('no drawing called ' + name); return `<svg viewBox="0 0 200 200" aria-hidden="true">${f()}</svg>`; };
-export const DRAWN = [...Object.keys(P), ...Object.keys(THINGS), ...Object.keys(ANIMALS)];
+export const draw = (name) => { const f = P[name] ?? THINGS[name] ?? ANIMALS[name] ?? COLOURED[name]; if (!f) throw new Error('no drawing called ' + name); return `<svg viewBox="0 0 200 200" aria-hidden="true">${f()}</svg>`; };
+export const DRAWN = [...Object.keys(P), ...Object.keys(THINGS), ...Object.keys(ANIMALS), ...Object.keys(COLOURED)];

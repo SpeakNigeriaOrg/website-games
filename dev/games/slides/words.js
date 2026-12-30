@@ -9,7 +9,11 @@ const G = (yo, en, o = {}) => ({ yo, en, k: 'p', src: 'c', ...o });
 export const letter = (l) => 'l_' + l.toLowerCase().normalize('NFD').replace('\u0323', '_');
 const LETTERS = Object.fromEntries('A B D E Ẹ F G GB H I J K L M N O Ọ P R S Ṣ T U W Y'.split(' ').map((l) => [letter(l), { yo: l, en: 'the letter ' + l, k: 'n', src: 'c', letter: l }]));
 const DIGITS = Object.fromEntries(Object.values(NUMS).map((t) => ['n' + t.n, { yo: t.yo, en: t.en, k: 'n', src: 'w', letter: String(t.n) }]));
+/** the same things in three colours: aso_pupa, bata_dudu, fila_funfun… */
+const COLOURS = [['pupa', 'pupa', 'red'], ['dudu', 'dúdú', 'black'], ['funfun', 'funfun', 'white']], PAINTED = Object.fromEntries([['aso', 'aṣọ', '', 'clothes', 'clothes'], ['bata', 'bàtà', '', 'shoes', 'shoes'], ['fila', 'fìlà', 'a ', 'cap', 'cap'], ['aja', 'ajá', 'a ', 'dog', 'dog']].flatMap(([w, y, a, en, d]) => COLOURS.map(([c, yc, ec]) => [`${w}_${c}`, { yo: `${y} ${yc}`, en: `${a}${ec} ${en}`, k: 'n', src: 's', draw: d + ec, ...(w === 'aja' ? { the: `The ${ec} dog` } : {}) }])));
 export const W = {
+  ...PAINTED, pupa: V('pupa', 'red', 'red', '', { src: 'w', draw: 'dyered' }), dudu: V('dúdú', 'black, dark', 'black', '', { src: 'w', draw: 'dyeblack' }), funfun: V('funfun', 'white', 'white', '', { src: 'w', draw: 'dyewhite' }),
+  ...Object.fromEntries(['yellow', 'orange', 'blue', 'green', 'cream'].map((c) => ['aso' + c, N('aṣọ', 'clothes', { draw: 'clothes' + c })])),
   ...DIGITS, plus: { yo: 'lé', en: 'more than', k: 'p', src: 'd', letter: '+' }, minus: { yo: 'dín', en: 'less', k: 'p', src: 'd', letter: '−' },
   ...LETTERS,
   // the rules of the class (pictures only)
