@@ -3,8 +3,9 @@
 // The teacher's page holds the one true state. A child's touch is a wish: it goes to the teacher's page, which decides and tells everybody.
 // A kind with once: true gives one move a turn. With guess: true the others answer while one child has the turn.
 // What only the teacher may see stands in one place, the lilac strip under the slide, and nowhere else. In it one orange button is always the next thing to do.
+// lead: on any slide, what the teacher says before it, to join it to what came before.
 // The kinds of slide are in kinds/: { start(d), build(box, d, x) -> update(s), wish(s, from, a, d, x), strip(s, d, x) -> { say, tell, seen, turn, next, more } }.
-import { CLASSES } from './classes/index.js';
+const { CLASSES } = await import(new URLSearchParams(location.search).get('course') === 'new' ? './course/index.js' : './classes/index.js');
 import { KINDS } from './kinds/index.js';
 import { $, el, button, plain, fetchAhead } from './ui.js';
 import { sound } from './sound.js';
@@ -24,7 +25,7 @@ const x = { get lead() { return lead(); }, get me() { return me; }, get users() 
   whose: (s, all = 'Everybody') => x.spent(s) && !lead() && (s.who === 'all' || s.who === me?.id) ? 'Thank you! Now watch.' : s.who === 'all' ? `${all}!` : s.who ? (x.mine(s) ? 'Your turn!' : `${name(s.who)}’s turn`) : '',
   /** the child who has had the fewest turns, in the order in which they came */
   nextChild(s) { const others = users.filter((u) => u.id !== s?.who); return (others.length ? others : users).reduce((a, b) => (!a || (S.t[b.id] ?? 0) < (S.t[a.id] ?? 0) ? b : a), null)?.id ?? null; },
-  give(who, more) { change((s) => { s.who = who; s.did = 0; s.had = []; s.given = (s.given ?? 0) + 1; if (who && who !== 'all') S.t[who] = (S.t[who] ?? 0) + 1; more?.(s); }); }, answers: new Map() };
+  give(who, more) { change((s) => { s.who = who; s.did = 0; s.had = []; s.given = (s.given ?? 0) + 1; if (who && who !== 'all') S.t[who] = (S.t[who] ?? 0) + 1; more?.(s, x); }); }, answers: new Map() };
 
 async function open(c) { if (lesson?.c === c) return true; const n = ++asked, info = CLASSES[c - 1]; if (!info) return false; const m = await info.load().catch(() => null); if (n !== asked) return false; if (!m) { setTimeout(() => { if (S?.c === c && lesson?.c !== c) open(c).then(draw); }, 1500); return false; } if (m.default.some((d) => !KINDS[d.kind]) && !sessionStorage.fresh) { sessionStorage.fresh = 1; location.reload(); return false; } delete sessionStorage.fresh; /* the page is older than the class: fetch the page again */ lesson = { c, info, slides: m.default }; return true; }
 async function choose(c) { if (!lead()) return; choosing = false; if (!await open(c)) return; x.answers.clear(); S = { c, i: 0, s: {}, t: S?.t ?? {}, n: S?.n, v: 2 }; begin(); tell(); }
@@ -36,9 +37,9 @@ function heard(from, a, old) { if (!lead() || !S || !lesson || !a || a.i !== S.i
 // ---------------------------------------------------------------- the strip: everything that only the teacher sees
 function strip() {
   const b = $('bar'); b.hidden = !lead(); if (!lead()) return; const label = el('span', { className: 'only', innerHTML: '<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 10Q16-7 30 10Q16 27 2 10Z"/><circle cx="16" cy="10" r="4.6"/></svg><span>Only you <br>see this</span>' });
-  if (!S?.c || choosing || !lesson) { b.className = 'open'; const now = S?.c, list = el('div', { className: 'classes' }, CLASSES.map((c) => button('', () => choose(c.n), (c.kind === 'game' ? 'game' : '') + (c.n === now ? ' now' : '') + (c.ready ? '' : ' later'), { disabled: !c.ready })).map((e, i) => { const c = CLASSES[i]; e.append(el('b', { textContent: c.n }), el('span', { textContent: c.title }), el('small', { textContent: c.ready ? (c.kind === 'game' ? 'Game day' : '') : 'Not ready yet' })); return e; }));
+  if (!S?.c || choosing || !lesson) { b.className = 'open'; const now = S?.c, list = el('div', { className: 'classes' }, CLASSES.map((c) => button('', () => choose(c.n), (c.kind === 'standard' ? '' : c.kind) + (c.n === now ? ' now' : '') + (c.ready ? '' : ' later'), { disabled: !c.ready })).map((e, i) => { const c = CLASSES[i]; e.append(el('b', { textContent: c.n }), el('span', { textContent: c.title }), el('small', { textContent: c.ready ? ({ game: 'Game day', talk: 'Conversation day' }[c.kind] ?? '') : 'Not ready yet' })); return e; }));
     b.replaceChildren(el('div', { className: 'head' }, label, el('strong', { textContent: 'Which class are you teaching today?' }), now ? button('Go back', () => { choosing = false; draw(); }) : null), list); list.querySelector('.now')?.scrollIntoView({ block: 'center' }); return; }
-  b.className = ''; const s = st(), k = kind(), t = k.strip?.(s, slide(), x) ?? {}, last = S.i === lesson.slides.length - 1, side = [];
+  b.className = ''; const s = st(), k = kind(), t = k.strip?.(s, slide(), x) ?? {}, last = S.i === lesson.slides.length - 1, side = []; if (slide().lead) side.push(el('p', { className: 'leadin' }, el('small', { textContent: 'First' }), el('span', { textContent: slide().lead })));
   if (t.say) side.push(el('p', { className: 'say' }, el('small', { textContent: t.ask ? 'Ask' : 'Say' }), el('b', { lang: 'yo', textContent: plain(t.say) }), t.en ? el('span', { textContent: t.en }) : null)); if (t.tell) side.push(el('p', { className: 'tell', textContent: t.tell })); if (t.seen?.length) side.push(el('p', { className: 'seen' }, t.seen.map(([n, ok]) => el('span', { className: ok === true ? 'ok' : ok === false ? 'no' : '', textContent: n }))));
   if (k.turns) side.push(el('div', { className: 'who' }, el('small', { textContent: 'Whose turn?' }), users.length ? [...users.map((u) => chip(u.name, u.id, s)), k.turns === 'one' ? null : chip('Everybody', 'all', s)] : el('span', { textContent: 'No students are here yet. You can do it yourself.' })));
   let next = t.next; if (!next && k.turns && users.length && (s.given ?? 0) < Math.min(users.length, slide().turns ?? 4)) { const c = x.nextChild(s); next = [s.who ? `Next: ${name(c)}` : `Give ${name(c)} a turn`, () => x.give(c, k.pass)]; } next ??= last ? ['Choose another class', () => { choosing = true; draw(); }] : ['Next slide ›', () => go(S.i + 1)];
