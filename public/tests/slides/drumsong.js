@@ -1,7 +1,7 @@
 // A word sung with the talking drum: the yard at night, the drum, the family, and one lantern for each syllable, hanging as high as the voice goes. No names for the heights, nothing to get right: the class listens, then sings along.
 import { el, yo, pic, move } from './ui.js';
 import { art, performer } from './people.js';
-const HIGH = [44, 25, 12] /* as far apart as the notes of the drum: 3 and 2 */, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HIGH = [44, 28, 12] /* always evenly spaced: three levels, low, middle and high; never the measured size of a step */, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LAMP = '<svg viewBox="0 0 100 96" aria-hidden="true"><path class="paper" d="M23 10H77Q104 48 77 86H23Q-4 48 23 10Z"/><path class="wood" d="M30 3H70V11H30ZM30 85H70V93H30Z"/></svg>';
 /** drumsong(host, words, { mode, sound, live }) -> stop(). words: [{ syl: [[text, height]], p, d }]; mode: 'listen' the drum says it slowly and each lantern floats to its place; 'sing' it goes round and round, and everybody sings with it, and two hands show when to clap; 'say' the drum is quiet, and the lanterns stand still for the teacher and the class */
 export function drumsong(host, words, { mode, sound, live }) {

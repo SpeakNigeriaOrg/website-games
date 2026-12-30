@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-30T09:26', page: 'slides/', title: 'The talking drum is lower, with even steps', text: 'In the live classes the drum is now as low as a grown man’s voice. Low to middle and middle to high are the same size, and the lanterns hang at three evenly spaced heights.' },
   { at: '2026-12-30T09:17', page: 'slides/', title: 'The talking drum is closer to the voice', text: 'In the live classes the drum now goes up and down about as much as a careful speaker does when saying one syllable at a time. It is also higher and fuller, so that a phone can play its low note.' },
   { at: '2026-12-30T08:58', page: 'slides/', title: 'Guess the word, then join it', text: 'In the building-block games all the pieces show from the start. One child guesses aloud what they make, the next child joins them, and the word appears. In every game that goes by turns, the screen now says what to do with the turn.' },
   { at: '2026-12-30T08:41', page: 'slides/', title: 'Hum, sing and clap with the talking drum', text: 'In the drum songs the children\'s screens now say what to do: hum with the drum, sing and clap, with two hands that show when. At the end the drum is quiet, and everybody says both words with the teacher. Classes 3, 7, 29 and 31.' },
