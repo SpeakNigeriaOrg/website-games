@@ -216,3 +216,6 @@ div.sky { flex: 1; min-height: 0; position: relative; border-radius: 16px; overf
 @container (min-aspect-ratio: 1/1) { #slide.ours:has(.replies ~ .replies) .replies[data-n="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); } #slide.ours:has(.replies ~ .replies) .replies[data-n="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .bye .tile.longname :is(b, .yo, [lang=yo]) { font-size: max(.78em, 11.5px); overflow-wrap: anywhere; }
 .riddling .en { color: var(--ink); }
+.car { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff); }
+@container (max-aspect-ratio: 1/1) { .pieces:is([data-n="4"], [data-n="5"]) { flex-wrap: nowrap; gap: 3px; } .pieces:is([data-n="4"], [data-n="5"]) .piece { flex: 1 1 0; min-width: 0; padding: 4px 2px; border-width: 3px; } .pieces:is([data-n="4"], [data-n="5"]) .piece b { font-size: clamp(.95rem, 5cqw, 2rem); } .pieces:is([data-n="4"], [data-n="5"]) .piece small { font-size: clamp(.72rem, 3cqw, 1.2rem); }
+ #slide.caller .replies[data-n="3"] { grid-template-columns: 1fr; } }
