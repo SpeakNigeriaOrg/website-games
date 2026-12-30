@@ -6,6 +6,6 @@ export default [
   { kind: 'act', bg: 'water', title: 'Who does what?', who: ['pepeye', 'ewure', 'maluu', 'akuko'], verbs: ['we', 'rin', 'mu', 'jeun', 'sare'], turns: 6 },
   { kind: 'pairs', title: 'Find a picture and its word', words: ['ologbo', 'aja', 'pepeye', 'akuko', 'ewure', 'maluu'] },
   { kind: 'missing', rounds: [{ show: ['ologbo', 'aja', 'okere', 'ewure'], gone: 'okere' }, { show: ['akuko', 'adie', 'pepeye', 'maluu'], gone: 'adie' }, { show: ['aja', 'maluu', 'ewure', 'ologbo', 'pepeye'], gone: 'ewure' }] },
-  { kind: 'windows', items: ['ewure', 'akuko', 'sun', 'ologbo', 'adie', 'okere'] },
+  { kind: 'river', items: ['ewure', 'akuko', 'ologbo', 'adie', 'okere', 'aja'], ways: [['aja', 'ologbo'], ['adie', 'akuko'], ['okere', 'ewure', 'aja'], ['ologbo', 'adie', 'okere'], ['akuko', 'aja', 'ewure', 'adie']] },
   { kind: 'bye', title: 'We know all of these!', words: ['ologbo', 'aja', 'pepeye', 'okere', 'akuko', 'adie', 'ewure', 'maluu'] },
 ];

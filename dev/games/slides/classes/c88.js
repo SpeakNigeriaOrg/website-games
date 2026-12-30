@@ -5,6 +5,6 @@ export default [
   { kind: 'shop', items: ['omi', 'wara', 'omiosan', 'omiagbon', 'ogede', 'akara', 'eyin_', 'booli'], lists: [['wara'], ['omi', 'akara'], ['omiagbon', 'ogede'], ['omiosan', 'eyin_', 'booli']] },
   { kind: 'heard', calls: [{ w: 'wara', f: 'n', or: 'omi' }, { w: 'omiosan', f: 'y', or: 'omiagbon' }, { w: 'omi', f: 'y', or: 'omiosan' }] },
   { kind: 'spell', title: 'Put the words in order', unit: 'word', rounds: [{ w: 'wara', en: 'I am drinking milk.', say: ['Mo', 'ń', { v: 'mu' }, { w: 'wara' }, '.'], letters: ['Mo', 'ń', 'mu', 'wàrà'] }, { w: 'omi', en: 'I want to drink water.', say: ['Mo', { v: 'fẹ́' }, { v: 'mu' }, { w: 'omi' }, '.'], letters: ['Mo', 'fẹ́', 'mu', 'omi'] }] },
-  { kind: 'missing', rounds: [{ show: ['omi', 'wara', 'omiosan', 'omiagbon'], gone: 'wara' }, { show: ['omiosan', 'ogede', 'omi', 'iresi', 'akara'], gone: 'omiosan' }, { show: ['eyin_', 'omiagbon', 'booli', 'wara', 'iyan'], gone: 'omiagbon' }] },
+  { kind: 'river', items: ['omi', 'wara', 'omiosan', 'omiagbon', 'akara', 'booli'], ways: [['wara', 'omi'], ['omiosan', 'akara'], ['omiagbon', 'wara', 'booli'], ['omi', 'omiosan', 'omiagbon'], ['akara', 'omi', 'wara', 'omiosan']] },
   { kind: 'bye', words: ['omi', 'wara', 'omiosan', 'omiagbon', 'akara', 'ogede', 'iresi', 'booli'] },
 ];

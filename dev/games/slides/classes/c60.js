@@ -6,7 +6,7 @@ export default [
   { kind: 'moment', calls: [{ who: ['Ó'], cast: 'grandma', v: 'soro', or: 'rerin', now: false, en: 'She talked.' }, { who: ['Ó'], cast: 'dad', v: 'fo_', or: 'dana', now: true, en: 'He is washing clothes.' }, { who: ['Ó'], cast: 'child', v: 'sun', or: 'jeun', now: false, en: 'She slept.' }, { who: ['Ó'], cast: 'mum', v: 'kawe', or: 'soro', now: true, en: 'She is reading.' }, { who: ['Ó'], cast: 'friend', v: 'jo', or: 'sare', now: false, en: 'He danced.' }] },
   { kind: 'stage', bg: 'yard', who: ['iya', 'baba', 'omokunrin', 'omobinrin'], verbs: ['fo_', 'soro', 'rerin', 'jo'], plays: [['baba', 'fo_'], ['omobinrin', 'rerin'], ['iya', 'jo'], ['omokunrin', 'soro'], ['baba', 'rerin']] },
   { kind: 'spell', title: 'Put the words in order', unit: 'word', rounds: [{ w: 'korin', en: 'I am singing.', say: F('korin'), letters: ['Mo', 'ń', 'kọrin'] }, { w: 'fo_', en: 'She is washing clothes.', say: ['Ó', 'ń', { v: 'fọ' }, { n: 'aṣọ' }, '.'], letters: ['Ó', 'ń', 'fọ', 'aṣọ'] }, { w: 'rerin', en: 'They are laughing.', say: ['Wọ́n', 'ń', { w: 'rerin' }, '.'], letters: ['Wọ́n', 'ń', 'rẹ́rìn-ín'] }] },
-  { kind: 'windows', items: ['soro', 'fo_', 'rerin', 'jo', 'kawe', 'sare'] },
+  { kind: 'river', items: ['soro', 'fo_', 'rerin', 'jo', 'kawe', 'sare'], ways: [['jo', 'rerin'], ['kawe', 'soro'], ['sare', 'fo_', 'jo'], ['rerin', 'soro', 'sare'], ['fo_', 'kawe', 'rerin', 'jo']] },
   { kind: 'board', words: ['jo', 'soro', 'fo_', 'rerin', 'kawe', 'korin', 'sare', 'sere', 'jeun', 'sun', 'dana', 'rin'] },
   { kind: 'bye', words: ['jo', 'soro', 'fo_', 'rerin', 'kawe', 'korin'] },
 ];
