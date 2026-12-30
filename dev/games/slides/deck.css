@@ -209,4 +209,4 @@ div.sky { flex: 1; min-height: 0; position: relative; border-radius: 16px; overf
 .mudbox { width: min(100%, 100cqh); } .mud { container-type: size; display: grid; place-items: center; } .mudbox { height: auto; }
 .place small:empty { display: none; }
 @container (max-aspect-ratio: 1/1) { #slide .replies[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } #slide .replies[data-n="3"] > :last-child { grid-column: auto; width: auto; justify-self: stretch; } }
-@container (max-aspect-ratio: 1/1) { .wordpick[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-aspect-ratio: 1/1) { #slide .wordpick[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
