@@ -9,6 +9,6 @@ export default [
   { kind: 'lay', thing: 'aja', one: 'dog', many: 'dogs', calls: [2, 5, 8], lead: '“Somebody at the market wants dogs. How many?”' },
   { kind: 'likes', lead: '“Counting makes tired! What do you like better?”', doing: true, en: { jo: 'dance', kawe: 'read', sun: 'sleep' }, items: ['jo', 'kawe', 'sun'], tell: 'First everybody touches a face. Then count together in Yorùbá how many like it.' },
   { kind: 'spell', title: 'Put the words in order', unit: 'word', rounds: [{ w: 'aja', en: 'I have two dogs.', say: ['Mo', { v: 'ní' }, { w: 'aja' }, 'méjì', '.'], letters: ['Mo', 'ní', 'ajá', 'méjì'] }, { w: 'k8', en: 'I am eight years old.', say: [{ n: 'Ọmọ' }, { n: 'ọdún' }, 'mẹ́jọ', 'ni', 'mí', '.'], letters: ['Ọmọ', 'ọdún', 'mẹ́jọ', 'ni', 'mí'] }] },
-  { kind: 'board', words: ['n1', 'n2', 'n4', 'n5', 'n7', 'n8', 'n10', 'n12', 'n15', 'n20', 'n40', 'n100'] },
+  { kind: 'board', words: ['n1', 'n2', 'n4', 'n5', 'n7', 'n8', 'n10', 'n30', 'n15', 'n20', 'n40', 'n100'] },
   { kind: 'bye', title: 'We talked in Yorùbá today!', words: ['n8', 'k2', 'k3', 'k5', 'iwe', 'aja', 'ologbo', 'aburo', 'n20', 'n100'] },
 ];

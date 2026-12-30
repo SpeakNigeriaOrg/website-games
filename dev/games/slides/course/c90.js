@@ -6,6 +6,6 @@ export default [
   { kind: 'build', title: 'What is a pineapple?', parts: [['ọ̀pẹ', 'a palm tree'], ['òyìnbó', 'from abroad']], whole: 'ọ̀pẹ òyìnbó', w: 'opeoyinbo', en: 'pineapple: the palm from abroad' },
   { kind: 'riddle', items: [{ ...R.pineapple, from: ['ibepe', 'opeoyinbo', 'abere'] }, { ...R.pawpaw, from: ['ibepe', 'opeoyinbo', 'ilu'] }, { ...R.needle, from: ['abe', 'esinsin', 'abere'] }, { ...R.sky, from: ['ileorun', 'agbara', 'ibepe'] }, { ...R.razor, from: ['abere', 'abe', 'esinsin'] }] },
   { kind: 'caller', lead: '“Grandfather is tired. Now you ask!”', title: 'You ask: what is it?', r: ['ojo', 'esinsin', 'ojiji', 'ibepe', 'ilu', 'abere'], line: ['Mo', { v: 'rí' }, { r: 0 }, '.', 'Níbo', 'ni', 'ó', { v: 'wà' }, '?'], lineEn: 'I see {r}. Where is it?', en: { ojo: 'rain', esinsin: 'a fly', ojiji: 'a shadow', ibepe: 'a pawpaw', ilu: 'a drum', abere: 'a needle' }, turns: 4, tell: 'The child says one of the answers for the others to find. Whoever knows a riddle about it says it, in English or in Yorùbá.' },
-  { kind: 'windows', items: ['opeoyinbo', 'ojo', 'ilu', 'abere', 'esinsin', 'ibepe'] },
+  { kind: 'shop', lead: '“Riddles make hungry. What does Grandfather want from the market?”', title: 'Listen! What does Grandfather want?', items: ['awusa', 'agbon_', 'ireke', 'osanwewe', 'bara', 'igba_', 'obi_', 'kasu'], lists: [['obi_'], ['awusa', 'agbon_'], ['bara', 'ireke', 'kasu']] },
   { kind: 'bye', title: 'Answers we know', words: ['ojo', 'agbara', 'esinsin', 'ojiji', 'ilu', 'ibepe', 'opeoyinbo', 'abere', 'ileorun', 'abe'] },
 ];
