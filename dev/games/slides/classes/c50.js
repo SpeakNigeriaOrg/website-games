@@ -5,7 +5,7 @@ export default [
   { kind: 'bubble', scenes: [
     { cast: ['friend', 'child'], acts: ['fall', 'call'], by: 1, en: 'A friend falls down.', right: P[0], mean: 'Sorry!', from: [P[0], P[2], P[4]] },
     { cast: ['dad', 'child'], acts: ['give', 'laugh'], by: 1, en: 'Father gives me something.', right: P[5], mean: 'Thank you! (to an older person)', from: [P[4], P[5], P[1]] },
-    { cast: ['mum', 'child'], acts: ['look', 'kneel'], by: 1, thing: 'brokenbowl', en: 'I broke Mother’s bowl.', right: P[3], mean: 'I am sorry! (to an older person)', from: [P[3], P[2], P[5]] },
+    { cast: ['mum', 'child'], acts: ['look', 'kneel'], by: 1, thing: '=brokenbowl', en: 'I broke Mother’s bowl.', right: P[3], mean: 'I am sorry! (to an older person)', from: [P[3], P[2], P[5]] },
     { cast: ['grandpa', 'friend'], acts: ['cry', 'touch'], by: 1, en: 'Grandfather is not well.', right: P[1], mean: 'Sorry! (to an older person)', from: [P[0], P[1], P[3]] },
     { cast: ['child', 'friend'], acts: ['give', 'laugh'], by: 1, en: 'A friend gives me something.', right: P[4], mean: 'Thank you!', from: [P[5], P[2], P[4]] }] },
   { kind: 'mime', words: ['subu', 'sunkun', 'dide', 'kunle', 'rerin', 'fun'], turns: 5 },

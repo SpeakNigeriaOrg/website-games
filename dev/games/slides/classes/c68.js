@@ -6,7 +6,7 @@ export default [
   { kind: 'bubble', scenes: [
     { sky: 'noon', cast: ['child', 'grandma'], acts: ['wave', 'fan'], by: 0, en: 'It is very hot. I greet Grandmother.', right: g('ooru'), mean: 'The greeting when it is hot', from: [g('ooru'), g('òjò'), g('ọyẹ́')] },
     { cast: ['child', 'uncle'], acts: ['wave', 'shiver'], by: 0, en: 'It is cold, and dusty fog covers the land.', right: g('ọyẹ́'), mean: 'The greeting for harmattan', from: [g('ooru'), g('òjò'), g('ọyẹ́')] },
-    { cast: ['child', 'miss'], acts: ['wave', 'walk'], by: 0, thing: 'umbrella', en: 'My teacher comes in with a wet umbrella.', right: g('òjò'), mean: 'The greeting when it rains', from: [g('ọyẹ́'), g('òjò'), g('ooru')] }] },
+    { cast: ['child', 'miss'], acts: ['wave', 'walk'], by: 0, thing: '=umbrella', en: 'My teacher comes in with a wet umbrella.', right: g('òjò'), mean: 'The greeting when it rains', from: [g('ọyẹ́'), g('òjò'), g('ooru')] }] },
   { kind: 'months', title: 'Listen! Touch the month', calls: ['m12', 'm5', 'm8', 'm1', 'm10'] },
   { kind: 'missing', rounds: [{ show: ['ojo', 'oorun', 'ooru', 'otutu'], gone: 'ojo' }, { show: ['oye', 'igbaojo', 'eerun', 'oorun'], gone: 'igbaojo' }, { show: ['otutu', 'ojo', 'oye', 'ooru', 'oorun'], gone: 'otutu' }] },
   { kind: 'board', words: ['ojo', 'oorun', 'ooru', 'otutu', 'igbaojo', 'eerun', 'oye', 'aaro', 'osan', 'ale', 'odun', 'agbara'] },

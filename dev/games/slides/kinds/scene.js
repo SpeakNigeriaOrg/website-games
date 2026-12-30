@@ -1,6 +1,6 @@
 // Games with a scene and a reason, in which everybody answers at once: windows (light up the house), stage (what will the curtain show?).
 import { el, button, wordYo, pic, bounce, confetti, mixed, moves, sentence, plain, yo } from '../ui.js';
-import { people } from '../people.js';
+import { people, art as painted } from '../people.js';
 import { W } from '../words.js';
 import { place } from '../places.js';
 import { verb, ing, flies } from './say.js';
@@ -41,7 +41,7 @@ export const kinds = {
   bubble: { keeps: true, start: () => ({ q: 0, r: 0, ...fresh }), enter,
     build(box, d, x) { const head = el('h1'), art = el('div', { className: 'art says' }), talk = el('div', { className: 'speech' }), picks = el('div', { className: 'sayings' }), foot = el('p', { className: 'foot2' }); box.append(head, art, picks, foot); let mine = null, key = '', done = null, P = null, q = null;
       return { update(s) { const c = d.scenes[s.q], n = c.from ? wordsOf(c, d) : []; if (key !== s.q + '/' + s.r) { key = s.q + '/' + s.r; mine = null; }
-        if (q !== s.q) { q = s.q; P?.stop(); art.replaceChildren(); P = people(art, c.cast, { gap: 1.1, close: .8 }); art.className = 'art says' + (c.sky ? ' hour ' + c.sky : ''); c.acts.forEach((v, i) => P.act(i, v)); if (c.thing) art.append(el('div', { className: 'near-it' }, pic(c.thing))); talk.className = 'speech ' + (c.cast.length < 2 ? 'mid' : c.by ? 'r' : 'l'); art.append(talk); picks.replaceChildren(...n.map((w, i) => { const b = button('', () => { if (x.lead || x.s.done) return; mine = i; x.sound.tap(); bounce(b); x.wish({ r: x.s.r, w: i }); x.draw(); }, 'saying'); b.append(yo(w, 'b', 'yo')); return b; })); picks.hidden = !n.length; done = null; }
+        if (q !== s.q) { q = s.q; P?.stop(); art.replaceChildren(); P = people(art, c.cast, { gap: 1.1, close: .8 }); art.className = 'art says' + (c.sky ? ' hour ' + c.sky : ''); c.acts.forEach((v, i) => P.act(i, v)); if (c.thing) art.append(el('div', { className: 'near-it' }, c.thing[0] === '=' ? el('span', { className: 'pic' }, el('img', { src: painted(c.thing.slice(1)), alt: '', draggable: false })) : pic(c.thing))); talk.className = 'speech ' + (c.cast.length < 2 ? 'mid' : c.by ? 'r' : 'l'); art.append(talk); picks.replaceChildren(...n.map((w, i) => { const b = button('', () => { if (x.lead || x.s.done) return; mine = i; x.sound.tap(); bounce(b); x.wish({ r: x.s.r, w: i }); x.draw(); }, 'saying'); b.append(yo(w, 'b', 'yo')); return b; })); picks.hidden = !n.length; done = null; }
         head.textContent = c.en; talk.replaceChildren(...(s.done ? [yo(c.right, 'b', 'yo'), el('small', { textContent: c.mean })] : [el('b', { textContent: '…' })])); talk.classList.toggle('said', s.done);
         [...picks.children].forEach((b, i) => { b.disabled = x.lead || s.done; b.setAttribute('aria-pressed', !s.done && mine === i); b.classList.toggle('right', s.done && plain(n[i]) === plain(c.right)); b.classList.toggle('wrong', s.done && plain(n[i]) !== plain(c.right)); b.querySelector('.count')?.remove(); if (s.done && s.tally[i]) b.append(el('span', { className: 'count', textContent: s.tally[i] })); });
         foot.textContent = !n.length ? '' : s.done ? c.why ?? '' : mine !== null ? 'You can still change it.' : `What do they say? ${s.got} answered`;

@@ -4,8 +4,8 @@ export default [
   { kind: 'bubble', scenes: [
     { cast: ['friend', 'child'], acts: ['fall', 'call'], by: 1, en: 'A friend falls down.', right: ['Pẹ̀lẹ́!'], mean: 'Sorry!' },
     { cast: ['grandma', 'child'], acts: ['cry', 'touch'], by: 1, en: 'Grandmother is not well.', right: ['Ẹ', 'pẹ̀lẹ́!'], mean: 'Sorry! (to an older person)', tell: 'With ẹ in front we show respect. Everybody says it gently.' },
-    { cast: ['friend', 'child'], acts: ['cry', 'talk'], by: 1, thing: 'brokenbowl', en: 'I broke my friend’s bowl.', right: ['Má', { v: 'bínú!' }], mean: 'I am sorry! (Don’t be angry.)' },
-    { cast: ['mum', 'child'], acts: ['look', 'kneel'], by: 1, thing: 'brokenbowl', en: 'And this was Mother’s bowl.', right: ['Ẹ', 'má', { v: 'bínú!' }], mean: 'I am sorry! (to an older person)' }] },
+    { cast: ['friend', 'child'], acts: ['cry', 'talk'], by: 1, thing: '=brokenbowl', en: 'I broke my friend’s bowl.', right: ['Má', { v: 'bínú!' }], mean: 'I am sorry! (Don’t be angry.)' },
+    { cast: ['mum', 'child'], acts: ['look', 'kneel'], by: 1, thing: '=brokenbowl', en: 'And this was Mother’s bowl.', right: ['Ẹ', 'má', { v: 'bínú!' }], mean: 'I am sorry! (to an older person)' }] },
   { kind: 'cards', words: [{ w: 'subu', s: [{ w: 'omo' }, 'ń', { w: 'subu' }, '.'], se: 'The child is falling down.' }, { w: 'pele', s: ['Pẹ̀lẹ́,', 'óyá', { w: 'dide' }, '.'], se: 'Sorry! Come on, stand up.' }, { w: 'emabinu', s: ['Ẹ', 'má', { v: 'bínú' }, 'pé', 'mi', 'ò', { v: 'fọ' }, { w: 'abo' }, '.'], se: 'I am sorry that I did not wash the bowls.' }] },
   { kind: 'bubble', scenes: [
     { cast: ['friend', 'child'], acts: ['give', 'laugh'], by: 1, en: 'A friend gives me something.', right: ['O', { v: 'ṣe' }, 'é!'], mean: 'Thank you!' },

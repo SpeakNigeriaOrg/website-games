@@ -6,7 +6,7 @@ export default [
     { cast: ['child', 'grandma'], acts: ['wave', 'walk'], by: 0, en: 'Grandmother comes to visit.', right: S.ekaabo, mean: 'Welcome! (to an older person)', from: [S.kaabo, S.ekaabo, S.odabo] },
     { cast: ['friend', 'child'], acts: ['eat', 'call'], by: 1, en: 'I want some of my friend’s food.', right: S.joo, mean: 'Please!', from: [S.joo, S.pele, S.ejoo] },
     { cast: ['grandpa', 'friend'], acts: ['give', 'laugh'], by: 1, en: 'Grandfather gives me something.', right: S.ese, mean: 'Thank you! (to an older person)', from: [S.ose, S.ejoo, S.ese] },
-    { cast: ['child', 'friend'], acts: ['cry', 'talk'], by: 1, thing: 'brokenbowl', en: 'I broke my friend’s bowl.', right: S.ma, mean: 'I am sorry! (Don’t be angry.)', from: [S.ma, S.ema, S.ose] },
+    { cast: ['child', 'friend'], acts: ['cry', 'talk'], by: 1, thing: '=brokenbowl', en: 'I broke my friend’s bowl.', right: S.ma, mean: 'I am sorry! (Don’t be angry.)', from: [S.ma, S.ema, S.ose] },
     { cast: ['friend', 'child'], acts: ['wave', 'wave'], by: 1, en: 'My friend goes home.', right: S.odabo, mean: 'Goodbye!', from: [S.kaabo, S.odabo, S.pele] }] },
   { kind: 'mime', words: ['subu', 'fun', 'mu', 'ki', 'kunle', 'gbe'], turns: 5 },
   { kind: 'sort', title: 'To one friend, or to an older person?', boxes: [{ w: 'ore', yo: [{ w: 'ore' }], en: 'a friend' }, { w: 'babaagba', yo: [{ w: 'babaagba' }], en: 'grandfather' }], cards: [{ yo: S.ejoo, b: 1 }, { yo: S.joo, b: 0 }, { yo: S.kaabo, b: 0 }, { yo: S.ese, b: 1 }, { yo: S.pele, b: 0 }, { yo: S.ema, b: 1 }, { yo: S.ose, b: 0 }, { yo: S.ekaabo, b: 1 }] },

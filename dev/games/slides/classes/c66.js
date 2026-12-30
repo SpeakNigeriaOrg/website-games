@@ -5,7 +5,7 @@ export default [
   { kind: 'bubble', scenes: [
     { sky: 'noon', cast: ['friend'], acts: ['fan'], en: 'The sun is high.', right: hot, mean: 'I am hot.', from: [cold, hot, rains] },
     { cast: ['child'], acts: ['shiver'], en: 'The wind is blowing.', right: cold, mean: 'I am cold.', from: [cold, hot, shines] },
-    { cast: ['mum', 'child'], acts: ['look', 'call'], by: 1, thing: 'umbrella', en: 'I tell Mother to take an umbrella.', right: rains, mean: 'It is raining.', from: [shines, hot, rains] },
+    { cast: ['mum', 'child'], acts: ['look', 'call'], by: 1, thing: '=umbrella', en: 'I tell Mother to take an umbrella.', right: rains, mean: 'It is raining.', from: [shines, hot, rains] },
     { sky: 'morning', cast: ['child', 'friend'], acts: ['laugh', 'jump'], by: 0, en: 'Now we can go and play!', right: shines, mean: 'The sun is shining.', from: [rains, shines, cold] }] },
   { kind: 'sort', title: 'Which season is it? Touch a month, then its season', boxes: [{ w: 'eerun', yo: [{ w: 'eerun' }], en: 'dry season' }, { w: 'igbaojo', yo: [{ w: 'igbaojo' }], en: 'rainy season' }], cards: [['m5', 1], ['m1', 0], ['m9', 1], ['m12', 0], ['m6', 1], ['m2', 0], ['m4', 1]].map(([w, b]) => ({ yo: [{ w }], b })) },
   { kind: 'windows', items: ['ojo', 'oorun', 'ooru', 'otutu', 'igbaojo', 'eerun'] },
