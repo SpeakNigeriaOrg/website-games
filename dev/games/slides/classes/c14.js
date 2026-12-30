@@ -5,6 +5,6 @@ export default [
   { kind: 'missing', rounds: [{ show: ['redio', 'tv', 'foonu', 'faanu'], gone: 'tv' }, { show: ['ferese', 'ogiri', 'ilekun', 'abebe'], gone: 'ogiri' }, { show: ['redio', 'foonu', 'abebe', 'ferese', 'tv'], gone: 'abebe' }] },
   { kind: 'sort', title: 'What do we do with it? Touch a card, then its box', boxes: [{ w: 'wo', yo: [{ w: 'wo' }], en: 'look at it' }, { w: 'gbo', yo: [{ w: 'gbo' }], en: 'listen to it' }, { w: 'si', yo: [{ w: 'si' }], en: 'open it' }], cards: [{ w: 'tv', b: 0 }, { w: 'redio', b: 1 }, { w: 'ferese', b: 2 }, { w: 'ilekun', b: 2 }] },
   { kind: 'pairs', title: 'Find a picture and its word', words: ['redio', 'tv', 'abebe', 'ferese', 'foonu', 'ogiri'] },
-  { kind: 'windows', items: ['tv', 'si', 'ogiri', 'ra', 'faanu', 'redio'] },
+  { kind: 'shop', items: ['redio', 'tv', 'faanu', 'abebe', 'foonu', 'aago'], lists: [['redio'], ['foonu'], ['abebe', 'tv'], ['faanu', 'aago']] },
   { kind: 'bye', title: 'We know all of these!', words: ['redio', 'tv', 'faanu', 'abebe', 'ogiri', 'ferese', 'foonu', 'ilekun', 'ra', 'si', 'fe'] },
 ];

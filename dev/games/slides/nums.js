@@ -15,6 +15,8 @@ add(200, 'igba', 'two hundred'); add(300, 'ọ̀ọ́dúnrún', 'three hundred',
 add(500, 'ẹ̀ẹ́dẹ́gbẹ̀ta', 'five hundred', [['ọgọ́rùn-ún', 'a hundred'], [din, 'less'], ['ní', 'in'], ['ẹgbẹ̀ta', 'six hundred']]); add(600, 'ẹgbẹ̀ta', 'six hundred', [['igba', 'two hundred'], ['ẹ̀ta', 'three']]); add(700, 'ẹ̀ẹ́dẹ́gbẹ̀rin', 'seven hundred', [['ọgọ́rùn-ún', 'a hundred'], [din, 'less'], ['ní', 'in'], ['ẹgbẹ̀rin', 'eight hundred']]);
 add(800, 'ẹgbẹ̀rin', 'eight hundred', [['igba', 'two hundred'], ['ẹ̀rin', 'four']]); add(900, 'ẹ̀ẹ́dẹ́gbẹ̀rún', 'nine hundred', [['ọgọ́rùn-ún', 'a hundred'], [din, 'less'], ['ní', 'in'], ['ẹgbẹ̀rún', 'a thousand']]); add(1000, 'ẹgbẹ̀rún', 'one thousand', [['igba', 'two hundred'], ['àrún', 'five']]);
 export const NUMS = N;
+/** so many of something: ẹyin mẹ́fà, six eggs (Wiktionary) */
+export const OF = ['', 'kan', 'méjì', 'mẹ́ta', 'mẹ́rin', 'márùn-ún', 'mẹ́fà', 'méje', 'mẹ́jọ', 'mẹ́sàn-án', 'mẹ́wàá'];
 /** how a number is laid out: k heaps of `unit`, then so many more or so many less */
 export function heaps(n) { if (n <= 10) return { unit: 10, k: 1, extra: 0, less: 10 - n, plain: true }; if (n <= 30) { const r = n % 10; return n === 20 || n === 30 ? { unit: 10, k: n / 10, extra: 0, less: 0 } : r < 5 ? { unit: 10, k: (n - r) / 10, extra: r, less: 0 } : { unit: 10, k: (n - r) / 10 + 1, extra: 0, less: 10 - r }; }
   const unit = n > 100 ? 200 : 20, over = n % unit; return { unit, k: Math.ceil(n / unit), extra: 0, less: over ? unit - over : 0 }; }

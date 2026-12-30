@@ -6,6 +6,6 @@ export default [
   { kind: 'pairs', title: 'Find a picture and its word', words: ['osan_', 'mangoro', 'kasu', 'ibepe', 'opeoyinbo', 'bara'] },
   { kind: 'heard', en, calls: [{ w: 'mangoro', f: 'y', or: 'ibepe' }, { w: 'bara', f: 'n', or: 'apu' }, { w: 'opeoyinbo', f: 'y', or: 'kasu' }] },
   { kind: 'windows', items: ['osan_', 'ibepe', 'apu', 'ogede', 'bara', 'kasu'] },
-  { kind: 'lay', title: 'How many mangoes? Lay down that many shells', calls: [4, 7, 10] },
+  { kind: 'lay', thing: 'mangoro', one: 'mango', many: 'mangoes', calls: [3, 7, 5, 10] },
   { kind: 'bye', words: F },
 ];

@@ -6,6 +6,6 @@ export default [
   { kind: 'act', title: 'Who does what?', who: ['baba', 'iya', 'omo'], verbs: ['we', 'foyin', 'fo_', 'gba', 'wo_'], turns: 6 },
   { kind: 'board', words: ['pako', 'pakooyinbo', 'osefoyin', 'ose', 'osewe', 'kainkain', 'garawa', 'ife', 'sibi', 'igbale', 'bata', 'aso'] },
   { kind: 'mime', words: ['foyin', 'we', 'fo_', 'wo_', 'gba', 'dana'], turns: 5 },
-  { kind: 'windows', items: ['pakooyinbo', 'we', 'kainkain', 'foyin', 'ose', 'garawa'] },
+  { kind: 'shop', items: ['pako', 'pakooyinbo', 'osefoyin', 'ose', 'osewe', 'kainkain', 'garawa', 'aso'], lists: [['ose'], ['pakooyinbo'], ['kainkain', 'osewe'], ['garawa', 'osefoyin']] },
   { kind: 'bye', title: 'We know all of these!', words: ['pako', 'pakooyinbo', 'osefoyin', 'ose', 'osewe', 'kainkain', 'garawa', 'we', 'foyin', 'fo_'] },
 ];

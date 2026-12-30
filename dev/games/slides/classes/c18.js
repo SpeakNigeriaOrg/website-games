@@ -4,7 +4,7 @@ export default [
   { kind: 'torch', bg: 'kitchen', items: ['ife', 'sibi', 'abo', 'awo', 'idana', 'firiji', 'ikoko', 'igo'], find: ['sibi', 'firiji', 'ife', 'ikoko', 'abo'], turns: 5 },
   { kind: 'sort', title: 'Food or drink? Touch a card, then its box', boxes: [{ w: 'jeun', yo: [{ w: 'jeun' }], en: 'for eating' }, { w: 'mu', yo: [{ w: 'mu' }], en: 'for drinking' }, { w: 'dana', yo: [{ w: 'dana' }], en: 'for cooking' }], cards: [{ w: 'sibi', b: 0 }, { w: 'ife', b: 1 }, { w: 'idana', b: 2 }, { w: 'abo', b: 0 }, { w: 'igo', b: 1 }, { w: 'ikoko', b: 2 }, { w: 'awo', b: 0 }] },
   { kind: 'mime', words: ['dana', 'jeun', 'mu', 'fo_', 'gba', 'si'], turns: 5 },
-  { kind: 'missing', rounds: [{ show: ['ife', 'sibi', 'abo', 'awo'], gone: 'sibi' }, { show: ['idana', 'firiji', 'ikoko', 'igo'], gone: 'firiji' }, { show: ['ife', 'abo', 'ikoko', 'awo', 'idana'], gone: 'ikoko' }] },
+  { kind: 'shop', items: ['ife', 'sibi', 'abo', 'awo', 'idana', 'firiji', 'ikoko', 'igo'], lists: [['sibi'], ['ikoko'], ['ife', 'awo'], ['abo', 'igo'], ['firiji', 'sibi']] },
   { kind: 'pairs', title: 'Find a picture and its word', words: ['ife', 'sibi', 'abo', 'idana', 'firiji', 'dana'] },
   { kind: 'stage', bg: 'kitchen', who: ['baba', 'iya', 'omo'], verbs: ['dana', 'jeun', 'mu', 'fo_'], plays: [['baba', 'dana'], ['omo', 'jeun'], ['iya', 'mu'], ['omo', 'fo_'], ['iya', 'dana'], ['baba', 'jeun']] },
   { kind: 'bye', title: 'We know all of these!', words: ['ife', 'sibi', 'abo', 'awo', 'idana', 'firiji', 'ikoko', 'igo', 'dana', 'jeun', 'mu'] },

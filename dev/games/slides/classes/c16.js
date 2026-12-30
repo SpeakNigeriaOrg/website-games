@@ -5,7 +5,7 @@ export default [
   { kind: 'stage', bg: 'room', who: ['baba', 'iya', 'omo'], verbs: ['gba', 'ko_', 'fo_', 'wo_'], plays: [['baba', 'gba'], ['omo', 'wo_'], ['iya', 'fo_'], ['omo', 'ko_'], ['baba', 'fo_'], ['iya', 'wo_']] },
   { kind: 'torch', bg: 'yard', items: ['igbale', 'ikole', 'garawa', 'akisa', 'bata', 'aso', 'ose', 'ile'], find: ['bata', 'igbale', 'garawa', 'aso', 'ikole'], turns: 5 },
   { kind: 'mime', words: ['gba', 'ko_', 'fo_', 'wo_', 'si', 'ra'], turns: 5 },
-  { kind: 'board', words: ['igbale', 'ikole', 'garawa', 'akisa', 'bata', 'aso', 'redio', 'foonu', 'ferese', 'gba', 'fo_', 'wo_'] },
+  { kind: 'shop', items: ['igbale', 'ikole', 'garawa', 'akisa', 'bata', 'aso', 'ose', 'redio'], lists: [['bata'], ['igbale'], ['garawa', 'ose'], ['aso', 'akisa'], ['ikole', 'bata']] },
   { kind: 'ask', road: true, car: '🚲', title: 'Listen, touch the picture, and the bicycle rolls on', asks: [{ right: 'ikole', from: ['igbale', 'ikole', 'akisa', 'garawa'] }, { right: 'wo_', from: ['wo_', 'fo_', 'gba', 'ko_'] }, { right: 'garawa', from: ['garawa', 'ikole', 'aso', 'bata'] }, { right: 'gba', from: ['fo_', 'gba', 'si', 'ko_'] }, { right: 'aso', from: ['bata', 'aso', 'akisa', 'igbale'] }, { right: 'akisa', from: ['akisa', 'aso', 'garawa', 'ikole'] }] },
   { kind: 'bye', title: 'We know all of these!', words: ['igbale', 'ikole', 'garawa', 'akisa', 'bata', 'aso', 'gba', 'ko_', 'fo_', 'wo_'] },
 ];

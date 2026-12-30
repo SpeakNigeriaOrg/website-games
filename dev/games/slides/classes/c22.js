@@ -6,6 +6,6 @@ export default [
   { kind: 'stage', bg: 'school', who: ['baba', 'iya', 'omo'], verbs: ['ka', 'ko', 'gun', 'gbe'], plays: [['omo', 'ka'], ['iya', 'ko'], ['baba', 'gun'], ['omo', 'gbe'], ['baba', 'ka'], ['iya', 'gbe']] },
   { kind: 'board', words: ['iwe', 'aago', 'apoti', 'akaba', 'aga', 'tabili', 'ife', 'sibi', 'abo', 'igbale', 'bata', 'aso', 'redio', 'foonu', 'ferese'] },
   { kind: 'mime', words: ['ka', 'ko', 'gun', 'gbe', 'dana', 'foyin'], turns: 5 },
-  { kind: 'ask', road: true, car: '🚌', title: 'Listen, touch the picture, and the bus drives on', asks: [{ right: 'tabili', from: ['tabili', 'aga', 'apoti', 'akaba'] }, { right: 'ka', from: ['ka', 'ko', 'gbe', 'gun'] }, { right: 'foonu', from: ['foonu', 'redio', 'tv', 'aago'] }, { right: 'igbale', from: ['ikole', 'igbale', 'akisa', 'garawa'] }, { right: 'gun', from: ['gun', 'gbe', 'si', 'gba'] }, { right: 'apoiwe', from: ['apoiwe', 'iwe', 'aso', 'bata'] }] },
+  { kind: 'shop', items: ['iwe', 'aago', 'apoti', 'akaba', 'aga', 'tabili', 'apoiwe', 'aagoowo'], lists: [['iwe'], ['tabili', 'aga'], ['aago', 'apoiwe'], ['akaba', 'apoti'], ['aagoowo', 'iwe', 'aga']] },
   { kind: 'bye', title: 'We know all of these!', words: ['iwe', 'aago', 'apoti', 'akaba', 'aga', 'tabili', 'ife', 'sibi', 'igbale', 'bata', 'aso', 'redio'] },
 ];
