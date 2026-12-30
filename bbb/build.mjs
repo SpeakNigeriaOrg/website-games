@@ -33,6 +33,7 @@ const pages = {}; for (const [page, code] of [['deck', 'deck'], ['ready', 'ready
 
 // ---- to keep the classes on a device
 const app = JSON.parse(fs.readFileSync(path.join(S, 'keep/app.webmanifest'), 'utf8')); for (const i of app.icons) { const f = 'slides/keep/' + i.src, b = fs.readFileSync(path.join(GAMES, f)), n = `p/${path.basename(f, '.png')}-${createHash('sha256').update(b).digest('base64url').slice(0, 6)}.png`; fs.writeFileSync(path.join(OUT, n), b); sizes[n] = b.length; i.src = '../' + n; }
+fs.copyFileSync(path.join(S, 'keep/tab.png'), path.join(OUT, 'slides/tab.png')); // the small picture on the browser's tab, also for BigBlueButton itself
 write('slides/app.webmanifest', pages['app.webmanifest'] = JSON.stringify(app)); pages['./'] = pages['index.html'];
 const files = [...made.outputFiles.map((f) => [path.relative(OUT, f.path).split(path.sep).join('/'), f.contents.length]), ...Object.entries(sizes)].map(([f, n]) => ['../' + f, n]).sort((a, b) => (a[0] < b[0] ? -1 : 1)), list = { files, pages };
 write('slides/keep.json', JSON.stringify({ v: createHash('sha256').update(JSON.stringify(list)).digest('base64url').slice(0, 10), ...list }));

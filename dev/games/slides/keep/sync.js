@@ -11,7 +11,7 @@ async function get(url) { for (let n = 0; ; n++) { try { const r = await fetch(u
 export async function sync(base, tell = () => {}) {
   const r = await fetch(new URL('keep.json', base), { cache: 'no-cache' }); if (!r.ok) throw new Error('no list: ' + r.status); const list = await r.json(), c = await caches.open(STORE), key = new URL(KEPT, base).href, was = await read(c, key);
   const url = (f) => new URL(f, base).href, here = new Set((await c.keys()).map((q) => q.url)), all = list.files.reduce((n, [, b]) => n + b, 0), miss = list.files.filter(([f]) => !here.has(url(f))), need = miss.reduce((n, [, b]) => n + b, 0); let done = 0; tell(0, need, all);
-  const line = [...miss]; await Promise.all([1, 2, 3, 4].map(async () => { while (line.length) { const [f, b] = line.shift(); await c.put(url(f), await get(url(f))); done += b; tell(done, need, all); } }));
+  const line = [...miss]; await Promise.all(Array.from({ length: 10 }, async () => { while (line.length) { const [f, b] = line.shift(); await c.put(url(f), await get(url(f))); done += b; tell(done, need, all); } }));
   for (const [f, text] of Object.entries(list.pages)) await c.put(url(f), new Response(text, { headers: { 'Content-Type': f.endsWith('.webmanifest') ? 'application/manifest+json' : 'text/html; charset=utf-8' } }));
   // a class that is open may still ask for a file of the version before: that one stays until the next change
   const names = list.files.map(([f]) => f), before = was ? (was.v === list.v ? was.before : was.names) ?? [] : [], good = new Set([...names, ...before, ...Object.keys(list.pages)].map(url)); good.add(key); for (const q of await c.keys()) if (!good.has(q.url)) await c.delete(q);
