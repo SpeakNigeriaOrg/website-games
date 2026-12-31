@@ -7,7 +7,7 @@ document.title = `Class ${n}: ${c.title}`;
 main.innerHTML = `<h1>Class ${n}: ${esc(c.title)}</h1><p><span class="day ${c.day}">${DAY[c.day]}</span></p>
 <p>After this class the children can ${star(c.can)}</p>
 <p><a class="go" href="${deck(n)}">Try the slides alone</a></p>
-${c.say.length ? `<h2>Say these aloud before the class</h2>${say(c.say)}` : ''}
+${c.say.length ? `<h2>The main sentences of this class</h2><p>The children hear these only from you, so look through them first.</p>${say(c.say)}` : ''}
 ${c.fresh.length ? `<h2>New words</h2>${words(c.fresh)}` : '<h2>New words</h2><p>None. Everything today comes from earlier classes.</p>'}
 ${c.back.length ? `<details><summary>${c.back.length} words they know already</summary>${words(c.back)}</details>` : ''}
 <h2>Where children may get stuck</h2><p>${star(c.stuck)}</p>
