@@ -12,7 +12,7 @@ export const word = (id) => { const w = W[id]; if (!w) throw new Error(`no word 
 /** Yorùbá, coloured by what each word is: a string, a word's id as { w: id }, or a list of them: ['Orúkọ', 'mi', 'ni', { n: 'Dara' }]. n thing, v doing-word, w looked up. */
 export function yo(what, tag = 'span', className = 'yo') { const e = el(tag, { className, lang: 'yo' }); [what].flat().forEach((x, i, all) => { const t = typeof x === 'string' ? ['', x] : 'w' in x ? [W[x.w].k ?? 'n', W[x.w].yo] : 'v' in x ? ['v', x.v] : 'n' in x ? ['n', x.n] : 't' in x ? ['', x.t] : ['blank', x.blank]; if (i && !/^[.,!?…]/.test(t[1] || '_')) e.append(' '); e.append(el('span', { className: t[0], textContent: t[1] })); }); return e; }
 /** the same, as a sentence: it begins with a capital */
-export const sentence = (what, tag = 'p') => { const e = yo(what, tag, 'yo'); e.firstChild.textContent = e.firstChild.textContent.replace(/^./u, (c) => c.toUpperCase()); return e; };
+export const sentence = (what, tag = 'p') => { const e = yo(what, tag, 'yo'); let first = true; for (const n of e.childNodes) { const t = n.textContent; if (first && (n.className === 'blank' || /[\p{L}…]/u.test(t))) { const big = t.replace(/^\s*\p{L}/u, (c) => c.toUpperCase()); if (big !== t) n.textContent = big; first = false; } if (/[.!?]\s*$/.test(t)) first = true; } return e; };
 export const wordYo = (id, tag = 'span', className = 'yo') => yo([{ w: id }], tag, className);
 export const plain = (what) => [what].flat().map((x) => typeof x === 'string' ? x : 'w' in x ? W[x.w].yo : x.v ?? x.n ?? x.t ?? x.blank).join(' ').replace(/ ([.,!?…])/g, '$1');
 /** The map of the six states: small, with one of them lit, or big, to touch. */
