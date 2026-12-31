@@ -17,7 +17,7 @@ export class Grow extends Scene {
   play(sound) { hush(); this.t = 1; this.anim.t = { from: 0, v: 1, t0: now(), ms: still ? 1 : MS }; this.live.textContent = `${this.w.of.map((p) => `${p.yo}, ${p.en}`).join('; ')}: ${this.w.yo}, ${this.w.en}`; this.go(); if (sound && this.w.say) speak(this.w.say); }
   draw() {
     const { z, w, line: Y } = this, u = this.far, x0 = 180 - this.wide * z / 2, X0 = 180 - this.out.w * z / 2, down = ease(u, .1, .34), lose = ease(u, .42, .6), move = ease(u, .52, .84), turn = ease(u, .46, .66);
-    for (const o of this.of) { write(o.p.yo, x0 + o.x * z, this.top, z, FADED, null); small(o.p.en, x0 + (o.x + o.w / 2) * z, this.top + 23, { z: .95, max: (o.w + GAP) * z - 4 }); }
+    for (const o of this.of) { write(o.p.yo, x0 + o.x * z, this.top, z, FADED, null); small(o.p.en, x0 + (o.x + o.w / 2) * z, this.top + (o.ls.some((l) => l.dot) ? 38 : 23), { z: .95, max: (o.w + GAP) * z - 4 }); }
     if (u > .04) { const at = new Map(), put = (l, x, y, k, col) => k > .02 && letter(l, x, y, z, col, null, k);
       const from = (i) => { const o = this.old[i]; return [x0 + o.x * z, mixn(this.top, Y[o.l.tone], down)]; };
       this.old.forEach((o, i) => { if (w.keep.includes(i)) return; const [x, y] = from(i); put(o.l, x, y + lose * 26, 1 - lose, INK); if (o.l.up && !Object.values(w.marks).includes(i) && lose < .98) mark(o.l, x, y + lose * 26, z, INK, null, 1 - lose); });

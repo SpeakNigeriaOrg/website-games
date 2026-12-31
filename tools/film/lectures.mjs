@@ -19,7 +19,7 @@ export const CLIPS = {
   dye: ['in-colour', at('dye'), [[1.4, `b('p-2')`], [4, `b('p-4')`], [6.6, `b('p-6')`], [9.2, `b('p-7')`], [11.8, `b('p-8')`]], 14.5, 5.8],
   children: ['family-words', at('line'), [[1.6, `b('mover')`], [4.6, `b('mover')`], [7.6, `b('mover')`]], 11, 7],
   cowries: ['counting', at('ring'), [[1.6, `b('less')`], [4.4, `b('less')`], [7.2, `b('more')`], [9.8, `b('more')`], [12.4, `b('more')`]], 15.5, 9],
-  owner: ['at-home', word('onile'), [[2.2, 's.lift()']], 8, 5], read: ['after-the-verb', word('kawe'), [[1, 's.end(0)'], [5, 's.end(1)']], 9, 3], morning: ['greetings', word('kaaro'), [[1, 's.end(0)'], [5, 's.end(1)']], 9, 8.4],
+  owner: ['at-home', word('onile'), [[2.2, 's.lift()']], 8, 5], read: ['after-the-verb', word('kawe'), [[1, 's.play(true)']], 7, 5.6], morning: ['greetings', word('kaaro'), [[1, 's.end(0)'], [5, 's.end(1)']], 9, 8.4],
   ...Object.fromEntries(['fear', 'anger', 'shame'].map((k) => ['turn-' + k, ['feelings', at('turn'), [[.05, `s.pick('${k}')`], [2.4, 's.next()'], [7, 's.next()']], 11.5, 6.2]])),
   // a page of its own: [its address, the second of the still]
   'build-fire': ['/lectures/build/?w=fire', 28.5], 'build-fish': ['/lectures/build/?w=fish', 15.8], 'build-kitchen': ['/lectures/build/?w=kitchen', 27.5], 'build-two': ['/lectures/build/?w=two', 20], 'build-school': ['/lectures/build/?w=school', 3.2], 'build-zebra': ['/lectures/build/?w=zebra', 9.5], 'build-young': ['/lectures/build/?w=young', 7.8], 'build-sing': ['/lectures/build/?w=sing', 8.4], 'build-boat': ['/lectures/build/?w=boat', 16.5], 'turn-hunger': ['/lectures/build/?w=hunger', 7],
