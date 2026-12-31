@@ -30,4 +30,4 @@ In a class entered from the LMS the leading teacher's page posts the students' a
 
 ## When it runs
 
-Saturday and Sunday, 8:00 to 20:00 Central: a Logic App starts the machine (8:00 and, in case that failed, 8:10) and Azure's own daily stop turns it off at 20:00, whatever is going on. On Saturday it starts at 7:30, because system updates are installed at 7:35 and 7:40 (`tune.sh`), before anybody comes. A machine started by hand on another day is stopped at 20:00 too.
+While it is being developed: every day from 8:00 to midnight, Central. A Logic App starts the machine (8:00 and, in case that failed, 8:10) and Azure's own daily stop turns it off at midnight, whatever is going on. System updates are installed at 22:15 and 22:30 (`tune.sh`). For regular teaching the plan is Saturday and Sunday only; the updates must then move to a time when it is on.

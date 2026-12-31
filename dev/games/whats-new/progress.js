@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-30T20:37', page: 'slides/', title: 'Step back, and a way back', text: 'Every slide can go one step back, and be done again at its end. If a teacher ends up somewhere else in BigBlueButton, a button Back to the slides appears. Breakout rooms, polls, quizzes, shared notes and outside videos are switched off, because the slides do not need them.' },
   { at: '2026-12-30T19:29', page: 'yoruba/describing/', title: 'Describing things: a picture of 27 verbs', text: 'Big, small, hot, cold, easy, beautiful: some of the most common describing words in English, painted so that each Yorùbá word looks like what it means. In Yorùbá every one of them is a verb. Part 3 now asks the question you may have by then: so is there a word for “is”?', look: [['The verbs', 'verbs'], ['So is there a word for “is”?', 'part-3']] },
   { at: '2026-12-30T19:13', page: 'slides/', title: 'Who was there', text: 'In a class entered from the learning site, a student who only watches is noted as present too.' },
   { at: '2026-12-30T19:02', page: 'slides/', title: 'Answers go to the student\'s record', text: 'In a class entered from the learning site, every answer to a question that needs Yorùbá is kept with the student: right or wrong, what was asked and when. Teachers see it there. Games without a test only count as taking part. Class 64 slide 5 and class 72 slide 5 no longer stop when you press Listen to.' },
