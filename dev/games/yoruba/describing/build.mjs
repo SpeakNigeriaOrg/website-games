@@ -132,8 +132,9 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <div class="look first-wall" data-scene="size" role="group" aria-label="A boy with a cap that you can pull bigger, and a sentence"></div>
 <section class="answer">
 <p class="nojs">${SIZE.map(said).join(' ')}</p>
-<p>${prose('Every sentence begins with {fìlà náà}, “the cap”. After that, one word is enough to describe it: {kéré} when the cap is small, and {tóbi} when it is big.')}</p>
-<p>${prose('English needs two words there, “is” and “small”. {kéré} says both, because in Yorùbá it is a verb, just like {wọ̀}, “fits”, in {Fìlà náà wọ̀ mí}, “The cap fits me”.')}</p>
+<p>${prose('Look at the cap that fits: {Fìlà náà wọ̀ mí}. “The” comes after “cap” in Yorùbá, but otherwise this is just like English: “The cap fits me.”')}</p>
+<p>${prose('You could also say “The cap is the right size for me”, but you don’t have to, because English has the verb “fit”. It has a few more verbs like that. “It stinks” is another way to say “It is smelly”, and “It matters” is another way to say “It is important”.')}</p>
+<p>${prose('What English does now and then, Yorùbá does all the time. It has verbs for being small, big, clean, hot, ripe and much more. {kéré} is “to be small”, so {Fìlà náà kéré} is a bit like saying “The cap smalls”. {tóbi} is “to be big”.')}</p>
 <p>${prose('To say “too”, add {jù} at the end: {kéré jù} is “too small”, and {tóbi jù} is “too big”.')}</p>
 </section>
 <section class="part" id="more">
