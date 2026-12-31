@@ -168,6 +168,7 @@ ${PAGE.map(block).join('\n')}
 <footer><a href="../days/">Days and time in Yorùbá</a> <a href="../asking/">Questions in Yorùbá</a> <a href="../creatures/">Animals in Yorùbá</a> <a href="../eating/">Food in Yorùbá</a> <a href="../after-the-verb/">Yorùbá verbs made of two words</a> <a href="../family-words/">Family in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../../numbers/">Pictures of the numbers to 400</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
+<script type="module" src="../../weekly/back.js"></script>
 </body>
 </html>
 `.replace('NAMES', () => names);

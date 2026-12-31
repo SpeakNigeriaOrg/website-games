@@ -1,0 +1,16 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #161a3d; font-family: 'Andika', system-ui, sans-serif; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#tip { position: fixed; top: calc(env(safe-area-inset-top) + 62px); left: 0; right: 0; margin: 0 auto; padding: 0 1em; max-width: 24em; text-align: center; color: #fff4d6; font-size: clamp(20px, 5.6vw, 28px); line-height: 1.25; text-shadow: 0 2px 6px #0b0d24; pointer-events: none; transition: opacity .25s; }
+#tip:empty { opacity: 0; }
+#again { position: fixed; left: calc(env(safe-area-inset-left) + 14px); bottom: calc(env(safe-area-inset-bottom) + 14px); min-height: 60px; padding: 0 18px 0 12px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 30px; background: #ffe08a; color: #3a2414; font: 700 19px 'Andika', system-ui, sans-serif; box-shadow: 0 4px 0 #a86f1f; }
+#again svg { width: 32px; height: 32px; } #again:active { transform: translateY(3px); box-shadow: 0 1px 0 #a86f1f; } #again[hidden] { display: none; }
+:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+#card { position: fixed; inset: 0; display: grid; place-items: center; padding: 70px 16px 96px; z-index: 3; }
+#card[hidden] { display: none; }
+#card > button { border: 0; border-radius: 24px; background: #fff8ec; color: #2b2118; padding: 18px 26px 20px; min-width: 210px; max-width: min(86vw, 460px); font: inherit; box-shadow: 0 0 70px 26px #ffd87699, 0 8px 0 #c98a2f; animation: up .35s cubic-bezier(.3, 1.6, .5, 1); }
+#card img { display: block; width: min(52vw, 32vh, 250px); aspect-ratio: 1; object-fit: contain; margin: 0 auto 8px; border-radius: 14px; }
+#card b { display: block; font-size: clamp(30px, 9vw, 46px); line-height: 1.35; } #card b.long { font-size: clamp(23px, 6.4vw, 34px); } #card b mark { background: #ffd876; border-radius: 6px; padding: 0 .12em; color: inherit; } #card span { font-size: 20px; color: #6b5d4d; }
+@keyframes up { from { transform: scale(.6); opacity: 0; } }
+.night { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 440px; } .night button { border: 0; border-radius: 16px; background: #fff3d9; padding: 8px 12px; min-width: 92px; min-height: 60px; font: 700 21px 'Andika', system-ui, sans-serif; color: #2b2118; } .night img { display: block; width: 62px; height: 62px; object-fit: contain; margin: 0 auto 2px; } .night small { display: block; font: 15px 'Andika', system-ui, sans-serif; color: #6b5d4d; } .soon { margin: 0 0 10px; font-size: 20px; color: #2b2118; }
+@media (prefers-reduced-motion: reduce) { #card > button { animation: none; } }
+@media (max-height: 430px) { #tip { top: 12px; left: 80px; right: 80px; } #card { padding: 8px; } #card img { width: 38vh; } }

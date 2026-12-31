@@ -166,14 +166,16 @@ export const path = {
    * wherever a page was opened from: 'trail:done' (a round, lesson or film was finished), 'trail:met' (a word was heard or answered:
    * { id, right, kind }) and 'trail:heard' (a recording began). */
   bundle: params.get('bundle'),
+  /** Opened from the page of weekly games (weekly/): the week's number, or null. What is done is kept there. */
+  week: params.get('week'),
   /** The page that opened this one, to go back to. */
-  get back() { return this.bundle ? { href: `${BASE}bundle/?b=${encodeURIComponent(this.bundle)}`, name: 'Back to the trail' } : this.village ? { href: BASE + 'village/', name: 'Back to the village' } : { href: BASE + 'path/', name: 'Back to the path' }; },
+  get back() { return this.bundle ? { href: `${BASE}bundle/?b=${encodeURIComponent(this.bundle)}`, name: 'Back to the trail' } : this.village ? { href: BASE + 'village/', name: 'Back to the village' } : this.week !== null ? { href: `${BASE}weekly/?w=${encodeURIComponent(this.week)}`, name: 'Back to this week’s games' } : { href: BASE + 'path/', name: 'Back to the path' }; },
   done(stars = 3) {
     dispatchEvent(new CustomEvent('trail:done'));
     if (this.bundle) return;
     if (!this.active || this.village) return;
     try {
-      const k = 'yo-path-progress-v1', m = JSON.parse(localStorage.getItem(k) || '{}');
+      const k = this.week !== null ? 'yo-weekly-v1' : 'yo-path-progress-v1', m = JSON.parse(localStorage.getItem(k) || '{}');
       m[this.step] = { stars: Math.max(stars, m[this.step]?.stars ?? 0), t: Date.now() };
       localStorage.setItem(k, JSON.stringify(m));
     } catch {}
@@ -714,7 +716,7 @@ export function finale(html, onAgain, opts = {}) {
     `<span class="fb-now"><i aria-hidden="true">${run.kind === 'score' ? '⭐' : '⏱'}</i>${show(run.value)}</span>` +
     (run.previous === null ? '' : `<span class="fb-best"><i aria-hidden="true">🏆</i>${show(run.isBest ? run.value : run.previous)}</span>`) +
     (run.isBest ? '<span class="fb-ribbon" aria-hidden="true">🎉</span>' : '') + '</div>';
-  const back = path.active ? `<a class="path-btn" href="${path.back.href}${path.bundle ? '&' : '?'}done=${encodeURIComponent(path.step)}" aria-label="${path.back.name}">➜</a>` : '';
+  const back = path.active ? `<a class="path-btn" href="${path.back.href}${path.back.href.includes('?') ? '&' : '?'}done=${encodeURIComponent(path.step)}" aria-label="${path.back.name}">➜</a>` : '';
   const o = document.body.appendChild(el('div', 'finale', `<div class="finale-card">${html}${record}<div class="finale-btns"><button class="again-btn" aria-label="Play again">↻</button>${back}</div></div>`));
   o.__at = performance.now();
   confetti(innerWidth / 2, innerHeight / 3, 60);

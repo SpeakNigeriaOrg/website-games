@@ -36,7 +36,7 @@ export const level = LEVEL;
 /** next(n) -> { word, give, fresh, rows: [[{ text, ok }]] }. met: id -> how many times it has been climbed to the top, kept from climb to climb.
  * A word met for the first time (fresh) has nothing alike beside its steps: any ear can work it out, and its letters are shown as it is climbed.
  * The next time, look-alikes stand beside them. A climb begins with old friends, so that knowing them buys height; one that went wrong comes back four words later. */
-export function planner(pool, { rand = Math.random, lesson = false, met = {} } = {}) {
+export function planner(pool, { rand = Math.random, lesson = false, met = {}, first = [] } = {}) {
   const used = [], back = [], count = { ...met }; const any = (a) => a[Math.floor(rand() * a.length)], shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function beside(w, i, L) { // what stands next to syllable i
     const t = w.pieces[i], want = Math.floor(L.wide) + (rand() < L.wide % 1 ? 1 : 0) - 1, out = [], add = (o) => { if (o && o !== t && !out.includes(o)) out.push(o); };
@@ -48,6 +48,8 @@ export function planner(pool, { rand = Math.random, lesson = false, met = {} } =
   }
   const next = (n) => {
     const base = LEVEL(n); let L = base, w = null, again = false; const due = back.findIndex((b) => b.at <= n); if (due >= 0) { w = back.splice(due, 1)[0].word; again = true; }
+    // words asked for by the page that opened this one (weekly/) come before any other, twice each, and may be a syllable longer
+    if (!w && first.length) w = shuffle(pool.words.filter((q) => first.includes(q.id) && !used.slice(-2).includes(q) && q.pieces.length <= L.len + 1)).map((q) => [used.filter((u) => u === q).length, q]).filter(([k]) => k < 2).sort((a, b) => a[0] - b[0] || a[1].pieces.length - b[1].pieces.length)[0]?.[1] ?? null;
     if (!w && lesson && FIRST[n] && !count[FIRST[n]]) w = pool.words.find((q) => q.id === FIRST[n]);
     if (!w) {
       const last = used.slice(-4), ok = pool.words.filter((q) => q.pieces.length <= L.len && !last.includes(q)), old = ok.filter((q) => count[q.id]), fresh = ok.filter((q) => !count[q.id]);

@@ -1,6 +1,6 @@
 // Up, Goat! A word is said, and its syllables are the way up. Steps that are not in the word crack underfoot; the water is rising.
 // Rules and jumping: world.js. Words: words.js. Painting: scene.js. Sound: sound.js. Players that are not people: bots.js.
-import { createShell, sfx } from '../engine/engine.js';
+import { createShell, path, sfx } from '../engine/engine.js';
 import { pool as makePool, planner, plain, bare, apart } from './words.js';
 import { World, STEP } from './world.js';
 import { Bot } from './bots.js';
@@ -103,7 +103,7 @@ function wave() { // where to touch, until the first two jumps have been made
 }
 function start() {
   demo = null; sound.hush(); $('card').className = ''; $('card').innerHTML = ''; held = null; nearOff(); telling = null; $('bloom').innerHTML = ''; heard = []; finger = null; shown = null; stood = 0; told = new Set(kept.told); lesson = !(kept.best >= 25); at = document.body.dataset.at = 'play'; $('hud').hidden = false; $('word').hidden = true;
-  const plan = planner(pool, { rand, lesson, met: kept.met ?? {} }), from = +(Q.get('from') ?? (lesson ? 0 : kept.best >= 200 ? 6 : kept.best >= 100 ? 3 : 1)), next = (n) => plan(n + from); next.missed = (q, n) => plan.missed(q, n); next.done = plan.done;
+  const plan = planner(pool, { rand, lesson, met: kept.met ?? {}, first: path.focus }), from = +(Q.get('from') ?? (lesson ? 0 : kept.best >= 200 ? 6 : kept.best >= 100 ? 3 : 1)), next = (n) => plan(n + from); next.missed = (q, n) => plan.missed(q, n); next.done = plan.done;
   w = new World({ next, on, rand, lesson, skill: kept.skill }); scene.reset(w); $('high').textContent = '0 m'; $('best').textContent = kept.best ? `highest ${kept.best} m` : ''; keyed = 0; tip(lesson ? firstTip() : '', 99); 
 }
 const tile = (q) => `<button class="tile" data-id="${q.id}"><img src="${q.image}" alt=""><b lang="yo">${q.display}</b><small>${q.gloss}</small></button>`;
