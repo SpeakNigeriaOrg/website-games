@@ -64,7 +64,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<p class="top"><a href="../">All the games and lessons</a><a href="../lectures/">Videos for lectures</a></p>
+<p class="top"><a href="../">All the games and lessons</a><a href="../lectures/">Videos for lectures</a><a href="course/">The 91 live classes: the year on one page</a></p>
 <h1>Interactive pictures for teachers</h1>
 <p>Each can be made again with other words.</p>
 <nav class="tabs" aria-label="When you use it">${PARTS.map(([id, name, when, know]) => `<a href="#${id}"><b>${name}</b><span>${when}</span><i>${know}</i></a>`).join('')}</nav>

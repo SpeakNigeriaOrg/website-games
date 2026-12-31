@@ -2,7 +2,7 @@
 const E = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === Symbol.iterator ? function* () {} : E, apply: () => E, set: () => true }), no = () => {};
 globalThis.document ??= E; globalThis.window ??= globalThis; globalThis.location ??= { search: '', href: 'http://x/slides/', hash: '', pathname: '/' }; globalThis.matchMedia ??= () => ({ matches: false, addEventListener: no }); try { globalThis.localStorage ??= { getItem: () => null, setItem: no }; } catch { /* its own */ }
 const R = new URL('../../dev/games/slides/', import.meta.url), { KINDS } = await import(new URL('kinds/index.js', R)), { plain } = await import(new URL('ui.js', R));
-export const tidy = (t) => t.normalize('NFC').replace(/[\s\u00a0]+/g, ' ').replace(/ ([.,!?…])/g, '$1').trim(), big = (t) => t.replace(/^([“(]?)(\p{L})/u, (_, a, b) => a + b.toUpperCase());
+export const tidy = (t) => t.normalize('NFC').replace(/[\s\u00a0]+/g, ' ').replace(/ ([.,!?…])/g, '$1').trim(), big = (t) => t.replace(/(^[“(]?|[.!?] )(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 export function play(d) {
   const k = KINDS[d.kind], says = [], tells = [], seen = new Set(); let s, done = false, z = 0; const names = { a: 'A child', b: 'A friend' };
   const x = { lead: true, me: { id: 't', lead: true, teacher: true, name: 'Teacher' }, users: [], turns: {}, name: (i) => names[i] ?? 'Your teacher', sound: E, plain, draw: no, get s() { return s; }, may: () => true, spent: () => false, mine: () => false, whose: () => '', nextChild: () => null, answers: new Map(), change(f) { f(s); }, wish(a) { k.wish?.(s, 't', a, d, x); }, give(who, more) { s.who = who; s.did = 0; s.given = (s.given ?? 0) + 1; more?.(s, x); } };
