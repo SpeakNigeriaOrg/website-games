@@ -2,8 +2,9 @@
 // Three of them fill the jar with light, and the light shows what the word means. Now and then one firefly flies across the yard singing a whole sentence, and you touch
 // when the word goes by. It is for words nobody has taught yet: the ear is all it asks. Every voice is a recording (weekly/words.json); nothing is joined together.
 //   ?words=12   the words of week 12 of the live classes (without it: week 3)     ?path=…&week=…  opened from the page of weekly games
-import { createShell, sfx, audio, finale, path, setPace, shuffle, reducedMotion } from '../engine/engine.js';
+import { createShell, sfx, finale, path, setPace, shuffle, reducedMotion } from '../engine/engine.js';
 import { media } from '../engine/media.js';
+import { say, hush, tape } from '../engine/clip.js';
 import { bush, roofline } from '../artkit/props.js';
 import { T, use, reseed, rr, R, line, paint, dab, mix, dk, INK2 } from '../artkit/core.js';
 import { actor, animalActor, bounds, paintFrame } from '../artkit/puppet.js';
@@ -14,15 +15,6 @@ const Q = new URLSearchParams(location.search), $ = (id) => document.getElementB
 const at = (f) => media(new URL(f, ROOT).href), wait = (ms) => new Promise((r) => setTimeout(r, ms)), rnd = Math.random, tip = (t) => { $('tip').textContent = t; $('tip').style.opacity = t ? 1 : 0; };
 const nice = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
-// ---- voices: a whole recording, or the stretch of one where the word stands
-const tapes = new Map(), tape = (f) => { if (!tapes.has(f)) tapes.set(f, fetch(at('content/' + f)).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.arrayBuffer(); }).then((b) => audio.ctx.decodeAudioData(b))); return tapes.get(f); };
-let now = null; const hush = () => { if (now) { const n = now; now = null; try { n.src.onended = null; n.src.stop(); } catch { /* it had ended */ } n.done(false); } };
-/** Says it; true when it was heard to the end. on(ms): called as the sound begins, with its length. */
-async function say(o, on) {
-  hush(); const b = await tape(o.audio).catch(() => null); if (!b) { on?.(500); await wait(500); return true; } const from = Math.max(0, (o.from ?? 0) - .03), len = Math.min(b.duration, o.to ? o.to + .05 : b.duration) - from, c = audio.ctx, t = c.currentTime;
-  return new Promise((done) => { const src = c.createBufferSource(), g = c.createGain(); src.buffer = b; src.connect(g).connect(audio.bus.speech); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .015); g.gain.setValueAtTime(1, t + Math.max(.02, len - .03)); g.gain.linearRampToValueAtTime(0, t + len);
-    now = { src, done }; src.onended = () => { if (now?.src === src) now = null; done(true); }; audio.began(); src.start(t, from, len); on?.(len * 1000); });
-}
 
 // ---- the yard: painted twice, by night and by lamplight; the light of the jar lets the second show through the first
 const veil = document.createElement('canvas'); let veiled = -9, W = 0, H = 0, k = 1, night = null, lit = null, L = {}; const girl = actor('beads', { pose: 'stand' }), goat = animalActor('goat', {});

@@ -8,7 +8,7 @@ const kits = (n) => (D.weeks[n - 1]?.words ?? []).filter((w) => w.kit && !w.cut)
 /** Where a card leads: the game, what it should bring first, and the way back here */
 function address(n, slot, what) {
   const [game, ...more] = what.split('&'), q = new URLSearchParams({ path: `w${n}-${slot}`, week: n }); for (const m of more) { const [k, v] = m.split('='); if (v !== undefined) q.set(k, v); }
-  if (slot === 'ear') { if (game === 'fireflies') q.set('words', n + 1); else q.set('focus', ids(kits(n + 1))); if (!q.has('level')) q.set('level', n < 12 ? 1 : 2); }
+  if (slot === 'ear') { if (game === 'fireflies' || game === 'hens') q.set('words', n + 1); else q.set('focus', ids(kits(n + 1))); if (!q.has('level')) q.set('level', n < 12 ? 1 : 2); }
   else { if (more.includes('w')) { q.set('focus', ids(kits(n))); q.set('review', ids([n - 1, n - 2].flatMap((k) => kits(k).filter((w) => w.fresh)))); } if (!q.has('level')) q.set('level', n < 8 ? 1 : 2); }
   return `../${game}/?${q}`;
 }
