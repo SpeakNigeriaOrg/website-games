@@ -20,8 +20,8 @@ function Slides() {
   const now = R.best, open = now?.open !== false, teachers = (people ?? []).filter((u) => u.isModerator && !u.bot).map((u) => ({ id: u.userId, name: u.name, presenter: u.presenter })), first = leader(now, teachers), lead = !!me && first === me.userId, teacher = teachers.some((t) => t.id === me?.userId);
   Object.assign(R, { lead, now, teacher, open: open && !!me && !!people, push: states.pushEntry, wish: wishes.pushEntry, clear: wishes.deleteEntry, mute: (off) => setMuted?.({ variables: { userId: me?.userId, muted: off } }) });
   const post = (m) => R.frame?.contentWindow?.postMessage({ slides: 1, ...m }, location.origin), loaded = !!me && !!people && !states.data?.loading, put = (o) => R.push?.({ deck: R.now?.deck ?? null, open: R.now?.open !== false, lead: me.userId, n: R.now?.n ?? 0, ...o }); R.put = put;
-  const who = () => post({ t: 'who', me: { id: me.userId, lead, teacher }, users: people.filter((u) => !u.isModerator && u.userId !== me.userId && !u.bot).map((u) => ({ id: u.userId, name: u.name })), teachers: teachers.map((t) => ({ id: t.id, name: t.name, lead: t.id === first })) });
-  R.hello = () => { if (!loaded) return; who(); post({ t: 'state', state: now?.deck ?? null, first: true }); R.told = entry?.entryId ?? null; post({ t: 'mic', muted }); R.pass(); };
+  const who = () => post({ t: 'who', me: { id: me.userId, lead, teacher }, users: people.filter((u) => !u.isModerator && u.userId !== me.userId && !u.bot).map((u) => ({ id: u.userId, name: u.name, ext: R.ids?.[u.userId] })), teachers: teachers.map((t) => ({ id: t.id, name: t.name, lead: t.id === first })) });
+  R.who = who; R.hello = () => { if (!loaded) return; who(); post({ t: 'state', state: now?.deck ?? null, first: true }); R.told = entry?.entryId ?? null; post({ t: 'mic', muted }); R.pass(); };
 
   useEffect(() => { const hear = ({ data: m, source, origin }) => { if (origin !== location.origin || !R.frame || source !== R.frame.contentWindow || !m?.slides) return;
     if (m.t === 'ready') { R.ready = true; R.hello(); } if (m.t === 'state' && R.lead) R.put({ deck: m.state, open: true }); if (m.t === 'lead') R.put({ n: (R.now?.n ?? 0) + 1 }); if (m.t === 'mic') R.mute(!m.on); if (m.t === 'wish' && !R.lead) R.wish?.(m.a, { receivers: [{ role: DataChannelPushEntryFunctionUserRole.MODERATOR }] }); };
@@ -48,11 +48,16 @@ function Slides() {
     api.setGenericContentItems([new GenericContentMainArea({ id: 'class-slides', dataTest: 'classSlides', contentFunction: (box) => { box.style.height = '100%'; const root = ReactDOM.createRoot(box); R.ready = R.greeted = R.live = false; R.seen.clear(); root.render(React.createElement('iframe', { ref: (f) => { if (f) R.frame = f; }, src: DECK, title: 'Class slides', allow: 'autoplay', style: { display: 'block', width: '100%', height: '100%', border: 0, borderRadius: 12, background: '#fff8ec' } })); return root; } })]);
   }, [loaded, open]);
   useEffect(() => { api.setMediaAreaItems(lead ? [new MediaAreaOption({ label: open ? 'Close the interactive slides' : 'Open the interactive slides', icon: { iconName: 'presentation' }, tooltip: 'Interactive slides', dataTest: 'toggleClassSlides', allowed: true, onClick: () => R.put?.({ open: !(R.now?.open !== false) }) })] : []); }, [lead, open]);
-  return me ? React.createElement(Voice, { key: me.userId, api, id: me.userId, on: setMine }) : null;
+  return me ? React.createElement(React.Fragment, null, React.createElement(Voice, { key: me.userId, api, id: me.userId, on: setMine }), teacher ? React.createElement(Ids, { api, on: (ids) => { R.ids = ids; if (R.greeted) R.who(); } }) : null) : null;
 }
 /** this person's own microphone: true while it is off, false while others hear it, null while there is none in the class. (A component of its own: the kit loses the answer if the id comes later than the question.) */
 function Voice({ api, id, on }) {
   const v = api.useCustomSubscription('subscription MyVoice($me: String!) { user_voice(where: { userId: { _eq: $me } }) { joined muted listenOnly } }', { variables: { me: id } }).data?.user_voice?.[0], muted = v?.joined && !v.listenOnly ? !!v.muted : null;
   useEffect(() => { on(muted); }, [muted]); return null;
+}
+/** the numbers by which the learning site knows its students (only those who came in from there have one); asked for by a teacher's page only, for the record of the answers (dev/games/slides/log.js) */
+function Ids({ api, on }) {
+  const l = api.useCustomSubscription('subscription ClassIds { user { userId extId } }').data?.user, ids = Object.fromEntries((l ?? []).filter((u) => u.extId?.startsWith('lms-')).map((u) => [u.userId, u.extId.slice(4)])), key = JSON.stringify(ids);
+  useEffect(() => { on(ids); }, [key]); return null;
 }
 ReactDOM.createRoot(document.getElementById(uuid)).render(React.createElement(Slides));

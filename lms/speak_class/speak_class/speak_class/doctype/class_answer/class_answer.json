@@ -1,0 +1,144 @@
+{
+ "doctype": "DocType",
+ "name": "Class Answer",
+ "module": "Speak Class",
+ "custom": 0,
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "in_create": 1,
+ "sort_field": "answered_at",
+ "sort_order": "DESC",
+ "title_field": "student",
+ "field_order": [
+  "student",
+  "batch",
+  "class_no",
+  "class_title",
+  "slide",
+  "game",
+  "outcome",
+  "asked",
+  "meaning",
+  "gave",
+  "answered_at",
+  "run",
+  "answer_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "User",
+   "in_list_view": 1,
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "batch",
+   "fieldtype": "Link",
+   "label": "Class",
+   "options": "LMS Batch",
+   "in_list_view": 1,
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "class_no",
+   "fieldtype": "Int",
+   "label": "Lesson",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "class_title",
+   "fieldtype": "Data",
+   "label": "Lesson title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "slide",
+   "fieldtype": "Int",
+   "label": "Slide",
+   "read_only": 1
+  },
+  {
+   "fieldname": "game",
+   "fieldtype": "Data",
+   "label": "Game",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "label": "Outcome",
+   "options": "Right\nWrong\nTook part\nHere",
+   "in_list_view": 1,
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "asked",
+   "fieldtype": "Small Text",
+   "label": "Asked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "meaning",
+   "fieldtype": "Small Text",
+   "label": "In English",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gave",
+   "fieldtype": "Data",
+   "label": "Answered",
+   "read_only": 1
+  },
+  {
+   "fieldname": "answered_at",
+   "fieldtype": "Datetime",
+   "label": "When",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "run",
+   "fieldtype": "Data",
+   "label": "Lesson held",
+   "read_only": 1
+  },
+  {
+   "fieldname": "answer_key",
+   "fieldtype": "Data",
+   "label": "Key",
+   "read_only": 1,
+   "unique": 1,
+   "hidden": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "delete": 1
+  },
+  {
+   "role": "Moderator",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "delete": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "modified": "2026-12-30 19:00:00",
+ "creation": "2026-12-30 19:00:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

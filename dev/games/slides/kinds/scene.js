@@ -4,7 +4,7 @@ import { people, art as painted } from '../people.js';
 import { W } from '../words.js';
 import { place } from '../places.js';
 import { verb, ing, flies } from './say.js';
-export const fresh = { got: 0, done: false, tally: {} }, seen = (x, right) => [...x.answers].map(([id, w]) => [x.name(id), w === right]), count = (x) => `${x.answers.size} of ${x.users.length} have answered.`;
+export const fresh = { got: 0, done: false, tally: {} }, seen = (x, right) => [...x.answers].map(([id, w]) => [x.name(id), w === right, id]), count = (x) => `${x.answers.size} of ${x.users.length} have answered.`;
 /** the answers are shown to everybody together */
 export const reveal = (x, right, more) => x.change((t) => { t.done = true; t.tally = {}; for (const w of x.answers.values()) t.tally[w] = (t.tally[w] ?? 0) + 1; more?.(t, right); });
 export const onward = (x) => x.change((t) => { x.answers.clear(); Object.assign(t, fresh, { q: t.q + 1, r: t.r + 1 }); });
@@ -47,7 +47,7 @@ export const kinds = {
         foot.textContent = !n.length ? '' : s.done ? c.why ?? '' : mine !== null ? 'You can still change it.' : `What do they say? ${s.got} answered`;
         if (s.done && done === false) { x.sound[!n.length ? 'pop' : mine !== null && plain(n[mine]) !== plain(c.right) ? 'oops' : 'right'](); bounce(talk); if (s.q === d.scenes.length - 1 && n.length) { confetti(box); x.sound.win(); } } done = s.done; }, stop() { P?.stop(); } }; },
     wish(s, from, a, d, x) { const c = d.scenes[s.q]; if (s.done || a.r !== s.r || !c.from?.[a.w]) return false; x.answers.set(from, a.w); s.got = x.answers.size; },
-    strip(s, d, x) { const c = d.scenes[s.q], n = d.scenes.length, w = c.from && wordsOf(c, d); return { say: s.done || !w ? c.right : null, en: s.done || !w ? c.mean : '', tell: s.done ? c.tell ?? 'Everybody says it together, with the right face and hands.' : w ? `Read the choices aloud. What do they say? ${count(x)}` : c.tell ?? 'Ask what happened. Then say what they say.', seen: w ? [...x.answers].map(([id, i]) => [x.name(id), plain(w[i]) === plain(c.right)]) : [], next: !s.done ? [w ? 'Show what they say' : 'Say it', () => reveal(x)] : s.q + 1 < n ? [`Next one (${s.q + 2} of ${n})`, () => onward(x)] : null }; } },
+    strip(s, d, x) { const c = d.scenes[s.q], n = d.scenes.length, w = c.from && wordsOf(c, d); return { say: s.done || !w ? c.right : null, en: s.done || !w ? c.mean : '', tell: s.done ? c.tell ?? 'Everybody says it together, with the right face and hands.' : w ? `Read the choices aloud. What do they say? ${count(x)}` : c.tell ?? 'Ask what happened. Then say what they say.', seen: w ? [...x.answers].map(([id, i]) => [x.name(id), plain(w[i]) === plain(c.right), id, plain(w[i]), plain(c.right)]) : [], next: !s.done ? [w ? 'Show what they say' : 'Say it', () => reveal(x)] : s.q + 1 < n ? [`Next one (${s.q + 2} of ${n})`, () => onward(x)] : null }; } },
 };
 /** the choices, in the same order on every screen; the right one is in every place about equally often */
 const wordsOf = (c, d) => { const r = plain(c.right), rest = c.from.filter((w) => plain(w) !== r), n = c.from.length, at = [1, 0, 2, 0, 2, 1, 1, 2, 0][(d.scenes.indexOf(c) + d.scenes[0].en.length) % 9] % n; return [...rest.slice(0, at), c.right, ...rest.slice(at)]; };

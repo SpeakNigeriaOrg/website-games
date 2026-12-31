@@ -23,3 +23,7 @@ On the server the built folder is `/var/www/class-slides`, served at `/class-sli
 - If the server loses a class (it starts again, or its machine does), every page waits for it and goes in again by the link it came by; the teacher’s list of classes then offers to go on at the same slide (`first.py`, `keepPlace` in `deck.js`).
 - Joining takes no press: the camera is on, the microphone connected but off (`IN` in `trial.py`); a student’s slide has a button to speak when it is their turn.
 - The server mixes all voices into one stream, so that a weak phone gets one voice’s worth of data however many speak, and pictures give way before voices and slides do (`media.py`, `audioBridge` in `trial.py`).
+
+## Answers for the learning site
+
+In a class entered from the LMS the leading teacher's page posts the students' answers to `/trial/results` with its own signed pass. `trial.py` puts them in `/var/lib/class-results` and hands them on to the LMS (`LMSURL` beside `LMSKEY` in `trial.service.d/lms.conf`); while the LMS is away they wait there, and what it refuses stays as `*.refused`. Students are numbers there, never names. See `lms/README.md`.

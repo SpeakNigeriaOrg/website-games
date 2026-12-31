@@ -4,6 +4,7 @@
 // One teacher leads, and that page holds the one true state. A student's touch is a wish: it goes to the teachers' pages; the one that leads decides and tells everybody.
 //   link.state(s)  the leading teacher: this is how things are     link.wish(a)  student: I touched this     link.lead()  another teacher: I lead from now on
 //   link.mic(on)  inside BigBlueButton: turn my own microphone on or off     on.mic(muted)  true, false, or null while this device has no microphone in the class
+//   ?log  on its own: the students count as registered, to try the record of their answers (log.js)
 //   on.state(s, first)   on.wish(userId, a, old)   on.who(me, users, teachers)      me: { id, lead, teacher }, users: the students [{ id, name }], teachers: [{ id, name, lead }]
 import { leader, newer } from './lead.js';
 export function connect(on) {
@@ -15,7 +16,7 @@ export function connect(on) {
   }
   const teacher = q.get('as') === 'teacher', n = q.get('n') ?? '1', id = teacher ? (n === '1' ? 'teacher' : 'teacher-' + n) : 'student-' + n, name = (teacher ? 'Teacher ' : 'Student ') + n, line = new BroadcastChannel('class-slides-' + (q.get('room') ?? '')), all = new Map([[id, { id, name, teacher }]]); let now = null, had = false, was = null;
   const teachers = () => [...all.values()].filter((p) => p.teacher), leads = () => leader(now, teachers()), send = (deck, more) => { now = { deck, lead: id, n: now?.n ?? 0, ...more }; line.postMessage({ t: 'state', ...now }); };
-  const who = () => { const l = leads(); on.who({ id, lead: l === id, teacher }, [...all.values()].filter((p) => !p.teacher && p.id !== id), teachers().map((t) => ({ ...t, lead: t.id === l }))); if (l === id && was !== id && now && now.lead !== id) send(now.deck, { n: now.n + 1 }); was = l; };
+  const who = () => { const l = leads(); on.who({ id, lead: l === id, teacher }, [...all.values()].filter((p) => !p.teacher && p.id !== id).map((p) => (q.has('log') ? { ...p, ext: p.id } : p)), teachers().map((t) => ({ ...t, lead: t.id === l }))); if (l === id && was !== id && now && now.lead !== id) send(now.deck, { n: now.n + 1 }); was = l; };
   const mute = (off) => on.mic?.(off); if (q.has('mic')) setTimeout(() => mute(true), 200); // ?mic : try the button to speak without a class
   const hello = (back) => line.postMessage({ t: 'hello', id, name, teacher, back });
   line.onmessage = ({ data: m }) => {

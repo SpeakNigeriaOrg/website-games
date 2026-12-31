@@ -1,0 +1,64 @@
+"""What the students answered in the live classes. The class server sends it (bbb/server/trial.py, deliver), signed with the shared key; it is kept as Class Answer, one for each question and student.
+Kept only for the batches in class_results_batches of site_config.json: a class is added there once its families have agreed."""
+import hashlib, hmac, json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import frappe
+from speak_class.handoff import my_classes, number
+
+OUTCOME = {True: "Right", False: "Wrong"}
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def take(d, s):
+    good = hmac.new(frappe.conf.class_server_key.encode(), d.encode(), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(good.encode(), str(s).encode()): raise frappe.PermissionError
+    told = json.loads(d); batch = told["class"]
+    if batch not in (frappe.conf.class_results_batches or []): return {"kept": 0}
+    people = {number(u): u for u in frappe.get_all("LMS Batch Enrollment", {"batch": batch}, pluck="member")}
+    zone, kept = ZoneInfo(frappe.utils.get_system_timezone()), 0
+    text = lambda v, n: str(v or "")[:n]
+    for r in told["rows"]:
+        user = people.get(r.get("who"))
+        if not user or not r.get("key"): continue
+        row = {"student": user, "batch": batch, "class_no": int(r.get("c") or 0), "class_title": text(r.get("title"), 140), "slide": int(r.get("slide") or 0), "game": text(r.get("kind"), 40),
+            "outcome": "Here" if r.get("kind") == "here" else OUTCOME.get(r.get("right"), "Took part"), "asked": text(r.get("ask"), 500), "meaning": text(r.get("en"), 500), "gave": text(r.get("gave"), 140),
+            "answered_at": datetime.fromtimestamp(r["at"] / 1000, zone).replace(tzinfo=None), "run": text(r["key"], 140).split("/")[0], "answer_key": hashlib.sha256((batch + "/" + r["key"]).encode()).hexdigest()[:40]}
+        old = frappe.db.get_value("Class Answer", {"answer_key": row["answer_key"]}, ["name", "answered_at"], as_dict=True)
+        if old:
+            if old.answered_at <= row["answered_at"]: frappe.db.set_value("Class Answer", old.name, row)
+        else: frappe.get_doc({"doctype": "Class Answer", **row}).insert(ignore_permissions=True)
+        kept += 1
+    return {"kept": kept}
+
+
+def taught(user):
+    """the batches whose answers this person may see: a teacher's own, and all of them for a moderator"""
+    return {b.name: b.title for b, teacher in my_classes(user) if teacher}
+
+
+def grid(batch):
+    """the lessons held, and for each student how many answers were right in each"""
+    rows = frappe.get_all("Class Answer", {"batch": batch}, ["student", "run", "class_no", "class_title", "outcome", "answered_at"], order_by="answered_at", limit=0, ignore_permissions=True)
+    held, cells = {}, {}
+    for r in rows:
+        h = held.setdefault(r.run, {"no": 0, "title": "", "day": r.answered_at})
+        if r.class_title: h["no"], h["title"] = r.class_no, r.class_title
+        c = cells.setdefault((r.student, r.run), {"right": 0, "of": 0, "part": 0})
+        if r.outcome in ("Right", "Wrong"): c["of"] += 1; c["right"] += r.outcome == "Right"
+        elif r.outcome == "Took part": c["part"] += 1
+    held = {k: v for k, v in held.items() if v["no"]}
+    members = frappe.get_all("LMS Batch Enrollment", {"batch": batch}, ["member", "member_name"], order_by="member_name", ignore_permissions=True)
+    return held, [{"id": m.member, "name": m.member_name or m.member, "cells": [cells.get((m.member, k)) for k in held]} for m in members]
+
+
+def one(batch, student):
+    """one student: every question, newest lesson first, and the words that went wrong most often"""
+    rows = frappe.get_all("Class Answer", {"batch": batch, "student": student, "outcome": ["!=", "Here"]}, ["run", "class_no", "class_title", "slide", "outcome", "asked", "meaning", "gave", "answered_at"], order_by="answered_at", limit=0, ignore_permissions=True)
+    lessons, words = {}, {}
+    for r in rows:
+        lessons.setdefault(r.run, {"no": r.class_no, "title": r.class_title, "day": r.answered_at, "rows": []})["rows"].append(r)
+        if r.outcome in ("Right", "Wrong") and r.asked: words.setdefault(r.asked, [0, 0, r.meaning])[r.outcome == "Right"] += 1
+    again = sorted(((a, w, r, en) for a, (w, r, en) in words.items() if w), key=lambda v: (v[2] - v[1], v[0]))
+    return list(lessons.values())[::-1], again[:12]

@@ -20,11 +20,16 @@ def my_classes(user):
     return [(rows[n], open_[n]) for n in rows if n in open_]
 
 
+def number(user):
+    """this person's number on the class server: it stands beside their answers there instead of a name or an address, and only the LMS can turn it back"""
+    return hmac.new(frappe.conf.class_server_key.encode(), b"who " + user.encode(), hashlib.sha256).hexdigest()[:24]
+
+
 def link(user, batch):
     """the address of the live class for this person, or None if the class is not theirs"""
     for row, teacher in my_classes(user):
         if row.name != batch: continue
-        who = {"class": row.name, "title": row.title, "name": frappe.db.get_value("User", user, "full_name") or "Student", "teacher": teacher, "until": int(time.time()) + HOURS * 3600}
+        who = {"class": row.name, "title": row.title, "name": frappe.db.get_value("User", user, "full_name") or "Student", "teacher": teacher, "id": number(user), "until": int(time.time()) + HOURS * 3600}
         d = base64.urlsafe_b64encode(json.dumps(who, ensure_ascii=False).encode()).decode().rstrip("=")
         s = hmac.new(frappe.conf.class_server_key.encode(), d.encode(), hashlib.sha256).hexdigest()
         return f"{frappe.conf.class_server_url}/trial/lms?d={d}&s={s}"
