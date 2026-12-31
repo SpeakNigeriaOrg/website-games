@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Live class</title>
+<style>body{font:20px/1.4 system-ui;max-width:26em;margin:7vh auto;padding:0 1em;color:#2b2118;background:#fff8ec}h1{font-size:1.7rem}a.go{display:flex;justify-content:space-between;align-items:center;gap:1em;margin:.8em 0;padding:.9em 1.1em;border-radius:.7em;background:#28609f;color:#fff;text-decoration:none;font-weight:600}a.go span{flex:none}a.back{color:#28609f}</style></head>
+<body><h1>Live class</h1>
+{% for c in classes %}<a class="go" href="/live_class?go={{ c.id | urlencode }}">{{ c.title | e }}<span>{{ "Teach" if c.teacher else "Join" }} ›</span></a>
+{% else %}<p>You are not in a class yet. Please ask your teacher.</p>{% endfor %}
+<p><a class="back" href="/lms">Back to my courses</a></p></body></html>

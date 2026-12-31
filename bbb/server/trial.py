@@ -3,10 +3,11 @@
 #   /trial/GUEST         students of the first class ("Trial class")
 #   /trial/GUEST/<code>  students of any other class. It opens when a teacher is there
 # Several teachers may be in one class: the slides (dev/games/slides/lead.js) sort out who leads.
-import hashlib, hmac, html, json, os, re, urllib.parse, urllib.request
+import base64, hashlib, hmac, html, json, os, re, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as X
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HOST, LEAD, GUEST = os.environ['HOST'], os.environ['LEAD'], os.environ['GUEST']
+KEY = os.environ.get('LMSKEY', '') # shared with the LMS; without it nobody comes in that way
 SECRET = os.environ.get('SECRET') or [l.split('=', 1)[1].strip() for l in open('/etc/bigbluebutton/bbb-web.properties') if l.startswith('securitySalt=')][0]
 API, MAIN = os.environ.get('API', f'https://{HOST}/bigbluebutton/api'), 'Trial class'
 MP, AP = hashlib.sha256(b'm' + LEAD.encode()).hexdigest()[:20], hashlib.sha256(b'a' + GUEST.encode()).hexdigest()[:20]
@@ -57,10 +58,18 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         try: self.answer()
         except (OSError, X.ParseError): self.out(503, STYLE + '<meta http-equiv=refresh content=8><title>One moment</title><h1>One moment</h1><p>The class server is still starting. This page tries again by itself.</p>')
+    def registered(self, q): # somebody the LMS sends, with a pass it has signed (lms/speak_class/handoff.py): their registered name, their class, teacher or student
+        d = q.get('d', ''); w = {}
+        if KEY and hmac.compare_digest(hmac.new(KEY.encode(), d.encode(), hashlib.sha256).hexdigest().encode(), q.get('s', '').encode()): w = json.loads(base64.urlsafe_b64decode(d + '=' * (-len(d) % 4)))
+        if w.get('until', 0) < time.time(): return self.out(403, STYLE + '<title>Class</title><h1>Please go in again</h1><p>Open your learning page and press Join.</p>')
+        c = code('lms ' + w['class'])
+        if not w['teacher'] and c not in running(): return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>' + AHEAD)
+        self.enter(c, tidy(w['title']) or MAIN, tidy(w['name']), w['teacher'], w['teacher'], '')
     def answer(self):
         u = urllib.parse.urlparse(self.path); q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}; name = tidy(q.get('name', '')); parts = u.path.strip('/').split('/')
         if parts == ['trial', 'ahead']: return self.out(200, json.dumps(ahead()), kind='application/json')
         if parts == ['trial', 'bye']: return self.out(200, BYE)
+        if parts == ['trial', 'lms']: return self.registered(q)
         teacher, student = parts == ['trial', LEAD], parts[:2] == ['trial', GUEST] and len(parts) in (2, 3)
         if not teacher and not student: return self.out(404, 'Not found')
         if student:
@@ -79,8 +88,10 @@ class H(BaseHTTPRequestHandler):
             if c and 'go' not in q: # the link for the students, before the teacher goes in
                 e = lambda v: html.escape(v, True)
                 return self.out(200, STYLE + f'<title>{e(title)}</title><h1>{e(title)}</h1><p>Send this link to your students. It is always the same for this class.</p><input id=l readonly value="{e(guests(c))}" aria-label="Link for students"><button type=button onclick="l.select();navigator.clipboard.writeText(l.value).then(()=>this.textContent=\'Copied\')">Copy the link</button><form><input type=hidden name=name value="{e(name)}"><input type=hidden name=class value="{e(title)}"><input type=hidden name=go value=1><button>Go into the class</button></form>')
-        if not (student and c):
-            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation', audioBridge='bbb-webrtc-sfu', meetingExpireWhenLastUserLeftInMinutes=10, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=f'The link for your students: {guests(c)}', pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
+        self.enter(c, title, name, teacher, not (student and c), f'The link for your students: {guests(c)}')
+    def enter(self, c, title, name, teacher, opens, note):
+        if opens:
+            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation', audioBridge='bbb-webrtc-sfu', meetingExpireWhenLastUserLeftInMinutes=10, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=note, pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
             if made.findtext('returncode') != 'SUCCESS': return self.out(502, 'The class could not be started. Please try again in a minute.')
         # by way of a small page: the tab remembers how it came in, so that it can go in again by itself if the server loses the class (first.py)
         to = url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true', **IN, **({} if teacher else CHILD))
