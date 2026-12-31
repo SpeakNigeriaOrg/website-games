@@ -1,11 +1,8 @@
 import { worker } from './keep/start.js';
 import { keeper } from './keep/keep.js';
+import { ios, android, inApp, browser, settings as way, permission as state } from './device.js';
 // Before class: does this phone's camera and microphone work? Both are asked for in one question. Nothing is recorded or sent anywhere.
-const $ = (id) => document.getElementById(id), ua = navigator.userAgent, facts = [];
-const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
-/** a page opened inside another app (WhatsApp, Facebook, Instagram …) often may not use the camera at all */
-const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|; wv\)/.test(ua);
-const browser = /Edg/.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /CriOS|Chrome/.test(ua) ? 'Chrome' : /FxiOS|Firefox/.test(ua) ? 'Firefox' : /Safari/.test(ua) ? 'Safari' : 'another browser';
+const $ = (id) => document.getElementById(id), facts = [];
 const site = location.hostname, note = (t) => { facts.push(t); $('facts').textContent = facts.join('\n'); };
 const show = (id) => { for (const s of ['start', 'live', 'well', 'stuck']) $(s).hidden = s !== id; };
 const kind = ios ? 'iPhone or iPad' : android ? 'Android' : 'computer';
@@ -13,12 +10,9 @@ $('told').textContent = `This ${ios || android ? 'phone or tablet' : 'computer'}
 const choices = browser === 'Chrome' && !ios ? (android ? ['While visiting the site', 'Only this time', 'Don’t allow'] : ['Allow while visiting the site', 'Allow this time', 'Never allow']) : ios ? ['Allow', 'Don’t Allow'] : ['Allow', 'Block'];
 $('ask').replaceChildren(Object.assign(document.createElement('b'), { textContent: `“${site}” would like to use your camera and microphone` }), ...choices.map((t, i) => Object.assign(document.createElement('span'), { textContent: t, className: i ? '' : 'yes' })));
 note(`${kind}, ${browser}${inApp ? ', inside another app' : ''}`);
-const state = async (name) => { try { return (await navigator.permissions.query({ name })).state; } catch { return 'not told'; } };
 note(`Before: camera ${await state('camera')}, microphone ${await state('microphone')}`);
 
-const settings = ios ? [browser === 'Safari' ? 'Touch the small button at the left end of the address bar, then “Website Settings”. Set Camera and Microphone to “Allow”.' : `Open the phone’s Settings, find ${browser}, and turn on Camera and Microphone.`]
-  : android ? ['Touch the small sign at the left of the web address, then “Permissions”. Turn on Camera and Microphone.', `If they are not there, open the phone’s Settings, then Apps, ${browser}, Permissions.`]
-  : ['Click the small sign at the left of the web address. Set Camera and Microphone to “Allow”.'];
+const settings = way('Camera and Microphone');
 const TROUBLE = {
   app: ['Open this page in your browser', ['You are inside another app, and it does not let us use the camera.', `Touch the menu (the dots or the share sign) and choose “Open in ${ios ? 'Safari' : 'Chrome'}”.`]],
   no: ['The camera and microphone are turned off for this page', [...settings, 'Then come back and touch “Try again”.']],

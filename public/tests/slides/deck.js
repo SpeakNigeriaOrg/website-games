@@ -6,6 +6,7 @@
 // What only the teacher may see stands in one place, the lilac strip under the slide, and nowhere else. In it one orange button is always the next thing to do.
 // lead: on any slide, what the teacher says before it, to join it to what came before.
 // The kinds of slide are in kinds/: { start(d), build(box, d, x) -> update(s), wish(s, from, a, d, x), strip(s, d, x) -> { say, tell, seen, turn, next, more } }.
+import { turnOn, close } from './nomic.js';
 import * as course from './course/index.js';
 import { KINDS } from './kinds/index.js';
 import { $, el, button, plain } from './ui.js';
@@ -82,12 +83,13 @@ const chip = (text, who, s) => { const b = button(text, () => x.give(s.who === w
 
 /** Everybody comes into a class with the microphone off. A child always has one button under the slide: a press turns the microphone on, another press off. It is big for whoever should speak now.
  *  It goes off by itself when the slide changes or the turn passes to somebody else, however it was turned on. The teacher who leads only sees when nobody can hear them. */
-let muted = null, held = null, shut = -1e9; const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/></svg>';
+let muted = null, ears = false, word = null, held = null, shut = -1e9; const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/></svg>';
 /** who should speak now: whose turn it is, the friend who answers (to), or the child the class listens to (on) */
 const speakers = () => { const s = S?.c && lesson?.c === S.c ? st() : null; return s ? [s.who, s.who && s.to, s.on].filter((id) => id && typeof id === 'string') : []; };
 function mic() { const b = $('mic'), now = speakers(), key = now.join(), turn = !me?.teacher && (now.includes('all') || now.includes(me?.id)), here = `${S?.c}/${S?.i}`;
   if (muted === false && me && !me.teacher) { held ??= { here, key }; if (held.here === here && turn) held.key = key; if ((held.here !== here || (key && key !== held.key)) && performance.now() - shut > 2000) { shut = performance.now(); link.mic(false); } }
-  const show = muted !== null && !!me && (!me.teacher || (lead() && muted)); b.hidden = !show; if (!show) return; const is = `${muted} ${!!me.teacher} ${turn}`; if (b.dataset.is === is) return; b.dataset.is = is; b.className = me.teacher ? 'only' : (muted ? '' : 'on') + (turn ? ' turn' : '');
+  const deaf = muted === null && ears, show = !!me && (deaf ? !me.teacher || lead() : muted !== null && (!me.teacher || (lead() && muted))); b.hidden = !show; if (!show) return; const is = `${muted} ${!!me.teacher} ${turn} ${deaf} ${word}`; if (b.dataset.is === is) return; b.dataset.is = is; b.className = me.teacher ? 'only' : (muted ? '' : 'on') + (turn ? ' turn' : '');
+  if (deaf) { const b2 = el('button', { innerHTML: MIC, type: 'button', disabled: word === 'One moment …' }); b2.append(word ?? 'Turn on my microphone'); b2.onclick = () => turnOn(link, (t) => { word = t; mic(); }); b.className += ' deaf'; b.replaceChildren(b2); return; }
   const say = el('button', { innerHTML: MIC, type: 'button' }); say.append(muted ? me.teacher ? 'Your microphone is off. Turn it on' : turn ? 'Press here, then speak' : 'Press to speak' : 'We can hear you'); if (!muted) say.append(el('small', { textContent: 'Press to stop' })); say.onclick = () => { if (muted) { held = { here: `${S?.c}/${S?.i}`, key: speakers().join() }; shut = -1e9; } link.mic(!!muted); }; b.replaceChildren(say); }
 
 /** a child may still be tapping when the slide changes: for the first half second a touch is not taken for an answer on the new one */
@@ -103,7 +105,7 @@ function slideNow() {
   box.classList.toggle('mine', x.mine() && x.may()); update(st()); strip();
 }
 const link = connect({
-  mic(m) { if (m !== false) held = null; muted = m; mic(); },
+  mic(m, listens) { if (m !== false) held = null; muted = m; ears = !!listens; if (m !== null) { word = null; close(link); } mic(); },
   state(s, first) { if (lead() && S) return; if (s && s.v !== 2) s = null; empty = !s; if (s) { if (co() && (s.i !== S?.i || s.c !== S?.c || !s.s?.[s.i]?.got)) x.answers.clear(); S = s; } else if (lead()) S = { c: null, i: 0, s: {}, t: {}, v: 2 }; draw(); if (lead() && !s) tell(); },
   wish: heard,
   who(m, list, others = []) { const was = lead(), led = teachers.find((t) => t.lead)?.id; me = m; users = apart(list); teachers = others; if (me.teacher && led && S?.c) { const t = teachers.find((y) => y.lead); if (t && t.id !== led) { news = t.id === me.id ? 'You are leading the slides now.' : ''; clearTimeout(newsOut); newsOut = setTimeout(() => { news = ''; strip(); }, 8000); } } if (!me.lead) choosing = false; if (lead() && !was && !S && empty) { S = { c: null, i: 0, s: {}, t: {}, v: 2 }; tell(); } if (was && !lead() && !co()) x.answers.clear(); names(); draw(); },
