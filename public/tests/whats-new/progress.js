@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-31T09:37', page: 'teachers/course/', title: 'Shorter pages for teachers', text: 'The lesson plans, the pattern chart and the page about how the course works now hold only what a teacher needs for a class.' },
   { at: '2026-12-31T09:02', page: 'yoruba/body/', title: 'Body parts: clearer connections', text: 'Where a sentence only put two facts next to each other, it now says how they belong together: because, so, or not at all.' },
   { at: '2026-12-31T08:59', page: 'slides/', title: 'Sentence patterns come back more often', text: 'Eleven patterns that were used in only one or two classes now return in later games and conversations: bring it, where is mine, I put on, gave to, whose is it, let us, come with me, tomorrow, the price and others. Prices begin with the big numbers in class 79.' },
   { at: '2026-12-31T08:50', page: 'yoruba/body/', title: 'Body parts: plainer sentences', text: 'The page now opens with four words that have “head” in them, and explains afterwards. About twenty other sentences say more simply what they mean.' },

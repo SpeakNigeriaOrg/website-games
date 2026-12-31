@@ -72,7 +72,7 @@ export const NOTES = {
   69: ['find their own birth month and say it.', 'Twelve new names are too many for one day. Every child needs one: their own. Many Yorùbá speakers use the English names too.', ['4cards', '8ask']],
   70: ['ask a friend *Oṣù wo ni wọ́n bí ọ?*', 'If they mix up the months, go back to the year on the slide and walk round it with your finger.', ['5spell', '7board']],
   71: ['make a greeting for a happy day with *Ẹ kú …!*', 'The long wishes are only for hearing. *Ẹ kú* and a word they know is enough: *Ẹ kú òjò!*', ['6ask']],
-  72: ['talk about their day, tomorrow and their birthday.', 'Five questions are a lot. Let a pair do two, and give the next questions to another pair.', ['7spell']],
+  72: ['talk about their day, tomorrow and their birthday.', 'Four questions are a lot. Let a pair do two, and give the next questions to another pair.', ['7spell']],
   73: ['ask a friend what is wrong and listen to the reason, and say what they do when they wake up.', 'Some children have lost somebody. Say the greetings for hard days quietly, and do not ask for examples.', ['4build', '7ask']],
   74: ['choose the right greeting for a good or a hard day.', 'If they are not sure, ask first in English: “Is this a happy day?” Then find the words.', ['6spell']],
   75: ['count from one to ten, and say how many of something they have.', 'Counting is *ení, èjì, ẹ̀ta*. After a thing it is *kan* and *méjì*, as in *ojú méjì*. Let them count things, and say the number with the thing after you.', ['7ask', '8build']],

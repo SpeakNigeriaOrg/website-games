@@ -1,6 +1,6 @@
 // The teachers' pages about the 91 classes, made from the class files so that they are never out of date: node tools/slides/teach.mjs [--check]
 //   teachers/course/         the twelve units in one table   teachers/course/patterns/  the chart of the sentence patterns   teachers/course/class/?n=12   the lesson plan of a class
-//   teachers/course/why/     why the classes come in this order   teachers/course/find/      where each word and each kind of sentence comes back
+//   teachers/course/why/     how the course works   teachers/course/find/      where each word and each kind of sentence comes back
 // What the files cannot say themselves stands in notes.mjs (each class) and why.mjs (the text about the order). --check: says when a page is old, and changes nothing.
 import fs from 'node:fs';
 import { play, tidy, big } from './play.mjs';
@@ -75,7 +75,7 @@ const files = {};
 files['plan.json'] = JSON.stringify({ classes: pages, patterns, words });
 const { WHY } = await import('./why.mjs');
 { const tools = { cls: (n) => `<a href="../class/?n=${n}">class ${n}</a>`, first, patterns, star, all, W, seen, words, joins: C.flatMap((c) => c.slides.filter((s) => s.kind === 'build').flatMap((s) => [s.s, ...(s.s.then ?? [])])).length, count: (k) => C.flatMap((c) => c.slides).filter((s) => s.kind === k).length, checked };
-  files['why/index.html'] = head('Why the classes come in this order', '../../') + WHY(tools) + '\n</body></html>\n'; }
+  files['why/index.html'] = head('How the course works', '../../') + WHY(tools) + '\n</body></html>\n'; }
 files['index.html'] = head('The curriculum at a glance', '../', 'page.css') + table({ P, pages, words });
 files['patterns/index.html'] = head('The sentence patterns', '../../') + chart({ P, pages });
 files['class/index.html'] = head('Prepare a class', '../../') + `<p class="top"><a href="../">The curriculum at a glance</a> <a href="../../guide/">How to teach a live class</a></p>\n<main id="main"></main>\n<script type="module" src="../class.js"></script>\n</body></html>\n`;
