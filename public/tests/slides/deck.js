@@ -85,12 +85,14 @@ let muted = null, mineOn = ''; const MIC = '<svg viewBox="0 0 24 24" aria-hidden
 function mic() { const b = $('mic'), s = S?.c && lesson?.c === S.c ? st() : null, turn = !!s && !me?.teacher && (s.who === 'all' || s.who === me?.id), here = `${S?.c}/${S?.i}`; if (mineOn && !me?.teacher && !muted && (mineOn !== here || (s?.who && !turn))) { mineOn = ''; link.mic(false); } if (muted) mineOn = '';
   const show = muted !== null && (turn || (lead() && muted)); b.hidden = !show; if (!show) return; const is = `${muted} ${!!me.teacher}`; if (b.dataset.is === is) return; b.dataset.is = is; b.className = (muted ? '' : 'on') + (me.teacher ? ' only' : ''); const say = el(muted ? 'button' : 'span', { innerHTML: MIC }); say.append(muted ? me.teacher ? 'Your microphone is off. Turn it on' : 'Press here, then speak' : 'We can hear you'); if (muted) say.onclick = () => { mineOn = `${S?.c}/${S?.i}`; link.mic(true); }; b.replaceChildren(say); }
 
+/** a child may still be tapping when the slide changes: for the first half second a touch is not taken for an answer on the new one */
+let fresh = 0; for (const n of ['pointerdown', 'touchstart', 'mousedown', 'click']) $('slide').addEventListener(n, (e) => { if (e.isTrusted && performance.now() < fresh) { e.stopPropagation(); if (e.cancelable && n !== 'touchstart') e.preventDefault(); } }, { capture: true, passive: false });
 function draw() { slideNow(); mic(); }
 function slideNow() {
   const box = $('slide'); box.inert = co();
   if (!me || !S || !S.c || lesson?.c !== S.c) { if (shown !== 'wait') { stop?.(); stop = null; shown = 'wait'; box.className = 'wait'; box.replaceChildren(el('p', { textContent: 'Your teacher is choosing today’s class.' })); } if (S?.c && lesson?.c !== S.c) open(S.c).then((ok) => { if (ok) draw(); }); strip(); return; }
   const id = `${S.c}/${S.i}/${S.z ?? 0}`; if (!st()) { strip(); return; }
-  if (shown !== id) { stop?.(); shown = id; box.replaceChildren(); box.className = slide().kind + (slide().look ? ' ' + slide().look : ''); const made = kind().build(box, slide(), x); update = made.update ?? made; stop = made.stop ?? null; ahead(lesson.slides, S.i); if (S.i === lesson.slides.length - 1) CLASSES[lesson.c]?.load().then((m) => { if (shown === id) ahead([...lesson.slides, ...m.default], S.i); }).catch(() => {}); /* at the goodbye the next class comes, so that it opens at once next time */ }
+  if (shown !== id) { stop?.(); shown = id; if (!me.teacher) fresh = performance.now() + 500; box.replaceChildren(); box.className = slide().kind + (slide().look ? ' ' + slide().look : ''); const made = kind().build(box, slide(), x); update = made.update ?? made; stop = made.stop ?? null; ahead(lesson.slides, S.i); if (S.i === lesson.slides.length - 1) CLASSES[lesson.c]?.load().then((m) => { if (shown === id) ahead([...lesson.slides, ...m.default], S.i); }).catch(() => {}); /* at the goodbye the next class comes, so that it opens at once next time */ }
   box.classList.toggle('mine', x.mine() && x.may()); update(st()); strip();
 }
 const link = connect({

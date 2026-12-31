@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-30T23:28', page: 'slides/', title: 'For teachers: how to teach a live class', text: 'A short guide with pictures: your screen, giving a child a turn, and what to do when something goes wrong. Also new: a page of 48 phrases for a fluent speaker to check, and a tap left over from one slide no longer counts on the next.' },
   { at: '2026-12-30T22:55', page: 'slides/', title: 'Classes can be recorded and played again', text: 'A class made for trying it out is recorded: cameras, voices and every change on the slides. Its replay draws the slides anew beside the film, so they stay sharp, and a list leads to each slide. No other class is recorded.' },
   { at: '2026-12-30T22:44', page: 'slides/', title: 'Classes: sound on more devices, and a way in without a camera', text: 'Children on Firefox, or on school and office networks that block calls, now hear the class and can speak. A child whose microphone or camera is missing or refused gets one button that leads on to the slides.' },
   { at: '2026-12-30T22:03', page: 'yoruba/describing/', title: 'Describing things: what the proverb about beauty says', text: 'The proverb Ìwà lẹwà now begins with what it means, “Character is beauty”, and then shows how its second word is made.', look: [['Character is beauty', 'character']] },

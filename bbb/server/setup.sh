@@ -7,7 +7,7 @@ apt-get update; apt-get install -y certbot
 [ -s /local/certs/fullchain.pem ] || { certbot certonly --standalone --non-interactive --agree-tos --register-unsafely-without-email -d "$HOST"; mkdir -p /local/certs; cp -L /etc/letsencrypt/live/$HOST/{fullchain,privkey}.pem /local/certs/; chmod 600 /local/certs/privkey.pem; rm -rf /etc/letsencrypt/live/$HOST /etc/letsencrypt/archive/$HOST /etc/letsencrypt/renewal/$HOST.conf; }
 bash $HERE/bbb-install.sh -v noble-400 -s "$HOST" -d
 P=/etc/bigbluebutton/bbb-web.properties; touch $P
-for kv in disableRecordingDefault=true allowStartStopRecording=false autoStartRecording=false; do sed -i "/^${kv%%=*}=/d" $P; echo $kv >> $P; done
+for kv in disableRecordingDefault=false allowStartStopRecording=false autoStartRecording=false; do sed -i "/^${kv%%=*}=/d" $P; echo $kv >> $P; done
 # the more cameras, the smaller each picture
 cat > /etc/bigbluebutton/bbb-html5.yml <<U
 public:

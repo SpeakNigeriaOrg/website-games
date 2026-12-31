@@ -74,3 +74,29 @@ def one(batch, student):
         if r.outcome in ("Right", "Wrong") and r.asked: words.setdefault(r.asked, [0, 0, r.meaning])[r.outcome == "Right"] += 1
     again = sorted(((a, w, r, en) for a, (w, r, en) in words.items() if w), key=lambda v: (v[2] - v[1], v[0]))
     return list(lessons.values())[::-1], again[:12]
+
+
+def may_see(user, student):
+    """a parent sees their own child; a teacher the students of their classes; a moderator everybody"""
+    if user == "Guest" or not student: return False
+    if student in consent.children(user) or "Moderator" in frappe.get_roles(user): return True
+    mine = list(taught(user))
+    return bool(mine and frappe.db.exists("LMS Batch Enrollment", {"batch": ["in", mine], "member": student}))
+
+
+def progress(student):
+    """how one student is getting on: each class they came to, oldest first; the words they know, and those to say again together"""
+    rows = frappe.get_all("Class Answer", {"student": student}, ["batch", "run", "class_no", "class_title", "outcome", "asked", "meaning", "answered_at"], order_by="answered_at", limit=0, ignore_permissions=True)
+    classes, words = {}, {}
+    for r in rows:
+        c = classes.setdefault((r.batch, r.run), {"no": 0, "title": "", "day": r.answered_at, "right": 0, "of": 0})
+        if r.class_title: c["no"], c["title"] = r.class_no, r.class_title
+        if r.outcome in ("Right", "Wrong"):
+            c["of"] += 1; c["right"] += r.outcome == "Right"
+            if r.asked: w = words.setdefault(r.asked, {"yo": r.asked, "en": r.meaning, "said": []}); w["said"].append(r.outcome == "Right"); w["en"] = w["en"] or r.meaning
+    came = [c for c in classes.values() if c["no"]]
+    held = {(r.batch, r.run) for b in {k[0] for k in classes} for r in frappe.get_all("Class Answer", {"batch": b, "class_no": [">", 0]}, ["batch", "run"], group_by="batch, run", ignore_permissions=True)}
+    # known: right the last two times, or right the only time. To practise: wrong the last time
+    knows = [w for w in words.values() if w["said"][-1] and all(w["said"][-2:])]
+    again = [w for w in words.values() if not w["said"][-1]]
+    return {"classes": came, "held": max(len(held), len(came)), "knows": knows[::-1], "again": again[::-1]}
