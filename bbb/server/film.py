@@ -1,0 +1,77 @@
+# Recorded classes (used by trial.py). BigBlueButton records cameras and voices; the page of the leading teacher tells what the slides showed (dev/games/slides/film.js); here the two are put side by side.
+#   FILMS/<id>.ndjson   the slides: one line for each change, {"at": milliseconds since 1970 by this machine's clock, "s": {c, i, z, n, run, s}}
+#   FILMS/<id>.mp4 .json   the cameras and voices, and when each recorded piece began and ended
+# Only a class whose name is in RECORD is recorded, and everybody in it sees that it is. Until the parents have agreed that is a class for trying it out, with grown-ups.
+# What BigBlueButton itself would show to anybody who knows the address is taken off its page as soon as the film is here.
+import json, os, re, shutil, subprocess, time
+import xml.etree.ElementTree as X
+FILMS, BBB = os.environ.get('FILMS', '/var/lib/class-films'), os.environ.get('BBBVAR', '/var/bigbluebutton')
+RECORD = {n.strip().casefold() for n in os.environ.get('RECORD', 'Recording trial').split(',') if n.strip()}
+ID = r'[0-9a-f]{40}-\d{13}'
+def path(i, end): return os.path.join(FILMS, i + end)
+def folder(): # nobody but this program, and nginx to send the films
+    if os.path.isdir(FILMS): return
+    os.makedirs(FILMS, mode=0o750)
+    try: shutil.chown(FILMS, group='www-data')
+    except (LookupError, PermissionError): pass
+def write(i, rows, now=None): # rows: [[how long ago in ms, state]]
+    now = int((now or time.time()) * 1000); folder()
+    with open(path(i, '.ndjson'), 'a', encoding='utf-8') as f:
+        for ago, s in rows: f.write(json.dumps({'at': now - max(0, min(int(ago), 86400000)), 's': s}, ensure_ascii=False, separators=(',', ':')) + '\n')
+def pieces(events): # when the recording ran: [[from, to]] in ms since 1970. The film is these pieces one after the other
+    out, on, last = [], None, 0
+    for e in X.parse(events).getroot().iter('event'):
+        at = int(e.findtext('timestampUTC') or 0); last = max(last, at)
+        if e.get('eventname') != 'RecordStatusEvent': continue
+        if e.findtext('status') == 'true': on = on or at
+        elif on: out.append([on, at]); on = None
+    return out + ([[on, last]] if on else [])
+def make(i, unpublish): # once BigBlueButton has made its part, a few minutes after the class
+    d = f'{BBB}/published/presentation/{i}'; got = next((f for f in (d + '/video/webcams.webm', d + '/audio/audio.webm', d + '/audio/audio.ogg') if os.path.exists(f)), None); ev = f'{BBB}/recording/raw/{i}/events.xml'
+    if not got or not os.path.exists(ev): return False
+    new = path(i, '.new.mp4'); subprocess.run(['nice', '-n', '19', 'ffmpeg', '-v', 'error', '-y', '-threads', '2', '-i', got, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '27', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', new], check=True, timeout=3600)
+    long = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', new], capture_output=True, text=True, check=True).stdout)
+    name = next((m.get('name') or m.get('meetingName') for m in X.parse(ev).getroot().iter('metadata')), None) or X.parse(ev).getroot().get('meeting_name') or ''
+    with open(path(i, '.json.new'), 'w', encoding='utf-8') as f: json.dump({'title': name, 'pieces': pieces(ev), 'seconds': long}, f, ensure_ascii=False)
+    os.replace(new, path(i, '.mp4')); os.replace(path(i, '.json.new'), path(i, '.json')); unpublish(i); return True
+def keeper(unpublish):
+    failed = {}
+    while True:
+        for f in sorted(os.listdir(FILMS)) if os.path.isdir(FILMS) else []:
+            i = f[:-7]
+            if not f.endswith('.ndjson') or os.path.exists(path(i, '.json')) or failed.get(i, 0) > 3: continue
+            try: make(i, unpublish)
+            except Exception as e: failed[i] = failed.get(i, 0) + 1; print('film', i, type(e).__name__, e, flush=True)
+        time.sleep(30)
+def films(): # [{id, title, at, seconds or None while it is being made}]
+    out = []
+    for f in sorted(os.listdir(FILMS), key=lambda f: f.split('-')[-1], reverse=True) if os.path.isdir(FILMS) else []:
+        if re.fullmatch(ID + r'\.ndjson', f):
+            i = f[:-7]; m = json.load(open(path(i, '.json'), encoding='utf-8')) if os.path.exists(path(i, '.json')) else {}; out.append({'id': i, 'title': m.get('title') or 'Class', 'at': int(i[-13:]), 'seconds': m.get('seconds')})
+    return out
+def slides(i): # [[seconds into the film, state]], what the replay page draws
+    m = json.load(open(path(i, '.json'), encoding='utf-8')); out, before = [], None
+    rows = sorted((json.loads(l) for l in open(path(i, '.ndjson'), encoding='utf-8') if l.endswith('}\n')), key=lambda r: r['at']); gone = 0
+    for a, b in m['pieces']:
+        for r in rows:
+            if r['at'] <= a: before = r['s']
+        if before: out.append([gone / 1000, before])
+        for r in rows:
+            if a < r['at'] <= b: out.append([(gone + r['at'] - a) / 1000, r['s']])
+        gone += b - a
+    return {'seconds': m['seconds'], 'title': m['title'], 'slides': out}
+PAGE = '''<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Class recording</title>
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#102133;color:#fff;font:17px system-ui;display:grid;grid-template:"f v" 1fr "f m" auto "c c" auto / 1fr minmax(16rem,28vw);gap:8px;padding:8px;height:100dvh}iframe{grid-area:f;width:100%;height:100%;border:0;border-radius:10px;background:#fff8ec;pointer-events:none}#v{grid-area:v;display:flex;flex-direction:column;gap:8px;min-height:0}video{width:100%;max-height:60vh;border-radius:10px;background:#000}#m{grid-area:m;display:none}ol{list-style:none;margin:0;padding:0;overflow:auto;flex:1}ol button{width:100%;text-align:left;background:none;color:#cfe0f2;border:0;padding:.5em .7em;border-radius:8px;font:inherit;cursor:pointer}ol .now{background:#28609f;color:#fff}#c{grid-area:c;display:flex;gap:10px;align-items:center}#c button{font:600 17px system-ui;border:0;border-radius:999px;padding:.6em 1em;background:#fff;color:#102133;cursor:pointer;white-space:nowrap}#p{background:#c2410c!important;color:#fff!important;min-width:5.5em}input{flex:1;min-width:0;height:28px}@media(orientation:portrait){body{grid-template:"v" auto "f" 1fr "c" auto / 1fr}ol{display:none}video{max-height:30vh}}@media(max-width:480px){#c .less{display:none}}</style>
+<iframe id=f title="Class slides" src="/class-slides/slides/deck.html"></iframe><div id=v><video id=a playsinline preload=metadata src="FILM/video"></video><ol id=l></ol></div>
+<div id=c><button id=p>Play</button><button id=b aria-label="Back ten seconds">↺ 10</button><input id=r type=range min=0 step=0.1 value=0 aria-label="Where in the class"><span id=t></span></div>
+<script>
+const $=(i)=>document.getElementById(i),v=$('a'),f=$('f'),time=(s)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');let D=null,ready=false,at=-1,jump=0;
+const post=(m)=>f.contentWindow.postMessage({slides:1,...m},location.origin);
+const find=(s)=>{let a=0,b=D.slides.length;while(a<b){const m=(a+b)>>1;D.slides[m][0]<=s?a=m+1:b=m}return a-1};
+function show(){if(!D||!ready)return;const s=v.currentTime,n=find(s+.05);if(n!==at){if(n<at||n>at+30)jump++;at=n;const k=n<0?{c:null,i:0,s:{}}:D.slides[n][1];const o={c:k.c,i:k.i,s:{[k.i]:k.s},n:k.n,t:{},v:2,run:k.run,z:(k.z??0)+'.'+jump};post({t:'who',me:{id:'film',lead:false,teacher:false},users:Object.entries(k.n??{}).map(([id,name])=>({id,name})),teachers:[]});post({t:'state',state:o,first:false})}
+ $('r').value=s;$('t').textContent=time(s)+' / '+time(D.seconds);let now=null;for(const b of $('l').querySelectorAll('button')){b.className='';if(+b.dataset.s<=s+.05)now=b}if(now&&!now.className)now.className='now'}
+addEventListener('message',(e)=>{if(e.source===f.contentWindow&&e.data?.t==='ready'){ready=true;at=-1;show()}});
+fetch('FILM/slides').then((r)=>r.json()).then((d)=>{D=d;document.title=d.title;$('r').max=d.seconds;let last='';for(const[s,k]of d.slides){const w=k.c+'/'+k.i;if(w===last)continue;last=w;const b=document.createElement('button');b.dataset.s=s;b.textContent=time(s)+'  '+(k.c?'Class '+k.c+', slide '+(k.i+1):'Choosing the class');b.onclick=()=>{v.currentTime=s;show()};const li=document.createElement('li');li.append(b);$('l').append(li)}show()});
+$('p').onclick=()=>v.paused?v.play():v.pause();v.onplay=v.onpause=()=>{$('p').textContent=v.paused?'Play':'Pause'};$('b').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-10);show()};$('r').oninput=(e)=>{v.currentTime=+e.target.value;show()};v.onseeked=show;setInterval(()=>{if(!v.paused)show()},100);
+window.__film={get D(){return D},get at(){return at}};
+</script></html>'''

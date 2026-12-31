@@ -3,9 +3,12 @@
 #   /trial/GUEST         students of the first class ("Trial class")
 #   /trial/GUEST/<code>  students of any other class. It opens when a teacher is there
 # Several teachers may be in one class: the slides (dev/games/slides/lead.js) sort out who leads.
-import base64, hashlib, hmac, html, json, os, re, threading, time, urllib.error, urllib.parse, urllib.request
+import base64, hashlib, hmac, html, json, os, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as X
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try: import classfilm as film # film.py beside this file; without it nothing is recorded
+except ImportError: film = None
 HOST, LEAD, GUEST = os.environ['HOST'], os.environ['LEAD'], os.environ['GUEST']
 KEY = os.environ.get('LMSKEY', '') # shared with the LMS; without it nobody comes in that way
 LMS, WAIT = os.environ.get('LMSURL', ''), os.environ.get('RESULTS', '/var/lib/class-results') # where the students' answers go, and where they lie until the LMS has taken them
@@ -115,9 +118,31 @@ class H(BaseHTTPRequestHandler):
         if not w['teacher'] and not running().get(c, ('', []))[1]: # never children without a teacher
             return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>' + AHEAD)
         self.enter(c, tidy(w['title']) or MAIN, tidy(w['name']), w['teacher'], w['teacher'], '', w.get('id', ''))
+    def filmed(self, u, n): # what the slides show, from the page of the teacher who leads, if this class is being recorded
+        if not film or not 0 < n < 3000000: return self.out(200, 'no')
+        w = urllib.parse.urlparse(urllib.parse.parse_qs(u.query).get('way', [''])[0]); q = {k: v[0] for k, v in urllib.parse.parse_qs(w.query).items()}; body = self.rfile.read(n)
+        if w.path == '/trial/lms': p = passed(q, 3600); c = code('lms ' + p['class']) if p.get('teacher') else None
+        elif w.path == '/trial/' + LEAD: c = code(tidy(q.get('other', '')) or tidy(q.get('class', '')))
+        else: c = None
+        i = c is not None and next((m.findtext('internalMeetingID') for m in ask('getMeetings').iter('meeting') if m.findtext('meetingID') == meeting(c) and m.findtext('recording') == 'true'), None)
+        if not i or not re.fullmatch(film.ID, i): return self.out(200, 'no')
+        try: film.write(i, json.loads(body)); self.out(200, 'ok')
+        except (ValueError, TypeError): self.out(400, 'Not readable')
+    def films(self, rest): # for teachers: the recorded classes, and one of them. The film itself is sent by nginx (slides.nginx)
+        L = f'/trial/{LEAD}/films'
+        if not rest:
+            rows = ''.join(f'<li style="margin:1em 0">' + (f'<a href="{L}/{f["id"]}">{html.escape(f["title"])}</a>' if f['seconds'] else html.escape(f['title']) + ' (still being made)') + f'<br><small>{time.strftime("%-d %B %Y, %H:%M", time.gmtime(f["at"] / 1000))} UTC' + (f', {round(f["seconds"] / 60)} minutes' if f['seconds'] else '') + '</small></li>' for f in film.films())
+            return self.out(200, STYLE + f'<title>Recorded classes</title><h1>Recorded classes</h1><ul style="list-style:none;padding:0">{rows or "<li>None yet.</li>"}</ul>')
+        if not re.fullmatch(film.ID, rest[0]) or not os.path.exists(film.path(rest[0], '.json')): return self.out(404, 'Not found')
+        if rest[1:] == ['slides']: return self.out(200, json.dumps(film.slides(rest[0]), ensure_ascii=False, separators=(',', ':')), kind='application/json')
+        if rest[1:] == ['video']: self.send_response(200); self.send_header('Content-Type', 'video/mp4'); self.send_header('Cache-Control', 'private, no-store'); self.send_header('X-Accel-Redirect', f'/class-films/{rest[0]}.mp4'); self.end_headers(); return
+        self.out(200, film.PAGE.replace('FILM/', f'{L}/{rest[0]}/'))
     def do_POST(self): # the answers of a class, from the page of the teacher who leads (dev/games/slides/log.js); only with a teacher's pass
         u = urllib.parse.urlparse(self.path); w = passed({k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}, 86400); n = int(self.headers.get('Content-Length') or 0)
-        if u.path != '/trial/results' or not w.get('teacher') or not LMS: return self.out(403, 'No')
+        if u.path == '/trial/film': return self.filmed(u, n)
+        if u.path != '/trial/results' or not w.get('teacher') or not LMS:
+            if 0 < n < 300000: self.rfile.read(n) # or the refusal gets lost on its way
+            return self.out(403, 'No')
         if not 0 < n < 300000: return self.out(413, 'Too much')
         try: rows = json.loads(self.rfile.read(n)); assert isinstance(rows, list)
         except (ValueError, AssertionError): return self.out(400, 'Not readable')
@@ -128,6 +153,7 @@ class H(BaseHTTPRequestHandler):
         if parts == ['trial', 'health']: h = health(); return self.out(200 if h['classes'] and h['lms'] and not h['refused'] else 503, json.dumps(h), kind='application/json')
         if parts == ['trial', 'bye']: return self.out(200, BYE)
         if parts == ['trial', 'lms']: return self.registered(q)
+        if film and parts[:3] == ['trial', LEAD, 'films'] and len(parts) < 6: return self.films(parts[3:])
         teacher, student = parts == ['trial', LEAD], parts[:2] == ['trial', GUEST] and len(parts) in (2, 3)
         if not teacher and not student: return self.out(404, 'Not found')
         if student:
@@ -149,11 +175,13 @@ class H(BaseHTTPRequestHandler):
         self.enter(c, title, name, teacher, not (student and c), f'The link for your students: {guests(c)}')
     def enter(self, c, title, name, teacher, opens, note, id=''):
         if opens:
-            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation,breakoutRooms,polls,quizzes,sharedNotes,learningDashboard,externalVideos', audioBridge='bbb-webrtc-sfu', meetingExpireWhenLastUserLeftInMinutes=10, endWhenNoModerator='true', endWhenNoModeratorDelayInMinutes=5, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=note, pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
+            rec = 'true' if film and title.casefold() in film.RECORD else 'false'
+            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record=rec, autoStartRecording=rec, allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation,breakoutRooms,polls,quizzes,sharedNotes,learningDashboard,externalVideos', audioBridge='bbb-webrtc-sfu', meetingExpireWhenLastUserLeftInMinutes=10, endWhenNoModerator='true', endWhenNoModeratorDelayInMinutes=5, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=note, pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
             if made.findtext('returncode') != 'SUCCESS': return self.out(502, 'The class could not be started. Please try again in a minute.')
         # by way of a small page: the tab remembers how it came in, so that it can go in again by itself if the server loses the class (first.py)
         to = url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true', **IN, **({} if teacher else CHILD), **({'userID': 'lms-' + id} if id else {}))
         self.out(200, '<!doctype html><title>Class</title><body style="background:#102133"><script>try{sessionStorage.setItem("sn-way",location.pathname+location.search)}catch(e){}location.replace(' + json.dumps(to).replace('<', '\\u003c') + ')</script><noscript><a href="' + html.escape(to, True) + '">Go into the class</a></noscript>')
 if __name__ == '__main__':
     if LMS: os.makedirs(WAIT, mode=0o700, exist_ok=True); threading.Thread(target=deliver, daemon=True).start()
+    if film: threading.Thread(target=film.keeper, args=(lambda i: ask('publishRecordings', recordID=i, publish='false'),), daemon=True).start()
     ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', 8099))), H).serve_forever()

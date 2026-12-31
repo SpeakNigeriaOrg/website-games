@@ -2,3 +2,5 @@
 location /class-slides/ { alias /var/www/class-slides/; brotli_static on; gzip_static on; add_header Cache-Control no-cache; add_header X-Robots-Tag noindex; }
 location /class-slides/b/ { alias /var/www/class-slides/b/; brotli_static on; gzip_static on; add_header Cache-Control "public, max-age=31536000, immutable"; }
 location /class-slides/p/ { alias /var/www/class-slides/p/; add_header Cache-Control "public, max-age=31536000, immutable"; }
+# the film of a recorded class: only trial.py can hand it out
+location /class-films/ { internal; alias /var/lib/class-films/; }

@@ -15,11 +15,12 @@ import { connect } from './link.js';
 import { worker } from './keep/start.js';
 import { apart, back } from './again.js';
 import { recorder } from './log.js';
-const log = recorder(), record = (from) => users.find((u) => u.id === from)?.ext;
+import { filmer } from './film.js';
+const film = filmer(), log = recorder(), record = (from) => users.find((u) => u.id === from)?.ext;
 const { CLASSES } = new URLSearchParams(location.search).get('course') === 'old' ? await import('./classes/index.js') : course;
 let S = null, me = null, users = [], teachers = [], lesson = null, shown = '', update = null, empty = false, choosing = false, asked = 0, stop = null;
 const lead = () => !!me?.lead, co = () => !!me?.teacher && !me.lead, slide = () => lesson?.slides[S.i], st = () => S.s[S.i], kind = () => KINDS[slide().kind], name = (id) => id === me?.id && lead() ? 'Teacher' : id === 'all' ? 'Everybody' : users.find((u) => u.id === id)?.name ?? S?.n?.[id] ?? 'Somebody';
-let news = '', newsOut = 0, due = 0; const tell = () => { if (!due) due = setTimeout(() => { due = 0; if (lead()) { link.state(S); keepPlace(); } }, 50); draw(); };
+let news = '', newsOut = 0, due = 0; const tell = () => { if (!due) due = setTimeout(() => { due = 0; if (lead()) { link.state(S); keepPlace(); film(S); } }, 50); draw(); };
 /** The leading teacher's own device remembers for three hours where the class is. If the class server loses the class, the new one offers to go on from there, with everybody's turns (again.js finds the children by name). */
 const keepPlace = () => { try { if (S.c && S.i && lesson?.c === S.c) { if (S.i < lesson.slides.length - 1) localStorage.stopped = JSON.stringify({ at: Date.now(), S }); else delete localStorage.stopped; } } catch { /* a browser that keeps nothing */ } };
 const place = (() => { try { const o = JSON.parse(localStorage.stopped ?? 'null'); if (o && Date.now() - o.at < 108e5 && o.S.v === 2) return o.S; delete localStorage.stopped; } catch { /* nothing kept */ } return null; })();

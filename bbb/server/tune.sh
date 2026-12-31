@@ -24,7 +24,10 @@ echo tuned
 # System updates (they may restart services) in the late evening, never at the morning start or during a class.
 for t in "apt-daily 22:15" "apt-daily-upgrade 22:30"; do set -- $t; d=/etc/systemd/system/$1.timer.d; mkdir -p $d
   printf '[Timer]\nOnCalendar=\nOnCalendar=*-*-* %s America/Chicago\nRandomizedDelaySec=0\nPersistent=false\n' $2 > $d/when.conf; done
-systemctl daemon-reload; systemctl restart apt-daily.timer apt-daily-upgrade.timer
+# The daily clean-up of the system and of BigBlueButton (old raw recordings, logs) is meant for 6:25 in the morning, when this machine is off: so it would never run, and the disk would fill.
+printf '[Unit]\nDescription=The daily clean-up\n[Service]\nType=oneshot\nNice=19\nExecStart=/usr/bin/run-parts /etc/cron.daily\n' > /etc/systemd/system/class-daily.service
+printf '[Timer]\nOnCalendar=*-*-* 22:45 America/Chicago\nPersistent=false\n[Install]\nWantedBy=timers.target\n' > /etc/systemd/system/class-daily.timer
+systemctl daemon-reload; systemctl restart apt-daily.timer apt-daily-upgrade.timer; systemctl enable --now class-daily.timer
 # HTTP/2: one connection for all the small files. An update of BigBlueButton may bring its own files back, so this looks each time.
 H=/etc/haproxy/haproxy.cfg; B=/etc/nginx/sites-available/bigbluebutton
 if grep -q 'alpn http/1.1,stun.turn' $H || grep -qE 'listen (127.0.0.1|\[::1\]):82( proxy_protocol)?;' $B; then cp -p $H /root/haproxy.last; cp -p $B /root/nginx.last

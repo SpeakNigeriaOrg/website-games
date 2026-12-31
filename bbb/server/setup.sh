@@ -21,7 +21,7 @@ public:
         - { threshold: 15, profile: low-u15 }
         - { threshold: 20, profile: low-u20 }
 U
-install -m 644 $HERE/trial.py /opt/trial.py; for f in tune.sh update.sh; do install -m 755 $HERE/$f /opt/class-$f; done; for f in first.py smallfonts.py media.py slides.nginx; do install -m 644 $HERE/$f /opt/class-$f; done
+install -m 644 $HERE/trial.py /opt/trial.py; install -m 644 $HERE/film.py /opt/classfilm.py; for f in tune.sh update.sh; do install -m 755 $HERE/$f /opt/class-$f; done; for f in first.py smallfonts.py media.py slides.nginx; do install -m 644 $HERE/$f /opt/class-$f; done
 # the slides belong to a user who may write there and nowhere else
 id classes 2>/dev/null || useradd --system --create-home --home-dir /var/lib/classes --shell /usr/sbin/nologin classes; mkdir -p /var/www/class-slides; chown classes:classes /var/www/class-slides
 install -m 644 $HERE/class-update.service $HERE/class-tune.service /etc/systemd/system/
