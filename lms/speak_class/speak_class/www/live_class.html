@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Live class</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Live class</title><link rel="manifest" href="/live-class.webmanifest"><link rel="icon" href="/live-class-192.png"><link rel="apple-touch-icon" href="/live-class-192.png"><meta name="apple-mobile-web-app-title" content="Live class">
 <style>body{font:20px/1.4 system-ui;max-width:26em;margin:7vh auto;padding:0 1em;color:#2b2118;background:#fff8ec}h1{font-size:1.7rem}a.go{display:flex;justify-content:space-between;align-items:center;gap:1em;margin:.8em 0;padding:.9em 1.1em;border-radius:.7em;background:#28609f;color:#fff;text-decoration:none;font-weight:600}a.go span{flex:none}.at{margin:-.3em 0 1.4em;font-size:.9em}a.back{color:#28609f}</style></head>
 <body><h1>Live class</h1>
 {% for c in classes %}<a class="go" href="/live_class?go={{ c.id | urlencode }}">{{ c.title | e }}<span>{{ "Teach" if c.teacher else "Join" }} ›</span></a>{% if c.at %}<p class="at" data-at="{{ c.at }}"></p>{% endif %}
