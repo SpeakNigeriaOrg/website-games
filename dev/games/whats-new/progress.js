@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-31T08:50', page: 'yoruba/body/', title: 'Body parts: plainer sentences', text: 'The page now opens with four words that have “head” in them, and explains afterwards. About twenty other sentences say more simply what they mean.' },
   { at: '2026-12-31T08:47', page: 'yoruba/body/', title: 'Body parts: one part at a time', text: 'The page now has an idea that holds it together. Yorùbá builds many words out of the parts of the body, and each part has a character: the face is what can be seen, the inside is what cannot, the hand is what people do for each other. New are gossip and support at the back, a baby as “a child of the hand”, making way, deciding, the four patterns that come back, and a game with words that nobody has explained.', look: [['The face and the inside', 'elder'], ['Who is at your back?', 'friends'], ['Guess new words', 'guess']] },
   { at: '2026-12-31T08:37', page: 'slides/', title: 'The last class asks every child', text: 'In class 91 the first question now goes round to all ten children. It stopped after five.' },
   { at: '2026-12-31T08:35', page: 'teachers/course/', title: 'The curriculum at a glance', text: 'One row for each of the 12 units: what the children can do, the new sentence patterns, the new words, and the patterns that return. A chart follows all 53 patterns through the 91 classes, and every class has a lesson plan in the same layout.' },
