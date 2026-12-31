@@ -1,0 +1,159 @@
+{
+ "doctype": "DocType",
+ "name": "Class Consent",
+ "module": "Speak Class",
+ "custom": 0,
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "child_name",
+ "track_changes": 1,
+ "sort_field": "signed_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "student",
+  "child_name",
+  "guardian",
+  "signed_name",
+  "relation",
+  "how",
+  "scan",
+  "signature",
+  "signed_at",
+  "version",
+  "was_draft",
+  "wording",
+  "fingerprint",
+  "withdrawn_at",
+  "withdrawn_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "child_name",
+   "fieldtype": "Data",
+   "label": "Name of the child",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "guardian",
+   "fieldtype": "Link",
+   "label": "Parent or guardian",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "signed_name",
+   "fieldtype": "Data",
+   "label": "Name typed by the signer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "relation",
+   "fieldtype": "Select",
+   "label": "The signer is",
+   "options": "Mother\nFather\nLegal guardian",
+   "reqd": 1
+  },
+  {
+   "fieldname": "how",
+   "fieldtype": "Select",
+   "label": "Signed",
+   "options": "On screen\nOn paper",
+   "default": "On paper",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scan",
+   "fieldtype": "Attach",
+   "label": "Picture of the signed paper",
+   "depends_on": "eval:doc.how=='On paper'"
+  },
+  {
+   "fieldname": "signature",
+   "fieldtype": "Long Text",
+   "label": "Signature",
+   "hidden": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "signed_at",
+   "fieldtype": "Datetime",
+   "label": "Signed at",
+   "in_list_view": 1,
+   "description": "For paper: the day on the paper."
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version of the form",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "was_draft",
+   "fieldtype": "Check",
+   "label": "The form was a draft",
+   "read_only": 1
+  },
+  {
+   "fieldname": "wording",
+   "fieldtype": "Code",
+   "label": "Wording signed",
+   "options": "Markdown",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fingerprint",
+   "fieldtype": "Data",
+   "label": "Fingerprint of the wording and the signature",
+   "read_only": 1
+  },
+  {
+   "fieldname": "withdrawn_at",
+   "fieldtype": "Datetime",
+   "label": "Withdrawn at",
+   "in_list_view": 1,
+   "description": "Fill this in when a parent withdraws. It cannot be undone; they sign again instead."
+  },
+  {
+   "fieldname": "withdrawn_by",
+   "fieldtype": "Link",
+   "label": "Withdrawal entered by",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1
+  },
+  {
+   "role": "Moderator",
+   "read": 1,
+   "report": 1,
+   "create": 1,
+   "write": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "modified": "2026-12-30 23:00:00",
+ "creation": "2026-12-30 23:00:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

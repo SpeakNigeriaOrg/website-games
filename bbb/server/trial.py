@@ -16,6 +16,8 @@ STYLE = '<!doctype html><meta name=viewport content="width=device-width,initial-
 AHEAD = '''<script>addEventListener('load',()=>fetch('/trial/ahead').then(r=>r.json()).then(async l=>{const u=navigator.userAgent,v=/^((?!chrome|android).)*safari/i.test(u)&&+(/Version\\/(\\d+)/.exec(u)||[])[1];for(const f of l){const g=v&&v<16?f.replace(/(bundle\\.[0-9a-f]+)\\.js$/,'$1.safari.js'):f;await fetch(g).then(r=>r.blob()).catch(()=>0)}}).catch(()=>0))</script>'''
 # the name typed last time stands there already, on the same device and nowhere else
 AHEAD += '''<script>{const i=document.querySelector('input[name=name]'),k='class-name';if(i)try{i.value||=localStorage[k]||'';i.form.addEventListener('submit',()=>{localStorage[k]=i.value})}catch{}}</script>'''
+# a link opened inside WhatsApp, Facebook, Gmail and the like: their built-in browsers often refuse the camera and the microphone (the same script is in the two pages of lms/)
+AHEAD += '''<script>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u);if(/FBA[NV]|FB_IAB|Instagram|WhatsApp|Messenger|Snapchat|TikTok|musical_ly|MicroMessenger| Line\\/|Telegram|GSA\\/|; wv\\)/.test(u)||(ios&&!/Safari\\//.test(u))){const b=document.createElement('div'),to=ios?'Safari':'Chrome';b.id='inapp';b.innerHTML='<b>Open this page in '+to+'</b><br>You opened it inside another app. There the camera and the microphone often do not work.<br><a>Open in '+to+'</a> <button type=button>Copy the link</button>';b.style.cssText='margin:0 0 1em;padding:.8em 1em;border:3px solid #c2410c;border-radius:.6em;background:#ffe3c2';b.querySelector('a').href=ios?location.href.replace(/^https/,'x-safari-https'):'intent://'+location.href.replace(/^https:..|#.*/g,'')+'#Intent;scheme=https;package=com.android.chrome;end';b.querySelector('button').onclick=e=>navigator.clipboard.writeText(location.href).then(()=>{e.target.textContent='Copied. Paste it in '+to});document.body.prepend(b)}}</script>'''
 def ahead(): # what a device needs for the class: fetched while somebody types their name, or tries out their phone (slides/ready.js)
     out, at = [], os.environ.get('FILES', '')
     try:
@@ -27,7 +29,9 @@ def ahead(): # what a device needs for the class: fetched while somebody types t
 def url(call, **q):
     s = urllib.parse.urlencode(q); return f'{API}/{call}?{s}&checksum=' + hashlib.sha256((call + s + SECRET).encode()).hexdigest()
 def ask(call, **q):
-    with urllib.request.urlopen(url(call, **q), timeout=20) as r: return X.fromstring(r.read())
+    with urllib.request.urlopen(url(call, **q), timeout=20) as r: a = X.fromstring(r.read())
+    if call == 'getMeetings' and a.findtext('returncode') != 'SUCCESS': raise OSError('BigBlueButton: ' + (a.findtext('messageKey') or 'no')) # or everybody would wait for a teacher who is there
+    return a
 def tidy(name): return re.sub(r'\s+', ' ', name).strip()[:40]
 def code(name): # the same name in any capitals is the same class
     n = tidy(name).casefold(); return '' if n in ('', MAIN.casefold()) else hmac.new(SECRET.encode(), b'class ' + n.encode(), hashlib.sha256).hexdigest()[:10]
@@ -51,27 +55,53 @@ CHILD = {'userdata-bbb_show_public_chat_on_login': 'false', 'userdata-bbb_show_p
 # where everybody comes when the class is over, or when somebody pressed the red button by accident
 BYE = STYLE + '''<title>Ó dàbọ̀!</title><h1 lang="yo">Ó dàbọ̀!</h1><p>You have left the class.</p><button id=b hidden>Go back into the class</button><script>try{const w=sessionStorage.getItem('sn-way');if(w&&w.startsWith('/trial/')){b.hidden=false;b.onclick=()=>location.replace(w)}}catch(e){}</script>'''
 def signed(d): return hmac.new(KEY.encode(), d.encode(), hashlib.sha256).hexdigest()
-def passed(q): # what a pass that the LMS signed says, or {}
+def passed(q, late=0): # what a pass that the LMS signed says, or {}; late: so many seconds longer
     d = q.get('d', ''); w = {}
     if KEY and hmac.compare_digest(signed(d).encode(), q.get('s', '').encode()): w = json.loads(base64.urlsafe_b64decode(d + '=' * (-len(d) % 4)))
-    return w if w.get('until', 0) > time.time() else {}
-def deliver(): # hands the answers on to the LMS, the oldest first; what it could not take is tried again
+    return w if w.get('until', 0) + late > time.time() else {}
+def call(what, d): # one signed question to the LMS
+    r = urllib.request.Request(LMS + '/api/method/speak_class.' + what, json.dumps({'d': d, 's': signed(d)}).encode(), {'Content-Type': 'application/json'})
+    with urllib.request.urlopen(r, timeout=15 if what == 'results.take' else 4) as a: return json.load(a).get('message')
+def still(d, teacher): # may this person still go in? The LMS knows: a parent may have withdrawn, a student may have left. If it is away, the pass is enough; if it answers with a fault, only a teacher goes in
+    if not LMS: return True
+    try: return call('handoff.still', d) is not False
+    except urllib.error.HTTPError as e: print('LMS, who may go in: fault', e.code, flush=True); return teacher or e.code in (502, 503, 504)
+    except Exception as e: print('LMS, who may go in: away,', type(e).__name__, flush=True); return True
+GIVEUP = 3 * 86400
+def deliver(once=False): # hands the answers on to the LMS, the oldest first. What it does not take is tried again, ever more seldom, and never stands in the way of the others; after three days it is put aside for a person to look at (.refused; renamed to .json it is tried again)
+    tries = {}
     while True:
-        try:
-            for f in sorted(os.listdir(WAIT)):
-                if not f.endswith('.json'): continue
-                p = os.path.join(WAIT, f); d = open(p, encoding='utf-8').read()
-                r = urllib.request.Request(LMS + '/api/method/speak_class.results.take', json.dumps({'d': d, 's': signed(d)}).encode(), {'Content-Type': 'application/json'})
-                try: urllib.request.urlopen(r, timeout=15).read(); os.remove(p)
-                except urllib.error.HTTPError as e:
-                    if e.code not in (400, 403, 417): raise
-                    os.replace(p, p[:-5] + '.refused') # looked at by a person; the others go on
-        except OSError: time.sleep(20)
+        for f in sorted(os.listdir(WAIT)) if os.path.isdir(WAIT) else []:
+            if not f.endswith('.json') or tries.get(f, (0, 0))[1] > time.time(): continue
+            p = os.path.join(WAIT, f)
+            try: call('results.take', open(p, encoding='utf-8').read()); os.remove(p); tries.pop(f, 0)
+            except Exception as e:
+                n = tries.get(f, (0, 0))[0] + 1; tries[f] = (n, time.time() + min(20 * 2 ** n, 3600)); print('LMS did not take', f, type(e).__name__, getattr(e, 'code', ''), flush=True)
+                try:
+                    if isinstance(e, (urllib.error.HTTPError, ValueError)) and time.time() - os.path.getmtime(p) > GIVEUP: os.replace(p, p[:-5] + '.refused')
+                except OSError: pass
+        if once: return
         time.sleep(3)
+def health(): # for whoever looks after the server, and for a watching program: is everything that a class needs there?
+    out = {'classes': True, 'lms': not LMS, 'waiting': 0, 'refused': 0}
+    try: running()
+    except Exception: out['classes'] = False
+    if LMS:
+        try: out['lms'] = call('handoff.hello', 'hello') == 'hello'
+        except Exception: pass
+        for f in os.listdir(WAIT) if os.path.isdir(WAIT) else []: out['waiting'] += f.endswith('.json'); out['refused'] += f.endswith('.refused')
+    return out
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
+    cookie = ''
+    def known(self, d, w): # a pass is for the device that uses it first: within ten minutes of being made it leaves a mark there, later it needs that mark. A copied address is then worth nothing
+        n = 'sn' + hashlib.sha256(d.encode()).hexdigest()[:16]; v = signed('device ' + d)[:32]
+        if re.search(rf'(?:^|; ){n}={v}(?:;|$)', self.headers.get('Cookie', '')): return True
+        if time.time() > w.get('made', w['until']) + 600: return False
+        self.cookie = f"{n}={v}; Path=/trial/; Max-Age={max(60, int(w['until'] - time.time()))}; Secure; HttpOnly; SameSite=Lax"; return True
     def out(self, status, body='', to=None, kind='text/html; charset=utf-8'):
         self.send_response(status); self.send_header('Content-Type', kind); self.send_header('Cache-Control', 'no-store'); self.send_header('X-Robots-Tag', 'noindex'); self.send_header('Referrer-Policy', 'no-referrer')
+        if self.cookie: self.send_header('Set-Cookie', self.cookie)
         if to: self.send_header('Location', to)
         self.end_headers(); self.wfile.write(body.encode())
     def do_GET(self):
@@ -79,12 +109,14 @@ class H(BaseHTTPRequestHandler):
         except (OSError, X.ParseError): self.out(503, STYLE + '<meta http-equiv=refresh content=8><title>One moment</title><h1>One moment</h1><p>The class server is still starting. This page tries again by itself.</p>')
     def registered(self, q): # somebody the LMS sends, with a pass it has signed (lms/speak_class/handoff.py): their registered name, their class, teacher or student
         w = passed(q)
-        if not w: return self.out(403, STYLE + '<title>Class</title><h1>Please go in again</h1><p>Open your learning page and press Join.</p>')
+        if not w or not self.known(q['d'], w): return self.out(403, STYLE + '<title>Class</title><h1>Please go in again</h1><p>Open your learning page and press Join.</p>')
+        if not still(q['d'], w['teacher']): return self.out(403, STYLE + '<title>Class</title><h1>You cannot go in just now</h1><p>Open your learning page to see why.</p>')
         c = code('lms ' + w['class'])
-        if not w['teacher'] and c not in running(): return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>' + AHEAD)
+        if not w['teacher'] and not running().get(c, ('', []))[1]: # never children without a teacher
+            return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>' + AHEAD)
         self.enter(c, tidy(w['title']) or MAIN, tidy(w['name']), w['teacher'], w['teacher'], '', w.get('id', ''))
     def do_POST(self): # the answers of a class, from the page of the teacher who leads (dev/games/slides/log.js); only with a teacher's pass
-        u = urllib.parse.urlparse(self.path); w = passed({k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}); n = int(self.headers.get('Content-Length') or 0)
+        u = urllib.parse.urlparse(self.path); w = passed({k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}, 86400); n = int(self.headers.get('Content-Length') or 0)
         if u.path != '/trial/results' or not w.get('teacher') or not LMS: return self.out(403, 'No')
         if not 0 < n < 300000: return self.out(413, 'Too much')
         try: rows = json.loads(self.rfile.read(n)); assert isinstance(rows, list)
@@ -93,6 +125,7 @@ class H(BaseHTTPRequestHandler):
     def answer(self):
         u = urllib.parse.urlparse(self.path); q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}; name = tidy(q.get('name', '')); parts = u.path.strip('/').split('/')
         if parts == ['trial', 'ahead']: return self.out(200, json.dumps(ahead()), kind='application/json')
+        if parts == ['trial', 'health']: h = health(); return self.out(200 if h['classes'] and h['lms'] and not h['refused'] else 503, json.dumps(h), kind='application/json')
         if parts == ['trial', 'bye']: return self.out(200, BYE)
         if parts == ['trial', 'lms']: return self.registered(q)
         teacher, student = parts == ['trial', LEAD], parts[:2] == ['trial', GUEST] and len(parts) in (2, 3)
@@ -101,7 +134,7 @@ class H(BaseHTTPRequestHandler):
             c = parts[2] if len(parts) == 3 else ''
             if c and not re.fullmatch(r'[0-9a-f]{10}', c): return self.out(404, 'Not found')
             if not name: return self.out(200, STYLE + '<title>Class</title><h1>Your class</h1><form><input name=name placeholder="Your name" required maxlength=40 aria-label="Your name"><button>Join</button></form>' + AHEAD)
-            if c and c not in running(): return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>' + AHEAD)
+            if c and not running().get(c, ('', []))[1]: return self.out(200, STYLE + '<meta http-equiv=refresh content=6><title>Class</title><h1>Your teacher is not here yet</h1><p>Wait a moment. The class opens by itself.</p>' + AHEAD)
             title = MAIN
         else:
             title = tidy(q.get('other', '')) or tidy(q.get('class', ''))
@@ -116,7 +149,7 @@ class H(BaseHTTPRequestHandler):
         self.enter(c, title, name, teacher, not (student and c), f'The link for your students: {guests(c)}')
     def enter(self, c, title, name, teacher, opens, note, id=''):
         if opens:
-            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation,breakoutRooms,polls,quizzes,sharedNotes,learningDashboard,externalVideos', audioBridge='bbb-webrtc-sfu', meetingExpireWhenLastUserLeftInMinutes=10, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=note, pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
+            made = ask('create', meetingID=meeting(c), name=title, moderatorPW=MP, attendeePW=AP, record='false', autoStartRecording='false', allowStartStopRecording='false', userCameraCap=1, disabledFeatures='presentation,breakoutRooms,polls,quizzes,sharedNotes,learningDashboard,externalVideos', audioBridge='bbb-webrtc-sfu', meetingExpireWhenLastUserLeftInMinutes=10, endWhenNoModerator='true', endWhenNoModeratorDelayInMinutes=5, logoutURL=f'https://{HOST}/trial/bye', moderatorOnlyMessage=note, pluginManifests=json.dumps([{'url': f'https://{HOST}/class-slides/plugin/manifest.json'}]))
             if made.findtext('returncode') != 'SUCCESS': return self.out(502, 'The class could not be started. Please try again in a minute.')
         # by way of a small page: the tab remembers how it came in, so that it can go in again by itself if the server loses the class (first.py)
         to = url('join', meetingID=meeting(c), fullName=name, password=MP if teacher else AP, redirect='true', **IN, **({} if teacher else CHILD), **({'userID': 'lms-' + id} if id else {}))

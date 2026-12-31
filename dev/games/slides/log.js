@@ -7,12 +7,14 @@ import { W } from './words.js';
 import { plain } from './ui.js';
 const KEEP = 'class-unsent', word = (g, kind) => { if (typeof g === 'number') return kind === 'lay' ? String(g) : ''; const l = String(g ?? '').split(/[+/]/).map((w) => W[w]?.yo); return l.every(Boolean) ? l.join(' ') : ''; };
 export function recorder() {
-  let rows = {}, timer = 0, busy = false; try { rows = JSON.parse(localStorage[KEEP] ?? '{}'); } catch { /* nothing kept */ }
+  let rows = {}, timer = 0, busy = false; const no = {}; try { rows = JSON.parse(localStorage[KEEP] ?? '{}'); } catch { /* nothing kept */ }
   const pass = () => { try { const w = sessionStorage.getItem('sn-way') ?? ''; return w.startsWith('/trial/lms?') ? w.slice(11) : ''; } catch { return ''; } };
   const save = () => { try { if (Object.keys(rows).length) localStorage[KEEP] = JSON.stringify(rows); else delete localStorage[KEEP]; } catch { /* no room: it is still in this page */ } };
   const later = (ms) => { clearTimeout(timer); timer = setTimeout(send, ms); };
-  async function send() { if (busy) return later(1000); const p = pass(), mine = Object.entries(rows).filter(([, r]) => r.pass === p).slice(0, 200); if (!p || !mine.length) return; busy = true; let ok = false;
-    try { const a = await fetch('/trial/results?' + p, { method: 'POST', body: JSON.stringify(mine.map(([key, { pass, ...r }]) => ({ key, ...r }))) }); ok = a.ok; if (a.status === 403) for (const [k] of mine) delete rows[k]; } catch { /* later */ }
+  // each answer goes with the pass under which it was given: a teacher who came in again has a new one, and the class server takes an old one a day longer
+  async function send() { if (busy) return later(1000); const all = Object.entries(rows), p = all.find(([, r]) => r.pass && (r.at > Date.now() - 2 * 864e5) && !(no[r.pass] > Date.now()))?.[1].pass, mine = all.filter(([, r]) => r.pass === p).slice(0, 200);
+    for (const [k, r] of all) if (!r.pass || r.at < Date.now() - 2 * 864e5) delete rows[k]; if (!p) { save(); if (Object.keys(rows).length) later(60000); return; } busy = true; let ok = false;
+    try { const a = await fetch('/trial/results?' + p, { method: 'POST', body: JSON.stringify(mine.map(([key, { pass, ...r }]) => ({ key, ...r }))) }); ok = a.ok; if (a.status === 403 || a.status === 400) no[p] = Date.now() + 6e5; } catch { /* later */ }
     busy = false; if (ok) for (const [k, r] of mine) if (rows[k] === r) delete rows[k]; save(); if (Object.keys(rows).length) later(ok ? 1000 : 20000); }
   addEventListener('pagehide', save); if (Object.keys(rows).length) later(5000);
   const put = (key, r, first) => { const p = pass(); if (!p || (first && done.has(key))) return; done.add(key); rows[key] = { ...r, at: Date.now(), pass: p }; save(); later(4000); }, done = new Set();

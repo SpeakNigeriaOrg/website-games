@@ -1,0 +1,78 @@
+{
+ "doctype": "DocType",
+ "name": "Class Learner",
+ "module": "Speak Class",
+ "custom": 0,
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "student_name",
+ "track_changes": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "field_order": [
+  "student",
+  "student_name",
+  "guardian",
+  "adult"
+ ],
+ "fields": [
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "in_list_view": 1,
+   "fetch_from": "student.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "guardian",
+   "fieldtype": "Link",
+   "label": "Parent or guardian",
+   "options": "User",
+   "in_list_view": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "adult",
+   "fieldtype": "Check",
+   "label": "Is an adult",
+   "in_list_view": 1,
+   "description": "An adult learner needs no form from a parent."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Moderator",
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "modified": "2026-12-30 23:00:00",
+ "creation": "2026-12-30 23:00:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

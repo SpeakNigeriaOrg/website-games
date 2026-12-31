@@ -1,0 +1,75 @@
+{
+ "doctype": "DocType",
+ "name": "Class Consent Form",
+ "module": "Speak Class",
+ "custom": 0,
+ "engine": "InnoDB",
+ "autoname": "format:Version {version}",
+ "naming_rule": "Expression",
+ "track_changes": 1,
+ "sort_field": "version",
+ "sort_order": "DESC",
+ "field_order": [
+  "version",
+  "draft",
+  "sign_again",
+  "wording"
+ ],
+ "fields": [
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "read_only": 1,
+   "in_list_view": 1,
+   "unique": 1,
+   "no_copy": 1,
+   "description": "Given by itself: the newest version is the one in force."
+  },
+  {
+   "fieldname": "draft",
+   "fieldtype": "Check",
+   "label": "Still a draft",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sign_again",
+   "fieldtype": "Check",
+   "label": "Everybody has to sign again",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Leave this off only for a correction that changes nothing in the meaning: signatures of the version before then still count."
+  },
+  {
+   "fieldname": "wording",
+   "fieldtype": "Code",
+   "label": "Wording",
+   "options": "Markdown",
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Moderator",
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "modified": "2026-12-30 23:00:00",
+ "creation": "2026-12-30 23:00:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

@@ -1,10 +1,11 @@
 """What the students answered in the live classes. The class server sends it (bbb/server/trial.py, deliver), signed with the shared key; it is kept as Class Answer, one for each question and student.
 Kept only for the batches in class_results_batches of site_config.json: a class is added there once its families have agreed."""
 import hashlib, hmac, json
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import frappe
+from speak_class import consent
 from speak_class.handoff import my_classes, number
 
 OUTCOME = {True: "Right", False: "Wrong"}
@@ -17,6 +18,7 @@ def take(d, s):
     told = json.loads(d); batch = told["class"]
     if batch not in (frappe.conf.class_results_batches or []): return {"kept": 0}
     people = {number(u): u for u in frappe.get_all("LMS Batch Enrollment", {"batch": batch}, pluck="member")}
+    may = consent.states(people.values()); people = {n: u for n, u in people.items() if may[u].state in ("adult", "signed")}  # no form, or withdrawn: nothing is kept
     zone, kept = ZoneInfo(frappe.utils.get_system_timezone()), 0
     text = lambda v, n: str(v or "")[:n]
     for r in told["rows"]:
@@ -28,9 +30,19 @@ def take(d, s):
         old = frappe.db.get_value("Class Answer", {"answer_key": row["answer_key"]}, ["name", "answered_at"], as_dict=True)
         if old:
             if old.answered_at <= row["answered_at"]: frappe.db.set_value("Class Answer", old.name, row)
-        else: frappe.get_doc({"doctype": "Class Answer", **row}).insert(ignore_permissions=True)
+        if r.get("kind") == "here": attended(user, batch, row["answered_at"])
+        if not old: frappe.get_doc({"doctype": "Class Answer", **row}).insert(ignore_permissions=True)
         kept += 1
     return {"kept": kept}
+
+
+def attended(user, batch, at):
+    """the LMS's own attendance of the planned class that was on at this time, if one was: or it would count everybody as absent"""
+    for c in frappe.get_all("LMS Live Class", {"batch_name": batch, "date": at.date()}, ["name", "date", "time", "duration"], ignore_permissions=True):
+        start = datetime.combine(c.date, datetime.min.time()) + c.time; end = start + timedelta(minutes=c.duration or 30)
+        if not start - timedelta(minutes=30) <= at <= end + timedelta(minutes=30) or frappe.db.exists("LMS Live Class Participant", {"live_class": c.name, "member": user}): continue
+        frappe.get_doc({"doctype": "LMS Live Class Participant", "live_class": c.name, "member": user, "joined_at": at, "left_at": max(at, end), "duration": max(0, int((end - at).total_seconds() // 60))}).insert(ignore_permissions=True)
+        frappe.db.set_value("LMS Live Class", c.name, "attendees", frappe.db.count("LMS Live Class Participant", {"live_class": c.name}))
 
 
 def taught(user):

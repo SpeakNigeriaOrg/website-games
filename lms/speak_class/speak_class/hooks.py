@@ -6,3 +6,6 @@ app_license = "MIT"
 required_apps = ["lms"]
 override_doctype_class = {"LMS Live Class": "speak_class.live.LiveClass"}
 override_doctype_dashboards = {"User": "speak_class.dashboard.user"}
+after_migrate = ["speak_class.consent.first_form"]
+doc_events = {"Email Queue": {"before_insert": "speak_class.mail.to_guardians"}}
+scheduler_events = {"cron": {"20 8-22 * * *": ["speak_class.watch.look"]}}
