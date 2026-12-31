@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-31T03:16', page: 'slides/', title: 'Class 60: a better sentence on the stage', text: 'Mother and Grandfather now laugh on the stage. The sentence there before said that they were giving, but not what.' },
   { at: '2026-12-31T03:10', page: 'slides/', title: 'The live classes: more room on the teacher’s screen', text: 'The green button that tells a teacher the microphone is off was squeezed into a corner and took space from the slide. It is one line now.' },
   { at: '2026-12-31T02:58', page: 'teachers/course/', title: 'For teachers: prepare a class in three minutes', text: 'All 91 classes stand on one page that you can print. Touch a class to see what to say aloud, where children may get stuck, what to leave out when time is short, and what to ask about last week. Two more pages explain why the classes come in this order and where each word comes back.' },
   { at: '2026-12-31T02:53', page: 'slides/', title: 'The live classes: words are put together where you can see it, and sentences come back more often', text: 'When two words become one, the letters now come down from their cards, change places and join. Children can say can, but, because, how many and where are you going much earlier, and meet them again in later classes. In the riddle class they ask riddles of their own.' },
