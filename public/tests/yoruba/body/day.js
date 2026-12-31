@@ -185,13 +185,20 @@ class Places extends Space {
   back() { room(this.W, this.top - 14); this.ground(); } ground() { const y = this.top + 14; paint(rect(-4, y, this.W + 8, this.H - y + 4, 0), mix(T.green, T.yellow, .35), { dir: 2, bw: 12, coat: 1.4 }); }
   /** the places lie close together on a small screen: a finger means the one it is nearest to */
   nearest(e) { const r = this.box.getBoundingClientRect(), x = (e.clientX - r.left) / this.k, y = (e.clientY - r.top) / this.k, far = ([a, b]) => Math.hypot(a - x, b - y); return Object.keys(this.dots).reduce((a, b) => (far(this.dots[b]) < far(this.dots[a]) ? b : a)); }
-  him(pose, lit, at) { const x = this.W / 2, s = this.s, y = Math.round(106 * s) + 20; this.dots = {}; boy(x, y + 334 * s, s, pose); for (const [k, [[a0, b0]]] of Object.entries(this.places)) { const [a, b] = at?.(k) ?? [a0, b0], X = x + a * s, Y = y + b * s; this.dots[k] = [X, Y]; if (k !== lit) { reseed(2); dab(X, Y, 6.4, 6.4, T.black); dab(X, Y, 4.8, 4.8, NOTE); } const w = ['ear', 'tooth', 'neck', 'shoulder', 'back', 'nose', 'chest'].includes(k) ? 40 : 56, q = this.spot('sore', k, X - w / 2, Y - w / 2, w, w, this.label(k), (e) => this.pick(e.detail ? this.nearest(e) : k)); q.style.zIndex = w === 40 ? 1 : 0; } return [x, y]; }
+  him(pose, lit, at) { const x = this.W / 2, s = this.s, y = Math.round(106 * s) + 20; this.dots = {}; boy(x, y + 334 * s, s, pose); for (const [k, [[a0, b0]]] of Object.entries(this.places)) { const [a, b] = at?.(k) ?? [a0, b0], X = x + a * s, Y = y + b * s; this.dots[k] = [X, Y]; if (k !== lit) { reseed(2); dab(X, Y, 6.4, 6.4, T.black); dab(X, Y, 4.8, 4.8, NOTE); } const w = ['ear', 'tooth', 'neck', 'shoulder', 'back', 'nose', 'chest', 'face', 'mouth', 'body'].includes(k) ? 40 : 56, q = this.spot('sore', k, X - w / 2, Y - w / 2, w, w, this.label(k), (e) => this.pick(e.detail ? this.nearest(e) : k)); q.style.zIndex = w === 40 ? 1 : 0; } return [x, y]; }
   show(k, row) { this.key = k; this.row = row; this.on = null; this.size(); this.live.textContent = `${row.words.map((w) => w.yo).join(' ')}: ${row.en}`; this.bump('m', 520); if (!this.quiet) this.all(); }
 }
 class Hurt extends Places {
   init() { this.places = SORE; this.key = 'head'; this.row = DATA.hurt.head; } label(k) { return DATA.hurt[k].en; } pick(k) { this.show(k, DATA.hurt[k]); }
   draw() { const s = this.s, [[px, py], pose] = SORE[this.key], h = this.hop('m'), lift = this.key === 'knee' || this.key === 'foot' ? (pose.legN ?? 0) : 0;
     const [x, y] = this.him({ eye: 'squeeze', mouth: 'wince', brow: -2, ...pose, hr: (pose.hr ?? 0) + h * 4 }, this.key, (k) => k === 'hand' ? [(pose.nx ?? 64) + 2, (pose.ny ?? 104) + 8] : null), X = x + px * s, Y = y + (py - lift) * s, r = 20 + h * 8; reseed(5); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, q = i % 2 ? 7 : 12; line([[X + Math.cos(a) * r, Y + Math.sin(a) * r], [X + Math.cos(a) * (r + q), Y + Math.sin(a) * (r + q)]], T.red, 4, { even: 1 }); } this.boards(); }
+}
+const KEYS = { head: [4, -92], face: [-30, -46], ear: [46, -44], mouth: [-12, -8], back: [-32, 52], body: [10, 44], inside: [2, 92], hand: [66, 112], foot: [12, 322] };
+/** the opening of the main section: what each part gives */
+class Open extends Places {
+  init() { this.places = Object.fromEntries(Object.entries(KEYS).map(([k, p]) => [k, [p]])); this.key = 'head'; this.row = DATA.open.head; this.like = Object.values(DATA.open); this.tells = [...document.querySelectorAll('#open-tells > div')]; }
+  label(k) { return DATA.open[k].en; } pick(k) { this.tells.forEach((d) => d.classList.toggle('on', d.dataset.k === k)); this.show(k, DATA.open[k]); }
+  draw() { const [x, y] = this.him({ mouth: 'smile', gx: .2 }, this.key), [a, b] = KEYS[this.key]; mark(x + a * this.s, y + b * this.s, 15 + this.hop('m') * 7); this.boards(); }
 }
 /** he puts his hand where the reader touches */
 class Touch extends Places {
@@ -209,7 +216,9 @@ class Play extends Touch {
 }
 
 /** a word that nobody has explained: its old words stand there, and it is made when the reader has found out what it means */
-class Guess extends Grow {
+/** short words are written large, so the marks above them need more room at the top */
+class Grown extends Grow { plan() { super.plan(); if (this.z > .42) { this.H += 14; this.top += 14; this.line = this.line.map((y) => y + 14); } } }
+class Guess extends Grown {
   init() { this.n ??= 0; this.q = DATA.guess[this.n]; this.right = false; this.box.dataset.word = this.q.word; this.anim.t = 0; super.init(); this.says = document.getElementById('guess-says'); this.next = document.getElementById('guess-next'); this.says.textContent = 'What is it?'; this.next.hidden = true; this.next.onclick = () => { hush(); this.n = (this.n + 1) % DATA.guess.length; this.init(); this.size(); };
     document.getElementById('guess-choices').replaceChildren(...this.q.choices.map((c, i) => Object.assign(document.createElement('button'), { type: 'button', textContent: c, onclick: (e) => this.choose(i, e.currentTarget) }))); }
   spot(kind, id, x, y, w, h, label, fn) { return super.spot(kind, id, x, y, w, h, this.right ? label : `${this.w.of.map((o) => o.yo + (o.en ? ', ' + o.en : '')).join(' and ')}. What do they make?`, fn); }
@@ -218,10 +227,10 @@ class Guess extends Grow {
 }
 
 links(); for (const a of document.querySelectorAll('a[data-k]')) a.onclick = (e) => { e.preventDefault(); window.PAGE.say(a.dataset.k); };
-await start({ moments: Moments, grow: Grow, chart: Chart, touch: Touch, play: Play, birds: Birds, land: Land, hurt: Hurt, shoes: Shoes, find: Find, elder: Elder, guess: Guess }, '.look');
+await start({ moments: Moments, grow: Grown, chart: Chart, touch: Touch, play: Play, birds: Birds, land: Land, hurt: Hurt, shoes: Shoes, find: Find, elder: Elder, guess: Guess, open: Open }, '.look');
 nav();
 { const bar = document.querySelector('.where'); new MutationObserver(() => { const a = bar.querySelector('[aria-current]'); if (a) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: still ? 'instant' : 'smooth' }); }).observe(bar, { subtree: true, attributeFilter: ['aria-current'] }); } // the strip is wider than a phone, so it follows the reader
 let tall; addEventListener('resize', () => { clearTimeout(tall); tall = setTimeout(() => { for (const s of scenes) if (Math.abs(s.box.clientWidth - s.k * s.W) > 1) s.size(); }, 300); }); // a window that only gets lower makes the pictures smaller too
 const step = async (s, ...l) => { for (const [ms, f] of l) { await new Promise((r) => setTimeout(r, still ? 10 : ms)); if (!s.quiet) return; f(); } }; // one thing after another by itself, until the reader takes over
-window.BODY = { ready: true, DATA, scenes, demo: demo(scenes, { chart() { }, play() { }, find() { }, guess() { }, touch: (s) => step(s, [200, () => s.pick('head')], [1900, () => s.pick('nose')], [1900, () => s.pick('knee')]), hurt: (s) => step(s, [600, () => s.pick('knee')], [2200, () => s.pick('belly')]), birds: (s) => step(s, [300, () => s.send(0, 1)], [1500, () => s.send(1, 1)], [1500, () => s.send(2, 1)]), land: (s) => step(s, [600, () => s.pick('road')], [2400, () => s.pick('river')]), shoes: (s) => step(s, [600, () => s.pick('door')], [2600, () => s.pick('bed')]), elder: (s) => step(s, [900, () => s.next()], [1900, () => s.next()]) }) };
+window.BODY = { ready: true, DATA, scenes, demo: demo(scenes, { chart() { }, play() { }, find() { }, guess() { }, open: (s) => step(s, [900, () => s.pick('face')], [2400, () => s.pick('hand')]), touch: (s) => step(s, [200, () => s.pick('head')], [1900, () => s.pick('nose')], [1900, () => s.pick('knee')]), hurt: (s) => step(s, [600, () => s.pick('knee')], [2200, () => s.pick('belly')]), birds: (s) => step(s, [300, () => s.send(0, 1)], [1500, () => s.send(1, 1)], [1500, () => s.send(2, 1)]), land: (s) => step(s, [600, () => s.pick('road')], [2400, () => s.pick('river')]), shoes: (s) => step(s, [600, () => s.pick('door')], [2600, () => s.pick('bed')]), elder: (s) => step(s, [900, () => s.next()], [1900, () => s.next()]) }) };
 if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

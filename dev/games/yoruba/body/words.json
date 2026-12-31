@@ -505,6 +505,62 @@
    ],
    "marks": {}
   },
+  "iseju": {
+   "yo": "ìṣẹ́jú",
+   "en": "minute",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "ṣẹ́",
+     "en": "break"
+    },
+    {
+     "yo": "ojú",
+     "en": "eye",
+     "say": "kit:oju_eye"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {}
+  },
+  "nitori": {
+   "yo": "nítorí",
+   "en": "because",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "ti",
+     "en": "of"
+    },
+    {
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "marks": {}
+  },
   "pinnu": {
    "yo": "pinnu",
    "en": "decide",
@@ -660,27 +716,25 @@
    ],
    "marks": {}
   },
-  "etikun": {
-   "yo": "etíkun",
-   "en": "seaside",
+  "diti": {
+   "yo": "dití",
+   "en": "deaf",
    "of": [
     {
-     "yo": "etí",
-     "en": "edge",
-     "say": "kit:eti_ear"
+     "yo": "di",
+     "en": "block"
     },
     {
-     "yo": "òkun",
-     "en": "sea"
+     "yo": "etí",
+     "en": "ear",
+     "say": "kit:eti_ear"
     }
    ],
    "keep": [
     0,
     1,
-    2,
-    4,
-    5,
-    6
+    3,
+    4
    ],
    "marks": {}
   },
@@ -907,6 +961,20 @@
    "yo": "ẹnu",
    "audio": "audio/5ebbde5e-c303-4ce6-b42b-bd42fd758b3c.mp3"
   },
+  "ex:83408788": {
+   "yo": "Mo fọ àtẹ́lẹsẹ̀ mi lẹ́yìn eré.",
+   "en": "I washed the soles of my feet after playing.",
+   "audio": "audio/ex-83408788-f52b-4276-9ec5-dd1252e15d58.mp3",
+   "at": [
+    0.08,
+    0.35,
+    0.67,
+    1.32,
+    1.43,
+    1.95
+   ],
+   "end": 2.21
+  },
   "ex:465d0445": {
    "yo": "A gbọ́dọ̀ máa fọ eyín wa lẹ́ẹ̀mejì lójúmọ́.",
    "en": "We need to brush our teeth twice daily.",
@@ -936,20 +1004,6 @@
     2.45
    ],
    "end": 2.68
-  },
-  "ex:83408788": {
-   "yo": "Mo fọ àtẹ́lẹsẹ̀ mi lẹ́yìn eré.",
-   "en": "I washed the soles of my feet after playing.",
-   "audio": "audio/ex-83408788-f52b-4276-9ec5-dd1252e15d58.mp3",
-   "at": [
-    0.08,
-    0.35,
-    0.67,
-    1.32,
-    1.43,
-    1.95
-   ],
-   "end": 2.21
   },
   "kit:mo_clean": {
    "yo": "mọ́",
@@ -1077,20 +1131,6 @@
    ],
    "end": 2.21
   },
-  "ex:ed5dea1a": {
-   "yo": "Ọmọ náà gbé ọwọ́ rẹ̀ sókè.",
-   "en": "The child raised his hand up.",
-   "audio": "audio/ex-ed5dea1a-66e9-465c-88b3-1339a0b99c0b.mp3",
-   "at": [
-    0.01,
-    0.33,
-    0.74,
-    1.43,
-    1.91,
-    2.1
-   ],
-   "end": 3.03
-  },
   "ex:277d2fbe": {
    "yo": "Jọ̀wọ́, yí sí apá òsì.",
    "en": "Please, turn to the left.",
@@ -1148,6 +1188,20 @@
     0.93
    ],
    "end": 2
+  },
+  "ex:ed5dea1a": {
+   "yo": "Ọmọ náà gbé ọwọ́ rẹ̀ sókè.",
+   "en": "The child raised his hand up.",
+   "audio": "audio/ex-ed5dea1a-66e9-465c-88b3-1339a0b99c0b.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.74,
+    1.43,
+    1.91,
+    2.1
+   ],
+   "end": 3.03
   },
   "kit:patewo_clap": {
    "yo": "pàtẹ́wọ́",
@@ -1208,6 +1262,163 @@
     0.99
    ],
    "end": 1.56
+  },
+  "ex:3c74ac1d": {
+   "yo": "Ó yẹ kí o mu omi lójoojúmọ́.",
+   "en": "You should drink water every day.",
+   "audio": "audio/ex-3c74ac1d-b914-4c44-9885-0b0cbb486bb8.mp3",
+   "at": [
+    0.07,
+    0.24,
+    0.45,
+    0.53,
+    0.77,
+    1.03,
+    1.23
+   ],
+   "end": 2.05
+  },
+  "ex:cb58e3eb": {
+   "yo": "Mọ̀nàmọ́ná sán ní ojú ọ̀run.",
+   "en": "Lightning flashed across the sky.",
+   "audio": "audio/ex-cb58e3eb-ded8-4728-862c-77713b848cba.mp3",
+   "at": [
+    0.02,
+    0.83,
+    1.23,
+    1.69,
+    2.05
+   ],
+   "end": 2.58
+  },
+  "kit:sinu_into": {
+   "yo": "sínú",
+   "audio": "audio/8548cb46-dacd-422e-a4a6-914a64ea99fa.mp3"
+  },
+  "ex:733a49a1": {
+   "yo": "Mo rí ehoro kan nínú igbó.",
+   "en": "I saw a rabbit in the forest.",
+   "audio": "audio/ex-733a49a1-e30b-4ee1-89a4-c9f4bd7209ea.mp3",
+   "at": [
+    0.08,
+    0.36,
+    0.63,
+    1.31,
+    1.53,
+    1.93
+   ],
+   "end": 2.12
+  },
+  "ex:710fcc2a": {
+   "yo": "Ó da omi sínú ife.",
+   "en": "He poured water into the cup.",
+   "audio": "audio/ex-710fcc2a-d495-4826-9956-a6200c5abc16.mp3",
+   "at": [
+    0.01,
+    0.3,
+    0.58,
+    1.02,
+    1.53
+   ],
+   "end": 2.3
+  },
+  "ex:7671e05a": {
+   "yo": "Mo jókòó sórí àga.",
+   "en": "I sat on the chair.",
+   "audio": "audio/ex-7671e05a-531b-4e95-b73e-109f2d6eddb6.mp3",
+   "at": [
+    0.08,
+    0.64,
+    1.16,
+    1.66
+   ],
+   "end": 2.09
+  },
+  "ex:47cfd9a3": {
+   "yo": "Ọmọ náà ń rín ẹ̀rín nítorí pé ó gbọ́ àwàdà.",
+   "en": "The child is laughing because he/she heard a joke.",
+   "audio": "audio/ex-47cfd9a3-ef70-44d2-a751-ecf0c0679d02.mp3",
+   "at": [
+    0.01,
+    0.26,
+    0.61,
+    0.64,
+    1.05,
+    1.31,
+    1.91,
+    2.11,
+    2.23,
+    2.46
+   ],
+   "end": 3.13
+  },
+  "kit:fowokan_touch": {
+   "yo": "fọwọ́kàn",
+   "audio": "audio/388159a9-c151-4c59-b7f6-afc19e4af432.mp3"
+  },
+  "kit:atelewo_palm": {
+   "yo": "àtẹ́lẹwọ́",
+   "audio": "audio/14b41cce-0555-4027-af34-60821b3e757c.mp3"
+  },
+  "kit:ran_lowo_help": {
+   "yo": "ràn lọ́wọ́",
+   "audio": "audio/9223ab5b-e8ae-46f8-ad78-7a541e5c7235.mp3"
+  },
+  "ex:2ad44fca": {
+   "yo": "Má fọwọ́ kàn án, ó lè bàjẹ́.",
+   "en": "Don’t touch it; it may get damaged.",
+   "audio": "audio/ex-2ad44fca-5551-4304-9046-93aea9033937.mp3",
+   "at": [
+    0.04,
+    0.39,
+    0.78,
+    1.07,
+    1.45,
+    1.66,
+    1.89
+   ],
+   "end": 2.33
+  },
+  "ex:c9d3a403": {
+   "yo": "Àpamọ́wọ́ náà lẹ́wà gan-an.",
+   "en": "The handbag is very beautiful.",
+   "audio": "audio/ex-c9d3a403-001c-41db-8ab4-d1c0f3d83ccf.mp3",
+   "at": [
+    0.01,
+    0.84,
+    1.08,
+    1.59
+   ],
+   "end": 2.35
+  },
+  "ex:3f396f3c": {
+   "yo": "Màmá fọ póò lẹ́yìn tí ọmọ lò ó.",
+   "en": "Mummy washed the potty chair after the child used it.",
+   "audio": "audio/ex-3f396f3c-b5c2-4c69-9191-871487e7ed2c.mp3",
+   "at": [
+    0.01,
+    0.54,
+    0.82,
+    1.29,
+    1.77,
+    2.38,
+    2.83,
+    2.99
+   ],
+   "end": 3.05
+  },
+  "ex:f36094d5": {
+   "yo": "Ẹkùn jẹ́ ẹranko tó lágbára.",
+   "en": "A leopard is a strong animal.",
+   "audio": "audio/ex-f36094d5-cc68-490e-9d77-79676652e020.mp3",
+   "at": [
+    0.07,
+    0.5,
+    0.66,
+    1.08,
+    1.28
+   ],
+   "end": 1.8
   },
   "kit:pele_sorry": {
    "yo": "pẹ̀lẹ́",
@@ -1676,6 +1887,161 @@
    ]
   }
  },
+ "open": {
+  "face": {
+   "en": "Three words with “face”",
+   "words": [
+    {
+     "yo": "ìṣẹ́jú",
+     "en": "minute"
+    },
+    {
+     "yo": "ojúmọ́",
+     "en": "day"
+    },
+    {
+     "yo": "níwájú",
+     "en": "in front of"
+    }
+   ]
+  },
+  "inside": {
+   "en": "Three words with “inside”",
+   "words": [
+    {
+     "yo": "nínú",
+     "en": "in"
+    },
+    {
+     "yo": "ìbínú",
+     "en": "anger"
+    },
+    {
+     "yo": "ìbànújẹ́",
+     "en": "sadness"
+    }
+   ]
+  },
+  "head": {
+   "en": "Three words with “head”",
+   "words": [
+    {
+     "yo": "lórí",
+     "en": "on"
+    },
+    {
+     "yo": "nítorí",
+     "en": "because"
+    },
+    {
+     "yo": "oríire",
+     "en": "good luck"
+    }
+   ]
+  },
+  "hand": {
+   "en": "Three words with “hand”",
+   "words": [
+    {
+     "yo": "ìrànlọ́wọ́",
+     "en": "help"
+    },
+    {
+     "yo": "fọwọ́kàn",
+     "en": "touch"
+    },
+    {
+     "yo": "ọmọ ọwọ́",
+     "en": "baby"
+    }
+   ]
+  },
+  "ear": {
+   "en": "Three words with “ear”",
+   "words": [
+    {
+     "yo": "rántí",
+     "en": "remember"
+    },
+    {
+     "yo": "etídò",
+     "en": "riverside"
+    },
+    {
+     "yo": "etíkun",
+     "en": "seaside"
+    }
+   ]
+  },
+  "mouth": {
+   "en": "Three words with “mouth”",
+   "words": [
+    {
+     "yo": "pinnu",
+     "en": "decide"
+    },
+    {
+     "yo": "fẹnukò",
+     "en": "kiss"
+    },
+    {
+     "yo": "ẹnu ọ̀nà",
+     "en": "doorway"
+    }
+   ]
+  },
+  "back": {
+   "en": "Three words with “back”",
+   "words": [
+    {
+     "yo": "lẹ́yìn",
+     "en": "behind, after"
+    },
+    {
+     "yo": "àtìlẹ́yìn",
+     "en": "support"
+    },
+    {
+     "yo": "ọ̀rọ̀ ẹ̀yìn",
+     "en": "gossip"
+    }
+   ]
+  },
+  "body": {
+   "en": "Three words with “body”",
+   "words": [
+    {
+     "yo": "ìlera",
+     "en": "health"
+    },
+    {
+     "yo": "agbára",
+     "en": "strength"
+    },
+    {
+     "yo": "rọra",
+     "en": "be careful"
+    }
+   ]
+  },
+  "foot": {
+   "en": "Three words with “foot”",
+   "words": [
+    {
+     "yo": "ìgbésẹ̀",
+     "en": "step"
+    },
+    {
+     "yo": "lẹ́sẹ̀kẹsẹ̀",
+     "en": "at once"
+    },
+    {
+     "yo": "péjú pésẹ̀",
+     "en": "come together"
+    }
+   ]
+  }
+ },
  "guess": [
   {
    "word": "ibose",
@@ -1714,17 +2080,55 @@
    "right": 0
   },
   {
-   "word": "etikun",
+   "word": "diti",
    "choices": [
-    "a shell",
-    "the seaside",
-    "a boat"
+    "talkative",
+    "deaf",
+    "tired"
    ],
    "right": 1
   }
  ],
  "moments": {
   "care-0": [
+   {
+    "t": "Feet",
+    "pic": "feet",
+    "act": "Put his feet into the water",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I washed the soles of my feet after playing.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "fọ",
+       "en": "wash"
+      },
+      {
+       "yo": "àtẹ́lẹsẹ̀",
+       "en": "soles"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "lẹ́yìn",
+       "en": "after"
+      },
+      {
+       "yo": "eré",
+       "en": "playing"
+      }
+     ],
+     "say": "ex:83408788"
+    }
+   }
+  ],
+  "care-1": [
    {
     "t": "Teeth",
     "pic": "brush",
@@ -1770,7 +2174,7 @@
     }
    }
   ],
-  "care-1": [
+  "care-2": [
    {
     "t": "Hair",
     "pic": "combing",
@@ -1805,44 +2209,6 @@
       }
      ],
      "say": "ex:9e5a34da"
-    }
-   }
-  ],
-  "care-2": [
-   {
-    "t": "Feet",
-    "pic": "feet",
-    "act": "Put his feet into the water",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "I washed the soles of my feet after playing.",
-     "words": [
-      {
-       "yo": "Mo",
-       "en": "I"
-      },
-      {
-       "yo": "fọ",
-       "en": "wash"
-      },
-      {
-       "yo": "àtẹ́lẹsẹ̀",
-       "en": "soles"
-      },
-      {
-       "yo": "mi",
-       "en": "my"
-      },
-      {
-       "yo": "lẹ́yìn",
-       "en": "after"
-      },
-      {
-       "yo": "eré",
-       "en": "playing"
-      }
-     ],
-     "say": "ex:83408788"
     }
    }
   ],
@@ -2290,44 +2656,6 @@
   ],
   "hands-0": [
    {
-    "t": "Hands up",
-    "pic": "raise",
-    "act": "Pull his hand up",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "The child raised his hand.",
-     "words": [
-      {
-       "yo": "Ọmọ",
-       "en": "child"
-      },
-      {
-       "yo": "náà",
-       "en": "the"
-      },
-      {
-       "yo": "gbé",
-       "en": "lift"
-      },
-      {
-       "yo": "ọwọ́",
-       "en": "hand"
-      },
-      {
-       "yo": "rẹ̀",
-       "en": "his"
-      },
-      {
-       "yo": "sókè",
-       "en": "up"
-      }
-     ],
-     "say": "ex:ed5dea1a"
-    }
-   }
-  ],
-  "hands-1": [
-   {
     "t": "Turn left",
     "pic": "left",
     "act": "Send him to the left",
@@ -2597,6 +2925,44 @@
   ],
   "carry-0": [
    {
+    "t": "Hands up",
+    "pic": "raise",
+    "act": "Pull his hand up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The child raised his hand.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "gbé",
+       "en": "lift"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand"
+      },
+      {
+       "yo": "rẹ̀",
+       "en": "his"
+      },
+      {
+       "yo": "sókè",
+       "en": "up"
+      }
+     ],
+     "say": "ex:ed5dea1a"
+    }
+   }
+  ],
+  "carry-1": [
+   {
     "t": "Carry dishes",
     "pic": "serve",
     "act": "Give him the dishes",
@@ -2624,7 +2990,7 @@
     }
    }
   ],
-  "carry-1": [
+  "carry-2": [
    {
     "t": "Carry the body",
     "pic": "strong",
