@@ -4,6 +4,7 @@
 <body><h1>Live class</h1>
 {% for c in entries %}{% if c.open %}<a class="go" href="/live_class?go={{ c.id | urlencode }}&amp;who={{ c.who }}"><b>{% if c.child %}{{ c.child | e }}: {% endif %}{{ c.title | e }}</b><span>{{ "Teach" if c.teacher else "Join" }} ›</span></a>{% elif c.child %}<a class="go sign" href="/family?child={{ c.student | urlencode }}"><b>{{ c.child | e }}: {{ c.title | e }}</b><span>Sign the form first ›</span></a>{% else %}<div class="wait"><b>{{ c.title | e }}</b><br>{% if c.state == "again" %}The consent form has changed. A parent or guardian has to sign the new one before you can join.{% else %}A parent or guardian has to sign the consent form before you can join.{% endif %}</div>{% endif %}{% if c.at %}<p class="at" data-at="{{ c.at }}"></p>{% endif %}
 {% else %}<p>{{ "Your children are not in a class yet. We will tell you when they are." if parent else "You are not in a class yet. Please ask your teacher." }}</p>{% endfor %}
+{% if games %}<p><a class="back" href="{{ games | e }}">This week’s games</a></p>{% endif %}
 {% if parent %}<p><a class="back" href="/family">My children and the consent form</a></p>{% endif %}
 {% if teaches %}<p><a class="back" href="/class_results">Results of my classes</a></p><p><a class="back" href="/consents">Consent forms of my classes</a></p>{% endif %}
 <p><a class="back" href="/lms">Back to my courses</a></p>

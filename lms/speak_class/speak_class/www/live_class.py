@@ -4,6 +4,7 @@ import frappe
 from speak_class import consent
 from speak_class.handoff import entries, link
 from speak_class.live import next_start
+from speak_class.results import games
 
 no_cache = 1
 
@@ -28,3 +29,4 @@ def get_context(context):
     context.entries = [{"id": e.row.name, "title": e.row.title, "teacher": e.teacher, "child": e.child and e.name, "student": e.student, "who": e.who, "open": e.open, "state": e.state, "at": next_start(e.row.name)} for e in all_]
     context.teaches = any(e.teacher for e in all_)
     context.parent = bool(consent.children(user))
+    context.games = games(user)

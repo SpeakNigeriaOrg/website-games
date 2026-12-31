@@ -100,3 +100,13 @@ def progress(student):
     knows = [w for w in words.values() if w["said"][-1] and all(w["said"][-2:])]
     again = [w for w in words.values() if not w["said"][-1]]
     return {"classes": came, "held": max(len(held), len(came)), "knows": knows[::-1], "again": again[::-1]}
+
+
+def games(student):
+    """the address of this week's games for a student, or None: the week of the latest class that any of their classes has had (two classes make a week).
+    class_games_url in site_config.json is where the games are; without it nothing is shown"""
+    url = frappe.conf.class_games_url
+    mine = frappe.get_all("LMS Batch Enrollment", {"member": student}, pluck="batch", ignore_permissions=True) if url else []
+    if not mine: return None
+    last = next(iter(frappe.get_all("Class Answer", {"batch": ["in", mine]}, pluck="class_no", order_by="class_no desc", limit=1, ignore_permissions=True)), 0)
+    return f"{url}?w={(last + 1) // 2}" if last else url
