@@ -440,19 +440,6 @@
    "yo": "mi",
    "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
   },
-  "ex:f36094d5": {
-   "yo": "Ẹkùn jẹ́ ẹranko tó lágbára.",
-   "en": "A leopard is a strong animal.",
-   "audio": "audio/ex-f36094d5-cc68-490e-9d77-79676652e020.mp3",
-   "at": [
-    0.07,
-    0.5,
-    0.66,
-    1.08,
-    1.28
-   ],
-   "end": 1.8
-  },
   "ex:100e892b": {
    "yo": "Ajá náà dùbúlẹ̀ lábẹ́ tábìlì.",
    "en": "The dog is lying under the table.",
@@ -465,6 +452,19 @@
     1.83
    ],
    "end": 2.77
+  },
+  "ex:f36094d5": {
+   "yo": "Ẹkùn jẹ́ ẹranko tó lágbára.",
+   "en": "A leopard is a strong animal.",
+   "audio": "audio/ex-f36094d5-cc68-490e-9d77-79676652e020.mp3",
+   "at": [
+    0.07,
+    0.5,
+    0.66,
+    1.08,
+    1.28
+   ],
+   "end": 1.8
   }
  },
  "size": [
