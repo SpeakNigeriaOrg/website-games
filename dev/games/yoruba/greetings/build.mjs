@@ -46,7 +46,7 @@ s('dáadáa ni', ''); const M = {
   live: [
     { t: 'Good luck', pic: 'prize', act: 'Take the cup from her', undo: 'Touch it to do it again', row: { en: 'Congratulations!', words: [ku, s('oríire', 'good luck')], say: X('d8291a6b') }, p: ['He has won something. You greet him on his good luck, {oríire}.'] },
     { t: 'A birthday', pic: 'cake', act: 'Light the candles', undo: 'Touch it to do it again', row: (s('kú ọjọ́ ìbí', ''), row('Happy birthday!', ku, k('ojo_day', 'day', 'ọjọ́'), s('ìbí', 'birth'))), p: ['{ọjọ́ ìbí} is the day of birth. For a festival or the new year you put {ọdún}, “year” or “festival”, in the same place: {kú ọdún}.'] },
-    { t: 'A cold day', pic: 'cold', act: 'Pull the cloud over the sun', undo: 'Touch it to do it again', row: (s('kú òtútù', ''), row('I see that you are cold.', ku, s('òtútù', 'the cold'))), p: ['Nobody would congratulate him on this. {kú} only says that you greet him on it, and that is why it goes with good things and with hard ones.'] }
+    { t: 'A cold day', pic: 'cold', act: 'Pull the cloud over the sun', undo: 'Touch it to do it again', row: (s('kú òtútù', ''), row('I see that you are cold.', ku, s('òtútù', 'the cold'))), p: ['You can use {kú} for unpleasant things too. It does not mean “congratulations”.'] }
   ],
   answer: [{ pic: 'answer', act: 'Make your answer long', undo: 'Touch it to do it again', row: row('Yes, thank you.', Oo), then: made(row('', Oo, you, ku, HOURS[0][1], s('náà', 'too')), 'òo ẹ káàárọ̀ náà', 'yes, good morning to you too'), p: ['A neighbour has said good morning to you. First you say {òo}, slowly. It means that you have heard the greeting and accept it. Then you give the same greeting back and add {náà}, “too”.'] }],
   how: [
@@ -87,41 +87,41 @@ const rows = (l) => `<tbody>${l.map(([g, w, en, when]) => { s(g, ''); return `<t
 const list = (...g) => `<div class="names pairs three gives"><table>${g.map(([h, l]) => `<thead><tr><th>${h}</th><th>What follows {kú}</th><th>Who or when</th></tr></thead>`.replace('{kú}', yo('kú')) + rows(l)).join('')}</table></div>`;
 const ELDER = 'The list has the greetings as you say them to a friend. For an elder, or for several people, put {ẹ} in front.';
 const PAGE = [
-  { part: 1, h: 'Good morning', p: ['Before you say good morning, look at who is in front of you. To a friend and to an elder you do not say quite the same.'] },
+  { part: 1, h: 'A friend or an older person', p: ['You greet an older person a little differently from a friend.'] },
   { id: 'meet', h: 'A friend, an elder, several people', at: [moments('meet', M.meet)], after: ['With a stranger, {ẹ} is the safe choice.', 'There is also a “hello” that you can use at any time of the day. It works in the same way: [[ǹlẹ́|kit:nle_hi]] to a friend, [[ẹ ǹlẹ́|kit:e_nle_hello]] to an elder. To a whole room you can say [[Ẹ ǹlẹ́, gbogbo yín.|ex:1fa4b96d]] “Hello, everyone.”'] },
 
-  { part: 2, h: 'The answer, and how are you?', p: ['Often somebody else greets you first. Then they wait for your answer.'] },
-  { id: 'answer', h: 'Answer the greeting', at: [moments('answer', M.answer)] },
-  { id: 'how', h: 'How are you?', before: ['When you have greeted each other, you ask how the other one is. {Ṣé àlàáfíà ni?} is “Is it peace?” If all is well, you say it back without {ṣé}: {Àlàáfíà ni}. You can ask a friend in one breath: [[Ǹlẹ́, ṣé àlàáfíà ni?|ex:5c310a40]] “Hi, is everything alright?”', 'You can also say [[Mo wà dáadáa.|ex:2f0e13b9]] “I am fine”, or [[Ara mi yá dáadáa.|ex:d2447a76]] “I am feeling well.” Many people answer {A dúpẹ́}, “we give thanks”. <a href="../thank-you-2/#film">The thank-you page explains why that is an answer to “how are you?”.</a>', '<a href="../feelings/">If you are not fine, the page about feelings has the words for it.</a>'] },
-  { id: 'home', h: 'Your family, and your sleep', before: ['People also ask after your family, and in the morning they ask how you slept.'], at: [moments('how', M.how)], q: 'The questions and answers in the pictures are from Yorùbá Yé Mi.' },
+  { part: 2, h: 'You can greet people on anything', p: ['In “good morning”, {kú} is followed by the morning. It can also be followed by somebody’s work, the rain, a long wait or a new baby.', 'Try it on a friend first. The next three parts have more of these greetings, and each part ends with a list.'] },
+  { id: 'happens', h: 'Change what happens to him', at: [look('happens'), tells('happens-tells', HAPPENS_T)], after: ['{kú} stayed the same each time, and only the word after it changed. So whenever you learn a new word for something that people do, you may have learned a greeting as well.'], q: 'The greetings for the rain and for work are from the textbook Yorùbá Yé Mi. The one for the load is printed with {ẹ}, for an elder. We left it out for a friend, as E. C. Rowlands says one can.' },
 
-  { part: 3, h: 'Meeting an elder, or somebody new', p: ['Two meetings need a little more. A child who greets an elder does something with the body too. And when you meet somebody for the first time, you ask for their name.'] },
-  { id: 'body', h: 'Kneeling, and lying flat', at: [moments('body', M.body)], q: 'What girls and boys do is described in Yorùbá Yé Mi. That many people do less today is our own remark.' },
-  { id: 'name', h: 'What is your name?', at: [moments('name', M.name)] },
-
-  { part: 4, h: 'Goodbye', p: ['When you part, you name the time when you will meet again.'] },
-  { id: 'until', h: 'Good night, and goodbye', at: [moments('until', M.until)], after: ['If you will meet tomorrow, {ọ̀la}, you can say {ó dọ̀la}. And if you want to send a greeting home with somebody: [[Ó dàbọ̀, ẹ kí gbogbo àwọn ará ilé fún mi.|ex:73b87b1d]] “Goodbye, greet everyone at home for me.”'], q: 'For good night some people write and say {ó dààárọ̀}, with a longer vowel.' },
-
-  { part: 5, h: 'You can greet people on anything', p: ['In “good morning”, {kú} is followed by the morning. But it can be followed by almost anything that people do or live through: their work, the rain, a long wait, a new baby. This is the main section of the page, because it gives you a greeting for moments when “hello” would say too little.', 'Try it on a friend first. After that come three chapters, and each ends with a list to come back to: what people are doing, coming home, and good days and hard days.'] },
-  { id: 'happens', h: 'Change what happens to him', at: [look('happens'), tells('happens-tells', HAPPENS_T)], after: ['{kú} stayed the same each time, and only the word after it changed. So whenever you learn a new word for something that people do, you may have learned a greeting as well.', 'How many of these greetings are there? In 1857 a traveller, T. J. Bowen, wrote that he could give a hundred examples. In Sierra Leone the Yorùbá were called the Aku, because people heard them say it so often.'], q: 'The greetings for the rain and for work are from the textbook Yorùbá Yé Mi. The one for the load is printed with {ẹ}, for an elder. We left it out for a friend, as E. C. Rowlands says one can.' },
-
-  { part: 6, h: 'What people are doing', p: ['You will need these most often, because you can use them whenever you walk past somebody who is busy. The people here are older than your friend, so they all get {ẹ}.'] },
+  { part: 3, h: 'What people are doing', p: ['You can say these to people you do not know, such as a woman selling oranges or a man painting a wall. It is an easy way to start talking to somebody, because you only need the word for what they are doing.', 'The people in the pictures are older than you, so they all get {ẹ}.'] },
   { id: 'elders', h: 'Four people in the street', at: [moments('elders', M.elders)] },
   { id: 'made', h: 'From “to sit” to “sitting”', before: ['Behind {kú} you need a noun, the name of a thing. “To sit” is a verb, so it has to become “sitting” first. Yorùbá does that with one vowel in front. Watch it happen three times.'], at: [grows(HISTORY, 'ijokoo', 'iduro', 'irin')] },
   { id: 'list-doing', h: 'Collection: what people are doing', before: [ELDER], at: [list(['Greeting', LISTS.doing])] },
 
-  { part: 7, h: 'Coming home', p: ['When somebody arrives, two people have something to be greeted on: the one who has come back, and the one who was at home.'] },
+  { part: 4, h: 'Coming home', p: ['When somebody comes home, the people in the house greet them, and they greet the people in the house. There is a proverb that a warm greeting fills you more than food does.'] },
   { id: 'comes', h: 'Welcome, and the answer to it', at: [moments('comes', M.comes)], after: ['You can say {káàbọ̀} at a house, a school or an airport: [[Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.|ex:2f890221]] “You are welcome to our school.” The word in it, {àbọ̀}, is made like the ones in the last chapter:'], more: [grows(HISTORY, 'abo')] },
   { id: 'list-back', h: 'Collection: coming home', at: [list(['Greeting', LISTS.back])] },
 
-  { part: 8, h: 'Good days and hard days', p: ['The last group is for what people live through. Some of these greetings share in somebody’s joy, and others tell them that you know it is hard.'] },
+  { part: 5, h: 'Good days and hard days', p: ['These greetings are for good news, for celebrations, and for things that are hard to bear.'] },
   { id: 'live', h: 'Good luck, a birthday, a cold day', at: [moments('live', M.live)] },
-  { id: 'list-live', h: 'Collection: good days and hard days', at: [list(['Good days', LISTS.good], ['Hard days', LISTS.hard])], after: ['To somebody who has had a loss you can also say [[pẹ̀lẹ́|kit:pele_sorry]], “sorry”.', '<a href="../thank-you-2/#feast">Some greetings with {kú} say thank you, for example for the money that somebody has spent on a party. They are on the thank-you page.</a>'], q: 'The greetings in the three lists are from Rowlands, from Armstrong and Awujọọla’s Book of Greetings and Responses (1969), from Yorùbá Yé Mi, a course of the University of Wisconsin, and Wiktionary. Some of them are printed there only with {ẹ}.' },
+  { id: 'list-live', h: 'Collection: good days and hard days', at: [list(['Good days', LISTS.good], ['Hard days', LISTS.hard])], after: ['The greeting for a birth is so important that people give it even in a quarrel. If two families are not speaking to each other and a child is born in one of them, the other family still has to greet them.', 'To somebody who has had a loss you can also say [[pẹ̀lẹ́|kit:pele_sorry]], “sorry”.', '<a href="../thank-you-2/#feast">Some greetings with {kú} say thank you, for example for the money that somebody has spent on a party. They are on the thank-you page.</a>'], q: 'The greetings in the three lists are from Rowlands, from Armstrong and Awujọọla’s Book of Greetings and Responses (1969), from Yorùbá Yé Mi, a course of the University of Wisconsin, and Wiktionary. What is said about a quarrel is from a course of the University of Georgia. Some of them are printed there only with {ẹ}.' },
 
-  { part: 9, h: 'Said fast', p: ['You now know what these greetings are made of. But people do not say them piece by piece. {kú} runs into the next word, one vowel changes, and what you hear is one word. If you know which vowel changes, you can still hear what somebody is being greeted on.'] },
+  { part: 6, h: 'The answer, and how are you?', p: ['When somebody greets you, you answer. Then you ask each other how you are.'] },
+  { id: 'answer', h: 'Answer the greeting', at: [moments('answer', M.answer)] },
+  { id: 'how', h: 'How are you?', before: ['When you have greeted each other, you ask how the other one is. {Ṣé àlàáfíà ni?} is “Is it peace?” If all is well, you say it back without {ṣé}: {Àlàáfíà ni}. You can ask a friend in one breath: [[Ǹlẹ́, ṣé àlàáfíà ni?|ex:5c310a40]] “Hi, is everything alright?”', 'You can also say [[Mo wà dáadáa.|ex:2f0e13b9]] “I am fine”, or [[Ara mi yá dáadáa.|ex:d2447a76]] “I am feeling well.” Many people answer {A dúpẹ́}, “we give thanks”. <a href="../thank-you-2/#film">The thank-you page explains why that is an answer to “how are you?”.</a>', '<a href="../feelings/">If you are not fine, the page about feelings has the words for it.</a>'] },
+  { id: 'home', h: 'Your family, and your sleep', before: ['People also ask after your family, and in the morning they ask how you slept.'], at: [moments('how', M.how)], q: 'The questions and answers in the pictures are from Yorùbá Yé Mi.' },
+
+  { part: 7, h: 'Meeting an elder, or somebody new', p: ['Children kneel or lie down when they greet an elder. When you meet somebody for the first time, you ask for their name.'] },
+  { id: 'body', h: 'Kneeling, and lying flat', at: [moments('body', M.body)], q: 'What girls and boys do is described in Yorùbá Yé Mi. That many people do less today is our own remark.' },
+  { id: 'name', h: 'What is your name?', at: [moments('name', M.name)] },
+
+  { part: 8, h: 'Goodbye', p: ['When you part, you name the time when you will meet again.'] },
+  { id: 'until', h: 'Good night, and goodbye', at: [moments('until', M.until)], after: ['If you will meet tomorrow, {ọ̀la}, you can say {ó dọ̀la}. And if you want to send a greeting home with somebody: [[Ó dàbọ̀, ẹ kí gbogbo àwọn ará ilé fún mi.|ex:73b87b1d]] “Goodbye, greet everyone at home for me.”'], q: 'For good night some people write and say {ó dààárọ̀}, with a longer vowel.' },
+
+  { part: 9, h: 'Said fast', p: ['When people speak at normal speed, {kú} runs into the next word and one vowel changes. This part shows you which one, so that you can understand the greeting when you hear it.'] },
   { id: 'join', h: 'Slowly and fast', before: ['Move the slider from slow to fast, and watch the place where the two words meet.'], at: [pair('kaaro', 'kaale', 'kuuse', 'kuule')], after: ['In the first two, the {ú} of {kú} changes: it becomes {á}, like the vowel after it. In the last two the {i} changes: it becomes {u}, like the vowel before it. That happens when the next word begins with {i}.', 'If you hear {kúu} or {kúù}, the word behind it probably begins with {i}. That is how you find {iṣẹ́}, “work”, in {kúuṣẹ́}.', 'You can also keep the two words apart. That sounds warmer or more formal: Rowlands says that {káàbọ̀} may be no more than a quick “hello”, and that {kú àbọ̀} is more like “I am very glad to see you”.'] },
 
-  { part: 10, h: 'Greet them all', p: ['Now you choose. You get a greeting, and eight people are waiting. Look for the one who is doing what the greeting says.'] },
+  { part: 10, h: 'Greet them all', p: ['Read the greeting and find the person it is for.'] },
   { id: 'cold', at: [look('cold'), '<div class="answer"><p class="says" id="cold-says" aria-live="polite"></p><button type="button" class="next" id="cold-next" hidden>Another greeting</button></div>'] }
 ];
 
@@ -130,17 +130,25 @@ const LIST = [['By the time of day', ['Good morning', 'ẹ káàárọ̀', 'unti
 const cap = (t) => t[0].toLocaleUpperCase('yo') + t.slice(1), q_ = (en, t) => (en.endsWith('?') ? t + '?' : en.endsWith('…') ? t + ' …' : t);
 const G4_ = ['Ẹ ' + s('káàárọ̀', '').yo];
 const names = `<section class="part" id="names">
-<div class="answer opening"><h2>Greetings in Yorùbá and English</h2>
-<p>Two parts are the same in all of them. ${yo('ẹ')} is “you”, and ${yo('kú')} greets somebody on whatever comes next. So ${yo(G4_[0])} says “you are greeted on the morning”.</p></div>
 ${tells('street-tells', DAY_P.map((p, i) => ({ key: i, t: '', rows: [DAY.elder[i]], p })))}
-<div class="answer"><p>Here are the greetings that you will need first. Touch a red word to hear it. The black ones are not recorded yet.</p></div>
+<div class="answer"><h2>The word ${yo('kú')}</h2>
+<p>When you move the sun, only the end of the greeting changes. It is the time of day: ${yo('àárọ̀')} is “morning”, and ${yo('alẹ́')} is “evening”. ${yo('ẹ')} is “you”, for an older person or for several people. ${yo('kú')} is the word that greets them.</p>
+<p>${yo('kú')} is in most of the greetings on this page.</p></div>
+<div class="answer" id="aku"><h2>The people who were named after a greeting</h2>
+<p>In the 1800s the British navy stopped many slave ships on their way to the Americas, and took the people on them to Freetown, in Sierra Leone. Many of these people were Yorùbá. They had been taken from different towns, and most of them never saw their families again.</p>
+<p>In Freetown they still greeted each other the way they did at home. Other people heard ${yo('kú')} from them so often that they called them the Aku.</p>
+<p>One of them was Samuel Ajayi Crowther, who was captured as a boy. He later went back to what is now Nigeria, and he wrote a dictionary of Yorùbá. The greetings are in it.</p>
+<p>Their descendants still live in Sierra Leone and the Gambia, where they are called Oku or Aku, and some of the older people speak Yorùbá. Others have moved on to Britain and the United States.</p>
+<p class="quiet">The origin of the name is from T. J. Bowen’s dictionary of 1858. In the Gambia, Aku is also the name of a larger group whose families came from Freetown.</p></div>
+<div class="answer opening"><h2>Greetings in Yorùbá and English</h2>
+<p>These are the greetings that you will need first. Touch a red word to hear it. The black ones are not recorded yet.</p></div>
 <div class="names says">
 ${LIST.map(([h, ...l]) => `<div><h3>${h}</h3><ul>\n${l.map(([en, t, when, key]) => { if (!key) s(t, ''); return `<li><span class="en">${en}${when ? `, ${when}` : ''}</span> ${key ? prose(`[[${t}|${key}]]`) : `<b lang="yo">${q_(en, cap(t).normalize('NFC'))}</b>`}</li>`; }).join('\n')}\n</ul></div>`).join('\n')}
 </div>
 <div class="answer"><p class="quiet">People often type them without the marks: e kaaro, e kaasan, e kurole, e kaale, e kaabo.</p></div>
 </section>`;
-const TOC = [['Good morning', 'To a friend, an elder, or several people.', 'Meet'], ['The answer, and how are you?', 'What you say when somebody greets you.', 'Answer'], ['Meeting an elder, or somebody new', 'Kneeling, and “What is your name?”', 'New'], ['Goodbye', 'Until morning, or until you come back.', 'Bye'], ['You can greet people on anything', 'Change what happens to a friend, and greet him on it.', '{kú}'], ['What people are doing', 'Working, sitting, waiting, selling.', 'Doing'], ['Coming home', 'Welcome, and “it has been a long time”.', 'Home'], ['Good days and hard days', 'A birthday, a new baby, the cold, a loss.', 'Days'], ['Said fast', 'Hear the word inside the greeting.', 'Fast'], ['Greet them all', 'Find the person for each greeting.', 'Try']];
-const GROUPS = [['One meeting, from good morning to goodbye', 0, 4], ['The main section: greetings for everything else', 4, 8], ['Then try it out', 8, 10]];
+const TOC = [['A friend or an older person', 'When to say {ẹ}.', 'Who'], ['You can greet people on anything', 'A load, the rain, work, a journey.', '{kú}'], ['What people are doing', 'Working, sitting, waiting, selling.', 'Doing'], ['Coming home', 'Welcome, and “it has been a long time”.', 'Home'], ['Good days and hard days', 'A birthday, a new baby, the cold, a loss.', 'Days'], ['The answer, and how are you?', 'What you say when somebody greets you.', 'Answer'], ['Meeting an elder, or somebody new', 'Kneeling, and “What is your name?”', 'New'], ['Goodbye', 'Good night, and until tomorrow.', 'Bye'], ['Said fast', 'What happens to {kú} in normal speech.', 'Fast'], ['Greet them all', 'Find the person for each greeting.', 'Try']];
+const GROUPS = [['Greetings', 0, 5], ['The rest of the conversation', 5, 8], ['Practice', 8, 10]];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'greetings/', title = 'Greetings in Yorùbá', w = (t) => s(t, '').yo, bare_ = (t) => t.normalize('NFD').replace(/\p{M}/gu, ''), G4 = HOURS.map(([t]) => 'Ẹ ' + w(t));
 const desc = `Good morning in Yorùbá is ${G4[0]}, good afternoon is ${G4[1]}, good evening is ${G4[3]}, welcome is Ẹ ${w('káàbọ̀')}. Move the sun and greet people for what they are doing.`;
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: [...G4, 'Ẹ ' + w('káàbọ̀'), cap(w('ó dàbọ̀'))], learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Greetings', item: url }] }];
@@ -175,15 +183,14 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>“Good morning” is ${yo(G4[0])}, “good afternoon” is ${yo(G4[1])}, “good evening” is ${yo(G4[3])}, and “welcome” is ${yo('Ẹ ' + w('káàbọ̀'))}.</p>
-<p>They are all built in the same way. Move the sun, and watch how.</p>
+<p>A greeting shows people that you see them. In Yorùbá it can also say what you see: that they are working, or out in the rain.</p>
+<p>Start with “good morning”, ${yo(G4[0])}. Then move the sun.</p>
 </section>
 <div class="look first-wall" data-scene="street" role="group" aria-label="A street with the sun above it. Move the sun, or touch somebody to greet them."></div>
 ${names}
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
-<p>The first four parts take you through one meeting, and they are enough to greet somebody, answer, and say goodbye. The main section after them is the largest. It is about greeting people on whatever is happening to them.</p>
-${GROUPS.map(([h, a_, z]) => `<h3>${h}</h3>\n<ol>\n${TOC.slice(a_, z).map(([a, b], i) => `<li${a_ === 4 && i ? ' class="sub"' : ''}><b>${a_ + i + 1}</b> <a href="#part-${a_ + i + 1}">${a}</a> ${b}</li>`).join('\n')}\n</ol>`).join('\n')}</div>
+${GROUPS.map(([h, a_, z]) => `<h3>${h}</h3>\n<ol>\n${TOC.slice(a_, z).map(([a, b], i) => `<li><b>${a_ + i + 1}</b> <a href="#part-${a_ + i + 1}">${a}</a> ${prose(b)}</li>`).join('\n')}\n</ol>`).join('\n')}</div>
 ${PAGE.map(block).join('\n')}
 </section>
 <nav class="where many" aria-label="Parts of this page">${['Day', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${prose(t)}</span></a>`).join('')}</nav>

@@ -3,6 +3,5 @@
 .gives th { padding-top: 1rem; border-bottom: 1px solid #b8924a; } .gives td { border-bottom: 1px solid #cfa65a; }
 .where.many { padding: 0 max(0px, calc(50% - 25rem)); overflow-x: auto; scrollbar-width: none; } .where.many a { flex: 1 0 44px; padding: 3px 2px; }
 #more .opening h3 { margin: 1.2rem 0 .2rem; } #more li.sub { margin-left: 1.1rem; }
-#part-5 > .opening, #part-9 > .opening { border-top: 6px solid #a3281f; padding-top: 1.2rem; } #part-5 > .opening h2 { font-size: 2rem; }
 .look[data-scene=grow] { max-width: 560px; }
 @media (min-width: 760px) { .look[data-scene=moments] { max-width: min(1000px, max(560px, (100svh - 120px) * 1.6)); } .look[data-scene=happens] { max-width: min(1000px, max(560px, (100svh - 180px) * 1.5)); } .js .look.first-wall { width: min(100%, max(620px, (100svh - 205px) * 1.6)); align-self: center; margin: 0 auto; } #made .grows { grid-template-columns: 1fr 1fr 1fr; max-width: 1200px; } }

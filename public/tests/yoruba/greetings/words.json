@@ -316,6 +316,23 @@
    ],
    "end": 2.1
   },
+  "ex:2f890221": {
+   "yo": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
+   "en": "You are welcome to our school.",
+   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
+   "at": [
+    0.01,
+    0.32,
+    1.01,
+    1.77,
+    2.56
+   ],
+   "end": 3.24
+  },
+  "kit:pele_sorry": {
+   "yo": "pẹ̀lẹ́",
+   "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
+  },
   "ex:5c310a40": {
    "yo": "Ǹlẹ́, ṣé àlàáfíà ni?",
    "en": "Hi, is everything alright?",
@@ -357,23 +374,6 @@
     3.25
    ],
    "end": 3.41
-  },
-  "ex:2f890221": {
-   "yo": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
-   "en": "You are welcome to our school.",
-   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
-   "at": [
-    0.01,
-    0.32,
-    1.01,
-    1.77,
-    2.56
-   ],
-   "end": 3.24
-  },
-  "kit:pele_sorry": {
-   "yo": "pẹ̀lẹ́",
-   "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
   }
  },
  "day": {
