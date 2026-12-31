@@ -2,6 +2,7 @@
 // strip() what the teacher alone sees; turns: the slide is done by turns ('one': never everybody at once); keeps: answers given while the teacher's page was away still count.
 import * as show from './show.js';
 import * as say from './say.js';
+import * as build from './build.js';
 import * as play from './play.js';
 import * as look from './look.js';
 import * as words from './words.js';
@@ -23,4 +24,4 @@ import * as talk from './talk.js';
 import * as seek from './seek.js';
 import * as visit from './visit.js';
 import * as think from './think.js';
-export const KINDS = { ...show.kinds, ...say.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds, ...season.kinds, ...meant.kinds, ...cnt.kinds, ...shop.kinds, ...river.kinds, ...parrot.kinds, ...talk.kinds, ...visit.kinds, ...seek.kinds, ...think.kinds };
+export const KINDS = { ...show.kinds, ...say.kinds, ...build.kinds, ...play.kinds, ...look.kinds, ...words.kinds, ...film.kinds, ...change.kinds, ...scene.kinds, ...tree.kinds, ...year.kinds, ...like.kinds, ...now.kinds, ...riddle.kinds, ...season.kinds, ...meant.kinds, ...cnt.kinds, ...shop.kinds, ...river.kinds, ...parrot.kinds, ...talk.kinds, ...visit.kinds, ...seek.kinds, ...think.kinds };
