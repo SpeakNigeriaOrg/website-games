@@ -17,6 +17,7 @@ function stands(e, form) { const want = form.split(' '), have = e.display.split(
   for (let i = 0; i + want.length <= have.length; i++) if (want.every((x, k) => have[i + k] === x)) return [t[i][0], t[i + want.length - 1][1], Math.min(...t.slice(i, i + want.length).map((x) => x[2]))]; return null; }
 // the picture the children know from class comes first (the person who does it in class does it here), then the kit's. No picture is better than a vague one
 const ART = new Set(fs.readdirSync(G + 'slides/art')), VAGUE = new Set(['eekanna', 'mo', 'ki', 'dupe', 'feran', 'pele', 'fun', 'soro', 'funfun']), pictured = (w) => { for (const n of [w.draw, w.act && `one-${w.act}-${w.cast?.[0] ?? 'child'}`]) if (typeof n === 'string' && ART.has(n + '.webp')) return `slides/art/${n}.webp`; return null; };
+const FAINT = new Set(['obinrin']); // swallowed at the end of its only sentence: not for the ear
 const weeks = [], seen = new Set(), none = [];
 for (let n = 1; n <= Math.ceil(CLASSES.length / 2); n++) {
   const two = CLASSES.filter((k) => Math.ceil(k.n / 2) === n), ids = new Set(); for (const k of two) wordsOf((await k.load()).default, ids);
@@ -26,7 +27,7 @@ for (let n = 1; n <= Math.ceil(CLASSES.length / 2); n++) {
     if (row) { o.kit = row.id; o.who = row.person; o.audio = row.audio; o.s = row.durationS; if (!w.cast && !VAGUE.has(id) && same(w.en, row.gloss) && row.image && !row.imageCheck) o.image = 'content/' + row.image; }
     if (!VAGUE.has(id)) o.image = pictured(w) ?? o.image;
     const at = good.map((e) => [e, stands(e, form)]).filter(([, t]) => t), sure = at.filter(([, t]) => t[2] >= .7 && t[1] - t[0] >= .3).sort((a, b) => a[0].durationS - b[0].durationS);
-    if (!row && sure[0]) { const [e, t] = sure[0]; o.cut = true; o.who = e.person; o.audio = e.audio; o.from = t[0]; o.to = t[1]; o.s = +(t[1] - t[0]).toFixed(2); }
+    if (!row && sure[0] && !FAINT.has(id)) { const [e, t] = sure[0]; o.cut = true; o.who = e.person; o.audio = e.audio; o.from = t[0]; o.to = t[1]; o.s = +(t[1] - t[0]).toFixed(2); }
     if (sure.length) o.lines = sure.filter(([e]) => e.durationS < 3.2 && e.display.split(/\s+/).length > 2).slice(0, 4).map(([e, t]) => ({ yo: e.display, en: e.gloss[0].toUpperCase() + e.gloss.slice(1), audio: e.audio, s: e.durationS, from: t[0], to: t[1] }));
     if (o.audio) words.push(o); else if (o.fresh) none.push(`${n} ${w.yo}`); }
   words.sort((a, b) => b.fresh - a.fresh || !!a.cut - !!b.cut); weeks.push({ n, titles: two.map((k) => k.title), words });
