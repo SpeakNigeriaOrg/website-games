@@ -1,10 +1,100 @@
 {
  "note": "Made by build.mjs. Do not edit.",
  "history": {
+  "giga": {
+   "yo": "gíga",
+   "en": "tall, next to a noun",
+   "of": [
+    {
+     "yo": "ga",
+     "en": "is tall",
+     "say": "cut:8efa3cc3:2-2"
+    },
+    {
+     "yo": "ga",
+     "en": "is tall",
+     "say": "cut:8efa3cc3:2-2"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marks": {}
+  },
+  "lile": {
+   "yo": "líle",
+   "en": "hard, next to a noun",
+   "of": [
+    {
+     "yo": "le",
+     "en": "is hard"
+    },
+    {
+     "yo": "le",
+     "en": "is hard"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marks": {}
+  },
+  "kukuru": {
+   "yo": "kúkúrú",
+   "en": "short, next to a noun",
+   "of": [
+    {
+     "yo": "kúrú",
+     "en": "is short"
+    },
+    {
+     "yo": "kúrú",
+     "en": "is short"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "marks": {}
+  },
+  "kekere": {
+   "yo": "kékeré",
+   "en": "small, next to a noun",
+   "say": "kit:kekere_small",
+   "of": [
+    {
+     "yo": "kéré",
+     "en": "is small"
+    },
+    {
+     "yo": "kéré",
+     "en": "is small"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "marks": {}
+  },
   "lagbara": {
    "yo": "lágbára",
    "en": "is strong",
-   "kind": "seam",
    "of": [
     {
      "yo": "ní",
@@ -15,14 +105,22 @@
      "en": "strength"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "marks": {
+    "1": 1
+   }
   },
   "lewa": {
    "yo": "lẹ́wà",
    "en": "is beautiful",
-   "kind": "seam",
    "of": [
     {
      "yo": "ní",
@@ -34,14 +132,19 @@
      "say": "kit:ewa_beauty"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   }
   },
   "lowo": {
    "yo": "lówó",
    "en": "is rich",
-   "kind": "seam",
    "of": [
     {
      "yo": "ní",
@@ -52,14 +155,19 @@
      "en": "money"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   }
   },
   "irori": {
    "yo": "ìrọ̀rí",
    "en": "a pillow",
-   "kind": "seam",
    "of": [
     {
      "yo": "ì",
@@ -75,34 +183,18 @@
      "say": "kit:ori_head"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    3
-   ]
-  },
-  "ewedu": {
-   "yo": "ewédú",
-   "en": "a soup leaf",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ewé",
-     "en": "leaf",
-     "say": "kit:ewe_leaf"
-    },
-    {
-     "yo": "dú",
-     "en": "to be dark"
-    }
+    2,
+    4,
+    5
    ],
-   "seam": [
-    3
-   ]
+   "marks": {}
   },
   "ilera": {
    "yo": "ìlera",
    "en": "health",
-   "kind": "seam",
    "of": [
     {
      "yo": "ì",
@@ -118,65 +210,59 @@
      "say": "kit:ara_body"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    3
-   ]
+    2,
+    4,
+    5
+   ],
+   "marks": {}
   },
-  "kukuru": {
-   "yo": "kúkúrú",
-   "en": "short",
-   "kind": "seam",
+  "gbera": {
+   "yo": "gbéra",
+   "en": "to carry the body",
    "of": [
     {
-     "yo": "kú",
-     "en": "its beginning, once more"
+     "yo": "gbé",
+     "en": "to carry"
     },
     {
-     "yo": "kúrú",
-     "en": "is short"
+     "yo": "ara",
+     "en": "body",
+     "say": "kit:ara_body"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {}
   },
-  "giga": {
-   "yo": "gíga",
-   "en": "tall",
-   "kind": "seam",
+  "iwa": {
+   "yo": "lẹwà",
+   "en": "is beauty",
    "of": [
     {
-     "yo": "gí",
-     "en": "its beginning, once more"
+     "yo": "ni",
+     "en": "it is"
     },
     {
-     "yo": "ga",
-     "en": "is tall",
-     "say": "cut:8efa3cc3:2-2"
+     "yo": "ẹwà",
+     "en": "beauty",
+     "say": "kit:ewa_beauty"
     }
    ],
-   "seam": [
-    2
-   ]
-  },
-  "lile": {
-   "yo": "líle",
-   "en": "hard",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "lí",
-     "en": "its beginning, once more"
-    },
-    {
-     "yo": "le",
-     "en": "is hard"
-    }
+   "keep": [
+    0,
+    2,
+    3,
+    4
    ],
-   "seam": [
-    2
-   ]
+   "marks": {}
   }
  },
  "say": {
@@ -240,18 +326,16 @@
     2.55
    ]
   },
-  "ex:1da626ce": {
-   "yo": "Ọ̀gẹ̀dẹ̀ àgbagbà yìí ti pọ́n.",
-   "en": "This banana plantain is ripe.",
-   "audio": "audio/ex-1da626ce-5152-46ee-ad59-b9e4fc62539d.mp3",
+  "ex:dc7d1ecc": {
+   "yo": "Aṣọ náà dọ̀tí",
+   "en": "the cloth is dirty",
+   "audio": "audio/ex-dc7d1ecc-7755-4b55-b26b-c9457a0c6aee.mp3",
    "at": [
-    0.28,
-    0.74,
-    1.31,
-    1.61,
-    1.81
+    1.27,
+    1.75,
+    2.17
    ],
-   "end": 1.96
+   "end": 2.66
   },
   "ex:0625c53f": {
    "yo": "Yàrá mi mọ́ gan-an.",
@@ -264,29 +348,6 @@
     0.99
    ],
    "end": 1.56
-  },
-  "ex:dc7d1ecc": {
-   "yo": "Aṣọ náà dọ̀tí",
-   "en": "the cloth is dirty",
-   "audio": "audio/ex-dc7d1ecc-7755-4b55-b26b-c9457a0c6aee.mp3",
-   "at": [
-    1.27,
-    1.75,
-    2.17
-   ],
-   "end": 2.66
-  },
-  "ex:fd59f124": {
-   "yo": "omi náà ti gbóná",
-   "en": "the water is already hot",
-   "audio": "audio/ex-fd59f124-f5a2-476d-b027-e3c90a71bc59.mp3",
-   "at": [
-    0.04,
-    0.51,
-    0.77,
-    0.97
-   ],
-   "end": 1.3
   },
   "ex:cbb0c800": {
    "yo": "Ọmọ ehoro náà kéré gan-an.",
@@ -301,34 +362,42 @@
    ],
    "end": 2.32
   },
-  "ex:100e892b": {
-   "yo": "Ajá náà dùbúlẹ̀ lábẹ́ tábìlì.",
-   "en": "The dog is lying under the table.",
-   "audio": "audio/ex-100e892b-ad6f-4583-bd0b-2f0480747c35.mp3",
+  "ex:fd59f124": {
+   "yo": "omi náà ti gbóná",
+   "en": "the water is already hot",
+   "audio": "audio/ex-fd59f124-f5a2-476d-b027-e3c90a71bc59.mp3",
    "at": [
-    0.01,
-    0.53,
-    0.85,
-    1.43,
-    1.83
+    0.04,
+    0.51,
+    0.77,
+    0.97
    ],
-   "end": 2.77
+   "end": 1.3
   },
-  "kit:ewa_beauty": {
-   "yo": "ẹwà",
-   "audio": "audio/aee3d164-285c-4ea2-8b10-bef0abab8e25.mp3"
+  "ex:1da626ce": {
+   "yo": "Ọ̀gẹ̀dẹ̀ àgbagbà yìí ti pọ́n.",
+   "en": "This banana plantain is ripe.",
+   "audio": "audio/ex-1da626ce-5152-46ee-ad59-b9e4fc62539d.mp3",
+   "at": [
+    0.28,
+    0.74,
+    1.31,
+    1.61,
+    1.81
+   ],
+   "end": 1.96
   },
   "kit:ori_head": {
    "yo": "orí",
    "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
   },
-  "kit:ewe_leaf": {
-   "yo": "ewé",
-   "audio": "audio/7f5268ea-0c81-41df-b9de-23e301c22598.mp3"
-  },
   "kit:ara_body": {
    "yo": "ara",
    "audio": "audio/89310098-56ed-469f-ace6-c94f13b9714e.mp3"
+  },
+  "kit:ewa_beauty": {
+   "yo": "ẹwà",
+   "audio": "audio/aee3d164-285c-4ea2-8b10-bef0abab8e25.mp3"
   },
   "kit:mo_clean": {
    "yo": "mọ́",
@@ -383,6 +452,19 @@
     1.28
    ],
    "end": 1.8
+  },
+  "ex:100e892b": {
+   "yo": "Ajá náà dùbúlẹ̀ lábẹ́ tábìlì.",
+   "en": "The dog is lying under the table.",
+   "audio": "audio/ex-100e892b-ad6f-4583-bd0b-2f0480747c35.mp3",
+   "at": [
+    0.01,
+    0.53,
+    0.85,
+    1.43,
+    1.83
+   ],
+   "end": 2.77
   }
  },
  "size": [
@@ -966,7 +1048,7 @@
     "The dog is small.",
     "The dog is big."
    ],
-   "hint": "That one can only stand beside the dog. Here you need the verb."
+   "hint": "That is the form for “a small dog” or “a big dog”. This sentence needs the verb, “is small” or “is big”."
   },
   {
    "pic": "mine",
@@ -1049,48 +1131,42 @@
     "I have a small dog.",
     "I have a big dog."
    ],
-   "hint": "That one is a verb. Here you need the word that stands beside the dog."
+   "hint": "That is the verb, “is small” or “is big”. This sentence needs the form that goes next to a noun."
   }
  ],
  "moments": {
-  "like": [
+  "like-0": [
    {
-    "t": "The plantain",
-    "pic": "ripe",
-    "act": "Pull the sun across the sky",
-    "undo": "Touch it to do it again",
+    "t": "The cloth",
+    "pic": "dirty",
+    "act": "Pull the cloth down",
+    "undo": "Touch the picture to hear it",
     "row": {
-     "en": "This plantain is ripe.",
+     "en": "The cloth is dirty.",
      "words": [
       {
-       "yo": "Ọ̀gẹ̀dẹ̀",
-       "en": "plantain"
+       "yo": "Aṣọ",
+       "en": "cloth"
       },
       {
-       "yo": "àgbagbà",
-       "en": ""
+       "yo": "náà",
+       "en": "the"
       },
       {
-       "yo": "yìí",
-       "en": "this"
-      },
-      {
-       "yo": "ti",
-       "en": "has already"
-      },
-      {
-       "yo": "pọ́n",
-       "en": "got ripe"
+       "yo": "dọ̀tí",
+       "en": "is dirty"
       }
      ],
-     "say": "ex:1da626ce"
+     "say": "ex:dc7d1ecc"
     }
-   },
+   }
+  ],
+  "like-1": [
    {
     "t": "The room",
     "pic": "clean",
     "act": "Sweep the room",
-    "undo": "Touch it to do it again",
+    "undo": "Touch the picture to hear it",
     "row": {
      "en": "My room is very clean.",
      "words": [
@@ -1113,64 +1189,14 @@
      ],
      "say": "ex:0625c53f"
     }
-   },
-   {
-    "t": "The cloth",
-    "pic": "dirty",
-    "act": "Pull the cloth down",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "The cloth is dirty.",
-     "words": [
-      {
-       "yo": "Aṣọ",
-       "en": "cloth"
-      },
-      {
-       "yo": "náà",
-       "en": "the"
-      },
-      {
-       "yo": "dọ̀tí",
-       "en": "is dirty"
-      }
-     ],
-     "say": "ex:dc7d1ecc"
-    }
-   },
-   {
-    "t": "The water",
-    "pic": "hot",
-    "act": "Put the pot on the fire",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "The water is already hot.",
-     "words": [
-      {
-       "yo": "omi",
-       "en": "water"
-      },
-      {
-       "yo": "náà",
-       "en": "the"
-      },
-      {
-       "yo": "ti",
-       "en": "already"
-      },
-      {
-       "yo": "gbóná",
-       "en": "is hot"
-      }
-     ],
-     "say": "ex:fd59f124"
-    }
-   },
+   }
+  ],
+  "like-2": [
    {
     "t": "The rabbit",
     "pic": "tiny",
     "act": "Lift the leaf",
-    "undo": "Touch it to do it again",
+    "undo": "Touch the picture to hear it",
     "row": {
      "en": "The baby rabbit is very small.",
      "words": [
@@ -1199,238 +1225,76 @@
     }
    }
   ],
-  "same": [
+  "like-3": [
    {
-    "t": "The palm tree",
-    "pic": "palm",
-    "act": "Pull him up",
-    "undo": "Touch it to do it again",
+    "t": "The water",
+    "pic": "hot",
+    "act": "Put the pot on the fire",
+    "undo": "Touch the picture to hear it",
     "row": {
-     "en": "He is as tall as a palm tree.",
+     "en": "The water is already hot.",
      "words": [
       {
-       "yo": "Ó",
-       "en": "he"
+       "yo": "omi",
+       "en": "water"
       },
       {
-       "yo": "ga",
-       "en": "is tall"
-      },
-      {
-       "yo": "bí",
-       "en": "like"
-      },
-      {
-       "yo": "ọ̀pẹ",
-       "en": "palm tree"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The honey",
-    "pic": "honey",
-    "act": "Give him a spoon of it",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "It is as sweet as honey.",
-     "words": [
-      {
-       "yo": "Ó",
-       "en": "it"
-      },
-      {
-       "yo": "dùn",
-       "en": "is sweet"
-      },
-      {
-       "yo": "bí",
-       "en": "like"
-      },
-      {
-       "yo": "oyin",
-       "en": "honey"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The bitter leaf",
-    "pic": "bitter",
-    "act": "Give him a leaf",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "It is as bitter as bitter leaf.",
-     "words": [
-      {
-       "yo": "Ó",
-       "en": "it"
-      },
-      {
-       "yo": "korò",
-       "en": "is bitter"
-      },
-      {
-       "yo": "bí",
-       "en": "like"
-      },
-      {
-       "yo": "ewúro",
-       "en": "bitter leaf"
-      }
-     ]
-    },
-    "then": {
-     "en": "The aftertaste of bitter leaf is sweet.",
-     "words": [
-      {
-       "yo": "Adùn",
-       "en": "sweetness"
-      },
-      {
-       "yo": "ní",
-       "en": "it is that"
-      },
-      {
-       "yo": "ń",
-       "en": "-ing"
-      },
-      {
-       "yo": "gbẹ̀hìn",
-       "en": "comes after"
-      },
-      {
-       "yo": "ewúro",
-       "en": "bitter leaf"
-      }
-     ]
-    }
-   }
-  ],
-  "sayings": [
-   {
-    "t": "The pepper",
-    "pic": "pepper",
-    "act": "Let him bite into it",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "Pepper is small, but its fight is bigger.",
-     "words": [
-      {
-       "yo": "Ata-á",
-       "en": "pepper"
-      },
-      {
-       "yo": "kéré",
-       "en": "is small"
-      },
-      {
-       "yo": "ìjá",
-       "en": "fight"
-      },
-      {
-       "yo": "jù",
-       "en": "passes"
-      },
-      {
-       "yo": "ú",
-       "en": "it"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The toad",
-    "pic": "toad",
-    "act": "Pull the toad up as far as it goes",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "The toad is only a little taller than the ground.",
-     "words": [
-      {
-       "yo": "Kékeré",
-       "en": "a little"
-      },
-      {
-       "yo": "lọ̀pọ̀lọ́",
-       "en": "it is that the toad"
-      },
-      {
-       "yo": "fi",
-       "en": "by"
-      },
-      {
-       "yo": "ga",
-       "en": "is tall"
-      },
-      {
-       "yo": "ju",
-       "en": "passes"
-      },
-      {
-       "yo": "ilẹ̀",
-       "en": "ground"
-      },
-      {
-       "yo": "lọ",
-       "en": "goes"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The dancer",
-    "pic": "dance",
-    "act": "Bring him to the drum",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "Short is good for dancing.",
-     "words": [
-      {
-       "yo": "Kúkúrú",
-       "en": "short"
-      },
-      {
-       "yo": "yẹ",
-       "en": "suits"
-      },
-      {
-       "yo": "ijó",
-       "en": "dance"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The present",
-    "pic": "gift",
-    "act": "Give her the yams",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "It is too much!",
-     "words": [
-      {
-       "yo": "Ó",
-       "en": "it"
+       "yo": "náà",
+       "en": "the"
       },
       {
        "yo": "ti",
        "en": "already"
       },
       {
-       "yo": "pọ̀jù",
-       "en": "is too much"
+       "yo": "gbóná",
+       "en": "is hot"
       }
-     ]
+     ],
+     "say": "ex:fd59f124"
     }
    }
   ],
-  "edge": [
+  "like-4": [
+   {
+    "t": "The plantain",
+    "pic": "ripe",
+    "act": "Pull the sun across the sky",
+    "undo": "Touch the picture to hear it",
+    "row": {
+     "en": "This plantain is ripe.",
+     "words": [
+      {
+       "yo": "Ọ̀gẹ̀dẹ̀",
+       "en": "plantain"
+      },
+      {
+       "yo": "àgbagbà",
+       "en": ""
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "pọ́n",
+       "en": "ripened"
+      }
+     ],
+     "say": "ex:1da626ce"
+    }
+   }
+  ],
+  "edge-0": [
    {
     "t": "What is it?",
     "pic": "basket",
     "act": "Lift the lid",
-    "undo": "Touch it to do it again",
+    "undo": "Touch the picture to see it again",
     "row": {
      "en": "It is a dog.",
      "words": [
@@ -1445,12 +1309,14 @@
       }
      ]
     }
-   },
+   }
+  ],
+  "edge-1": [
    {
     "t": "Where is it?",
     "pic": "under",
     "act": "Bring the dog to the table",
-    "undo": "Touch it to do it again",
+    "undo": "Touch the picture to see it again",
     "row": {
      "en": "The dog is under the table.",
      "words": [
@@ -1477,55 +1343,141 @@
        "en": "table"
       }
      ]
-    },
-    "then": {
-     "en": "The dog is lying under the table.",
-     "words": [
-      {
-       "yo": "Ajá",
-       "en": "dog"
-      },
-      {
-       "yo": "náà",
-       "en": "the"
-      },
-      {
-       "yo": "dùbúlẹ̀",
-       "en": "lies"
-      },
-      {
-       "yo": "lábẹ́",
-       "en": "under"
-      },
-      {
-       "yo": "tábìlì",
-       "en": "table"
-      }
-     ],
-     "say": "ex:100e892b"
     }
-   },
+   }
+  ],
+  "same-0": [
    {
-    "t": "What is it like?",
-    "pic": "grow",
-    "act": "Pull the dog bigger",
-    "undo": "Touch it to do it again",
+    "t": "The palm tree",
+    "pic": "palm",
+    "act": "Pull him up",
+    "undo": "Touch the picture to see it again",
     "row": {
-     "en": "The dog is big.",
+     "en": "He is as tall as a palm tree.",
      "words": [
       {
-       "yo": "Ajá",
-       "en": "dog",
-       "say": "kit:aja_dog"
+       "yo": "Ó",
+       "en": "he"
       },
       {
-       "yo": "náà",
-       "en": "the",
-       "say": "cut:fe915f5d:1-1"
+       "yo": "ga",
+       "en": "is tall"
       },
       {
-       "yo": "tóbi",
-       "en": "is big"
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "ọ̀pẹ",
+       "en": "palm tree"
+      }
+     ]
+    }
+   }
+  ],
+  "same-1": [
+   {
+    "t": "The honey",
+    "pic": "honey",
+    "act": "Give him a spoon of it",
+    "undo": "Touch the picture to see it again",
+    "row": {
+     "en": "It is as sweet as honey.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "dùn",
+       "en": "is sweet"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "oyin",
+       "en": "honey"
+      }
+     ]
+    }
+   }
+  ],
+  "same-2": [
+   {
+    "t": "The bitter leaf",
+    "pic": "bitter",
+    "act": "Give him a leaf",
+    "undo": "Touch the picture to see it again",
+    "row": {
+     "en": "It is as bitter as bitter leaf.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "korò",
+       "en": "is bitter"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "ewúro",
+       "en": "bitter leaf"
+      }
+     ]
+    }
+   }
+  ],
+  "sayings-0": [
+   {
+    "t": "The present",
+    "pic": "gift",
+    "act": "Give her the yams",
+    "undo": "Touch the picture to see it again",
+    "row": {
+     "en": "It is too much!",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "pọ̀jù",
+       "en": "is too much"
+      }
+     ]
+    }
+   }
+  ],
+  "sayings-1": [
+   {
+    "t": "The dancer",
+    "pic": "dance",
+    "act": "Bring him to the drum",
+    "undo": "Touch the picture to see it again",
+    "row": {
+     "en": "Short is good for dancing.",
+     "words": [
+      {
+       "yo": "Kúkúrú",
+       "en": "short"
+      },
+      {
+       "yo": "yẹ",
+       "en": "suits"
+      },
+      {
+       "yo": "ijó",
+       "en": "dance"
       }
      ]
     }

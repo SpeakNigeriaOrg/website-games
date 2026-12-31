@@ -1,8 +1,9 @@
 /* what this page adds to ../greetings/page.css */
 .look button[data-t=pull] { cursor: grab; } .look button[data-t=pull]:active { cursor: grabbing; }
-#size-tells > div, #pass-tells > div { white-space: normal; }
+/* a picture, its sentence and the words about it, together on one screen; side by side when there is room */
+.cards, .grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .cards > *, .grows > * { min-width: 0; } .cards .look, .grows .look { width: 100%; margin: 0; }
+@media (min-width: 760px) { .cards, .grows { grid-template-columns: 1fr 1fr; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }
 #gate-says { min-height: 1.6em; }
-main .answer .picks { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; } main .answer .picks button { flex: 1; margin: 0; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; }
-main .answer .picks.four button { flex: 1 1 40%; } .picks small { display: block; font-size: 1rem; }
+main .answer .picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } main .answer .picks button { flex: 1; margin: 0; padding: 4px; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; }
+main .answer .picks.four button { min-width: 0; font-size: 1.125rem; } .picks small { display: block; font-size: 1rem; }
 .pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { padding: .45rem .6rem .45rem 0; } .pairs td + td { font-size: 1.375rem; }
-@media (min-width: 700px) { main .answer .picks.four button { flex: 1; } }

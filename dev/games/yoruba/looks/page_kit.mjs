@@ -33,6 +33,9 @@ export function kit(sources) {
   const tabs = (list, id) => `<div class="answer"><div class="tabs"${id ? ` id="${id}"` : ''}>${list.map((m, i) => `<button type="button" aria-pressed="${!i}"${m.key ? ` data-k="${m.key}"` : ''}>${m.t}</button>`).join('')}</div></div>`;
   const moments = (key, M) => `<div class="moments" id="m-${key}">${M.length > 1 ? tabs(M) : ''}<div class="look" data-scene="moments" data-key="${key}"></div>\n${tells('t-' + key, M.map((m) => ({ ...m, rows: [m.row, ...(m.then ? [m.then] : [])] })))}</div>`;
   const cloths = (...c) => `<div class="cloths n${c.length}">${c.map((n) => `<div class="look" id="w-${n}" data-scene="seam" data-word="${n}"></div>`).join('')}</div>\n<p class="also answer" aria-live="polite"></p>`;
+  /** a word that is shown growing out of its original words (./grow.js). keep: for each letter of the new word, which letter of the old ones it was; marks: { new letter: old letter } where a tone has moved to another letter */
+  const grown = (whole, of, keep, note, marks = {}) => { const o = of.flatMap((p) => parse(p.yo).flatMap((x) => x.letters)), n = parse(whole.yo).flatMap((x) => x.letters); assert.equal(keep.length, n.length, whole.yo); assert(keep.every((i, k) => o[i] && (!k || i > keep[k - 1])), whole.yo); for (const [a, b] of Object.entries(marks)) assert.equal(n[a].up, o[b].up, whole.yo); return { ...whole, of, keep, marks, how: note }; };
+  const grows = (H, ...c) => `<div class="grows">${c.map((n) => `<div class="grown"><div class="look" id="w-${n}" data-scene="grow" data-word="${n}"></div><div class="answer"><p class="nojs">${H[n].of.map((p) => yo(p.yo)).join(' + ')}: ${yo(H[n].yo)}, ${H[n].en}</p><p>${prose(H[n].how)}</p></div></div>`).join('')}</div>`;
   const plain = (o) => Object.fromEntries(Object.entries(o).map(([key, w]) => [key, { ...w, of: w.of.map((p) => (p.note ? { ...p, note: p.note.replace(/[{}]/g, '') } : p)) }]));
   const block = (d) => 'part' in d ? `</section>
 <section class="part" id="part-${d.part}">
@@ -42,7 +45,7 @@ ${ps(d.p)}</div>` : `<div class="block" id="${d.id}">
 ${d.verse ? `<p class="verse"><span lang="yo">${nfc(d.verse[0])}</span> ${prose(d.verse[1])}</p>\n` : ''}${(d.at ?? []).join('\n')}
 <div class="answer">${ps(d.after)}</div>${(d.more ?? []).join('\n')}${d.q ? `<div class="answer">${quiet(d.q)}</div>` : ''}
 </div>`;
-  return { SAY, K, X, cut, k, s, sent, line, row, made, J, has, learn, known, yo, prose, ps, quiet, said, tells, tabs, moments, cloths, plain, block };
+  return { SAY, K, X, cut, k, s, sent, line, row, made, J, has, learn, known, yo, prose, ps, quiet, said, tells, tabs, moments, cloths, grown, grows, plain, block };
 }
 /** writes the files, or with --check only compares them */
 export function write(base, files, how) { for (const [f, t] of Object.entries(files)) { const u = new URL(f, base); if (process.argv.includes('--check')) assert.equal(fs.existsSync(u) ? fs.readFileSync(u, 'utf8') : '', t, `${f} is out of date: node ${how}`); else fs.writeFileSync(u, t); } }
