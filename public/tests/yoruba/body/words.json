@@ -157,257 +157,118 @@
   }
  },
  "history": {
-  "ojumo": {
-   "yo": "ojúmọ́",
-   "en": "dawn",
-   "kind": "seam",
+  "eyinju": {
+   "yo": "ẹyinjú",
+   "en": "eyeball",
    "of": [
+    {
+     "yo": "ẹyin",
+     "en": "egg"
+    },
     {
      "yo": "ojú",
-     "en": "face",
+     "en": "eye",
      "say": "kit:oju_eye"
-    },
-    {
-     "yo": "mọ́",
-     "en": "clear",
-     "say": "kit:mo_clean"
     }
    ],
-   "seam": [
-    3
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "marks": {}
   },
-  "ojuro": {
-   "yo": "ojúrọ̀",
-   "en": "evening",
-   "kind": "seam",
+  "omoleti": {
+   "yo": "ọmọlétí",
+   "en": "eardrum",
    "of": [
     {
-     "yo": "ojú",
-     "en": "face",
-     "say": "kit:oju_eye"
+     "yo": "ọmọ",
+     "en": "child"
     },
     {
-     "yo": "rọ̀",
-     "en": "soft",
-     "say": "kit:ro_soft"
-    }
-   ],
-   "seam": [
-    3
-   ]
-  },
-  "etido": {
-   "yo": "etídò",
-   "en": "riverside",
-   "kind": "seam",
-   "of": [
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
     {
      "yo": "etí",
-     "en": "edge",
+     "en": "ear",
      "say": "kit:eti_ear"
-    },
-    {
-     "yo": "odò",
-     "en": "river"
     }
    ],
-   "seam": [
-    2.5
-   ]
-  },
-  "etikun": {
-   "yo": "etíkun",
-   "en": "seaside",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "etí",
-     "en": "edge",
-     "say": "kit:eti_ear"
-    },
-    {
-     "yo": "òkun",
-     "en": "sea"
-    }
-   ],
-   "seam": [
-    2.5
-   ]
-  },
-  "agbara": {
-   "yo": "agbára",
-   "en": "power, strength",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "a",
-     "en": ""
-    },
-    {
-     "yo": "gbé",
-     "en": "carry",
-     "say": "kit:gbe_put"
-    },
-    {
-     "yo": "ara",
-     "en": "body",
-     "say": "kit:ara_body"
-    }
-   ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    3.5
-   ]
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "marks": {
+    "4": 4
+   }
   },
-  "agbawo": {
-   "yo": "agbáwo",
-   "en": "waiter",
-   "kind": "seam",
+  "agbari": {
+   "yo": "agbárí",
+   "en": "skull",
    "of": [
     {
-     "yo": "a",
-     "en": ""
+     "yo": "igbá",
+     "en": "calabash"
     },
     {
-     "yo": "gbé",
-     "en": "carry",
-     "say": "kit:gbe_put"
-    },
-    {
-     "yo": "àwo",
-     "en": "dish",
-     "say": "kit:awo_plate"
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    3.5
-   ]
-  },
-  "gbera": {
-   "yo": "gbéra",
-   "en": "set off",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "gbé",
-     "en": "carry",
-     "say": "kit:gbe_put"
-    },
-    {
-     "yo": "ara",
-     "en": "body",
-     "say": "kit:ara_body"
-    }
-   ],
-   "seam": [
-    3
-   ]
-  },
-  "igbese": {
-   "yo": "ìgbésẹ̀",
-   "en": "a step",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "gbé",
-     "en": "carry",
-     "say": "kit:gbe_put"
-    },
-    {
-     "yo": "ẹsẹ̀",
-     "en": "foot",
-     "say": "kit:ese_leg"
-    }
-   ],
-   "seam": [
-    1,
-    4
-   ]
-  },
-  "igberaga": {
-   "yo": "ìgbéraga",
-   "en": "pride, arrogance",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "gbé",
-     "en": "carry",
-     "say": "kit:gbe_put"
-    },
-    {
-     "yo": "ara",
-     "en": "body",
-     "say": "kit:ara_body"
-    },
-    {
-     "yo": "ga",
-     "en": "high"
-    }
-   ],
-   "seam": [
-    1,
-    4,
+    2,
+    3,
+    5,
     6
-   ]
+   ],
+   "marks": {}
   },
-  "gbokanle": {
-   "yo": "gbọ́kàn lé",
-   "en": "trust, rely on",
-   "kind": "seam",
+  "irungbon": {
+   "yo": "irùngbọ̀n",
+   "en": "beard",
    "of": [
     {
-     "yo": "gbé",
-     "en": "carry",
-     "say": "kit:gbe_put"
+     "yo": "irun",
+     "en": "hair",
+     "say": "kit:irun_hair"
     },
     {
-     "yo": "ọkàn",
-     "en": "heart"
-    },
-    {
-     "yo": "lé",
-     "en": "upon"
+     "yo": "àgbọ̀n",
+     "en": "chin"
     }
    ],
-   "seam": [
-    2.5,
-    6
-   ]
-  },
-  "gbadun": {
-   "yo": "gbádùn",
-   "en": "enjoy",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "gbé",
-     "en": "carry",
-     "say": "kit:gbe_put"
-    },
-    {
-     "yo": "adùn",
-     "en": "sweetness"
-    }
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
    ],
-   "seam": [
-    2.5
-   ]
+   "marks": {
+    "2": 4
+   }
   },
   "lori": {
    "yo": "lórí",
-   "en": "on, on top of",
+   "en": "on",
    "say": "kit:lori_atop",
-   "kind": "seam",
    "of": [
     {
      "yo": "ní",
@@ -420,34 +281,19 @@
      "say": "kit:ori_head"
     }
    ],
-   "seam": [
-    1.5
-   ]
-  },
-  "ninu": {
-   "yo": "nínú",
-   "en": "in, inside",
-   "say": "kit:ninu_inside",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ní",
-     "en": "at",
-     "say": "kit:ni_at"
-    },
-    {
-     "yo": "inú",
-     "en": "inside"
-    }
+   "keep": [
+    0,
+    2,
+    3,
+    4
    ],
-   "seam": [
-    1.5
-   ]
+   "marks": {
+    "1": 1
+   }
   },
   "leyin": {
    "yo": "lẹ́yìn",
-   "en": "behind, after",
-   "kind": "seam",
+   "en": "behind",
    "of": [
     {
      "yo": "ní",
@@ -460,117 +306,92 @@
      "say": "kit:eyin_back"
     }
    ],
-   "seam": [
-    1.5
-   ]
-  },
-  "ibinu": {
-   "yo": "ìbínú",
-   "en": "anger",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "bí",
-     "en": "to anger"
-    },
-    {
-     "yo": "inú",
-     "en": "inside"
-    }
-   ],
-   "seam": [
-    1,
-    2.5
-   ]
-  },
-  "ibanuje": {
-   "yo": "ìbànújẹ́",
-   "en": "sadness",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "bà",
-     "en": "spoil",
-     "note": "bà and jẹ́ belong together. They mean “to spoil”, and the inside has gone in between them."
-    },
-    {
-     "yo": "inú",
-     "en": "inside"
-    },
-    {
-     "yo": "jẹ́",
-     "en": "spoil",
-     "note": "bà and jẹ́ belong together. They mean “to spoil”, and the inside has gone in between them."
-    }
-   ],
-   "seam": [
-    1,
-    2.5,
+   "keep": [
+    0,
+    2,
+    3,
+    4,
     5
-   ]
-  },
-  "ojuti": {
-   "yo": "ojútì",
-   "en": "shame",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ojú",
-     "en": "face",
-     "say": "kit:oju_eye"
-    },
-    {
-     "yo": "tì",
-     "en": "to have shame"
-    }
    ],
-   "seam": [
-    3
-   ]
+   "marks": {
+    "1": 1
+   }
   },
-  "imolara": {
-   "yo": "ìmọ̀lára",
-   "en": "feeling",
-   "kind": "seam",
+  "ninu": {
+   "yo": "nínú",
+   "en": "in",
+   "say": "kit:ninu_inside",
    "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "mọ̀",
-     "en": "know",
-     "say": "kit:mo_know"
-    },
     {
      "yo": "ní",
      "en": "at",
      "say": "kit:ni_at"
     },
     {
-     "yo": "ara",
-     "en": "body",
-     "say": "kit:ara_body"
+     "yo": "inú",
+     "en": "inside"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
     3,
-    4.5
-   ]
+    4
+   ],
+   "marks": {}
+  },
+  "niwaju": {
+   "yo": "níwájú",
+   "en": "in front of",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "iwájú",
+     "en": "front"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "marks": {}
+  },
+  "ranti": {
+   "yo": "rántí",
+   "en": "remember",
+   "say": "kit:ranti_remember",
+   "of": [
+    {
+     "yo": "rán",
+     "en": "remind",
+     "say": "kit:ran_send"
+    },
+    {
+     "yo": "etí",
+     "en": "ear",
+     "say": "kit:eti_ear"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {}
   },
   "ojulumo": {
    "yo": "ojúlùmọ̀",
    "en": "somebody you know",
-   "kind": "seam",
    "of": [
     {
      "yo": "ojú",
@@ -591,20 +412,25 @@
      "say": "kit:mo_know"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
+    1,
+    2,
     3,
-    4,
-    5
-   ]
+    5,
+    6,
+    7
+   ],
+   "marks": {}
   },
   "gbajumo": {
    "yo": "gbajúmọ̀",
-   "en": "a famous person",
-   "kind": "seam",
+   "en": "famous person",
    "of": [
     {
      "yo": "gbà",
-     "en": "receive"
+     "en": "receive",
+     "say": "kit:gba_to_take"
     },
     {
      "yo": "ojú",
@@ -617,210 +443,184 @@
      "say": "kit:mo_know"
     }
    ],
-   "seam": [
-    2.5,
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "marks": {}
+  },
+  "ilera": {
+   "yo": "ìlera",
+   "en": "health",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "le",
+     "en": "be firm"
+    },
+    {
+     "yo": "ara",
+     "en": "body",
+     "say": "kit:ara_body"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
     5
-   ]
+   ],
+   "marks": {}
+  },
+  "oriire": {
+   "yo": "oríire",
+   "en": "good luck",
+   "of": [
+    {
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    },
+    {
+     "yo": "ire",
+     "en": "good"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "marks": {}
+  },
+  "orikadun": {
+   "yo": "oríkádún",
+   "en": "birthday",
+   "of": [
+    {
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    },
+    {
+     "yo": "ká",
+     "en": "overcome"
+    },
+    {
+     "yo": "ọdún",
+     "en": "year",
+     "say": "kit:odun_year"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+   ],
+   "marks": {}
   }
  },
  "say": {
-  "kit:oju_eye": {
-   "yo": "ojú",
-   "audio": "audio/a78c5d1d-04f9-40f0-ae11-401e98515da7.mp3"
+  "kit:mi_my": {
+   "yo": "mi",
+   "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
   },
-  "kit:eti_ear": {
-   "yo": "etí",
-   "audio": "audio/426c0970-424e-42db-8bdb-63cc72310ecc.mp3"
-  },
-  "kit:enu_mouth": {
-   "yo": "ẹnu",
-   "audio": "audio/5ebbde5e-c303-4ce6-b42b-bd42fd758b3c.mp3"
-  },
-  "kit:ara_body": {
-   "yo": "ara",
-   "audio": "audio/89310098-56ed-469f-ace6-c94f13b9714e.mp3"
-  },
-  "kit:ese_leg": {
-   "yo": "ẹsẹ̀",
-   "audio": "audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3"
-  },
-  "kit:mo_clean": {
-   "yo": "mọ́",
-   "audio": "audio/71109592-7727-4f5f-a339-746dfcbeebee.mp3"
-  },
-  "kit:ro_soft": {
-   "yo": "rọ̀",
-   "audio": "audio/d93c782c-ca7c-4280-805d-7e7be16aef3f.mp3"
-  },
-  "kit:gbe_put": {
-   "yo": "gbé",
-   "audio": "audio/96f7820c-2ba5-4e4f-89dd-b3c67c6d8599.mp3"
-  },
-  "kit:awo_plate": {
-   "yo": "àwo",
-   "audio": "audio/83736f3c-04c4-4638-b088-f5c79bc4c6a0.mp3"
-  },
-  "kit:ojo_day": {
-   "yo": "ọjọ́",
-   "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
+  "kit:n_is": {
+   "yo": "ń",
+   "audio": "audio/e0713444-9285-436f-ac0d-fcbbe581be02.mp3"
   },
   "kit:ni_at": {
    "yo": "ní",
    "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
   },
-  "kit:ori_head": {
-   "yo": "orí",
-   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
-  },
-  "kit:eyin_back": {
-   "yo": "ẹ̀yìn",
-   "audio": "audio/a7a534be-efdf-40aa-baa7-9baf47331909.mp3"
-  },
-  "kit:mo_know": {
-   "yo": "mọ̀",
-   "audio": "audio/10f67c42-8861-4997-a0a9-9296c2fe4adb.mp3"
-  },
-  "kit:ko_meet": {
-   "yo": "kò",
-   "audio": "audio/9b857f9b-ba86-4f64-a164-9877a78a22cd.mp3"
+  "kit:si_toward": {
+   "yo": "sí",
+   "audio": "audio/b9603acb-3dfb-42a8-b827-0ed2dcffa4b1.mp3"
   },
   "kit:fi_to_use_something_to_do_something_else": {
    "yo": "fi",
    "audio": "audio/e773e9da-7d0a-4bf5-9f7c-d09059d124de.mp3"
   },
+  "kit:gbe_put": {
+   "yo": "gbé",
+   "audio": "audio/96f7820c-2ba5-4e4f-89dd-b3c67c6d8599.mp3"
+  },
+  "kit:ko_meet": {
+   "yo": "kò",
+   "audio": "audio/9b857f9b-ba86-4f64-a164-9877a78a22cd.mp3"
+  },
+  "kit:oju_eye": {
+   "yo": "ojú",
+   "audio": "audio/a78c5d1d-04f9-40f0-ae11-401e98515da7.mp3"
+  },
+  "kit:ara_body": {
+   "yo": "ara",
+   "audio": "audio/89310098-56ed-469f-ace6-c94f13b9714e.mp3"
+  },
+  "kit:ojo_day": {
+   "yo": "ọjọ́",
+   "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
+  },
+  "ex:6bb825ad": {
+   "yo": "Fi ọwọ́ sí orí.",
+   "en": "Put your hand on your head",
+   "audio": "audio/ex-6bb825ad-3a7c-454a-8485-6dd7cb7f5f44.mp3",
+   "at": [
+    0.59,
+    0.82,
+    1.29,
+    1.5
+   ],
+   "end": 1.82
+  },
   "kit:owo_hand": {
    "yo": "ọwọ́",
    "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
   },
-  "kit:lori_atop": {
-   "yo": "lórí",
-   "audio": "audio/0a67a677-5f37-449b-95bb-de6f06511cdb.mp3"
+  "kit:eti_ear": {
+   "yo": "etí",
+   "audio": "audio/426c0970-424e-42db-8bdb-63cc72310ecc.mp3"
   },
-  "kit:ninu_inside": {
-   "yo": "nínú",
-   "audio": "audio/60adf871-d2bf-4c2b-8ff0-8118473be554.mp3"
+  "kit:imu_nose": {
+   "yo": "imú",
+   "audio": "audio/608c6b5d-487b-4e70-90db-0af6baefed8d.mp3"
   },
-  "ex:67699348": {
-   "yo": "Ẹyẹ náà fò sókè lọ sí ojú ọ̀run.",
-   "en": "The bird flew upwards into the sky.",
-   "audio": "audio/ex-67699348-5b10-4ba1-be96-2d6ed5227207.mp3",
-   "at": [
-    0.04,
-    0.61,
-    0.93,
-    1.16,
-    1.77,
-    1.99,
-    2.2,
-    2.59
-   ],
-   "end": 3.36
+  "kit:ejika_shoulder": {
+   "yo": "èjìká",
+   "audio": "audio/8fc919d0-c42b-4dfa-ab49-88a3a66adae0.mp3"
   },
-  "ex:c7257e12": {
-   "yo": "Jọ̀wọ́, ràn mí lọ́wọ́.",
-   "en": "Please, help me.",
-   "audio": "audio/ex-c7257e12-a95a-4c52-a6fa-3769e68f3022.mp3",
-   "at": [
-    0.01,
-    0.84,
-    1.11,
-    1.31
-   ],
-   "end": 1.79
+  "kit:aya_chest": {
+   "yo": "àyà",
+   "audio": "audio/7de1ab59-1aa4-40b0-84ee-77820b0b13ed.mp3"
   },
-  "ex:6d063874": {
-   "yo": "Ìhùwàsí rẹ̀ yà mí lẹ́nu.",
-   "en": "His/Her behaviour surprised me.",
-   "audio": "audio/ex-6d063874-0081-40fa-8fa3-07d58a3945ec.mp3",
-   "at": [
-    0.29,
-    1.01,
-    1.39,
-    1.63,
-    1.73
-   ],
-   "end": 2.09
+  "kit:ikun_stomach": {
+   "yo": "ikùn",
+   "audio": "audio/8b923e4d-40b3-4998-95d7-465fdb0a0e4c.mp3"
   },
-  "ex:cb94dd0b": {
-   "yo": "Àwòrán yìí rán mi létí ìgbà èwe mi.",
-   "en": "This picture reminds me of my childhood.",
-   "audio": "audio/ex-cb94dd0b-f219-443c-b250-2ea28652c642.mp3",
-   "at": [
-    0.01,
-    0.53,
-    0.75,
-    0.93,
-    1.05,
-    1.66,
-    2.02,
-    2.46
-   ],
-   "end": 2.59
+  "kit:orunkun_knee": {
+   "yo": "orúnkún",
+   "audio": "audio/0b42e4af-6ff7-46bc-9d77-a0d365718b4c.mp3"
   },
-  "ex:8028d52a": {
-   "yo": "Ó gbé ìwé náà sórí tábìlì.",
-   "en": "He placed the book on the table.",
-   "audio": "audio/ex-8028d52a-328a-4c7e-b215-4dc68afd5b41.mp3",
-   "at": [
-    0.01,
-    0.25,
-    0.59,
-    0.95,
-    1.3,
-    1.66
-   ],
-   "end": 2.71
-  },
-  "ex:ee6f2df5": {
-   "yo": "Ìwé náà wà lórí tábìlì.",
-   "en": "The book is on the table.",
-   "audio": "audio/ex-ee6f2df5-8ba2-4d45-8063-c99aee8f4baf.mp3",
-   "at": [
-    0.01,
-    0.33,
-    0.66,
-    0.87,
-    1.24
-   ],
-   "end": 2.16
-  },
-  "ex:710fcc2a": {
-   "yo": "Ó da omi sínú ife.",
-   "en": "He poured water into the cup.",
-   "audio": "audio/ex-710fcc2a-d495-4826-9956-a6200c5abc16.mp3",
-   "at": [
-    0.01,
-    0.3,
-    0.58,
-    1.02,
-    1.53
-   ],
-   "end": 2.3
-  },
-  "ex:b7eadad9": {
-   "yo": "Olùkọ́ wà nínú kíláàsì.",
-   "en": "The teacher is inside the classroom.",
-   "audio": "audio/ex-b7eadad9-e480-4117-bde1-c5b8ebeb7e90.mp3",
-   "at": [
-    0.01,
-    0.65,
-    0.85,
-    1.3
-   ],
-   "end": 2.37
-  },
-  "ex:b310d1cb": {
-   "yo": "Ọmọ náà ṣubú lójú ọ̀nà.",
-   "en": "The child fell on the road.",
-   "audio": "audio/ex-b310d1cb-f018-4aaf-adbc-43497975852a.mp3",
-   "at": [
-    0.01,
-    0.34,
-    0.63,
-    1.05,
-    1.31
-   ],
-   "end": 1.65
+  "kit:ori_head": {
+   "yo": "orí",
+   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
   },
   "ex:b4b933f9": {
    "yo": "Orúnkún mi ń dùn mí.",
@@ -835,9 +635,9 @@
    ],
    "end": 1.56
   },
-  "kit:ejika_shoulder": {
-   "yo": "èjìká",
-   "audio": "audio/8fc919d0-c42b-4dfa-ab49-88a3a66adae0.mp3"
+  "kit:ese_leg": {
+   "yo": "ẹsẹ̀",
+   "audio": "audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3"
   },
   "kit:eyin_tooth": {
    "yo": "eyín",
@@ -846,6 +646,10 @@
   "kit:orun_neck": {
    "yo": "ọrùn",
    "audio": "audio/bc68e760-0fd2-4aa5-94ca-8320242ceafc.mp3"
+  },
+  "kit:eyin_back": {
+   "yo": "ẹ̀yìn",
+   "audio": "audio/a7a534be-efdf-40aa-baa7-9baf47331909.mp3"
   },
   "ex:8eeb00ae": {
    "yo": "Ìwé mi wà lórí tábìlì.",
@@ -904,6 +708,10 @@
    "yo": "bàtà",
    "audio": "audio/435fb847-a9e9-4896-9198-b9010f5cbf61.mp3"
   },
+  "kit:lori_atop": {
+   "yo": "lórí",
+   "audio": "audio/0a67a677-5f37-449b-95bb-de6f06511cdb.mp3"
+  },
   "kit:tabili_table": {
    "yo": "tábìlì",
    "audio": "audio/c5410e76-66a8-4b27-8cd0-b75800b27b34.mp3"
@@ -911,6 +719,291 @@
   "kit:ibusun_bed": {
    "yo": "ibùsùn",
    "audio": "audio/02b47a84-2202-4429-8ae0-9e9868c8eca5.mp3"
+  },
+  "kit:awo_plate": {
+   "yo": "àwo",
+   "audio": "audio/83736f3c-04c4-4638-b088-f5c79bc4c6a0.mp3"
+  },
+  "kit:enu_mouth": {
+   "yo": "ẹnu",
+   "audio": "audio/5ebbde5e-c303-4ce6-b42b-bd42fd758b3c.mp3"
+  },
+  "ex:ed5dea1a": {
+   "yo": "Ọmọ náà gbé ọwọ́ rẹ̀ sókè.",
+   "en": "The child raised his hand up.",
+   "audio": "audio/ex-ed5dea1a-66e9-465c-88b3-1339a0b99c0b.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.74,
+    1.43,
+    1.91,
+    2.1
+   ],
+   "end": 3.03
+  },
+  "ex:277d2fbe": {
+   "yo": "Jọ̀wọ́, yí sí apá òsì.",
+   "en": "Please, turn to the left.",
+   "audio": "audio/ex-277d2fbe-8c5f-4bf4-9639-4d8a696ff6a6.mp3",
+   "at": [
+    0.01,
+    0.71,
+    1.15,
+    1.52,
+    1.86
+   ],
+   "end": 2.62
+  },
+  "ex:465d0445": {
+   "yo": "A gbọ́dọ̀ máa fọ eyín wa lẹ́ẹ̀mejì lójúmọ́.",
+   "en": "We need to brush our teeth twice daily.",
+   "audio": "audio/ex-465d0445-ca6a-49c3-953d-6fd8adecded2.mp3",
+   "at": [
+    0.08,
+    0.35,
+    0.69,
+    0.89,
+    1.34,
+    1.73,
+    1.94,
+    2.83
+   ],
+   "end": 3.52
+  },
+  "ex:9e5a34da": {
+   "yo": "Mo fi òòyà ya irun mi.",
+   "en": "I used a comb to comb my hair.",
+   "audio": "audio/ex-9e5a34da-b113-49c9-9b38-af1a3e52f348.mp3",
+   "at": [
+    0.08,
+    0.37,
+    0.9,
+    1.48,
+    2.11,
+    2.45
+   ],
+   "end": 2.68
+  },
+  "ex:83408788": {
+   "yo": "Mo fọ àtẹ́lẹsẹ̀ mi lẹ́yìn eré.",
+   "en": "I washed the soles of my feet after playing.",
+   "audio": "audio/ex-83408788-f52b-4276-9ec5-dd1252e15d58.mp3",
+   "at": [
+    0.08,
+    0.35,
+    0.67,
+    1.32,
+    1.43,
+    1.95
+   ],
+   "end": 2.21
+  },
+  "ex:d2447a76": {
+   "yo": "Ara mi yá dáadáa.",
+   "en": "I am feeling well.",
+   "audio": "audio/ex-d2447a76-dc33-471e-ad6c-7a9552e1874a.mp3",
+   "at": [
+    0.01,
+    0.48,
+    0.73,
+    0.93
+   ],
+   "end": 2
+  },
+  "ex:8028d52a": {
+   "yo": "Ó gbé ìwé náà sórí tábìlì.",
+   "en": "He placed the book on the table.",
+   "audio": "audio/ex-8028d52a-328a-4c7e-b215-4dc68afd5b41.mp3",
+   "at": [
+    0.01,
+    0.25,
+    0.59,
+    0.95,
+    1.3,
+    1.66
+   ],
+   "end": 2.71
+  },
+  "ex:ee6f2df5": {
+   "yo": "Ìwé náà wà lórí tábìlì.",
+   "en": "The book is on the table.",
+   "audio": "audio/ex-ee6f2df5-8ba2-4d45-8063-c99aee8f4baf.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.66,
+    0.87,
+    1.24
+   ],
+   "end": 2.16
+  },
+  "ex:b310d1cb": {
+   "yo": "Ọmọ náà ṣubú lójú ọ̀nà.",
+   "en": "The child fell on the road.",
+   "audio": "audio/ex-b310d1cb-f018-4aaf-adbc-43497975852a.mp3",
+   "at": [
+    0.01,
+    0.34,
+    0.63,
+    1.05,
+    1.31
+   ],
+   "end": 1.65
+  },
+  "kit:aworan_picture": {
+   "yo": "àwòrán",
+   "audio": "audio/52a8b336-7673-4424-b3f2-206291caf125.mp3"
+  },
+  "kit:mo_clean": {
+   "yo": "mọ́",
+   "audio": "audio/71109592-7727-4f5f-a339-746dfcbeebee.mp3"
+  },
+  "ex:67699348": {
+   "yo": "Ẹyẹ náà fò sókè lọ sí ojú ọ̀run.",
+   "en": "The bird flew upwards into the sky.",
+   "audio": "audio/ex-67699348-5b10-4ba1-be96-2d6ed5227207.mp3",
+   "at": [
+    0.04,
+    0.61,
+    0.93,
+    1.16,
+    1.77,
+    1.99,
+    2.2,
+    2.59
+   ],
+   "end": 3.36
+  },
+  "kit:ro_soft": {
+   "yo": "rọ̀",
+   "audio": "audio/d93c782c-ca7c-4280-805d-7e7be16aef3f.mp3"
+  },
+  "ex:c7257e12": {
+   "yo": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "en": "Please, help me.",
+   "audio": "audio/ex-c7257e12-a95a-4c52-a6fa-3769e68f3022.mp3",
+   "at": [
+    0.01,
+    0.84,
+    1.11,
+    1.31
+   ],
+   "end": 1.79
+  },
+  "ex:6d063874": {
+   "yo": "Ìhùwàsí rẹ̀ yà mí lẹ́nu.",
+   "en": "His/Her behaviour surprised me.",
+   "audio": "audio/ex-6d063874-0081-40fa-8fa3-07d58a3945ec.mp3",
+   "at": [
+    0.29,
+    1.01,
+    1.39,
+    1.63,
+    1.73
+   ],
+   "end": 2.09
+  },
+  "ex:cb94dd0b": {
+   "yo": "Àwòrán yìí rán mi létí ìgbà èwe mi.",
+   "en": "This picture reminds me of my childhood.",
+   "audio": "audio/ex-cb94dd0b-f219-443c-b250-2ea28652c642.mp3",
+   "at": [
+    0.01,
+    0.53,
+    0.75,
+    0.93,
+    1.05,
+    1.66,
+    2.02,
+    2.46
+   ],
+   "end": 2.59
+  },
+  "ex:18acb36c": {
+   "yo": "Má ṣe fọwọ́kàn mí ní orí.",
+   "en": "do no touch me on my head",
+   "audio": "audio/ex-18acb36c-b284-4b33-b396-1b3401852dec.mp3",
+   "at": [
+    0.01,
+    0.35,
+    0.58,
+    1.16,
+    1.31,
+    1.47
+   ],
+   "end": 2.21
+  },
+  "ex:e0f62829": {
+   "yo": "Má fọwọ́ kan oúnjẹ náà.",
+   "en": "Don’t touch that food.",
+   "audio": "audio/ex-e0f62829-2044-4085-8500-46203ff8cfb3.mp3",
+   "at": [
+    0.4,
+    0.78,
+    1.17,
+    1.39,
+    1.99
+   ],
+   "end": 2.3
+  },
+  "kit:iya_mother": {
+   "yo": "ìyá",
+   "audio": "audio/4e018360-0332-4293-90a9-f4e9243c93e8.mp3"
+  },
+  "kit:patewo_clap": {
+   "yo": "pàtẹ́wọ́",
+   "audio": "audio/824538e5-3f82-4aee-abc9-ab20df063b17.mp3"
+  },
+  "kit:fun_give": {
+   "yo": "fún",
+   "audio": "audio/9e296bf1-e50c-450e-9f07-3ba19e9fd485.mp3"
+  },
+  "ex:d8291a6b": {
+   "yo": "Kú oríire.",
+   "en": "Congratulations / Best wishes.",
+   "audio": "audio/ex-d8291a6b-9f35-4e14-a6d9-f4e235c87930.mp3",
+   "at": [
+    0.01,
+    0.65
+   ],
+   "end": 1.97
+  },
+  "kit:irun_hair": {
+   "yo": "irun",
+   "audio": "audio/f2d61e02-dea5-4537-87ed-850819e7a7e8.mp3"
+  },
+  "kit:ninu_inside": {
+   "yo": "nínú",
+   "audio": "audio/60adf871-d2bf-4c2b-8ff0-8118473be554.mp3"
+  },
+  "kit:ranti_remember": {
+   "yo": "rántí",
+   "audio": "audio/c2d41a77-00ef-4712-8dc1-72b655dd8c5a.mp3"
+  },
+  "kit:ran_send": {
+   "yo": "rán",
+   "audio": "audio/cf6417ad-8cd0-4794-a32a-1dc1bc918440.mp3"
+  },
+  "kit:mo_know": {
+   "yo": "mọ̀",
+   "audio": "audio/10f67c42-8861-4997-a0a9-9296c2fe4adb.mp3"
+  },
+  "kit:gba_to_take": {
+   "yo": "gbà",
+   "audio": "audio/955289bd-82ac-46a6-bbc3-249b32bf6dfc.mp3"
+  },
+  "kit:odun_year": {
+   "yo": "ọdún",
+   "audio": "audio/ccedb473-8e37-40c5-85e1-58d95df4665f.mp3"
+  },
+  "kit:ika_owo_finger": {
+   "yo": "ìka ọwọ́",
+   "audio": "audio/3b63cd2d-5204-4ef4-b1fc-a9aa6e500a01.mp3"
+  },
+  "kit:iho_eti_ear_canal": {
+   "yo": "ihò etí",
+   "audio": "audio/c77ddd90-3749-4039-9296-8eb6a1b1bc89.mp3"
   },
   "ex:0625c53f": {
    "yo": "Yàrá mi mọ́ gan-an.",
@@ -924,31 +1017,40 @@
    ],
    "end": 1.56
   },
-  "ex:cb58e3eb": {
-   "yo": "Mọ̀nàmọ́ná sán ní ojú ọ̀run.",
-   "en": "Lightning flashed across the sky.",
-   "audio": "audio/ex-cb58e3eb-ded8-4728-862c-77713b848cba.mp3",
-   "at": [
-    0.02,
-    0.83,
-    1.23,
-    1.69,
-    2.05
-   ],
-   "end": 2.58
+  "kit:pele_sorry": {
+   "yo": "pẹ̀lẹ́",
+   "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
   },
-  "ex:ea00e935": {
-   "yo": "Ìrẹsì náà ti rọ̀ dáadáa.",
-   "en": "The rice has become soft enough.",
-   "audio": "audio/ex-ea00e935-0506-4dd7-b5ce-f84ae042c934.mp3",
+  "ex:0005b2fd": {
+   "yo": "Mo lọ sí ilé ìwòsàn láti gba oògùn.",
+   "en": "I went to the hospital to get medicine.",
+   "audio": "audio/ex-0005b2fd-8a9e-4054-a6ce-a185506ee9f4.mp3",
    "at": [
-    0.08,
-    0.56,
-    0.8,
-    1.07,
-    1.28
+    0.01,
+    0.27,
+    0.37,
+    1.02,
+    1.29,
+    1.9,
+    2.29,
+    2.51
    ],
-   "end": 1.92
+   "end": 2.68
+  },
+  "ex:88e8cd1e": {
+   "yo": "A rí òṣùmàrè ní òfuurufú lẹ́yìn òjò.",
+   "en": "We saw a rainbow in the sky after the rain.",
+   "audio": "audio/ex-88e8cd1e-8be1-47fa-ab91-aa8ee900d4a9.mp3",
+   "at": [
+    0.01,
+    0.27,
+    0.8,
+    1.79,
+    2.45,
+    3.67,
+    6.37
+   ],
+   "end": 6.64
   },
   "ex:5f1d993d": {
    "yo": "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?",
@@ -966,28 +1068,25 @@
    ],
    "end": 2.47
   },
-  "ex:76006ca9": {
-   "yo": "Mo gbé ìwé mi sí orí tábìlì.",
-   "en": "I placed my book on the table.",
-   "audio": "audio/ex-76006ca9-fffc-42d6-8806-204a1d1fb08c.mp3",
+  "ex:d5a91f65": {
+   "yo": "Ọmọ náà fẹnukò ìyá rẹ̀ kí ó tó lọ sí ilé ẹ̀kọ́.",
+   "en": "The child kissed her mother before going to school.",
+   "audio": "audio/ex-d5a91f65-c451-4d80-aba9-94d31ce5e8fa.mp3",
    "at": [
     0.01,
-    0.39,
-    0.76,
-    1.27,
-    1.45,
-    1.7,
-    2.05
+    0.25,
+    0.65,
+    1.66,
+    2.07,
+    2.45,
+    2.55,
+    2.76,
+    2.95,
+    3.11,
+    3.53,
+    3.79
    ],
-   "end": 2.64
-  },
-  "kit:ranti_remember": {
-   "yo": "rántí",
-   "audio": "audio/c2d41a77-00ef-4712-8dc1-72b655dd8c5a.mp3"
-  },
-  "kit:ran_lowo_help": {
-   "yo": "ràn lọ́wọ́",
-   "audio": "audio/9223ab5b-e8ae-46f8-ad78-7a541e5c7235.mp3"
+   "end": 4.13
   }
  },
  "birds": [
@@ -1019,6 +1118,189 @@
    "says": "The purple bird goes to the house of the camwood seller."
   }
  ],
+ "touch": {
+  "head": {
+   "en": "Put your hand on your head.",
+   "words": [
+    {
+     "yo": "Fi",
+     "en": "put"
+    },
+    {
+     "yo": "ọwọ́",
+     "en": "hand"
+    },
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "orí",
+     "en": "head"
+    }
+   ],
+   "say": "ex:6bb825ad"
+  },
+  "ear": {
+   "en": "Put your hand on your ear.",
+   "words": [
+    {
+     "yo": "fi",
+     "en": "put",
+     "say": "kit:fi_to_use_something_to_do_something_else"
+    },
+    {
+     "yo": "ọwọ́",
+     "en": "hand",
+     "say": "kit:owo_hand"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "etí",
+     "en": "ear",
+     "say": "kit:eti_ear"
+    }
+   ]
+  },
+  "nose": {
+   "en": "Put your hand on your nose.",
+   "words": [
+    {
+     "yo": "fi",
+     "en": "put",
+     "say": "kit:fi_to_use_something_to_do_something_else"
+    },
+    {
+     "yo": "ọwọ́",
+     "en": "hand",
+     "say": "kit:owo_hand"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "imú",
+     "en": "nose",
+     "say": "kit:imu_nose"
+    }
+   ]
+  },
+  "shoulder": {
+   "en": "Put your hand on your shoulder.",
+   "words": [
+    {
+     "yo": "fi",
+     "en": "put",
+     "say": "kit:fi_to_use_something_to_do_something_else"
+    },
+    {
+     "yo": "ọwọ́",
+     "en": "hand",
+     "say": "kit:owo_hand"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "èjìká",
+     "en": "shoulder",
+     "say": "kit:ejika_shoulder"
+    }
+   ]
+  },
+  "chest": {
+   "en": "Put your hand on your chest.",
+   "words": [
+    {
+     "yo": "fi",
+     "en": "put",
+     "say": "kit:fi_to_use_something_to_do_something_else"
+    },
+    {
+     "yo": "ọwọ́",
+     "en": "hand",
+     "say": "kit:owo_hand"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "àyà",
+     "en": "chest",
+     "say": "kit:aya_chest"
+    }
+   ]
+  },
+  "belly": {
+   "en": "Put your hand on your belly.",
+   "words": [
+    {
+     "yo": "fi",
+     "en": "put",
+     "say": "kit:fi_to_use_something_to_do_something_else"
+    },
+    {
+     "yo": "ọwọ́",
+     "en": "hand",
+     "say": "kit:owo_hand"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "ikùn",
+     "en": "belly",
+     "say": "kit:ikun_stomach"
+    }
+   ]
+  },
+  "knee": {
+   "en": "Put your hand on your knee.",
+   "words": [
+    {
+     "yo": "fi",
+     "en": "put",
+     "say": "kit:fi_to_use_something_to_do_something_else"
+    },
+    {
+     "yo": "ọwọ́",
+     "en": "hand",
+     "say": "kit:owo_hand"
+    },
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "orúnkún",
+     "en": "knee",
+     "say": "kit:orunkun_knee"
+    }
+   ]
+  }
+ },
+ "play": [
+  "nose",
+  "knee",
+  "ear",
+  "belly",
+  "shoulder",
+  "chest",
+  "head"
+ ],
  "find": {
   "door": {
    "en": "My shoes are behind the door.",
@@ -1040,7 +1322,7 @@
     },
     {
      "yo": "lẹ́yìn",
-     "en": "at the back of"
+     "en": "at the back"
     },
     {
      "yo": "ilẹ̀kùn",
@@ -1068,7 +1350,7 @@
     },
     {
      "yo": "lórí",
-     "en": "at the head of",
+     "en": "at the head",
      "say": "kit:lori_atop"
     },
     {
@@ -1130,7 +1412,7 @@
     },
     {
      "yo": "lẹ́gbẹ̀ẹ́",
-     "en": "at the side of"
+     "en": "at the side"
     },
     {
      "yo": "àwo",
@@ -1141,228 +1423,231 @@
   }
  },
  "moments": {
-  "day": [
+  "hands-0": [
    {
-    "t": "Dawn",
-    "pic": "dawn",
-    "blank": 1,
-    "act": "Wipe the night off its face",
-    "undo": "Touch it, and it is night again",
+    "t": "Hands up",
+    "pic": "raise",
+    "act": "Pull his hand up",
+    "undo": "Touch it to do it again",
     "row": {
-     "en": "The face is clear.",
+     "en": "The child raised his hand.",
      "words": [
       {
-       "yo": "ojú",
-       "en": "face",
-       "say": "kit:oju_eye"
-      },
-      {
-       "yo": "mọ́",
-       "en": "clear",
-       "say": "kit:mo_clean"
-      }
-     ],
-     "made": "ojúmọ́",
-     "is": "dawn"
-    }
-   },
-   {
-    "t": "The weather",
-    "pic": "weather",
-    "act": "Pull the cloud over the sun",
-    "undo": "Pull the cloud away again",
-    "row": {
-     "en": "The weather: the face of the day.",
-     "words": [
-      {
-       "yo": "ojú",
-       "en": "face",
-       "say": "kit:oju_eye"
-      },
-      {
-       "yo": "ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The sky",
-    "pic": "sky",
-    "act": "Take the bird up into the sky",
-    "undo": "Touch the bird to do it again",
-    "row": {
-     "en": "The bird flew up into the sky.",
-     "words": [
-      {
-       "yo": "Ẹyẹ",
-       "en": "bird"
+       "yo": "Ọmọ",
+       "en": "child"
       },
       {
        "yo": "náà",
        "en": "the"
       },
       {
-       "yo": "fò",
-       "en": "fly"
+       "yo": "gbé",
+       "en": "lift"
       },
       {
-       "yo": "sókè",
-       "en": "up"
-      },
-      {
-       "yo": "lọ",
-       "en": "go"
-      },
-      {
-       "yo": "sí",
-       "en": "to"
-      },
-      {
-       "yo": "ojú",
-       "en": "face"
-      },
-      {
-       "yo": "ọ̀run",
-       "en": "heaven"
-      }
-     ],
-     "say": "ex:67699348"
-    }
-   },
-   {
-    "t": "Evening",
-    "pic": "dusk",
-    "blank": 1,
-    "act": "Let the sun down",
-    "undo": "Touch the sun to bring it back",
-    "row": {
-     "en": "The face grows soft.",
-     "words": [
-      {
-       "yo": "ojú",
-       "en": "face",
-       "say": "kit:oju_eye"
-      },
-      {
-       "yo": "rọ̀",
-       "en": "soft",
-       "say": "kit:ro_soft"
-      }
-     ],
-     "made": "ojúrọ̀",
-     "is": "evening"
-    }
-   }
-  ],
-  "help": [
-   {
-    "t": "At the hand",
-    "pic": "hand",
-    "act": "Bring Mother to help him",
-    "undo": "Touch Mother to do it again",
-    "row": {
-     "en": "Please help me.",
-     "words": [
-      {
-       "yo": "Jọ̀wọ́",
-       "en": "please"
-      },
-      {
-       "yo": "ràn",
-       "en": "help"
-      },
-      {
-       "yo": "mí",
-       "en": "me"
-      },
-      {
-       "yo": "lọ́wọ́",
-       "en": "at the hand"
-      }
-     ],
-     "say": "ex:c7257e12"
-    }
-   },
-   {
-    "t": "At the mouth",
-    "pic": "mouth",
-    "act": "Put Uncle on the chair",
-    "undo": "Touch Uncle to do it again",
-    "row": {
-     "en": "His behaviour surprised me.",
-     "words": [
-      {
-       "yo": "Ìhùwàsí",
-       "en": "behaviour"
+       "yo": "ọwọ́",
+       "en": "hand"
       },
       {
        "yo": "rẹ̀",
        "en": "his"
       },
       {
-       "yo": "yà",
-       "en": "open"
-      },
-      {
-       "yo": "mí",
-       "en": "me"
-      },
-      {
-       "yo": "lẹ́nu",
-       "en": "at the mouth"
+       "yo": "sókè",
+       "en": "up"
       }
      ],
-     "say": "ex:6d063874"
+     "say": "ex:ed5dea1a"
     }
-   },
+   }
+  ],
+  "hands-1": [
    {
-    "t": "At the ear",
-    "pic": "ear",
-    "act": "Take the old photograph to Grandma",
-    "undo": "Touch the photograph to do it again",
+    "t": "Turn left",
+    "pic": "left",
+    "act": "Send him to the left",
+    "undo": "Touch him to do it again",
     "row": {
-     "en": "This picture reminds me of my childhood.",
+     "en": "Please, turn left.",
      "words": [
       {
-       "yo": "Àwòrán",
-       "en": "picture"
+       "yo": "Jọ̀wọ́",
+       "en": "please"
       },
       {
-       "yo": "yìí",
-       "en": "this"
+       "yo": "yí",
+       "en": "turn"
       },
       {
-       "yo": "rán",
-       "en": "remind"
+       "yo": "sí",
+       "en": "to"
       },
       {
-       "yo": "mi",
-       "en": "me"
+       "yo": "apá",
+       "en": "side"
       },
       {
-       "yo": "létí",
-       "en": "at the ear"
+       "yo": "òsì",
+       "en": "left"
+      }
+     ],
+     "say": "ex:277d2fbe"
+    }
+   }
+  ],
+  "care-0": [
+   {
+    "t": "Teeth",
+    "pic": "brush",
+    "act": "Bring the brush to his teeth",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "We must brush our teeth twice a day.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
       },
       {
-       "yo": "ìgbà",
-       "en": "time"
+       "yo": "gbọ́dọ̀",
+       "en": "must"
       },
       {
-       "yo": "èwe",
-       "en": "childhood"
+       "yo": "máa",
+       "en": "always"
+      },
+      {
+       "yo": "fọ",
+       "en": "wash"
+      },
+      {
+       "yo": "eyín",
+       "en": "teeth"
+      },
+      {
+       "yo": "wa",
+       "en": "our"
+      },
+      {
+       "yo": "lẹ́ẹ̀mejì",
+       "en": "twice"
+      },
+      {
+       "yo": "lójúmọ́",
+       "en": "every day"
+      }
+     ],
+     "say": "ex:465d0445"
+    }
+   }
+  ],
+  "care-1": [
+   {
+    "t": "Hair",
+    "pic": "combing",
+    "act": "Pull the comb through his hair",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I combed my hair with a comb.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "fi",
+       "en": "use"
+      },
+      {
+       "yo": "òòyà",
+       "en": "comb"
+      },
+      {
+       "yo": "ya",
+       "en": "to comb"
+      },
+      {
+       "yo": "irun",
+       "en": "hair"
       },
       {
        "yo": "mi",
        "en": "my"
       }
      ],
-     "say": "ex:cb94dd0b"
+     "say": "ex:9e5a34da"
     }
    }
   ],
-  "there": [
+  "care-2": [
+   {
+    "t": "Feet",
+    "pic": "feet",
+    "act": "Put his feet into the water",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I washed the soles of my feet after playing.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "fọ",
+       "en": "wash"
+      },
+      {
+       "yo": "àtẹ́lẹsẹ̀",
+       "en": "soles"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "lẹ́yìn",
+       "en": "after"
+      },
+      {
+       "yo": "eré",
+       "en": "playing"
+      }
+     ],
+     "say": "ex:83408788"
+    }
+   }
+  ],
+  "well-0": [
+   {
+    "t": "Well again",
+    "pic": "healthy",
+    "act": "Help him up",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "I am feeling well.",
+     "words": [
+      {
+       "yo": "Ara",
+       "en": "body"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "yá",
+       "en": "is fit"
+      },
+      {
+       "yo": "dáadáa",
+       "en": "well"
+      }
+     ],
+     "say": "ex:d2447a76"
+    }
+   }
+  ],
+  "way-0": [
    {
     "t": "On the table",
     "pic": "book",
@@ -1424,461 +1709,11 @@
      ],
      "say": "ex:ee6f2df5"
     }
-   },
-   {
-    "t": "Into the cup",
-    "pic": "pour",
-    "act": "Tip the jug",
-    "undo": "Touch the jug to do it again",
-    "row": {
-     "en": "He poured water into the cup.",
-     "words": [
-      {
-       "yo": "Ó",
-       "en": "he"
-      },
-      {
-       "yo": "da",
-       "en": "pour"
-      },
-      {
-       "yo": "omi",
-       "en": "water"
-      },
-      {
-       "yo": "sínú",
-       "en": "to the inside"
-      },
-      {
-       "yo": "ife",
-       "en": "cup"
-      }
-     ],
-     "say": "ex:710fcc2a"
-    }
-   },
-   {
-    "t": "Inside the room",
-    "pic": "in",
-    "act": "Slide the door open",
-    "undo": "Touch the door to do it again",
-    "row": {
-     "en": "The teacher is in the classroom.",
-     "words": [
-      {
-       "yo": "Olùkọ́",
-       "en": "teacher"
-      },
-      {
-       "yo": "wà",
-       "en": "is"
-      },
-      {
-       "yo": "nínú",
-       "en": "at the inside"
-      },
-      {
-       "yo": "kíláàsì",
-       "en": "classroom"
-      }
-     ],
-     "say": "ex:b7eadad9"
-    }
    }
   ],
-  "feel": [
+  "on-0": [
    {
-    "t": "The basin is broken",
-    "pic": "broken",
-    "shut": 1,
-    "act": "Pull the curtain and look inside him",
-    "undo": "Touch it to close the curtain",
-    "row": {
-     "en": "I am sad.",
-     "words": [
-      {
-       "yo": "inú",
-       "en": "inside"
-      },
-      {
-       "yo": "mi",
-       "en": "my"
-      },
-      {
-       "yo": "bàjẹ́",
-       "en": "is spoilt"
-      }
-     ]
-    }
-   },
-   {
-    "t": "His sister laughs",
-    "pic": "laughs",
-    "shut": 1,
-    "act": "Pull the curtain and look inside him",
-    "undo": "Touch it to close the curtain",
-    "row": {
-     "en": "I am angry.",
-     "words": [
-      {
-       "yo": "inú",
-       "en": "inside"
-      },
-      {
-       "yo": "bí",
-       "en": "angers"
-      },
-      {
-       "yo": "mi",
-       "en": "me"
-      }
-     ]
-    }
-   },
-   {
-    "t": "Everybody looks at him",
-    "pic": "looks",
-    "shut": 1,
-    "act": "Pull the curtain and look inside him",
-    "undo": "Touch it to close the curtain",
-    "row": {
-     "en": "I am ashamed.",
-     "words": [
-      {
-       "yo": "ojú",
-       "en": "face",
-       "say": "kit:oju_eye"
-      },
-      {
-       "yo": "tì",
-       "en": "shames"
-      },
-      {
-       "yo": "mí",
-       "en": "me"
-      }
-     ]
-    }
-   },
-   {
-    "t": "Mother has an orange",
-    "pic": "orange",
-    "shut": 1,
-    "act": "Pull the curtain and look inside him",
-    "undo": "Touch it to close the curtain",
-    "row": {
-     "en": "I am happy.",
-     "words": [
-      {
-       "yo": "inú",
-       "en": "inside"
-      },
-      {
-       "yo": "mi",
-       "en": "my"
-      },
-      {
-       "yo": "dùn",
-       "en": "is sweet"
-      }
-     ]
-    }
-   }
-  ],
-  "meet": [
-   {
-    "t": "Face to face",
-    "pic": "faces",
-    "act": "Bring his sister to him",
-    "undo": "Touch his sister to do it again",
-    "row": {
-     "en": "The two faces meet.",
-     "words": [
-      {
-       "yo": "ojú",
-       "en": "face",
-       "say": "kit:oju_eye"
-      },
-      {
-       "yo": "kò",
-       "en": "touches",
-       "say": "kit:ko_meet"
-      },
-      {
-       "yo": "ojú",
-       "en": "face",
-       "say": "kit:oju_eye"
-      }
-     ],
-     "made": "ojúkojú",
-     "is": "face to face"
-    }
-   },
-   {
-    "t": "Heads together",
-    "pic": "heads",
-    "act": "Put the two heads together",
-    "undo": "Touch his sister to do it again",
-    "row": {
-     "en": "They use a head to touch a head.",
-     "words": [
-      {
-       "yo": "fi",
-       "en": "use",
-       "say": "kit:fi_to_use_something_to_do_something_else"
-      },
-      {
-       "yo": "orí",
-       "en": "head",
-       "say": "kit:ori_head"
-      },
-      {
-       "yo": "kò",
-       "en": "touches",
-       "say": "kit:ko_meet"
-      },
-      {
-       "yo": "orí",
-       "en": "head",
-       "say": "kit:ori_head"
-      }
-     ],
-     "made": "foríkorí",
-     "is": "to talk a problem over"
-    }
-   },
-   {
-    "t": "Hands together",
-    "pic": "hands",
-    "act": "Bring his sister to the basin",
-    "undo": "Touch his sister to do it again",
-    "row": {
-     "en": "A hand is tied to a hand, together.",
-     "words": [
-      {
-       "yo": "ì",
-       "en": ""
-      },
-      {
-       "yo": "fi",
-       "en": "put",
-       "say": "kit:fi_to_use_something_to_do_something_else"
-      },
-      {
-       "yo": "ọwọ́",
-       "en": "hand",
-       "say": "kit:owo_hand"
-      },
-      {
-       "yo": "so",
-       "en": "tie"
-      },
-      {
-       "yo": "ọwọ́",
-       "en": "hand",
-       "say": "kit:owo_hand"
-      },
-      {
-       "yo": "pọ̀",
-       "en": "together"
-      }
-     ],
-     "made": "ìfọwọ́sowọ́pọ̀",
-     "is": "working together"
-    }
-   },
-   {
-    "t": "A heart to rest",
-    "pic": "heart",
-    "act": "Carry his heart to Grandma",
-    "undo": "Touch the heart to do it again",
-    "row": {
-     "en": "He carries his heart and rests it on her.",
-     "words": [
-      {
-       "yo": "gbé",
-       "en": "carry",
-       "say": "kit:gbe_put"
-      },
-      {
-       "yo": "ọkàn",
-       "en": "heart"
-      },
-      {
-       "yo": "lé",
-       "en": "upon"
-      }
-     ],
-     "made": "gbọ́kàn lé",
-     "is": "to trust somebody"
-    }
-   }
-  ],
-  "carry": [
-   {
-    "pic": "waiter",
-    "whole": 1,
-    "takes": 2,
-    "next": 1,
-    "act": "Take the dishes away from him",
-    "row": {
-     "en": "One that carries dishes.",
-     "words": [
-      {
-       "yo": "a",
-       "en": "one that"
-      },
-      {
-       "yo": "gbé",
-       "en": "carries",
-       "say": "kit:gbe_put"
-      },
-      {
-       "yo": "àwo",
-       "en": "dishes",
-       "say": "kit:awo_plate"
-      }
-     ],
-     "made": "agbáwo",
-     "is": "a waiter, or a waitress"
-    }
-   },
-   {
-    "pic": "strong",
-    "blank": 2,
-    "back": 0,
-    "act": "Now lift his body in their place",
-    "undo": "Touch him to give the dishes back",
-    "row": {
-     "en": "One that carries the body.",
-     "words": [
-      {
-       "yo": "a",
-       "en": "one that"
-      },
-      {
-       "yo": "gbé",
-       "en": "carries",
-       "say": "kit:gbe_put"
-      },
-      {
-       "yo": "ara",
-       "en": "the body",
-       "say": "kit:ara_body"
-      }
-     ],
-     "made": "agbára",
-     "is": "power, strength"
-    }
-   }
-  ],
-  "lift": [
-   {
-    "t": "His foot",
-    "pic": "step",
-    "act": "Lift his foot",
-    "undo": "Touch his foot to do it again",
-    "row": {
-     "en": "Carrying the foot.",
-     "words": [
-      {
-       "yo": "ì",
-       "en": ""
-      },
-      {
-       "yo": "gbé",
-       "en": "carry",
-       "say": "kit:gbe_put"
-      },
-      {
-       "yo": "ẹsẹ̀",
-       "en": "foot",
-       "say": "kit:ese_leg"
-      }
-     ],
-     "made": "ìgbésẹ̀",
-     "is": "a step"
-    }
-   },
-   {
-    "t": "His body",
-    "pic": "rise",
-    "act": "Lift him off the mat",
-    "undo": "Touch him to do it again",
-    "row": {
-     "en": "Carry the body.",
-     "words": [
-      {
-       "yo": "gbé",
-       "en": "carry",
-       "say": "kit:gbe_put"
-      },
-      {
-       "yo": "ara",
-       "en": "body",
-       "say": "kit:ara_body"
-      }
-     ],
-     "made": "gbéra",
-     "is": "to set off"
-    }
-   },
-   {
-    "t": "His body, too high",
-    "pic": "proud",
-    "act": "Lift him higher",
-    "undo": "Touch him to do it again",
-    "row": {
-     "en": "Carrying the body high.",
-     "words": [
-      {
-       "yo": "ì",
-       "en": ""
-      },
-      {
-       "yo": "gbé",
-       "en": "carry",
-       "say": "kit:gbe_put"
-      },
-      {
-       "yo": "ara",
-       "en": "body",
-       "say": "kit:ara_body"
-      },
-      {
-       "yo": "ga",
-       "en": "high"
-      }
-     ],
-     "made": "ìgbéraga",
-     "is": "pride, arrogance"
-    }
-   },
-   {
-    "t": "Something sweet",
-    "pic": "sweet",
-    "act": "Give him the orange",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "Carry the sweetness.",
-     "words": [
-      {
-       "yo": "gbé",
-       "en": "carry",
-       "say": "kit:gbe_put"
-      },
-      {
-       "yo": "adùn",
-       "en": "sweetness"
-      }
-     ],
-     "made": "gbádùn",
-     "is": "to enjoy"
-    }
-   }
-  ],
-  "fall": [
-   {
+    "t": "On the road",
     "pic": "fall",
     "act": "Let him run home with the water",
     "undo": "Touch him to see it again",
@@ -1909,11 +1744,738 @@
      "say": "ex:b310d1cb"
     }
    }
+  ],
+  "on-1": [
+   {
+    "t": "On the wall",
+    "pic": "hang",
+    "act": "Hang up the picture",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The picture is on the wall.",
+     "words": [
+      {
+       "yo": "àwòrán",
+       "en": "picture",
+       "say": "kit:aworan_picture"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "wà",
+       "en": "is"
+      },
+      {
+       "yo": "lára",
+       "en": "at the body of"
+      },
+      {
+       "yo": "ògiri",
+       "en": "wall"
+      }
+     ]
+    }
+   }
+  ],
+  "day-0": [
+   {
+    "t": "Dawn",
+    "pic": "dawn",
+    "blank": 1,
+    "act": "Wipe the night off its face",
+    "undo": "Touch it, and it is night again",
+    "row": {
+     "en": "The face is clear.",
+     "words": [
+      {
+       "yo": "ojú",
+       "en": "face",
+       "say": "kit:oju_eye"
+      },
+      {
+       "yo": "mọ́",
+       "en": "clear",
+       "say": "kit:mo_clean"
+      }
+     ],
+     "made": "ojúmọ́",
+     "is": "dawn, day"
+    }
+   }
+  ],
+  "day-1": [
+   {
+    "t": "The weather",
+    "pic": "weather",
+    "act": "Pull the cloud over the sun",
+    "undo": "Pull the cloud away again",
+    "row": {
+     "en": "The weather",
+     "words": [
+      {
+       "yo": "ojú",
+       "en": "face",
+       "say": "kit:oju_eye"
+      },
+      {
+       "yo": "ọjọ́",
+       "en": "day",
+       "say": "kit:ojo_day"
+      }
+     ]
+    }
+   }
+  ],
+  "day-2": [
+   {
+    "t": "The sky",
+    "pic": "sky",
+    "act": "Take the bird up into the sky",
+    "undo": "Touch the bird to do it again",
+    "row": {
+     "en": "The bird flew up into the sky.",
+     "words": [
+      {
+       "yo": "Ẹyẹ",
+       "en": "bird"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "fò",
+       "en": "fly"
+      },
+      {
+       "yo": "sókè",
+       "en": "up"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "ojú",
+       "en": "face"
+      },
+      {
+       "yo": "ọ̀run",
+       "en": "heaven"
+      }
+     ],
+     "say": "ex:67699348"
+    }
+   }
+  ],
+  "day-3": [
+   {
+    "t": "Evening",
+    "pic": "dusk",
+    "blank": 1,
+    "act": "Let the sun down",
+    "undo": "Touch the sun to bring it back",
+    "row": {
+     "en": "The face grows soft.",
+     "words": [
+      {
+       "yo": "ojú",
+       "en": "face",
+       "say": "kit:oju_eye"
+      },
+      {
+       "yo": "rọ̀",
+       "en": "soft",
+       "say": "kit:ro_soft"
+      }
+     ],
+     "made": "ojúrọ̀",
+     "is": "evening"
+    }
+   }
+  ],
+  "help-0": [
+   {
+    "t": "At the hand",
+    "pic": "hand",
+    "act": "Bring Mother to help him",
+    "undo": "Touch Mother to do it again",
+    "row": {
+     "en": "Please help me.",
+     "words": [
+      {
+       "yo": "Jọ̀wọ́",
+       "en": "please"
+      },
+      {
+       "yo": "ràn",
+       "en": "help"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "lọ́wọ́",
+       "en": "at the hand"
+      }
+     ],
+     "say": "ex:c7257e12"
+    }
+   }
+  ],
+  "help-1": [
+   {
+    "t": "At the mouth",
+    "pic": "mouth",
+    "act": "Put Uncle on the chair",
+    "undo": "Touch Uncle to do it again",
+    "row": {
+     "en": "His behaviour surprised me.",
+     "words": [
+      {
+       "yo": "Ìhùwàsí",
+       "en": "behaviour"
+      },
+      {
+       "yo": "rẹ̀",
+       "en": "his"
+      },
+      {
+       "yo": "yà",
+       "en": "open"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "lẹ́nu",
+       "en": "at the mouth"
+      }
+     ],
+     "say": "ex:6d063874"
+    }
+   }
+  ],
+  "help-2": [
+   {
+    "t": "At the ear",
+    "pic": "ear",
+    "act": "Take the old photograph to Grandma",
+    "undo": "Touch the photograph to do it again",
+    "row": {
+     "en": "This picture reminds me of my childhood.",
+     "words": [
+      {
+       "yo": "Àwòrán",
+       "en": "picture"
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      },
+      {
+       "yo": "rán",
+       "en": "remind"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "létí",
+       "en": "at the ear"
+      },
+      {
+       "yo": "ìgbà",
+       "en": "time"
+      },
+      {
+       "yo": "èwe",
+       "en": "childhood"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      }
+     ],
+     "say": "ex:cb94dd0b"
+    }
+   }
+  ],
+  "help-3": [
+   {
+    "t": "On the head",
+    "pic": "pat",
+    "act": "Take the hand off his head",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Don’t touch my head.",
+     "words": [
+      {
+       "yo": "Má",
+       "en": "don’t"
+      },
+      {
+       "yo": "ṣe",
+       "en": "do"
+      },
+      {
+       "yo": "fọwọ́kàn",
+       "en": "touch"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "orí",
+       "en": "head"
+      }
+     ],
+     "say": "ex:18acb36c"
+    }
+   }
+  ],
+  "use-0": [
+   {
+    "t": "Touch",
+    "pic": "food",
+    "act": "Pull his hand away from the food",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Don’t touch the food.",
+     "words": [
+      {
+       "yo": "Má",
+       "en": "don’t"
+      },
+      {
+       "yo": "fọwọ́",
+       "en": "use hand"
+      },
+      {
+       "yo": "kan",
+       "en": "touch"
+      },
+      {
+       "yo": "oúnjẹ",
+       "en": "food"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      }
+     ],
+     "say": "ex:e0f62829"
+    }
+   }
+  ],
+  "use-1": [
+   {
+    "t": "Kiss",
+    "pic": "kiss",
+    "act": "Bring the child to his mother",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "The child kissed his mother.",
+     "words": [
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "fẹnukò",
+       "en": "kiss"
+      },
+      {
+       "yo": "ìyá",
+       "en": "mother",
+       "say": "kit:iya_mother"
+      },
+      {
+       "yo": "rẹ̀",
+       "en": "his"
+      }
+     ]
+    }
+   }
+  ],
+  "meet-0": [
+   {
+    "t": "Face to face",
+    "pic": "faces",
+    "act": "Bring his sister to him",
+    "undo": "Touch his sister to do it again",
+    "row": {
+     "en": "Face touches face.",
+     "words": [
+      {
+       "yo": "ojú",
+       "en": "face",
+       "say": "kit:oju_eye"
+      },
+      {
+       "yo": "kò",
+       "en": "touch",
+       "say": "kit:ko_meet"
+      },
+      {
+       "yo": "ojú",
+       "en": "face",
+       "say": "kit:oju_eye"
+      }
+     ],
+     "made": "ojúkojú",
+     "is": "face to face"
+    }
+   }
+  ],
+  "meet-1": [
+   {
+    "t": "Heads together",
+    "pic": "heads",
+    "act": "Put the two heads together",
+    "undo": "Touch his sister to do it again",
+    "row": {
+     "en": "Use a head to touch a head.",
+     "words": [
+      {
+       "yo": "fi",
+       "en": "use",
+       "say": "kit:fi_to_use_something_to_do_something_else"
+      },
+      {
+       "yo": "orí",
+       "en": "head",
+       "say": "kit:ori_head"
+      },
+      {
+       "yo": "kò",
+       "en": "touch",
+       "say": "kit:ko_meet"
+      },
+      {
+       "yo": "orí",
+       "en": "head",
+       "say": "kit:ori_head"
+      }
+     ],
+     "made": "foríkorí",
+     "is": "to think it over together"
+    }
+   }
+  ],
+  "meet-2": [
+   {
+    "t": "Hands together",
+    "pic": "hands",
+    "act": "Bring his sister to the basin",
+    "undo": "Touch his sister to do it again",
+    "row": {
+     "en": "Tie hand and hand together.",
+     "words": [
+      {
+       "yo": "ì",
+       "en": ""
+      },
+      {
+       "yo": "fi",
+       "en": "use",
+       "say": "kit:fi_to_use_something_to_do_something_else"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand",
+       "say": "kit:owo_hand"
+      },
+      {
+       "yo": "so",
+       "en": "tie"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand",
+       "say": "kit:owo_hand"
+      },
+      {
+       "yo": "pọ̀",
+       "en": "together"
+      }
+     ],
+     "made": "ìfọwọ́sowọ́pọ̀",
+     "is": "working together"
+    }
+   }
+  ],
+  "meet-3": [
+   {
+    "t": "Heart on somebody",
+    "pic": "heart",
+    "act": "Carry his heart to Grandma",
+    "undo": "Touch the heart to do it again",
+    "row": {
+     "en": "Carry the heart and rest it on somebody.",
+     "words": [
+      {
+       "yo": "gbé",
+       "en": "carry",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ọkàn",
+       "en": "heart"
+      },
+      {
+       "yo": "lé",
+       "en": "upon"
+      }
+     ],
+     "made": "gbọ́kàn lé",
+     "is": "to trust somebody"
+    }
+   }
+  ],
+  "carry-0": [
+   {
+    "t": "Carry dishes",
+    "pic": "serve",
+    "act": "Give him the dishes",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "One that carries dishes.",
+     "words": [
+      {
+       "yo": "a",
+       "en": "one that"
+      },
+      {
+       "yo": "gbé",
+       "en": "carries",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "àwo",
+       "en": "dishes",
+       "say": "kit:awo_plate"
+      }
+     ],
+     "made": "agbáwo",
+     "is": "a waiter, a waitress"
+    }
+   }
+  ],
+  "carry-1": [
+   {
+    "t": "Carry the body",
+    "pic": "strong",
+    "act": "Lift him up",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "What carries the body.",
+     "words": [
+      {
+       "yo": "a",
+       "en": "what"
+      },
+      {
+       "yo": "gbé",
+       "en": "carries",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ara",
+       "en": "body",
+       "say": "kit:ara_body"
+      }
+     ],
+     "made": "agbára",
+     "is": "strength, power"
+    }
+   }
+  ],
+  "lift-0": [
+   {
+    "t": "A step",
+    "pic": "step",
+    "act": "Lift his foot",
+    "undo": "Touch his foot to do it again",
+    "row": {
+     "en": "Lifting the foot.",
+     "words": [
+      {
+       "yo": "ì",
+       "en": ""
+      },
+      {
+       "yo": "gbé",
+       "en": "lift",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ẹsẹ̀",
+       "en": "foot",
+       "say": "kit:ese_leg"
+      }
+     ],
+     "made": "ìgbésẹ̀",
+     "is": "a step"
+    }
+   }
+  ],
+  "lift-1": [
+   {
+    "t": "Off we go",
+    "pic": "rise",
+    "act": "Lift him off the mat",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "Lift the body.",
+     "words": [
+      {
+       "yo": "gbé",
+       "en": "lift",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ara",
+       "en": "body",
+       "say": "kit:ara_body"
+      }
+     ],
+     "made": "gbéra",
+     "is": "to set off"
+    }
+   }
+  ],
+  "lift-2": [
+   {
+    "t": "Too high",
+    "pic": "proud",
+    "act": "Lift him higher",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "Carrying the body high.",
+     "words": [
+      {
+       "yo": "ì",
+       "en": ""
+      },
+      {
+       "yo": "gbé",
+       "en": "carry",
+       "say": "kit:gbe_put"
+      },
+      {
+       "yo": "ara",
+       "en": "body",
+       "say": "kit:ara_body"
+      },
+      {
+       "yo": "ga",
+       "en": "high"
+      }
+     ],
+     "made": "ìgbéraga",
+     "is": "pride, arrogance"
+    }
+   }
+  ],
+  "self-0": [
+   {
+    "t": "Clap",
+    "pic": "clap",
+    "act": "Bring his hands together",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Clap for yourselves!",
+     "words": [
+      {
+       "yo": "pàtẹ́wọ́",
+       "en": "clap",
+       "say": "kit:patewo_clap"
+      },
+      {
+       "yo": "fún",
+       "en": "for",
+       "say": "kit:fun_give"
+      },
+      {
+       "yo": "ara",
+       "en": "body",
+       "say": "kit:ara_body"
+      },
+      {
+       "yo": "yín",
+       "en": "your"
+      }
+     ]
+    }
+   }
+  ],
+  "luck-0": [
+   {
+    "t": "Congratulations",
+    "pic": "prize",
+    "act": "Give him the prize",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Congratulations!",
+     "words": [
+      {
+       "yo": "Kú",
+       "en": "greetings"
+      },
+      {
+       "yo": "oríire",
+       "en": "a good head"
+      }
+     ],
+     "say": "ex:d8291a6b"
+    }
+   }
   ]
  },
  "hurt": {
+  "head": {
+   "en": "I have a headache.",
+   "words": [
+    {
+     "yo": "Orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    },
+    {
+     "yo": "ń",
+     "en": "now",
+     "say": "kit:n_is"
+    },
+    {
+     "yo": "fọ́",
+     "en": "breaks"
+    },
+    {
+     "yo": "mi",
+     "en": "me"
+    }
+   ]
+  },
   "knee": {
-   "part": "knee",
    "en": "My knee hurts.",
    "words": [
     {
@@ -1926,11 +2488,11 @@
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now"
     },
     {
      "yo": "dùn",
-     "en": "hurting"
+     "en": "hurts"
     },
     {
      "yo": "mí",
@@ -1939,31 +2501,7 @@
    ],
    "say": "ex:b4b933f9"
   },
-  "head": {
-   "part": "head",
-   "en": "I have a headache.",
-   "words": [
-    {
-     "yo": "orí",
-     "en": "head",
-     "say": "kit:ori_head"
-    },
-    {
-     "yo": "ń",
-     "en": "is"
-    },
-    {
-     "yo": "fọ́",
-     "en": "breaking"
-    },
-    {
-     "yo": "mi",
-     "en": "me"
-    }
-   ]
-  },
   "belly": {
-   "part": "belly",
    "en": "I have a stomach ache.",
    "words": [
     {
@@ -1972,11 +2510,12 @@
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now",
+     "say": "kit:n_is"
     },
     {
      "yo": "run",
-     "en": "aching"
+     "en": "crushes"
     },
     {
      "yo": "mí",
@@ -1985,7 +2524,6 @@
    ]
   },
   "foot": {
-   "part": "foot",
    "en": "My foot hurts.",
    "words": [
     {
@@ -1995,15 +2533,17 @@
     },
     {
      "yo": "mi",
-     "en": "my"
+     "en": "my",
+     "say": "kit:mi_my"
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now",
+     "say": "kit:n_is"
     },
     {
      "yo": "dùn",
-     "en": "hurting"
+     "en": "hurts"
     },
     {
      "yo": "mí",
@@ -2012,7 +2552,6 @@
    ]
   },
   "hand": {
-   "part": "hand",
    "en": "My hand hurts.",
    "words": [
     {
@@ -2022,15 +2561,17 @@
     },
     {
      "yo": "mi",
-     "en": "my"
+     "en": "my",
+     "say": "kit:mi_my"
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now",
+     "say": "kit:n_is"
     },
     {
      "yo": "dùn",
-     "en": "hurting"
+     "en": "hurts"
     },
     {
      "yo": "mí",
@@ -2039,7 +2580,6 @@
    ]
   },
   "shoulder": {
-   "part": "shoulder",
    "en": "My shoulder hurts.",
    "words": [
     {
@@ -2049,15 +2589,17 @@
     },
     {
      "yo": "mi",
-     "en": "my"
+     "en": "my",
+     "say": "kit:mi_my"
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now",
+     "say": "kit:n_is"
     },
     {
      "yo": "dùn",
-     "en": "hurting"
+     "en": "hurts"
     },
     {
      "yo": "mí",
@@ -2066,7 +2608,6 @@
    ]
   },
   "ear": {
-   "part": "ear",
    "en": "My ear hurts.",
    "words": [
     {
@@ -2076,15 +2617,17 @@
     },
     {
      "yo": "mi",
-     "en": "my"
+     "en": "my",
+     "say": "kit:mi_my"
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now",
+     "say": "kit:n_is"
     },
     {
      "yo": "dùn",
-     "en": "hurting"
+     "en": "hurts"
     },
     {
      "yo": "mí",
@@ -2093,7 +2636,6 @@
    ]
   },
   "tooth": {
-   "part": "tooth",
    "en": "My tooth hurts.",
    "words": [
     {
@@ -2103,15 +2645,17 @@
     },
     {
      "yo": "mi",
-     "en": "my"
+     "en": "my",
+     "say": "kit:mi_my"
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now",
+     "say": "kit:n_is"
     },
     {
      "yo": "dùn",
-     "en": "hurting"
+     "en": "hurts"
     },
     {
      "yo": "mí",
@@ -2120,7 +2664,6 @@
    ]
   },
   "neck": {
-   "part": "neck",
    "en": "My neck hurts.",
    "words": [
     {
@@ -2130,15 +2673,17 @@
     },
     {
      "yo": "mi",
-     "en": "my"
+     "en": "my",
+     "say": "kit:mi_my"
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now",
+     "say": "kit:n_is"
     },
     {
      "yo": "dùn",
-     "en": "hurting"
+     "en": "hurts"
     },
     {
      "yo": "mí",
@@ -2147,7 +2692,6 @@
    ]
   },
   "back": {
-   "part": "back",
    "en": "My back hurts.",
    "words": [
     {
@@ -2157,15 +2701,17 @@
     },
     {
      "yo": "mi",
-     "en": "my"
+     "en": "my",
+     "say": "kit:mi_my"
     },
     {
      "yo": "ń",
-     "en": "is"
+     "en": "now",
+     "say": "kit:n_is"
     },
     {
      "yo": "dùn",
-     "en": "hurting"
+     "en": "hurts"
     },
     {
      "yo": "mí",
@@ -2185,7 +2731,7 @@
     },
     {
      "yo": "ọ̀nà",
-     "en": "road"
+     "en": "way"
     }
    ]
   },
@@ -2199,7 +2745,7 @@
     },
     {
      "yo": "ọ̀nà",
-     "en": "road"
+     "en": "way"
     }
    ]
   },
@@ -2222,7 +2768,7 @@
    "words": [
     {
      "yo": "etí",
-     "en": "edge",
+     "en": "ear",
      "say": "kit:eti_ear"
     },
     {
@@ -2238,7 +2784,7 @@
    "words": [
     {
      "yo": "etí",
-     "en": "edge",
+     "en": "ear",
      "say": "kit:eti_ear"
     },
     {
@@ -2268,7 +2814,7 @@
     },
     {
      "yo": "lórí",
-     "en": "at the head of"
+     "en": "at the head"
     },
     {
      "yo": "tábìlì",
@@ -2294,7 +2840,7 @@
     },
     {
      "yo": "lẹ́gbẹ̀ẹ́",
-     "en": "at the side of"
+     "en": "at the side"
     },
     {
      "yo": "àwo",
@@ -2320,7 +2866,7 @@
     },
     {
      "yo": "lẹ́yìn",
-     "en": "at the back of"
+     "en": "at the back"
     },
     {
      "yo": "ilẹ̀kùn",
@@ -2360,35 +2906,6 @@
    "say": "ex:95c7c037"
   }
  },
- "verb": {
-  "yo": "ràn lọ́wọ́",
-  "en": "to help",
-  "say": "kit:ran_lowo_help",
-  "of": [
-   {
-    "yo": "ràn",
-    "en": ""
-   },
-   {
-    "yo": "lọ́wọ́",
-    "en": ""
-   }
-  ],
-  "who": [
-   {
-    "yo": "mí",
-    "en": "me",
-    "say": "ex:c7257e12",
-    "all": "help me"
-   },
-   {
-    "yo": "ọ́",
-    "en": "you",
-    "say": "ex:5f1d993d",
-    "all": "help you"
-   }
-  ]
- },
  "chart": {
   "eyebrow": "ìpéǹpéjú",
   "cheek": "ẹ̀rẹ̀kẹ́",
@@ -2399,6 +2916,7 @@
   "waist, hip": "ìbàdí",
   "arm": "apá",
   "elbow": "ìgúnpá",
+  "wrist": "ọrùn ọwọ́",
   "shin": "ojúgun",
   "heel": "gìgísẹ̀",
   "sole": "àtẹ́lẹsẹ̀",

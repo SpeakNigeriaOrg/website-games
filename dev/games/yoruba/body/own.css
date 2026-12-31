@@ -1,0 +1,7 @@
+/* what only this page adds. page.css is also used by the other explained pages */
+.names .pairs, .names.pairs { columns: auto; } .pairs.three td, .pairs.three th { width: 33%; padding-right: .5rem; } .pairs.three td [lang=yo] { font-size: 1.1875rem; }
+.cards > :only-child { grid-column: 1 / -1; } .cards + .grows { margin-top: 14px; }
+.where.ten { padding: 0 max(0px, calc(50% - 21rem)); } .where.ten a { padding: 3px 0; } @media (max-width: 420px) { .where.ten a { font-size: .6875rem; } }
+.block .answer:empty { display: none; }
+/* a picture and its boards are never taller than the window */
+@media (min-width: 760px) { .look[data-scene=touch], .look[data-scene=play], .look[data-scene=hurt], .look[data-scene=shoes], .look[data-scene=find], .look[data-scene=land], .look[data-scene=birds], .look[data-scene=elder] { max-width: min(1000px, max(560px, (100svh - 130px) * 1.45)); } }
