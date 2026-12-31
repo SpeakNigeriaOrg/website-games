@@ -78,34 +78,9 @@
     2
    ]
   },
-  "irole": {
-   "yo": "ìrọ̀lẹ́",
-   "en": "the early evening",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "rọ̀",
-     "en": "to be soft",
-     "say": "kit:ro_soft"
-    },
-    {
-     "yo": "alẹ́",
-     "en": "the evening"
-    }
-   ],
-   "seam": [
-    1,
-    2.5
-   ]
-  },
   "ijokoo": {
    "yo": "ìjókòó",
    "en": "sitting",
-   "kind": "seam",
    "of": [
     {
      "yo": "ì",
@@ -117,15 +92,42 @@
      "say": "kit:jokoo_sit"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "marks": {}
+  },
+  "iduro": {
+   "yo": "ìdúró",
+   "en": "standing, waiting",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "dúró",
+     "en": "to stand, to wait"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "marks": {}
   },
   "irin": {
    "yo": "ìrìn",
    "en": "a walk, a journey",
    "say": "kit:irin_walk",
-   "kind": "seam",
    "of": [
     {
      "yo": "ì",
@@ -137,15 +139,18 @@
      "say": "kit:rin_to_walk"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "marks": {}
   },
   "abo": {
    "yo": "àbọ̀",
    "en": "the coming back",
    "say": "kit:abo_arrival",
-   "kind": "seam",
    "of": [
     {
      "yo": "à",
@@ -157,9 +162,12 @@
      "say": "kit:bo_return"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    1,
+    2
+   ],
+   "marks": {}
   }
  },
  "say": {
@@ -199,13 +207,23 @@
    "yo": "ọjà",
    "audio": "audio/7d32f3ee-bc77-4de6-9c57-97c5ecf970ee.mp3"
   },
+  "kit:abo_arrival": {
+   "yo": "àbọ̀",
+   "audio": "audio/72f18d4a-64be-4d83-80dd-6ce0854d018c.mp3"
+  },
   "kit:ojo_day": {
    "yo": "ọjọ́",
    "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
   },
-  "kit:abo_arrival": {
-   "yo": "àbọ̀",
-   "audio": "audio/72f18d4a-64be-4d83-80dd-6ce0854d018c.mp3"
+  "ex:d8291a6b": {
+   "yo": "Kú oríire.",
+   "en": "Congratulations / Best wishes.",
+   "audio": "audio/ex-d8291a6b-9f35-4e14-a6d9-f4e235c87930.mp3",
+   "at": [
+    0.01,
+    0.65
+   ],
+   "end": 1.97
   },
   "kit:sun_to_sleep": {
    "yo": "sùn",
@@ -238,10 +256,6 @@
    ],
    "end": 3.25
   },
-  "kit:ro_soft": {
-   "yo": "rọ̀",
-   "audio": "audio/d93c782c-ca7c-4280-805d-7e7be16aef3f.mp3"
-  },
   "kit:jokoo_sit": {
    "yo": "jókòó",
    "audio": "audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3"
@@ -253,23 +267,6 @@
   "kit:bo_return": {
    "yo": "bọ̀",
    "audio": "audio/e726fdc0-d46b-4b07-a984-9d88d8bfc929.mp3"
-  },
-  "kit:e_nle_hello": {
-   "yo": "ẹ ǹlẹ́",
-   "audio": "audio/753e950d-611a-4a5e-965a-dc031807a316.mp3"
-  },
-  "ex:2f890221": {
-   "yo": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
-   "en": "You are welcome to our school.",
-   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
-   "at": [
-    0.01,
-    0.32,
-    1.01,
-    1.77,
-    2.56
-   ],
-   "end": 3.24
   },
   "kit:beeni_yes": {
    "yo": "bẹ́ẹ̀ni",
@@ -292,6 +289,10 @@
    "yo": "dàbọ̀",
    "audio": "audio/28146dd7-503a-44b3-abe5-141599f30d4f.mp3"
   },
+  "kit:e_nle_hello": {
+   "yo": "ẹ ǹlẹ́",
+   "audio": "audio/753e950d-611a-4a5e-965a-dc031807a316.mp3"
+  },
   "ex:2f0e13b9": {
    "yo": "Mo wà dáadáa.",
    "en": "I am fine.",
@@ -302,6 +303,30 @@
     0.63
    ],
    "end": 1.32
+  },
+  "ex:1fa4b96d": {
+   "yo": "Ẹ ǹlẹ́, gbogbo yín.",
+   "en": "Hello, everyone.",
+   "audio": "audio/ex-1fa4b96d-adc2-4938-9059-52762a5d24fb.mp3",
+   "at": [
+    0.01,
+    0.35,
+    0.85,
+    1.25
+   ],
+   "end": 2.1
+  },
+  "ex:5c310a40": {
+   "yo": "Ǹlẹ́, ṣé àlàáfíà ni?",
+   "en": "Hi, is everything alright?",
+   "audio": "audio/ex-5c310a40-4fc6-46a1-9fd8-db5591c3b568.mp3",
+   "at": [
+    0.01,
+    0.97,
+    1.91,
+    2.93
+   ],
+   "end": 3.62
   },
   "ex:d2447a76": {
    "yo": "Ara mi yá dáadáa.",
@@ -314,6 +339,41 @@
     0.93
    ],
    "end": 2
+  },
+  "ex:73b87b1d": {
+   "yo": "Ó dàbọ̀, ẹ kí gbogbo àwọn ará ilé fún mi.",
+   "en": "Goodbye, greet everyone at home for me.",
+   "audio": "audio/ex-73b87b1d-63e0-45a6-aaed-4cd208d4160b.mp3",
+   "at": [
+    0.52,
+    0.73,
+    1.51,
+    1.75,
+    2.09,
+    2.43,
+    2.55,
+    2.85,
+    3.07,
+    3.25
+   ],
+   "end": 3.41
+  },
+  "ex:2f890221": {
+   "yo": "Ẹ káàbọ̀ sí ilé-ẹ̀kọ́ wa.",
+   "en": "You are welcome to our school.",
+   "audio": "audio/ex-2f890221-7265-4fd5-84ee-ade6d23a7271.mp3",
+   "at": [
+    0.01,
+    0.32,
+    1.01,
+    1.77,
+    2.56
+   ],
+   "end": 3.24
+  },
+  "kit:pele_sorry": {
+   "yo": "pẹ̀lẹ́",
+   "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
   }
  },
  "day": {
@@ -669,7 +729,7 @@
    ]
   },
   "sit": {
-   "yo": "kúùjókòó",
+   "yo": "ẹ kúùjókòó",
    "en": "greetings on sitting there",
    "of": [
     {
@@ -823,6 +883,11 @@
      "en": "",
      "words": [
       {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
        "yo": "kú",
        "en": "greetings on",
        "say": "kit:ku_greetings"
@@ -832,7 +897,7 @@
        "en": "the sitting"
       }
      ],
-     "made": "kúùjókòó",
+     "made": "ẹ kúùjókòó",
      "is": "I see that you are sitting there"
     }
    },
@@ -888,40 +953,11 @@
      "made": "ẹ kúuṣẹ́",
      "is": "well done, you are working"
     }
-   },
-   {
-    "t": "After a long time",
-    "pic": "days",
-    "act": "Let three days go by",
-    "undo": "Touch him to do it again",
-    "row": {
-     "en": "It has been a long time!",
-     "words": [
-      {
-       "yo": "ẹ",
-       "en": "you",
-       "say": "kit:e_you"
-      },
-      {
-       "yo": "kú",
-       "en": "greetings on",
-       "say": "kit:ku_greetings"
-      },
-      {
-       "yo": "ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
-      },
-      {
-       "yo": "mẹ́ta",
-       "en": "three"
-      }
-     ]
-    }
    }
   ],
   "comes": [
    {
+    "t": "Welcome",
     "pic": "comes",
     "act": "Bring her in through the gate",
     "undo": "Touch her to do it again",
@@ -969,19 +1005,195 @@
      "made": "ẹ kúulé",
      "is": "greetings to you at home"
     }
+   },
+   {
+    "t": "After a long time",
+    "pic": "days",
+    "act": "Let three days go by",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "It has been a long time!",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ọjọ́",
+       "en": "day",
+       "say": "kit:ojo_day"
+      },
+      {
+       "yo": "mẹ́ta",
+       "en": "three"
+      }
+     ]
+    }
+   }
+  ],
+  "meet": [
+   {
+    "t": "A friend",
+    "pic": "friend",
+    "act": "Walk up to him",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "àárọ̀",
+       "en": "the morning"
+      }
+     ],
+     "made": "káàárọ̀",
+     "is": "good morning"
+    }
+   },
+   {
+    "t": "Grandma",
+    "pic": "elder",
+    "act": "Walk up to her",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "àárọ̀",
+       "en": "the morning"
+      }
+     ],
+     "made": "ẹ káàárọ̀",
+     "is": "good morning"
+    }
+   },
+   {
+    "t": "Three people",
+    "pic": "many",
+    "act": "Walk up to them",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "àárọ̀",
+       "en": "the morning"
+      }
+     ],
+     "made": "ẹ káàárọ̀",
+     "is": "good morning"
+    }
+   }
+  ],
+  "live": [
+   {
+    "t": "Good luck",
+    "pic": "prize",
+    "act": "Take the cup from her",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Congratulations!",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "oríire",
+       "en": "good luck"
+      }
+     ],
+     "say": "ex:d8291a6b"
+    }
+   },
+   {
+    "t": "A birthday",
+    "pic": "cake",
+    "act": "Light the candles",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Happy birthday!",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ọjọ́",
+       "en": "day",
+       "say": "kit:ojo_day"
+      },
+      {
+       "yo": "ìbí",
+       "en": "birth"
+      }
+     ]
+    }
+   },
+   {
+    "t": "A cold day",
+    "pic": "cold",
+    "act": "Pull the cloud over the sun",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I see that you are cold.",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "òtútù",
+       "en": "the cold"
+      }
+     ]
+    }
    }
   ],
   "answer": [
    {
     "pic": "answer",
-    "act": "Make her answer long",
+    "act": "Make your answer long",
     "undo": "Touch it to do it again",
     "row": {
      "en": "Yes, thank you.",
      "words": [
       {
        "yo": "òo",
-       "en": "yes, thank you"
+       "en": "yes"
       }
      ]
     },
@@ -990,7 +1202,7 @@
      "words": [
       {
        "yo": "òo",
-       "en": "yes, thank you"
+       "en": "yes"
       },
       {
        "yo": "ẹ",
@@ -1018,7 +1230,7 @@
   ],
   "how": [
    {
-    "t": "Everybody at home",
+    "t": "Your family",
     "pic": "door",
     "act": "Open the door",
     "undo": "Touch it to do it again",
@@ -1056,7 +1268,7 @@
     }
    },
    {
-    "t": "Did you sleep well?",
+    "t": "Your sleep",
     "pic": "slept",
     "act": "Pull the blanket away",
     "undo": "Touch it to do it again",

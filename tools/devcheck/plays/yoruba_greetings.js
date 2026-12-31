@@ -1,4 +1,4 @@
-// The page about greeting people (yoruba/greetings/): the sun over the street and the three who are greeted, what happens to a friend, the pictures, the planks, the cloths, and eight people to
+// The page about greeting people (yoruba/greetings/): the sun over the street and the three who are greeted, what happens to a friend, the pictures, the planks, the words that grow, and eight people to
 // greet. Whatever is touched plays exactly the recordings the page says it plays, one at a time; a word with no recording is silent; nothing scrolls sideways.
 //   node tools/devcheck/check.mjs yoruba/greetings tools/devcheck/plays/yoruba_greetings.js
 // @realtime
@@ -14,10 +14,15 @@
 // @run yoruba/greetings --query=check=do1 SIZE=1280x760
 // @run yoruba/greetings --query=check=do2 SIZE=1280x760
 // @run yoruba/greetings --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { elders: 'do1', comes: 'do1', answer: 'do1', how: 'do2', body: 'do2', name: 'do2', until: 'do2' }; // four parts, so that they can run side by side
+// @run yoruba/greetings --query=check=demo SIZE=360x640
+// @run yoruba/greetings --query=check=demo SIZE=390x664
+// @run yoruba/greetings --query=check=demo SIZE=1280x760
+// @run yoruba/greetings --query=check=demo SIZE=1280x640
+// @run yoruba/greetings --query=check=demo SIZE=1920x950
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { meet: 'do1', elders: 'do1', answer: 'do1', comes: 'do2', live: 'do2', how: 'do2', body: 'do2', name: 'do2', until: 'do2' }; // four parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
-await until(() => window.GREET?.ready, 'painted'); const { DATA: D, scenes } = GREET, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
+await until(() => window.GREET?.ready, 'painted'); if (part !== 'demo') GREET.demo.off = true; const { DATA: D, scenes } = GREET, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
 const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop()), name = (s) => s.split('/').pop();
 // ---- every sound is a released recording and not a joined one
 const real = new Set();
@@ -33,7 +38,7 @@ const order = async (keys, act, what) => {
   await until(() => heard.length >= keys.length, `${what}: ${keys.length} sounds`, 12000); must(heard.join() === keys.map(file).join(), `${what}: the wrong sound, ${heard.map((h) => Object.values(D.say).find((s) => name(s.audio) === h)?.yo ?? h).join(' + ')} and not ${keys.join(' + ')}`);
   const n = [...on].filter((a) => !a.paused && !a.ended).length; must(n <= 1, `${what}: ${n} sounds at once`);
 };
-const row = (r) => (r.say ? [r.say] : r.words.map((w) => w.say).filter(Boolean)), see = async (s) => { s.box.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(120); }, b = (s, id) => s.box.querySelector(`[data-id="${id}"]`), kind = (k) => scenes.filter((s) => s.box.dataset.scene === k); let n = 0;
+const row = (r) => (r.say ? [r.say] : r.words.every((w) => w.say) ? r.words.map((w) => w.say) : []), see = async (s) => { s.box.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(120); }, b = (s, id) => s.box.querySelector(`[data-id="${id}"]`), kind = (k) => scenes.filter((s) => s.box.dataset.scene === k); let n = 0;
 /** a sentence, then each of its boards */
 const boards = async (s, act, what, next = s.row) => {
   await order(row(next), act, what); must(s.row === next, what + ': another sentence is shown'); await wait(250); // the new boards are drawn
@@ -50,11 +55,17 @@ if (does('top')) {
       for (let i = 0; i < 4; i++) { const next = (s.band + 1) % 4, r = D.day[who][next]; await wait(500); hushed(); heard.length = 0; b(s, 'sun').click(); await until(() => s.band === next && s.row === r, `${who}: the sun does not go on to ${r.made}`, 4000); await until(() => heard.length >= row(r).length, `${who}, ${r.made}: its sounds`, 9000); must(heard.join() === row(r).map(file).join(), `${who}, ${r.made}: the wrong sound`); await until(() => b(s, 'made') && !b(s, 'made').hidden, r.made + ' is one word', 6000); must(b(s, 'made').getAttribute('aria-label').startsWith(r.made), r.made + ' is not the word on the board'); must($$('#street-tells > div.on')[0]?.dataset.k === String(next), 'the wrong words under the street'); await shot(`street-${who}-${next}`); slim(r.made); n++; }
       const e = b(s, 'w-' + who).getBoundingClientRect(); must(e.width >= 34 && e.height >= 40 && e.left >= -1 && e.right <= innerWidth + 1, who + ' cannot be touched'); }
     // pulled by hand: from one end of the day to the other, through all four greetings, and it speaks once, when it is let go
-    s.set(.1); hushed(); heard.length = 0; await wait(100); const seen = new Set(), el = b(s, 'sun'), q = el.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, far = (s.W - (s.big ? 180 : 68)) * s.k * .85; ptr(el, 'pointerdown', x, y); for (let i = 1; i <= 30; i++) { ptr(el, 'pointermove', x + far * i / 30, y); seen.add(s.band); await wait(16); } must(!heard.length, 'it speaks before the sun is let go'); ptr(el, 'pointerup', x + far, y); must(seen.size === 4 && s.band === 3, 'the sun does not pass all four'); await until(() => heard.length, 'it speaks when the sun is let go', 6000); n++; }
+    s.set(.1); hushed(); heard.length = 0; await wait(100); const seen = new Set(), el = b(s, 'sun'), q = el.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, far = (s.W - (s.big ? 180 : 68)) * s.k * .85; ptr(el, 'pointerdown', x, y); for (let i = 1; i <= 30; i++) { ptr(el, 'pointermove', x + far * i / 30, y); seen.add(s.band); await wait(16); } must(!heard.length, 'it speaks before the sun is let go'); ptr(el, 'pointerup', x + far, y); must(seen.size === 4 && s.band === 3, 'the sun does not pass all four'); await until(() => heard.length === row(s.row).length && s.val('j') > .99, 'the greeting is put together when the sun is let go', 9000); n++; }
   for (const s of kind('happens')) { await see(s); const none = D.happens.none.row, things = D.happens.things;
     for (const x of things) { await wait(700); hushed(); const r = b(s, 't-' + x.id).getBoundingClientRect(), box = s.box.getBoundingClientRect(); must(r.width >= 40 && r.left >= box.left - 1 && r.right <= box.right + 1, x.name + ' cannot be touched'); await order(row(x.row), () => b(s, 't-' + x.id).click(), x.name); must(s.at.id === x.id && $$('#happens-tells > div.on')[0]?.dataset.k === x.id, x.name + ' does not happen'); await wait(700); await shot('happens-' + x.id); slim(x.name); n++; }
     await order(row(none), () => b(s, 't-' + things.at(-1).id).click(), 'it is taken away'); must(!s.at && s.row === none, 'something is still happening');
     await wait(900); const go = async (id, x, y) => { const p = s.pos[id]; await drag(b(s, 't-' + id), (x - p[0]) * s.k, (y - p[1]) * s.k); }; await go('load', s.cx, s.y - 200); must(s.at?.id === 'load', 'he does not take the box'); await wait(900); await go('rain', s.cx + (s.big ? 200 : 122), 190); must(s.at?.id === 'load', 'rain that was let go beside him changes something'); await wait(900); await go('load', 50, 80); must(!s.at, 'the box stays when it is pulled away'); n += 3; }
+}
+if (does('demo')) { // by themselves, silently; and on a phone the picture and its words are on the screen together
+  const room = innerHeight - document.querySelector('.where').offsetHeight, name_ = (s) => s.box.dataset.key ?? s.box.dataset.word ?? s.box.dataset.scene, bad = [];
+  { const [s] = kind('street'), e = s.box.getBoundingClientRect().bottom + scrollY; if (e > innerHeight) bad.push(`the first picture ends at ${Math.round(e)}, and the screen at ${innerHeight}`); }
+  for (const s of scenes) { const k = s.box.dataset.scene; if (k === 'cold') continue; const h = Math.round(s.box.getBoundingClientRect().height + (s.box.closest('.moments')?.querySelector('.tabs')?.offsetHeight ?? 0)); if (h > room) bad.push(`${name_(s)}: ${h} high, and the screen has ${room}`); } must(!bad.length, bad.join('; '));
+  for (const s of scenes) { const k = s.box.dataset.scene; if (k === 'cold') continue; heard.length = 0; if (k !== 'street') await see(s); await until(() => (k === 'street' ? s.band === 1 && s.val('j') > .9 : k === 'happens' ? s.at && s.val('j') > .9 : k === 'grow' ? s.far === 1 : k === 'hinge' ? s.s === 1 : s.done && (!s.row.made || s.val('j') > .9)), name_(s) + ' does nothing by itself', 20000); must(!heard.length, name_(s) + ' makes a sound by itself'); await shot('demo-' + name_(s)); n++; }
 }
 // ---- the reader does a thing, and then the words are said
 /** pulls the thing the way its arrow points, or rubs the night off */
@@ -79,11 +90,8 @@ for (const s of kind('moments')) {
   }
 }
 if (does('rest')) {
-// ---- cloths, and the planks that open for a person
-for (const s of kind('seam')) {
-  await see(s); await order(s.w.say ? [s.w.say] : [], () => b(s, 'c').click(), s.w.yo); await until(() => b(s, 'o0') && !b(s, 'o0').hidden, 'what is under ' + s.w.yo); const out = s.box.closest('.cloths').nextElementSibling;
-  for (const [i, p] of s.w.of.entries()) { await order(p.say ? [p.say] : [], () => b(s, 'o' + i).click(), `${s.w.yo}: ${p.yo}`); must(p.note ? out.textContent === p.note : out.textContent.startsWith(p.yo), p.yo + ' is not explained'); n++; } s.down();
-}
+// ---- words that grow out of older ones, and the planks that open for a person
+for (const s of kind('grow')) { await see(s); must(s.old.length && s.w.keep.length === s.new.length, s.w.yo + ' has letters from nowhere'); must(s.wide * s.z <= s.W && s.out.w * s.z <= s.W, s.w.yo + ' is wider than its picture'); await order(s.w.say ? [s.w.say] : [], () => b(s, 'g').click(), s.w.yo); await until(() => s.far === 1, s.w.yo + ' is made', 7000); must(s.live.textContent.includes(s.w.yo), s.w.yo + ' is not said'); await shot('grow-' + s.box.dataset.word); n++; }
 for (const a of $$('[data-say]')) { await order([a.dataset.say], () => a.click(), a.textContent); n++; }
 for (const s of kind('hinge')) { await see(s); await order(s.w.of.map((p) => p.say).filter(Boolean), () => s.end(0), s.w.yo + ', slowly'); s.range.focus(); await order(s.w.say ? [s.w.say] : [], () => s.range.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })), s.w.yo + ', fast'); if (!s.w.say) await until(() => s.s === 1, s.w.yo + ' is said fast', 4000); await wait(200); must(s.live.textContent.startsWith(s.w.yo), s.w.yo + ' is not said'); await shot('hinge-' + s.w.yo); n++; }
 // ---- read cold: a wrong picture says what it is, the right one is taken
