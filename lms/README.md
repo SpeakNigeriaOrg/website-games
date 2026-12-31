@@ -12,3 +12,7 @@ Its own small server (2 cores, 4 GB, of which it uses 1.2; Ubuntu 24.04, only po
 - `watch.py`: asks the class server each hour of the day whether everything is there (`/trial/health`), and puts trouble into the Error Log.
 - `python3 bbb/server/test_trial.py bbb/server/trial.py` tries the way into class without any server.
 - `Dockerfile` puts the app into the image. The images published as `ghcr.io/frappe/lms:v16.*` had no LMS inside when this was set up (December 2026), so the image is built from `frappe_docker/images/layered` with `payments` (version-16) and `lms` (v16.9.0), then this Dockerfile on top. Containers run with frappe_docker's `mariadb`, `redis`, `noproxy` and `backup-cron` files; Caddy in front does https.
+
+## Behind Caddy: the live connection
+
+The LMS's own nginx must believe Caddy about https, or it refuses every live connection (`/socket.io`, 403): `TRUST_UPSTREAM_FORWARDED_PROTO=on` for the `frontend` service in `/root/lms-compose.yml`. With `off`, each open page tries again about once a second and leaves requests hanging, and a browser with few connections to spare then opens pages very slowly or not at all. Port 8080 stays closed to the outside, so only Caddy can say it.
