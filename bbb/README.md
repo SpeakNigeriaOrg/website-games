@@ -27,3 +27,7 @@ On the server the built folder is `/var/www/class-slides`, served at `/class-sli
 ## Answers for the learning site
 
 In a class entered from the LMS the leading teacher's page posts the students' answers to `/trial/results` with its own signed pass. `trial.py` puts them in `/var/lib/class-results` and hands them on to the LMS (`LMSURL` beside `LMSKEY` in `trial.service.d/lms.conf`); while the LMS is away they wait there, and what it refuses stays as `*.refused`. Students are numbers there, never names. See `lms/README.md`.
+
+## When it runs
+
+Saturday and Sunday, 8:00 to 20:00 Central: a Logic App starts the machine (8:00 and, in case that failed, 8:10) and Azure's own daily stop turns it off at 20:00, whatever is going on. On Saturday it starts at 7:30, because system updates are installed at 7:35 and 7:40 (`tune.sh`), before anybody comes. A machine started by hand on another day is stopped at 20:00 too.

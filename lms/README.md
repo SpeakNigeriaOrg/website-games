@@ -1,6 +1,6 @@
 # The learning site (Frappe LMS) and how it leads into a live class
 
-Its own small server (2 cores, 8 GB, Ubuntu 24.04, only ports 80 and 443 open), because it is needed at all hours and BigBlueButton wants a machine to itself.
+Its own small server (2 cores, 4 GB, of which it uses 1.2; Ubuntu 24.04, only ports 80 and 443 open), because it is needed at all hours and BigBlueButton wants a machine to itself.
 
 - `speak_class/`: a small Frappe app. `/live_class` shows the signed-in person the classes (batches) that are theirs, with one button each: **Join** for students, **Teach** for a batch's instructors and the moderators.
 - The button leads to the class server with a pass signed for four hours: name, class, teacher or student. `bbb/server/trial.py` (`registered`) accepts it if both servers have the same key: `class_server_key` in the site's config here, `LMSKEY` in the environment of `trial.service` there.
