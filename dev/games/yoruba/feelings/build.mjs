@@ -184,7 +184,7 @@ const html = `<!doctype html>
 <section class="answer">
 <p class="nojs">${Object.values(FEEL).map((x) => `${yo(x.yo)}. ${x.name === 'in love' ? '' : `I am ${x.name}: `}${x.en}`).join(' ')}</p>
 <p>${prose('When she is hungry, she says that hunger is killing her: {Ebi ń pa mí}. Nobody is dying. It is the everyday way to say “I am hungry”.')}</p>
-<p>${prose('English talks like this now and then: “This heat is killing me”, or “Fear took hold of him”. The heat or the fear is doing something to somebody. In Yorùbá this is the usual way to say that you are hungry, thirsty, cold, scared or sleepy.')}</p>
+<p>${prose('On a hot day you may say “This heat is killing me”. The heat is doing something to you. You say it like that in Yorùbá when you are hungry, thirsty, cold, scared or sleepy.')}</p>
 <p>${prose('If you came for “I love you”, it is [[Mo fẹ́ràn rẹ|ex:83ede680]]. <a href="#part-6">Part 6 has more about love</a>, and there is <a href="#part-8">a list of all the feelings</a> at the end.')}</p>
 </section>
 ${more}
