@@ -53,6 +53,8 @@ const HISTORY = {
   gbera: grown(s('gbéra', 'to carry the body'), [s('gbé', 'to carry'), BODY], [0, 1, 2, 4, 5], 'Add {ga}, “to be tall”, and you have {gbéra ga}, “to be proud”: a proud person carries their body high.'),
   iwa: grown(s('lẹwà', 'is beauty'), [NI_IS, BEAUTY], [0, 2, 3, 4], 'The vowel of {ni} drops out, and “n” turns into “l”. {ni} has a middle tone, so {lẹwà} begins with a middle tone.')
 };
+// ---- the picture of verbs: all of them are among the 100 most common describing words of English (plan/prototypes/common-adjectives.json). Each word looks like what it means (verbs.js)
+const VERBS = [['kéré small', 'tóbi big', 'kúrú short'], ['ga high', 'gùn long', 'rẹlẹ̀ low'], ['wúwo heavy', 'fúyẹ́ light', 'le hard'], ['fẹ̀ wide', 'kún full', 'gbó old'], ['gbóná hot', 'tutù cold', 'mọ́ clean'], ['dúdú black', 'funfun white', 'pupa red'], ['rẹwà beautiful', 'dùn sweet', 'dára good'], ['burú bad', 'rọrùn easy', 'ṣòro difficult'], ['gbọ́n smart', 'gbajúmọ̀ famous', 'yàtọ̀ different']].map((l) => l.map((x) => { const [yo, en] = x.split(' '); return s(yo, en); }));
 // ---- one board is missing
 const ok = (w) => ({ yo: w.yo, ok: 1 }), no = (w) => ({ yo: w.yo }), two = (a, b) => [[ok(a), no(b)], [ok(b), no(a)]], bare = (id, f, n) => sent(id, '', f).words.slice(0, n).map((w) => ({ ...w, en: '' })), blankly = (w) => ({ ...w, en: '' });
 const CLEAN = k('mo_clean', '', 'mọ́'), DIRTY = k('doti_dirty', '', 'dọ̀tí'), HOT = k('gbona_hot', '', 'gbóná'), COLD = s('tutù', '', { say: cut('a4bcd53e', 9) }), SHORT = s('kúrú', '');
@@ -91,7 +93,7 @@ const PAGE = [
   { id: 'sayings', at: [cards('sayings')], after: ['If a trader asks for too much money, you can say {ó pọ̀jù}, without {ti}.'] },
   { id: 'character', h: 'Character is beauty', before: ['{Ìwà lẹwà} is a proverb in two words. {ìwà} is “character”. The second word has {ni} inside it, the word from “It is a dog”. So the proverb tells you what beauty really is.'], at: [grows(HISTORY, 'iwa')], after: ['Compare {lẹ́wà}, “is beautiful”, from part 5. It begins with a high tone, which it got from {ní}, “to have”. That one tone is the difference between having beauty and being beauty.'] },
   { part: 7, h: 'Look and choose', p: ['Look at the picture and choose the missing word. The English appears when you have found it. Some questions ask you to choose between the two forms, such as {kéré} and {kékeré}.'] },
-  { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture, and a sentence with one word missing"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo"></button><button type="button" lang="yo"></button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`], q: 'Where the sentences come from: some are our own recordings. The proverbs are from Oyekan Owomoyela’s collection. The comparisons, and the parts of “pillow”, “health” and “proud”, are from Wiktionary. The rest are from Rowlands’ Teach Yourself Yoruba and Yorùbá Yé Mi, or were made by us on patterns in those books and in Stevick and Aremu’s Yoruba Basic Course.' }
+  { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture, and a sentence with one word missing"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo"></button><button type="button" lang="yo"></button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`], q: 'The 100 most common English words are from the Corpus of Contemporary American English. Where the sentences come from: some are our own recordings. The proverbs are from Oyekan Owomoyela’s collection. The comparisons, and the parts of “pillow”, “health” and “proud”, are from Wiktionary. The rest are from Rowlands’ Teach Yourself Yoruba and Yorùbá Yé Mi, or were made by us on patterns in those books and in Stevick and Aremu’s Yoruba Basic Course.' }
 ];
 const TOC = [['What is it like?', 'Dirty, clean, small, hot and ripe.', 'Like'], ['A small dog', 'How a word changes when it goes next to a noun.', 'Which'], ['So is there a word for “is”?', 'Yes: one for what something is, and one for where it is.', 'Is'], ['Taller than the house', 'How to compare things.', 'Compare'], ['Strong, beautiful and rich', 'Words that grew out of two others.', 'Having'], ['What people say', 'A present, a dancer, and a proverb about beauty.', 'Sayings'], ['Look and choose', 'Try it yourself.', 'Look']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'describing/', title = 'Describing things in Yorùbá';
@@ -135,6 +137,11 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <p>${prose('Look at the cap that fits: {Fìlà náà wọ̀ mí}. “The” comes after “cap” in Yorùbá, but otherwise this is just like English: “The cap fits me.”')}</p>
 <p>${prose('You could also say “The cap is the right size for me”, but you don’t have to, because English has the verb “fit”. It has a few more verbs like that. “It stinks” is another way to say “It is smelly”, and “It matters” is another way to say “It is important”.')}</p>
 <p>${prose('What English does now and then, Yorùbá does all the time. It has verbs for being small, big, clean, hot, ripe and much more. {kéré} is “to be small”, so {Fìlà náà kéré} is a bit like saying “The cap smalls”. {tóbi} is “to be big”.')}</p>
+<p>There are a great many of these verbs. The English words in this picture are all among the 100 describing words that people use most. In Yorùbá, each of them is a verb.</p>
+</section>
+<div class="look" id="verbs" data-scene="verbs" role="img" aria-label="${VERBS.flat().map((w) => `${w.yo}, is ${w.en}`).join('; ')}"></div>
+<section class="answer">
+<p class="nojs">${prose(VERBS.flat().map((w) => `{${w.yo}}, is ${w.en}`).join('; '))}.</p>
 <p>${prose('To say “too”, add {jù} at the end: {kéré jù} is “too small”, and {tóbi jù} is “too big”.')}</p>
 </section>
 <section class="part" id="more">
@@ -155,7 +162,7 @@ ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you
 `;
 const open = ({ p, ...o }) => o;
 write(import.meta.url, {
-  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: Object.fromEntries(Object.entries(HISTORY).map(([key, { how, ...w }]) => [key, w])), say: SAY, size: SIZE, pass: PASS, which: WHICH, gate: GATE, moments: Object.fromEntries(Object.entries(M).flatMap(([key, l]) => l.map((m, i) => [`${key}-${i}`, [open(m)]]))) }, null, 1) + '\n',
+  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: Object.fromEntries(Object.entries(HISTORY).map(([key, { how, ...w }]) => [key, w])), say: SAY, verbs: VERBS, size: SIZE, pass: PASS, which: WHICH, gate: GATE, moments: Object.fromEntries(Object.entries(M).flatMap(([key, l]) => l.map((m, i) => [`${key}-${i}`, [open(m)]]))) }, null, 1) + '\n',
   'index.html': html
 }, 'dev/games/yoruba/describing/build.mjs');
 console.log(`${known.size} written forms looked up, ${Object.keys(SAY).length} sounds`);

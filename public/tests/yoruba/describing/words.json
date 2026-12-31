@@ -467,6 +467,134 @@
    "end": 1.8
   }
  },
+ "verbs": [
+  [
+   {
+    "yo": "kéré",
+    "en": "small"
+   },
+   {
+    "yo": "tóbi",
+    "en": "big"
+   },
+   {
+    "yo": "kúrú",
+    "en": "short"
+   }
+  ],
+  [
+   {
+    "yo": "ga",
+    "en": "high"
+   },
+   {
+    "yo": "gùn",
+    "en": "long"
+   },
+   {
+    "yo": "rẹlẹ̀",
+    "en": "low"
+   }
+  ],
+  [
+   {
+    "yo": "wúwo",
+    "en": "heavy"
+   },
+   {
+    "yo": "fúyẹ́",
+    "en": "light"
+   },
+   {
+    "yo": "le",
+    "en": "hard"
+   }
+  ],
+  [
+   {
+    "yo": "fẹ̀",
+    "en": "wide"
+   },
+   {
+    "yo": "kún",
+    "en": "full"
+   },
+   {
+    "yo": "gbó",
+    "en": "old"
+   }
+  ],
+  [
+   {
+    "yo": "gbóná",
+    "en": "hot"
+   },
+   {
+    "yo": "tutù",
+    "en": "cold"
+   },
+   {
+    "yo": "mọ́",
+    "en": "clean"
+   }
+  ],
+  [
+   {
+    "yo": "dúdú",
+    "en": "black"
+   },
+   {
+    "yo": "funfun",
+    "en": "white"
+   },
+   {
+    "yo": "pupa",
+    "en": "red"
+   }
+  ],
+  [
+   {
+    "yo": "rẹwà",
+    "en": "beautiful"
+   },
+   {
+    "yo": "dùn",
+    "en": "sweet"
+   },
+   {
+    "yo": "dára",
+    "en": "good"
+   }
+  ],
+  [
+   {
+    "yo": "burú",
+    "en": "bad"
+   },
+   {
+    "yo": "rọrùn",
+    "en": "easy"
+   },
+   {
+    "yo": "ṣòro",
+    "en": "difficult"
+   }
+  ],
+  [
+   {
+    "yo": "gbọ́n",
+    "en": "smart"
+   },
+   {
+    "yo": "gbajúmọ̀",
+    "en": "famous"
+   },
+   {
+    "yo": "yàtọ̀",
+    "en": "different"
+   }
+  ]
+ ],
  "size": [
   {
    "en": "The cap is too small.",

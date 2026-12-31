@@ -1,6 +1,7 @@
 // The pictures of the page about describing. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
 import { CREAM, Space, clamp, ease, hush, links, load, mixn, now, read, scenes, small, start, still, width } from '../looks/looks.js';
 import { Grow } from '../looks/grow.js';
+import { Verbs } from './verbs.js';
 import { demo } from '../looks/demo.js';
 import { Joined, Moments, PIC, arrow, bird, boy, flame, held, hill, nav, person, room, stand, sun, table, turned } from '../looks/acts.js';
 import { DARK, WOODY, bush, hut, log, oval, pot, shape, steam, stones, street, tree } from '../looks/props.js';
@@ -95,6 +96,6 @@ Object.assign(PIC, {
   basket: { tall: 10, back: room, pull: [92, -46], free: 1, ms: 1000, grip: (W, y, v) => [W / 2 + 92 * v, y - 58 - 46 * v, 130, 74], draw(W, y, h, v) { const x = W / 2, L = x + 92 * v, M = y - 62 - 46 * v; if (v > .12) clipped([x - 70, y - 180, 140, 150], () => dog(x + 2, y + 26 - 20 * ease(v, .3, 1), 1.0, h, 0, 0, TAN)); reseed(6); shape([[x - 58, y - 52, 1], [x + 58, y - 52, 1], [x + 46, y + 18, 1], [x - 46, y + 18, 1]], '#c9974e', 2.8, { dir: 2 }); for (let i = 0; i < 3; i++) line([[x - 55 + i * 4, y - 36 + i * 17], [x + 55 - i * 4, y - 36 + i * 17]], '#8a6331', 2.4, { even: 1 }); turned(L, M, v * .4, () => { shape([[-64, 10, 1], [-46, -10], [0, -18], [46, -10], [64, 10, 1]], '#c9974e', 2.8, { dir: 3 }); line([[-50, 2], [0, -6], [50, 2]], '#8a6331', 2.4, { even: 1 }); dab(0, -21, 7, 6, '#8a6331'); }); } },
   under: { tall: 10, back: room, pull: [150, 0], ms: 1500, grip: (W, y, v) => [W / 2 - 98 + 150 * v, y - 24, 110, 100], draw(W, y, h, v, S) { const x = W / 2; if (S.after) sleeper(x + 52, y + 20, .84, h); else dog(x - 98 + 150 * v, y + 20, .84, h, 0, v > 0 && v < 1 ? v : 0, TAN); table(x - 20, y + 20, 146, 104); } },
 });
-links(); await start({ size: Size, pass: Pass, which: Which, gate: Gate, moments: Moments, grow: Grow }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
+links(); await start({ size: Size, pass: Pass, which: Which, gate: Gate, moments: Moments, grow: Grow, verbs: Verbs }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
 let tall; addEventListener('resize', () => { clearTimeout(tall); tall = setTimeout(() => { for (const s of scenes) if (Math.abs(s.box.clientWidth - s.k * s.W) > 1) s.size(); }, 300); }); // a window that only gets lower makes the pictures smaller too
 window.DESCRIBING = { ready: true, DATA, scenes, demo: demo(scenes, { which: (s) => s.pick('kekere') }) }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

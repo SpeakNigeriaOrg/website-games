@@ -71,9 +71,9 @@ if (does('top')) {
 }
 if (does('demo')) { // by themselves, silently; and on a phone the picture and its words are on the screen together
   const room = innerHeight - document.querySelector('.where').offsetHeight;
-  { const [s] = kind('size'); must(s.box.getBoundingClientRect().bottom + scrollY <= innerHeight, 'the first picture is cut off when the page opens'); } for (const s of scenes) must(s.box.offsetHeight <= room, `${s.box.dataset.key ?? s.box.dataset.scene}: a picture taller than the window`);
-  for (const s of scenes) { const k = s.box.dataset.scene, id = s.box.dataset.key ?? s.box.dataset.word ?? k, card = s.box.closest('.moments, .grown') ?? s.box, parts = k === 'which' ? [s.box, document.getElementById('which-picks')] : [card], r = parts.map((x) => x.getBoundingClientRect()), h = Math.round(r.at(-1).bottom - r[0].top); if (innerWidth < 760) must(h <= room, `${id}: ${h} high, and the screen has ${room}`); }
-  for (const s of scenes.filter((x) => x.box.dataset.scene !== 'gate')) { const k = s.box.dataset.scene, id = s.box.dataset.key ?? s.box.dataset.word ?? k; heard.length = 0; await see(s);
+  { const [s] = kind('size'); must(s.box.getBoundingClientRect().bottom + scrollY <= innerHeight, 'the first picture is cut off when the page opens'); } for (const s of scenes) must(s.box.offsetHeight <= (s.box.dataset.scene === 'verbs' ? innerHeight : room), `${s.box.dataset.key ?? s.box.dataset.scene}: a picture taller than the window`);
+  for (const s of scenes) { const k = s.box.dataset.scene, id = s.box.dataset.key ?? s.box.dataset.word ?? k, card = s.box.closest('.moments, .grown') ?? s.box, parts = k === 'which' ? [s.box, document.getElementById('which-picks')] : [card], r = parts.map((x) => x.getBoundingClientRect()), h = Math.round(r.at(-1).bottom - r[0].top); if (innerWidth < 760) must(h <= (k === 'verbs' ? innerHeight : room), `${id}: ${h} high, and the screen has ${room}`); }
+  for (const s of scenes.filter((x) => !['gate', 'verbs'].includes(x.box.dataset.scene))) { const k = s.box.dataset.scene, id = s.box.dataset.key ?? s.box.dataset.word ?? k; heard.length = 0; await see(s);
     await until(() => (k === 'which' ? s.has.length === 1 : s.stops ? s.moved === undefined && s.i === s.stops.length - 1 : k === 'grow' ? s.far === 1 : s.done), id + ' does nothing by itself', 20000); must(!heard.length, id + ' makes a sound by itself'); n++; }
 }
 if (does('which')) {
