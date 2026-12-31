@@ -23,7 +23,7 @@ class Size extends Pull {
   init() { this.act = 'Pull the cap bigger'; this.floor = 240; this.setup(DATA.size, [0, .25, .5, .75, 1]); this.anim.v = held(window.__film_quiet ? 0 : .25); }
   scene() { street(this.W, this.y); tree(this.W / 2 + 150, this.y - 14, 1); }
   along(dx, dy) { return (dx - dy * .3) / 130; }
-  cap(v) { const z = .48, Y = this.y + 16, w = along3([22, 36, 60, 93, 153], v), h = along3([15, 23, 36, 57, 89], v); return [this.W / 2, Y - along3([436, 428, 402, 380, 326], v) * z, w, h]; }
+  cap(v) { const z = .48, Y = this.y + 16, w = along3([18, 28, 43, 68, 150], v), h = along3([13, 18, 27, 43, 88], v); return [this.W / 2 + 2, Y - along3([437, 431, 406, 380, 326], v) * z, w, h]; }
   thing(v) { const i = this.i, x = this.W / 2; boy(x, this.y + 16, .48, { mouth: ['press', 'calm', 'beam', 'smile', 'oh'][i], eye: i === 2 ? 'happy' : 'open', gy: i < 2 ? -1 : 0, nx: 52, ny: i === 4 ? 40 : 112, fx: -52, fy: i === 4 ? 40 : 112, hN: 'open', hF: 'open' }); const [a, b, w, h] = this.cap(v); capAt(a, b - this.hop('m') * 6, w, h); }
   grip(v) { const [x, y, w, h] = this.cap(v); return [x, y - h * .45, Math.max(96, w + 40), Math.max(90, h + 40), 1, 0]; }
 }
