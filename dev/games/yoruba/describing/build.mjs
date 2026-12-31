@@ -3,7 +3,7 @@
 //   node dev/games/yoruba/describing/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/describing/build.mjs --check    changes nothing; fails if anything is out of date
 import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, cut, k, s, sent, line, row, prose, moments, grown, grows, block, known } = kit('describing-forms.md');
+const { SAY, cut, k, s, sent, line, row, prose, moments, grown, grows, block, known, said } = kit('describing-forms.md');
 const put = (w, yo, en) => ({ ...w, yo: yo ?? w.yo, en: en ?? w.en }), NAA = s('náà', 'the', { say: cut('fe915f5d', 1) });
 const KERE = s('kéré', 'is small'), TOBI = s('tóbi', 'is big'), GA = s('ga', 'is tall', { say: cut('8efa3cc3', 2) }), JU = s('jù', 'too much'), KEKERE = k('kekere_small', 'small', 'kékeré'), NLA = s('ńlá', 'big', { say: cut('1b3efc73', 3) });
 // ---- the first picture: a cap that is pulled from too small to too big
@@ -127,14 +127,14 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p class="aloud">${prose('{Fìlà náà kéré.}')}</p>
-<p>The cap is small.</p>
-<p>${prose('{fìlà} is “cap” and {náà} is “the”. The last word, {kéré}, means “is small” all by itself. In Yorùbá, being small is something that a cap does, so {kéré} is a verb. That is why there is no separate word for “is”.')}</p>
+<p>Does this cap fit? Pull it bigger, and watch the sentence under the picture change.</p>
 </section>
 <div class="look first-wall" data-scene="size" role="group" aria-label="A boy with a cap that you can pull bigger, and a sentence"></div>
 <section class="answer">
-<p>${prose('When the cap fits, the sentence is {Fìlà náà wọ̀ mí}, “The cap fits me”. {wọ̀} is “to fit”, and {mí} is “me”. “Fits” is a verb in English too. {kéré} stands in the same place in its sentence, and so does {tóbi}, “to be big”.')}</p>
-<p>${prose('Add {jù} at the end for “too”: {kéré jù} is “too small”, and {tóbi jù} is “too big”.')}</p>
+<p class="nojs">${SIZE.map(said).join(' ')}</p>
+<p>${prose('Every sentence begins with {fìlà náà}, “the cap”. After that, one word is enough to describe it: {kéré} when the cap is small, and {tóbi} when it is big.')}</p>
+<p>${prose('English needs two words there, “is” and “small”. {kéré} says both, because in Yorùbá it is a verb, just like {wọ̀}, “fits”, in {Fìlà náà wọ̀ mí}, “The cap fits me”.')}</p>
+<p>${prose('To say “too”, add {jù} at the end: {kéré jù} is “too small”, and {tóbi jù} is “too big”.')}</p>
 </section>
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>

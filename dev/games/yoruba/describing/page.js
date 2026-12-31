@@ -96,4 +96,5 @@ Object.assign(PIC, {
   under: { tall: 10, back: room, pull: [150, 0], ms: 1500, grip: (W, y, v) => [W / 2 - 98 + 150 * v, y - 24, 110, 100], draw(W, y, h, v, S) { const x = W / 2; if (S.after) sleeper(x + 52, y + 20, .84, h); else dog(x - 98 + 150 * v, y + 20, .84, h, 0, v > 0 && v < 1 ? v : 0, TAN); table(x - 20, y + 20, 146, 104); } },
 });
 links(); await start({ size: Size, pass: Pass, which: Which, gate: Gate, moments: Moments, grow: Grow }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
+let tall; addEventListener('resize', () => { clearTimeout(tall); tall = setTimeout(() => { for (const s of scenes) if (Math.abs(s.box.clientWidth - s.k * s.W) > 1) s.size(); }, 300); }); // a window that only gets lower makes the pictures smaller too
 window.DESCRIBING = { ready: true, DATA, scenes, demo: demo(scenes, { which: (s) => s.pick('kekere') }) }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
