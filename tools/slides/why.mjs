@@ -61,4 +61,5 @@ export const WHY = ({ cls, first, star, all, W, joins, count, checked, words }) 
 <li><b>Big numbers are in ${cls(79)}.</b> They show how the counting works. Is that a pleasure at eight, or too hard?</li>
 <li><b>Some words come only once or twice.</b> You can see which ones under <a href="../find/">Where does it come back?</a> Which of them did the children forget, and miss?</li>
 <li><b>Is it how you would say it?</b> There is <a href="../../../speaker-check/">a list of sentences we would like a fluent speaker to check</a>.</li>
+<li><b>Would you lend us your voice?</b> There is <a href="../../../recording-list/">a list of the words that still need a recording</a>, with the most useful ones first.</li>
 </ul>`; };
