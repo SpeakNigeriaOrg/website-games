@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-31T08:37', page: 'slides/', title: 'The last class asks every child', text: 'In class 91 the first question now goes round to all ten children. It stopped after five.' },
   { at: '2026-12-31T08:35', page: 'teachers/course/', title: 'The curriculum at a glance', text: 'One row for each of the 12 units: what the children can do, the new sentence patterns, the new words, and the patterns that return. A chart follows all 53 patterns through the 91 classes, and every class has a lesson plan in the same layout.' },
   { at: '2026-12-31T08:07', page: 'teachers/course/', title: 'For teachers: the main sentences of each class', text: 'The list at the top of each class page is now called The main sentences of this class, and says why to look through it first: the children hear these sentences only from their teacher.' },
   { at: '2026-12-31T04:39', page: 'slides/', title: 'The live classes: more turns to speak', text: 'In about half of the classes, a child in a group of ten spoke alone less than twice. More children now get a turn at pulling the pictures, asking a friend and saying their birthday month. After four turns the teacher also sees a button Next slide, for when time is short.' },
