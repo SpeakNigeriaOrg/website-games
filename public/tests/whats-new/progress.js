@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-31T12:11', page: 'slides/', title: 'One button to speak', text: 'In the live classes every child now always has a microphone button under the slide. It gets big for whoever should speak, including the friend who answers, and the microphone goes off again when the slide changes or the turn passes on.' },
   { at: '2026-12-31T09:58', page: 'yoruba/body/', look: [['The main section', 'part-3'], ['Because', 'because'], ['All the words with the face', 'gives-face']], title: 'Body parts: a main section that opens properly', text: 'The page now goes in three steps: the names with three sentences for every part, then the main section, then trying it out. The main section opens with a boy whose parts you touch to see which words each one gives. Nine chapters follow, and each ends with all its words, phrases and sentences in one list. “Because” and “minute” are new.' },
   { at: '2026-12-31T09:37', page: 'teachers/course/', title: 'Shorter pages for teachers', text: 'The lesson plans, the pattern chart and the page about how the course works now hold only what a teacher needs for a class.' },
   { at: '2026-12-31T09:02', page: 'yoruba/body/', title: 'Body parts: clearer connections', text: 'Where a sentence only put two facts next to each other, it now says how they belong together: because, so, or not at all.' },
