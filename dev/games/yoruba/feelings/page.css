@@ -1,6 +1,7 @@
 /* what this page adds to ../body/page.css */
-.look.mirror { max-width: none; margin-top: 0; }
 .names.says li { display: block; padding: 7px 0 9px; } .names.says .en { display: block; font-size: 1rem; color: #4c3a26; } .names.says a { display: inline-flex; min-height: 44px; } .names.says li > a { min-height: 36px; } .names.says i { font-size: 1rem; } .names.says i a { min-height: 0; padding: 4px 0; font-size: 1.125rem; display: inline; } .names.says i span[lang] { color: #211c1b; }
 .names.says .short li { display: grid; padding: 0; }
 .answer ol { margin-top: .4em; }
-.js .look.mirror { align-self: stretch; width: 100%; }
+/* the girl by the wall: the whole of her is on the screen when the page opens, on a phone and on a computer */
+.js .look.mirror { max-width: none; width: 100%; align-self: center; margin: 8px auto 0; } @media (min-width: 760px) { .js .look.mirror.first-wall { width: min(100%, max(620px, (100svh - 90px) * 1.4)); } .look[data-scene=visit], .look[data-scene=load], .look[data-scene=turn] { max-width: min(1000px, max(620px, (100svh - 130px) * 1.5)); } }
+.pairs.three td, .pairs.three th { width: 33%; padding-right: .5rem; } .pairs.three td [lang=yo] { font-size: 1.1875rem; }
