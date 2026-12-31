@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-31T08:47', page: 'yoruba/body/', title: 'Body parts: one part at a time', text: 'The page now has an idea that holds it together. Yorùbá builds many words out of the parts of the body, and each part has a character: the face is what can be seen, the inside is what cannot, the hand is what people do for each other. New are gossip and support at the back, a baby as “a child of the hand”, making way, deciding, the four patterns that come back, and a game with words that nobody has explained.', look: [['The face and the inside', 'elder'], ['Who is at your back?', 'friends'], ['Guess new words', 'guess']] },
   { at: '2026-12-31T08:37', page: 'slides/', title: 'The last class asks every child', text: 'In class 91 the first question now goes round to all ten children. It stopped after five.' },
   { at: '2026-12-31T08:35', page: 'teachers/course/', title: 'The curriculum at a glance', text: 'One row for each of the 12 units: what the children can do, the new sentence patterns, the new words, and the patterns that return. A chart follows all 53 patterns through the 91 classes, and every class has a lesson plan in the same layout.' },
   { at: '2026-12-31T08:07', page: 'teachers/course/', title: 'For teachers: the main sentences of each class', text: 'The list at the top of each class page is now called The main sentences of this class, and says why to look through it first: the children hear these sentences only from their teacher.' },
@@ -137,7 +138,7 @@ export const PAGES = [
   { href: 'yoruba/greetings/', name: 'Greetings', state: 'done', text: 'Good morning to good night, and a greeting for whatever somebody is in the middle of.' },
   { href: 'yoruba/after-the-verb/', name: 'Verbs made of two words', state: 'done', text: 'To read is “read book” and to work is “do work”: many everyday Yorùbá verbs have a noun inside. When it stays, when it goes, and how the two words become one.' },
   { href: 'yoruba/feelings/', name: 'Feelings', state: 'done', text: 'One girl’s day: hungry, scared, sad, glad and loved. It leads back and forth to the body page.' },
-  { href: 'yoruba/body/', name: 'Body parts', state: 'done', text: 'The parts of a boy, and what Yorùbá does with them: what hurts, where things are, the face of the day, helping and carrying.' },
+  { href: 'yoruba/body/', name: 'Body parts', state: 'done', text: 'The names, one sentence that fits every part, and then each part by itself with the words that are built from it.' },
   { href: 'yoruba/thank-you-2/', name: 'Thank you', state: 'done', text: 'Many ways to thank people, and what they answer.' },
   { href: 'yoruba/heads-together/', name: 'Let’s put our heads together', state: 'done', text: 'One word, its story and its pieces.' },
   { href: 'yoruba/how-are-you/', img: 'yoruba/how-are-you/thumb.jpg', name: 'Meeting somebody new', state: 'small', text: 'Four recorded lines at a door. The new Greetings page covers much more.' },

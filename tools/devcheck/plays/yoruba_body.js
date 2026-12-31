@@ -44,7 +44,7 @@
 // @run yoruba/body --query=check=demo1 SIZE=1920x950
 // @run yoruba/body --query=check=demo2 SIZE=1920x950
 // @run yoruba/body --query=check=demo3 SIZE=1920x950
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { hands: 'do1', care: 'do1', well: 'do1', way: 'do1', on: 'do2', day: 'do2', help: 'do2', use: 'do3', meet: 'do3', carry: 'do3', lift: 'do3', self: 'do3', luck: 'do3' }; // eight parts, and three for what the pictures do by themselves, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { care: 'do1', day: 'do1', road: 'do1', meet: 'do1', way: 'do1', luck: 'do1', heads: 'do2', help: 'do2', use: 'do2', hands: 'do2', work: 'do2', ear: 'do2', mouth: 'do2', back: 'do3', well: 'do3', carry: 'do3', lift: 'do3', self: 'do3', wall: 'do3', step: 'do3', heart: 'do3' }; // eight parts, and three for what the pictures do by themselves, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.BODY?.ready, 'painted'); if (!part?.startsWith('demo')) BODY.demo.off = true; const { DATA: D, scenes } = BODY, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
@@ -102,10 +102,10 @@ const drag = async (el, dx, dy) => { const r = el.getBoundingClientRect(), x = r
 if (part?.startsWith('demo')) { // by themselves, silently; and on a phone the picture and its words are on the screen together
   const room = innerHeight - document.querySelector('.where').offsetHeight, name_ = (s) => s.box.dataset.key ?? s.box.dataset.word ?? s.box.dataset.scene, bad = [];
   for (const s of scenes) { const k = s.box.dataset.scene; if (k === 'chart') continue; const h = Math.round((innerWidth < 760 && s.box.closest('.one, .grown') || s.box).getBoundingClientRect().height); if (h > room) bad.push(`${name_(s)}: ${h} high, and the screen has ${room}`); } must(!bad.length, bad.join('; '));
-  for (const s of scenes.filter((_, i) => i % 3 === part.at(-1) - 1)) { const k = s.box.dataset.scene, was = { hurt: s.key, shoes: s.row, land: s.row, elder: s.i }[k]; if (['chart', 'play', 'find'].includes(k)) continue; heard.length = 0; await see(s);
+  for (const s of scenes.filter((_, i) => i % 3 === part.at(-1) - 1)) { const k = s.box.dataset.scene, was = { hurt: s.key, shoes: s.row, land: s.row, elder: s.i }[k]; if (['chart', 'play', 'find', 'guess'].includes(k)) continue; heard.length = 0; await see(s);
     await until(() => (k === 'touch' ? s.key : k === 'hurt' ? s.key !== was : k === 'birds' ? s.fly[2] === 1 : k === 'shoes' || k === 'land' ? s.row !== was : k === 'elder' ? s.i !== was : k === 'grow' ? s.far === 1 : s.done), name_(s) + ' does nothing by itself', 20000); must(!heard.length, name_(s) + ' makes a sound by itself'); n++; }
   // only the pictures near the window are kept painted, and those that come back are painted again
-  { const [s] = kind('hurt'); window.scrollTo(0, 0); await wait(500); must(s.cv.width === 0, 'a picture far away is still painted'); await see(s); await wait(300); must(s.cv.width > 0, 'a picture is not painted again'); }
+  { const [s] = kind('land'); await see(s); await wait(300); window.scrollTo(0, 0); await wait(500); must(s.cv.width === 0, 'a picture far away is still painted'); await see(s); await wait(300); must(s.cv.width > 0, 'a picture is not painted again'); }
 }
 // ---- his day: the reader does a thing, and then the words are said
 /** pulls the thing the way its arrow points, or rubs the night off */
@@ -129,7 +129,7 @@ for (const s of kind('moments')) {
     pick(i); await wait(120); if (!m.shut) for (const [q, w] of m.row.words.entries()) if (shown(q)) { must(w.say || m.row.say, `${what}: ${w.yo} can be touched but says nothing`); if (w.say) { await order([w.say], () => b(s, 'b' + q).click(), `${what}: ${w.yo}`); n++; } }
   }
 }
-if (does('do2')) { const [s] = kind('moments').filter((x) => x.pic.both); await see(s); s.choose(0); await wait(100); await order(row(s.list[0].row), () => b(s, 'pic').click(), 'the rain'); await until(() => s.done, 'the rain is there', 4000); await order(row(s.list[0].row), () => b(s, 'pic').click(), 'the sun again'); await until(() => !s.done, 'the cloud goes away', 4000); }
+if (does('do1')) { const [s] = kind('moments').filter((x) => x.pic.both); await see(s); s.choose(0); await wait(100); await order(row(s.list[0].row), () => b(s, 'pic').click(), 'the rain'); await until(() => s.done, 'the rain is there', 4000); await order(row(s.list[0].row), () => b(s, 'pic').click(), 'the sun again'); await until(() => !s.done, 'the cloud goes away', 4000); }
 if (does('rest')) {
 for (const s of kind('birds')) { await see(s); for (const i of [0, 1, 2]) { b(s, 'b' + i).click(); await wait(1200); must(s.fly[i] === 1 && s.line === i, 'a bird stays where it is'); await order([], () => b(s, 'b' + i).click(), 'a bird'); await wait(1150); }
   const to = async (i, house) => { const el = b(s, 'b' + i), r = el.getBoundingClientRect(), q = s.box.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, X = q.left + s.at(house)[0] * s.k, Y = q.top + 150 * s.k; ptr(el, 'pointerdown', x, y); for (let k = 1; k <= 8; k++) { ptr(el, 'pointermove', x + (X - x) * k / 8, y + (Y - y) * k / 8); await wait(12); } ptr(el, 'pointerup', X, Y); await wait(1200); };
@@ -146,6 +146,10 @@ if (does('made')) {
 for (const s of kind('grow')) { await see(s); must(s.old.length && s.w.keep.length === s.new.length, s.w.yo + ' has letters from nowhere'); must(s.wide * s.z <= s.W && s.out.w * s.z <= s.W, s.w.yo + ' is wider than its picture'); await order(s.w.say ? [s.w.say] : [], () => b(s, 'g').click(), s.w.yo); await until(() => s.far === 1, s.w.yo + ' is made', 7000); must(s.live.textContent.includes(s.w.yo), s.w.yo + ' is not said'); await shot('grow-' + s.box.dataset.word); n++; }
 for (const a of $$('[data-say]')) { await order([a.dataset.say], () => a.click(), a.textContent); n++; }
 }
+// ---- words nobody has explained: a wrong answer does not give the word away, the right one makes it
+if (does('made')) for (const s of kind('guess')) { await see(s); const says = document.getElementById('guess-says'), next = document.getElementById('guess-next'), opts = () => $$('#guess-choices button');
+  for (const q of D.guess) { const w = D.history[q.word]; must(s.w.yo === w.yo && !s.right && next.hidden && !b(s, 'g').getAttribute('aria-label').includes(w.yo), 'the new word is given away'); await shot('guess-' + q.word + '-before'); const wrong = (q.right + 1) % 3; await order([], () => opts()[wrong].click(), 'a wrong meaning'); must(!s.right && s.far === 0 && opts()[wrong].disabled && !says.textContent.includes(w.yo), 'a wrong meaning is taken');
+    opts()[q.right].click(); await until(() => s.far === 1, w.yo + ' is made', 7000); must(s.right && says.textContent.includes(w.yo) && !next.hidden, 'the right meaning is not seen'); slim('guess'); await shot('guess-' + q.word); next.click(); await wait(250); n++; } }
 /** a finger on the place itself chooses that place */
 const finger = async (s, k) => { b(s, k).scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(60); const r = b(s, k).getBoundingClientRect(); await __touch([[r.left + r.width / 2, r.top + r.height / 2]]); await until(() => s.key === k, `a finger on the ${k} (it chose ${s.key})`, 1500); await wait(700); };
 if (does('hurt')) for (const s of kind('hurt')) for (const k of Object.keys(D.hurt)) {
