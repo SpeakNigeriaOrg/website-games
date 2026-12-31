@@ -87,6 +87,8 @@ function mic() { const b = $('mic'), s = S?.c && lesson?.c === S.c ? st() : null
 
 /** a child may still be tapping when the slide changes: for the first half second a touch is not taken for an answer on the new one */
 let fresh = 0; for (const n of ['pointerdown', 'touchstart', 'mousedown', 'click']) $('slide').addEventListener(n, (e) => { if (e.isTrusted && performance.now() < fresh) { e.stopPropagation(); if (e.cancelable && n !== 'touchstart') e.preventDefault(); } }, { capture: true, passive: false });
+/** a double press on the teacher's buttons counts once: the second one would show the next answer before anybody has thought. The two arrows may go fast */
+let pressed = -1e9; $('bar').addEventListener('click', (e) => { const b = e.target.closest?.('button'); if (!b || !e.isTrusted || b.classList.contains('arrow')) return; if (e.timeStamp - pressed < 450) { e.stopPropagation(); e.preventDefault(); } else pressed = e.timeStamp; }, true);
 function draw() { slideNow(); mic(); }
 function slideNow() {
   const box = $('slide'); box.inert = co();

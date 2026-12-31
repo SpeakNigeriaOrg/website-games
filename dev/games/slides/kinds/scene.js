@@ -16,13 +16,13 @@ export const kinds = {
     build(box, d, x) { const order = calls(d), head = el('h1'), foot = el('p', { className: 'foot2' }), night = el('div', { className: 'night' }); let mine = null, key = '', done = null;
       const wins = d.items.map((w, i) => { const b = button('', () => { if (x.lead || x.s.done) return; mine = w; x.sound.tap(); bounce(b); x.wish({ r: x.s.r, w }); x.draw(); }, 'win', { ariaLabel: 'Window ' + (i + 1) }); b.append(pic(w)); return b; });
       night.append(el('div', { className: 'roof' }), el('div', { className: 'house' }, wins)); box.append(head, night, foot);
-      return (s) => { const right = order[s.q], all = s.lit.length === d.items.length; if (key !== s.q + '/' + s.r) { key = s.q + '/' + s.r; mine = null; }
-        head.textContent = all ? 'The whole house is awake!' : s.done ? 'It is…' : d.title ?? 'Listen! Whose window is it?'; night.classList.toggle('allit', all);
-        wins.forEach((b, i) => { const w = d.items[i], lit = s.lit.includes(w); b.classList.toggle('glow', lit); b.disabled = x.lead || s.done; b.setAttribute('aria-pressed', !s.done && mine === w); b.querySelector('b')?.remove(); b.querySelector('.count')?.remove(); if (lit && !W[w].letter) b.append(wordYo(w, 'b')); if (s.done && s.tally[w]) b.append(el('span', { className: 'count', textContent: s.tally[w] })); });
-        foot.replaceChildren(...(s.done ? [wordYo(right, 'b'), ' ' + W[right].en] : [mine ? 'You can still change it.' : `${s.got} answered`]));
+      return (s) => { const right = order[s.q], all = s.lit.length === d.items.length, last = lastOne(s, d); if (key !== s.q + '/' + s.r) { key = s.q + '/' + s.r; mine = null; }
+        head.textContent = all ? 'The whole house is awake!' : s.done ? 'It is…' : last ? 'One window is still dark. Say its word, and it lights up!' : d.title ?? 'Listen! Whose window is it?'; night.classList.toggle('allit', all);
+        wins.forEach((b, i) => { const w = d.items[i], lit = s.lit.includes(w); b.classList.toggle('glow', lit); b.classList.toggle('sayme', last && !lit); b.disabled = x.lead || s.done || last; b.setAttribute('aria-pressed', !s.done && mine === w); b.querySelector('b')?.remove(); b.querySelector('.count')?.remove(); if (lit && !W[w].letter) b.append(wordYo(w, 'b')); if (s.done && s.tally[w]) b.append(el('span', { className: 'count', textContent: s.tally[w] })); });
+        foot.replaceChildren(...(s.done ? [wordYo(right, 'b'), ' ' + W[right].en] : [last ? 'Everybody says it aloud!' : mine ? 'You can still change it.' : `${s.got} answered`]));
         if (s.done && done === false) { x.sound[mine && mine !== right ? 'oops' : 'right'](); bounce(wins[d.items.indexOf(right)]); if (all) { confetti(box); x.sound.win(); } } done = s.done; }; },
-    wish(s, from, a, d, x) { if (s.done || a.r !== s.r || !d.items.includes(a.w)) return false; x.answers.set(from, a.w); s.got = x.answers.size; },
-    strip(s, d, x) { const order = calls(d), w = order[s.q], n = order.length; return { say: [{ w }], en: W[w].en, tell: s.done ? 'Everybody says the word together.' : `${d.tell ?? 'Say it two or three times.'} ${count(x)}`, seen: seen(x, w), next: !s.done ? ['Light the window', () => reveal(x, w, (t) => { t.lit = [...t.lit, w]; })] : s.q + 1 < n ? [`Next window (${s.q + 2} of ${n})`, () => onward(x)] : null }; } },
+    wish(s, from, a, d, x) { if (s.done || lastOne(s, d) || a.r !== s.r || !d.items.includes(a.w)) return false; x.answers.set(from, a.w); s.got = x.answers.size; },
+    strip(s, d, x) { const order = calls(d), w = order[s.q], n = order.length; if (lastOne(s, d)) return { say: null, en: '', tell: `Only one window is dark, so now the children speak: everybody says its word aloud. It is ${W[w].yo} (${W[w].en}). If nobody knows, whisper the beginning.`, next: ['Light the window', () => reveal(x, w, (t) => { t.lit = [...t.lit, w]; })] }; return { say: [{ w }], en: W[w].en, tell: s.done ? 'Everybody says the word together.' : `${d.tell ?? 'Say it two or three times.'} ${count(x)}`, seen: seen(x, w), next: !s.done ? ['Light the window', () => reveal(x, w, (t) => { t.lit = [...t.lit, w]; })] : s.q + 1 < n ? [`Next window (${s.q + 2} of ${n})`, () => onward(x)] : null }; } },
 
   // The curtain is closed. The teacher says who is doing what; everybody chooses the person and the action; then the curtain opens. who, verbs, plays: [[who, verb]…]
   stage: { keeps: true, start: () => ({ q: 0, r: 0, ...fresh }), enter,
@@ -51,5 +51,7 @@ export const kinds = {
 };
 /** the choices, in the same order on every screen; the right one is in every place about equally often */
 const wordsOf = (c, d) => { const r = plain(c.right), rest = c.from.filter((w) => plain(w) !== r), n = c.from.length, at = [1, 0, 2, 0, 2, 1, 1, 2, 0][(d.scenes.indexOf(c) + d.scenes[0].en.length) % 9] % n; return [...rest.slice(0, at), c.right, ...rest.slice(at)]; };
+/** the last dark window can be found without listening, so there the children speak instead of touching */
+function lastOne(s, d) { return !s.done && calls(d).length === d.items.length && s.q === d.items.length - 1; }
 /** the order in which the windows are called: not the order in which they stand */
 function calls(d) { return d.calls ?? mixed(d.items, d.items.join().length); }
