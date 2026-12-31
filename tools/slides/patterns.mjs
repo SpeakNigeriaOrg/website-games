@@ -1,4 +1,5 @@
 // The sentence patterns of the 91 classes, written as frames with open slots, and where each one is used: node tools/slides/patterns.mjs            every pattern, the class where it begins, where it returns
+//   --check   fails when a pattern is used in fewer than three classes, and names those in only three
 //   --left    the sentences that belong to no pattern, so that nothing is overlooked            --class 27    the patterns of one class with what fills the slots
 // A pattern is a question and its answer. q, a: frames; {slot} is open. en: the same in English. from: the pattern it grows out of; adds: what is new in it. Order matters: a sentence belongs to the first pattern that fits, so the special ones stand before the general ones.
 import { classes } from './ledger.mjs';
@@ -7,7 +8,7 @@ const SLOT = { 'what was done': 'jó|sọ̀rọ̀|fọ aṣọ|rẹ́rìn-ín|j�
 export const FRAMES = [
   { id: 'because', a: ['{sentence}, nítorí pé {reason}', 'nítorí pé {reason}'], show: '{sentence}, nítorí pé {reason}.', en: '…, because ….', from: 'feel', adds: 'joins two sentences: a reason' },
   { id: 'but', a: ['Mo fẹ́ràn {what I like}, ṣùgbọ́n mi ò fẹ́ràn {what I don’t like}', '{sentence}, ṣùgbọ́n {sentence}'], en: 'I like …, but I don’t like ….', from: 'like', adds: 'joins two sentences: a contrast' },
-  { id: 'when', a: ['Bí mo bá {first}, mo máa ń {then}'], q: ['Bí o bá {first}, kí ni o máa ń ṣe'], en: 'When I …, I ….', from: 'habit', adds: 'joins two sentences: when' },
+  { id: 'when', a: ['Bí mo bá {first}, mo máa ń {then}'], q: ['Bí o bá {first}, kí ni o máa ń ṣe', 'Bí o bá {first}, kí ni o máa ń mu'], en: 'When I …, I ….', from: 'habit', adds: 'joins two sentences: when' },
   { id: 'name', q: ['Kí ni orúkọ rẹ', 'Kí ni orúkọ àwọn òbí rẹ'], a: ['Orúkọ mi ni {name}', 'Orúkọ àwọn òbí mi ni {name}', 'Orúkọ mi ni', 'Orúkọ àwọn òbí mi ni'], show: 'Orúkọ mi ni {name}.', en: 'My name is ….' },
   { id: 'from', q: ['Níbo ni o ti wá'], a: ['Mo wá láti ìpínlẹ̀ {state}', 'Mo wá láti ìpínlẹ̀'], show: 'Mo wá láti ìpínlẹ̀ {state}.', en: 'I come from … State.', from: 'name', adds: 'a second question to a friend' },
   { id: 'puthand', a: ['Fi ọwọ́ sí {part of the body}', 'Ẹ fi ọwọ́ sí {part of the body}'], mark: '!', en: 'Put your hand on your …!', from: 'order', adds: 'an order with a thing in it' },
@@ -27,19 +28,19 @@ export const FRAMES = [
   { id: 'have', q: ['Ṣé o ní {thing}', 'Kí ni o ní'], a: ['Mo ní {thing}', 'Mi ò ní {thing}'], en: 'I have ….', from: 'want', adds: 'a yes-or-no question with Ṣé' },
   { id: 'goto', q: ['Níbo ni ò ń lọ'], a: ['Mò ń lọ sí {place}'], en: 'I am going to ….', from: 'ing', adds: 'where to' },
   { id: 'where', q: ['Níbo ni {thing} wà', 'Kí ló wà nínú {place}'], a: ['{thing} wà {on, under, in} {place}', '{thing} wà lọ́wọ́ mi', 'Ó wà {on, under, in} {place}', '{lórí, lábẹ́, nínú, lẹ́yìn, níwájú} {place}'], show: '{thing} wà {on, under, in} {place}.', en: 'The … is (on, under, in) the ….', from: 'itis', adds: 'a place' },
-  { id: 'bring', a: ['Mú {thing} wá', 'Lọ mú {thing} wá {from}'], mark: '!', en: 'Bring …!', from: 'order', adds: 'the thing goes inside the order' },
-  { id: 'lost', q: ['{thing} mi dà'], en: 'Where is my …?', from: 'where', adds: 'something of mine that I cannot find' },
+  { id: 'bring', a: ['Mú {thing} wá', 'Ẹ mú {thing} wá', 'Lọ mú {thing} wá {from}'], mark: '!', en: 'Bring …!', from: 'order', adds: 'the thing goes inside the order' },
+  { id: 'lost', q: ['{thing} mi dà'], a: ['{thing} rẹ rèé'], show: '{thing} mi dà?', en: 'Where is my …?', from: 'where', adds: 'something of mine that I cannot find' },
   { id: 'can', q: ['Ṣé {who} lè {action}', 'Kí ni o lè ṣe'], a: ['{who} lè {action}', '{who} kò lè {action}', 'kò lè {action}'], show: '{who} lè {action}.', en: '… can ….', from: 'ing', adds: 'lè, can, and kò lè, cannot' },
   { id: 'as', a: ['Ẹ {action} bí {animal}'], mark: '!', en: '… like a …!', from: 'order', adds: 'a comparison' },
   { id: 'already', q: ['Ṣé o ti {action}'], a: ['Mo ti {action}'], en: 'I have … already.', from: 'bought', adds: 'ti, already' },
   { id: 'yesterday', q: ['Kí ni o ṣe ní àná', 'Kí ni o jẹ ní àná'], a: ['Ní àná, {what happened}'], en: 'Yesterday, ….', from: 'bought', adds: 'when it happened' },
   { id: 'habit', q: ['Kí ni o máa ń ṣe ní {time of day}', 'Ìgbà wo ni o máa ń {action}', 'Kí ni o máa ń ṣe'], a: ['{who} máa ń {action} ní {time of day}', '{who} máa ń {action}', 'Mo máa ń'], show: '{who} máa ń {action} ní {time of day}.', en: '… usually … in the (morning …).', from: 'ing', adds: 'máa, usually, and a time' },
-  { id: 'will', q: ['Kí ni o máa ṣe lọ́la'], a: ['Màá {action} lọ́la', '{who} máa {action} lọ́la'], en: 'I will … tomorrow.', from: 'habit', adds: 'the time to come' },
+  { id: 'will', q: ['Kí ni o máa ṣe lọ́la', 'Kí ni o máa rà lọ́la'], a: ['Màá {action} lọ́la', '{who} máa {action} lọ́la'], en: 'I will … tomorrow.', from: 'habit', adds: 'the time to come' },
   { id: 'born', q: ['Oṣù wo ni wọ́n bí ọ'], a: ['Wọ́n bí {person} ní oṣù {month}', 'Wọ́n bí mi ní oṣù {month}', 'Wọ́n bí mi ní'], show: 'Wọ́n bí mi ní oṣù {month}.', en: 'I was born in ….', from: 'yesterday', adds: 'a month' },
   { id: 'age', q: ['Ọmọ ọdún mélòó ni ọ́'], a: ['Ọmọ ọdún {number of years} ni mí', 'Ọmọ ọdún ni mí', 'ni mí'], show: 'Ọmọ ọdún {number} ni mí.', en: 'I am … years old.', from: 'howmany', adds: 'an age' },
   { id: 'price', q: ['Eélòó ni {thing}'], a: ['{big number} náírà'], en: '… naira.', from: 'howmany', adds: 'a price' },
-  { id: 'gave', a: ['Olùkọ́ fún {me} ní {thing}'], en: 'The teacher gave (me, you …) ….', from: 'bought', adds: 'to whom' },
   { id: 'giveme', a: ['Fún mi ní {thing}', 'Jọ̀ọ́, fún mi ní {thing}', 'Ẹ jọ̀ọ́, ẹ fún mi ní {thing}'], mark: '!', show: 'Fún mi ní {thing}!', en: 'Give me …!', from: 'gave', adds: 'asking for it, and jọ̀ọ́, please' },
+  { id: 'gave', q: ['Kí ni {person} fún ẹ'], a: ['{person} fún {me} ní {thing}', '{person} fún … ní {thing}'], en: '… gave (me, you …) ….', from: 'bought', adds: 'to whom' },
   { id: 'with', a: ['Wá {action} pẹ̀lú mi', '{verb} {thing} pẹ̀lú mi', '{verb} pẹ̀lú mi'], show: 'Wá {action} pẹ̀lú mi!', mark: '!', en: 'Come and … with me!', from: 'order', adds: 'with whom' },
   { id: 'occasion', a: ['Ẹ kú {occasion}'], mark: '!', en: 'a greeting for (the rain, a wedding …)', from: 'greet', adds: 'any occasion, not only the time of day' },
   { id: 'greet', a: ['Ẹ káàárọ̀, {person}', '{greeting}, {person}', '{greeting}', 'Ẹ {greeting}'], mark: '!', show: 'Ẹ káàárọ̀, {person}!', en: 'Good morning, …!' },
@@ -51,7 +52,7 @@ export const FRAMES = [
   { id: 'doingwhat', q: ['Kí ni {person} ń {action}', 'Kí ni ò ń ṣe', 'Kí ni wọ́n ń ṣe', 'Kí ni {who} ń ṣe'], show: 'Kí ni {person} ń {action}?', en: 'What is … doing?', from: 'ing', adds: 'its question' },
   { id: 'describe', q: ['Ṣé {thing} náà {what it is like}', 'Ṣé {thing} {what it is like}'], a: ['{thing} náà {what it is like}', '{thing} mi {what it is like}', '{thing} {what it is like}', 'kò {what it is like}'], show: '{thing} (náà) {what it is like}.', en: 'The … is (big, clean, hot …).', from: 'itis', adds: 'what it is like; no word for “is”' },
   { id: 'did', a: ['{mo, ó, a, wọ́n} {what was done}'], show: '{mo, ó, a, wọ́n} {what was done}.', en: 'I, he, we, they … (did it: it is over).', from: 'pronoun', adds: 'ń is taken away: it is over' },
-  { id: 'wear', a: ['Mo wọ {clothes}'], en: 'I put on ….', from: 'bought', adds: 'the same, about myself' },
+  { id: 'wear', q: ['Kí ni o wọ̀'], a: ['Mo wọ {clothes}'], en: 'I put on ….', from: 'bought', adds: 'the same, about myself' },
   { id: 'iam', a: ['Mò ń {action}'], en: 'I am ….', from: 'ing', adds: '“I”, and it goes down before ń' },
   { id: 'pronoun', a: ['{you, he, we …} ń {action}'], en: 'You, he or she, we, you all, they are ….', from: 'iam', adds: 'a small word for each person' },
   { id: 'ing', a: ['{person} ń {action}'], en: '… is ….', from: 'order', adds: 'a person, and ń: it is happening now' },
@@ -84,6 +85,7 @@ export async function used(C, said0 = []) { C ??= await classes(); return C.map(
 /** the classes of each pattern, from the first one in which the children use it: a sentence that only stands under a new word is not yet teaching the pattern */
 export const spread91 = (U) => FRAMES.map((f) => { const first = U.find((u) => u.by.get(f.id)?.own)?.n; return { f, at: first ? U.filter((u) => u.n >= first && u.by.has(f.id)).map((u) => u.n) : [] }; }).sort((a, b) => (a.at[0] ?? 99) - (b.at[0] ?? 99));
 if (import.meta.url === `file://${process.argv[1]}`) { const fs = await import('node:fs'), U = await used(null, JSON.parse(fs.readFileSync(new URL('../../dev/games/teachers/course/plan.json', import.meta.url))).classes), a = process.argv;
-  if (a.includes('--left')) { let n = 0; for (const u of U) if (u.left.length) { n += u.left.length; console.log(u.n, u.left.join(' | ')); } console.log(n, 'sentences belong to no pattern;', U.reduce((s, u) => s + [...u.by.values()].reduce((z, o) => z + o.q.size + o.a.size, 0), 0), 'do'); }
+  if (a.includes('--check')) { const P = spread91(U), few = P.filter((p) => p.at.length < 3), three = P.filter((p) => p.at.length === 3), say = (l) => l.map((p) => `${p.f.name} (${p.at.join(', ')})`).join('; '); if (three.length) console.log('Patterns used in only three classes:', say(three)); if (few.length) { console.log('Too few classes, bring them back:', say(few)); process.exit(1); } console.log('every pattern is used in three classes or more'); }
+  else if (a.includes('--left')) { let n = 0; for (const u of U) if (u.left.length) { n += u.left.length; console.log(u.n, u.left.join(' | ')); } console.log(n, 'sentences belong to no pattern;', U.reduce((s, u) => s + [...u.by.values()].reduce((z, o) => z + o.q.size + o.a.size, 0), 0), 'do'); }
   else if (a.includes('--class')) { const u = U[a[a.indexOf('--class') + 1] - 1]; for (const o of u.by.values()) console.log(o.id, [...o.q].slice(0, 3).join(' / '), '→', [...o.a].slice(0, 3).join(' / '), JSON.stringify(Object.fromEntries(Object.entries(o.fill).map(([k, v]) => [k, [...v]])))); }
   else for (const { f, at } of spread91(U)) console.log(String(at[0]).padStart(3), f.id.padEnd(10), f.show.padEnd(44), at.length, '|', at.join(' ')); }

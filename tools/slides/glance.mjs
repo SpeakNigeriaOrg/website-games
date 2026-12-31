@@ -43,13 +43,13 @@ export const table = ({ P, pages, words }) => `<p class="top"><a href="../">For 
 </body></html>
 `;
 /** page two: every pattern on a line, the classes from left to right */
-export const chart = ({ P, pages }) => { const thin = P.all.filter((p) => p.at.length <= 2), sum = P.all.reduce((s, p) => s + p.at.length, 0);
+export const chart = ({ P, pages }) => { const thin = P.all.filter((p) => p.at.length <= 3), sum = P.all.reduce((s, p) => s + p.at.length, 0);
   return `<p class="top"><a href="../">The curriculum at a glance</a></p>
 <h1>The sentence patterns, and where they come back</h1>
 <p>Each row is one pattern, in the order in which the children meet them. Read a row from left to right: the dark mark is the class that teaches it, and the lighter ones are the classes that use it again. Under each pattern stands the one it grows out of, and what is new in it.</p>
 <p class="key"><i class="k0"></i> taught <i class="k1"></i> used again <span class="is">Touch a mark to open the lesson plan.</span></p>
 <div class="wide"><table class="chart"><thead><tr><th>Pattern</th>${UNITS.map(([t], u) => `<th title="${esc(t)}"><a href="../#u${u + 1}">${u + 1}</a></th>`).join('')}<th>Classes</th></tr></thead><tbody>${P.all.map((p) => { const f = p.f, on = new Set(p.at), par = f.from && P.by.get(f.from); return `<tr id="${f.id}"><th scope="row"><em>${esc(f.name)}</em>${ask(f) && f.show !== ask(f) && !f.show.includes('?') ? `${frame(ask(f))} ` : ''}${frame(f.show)}<small>${esc(f.en)}${par ? ` <span class="fromto">Grows out of <a href="#${f.from}">${esc(par.f.name)}</a>. New: ${esc(f.adds)}.</span>` : ''}</small></th>${UNITS.map((_, u) => `<td>${pages.slice(u * 8, u === 11 ? 91 : u * 8 + 8).map((c) => (on.has(c.n) ? `<a href="../class/?n=${c.n}" class="${c.n === p.at[0] ? 'k0' : 'k1'}" title="Class ${c.n}: ${esc(c.title)}" aria-label="Class ${c.n}"></a>` : '<i></i>')).join('')}</td>`).join('')}<td class="n">${p.at.length}</td></tr>`; }).join('')}</tbody></table></div>
 <h2>What the chart shows</h2>
-<ul><li>On average a pattern is used in ${Math.round(sum / P.all.length)} classes.</li><li>${thin.length} patterns are used in only one or two classes, so the children may forget them: ${thin.map((p) => `<a href="#${p.f.id}">${esc(p.f.name)}</a>`).join('; ')}.</li><li>The chart counts sentences on the slides. A teacher who uses a pattern in passing adds to it.</li></ul>
+<ul><li>On average a pattern is used in ${Math.round(sum / P.all.length)} classes.</li><li>Every pattern is used in at least ${Math.min(...P.all.map((p) => p.at.length))} classes. ${thin.length} are used in only three or fewer, so use them in passing when you can: ${thin.map((p) => `<a href="#${p.f.id}">${esc(p.f.name)}</a>`).join('; ')}.</li><li>The chart counts sentences on the slides. A teacher who uses a pattern in passing adds to it.</li></ul>
 </body></html>
 `; };

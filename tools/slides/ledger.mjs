@@ -7,7 +7,7 @@ const YO = /[ẹọṣẸỌṢ\u0300\u0301]|[àáèéìíòóùúǹńḿ]/, tok
 const name = (id) => (W[id] ? W[id].yo : String(id));
 /** what may stand in slot r of slide s, in Yorùbá and in English */
 function slot(s, r) { const q = s.rails?.[r] ?? (Array.isArray(s.r) ? { ids: s.r } : null); if (!q) return null; const ids = q.ids ?? q.rows ?? q; return Array.isArray(ids) ? ids.map((i) => (typeof i === 'string' ? { yo: q.yo?.[i] ?? name(i), en: q.en?.[i] ?? W[i]?.en ?? '' } : { yo: i.yo ? [].concat(i.yo).map((z) => (typeof z === 'string' ? z : z.v ?? z.n ?? name(z.w))).join(' ') : i.w ? name(i.w) : '', en: i.en ?? W[i.w]?.en ?? '' })) : null; }
-const write = (a, s, en) => tidy([].concat(a).map((y) => { if (typeof y === 'string') return y; if ('blank' in y) return '…'; if ('r' in y) { const l = slot(s, y.r); return l ? `[${l.map((o) => (en ? o.en : o.yo)).filter(Boolean).slice(0, 14).join(' · ')}]` : '…'; } return y.v ?? y.n ?? y.p ?? (y.w ? (en ? W[y.w]?.en : name(y.w)) : ''); }).join(' '));
+const write = (a, s, en) => tidy([].concat(a).map((y) => { if (typeof y === 'string') return y; if ('blank' in y) return '…'; if ('r' in y) { const l = slot(s, y.r); return l ? `[${l.map((o) => (en ? o.en : o.yo)).filter(Boolean).slice(0, 14).join(' · ')}]` : '…'; } if ('p' in y && !y.as) { const l = s.rows?.[y.p] ?? (Array.isArray(s.p) ? s.p : null); if (l) return `[${l.slice(0, 14).map((w) => (en ? s.en?.[w] ?? W[w]?.en ?? '' : name(w))).join(' · ')}]`; } return y.v ?? y.n ?? y.p ?? (y.w ? (en ? W[y.w]?.en : name(y.w)) : ''); }).join(' '));
 const ENGLISH = { yo: 'en', line: 'en', say: 'sayEn', q: 'qEn', ask: 'askEn', s: 'se', hear: 'hearEn', whole: 'en', t: 'en' };
 /** the sentences of one slide: [{ yo, en }] ; the words it shows */
 export function read(s) {
