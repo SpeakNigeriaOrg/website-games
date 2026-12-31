@@ -9,7 +9,7 @@ export default [
   { kind: 'cards', lead: '“Look around you in the classroom. What do we sit on? What do we climb?”', words: ['aga', 'tabili', { w: 'apoti', s: [{ w: 'gbe' }, { w: 'apoti' }, 'yẹn', 'fún', 'mi.'], se: 'Bring me that stool.' }, { w: 'akaba', s: ['Túndé', { v: 'gun' }, { w: 'akaba' }, '.'], se: 'Tunde climbed the ladder.' }] },
   { kind: 'scene', bg: 'school', title: 'In the classroom', items: ['apoiwe', 'iwe', 'aago', 'aagoowo', 'apoti', 'akaba', 'aga', 'tabili'], turns: 5 },
   { kind: 'cards', lead: '“And what do we do here all day?” Two of these you know from the class about hands.', words: ['ka', 'ko', 'gun', 'gbe'] },
-  { kind: 'put', title: 'Where is the book? Put it somewhere', thing: 'iwe', ...SCHOOL, tell: 'Everybody asks: “Níbo ni ìwé wà?” The child puts it somewhere and says where it is.' },
+  { kind: 'put', turns: 10, title: 'Where is the book? Put it somewhere', thing: 'iwe', ...SCHOOL, tell: 'Everybody asks: “Níbo ni ìwé wà?” The child puts it somewhere and says where it is.' },
   { kind: 'ask', asks: [{ right: 'akaba', from: ['akaba', 'apoti', 'aga'] }, { right: 'iwe', from: ['apoiwe', 'iwe', 'tabili'] }, { right: 'gun', from: ['gun', 'gbe', 'ka'] }, { right: 'aago', from: ['aago', 'aagoowo', 'iwe', 'apoti'] }] },
   { kind: 'bye', words: ['iwe', 'apoiwe', 'aago', 'aagoowo', 'aga', 'tabili', 'apoti', 'akaba', 'ka', 'ko', 'gun', 'gbe'] },
 ];

@@ -2,7 +2,7 @@
 import { SONG } from './feelings.js';
 export default [
   { kind: 'hello', yo: ['Ẹ', 'kú', 'oríire!'], en: 'Congratulations! Look what you can say!', act: 'dance', cast: ['grandpa', 'dad', 'child', 'mum', 'friend'], tell: 'Families may come to the camera today. “In the first class you could say one thing: your name. And now?” Dance together first.' },
-  { kind: 'friends', lead: '“This was our very first question. Do you remember?”', title: 'We meet again', asks: [
+  { kind: 'friends', turns: 10, lead: '“This was our very first question. Do you remember?”', title: 'We meet again', asks: [
     { q: ['Kí', 'ni', { n: 'orúkọ' }, 'rẹ', '?'], qEn: 'What is your name?', answers: [{ yo: [{ n: 'Orúkọ' }, 'mi', 'ni', '…'], en: 'My name is ….', act: 'wave', cover: 2 }], start: [{ n: 'Orúkọ' }, 'mi'] },
     { q: [{ n: 'Ọmọ' }, { n: 'ọdún' }, 'mélòó', 'ni', 'ọ́', '?'], qEn: 'How old are you?', answers: [{ yo: [{ n: 'Ọmọ' }, { n: 'ọdún' }, '…', 'ni', 'mí', '.'], en: 'I am … years old.', act: 'glad', cover: 1 }], start: [{ n: 'Ọmọ' }, { n: 'ọdún' }] },
     { q: ['Kí', 'ni', 'o', { v: 'fẹ́ràn' }, 'láti', 'máa', { v: 'ṣe' }, '?'], qEn: 'What do you like to do?', answers: [{ yo: ['Mo', { v: 'fẹ́ràn' }, 'láti', 'máa', '…'], en: 'I like to ….', act: 'glad', cover: 1 }], start: ['Mo', { v: 'fẹ́ràn' }] },
