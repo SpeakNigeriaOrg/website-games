@@ -5,21 +5,24 @@
 // @run yoruba/greetings --query=check=top
 // @run yoruba/greetings --query=check=do1
 // @run yoruba/greetings --query=check=do2
+// @run yoruba/greetings --query=check=do3
 // @run yoruba/greetings --query=check=rest
 // @run yoruba/greetings --query=check=top SIZE=360x640
 // @run yoruba/greetings --query=check=do1 SIZE=360x640
 // @run yoruba/greetings --query=check=do2 SIZE=360x640
+// @run yoruba/greetings --query=check=do3 SIZE=360x640
 // @run yoruba/greetings --query=check=rest SIZE=360x640
 // @run yoruba/greetings --query=check=top SIZE=1280x760
 // @run yoruba/greetings --query=check=do1 SIZE=1280x760
 // @run yoruba/greetings --query=check=do2 SIZE=1280x760
+// @run yoruba/greetings --query=check=do3 SIZE=1280x760
 // @run yoruba/greetings --query=check=rest SIZE=1280x760
 // @run yoruba/greetings --query=check=demo SIZE=360x640
 // @run yoruba/greetings --query=check=demo SIZE=390x664
 // @run yoruba/greetings --query=check=demo SIZE=1280x760
 // @run yoruba/greetings --query=check=demo SIZE=1280x640
 // @run yoruba/greetings --query=check=demo SIZE=1920x950
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { meet: 'do1', elders: 'do1', answer: 'do1', comes: 'do2', live: 'do2', how: 'do2', body: 'do2', name: 'do2', until: 'do2' }; // four parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { meet: 'do1', elders: 'do1', answer: 'do1', comes: 'do2', live: 'do2', baby: 'do3', depends: 'do3', how: 'do2', body: 'do2', name: 'do2', until: 'do2' }; // four parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.GREET?.ready, 'painted'); if (part !== 'demo') GREET.demo.off = true; const { DATA: D, scenes } = GREET, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');

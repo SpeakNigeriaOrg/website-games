@@ -215,6 +215,10 @@
    "yo": "ọjọ́",
    "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
   },
+  "kit:owo_hand": {
+   "yo": "ọwọ́",
+   "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
+  },
   "ex:d8291a6b": {
    "yo": "Kú oríire.",
    "en": "Congratulations / Best wishes.",
@@ -820,9 +824,9 @@
     }
    ]
   },
-  "night": {
-   "yo": "ẹ káalẹ́",
-   "en": "good evening",
+  "baby": {
+   "yo": "ẹ kú ọwọ́ lómi",
+   "en": "greetings on the washing for the baby",
    "of": [
     {
      "yo": "kú",
@@ -830,8 +834,13 @@
      "say": "kit:ku_greetings"
     },
     {
-     "yo": "alẹ́",
-     "en": "evening"
+     "yo": "ọwọ́",
+     "en": "hand",
+     "say": "kit:owo_hand"
+    },
+    {
+     "yo": "lómi",
+     "en": "in water"
     }
    ]
   }
@@ -842,7 +851,7 @@
   "sit",
   "come",
   "work",
-  "night",
+  "baby",
   "load",
   "stand"
  ],
@@ -1112,6 +1121,195 @@
      ],
      "made": "ẹ káàárọ̀",
      "is": "good morning"
+    }
+   }
+  ],
+  "baby": [
+   {
+    "t": "The mother",
+    "pic": "safe",
+    "act": "Pull the curtain open",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am glad that you came safely through the birth.",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ewu",
+       "en": "the danger"
+      },
+      {
+       "yo": "ọmọ",
+       "en": "the child"
+      }
+     ]
+    }
+   },
+   {
+    "t": "A week later",
+    "pic": "washes",
+    "act": "Hang up the washing",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I see that your hands are always in water.",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand",
+       "say": "kit:owo_hand"
+      },
+      {
+       "yo": "lómi",
+       "en": "in water"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The party",
+    "pic": "spends",
+    "act": "Take the cloth off the table",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Thank you for all that you have spent.",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ìnáwó",
+       "en": "spending money"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Grandma has come",
+    "pic": "visits",
+    "act": "Bring her in",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "Thank you for getting up and coming.",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "ìdìde",
+       "en": "getting up"
+      }
+     ]
+    }
+   }
+  ],
+  "depends": [
+   {
+    "t": "You walk past",
+    "pic": "works",
+    "act": "Paint the wall with him",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "iṣẹ́",
+       "en": "the work"
+      }
+     ],
+     "made": "ẹ kúuṣẹ́",
+     "is": "I see that you are working"
+    }
+   },
+   {
+    "t": "She does it for you",
+    "pic": "helps",
+    "act": "Hang up the washing",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "ẹ",
+       "en": "you",
+       "say": "kit:e_you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "iṣẹ́",
+       "en": "the work"
+      }
+     ],
+     "made": "ẹ kúuṣẹ́",
+     "is": "thank you for your work"
+    }
+   },
+   {
+    "t": "He has done nothing",
+    "pic": "idles",
+    "act": "Let the day go by",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "",
+     "words": [
+      {
+       "yo": "kú",
+       "en": "greetings on",
+       "say": "kit:ku_greetings"
+      },
+      {
+       "yo": "iṣẹ́",
+       "en": "the work"
+      }
+     ],
+     "made": "kúuṣẹ́",
+     "is": "well done, hard worker!"
     }
    }
   ],
