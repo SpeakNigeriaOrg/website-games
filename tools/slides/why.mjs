@@ -1,23 +1,9 @@
-// The text of "Why the classes come in this order", and the line above each month of the year. {…} in the text is filled in by teach.mjs, so class numbers stay right when a class changes.
-export const MONTHS = [
-  ['Who I am, and my face', 'Kí ni orúkọ rẹ?', 'What is your name?'],
-  ['My body, and how I feel', 'Ebi ń pa mí.', 'I am hungry.'],
-  ['At home', 'Ṣíbí wà lórí tábìlì.', 'The spoon is on the table.'],
-  ['Going to school, and animals', 'Ṣé àdán lè fò?', 'Can the bat fly?'],
-  ['What I like, colours and greetings', 'Mo fẹ́ràn ajá, ṣùgbọ́n mi ò fẹ́ràn ejò.', 'I like dogs, but I don’t like snakes.'],
-  ['Letters and words; now and yesterday', 'Mò ń jẹun, nítorí pé ebi ń pa mí.', 'I am eating, because I am hungry.'],
-  ['My family', 'Mo ní àbúrò méjì.', 'I have two younger brothers or sisters.'],
-  ['Mine and yours, kind words, and play', 'Jọ̀ọ́, wá jó pẹ̀lú mi!', 'Please, come and dance with me!'],
-  ['The day, the year and my birthday', 'Kí ni o máa ṣe lọ́la?', 'What will you do tomorrow?'],
-  ['Good days, hard days, and numbers', 'Ọmọ ọdún mẹ́jọ ni mí.', 'I am eight years old.'],
-  ['Food and the market', 'Mo fẹ́ ra àgbàdo àti ilá.', 'I want to buy maize and okra.'],
-  ['Riddles, and what I can say', 'Mo lè sọ Yorùbá!', 'I can speak Yorùbá!'],
-];
+// The text of "Why the classes come in this order". {…} in the text is filled in by teach.mjs, so class numbers stay right when a class changes.
 /** what is said, in which class for the first time */
 const STEPS = [[7, 'Ìyá ń kọrin.', 'Mother is singing.', 'a person, and what they do'], [17, 'Bàbá ra rédíò.', 'Father bought a radio.', 'one more thing: what he bought'], [19, 'Ìyá ń fọ aṣọ.', 'Mother is washing clothes.', 'both together'], [21, 'Oúnjẹ mi wà nínú abọ́.', 'My food is in the bowl.', 'where it is'], [30, 'Ṣé àdán lè fò?', 'Can the bat fly?', 'what somebody is able to do, as a question'], [34, 'Mo fẹ́ràn ajá, ṣùgbọ́n mi ò fẹ́ràn ejò.', 'I like dogs, but I don’t like snakes.', 'two sentences they know, joined'], [47, 'Mò ń jẹun, nítorí pé ebi ń pa mí.', 'I am eating, because I am hungry.', 'two sentences, and a reason']];
 export const WHY = ({ cls, first, star, all, W, joins, count, checked, words }) => {
   const verbs = (n) => new Set(all.slice(0, n).flatMap((c) => c.words).filter((id) => W[id].k === 'v')).size, y = (n, yo) => { checked(n, `*${yo}*`, 'why.mjs'); return `<b lang="yo">${yo}</b>`; }, f = (id) => cls(first(id)), returns = (yo) => words.find((w) => w[0].normalize('NFC') === yo.normalize('NFC'))[2].length;
-  return `<p class="top"><a href="../">The year on one page</a> <a href="../../guide/">How to teach a live class</a></p>
+  return `<p class="top"><a href="../">The curriculum at a glance</a> <a href="../../guide/">How to teach a live class</a></p>
 <h1>Why the classes come in this order</h1>
 <p>A child who learns twenty names of animals can point at pictures. A child who knows five animals and can say ${y(33, 'Mo fẹ́ràn ajá')}, I like dogs, can tell you something about themselves. The 91 classes are put in order so that the children have something to say to each other every week. This page explains how, with examples. At the end are the things we are not sure of, and there we need your help.</p>
 

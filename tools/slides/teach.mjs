@@ -1,11 +1,12 @@
 // The teachers' pages about the 91 classes, made from the class files so that they are never out of date: node tools/slides/teach.mjs [--check]
-//   teachers/course/         the year on one page          teachers/course/class/?n=12   a page for each class
+//   teachers/course/         the twelve units in one table   teachers/course/patterns/  the chart of the sentence patterns   teachers/course/class/?n=12   the lesson plan of a class
 //   teachers/course/why/     why the classes come in this order   teachers/course/find/      where each word and each kind of sentence comes back
 // What the files cannot say themselves stands in notes.mjs (each class) and why.mjs (the text about the order). --check: says when a page is old, and changes nothing.
 import fs from 'node:fs';
 import { play, tidy, big } from './play.mjs';
-import { classes, read, PATTERNS, holds } from './ledger.mjs';
+import { classes, read } from './ledger.mjs';
 import { NOTES } from './notes.mjs';
+import { patterns as patternsOf, table, chart, stageOf, whoOf } from './glance.mjs';
 const R = new URL('../../dev/games/', import.meta.url), OUT = new URL('teachers/course/', R), { W } = await import(new URL('slides/words.js', R)), { plain } = await import(new URL('slides/ui.js', R)), { fillIn, enIn } = await import(new URL('slides/kinds/talk.js', R)), { WEEKS, GAMES } = await import(new URL('weekly/weeks.js', R));
 const C = await classes(), bad = [], nfc = (t) => t.normalize('NFC'), esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -56,14 +57,14 @@ const pages = all.map((c) => {
   const old = all[c.n - 3], w = weekOf(c.n), set = w !== null && WEEKS[w], every = c.slides.flatMap((s) => s.say), first = []; for (const top of [1, 2]) for (const s of c.slides) for (const o of s.say.filter((q) => q.top === top).slice(0, { friends: 6, cards: 3, change: 1 }[s.kind] ?? 2)) if (first.length < 10 && !first.some((q) => q.yo === o.yo)) first.push(o); const order = new Map(every.map((o, i) => [o.yo, i])); first.sort((a, b) => order.get(a.yo) - order.get(b.yo));
   const pair = (o) => [o.yo, o.en, ...(o.ask ? [1] : [])];
   let week = null; if (old) { const q = old.slides.flatMap((s) => (s.kind === 'friends' ? [s] : [])).map((s) => ({ s, q: s.say.find((o) => o.ask), a: s.say.find((o) => !o.ask) })).filter((x) => x.q && x.a && !/orúkọ/i.test(x.q.yo)).at(-1), ws = (old.fresh.length >= 3 ? old.fresh : old.words).filter((id) => !/[ …]/.test(W[id].yo) && W[id].en), pick = [0, .5, .99].map((f) => ws[Math.floor(f * ws.length)]).filter((x, i, l) => x && l.indexOf(x) === i); week = { n: old.n, title: old.title, words: pick.map((id) => [W[id].yo, W[id].en]), ...(q ? { q: pair(q.q), a: pair(q.a), i: q.s.i } : {}) }; }
-  return { n: c.n, title: c.title, day: c.day, can, stuck, skip: skip.map((k) => parseInt(k)), fresh: c.fresh.map((id) => [W[id].yo, W[id].en]), back: c.words.filter((id) => !c.fresh.includes(id)).map((id) => [W[id].yo, W[id].en]), say: first.map(pair), slides: c.slides.map((s) => { const d = C[c.n - 1].slides[s.i - 1].s, talk = c.slides.find((q) => q.kind === 'friends') === s; return { t: s.title, why: s.why + (talk ? ' Give it the most time.' : ''), ...(d.lead ? { lead: d.lead } : {}), ...(d.tell ? { tell: d.tell } : {}), say: s.say.map(pair) }; }), week, ...(set ? { home: { w, ear: set.ear && GAMES[set.ear.split('&')[0]][0], play: GAMES[set.play.split('&')[0]][0], line: home(set.home) } } : {}) };
+  return { n: c.n, title: c.title, day: c.day, can, stuck, skip: skip.map((k) => parseInt(k)), fresh: c.fresh.map((id) => [W[id].yo, W[id].en]), back: c.words.filter((id) => !c.fresh.includes(id)).map((id) => [W[id].yo, W[id].en]), say: first.map(pair), slides: c.slides.map((s) => { const d = C[c.n - 1].slides[s.i - 1].s, talk = c.slides.find((q) => q.kind === 'friends') === s; return { t: s.title, st: stageOf(s.kind), who: whoOf(s.kind), why: s.why + (talk ? ' Give it the most time.' : ''), ...(d.lead ? { lead: d.lead } : {}), ...(d.tell ? { tell: d.tell } : {}), say: s.say.map(pair) }; }), week, ...(set ? { home: { w, ear: set.ear && GAMES[set.ear.split('&')[0]][0], play: GAMES[set.play.split('&')[0]][0], line: home(set.home) } } : {}) };
 });
 
 // ---------------------------------------------------------------- where each word and each kind of sentence comes back
 const said = all.map((c) => ({ n: c.n, lines: c.slides.filter((s) => !SONG.has(s.kind)).flatMap((s) => s.say).concat(C[c.n - 1].slides.filter((s) => !SONG.has(s.kind)).flatMap((s) => s.lines.filter((l) => !/\[/.test(l.yo) && l.how !== 'word' && / /.test(l.yo)))) }));
-export const patterns = PATTERNS.map((p) => { const hits = said.filter((c) => c.lines.some((l) => holds(p, l.yo))), ex = hits[0]?.lines.filter((l) => holds(p, l.yo) && l.en).sort((a, b) => a.yo.length - b.yo.length)[0]; return { id: p[0], yo: p[1], en: p[2], ex: ex ? [big(tidy(ex.yo)), tidy(ex.en)] : null, at: hits.map((c) => c.n) }; }).filter((p) => p.at.length);
 /** a word of two letters may be another word too, so only longer ones are looked for inside sentences */
 for (const [id, at] of Object.entries(seen)) { const b = bare(W[id].yo); if (b.trim().length > 3) seen[id] = all.filter((c) => at.includes(c.n) || c.text.some((t) => bare(t).includes(b))).map((c) => c.n); }
+const P = await patternsOf(C, pages), patterns = P.all.map(({ f, at }) => ({ id: f.id, yo: f.show.replace(/\{[^}]+\}/g, '…').replace(/…\./, '…'), en: f.en, ex: null, at })); for (const c of pages) c.pats = P.inClass(c.n);
 const key = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const words = Object.entries(seen).map(([id, at]) => [W[id].yo, W[id].en, at]).filter(([yo, en]) => yo && en).sort((a, b) => key(a[0]).localeCompare(key(b[0])));
 
@@ -72,20 +73,13 @@ const star = (t) => esc(t).replace(/\*([^*]+)\*/g, '<b lang="yo">$1</b>'), first
 const head = (title, up, css = '../page.css') => `<!doctype html>\n<html lang="en"><head>\n<!-- made by tools/slides/teach.mjs: change the words there, in notes.mjs or in why.mjs -->\n<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><link rel="icon" href="data:,"><link rel="stylesheet" href="${up}../slides/letters.css"><link rel="stylesheet" href="${css}"></head>\n<body>\n`;
 const files = {};
 files['plan.json'] = JSON.stringify({ classes: pages, patterns, words });
-const { MONTHS, WHY } = await import('./why.mjs');
+const { WHY } = await import('./why.mjs');
 { const tools = { cls: (n) => `<a href="../class/?n=${n}">class ${n}</a>`, first, patterns, star, all, W, seen, words, joins: C.flatMap((c) => c.slides.filter((s) => s.kind === 'build').flatMap((s) => [s.s, ...(s.s.then ?? [])])).length, count: (k) => C.flatMap((c) => c.slides).filter((s) => s.kind === k).length, checked };
   files['why/index.html'] = head('Why the classes come in this order', '../../') + WHY(tools) + '\n</body></html>\n'; }
-const month = (m, i) => { const from = i * 8 + 1, to = Math.min(91, from + 7), [title, yo, en] = m; checked(to, `*${yo}*`, `why.mjs, month ${i + 1}`); return `<section><h2><small>${i < 11 ? 'Month ' + (i + 1) : 'The last classes'}</small> ${esc(title)}</h2><p><b lang="yo">${esc(yo)}</b> ${esc(en)}</p><ol>${all.slice(from - 1, to).map((c) => `<li class="${c.day}"><a href="class/?n=${c.n}"><i>${c.n}</i> ${esc(c.title)}</a></li>`).join('')}</ol></section>`; };
-files['index.html'] = head('The year on one page', '../', 'page.css') + `<p class="top"><a href="../">For teachers</a> <a href="../guide/">How to teach a live class</a></p>
-<h1>The year on one page</h1>
-<p>91 classes of 30 minutes, two a week, for about ten children of eight. Under each month is something the children can say by the end of it. Touch a class to prepare it: that takes about three minutes.</p>
-<p class="key"><span class="standard">Teaching day: new words</span> <span class="game">Game day: the same words again</span> <span class="talk">Conversation day: nothing new</span></p>
-<p class="ways"><a href="why/">Why the classes come in this order</a> <a href="find/">Find a word or a sentence</a></p>
-<main class="year">${MONTHS.map(month).join('')}</main>
-</body></html>
-`;
-files['class/index.html'] = head('Prepare a class', '../../') + `<p class="top"><a href="../">The year on one page</a> <a href="../../guide/">How to teach a live class</a></p>\n<main id="main"></main>\n<script type="module" src="../class.js"></script>\n</body></html>\n`;
-files['find/index.html'] = head('Find a word or a sentence', '../../') + `<p class="top"><a href="../">The year on one page</a></p>\n<h1>Where does it come back?</h1>\n<p>Look for a word or a kind of sentence, and see the classes in which the children meet it. You can write without marks, in Yorùbá or in English.</p>\n<input id="q" type="search" placeholder="aja, dog, because …" aria-label="Look for a word or a sentence" autocomplete="off">\n<main id="main"></main>\n<script type="module" src="../find.js"></script>\n</body></html>\n`;
+files['index.html'] = head('The curriculum at a glance', '../', 'page.css') + table({ P, pages, words });
+files['patterns/index.html'] = head('The sentence patterns', '../../') + chart({ P, pages });
+files['class/index.html'] = head('Prepare a class', '../../') + `<p class="top"><a href="../">The curriculum at a glance</a> <a href="../../guide/">How to teach a live class</a></p>\n<main id="main"></main>\n<script type="module" src="../class.js"></script>\n</body></html>\n`;
+files['find/index.html'] = head('Find a word or a sentence', '../../') + `<p class="top"><a href="../">The curriculum at a glance</a></p>\n<h1>Where does it come back?</h1>\n<p>Look for a word or a kind of sentence, and see the classes in which the children meet it. You can write without marks, in Yorùbá or in English.</p>\n<input id="q" type="search" placeholder="aja, dog, because …" aria-label="Look for a word or a sentence" autocomplete="off">\n<main id="main"></main>\n<script type="module" src="../find.js"></script>\n</body></html>\n`;
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
 if (process.argv.includes('--check')) { const old = Object.keys(files).filter((f) => !fs.existsSync(new URL(f, OUT)) || fs.readFileSync(new URL(f, OUT), 'utf8') !== files[f]); if (old.length) { console.log('the teachers’ pages are old: run node tools/slides/teach.mjs (' + old.join(', ') + ')'); process.exit(1); } console.log('the teachers’ pages agree with the classes'); }
 else { for (const f in files) { fs.mkdirSync(new URL('./', new URL(f, OUT)), { recursive: true }); fs.writeFileSync(new URL(f, OUT), files[f]); } console.log(`91 classes, ${words.length} words, ${patterns.length} kinds of sentence; plan.json ${Math.round(files['plan.json'].length / 1024)} KB`); }
