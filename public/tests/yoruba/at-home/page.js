@@ -1,6 +1,8 @@
 // The pictures of the page about house and home. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
 import { CREAM, NOTE, Hinge, before, board, clamp, ease, hush, letter, letters, links, load, mixn, now, read, scenes, setOut, small, speak, start, still, width } from '../looks/looks.js';
 import { Cloth, Joined, Moments, PIC, arrow, bird, boy, flame, girl, held, hill, nav, person, room, stand, table, turned } from '../looks/acts.js';
+import { demo } from '../looks/demo.js';
+import { close } from '../looks/onescreen.js';
 import { goatAt } from '../looks/animals.js';
 import { DARK, RICE, WOODY, bookAt, chairAt, doorway, heap, leaf, lid, oval, plate, pot, shape, shoes, street, yard } from '../looks/props.js';
 const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
@@ -28,10 +30,10 @@ class House extends Joined {
   begin() { this.right = false; this.lit = null; this.row = this.bare(DATA.places[this.want][this.mode]); this.anim.t = held(this.mode === 'at' ? 1 : 0); this.anim.l = held(0); this.to('n', this.mode === 'at' ? 1 : 0, 700); }
   ask() { hush(); this.mine = {}; this.says.textContent = ''; this.more.hidden = true; this.begin(); this.size(); }
   fold(ws) { return this.big ? [ws] : [ws.slice(0, 3), ws.slice(3)]; }
-  plan() { this.z = this.big ? .36 : .3; const rows = Object.values(DATA.places).flatMap((p) => [p.to, p.at]).flatMap((r) => this.fold(r.words)), w = (r) => r.reduce((a, x) => a + width(x.yo, this.z) + 26 * this.z / .4 + 10, 0); while (rows.some((r) => w(r) > this.W - 16)) this.z -= .01; this.rows = this.fold(this.row.words);
-    const q = this.q = this.big ? 1.2 : 1, f = this.big ? 146 : 122; this.x0 = this.big ? 120 : 8; this.x1 = this.big ? 540 : 276; this.up = (this.big ? 62 : 48) + f; this.lo = this.up + 9 + f; const { x0, x1, up, lo } = this;
+  plan() { this.z = this.big ? .36 : .26; const rows = Object.values(DATA.places).flatMap((p) => [p.to, p.at]).flatMap((r) => this.fold(r.words)), w = (r) => r.reduce((a, x) => a + width(x.yo, this.z) + 26 * this.z / .4 + 10, 0); while (rows.some((r) => w(r) > this.W - 16)) this.z -= .01; this.rows = this.fold(this.row.words);
+    const q = this.q = this.big ? 1.2 : 1, f = this.big ? 146 : 100; this.x0 = this.big ? 120 : 8; this.x1 = this.big ? 540 : 276; this.up = (this.big ? 62 : 48) + f; this.lo = this.up + 9 + f; const { x0, x1, up, lo } = this;
     this.spots = { bed: [x0 + 92 * q, up - 48 * q], under: [x0 + 78 * q, up - 3], box: [x1 - 54 * q, up - 30 * q], table: [x0 + 62 * q, lo - 71 * q], chair: [x0 + 168 * q, lo - 3], out: [this.big ? 646 : 320, lo + 3] };
-    this.top = lo + 42; this.low = this.big ? 104 : 92; this.step = 116; this.H = this.top + this.low + (this.big ? 0 : this.step) + 64; }
+    this.top = lo + 42; this.low = this.big ? 104 : 82; this.step = 110; this.H = this.top + this.low + (this.big ? 0 : this.step) + 64; }
   back() { const { W, x0, x1, up, lo, q } = this, t = this.big ? 62 : 48; reseed(21); paint(rect(-4, 0, W + 8, lo, 0), '#bcd6dc', { dir: 3, bw: 20, coat: 1.4 }); hill(W, lo - 44, mix(T.green, T.yellow, .3)); paint(rect(-4, lo - 2, W + 8, 66, 0), '#b87a4e', { dir: 1, bw: 12, coat: 1.4 });
     if (this.big) { for (const [x, s] of [[62, 1], [716, 1.2]]) { line([[x, lo], [x - 3, lo - 84 * s]], '#6d4a2c', 12, { even: 1 }); for (const [a, b] of [[-26, -92], [20, -98], [-4, -122]]) dab(x + a * s, lo + b * s, 32 * s, 26 * s, mix(T.green, T.black, .1)); } }
     paint(rect(x0, t, x1 - x0, up - t, 0), WALLS2, { dir: 86, bw: 18, coat: 1.5 }); paint(rect(x0, up + 9, x1 - x0, lo - up - 9, 0), WALLS, { dir: 86, bw: 18, coat: 1.5 });
@@ -57,6 +59,7 @@ class House extends Joined {
         small(q.en, x + w[i] / 2, G + 24, { z: 1.1, col: CREAM, max: w[i] + gap - 4 }); if (q.say || this.row.say) this.spot('board', 'b' + m, x, G - 96, w[i], 122, `${q.yo}, ${q.en}`, () => { this.on = null; if (q.say) speak(q.say, { each: () => this.bump('b' + m) }); else this.all(); }); else this.gone('b' + m); x += w[i] + gap; }); });
     for (; n < 14; n++) this.gone('b' + n); small(this.row.en, W / 2, this.H - 10, { z: 1.2, col: NOTE }); }
   show(row) { this.row = row; this.rows = this.fold(row.words); this.go(); }
+  all() { return this.quiet ? wait(900).then(() => true) : super.all(); } // it shows itself once, without a sound
   near(x, y) { return this.keys.map((k) => [Math.hypot(this.spots[k][0] - x, this.spots[k][1] - y), k]).sort((a, b) => a[0] - b[0])[0]; }
   hold(el) { let d = null; const at = (e) => { const b = this.box.getBoundingClientRect(); return [(e.clientX - b.left) / this.k, (e.clientY - b.top) / this.k]; };
     el.addEventListener('pointerdown', (e) => { if (e.button || d) return; d = { id: e.pointerId, p: at(e) }; try { el.setPointerCapture(e.pointerId); } catch { /* a made-up touch */ } });
@@ -69,7 +72,7 @@ class House extends Joined {
   async turn(row, me) { this.bump('m', 420); this.to('t', 1, 620); await wait(310); if (this.mine !== me) return; this.show(row); await wait(330); }
   async give(key, from) { hush(); const me = floor = this.mine = {}, P = DATA.places[key], here = key === this.at && !from; this.live.textContent = `${P.at.words.map((w) => w.yo).join(' ')}: ${P.at.en}`; this.tells.forEach((d) => d.classList.toggle('on', d.dataset.k === ({ bed: 'on', table: 'on', under: 'under', chair: 'under' }[key] ?? key)));
     if (here) { this.anim.t = held(1); this.show(P.at); this.bump('m', 420); this.all(); return; }
-    this.anim.t = held(0); this.show(P.to); const flown = this.fly(key, from); if (!from) await this.all(); await flown; if (this.mine !== me || !from && floor !== null && floor !== me) return; await this.turn(P.at, me); if (this.mine === me) this.all(); }
+    this.anim.t = held(0); this.show(P.to); const flown = this.fly(key, from); if (!from) await Promise.all([this.all(), wait(1700)]); await flown; if (this.mine !== me || !from && floor !== null && floor !== me) return; await this.turn(P.at, me); if (this.mine === me) this.all(); }
   async search(key) { if (this.right) return; hush(); const me = this.mine = {}, P = DATA.places[key]; this.lit = key; this.anim.l = held(0); this.to('l', 1, 260); if (key !== this.want) { this.says.textContent = `Nothing ${P.en}.`; return; } this.at = key; this.from = null; this.anim.p = held(1); await wait(420); if (this.mine !== me) return; this.won(P.at, `There it is, ${P.en}!`); }
   async take(key, from) { if (this.right) return; hush(); const me = this.mine = {}, P = DATA.places[key], old = this.at; await this.fly(key, from); if (this.mine !== me) return; if (key !== this.want) { this.says.textContent = `No, that is ${P.en}.`; await wait(900); if (this.mine === me && old !== key) this.fly(old); return; } this.right = true; await this.turn(DATA.places[key].at, me); if (this.mine === me) this.won(P.at, `Yes, now it is ${P.en}.`); }
   won(row, t) { this.right = true; this.show(row); const last = this.i === DATA.seek.length - 1; this.says.textContent = t + (last ? ' And now you can read it.' : ''); this.more.textContent = last ? 'Begin again' : 'Next'; this.more.hidden = false; this.live.textContent = `${row.words.map((w) => w.yo).join(' ')}: ${row.en}`; this.to('n', 0, 500); this.bump('m', 420); this.all(); }
@@ -98,7 +101,7 @@ class Whose extends Joined {
 const STOP = { go: .22, come: .72, at: 1 };
 class Road extends Joined {
   init() { this.at = 'go'; this.row = DATA.road.go; this.like = Object.values(DATA.road); this.tells = [...document.querySelectorAll('#road-tells > div')]; this.anim.u = held(STOP.go); }
-  plan() { super.plan(); const two = (x) => this.fold(x.words).length > 1; while (this.z > .2 && this.like.some(two)) this.z -= .01; this.rows = this.fold(this.row.words); this.H = this.step + 34; this.y = 200; this.top = this.y + 44; this.H += this.top; this.hx = this.W - (this.big ? 210 : 118); }
+  plan() { super.plan(); const two = (x) => this.fold(x.words).length > 1; while (this.z > .2 && this.like.some(two)) this.z -= .01; this.rows = this.fold(this.row.words); this.H = this.step + 34; this.y = 200; this.top = this.y + 44; this.H += this.top; close(this); this.hx = this.W - (this.big ? 210 : 118); }
   back() { const { W, y, hx } = this; reseed(21); street(W, y); shape(rect(hx, y - 150, W - hx + 8, 152, .3), '#d9b98a', 2.4, { dir: 88 }); paint(rect(hx + 10, y - 142, W - hx, 142, 0), WALLS, { dir: 86, bw: 16 }); shape([[hx - 20, y - 146, 1], [hx + 26, y - 192, 1], [W + 10, y - 192, 1], [W + 10, y - 146, 1]], T.red, 2.6, { dir: 4 }); shape(rect(hx - 4, y - 150, 9, 22, .3), DARK, 2, { dir: 88 }); leaf(hx + 2, y, 24, 126, .9); chairAt(W - (this.big ? 40 : 24), y, .8); Moments.prototype.ground.call(Object.assign(Object.create(this), { y: y - 2 })); }
   X(u) { return mixn(26, this.hx + (this.big ? 96 : 58), u); } where(u) { return u < .6 ? 'go' : u < .88 ? 'come' : 'at'; }
   draw() { const { W, y } = this, u = this.val('u', STOP.go), x = this.X(u), step = Math.abs(Math.sin(u * 34)) * 3; if (!this.moved) arrow(x + 40, y - 60, 1, 0, 34); dadAt(x, y + 4 - step, .185, 0, this.hop('m')); small('Take Father home', W / 2, y + 26, { z: 1.12, col: CREAM }); this.boards();
@@ -136,4 +139,4 @@ Object.assign(PIC, {
   thief: { tall: 50, back(W, y) { street(W, y); paint(rect(-4, 26, W / 2 - 40, y - 20, 0), '#e2b878', { dir: 86, bw: 16 }); line([[W / 2 - 44, 26], [W / 2 - 44, y + 8]], T.black, 2.4, { even: 1 }); shape([[-6, 34, 1], [-6, 4, 1], [W / 2 - 66, 4, 1], [W / 2 - 26, 34, 1]], T.red, 2.4, { dir: 4 }); doorway(W / 2 - 104, y + 6, 74, 150); night(W, y - 20, .45); }, pull: [150, 0], ms: 1700, grip: (W, y, v) => [W / 2 - 74 + 150 * v, y - 70, 120, 180], draw(W, y, h, v) { const x = W / 2 - 74 + 150 * v, Y = y + 14 - Math.abs(Math.sin(v * 12)) * 5; stand(person('k_mym', .31), x + 6, Y, 0, h * .3); const sx = x - 32, sy = Y - 62; line([[sx + 26, sy - 62], [sx - 8, sy - 96]], T.black, 3); line([[sx - 6, sy - 62], [sx - 20, sy - 92]], T.black, 3); shape(rect(sx - 26, sy - 74, 44, 34, .4), '#4c5560', 2.2); paint(rect(sx - 21, sy - 69, 34, 22, 0), '#a9cfdc', { coat: 0 }); shape([[sx - 26, sy - 48], [sx - 42, sy - 8], [sx - 30, sy + 24], [sx + 14, sy + 26], [sx + 26, sy - 6], [sx + 14, sy - 48], [sx - 4, sy - 40]], '#b79a6b', 2.4, { dir: 70 }); line([[sx + 10, sy - 44], [sx + 34, sy - 66]], '#b79a6b', 7); } }
 });
 links(); await start({ house: House, whose: Whose, road: Road, moments: Moments, seam: Cloth, hinge: Hinge }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
-window.HOME = { ready: true, DATA, scenes }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+window.HOME = { ready: true, DATA, scenes, demo: demo(scenes, { house: (s) => { if (!s.seek) s.give('bed'); }, road: (s) => s.walk('come'), whose: (s) => s.open('king') }) }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

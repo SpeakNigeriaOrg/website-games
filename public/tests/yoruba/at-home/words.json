@@ -553,18 +553,6 @@
    ],
    "end": 1.54
   },
-  "ex:21ad628e": {
-   "yo": "Mo wà ní ilé.",
-   "en": "I am at home.",
-   "audio": "audio/ex-21ad628e-1c66-4d6d-b98b-c0856b6b5824.mp3",
-   "at": [
-    0.09,
-    0.4,
-    0.6,
-    1.31
-   ],
-   "end": 1.76
-  },
   "kit:yara_room": {
    "yo": "yàrá",
    "audio": "audio/8ddca4da-b4e7-4c72-8569-0e03f5a9e1f6.mp3"
@@ -609,18 +597,17 @@
    "yo": "jókòó",
    "audio": "audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3"
   },
-  "ex:625663d8": {
-   "yo": "Mi ò bá wọn ńlé",
-   "en": "i didn't meet them at home",
-   "audio": "audio/ex-625663d8-32c0-41a8-8d57-e60074e0238d.mp3",
+  "ex:21ad628e": {
+   "yo": "Mo wà ní ilé.",
+   "en": "I am at home.",
+   "audio": "audio/ex-21ad628e-1c66-4d6d-b98b-c0856b6b5824.mp3",
    "at": [
-    0.08,
-    0.41,
-    0.55,
-    0.71,
-    1.01
+    0.09,
+    0.4,
+    0.6,
+    1.31
    ],
-   "end": 1.32
+   "end": 1.76
   }
  },
  "places": {
