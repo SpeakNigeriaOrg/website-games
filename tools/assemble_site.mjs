@@ -21,6 +21,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { RECORD, fingerprint, isMedia, notOfTheSite, packed, readConfig, readRecord, rewrite } from './kit/media_lib.mjs';
+import { packPages } from './pages/pack.mjs';
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const given = (f) => { const i = process.argv.indexOf(f); if (i < 0) return null; const v = process.argv[i + 1]; if (!v || v.startsWith('--')) throw new Error(`${f} needs a value`); return v; };
@@ -95,6 +96,7 @@ if (TESTS) {
   for (const name of fs.readdirSync(SRC)) if (!notOfTheSite(name)) copy(path.join(SRC, name), path.join(dst, name));
   pointAt(dst, [dst]);
   slides(dst);
+  await packPages(dst); // the lesson pages: few files, and the space for each picture kept
   report(dst);
   process.exit(0);
 }

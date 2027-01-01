@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-01T07:15', page: 'yoruba/greetings/', title: 'Lesson pages load faster and stay still', text: 'The newer lesson pages now need about 5 files for their looks and pictures instead of 28, and a browser keeps them for the next visit. The pictures have their space from the start, so the words under them no longer move down while you are reading.' },
   { at: '2027-01-01T07:14', page: 'teachers/course/', title: 'Lesson plans: the goal of every slide says what the children learn', text: 'Each goal now names the words and sentences on that slide, instead of a general remark. The notes, the instructions in the slides and “How the course works” are written more plainly too.' },
   { at: '2027-01-01T07:04', page: 'teachers/course/', title: 'Lesson plans: the name Adé has its capital letter', text: 'In the lesson plans of classes 2, 4, 8, 16 and 80 the name was written adé.' },
   { at: '2027-01-01T07:03', page: 'teachers/course/', title: 'Lesson plans: choose the unit and the class from menus', text: 'At the top of every lesson plan there is now a menu of the twelve units and a menu of the classes in the unit.' },

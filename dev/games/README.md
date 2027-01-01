@@ -68,6 +68,11 @@ node tools/assemble_site.mjs --tests --out /tmp/site --map /tmp/bucket/suite/map
 node tools/devcheck/serve.mjs /tmp/site/tests 8010      # then BASE=http://localhost:8010 node tools/devcheck/run_all.mjs --name=site
 ```
 
+## Lesson pages in the published copy
+
+`assemble_site.mjs --tests` also runs `tools/pages/pack.mjs`: in `public/tests/` each lesson page under `yoruba/` loads its styles and scripts as a few files in `b/`, and every picture has its
+space before it is painted. Nothing changes in `dev/games`. After adding pictures to a lesson page, or changing how high they are, run `node tools/pages/heights.mjs <page>` and commit `tools/pages/heights.json`.
+
 ## Content kit (`content/content.json`)
 
 Rebuild it with one command, `node tools/kit/build_kit.mjs` (the dictionary is only read). It takes spelling, meaning, parts, role,
