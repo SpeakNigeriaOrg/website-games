@@ -17,10 +17,11 @@
 // @run yoruba/eating --query=check=do1 SIZE=1280x760
 // @run yoruba/eating --query=check=do2 SIZE=1280x760
 // @run yoruba/eating --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { eaten: 'do1', suck: 'do1', cook: 'do1', cut: 'do2', invite: 'do2', share: 'do2', whistle: 'do2', cake: 'do2' }; // five parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { eaten: 'do1', suck: 'do1', cook: 'do1', friend: 'do1', wash: 'do2', cut: 'do2', invite: 'do2', share: 'do2', whistle: 'do2', cake: 'do2' }; // five parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
-await until(() => window.EAT?.ready, 'painted'); const { DATA: D, scenes } = EAT, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
+await until(() => window.EAT?.ready, 'painted'); EAT.demo.off = true; // the pictures no longer move by themselves
+ const { DATA: D, scenes } = EAT, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
 const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop()), name = (s) => s.split('/').pop();
 // ---- every sound is a released recording and not a joined one
 const real = new Set();
@@ -36,7 +37,7 @@ const order = async (keys, act, what) => {
   await until(() => heard.length >= keys.length, `${what}: ${keys.length} sounds`, 12000); must(heard.join() === keys.map(file).join(), `${what}: the wrong sound, ${heard.map((h) => Object.values(D.say).find((s) => name(s.audio) === h)?.yo ?? h).join(' + ')} and not ${keys.join(' + ')}`);
   const n = [...on].filter((a) => !a.paused && !a.ended).length; must(n <= 1, `${what}: ${n} sounds at once`);
 };
-const row = (r) => (r.say ? [r.say] : r.words.map((w) => w.say).filter(Boolean)), see = async (s) => { s.box.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(120); }, b = (s, id) => s.box.querySelector(`[data-id="${id}"]`), kind = (k) => scenes.filter((s) => s.box.dataset.scene === k); let n = 0;
+const row = (r) => (r.say ? [r.say] : r.words.every((w) => w.say) ? r.words.map((w) => w.say) : []) /* a sentence with a word that is not recorded stays silent */, see = async (s) => { s.box.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(120); }, b = (s, id) => s.box.querySelector(`[data-id="${id}"]`), kind = (k) => scenes.filter((s) => s.box.dataset.scene === k); let n = 0;
 /** a sentence, then each of its boards */
 const boards = async (s, act, what, next = s.row) => {
   await order(row(next), act, what); must(s.row === next, what + ': another sentence is shown'); await wait(250); // the new boards are drawn
@@ -51,7 +52,7 @@ const reach = (s, id) => { const r = b(s, id).getBoundingClientRect(), box = s.b
 const joined = async (s, what) => { if (s.row.made) { await until(() => s.val('j') > .99 && b(s, 'made') && !b(s, 'made').hidden, what + ': the boards become the number', 9000); must(b(s, 'made').getAttribute('aria-label').startsWith(s.row.made), what + ': another number is made'); } };
 const carry = async (s, key) => { const el = b(s, 'h-' + key), r = el.getBoundingClientRect(), box = s.box.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, [tx, ty] = s.spotAt, X = box.left + tx * s.k, Y = box.top + ty * s.k; ptr(el, 'pointerdown', x, y); for (let k = 1; k <= 8; k++) { ptr(el, 'pointermove', x + (X - x) * k / 8, y + (Y - y) * k / 8); await wait(12); } ptr(el, 'pointerup', X, Y); };
 if (does('top')) {
-  const s = kind('table').find((x) => !x.find); window.scrollTo(0, 0); await wait(100); must(s.at === 'yam', 'it begins with the yam');
+  const s = kind('table').find((x) => !x.find); await see(s); must(s.at === 'yam', 'it begins with the yam');
   for (const [key, h] of Object.entries(D.have)) {
     reach(s, 'h-' + key); hushed(); await order(row(h.row), () => b(s, 'h-' + key).click(), h.en); must(s.at === key && s.row === h.row, `${h.en} is not in front of him`); must(s.tells.find((d) => d.classList.contains('on')).dataset.k === h.kind, `the words under the table at ${h.en}`);
     const verb = h.row.words[2].yo; must(verb === (h.kind === 'eat' ? 'jẹ' : h.kind === 'empty' ? 'jẹun' : 'mu'), `${h.en} goes with ${verb}`);

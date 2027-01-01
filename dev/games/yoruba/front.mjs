@@ -9,7 +9,7 @@ const HERE = import.meta.dirname, G = [
   ['You and your day', 'Say how you are, what you need, where things are and when.', [
     ['body', 'Parts of the body', 'The names, and the many other words that are made from them.', 1],
     ['feelings', 'Feelings', 'One girl’s day: hungry, scared, sad, glad and loved.', 1],
-    ['eating', 'Food', 'What you eat and what you drink, a kitchen, and a visitor who is called to the table.'],
+    ['eating', 'Food', 'Whoever is there is called to the food. What to say, what they answer, and who wants what.', 1],
     ['at-home', 'House and home', 'In, on and under, somebody at the door, and whose house it is.'],
     ['days', 'Days and time', 'Yesterday and tomorrow, the days of the week and the clock.']]],
   ['The world around you', 'Name what you see, count it and say what it is like.', [

@@ -449,6 +449,21 @@
    "yo": "rà",
    "audio": "audio/78948508-5ae9-4017-84b8-665a0771f374.mp3"
   },
+  "ex:058f2c13": {
+   "yo": "Ìgbàlejò jẹ́ ohun pàtàkì nínú àṣà Yorùbá.",
+   "en": "Hospitality is important in Yoruba culture.",
+   "audio": "audio/ex-058f2c13-7ddc-4f9a-a62a-f33d612e2fc2.mp3",
+   "at": [
+    0.01,
+    0.54,
+    0.75,
+    0.95,
+    1.51,
+    1.88,
+    2.3
+   ],
+   "end": 2.9
+  },
   "ex:b52f48dd": {
    "yo": "Ebi ń pa mí.",
    "en": "I am hungry.",
@@ -1034,11 +1049,95 @@
     }
    }
   ],
+  "friend": [
+   {
+    "t": "A friend comes by",
+    "pic": "friend",
+    "act": "Bring your friend in",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "Come and eat.",
+     "words": [
+      {
+       "yo": "Wá",
+       "en": "come"
+      },
+      {
+       "yo": "jẹun",
+       "en": "eat"
+      }
+     ]
+    }
+   },
+   {
+    "t": "You come by",
+    "pic": "greet",
+    "act": "Walk in while they are eating",
+    "undo": "Touch him to do it again",
+    "row": {
+     "en": "A greeting to people who are eating.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings"
+      },
+      {
+       "yo": "ìjẹun",
+       "en": "for the meal"
+      }
+     ]
+    }
+   }
+  ],
+  "wash": [
+   {
+    "pic": "wash",
+    "act": "Put her hands in the water",
+    "undo": "Touch them to do it again",
+    "row": {
+     "en": "A child who can wash their hands eats with the elders.",
+     "words": [
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "tó",
+       "en": "who"
+      },
+      {
+       "yo": "mọwọ́-ọ́",
+       "en": "knows hands"
+      },
+      {
+       "yo": "wẹ̀",
+       "en": "wash"
+      },
+      {
+       "yo": "á",
+       "en": "will"
+      },
+      {
+       "yo": "bágbà",
+       "en": "with elders"
+      },
+      {
+       "yo": "jẹ",
+       "en": "eat"
+      }
+     ]
+    }
+   }
+  ],
   "invite": [
    {
     "pic": "invite",
-    "act": "Bring the visitor in",
-    "undo": "Touch him to do it again",
+    "act": "Bring the visitors in",
+    "undo": "Touch them to do it again",
     "row": {
      "en": "Come and eat.",
      "words": [
