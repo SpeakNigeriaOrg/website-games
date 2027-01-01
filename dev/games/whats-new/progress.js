@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-01T09:53', page: 'topics/', title: 'A new games page, with Animals as the first topic', text: 'Choose a topic and an age, and it shows which games to play, in what order, and how to help. Every game has a page that says what it teaches and what it tests. New game: Sentence Train. The old page is now the workshop.' },
   { at: '2027-01-01T09:16', page: 'weekly/', title: 'Listening games show the word and its meaning', text: 'In the weekly games, Word Train, Beat the Drum, Stretchy Word, Fishing with Grandma, Teach the Baby, Gate Rally, Wake the House and Where It Happens now write each word and its English after its turn, and list them all at the end to hear again. Word Train starts in week 1.' },
   { at: '2027-01-01T09:09', page: 'weekly/', title: 'Clearer things to do at home', text: 'All 47 tasks away from the screen are rewritten. Each one says who does what, and the meaning of every Yorùbá word is beside it, so anybody at home can join in.' },
   { at: '2027-01-01T09:03', page: 'weekly/', title: 'Lunch Rush and Up, Goat! start easier', text: 'Lunch Rush now has six short shifts before the long lunch. The first has two foods and one customer at a time. Up, Goat! shows the letters for longer, and steps that differ only by a dot or a tone mark come much later. In the weekly games, Up, Goat! waits until the alphabet has been taught, and Chicks, Come Home! is gone.' },

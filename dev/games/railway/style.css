@@ -1,0 +1,33 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #e9c98f; font-family: 'Andika', system-ui, sans-serif; color: #2b2118; }
+body { display: grid; grid-template-rows: minmax(0, 1fr) auto auto var(--yard, 234px) 60px; padding: calc(env(safe-area-inset-top) + 66px) 0 calc(env(safe-area-inset-bottom) + 10px); box-sizing: border-box; }
+#land { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+#card, #track, #tip, #siding, #foot { position: relative; z-index: 1; }
+#card { width: min(88vw, 400px); margin: 0 auto 8px; align-self: center; background: #fff8ec; border: 3px solid #2b2118; border-radius: 10px; padding: 8px; box-sizing: border-box; box-shadow: 0 5px 0 #0003; max-height: 100%; display: flex; flex-direction: column; min-height: 0; }
+#card.blank #view { display: none; } #card:has(#ask:empty) { visibility: hidden; }
+#view { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 5px; background: center / cover #9fc08c; flex: 0 1 auto; min-height: 60px; }
+#view img { position: absolute; object-fit: contain; object-position: bottom; height: auto; } #view .in { animation: in .35s cubic-bezier(.2, 1.4, .4, 1); }
+#view .fence { position: absolute; inset: auto 0 0; height: 58%; background: repeating-linear-gradient(90deg, #2b2118 0 3px, transparent 3px 26px), linear-gradient(#2b2118 0 4px, transparent 4px calc(100% - 12px), #2b2118 calc(100% - 12px) calc(100% - 8px), transparent 0); opacity: .75; }
+#ask { margin: 6px 4px 2px; text-align: center; font-size: clamp(18px, 5vw, 22px); line-height: 1.3; font-weight: 700; } #ask:empty { display: none; }
+#track { height: 150px; } #train { position: absolute; left: 6px; top: 0; display: flex; align-items: flex-start; will-change: transform; }
+@media (min-width: 620px) { #train { left: 50%; margin-left: var(--mid, -260px); } }
+.car, .gap, .eng { position: relative; flex: none; margin: 0 2px 0 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+.car canvas, .eng canvas { display: block; }
+.car b { position: absolute; left: 7px; right: 7px; top: 32px; height: 44px; display: grid; place-items: center; text-align: center; font-size: var(--fs, 19px); line-height: 1.1; } 
+.car small { position: absolute; left: 1px; right: 1px; top: 112px; text-align: center; font-size: 14px; line-height: 1.2; opacity: 0; transition: opacity .3s; background: #fff8ec; border-radius: 6px; padding: 1px 2px; } .told .car small { opacity: 1; }
+.gap { height: 104px; } .gap::before { content: ''; position: absolute; inset: 20px 4px 20px; border: 3px dashed #5a3a22; border-radius: 8px; background: #fff8ec66; } .gap.now::before { border-color: #b93d17; background: #fff8eccc; }
+.car.open b { box-shadow: 0 0 0 4px #ffb52e; border-radius: 4px; }
+#tip { margin: 0 auto; min-height: 52px; max-width: 25em; padding: 0 14px; text-align: center; font-size: 18px; line-height: 1.35; font-weight: 700; display: grid; align-items: center; }
+#siding { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px 14px; padding: 4px 8px; }
+#siding .car { cursor: pointer; touch-action: manipulation; } #siding .car::after { content: ''; position: absolute; left: -7px; right: -7px; bottom: -4px; height: 5px; background: #5c5148; border-top: 2px solid #2b2118; } #siding .car:active { transform: translateY(2px); } #siding .car.gone { visibility: hidden; }
+#foot { display: flex; justify-content: center; gap: 12px; min-height: 60px; padding: 0 12px; }
+#foot button { min-height: 56px; padding: 0 20px; border: 0; border-radius: 28px; font: 700 19px 'Andika', system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 8px; } #foot button[hidden] { display: none; } #foot svg { width: 28px; height: 28px; }
+#hear { background: #fff8ec; color: #2b2118; box-shadow: 0 4px 0 #0004; } #next { background: #f08a24; color: #2b1508; box-shadow: 0 4px 0 #a5520c; } #foot button:active { transform: translateY(3px); }
+:focus-visible { outline: 4px solid #1b57a8; outline-offset: 2px; border-radius: 6px; }
+.lines { display: grid; gap: 6px; max-width: 440px; max-height: 46vh; overflow: auto; } .lines button { border: 0; border-radius: 12px; background: #fff3d9; padding: 8px 14px; min-height: 54px; text-align: left; font: 700 18px 'Andika', system-ui, sans-serif; color: #2b2118; cursor: pointer; } .lines small { display: block; font-weight: 400; font-size: 15px; }
+@keyframes in { from { transform: scale(.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #view .in { animation: none; } }
+@media (min-width: 620px) { body { --yard: 124px; } }
+@media (max-height: 740px) and (max-width: 619px) { body { --yard: 190px; } #siding .car { zoom: .82; } }
+@media (max-height: 740px) { #tip { min-height: 44px; font-size: 16px; } #view { aspect-ratio: auto; height: 90px; } #ask { font-size: 17px; margin-top: 4px; } }
+@media (max-height: 480px) { body { grid-template: 142px auto 1fr / 38% 62%; padding-top: 10px; } #siding .car { zoom: 1; } #card { grid-row: 1 / 3; align-self: start; max-height: 200px; margin-left: 76px; width: auto; } #track { grid-column: 2; grid-row: 1; height: 142px; } #tip { grid-column: 2; } #siding { grid-column: 1 / 3; padding-right: 130px; } #foot { position: fixed; right: 10px; bottom: 8px; flex-direction: column; padding: 0; } #train { left: 10px; margin: 0; } }
+body:has(.start-overlay) #card { z-index: 51; pointer-events: none; }

@@ -43,7 +43,7 @@ addEventListener('resize', resize);
 // ---------------------------------------------------------------- motion
 // Speeds in road units/s (the kart's distance from the camera is 1 unit). A streak raises the cruising speed.
 const PACE = calm ? 0.45 : 1, PASS_Z = 1.0, SHOW_Z = 14, EASE = 0.45; // EASE: seconds to settle to a new speed
-const cruise = () => PACE * ((path.active && path.level === 1 ? 8 : 9.5) + 0.7 * Math.min(streak, 6));
+const cruise = () => PACE * ((path.level === 1 ? 6.4 : path.level === 2 ? 7.4 : 8.2) + (path.level === 1 ? 0.3 : 0.5) * Math.min(streak, 6));
 const motion = { s: 0, v: 0, target: 0, last: 0, shake: 0, zoom: 0 };
 const LANE = { left: -ROAD / 2, right: ROAD / 2 };
 const drive = { x: 0, vx: 0, to: 0 }; // the kart across the road: a spring, so it answers at once and leans as it goes

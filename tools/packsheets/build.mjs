@@ -78,7 +78,7 @@ function awayOf(p, words) {
 
 // ---------------------------------------------------------------- games
 /** The names on the site's own menu, so that a game is called one thing everywhere. The last entry for a folder is its settled name. */
-const NAMES = {}; for (const m of read('index.html').matchAll(/href: '([\w-]+)\/', img: '[^']*', name: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")/g)) NAMES[m[1]] = (m[2] ?? m[3]).replace(/\\'/g, "'").replace(/\s*\(.*\)$/, '');
+const NAMES = {}; for (const m of read('lab/index.html').matchAll(/href: '([\w-]+)\/', img: '[^']*', name: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")/g)) NAMES[m[1]] = (m[2] ?? m[3]).replace(/\\'/g, "'").replace(/\s*\(.*\)$/, '');
 function gamesOf(p, words) {
   const best = new Map();
   for (const f of fits) {

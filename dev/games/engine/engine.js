@@ -169,14 +169,16 @@ export const path = {
   bundle: params.get('bundle'),
   /** Opened from the page of weekly games (weekly/): the week's number, or null. What is done is kept there. */
   week: params.get('week'),
+  /** Opened from a topic's page (topics/): "animals-1", the topic and the level. What is done is kept there. */
+  topic: params.get('topic'),
   /** The page that opened this one, to go back to. */
-  get back() { return this.bundle ? { href: `${BASE}bundle/?b=${encodeURIComponent(this.bundle)}`, name: 'Back to the trail' } : this.village ? { href: BASE + 'village/', name: 'Back to the village' } : this.week !== null ? { href: `${BASE}weekly/?w=${encodeURIComponent(this.week)}`, name: 'Back to this week’s games' } : { href: BASE + 'path/', name: 'Back to the path' }; },
+  get back() { return this.bundle ? { href: `${BASE}bundle/?b=${encodeURIComponent(this.bundle)}`, name: 'Back to the trail' } : this.village ? { href: BASE + 'village/', name: 'Back to the village' } : this.week !== null ? { href: `${BASE}weekly/?w=${encodeURIComponent(this.week)}`, name: 'Back to this week’s games' } : this.topic ? { href: `${BASE}topics/?t=${encodeURIComponent(this.topic.split('-')[0])}&l=${encodeURIComponent(this.topic.split('-')[1] ?? 1)}`, name: 'Back to the topic' } : { href: BASE + 'path/', name: 'Back to the path' }; },
   done(stars = 3) {
     dispatchEvent(new CustomEvent('trail:done'));
     if (this.bundle) return;
     if (!this.active || this.village) return;
     try {
-      const k = this.week !== null ? 'yo-weekly-v1' : 'yo-path-progress-v1', m = JSON.parse(localStorage.getItem(k) || '{}');
+      const k = this.week !== null ? 'yo-weekly-v1' : this.topic ? 'yo-topics-v1' : 'yo-path-progress-v1', m = JSON.parse(localStorage.getItem(k) || '{}');
       m[this.step] = { stars: Math.max(stars, m[this.step]?.stars ?? 0), t: Date.now() };
       localStorage.setItem(k, JSON.stringify(m));
     } catch {}
