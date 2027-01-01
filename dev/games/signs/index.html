@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What the Sign Says</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/engine.css?v=3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="land" aria-hidden="true"></canvas>
+<div id="says" role="status"></div>
+<div id="board"></div>
+<p id="hint"></p>
+<div id="tools"><button type="button" id="undo">Take back</button><button type="button" id="again">Start over</button></div>
+<div id="pad" aria-label="Walk"><button type="button" data-d="up" aria-label="Up">▲</button><button type="button" data-d="left" aria-label="Left">◀</button><button type="button" data-d="right" aria-label="Right">▶</button><button type="button" data-d="down" aria-label="Down">▼</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
