@@ -9,7 +9,7 @@ export const WHY = ({ cls, all, W, checked }) => {
 
 <h2>They talk to each other from the first week</h2>
 <p>In ${cls(1)} the children learn to say their name. In ${cls(2)} they ask each other: ${y(2, 'Kí ni orúkọ rẹ?')} You have taught it, and now they use it without you.</p>
-<p>That is why a new sentence comes with its question. When they learn to say ${y(12, 'Mo ní ojú méjì')}, I have two eyes, they learn to ask ${y(12, 'Ojú mélòó ni o ní?')}, how many eyes do you have?, on the same day. An answer without a question can only be repeated after the teacher.</p>
+<p>That is why a new sentence comes with its question. When they learn to say ${y(12, 'Mo ní ojú méjì')}, I have two eyes, they learn to ask ${y(12, 'Ojú mélòó lo ní?')}, how many eyes do you have?, on the same day. An answer without a question can only be repeated after the teacher.</p>
 
 <h2>Verbs come early</h2>
 <p>The first class teaches ${y(1, 'wá')}, ${y(1, 'jókòó')}, ${y(1, 'dìde')} and ${y(1, 'lọ')}. The children know their names by then, so they can call each other: ${y(1, 'Adé, wá!')} They hear the word, they move, and you can see who has understood.</p>

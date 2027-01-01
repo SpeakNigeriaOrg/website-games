@@ -13,8 +13,8 @@ export const MADE = [
    {
     "yo": "Níbo lo ti wá?\nKí lo fẹ́?\nṢíbí mélòó lo ní?",
     "en": "Where have you come from? What do you want? How many spoons do you have?",
-    "at": "3/2",
-    "ask": "In the classes we write ni o everywhere: Níbo ni o ti wá? Kí ni o fẹ́? Ṣíbí mélòó ni o ní? Should all of these be lo, or only some? Which should the children see when they read?"
+    "at": "3/3",
+    "ask": "The classes now say lo in all of these, and lò ń in Kí lò ń ṣe? Does any of them sound wrong?"
    },
    {
     "yo": "Ta ni èyí? Bàbá ni.",
@@ -90,12 +90,12 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Ṣíbí mélòó ni o ní?\nMo ní ṣíbí méjì.",
+    "yo": "Ṣíbí mélòó lo ní?\nMo ní ṣíbí méjì.",
     "scene": "Two children lay the table.",
     "said": [
      [
       "Q",
-      "Ṣíbí mélòó ni o ní?",
+      "Ṣíbí mélòó lo ní?",
       "How many spoons do you have?"
      ],
      [
@@ -206,12 +206,12 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Kí ni o rí?\nMo rí àdán àti òwìwí.",
+    "yo": "Kí lo rí?\nMo rí àdán àti òwìwí.",
     "scene": "Two animals sit in one tree.",
     "said": [
      [
       "Q",
-      "Kí ni o rí?",
+      "Kí lo rí?",
       "What do you see?"
      ],
      [
@@ -508,12 +508,12 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Níbo ni ò ń lọ?\nMò ń lọ sí ilé. Ó dàbọ̀!",
+    "yo": "Níbo lò ń lọ?\nMò ń lọ sí ilé. Ó dàbọ̀!",
     "scene": "The guest gets up to leave.",
     "said": [
      [
       "Q",
-      "Níbo ni ò ń lọ?",
+      "Níbo lò ń lọ?",
       "Where are you going?"
      ],
      [
@@ -526,12 +526,12 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Kí ni o rí ní alẹ́?\nMo rí òwìwí.",
+    "yo": "Kí lo rí ní alẹ́?\nMo rí òwìwí.",
     "scene": "Two children talk about what they saw in the dark.",
     "said": [
      [
       "Q",
-      "Kí ni o rí ní alẹ́?",
+      "Kí lo rí ní alẹ́?",
       "What did you see at night?"
      ],
      [
@@ -566,7 +566,7 @@ export const MADE = [
       "I like to read at night."
      ]
     ],
-    "at": "66/8",
+    "at": "66/9",
     "plan": true
    },
    {
@@ -653,12 +653,12 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Níbo ni o ti wá?\nMo wá láti ìpínlẹ̀…",
+    "yo": "Níbo lo ti wá?\nMo wá láti ìpínlẹ̀…",
     "scene": "Two new friends get to know each other.",
     "said": [
      [
       "Q",
-      "Níbo ni o ti wá?",
+      "Níbo lo ti wá?",
       "Where do you come from?"
      ],
      [
@@ -671,12 +671,12 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Kí ni o fẹ́ràn láti máa ṣe?\nMo fẹ́ràn láti máa jó.",
+    "yo": "Kí lo fẹ́ràn láti máa ṣe?\nMo fẹ́ràn láti máa jó.",
     "scene": "The two new friends go on talking.",
     "said": [
      [
       "Q",
-      "Kí ni o fẹ́ràn láti máa ṣe?",
+      "Kí lo fẹ́ràn láti máa ṣe?",
       "What do you like to do?"
      ],
      [
@@ -745,9 +745,9 @@ export const MADE = [
     "at": "6/3"
    },
    {
-    "yo": "Níbo ni o ti wá? Mo wá láti ìpínlẹ̀…",
+    "yo": "Níbo lo ti wá? Mo wá láti ìpínlẹ̀…",
     "en": "Where are you from? I come from … State.",
-    "at": "3/2"
+    "at": "3/3"
    },
    {
     "yo": "Ta ni èyí? Èyí ni bàbá mi.",
@@ -786,9 +786,9 @@ export const MADE = [
     "at": "20/3"
    },
    {
-    "yo": "Kí ni ò ń ṣe? Mò ń kàwé.",
+    "yo": "Kí lò ń ṣe? Mò ń kàwé.",
     "en": "What are you doing? I am reading.",
-    "at": "47/3"
+    "at": "47/4"
    },
    {
     "yo": "Níbo ni ṣíbí wà? Kí ló wà nínú àpò ìwé?",
@@ -796,7 +796,7 @@ export const MADE = [
     "at": "26/7"
    },
    {
-    "yo": "Kí ni o fẹ́? Mélòó ni o fẹ́?",
+    "yo": "Kí lo fẹ́? Mélòó lo fẹ́?",
     "en": "What do you want? How many do you want?",
     "at": "88/2"
    },
@@ -806,35 +806,35 @@ export const MADE = [
     "at": "27/5"
    },
    {
-    "yo": "Kí ni o rí? Mo rí òwìwí.",
+    "yo": "Kí lo rí? Mo rí òwìwí.",
     "en": "What do you see? I see an owl.",
     "at": "30/6"
    },
    {
-    "yo": "Ṣé o fẹ́ràn ejò? Kí ni o fẹ́ràn? Ta ni o fẹ́ràn?",
+    "yo": "Ṣé o fẹ́ràn ejò? Kí lo fẹ́ràn? Ta lo fẹ́ràn?",
     "en": "Do you like snakes? What do you like? Whom do you love?",
     "at": "34/2"
    },
    {
-    "yo": "Aṣọ wo ni o fẹ́? Mo fẹ́ aṣọ pupa.",
+    "yo": "Aṣọ wo lo fẹ́? Mo fẹ́ aṣọ pupa.",
     "en": "Which clothes do you want? I want red clothes.",
     "at": "35/7"
    },
    {
-    "yo": "Kí ni o fẹ́ wọ̀? Kí ni o fẹ́ rà? Ṣé o fẹ́ mu omi?",
+    "yo": "Kí lo fẹ́ wọ̀? Kí lo fẹ́ rà? Ṣé o fẹ́ mu omi?",
     "en": "What do you want to wear? What do you want to buy? Do you want to drink water?",
     "at": "36/7"
    },
    {
-    "yo": "Kí ni o wọ̀? Mo wọ aṣọ pupa.",
+    "yo": "Kí lo wọ̀? Mo wọ aṣọ pupa.",
     "en": "What did you put on? I put on red clothes.",
     "at": "44/8",
     "ask": "For what somebody is wearing now, is it Mo wọ …, or Mo wọ̀ …?"
    },
    {
-    "yo": "Kí ni o ṣe ní àná? Ní àná, mo kọrin.",
+    "yo": "Kí lo ṣe ní àná? Ní àná, mo kọrin.",
     "en": "What did you do yesterday? Yesterday, I sang.",
-    "at": "47/7"
+    "at": "47/8"
    },
    {
     "yo": "Kí ni ìyá fún ẹ? Ìyá fún mi ní aṣọ.",
@@ -842,12 +842,12 @@ export const MADE = [
     "at": "60/4"
    },
    {
-    "yo": "Kí ni o fẹ́ràn láti máa ṣe? Ṣé o fẹ́ràn láti máa jó?",
+    "yo": "Kí lo fẹ́ràn láti máa ṣe? Ṣé o fẹ́ràn láti máa jó?",
     "en": "What do you like to do? Do you like to dance?",
-    "at": "63/6"
+    "at": "63/5"
    },
    {
-    "yo": "Kí ni o máa ń ṣe ní àárọ̀? Ìgbà wo ni o máa ń ṣeré?",
+    "yo": "Kí lo máa ń ṣe ní àárọ̀? Ìgbà wo lo máa ń ṣeré?",
     "en": "What do you do in the morning? When do you play?",
     "at": "65/6"
    },
@@ -857,7 +857,7 @@ export const MADE = [
     "at": "69/5"
    },
    {
-    "yo": "Bí o bá jí, kí ni o máa ń ṣe? Bí mo bá jí, mo máa ń fọyín.",
+    "yo": "Bí o bá jí, kí lo máa ń ṣe? Bí mo bá jí, mo máa ń fọyín.",
     "en": "When you wake up, what do you do? When I wake up, I brush my teeth.",
     "at": "74/4"
    },

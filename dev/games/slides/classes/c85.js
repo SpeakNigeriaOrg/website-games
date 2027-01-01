@@ -5,7 +5,7 @@ export default [
   { kind: 'cards', words: ['agbado', 'ogede', 'ege', 'isu'], title: 'From the farm' },
   { kind: 'cards', words: ['eyin_', 'ila_', 'efo', 'agbadosisun'], title: 'From the farm' },
   { kind: 'build', title: 'What do we do with maize?', parts: [['àgbàdo', 'maize'], ['sísun', 'roasted', 'v']], whole: 'àgbàdo sísun', w: 'agbadosisun', en: 'roasted maize', why: 'Sun is roast; sísun is roasted. Jẹ is eat; jíjẹ is for eating. Do you hear how it is done?' },
-  { kind: 'change', title: 'What do you want to buy? Pull a picture', line: ['Mo', { v: 'fẹ́' }, { v: 'ra' }, { r: 0 }, '.'], en: ['I want to buy', { r: 0 }, '.'], rails: [{ ids: F, en }], scene: { cast: ['child'], act: 'hand', thing: { r: 0 } }, tell: 'You are the seller. Ask: “Kí ni o fẹ́ ra?” The child pulls a picture and answers with the whole sentence.' },
+  { kind: 'change', title: 'What do you want to buy? Pull a picture', line: ['Mo', { v: 'fẹ́' }, { v: 'ra' }, { r: 0 }, '.'], en: ['I want to buy', { r: 0 }, '.'], rails: [{ ids: F, en }], scene: { cast: ['child'], act: 'hand', thing: { r: 0 } }, tell: 'You are the seller. Ask: “Kí lo fẹ́ ra?” The child pulls a picture and answers with the whole sentence.' },
   { kind: 'shop', items: F, lists: [['ogede'], ['eyin_'], ['ila_', 'efo'], ['agbado', 'ege']] },
   { kind: 'bye', words: ['agbado', 'agbadosisun', 'ogede', 'eyin_', 'ila_', 'efo', 'ege', 'isu'] },
 ];

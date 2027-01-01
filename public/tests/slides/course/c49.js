@@ -1,7 +1,7 @@
 // Class 49, standard: parents and children. It starts from yesterday (class 48): with whom? New question: ta ni èyí?
 export const FAMILY = { baba: 'father', iya: 'mother', ebi: 'family', ore: 'friend', oluko: 'teacher', egbonk: 'older brother', egbonb: 'older sister', aburok: 'younger brother', aburob: 'younger sister', iyaagba: 'grandmother', babaagba: 'grandfather' };
 export default [
-  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today we talk about the family.', cast: ['grandpa', 'dad', 'child', 'mum', 'friend'], tell: 'Ask everybody: “Kí ni o ṣe ní àná?” Then: “And with whom? Who was there with you?”' },
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today we talk about the family.', cast: ['grandpa', 'dad', 'child', 'mum', 'friend'], tell: 'Ask everybody: “Kí lo ṣe ní àná?” Then: “And with whom? Who was there with you?”' },
   { kind: 'coming', lead: '“We can say what we did yesterday. But we did not do it alone!”', from: ['sere', 'jeun', 'korin'], to: ['obi', 'omokunrin', 'omobinrin', 'ebi'], title: 'Who was there?', tell: 'Let them guess who these people are to each other. Then go on to the words.' },
   { kind: 'cards', words: [{ w: 'ebi', s: ['Èyí', 'ni', { w: 'ebi' }, 'mi', '.'], se: 'This is my family.' }, { w: 'obi', s: ['Èyí', 'ni', 'àwọn', { w: 'obi' }, 'mi', '.'], se: 'These are my parents.' }, { w: 'okunrin', s: [{ w: 'okunrin' }, 'ń', { w: 'rin' }, '.'], se: 'The man is walking.' }, { w: 'obinrin', s: [{ w: 'obinrin' }, 'ń', { w: 'korin' }, '.'], se: 'The woman is singing.' }] },
   { kind: 'tree', title: 'Parents and children', tree: 'small', meet: ['b', 'i', 'ok', 'ob'], calls: ['i', 'ok', 'b', 'ob'] },
