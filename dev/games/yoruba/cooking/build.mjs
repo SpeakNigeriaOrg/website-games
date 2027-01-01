@@ -60,7 +60,7 @@ const PAGE = [
   { id: 'child', h: 'The child of the mortar', before: ['The stick that you pounded with has a name too. It is {ọmọdó}, the child of the mortar. Pepper is ground between two stones: a big one that lies still, and a small one in your hand. The small stone is called a child as well.'], at: [grows(HISTORY, 'omodo', 'omolo')], q: 'From Wiktionary.' },
   { id: 'general', h: 'If you don’t know the word', before: ['Use {sè}, “cook”. It is right for almost every dish. If you don’t want to name a dish at all, say [[dáná|kit:dana_cook]], “make a fire”.'], after: ['But you will also hear {dáná} with a dish behind it: [[Ìyá mi ń dáná ìrẹsì fún wa.|ex:d81ce32f]] “My mother is cooking rice for us.” “Eat” has one form for when you say the food and another for when you don’t. <a href="../eating/#part-3">The page about food shows both.</a>'] },
 
-  { part: 2, h: 'The word rises before the food', p: ['The word for pressing is {tẹ̀}, with a low voice. But in {tẹ ẹ̀bà} the mark is gone, because there the word is said with a middle voice. The same thing happened to {rò}, “stir”, in {ro àmàlà}. Here are two more, and this time you can hear them.'] },
+  { part: 2, h: 'The word rises before the food', p: ['The word for pressing is {tẹ̀}, with a low voice. But in {tẹ ẹ̀bà} the mark is gone, because there the word is said with a middle voice. The same thing happened to {rò}, “stir”, in {ro àmàlà}. “Mix” and “cook” are low words too.'] },
   { id: 'rise', at: [moments('rise', M.rise)], after: ['Only low words do this. {gún} is high, so it stays high in front of {iyán}. Outside the kitchen it is the same: {rà} is “buy”, and {ra ẹran} is “buy meat”.'] },
   { id: 'front', h: 'When the food goes somewhere else', before: ['The word rises only when the food comes right after it. Somebody says this about Jùmọ̀kẹ́, who cannot pound yam very well:'], verse: ['ẹ̀bà nìkan ló lè tẹ̀', 'The only thing Jùmọ̀kẹ́ can make is ẹ̀bà.'], after: ['Now {ẹ̀bà} stands at the beginning. Nothing comes after {tẹ̀}, so {tẹ̀} is low again.'], q: 'The sentence about Jùmọ̀kẹ́ is from Wiktionary.' },
 
@@ -147,7 +147,7 @@ ${PAGE.map(block).join('\n')}
 </section>
 <nav class="where" aria-label="Parts of this page">${['All', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../eating/">Food in Yorùbá</a> <a href="../doing/">Bring, take and give in Yorùbá</a> <a href="../at-home/">House and home in Yorùbá</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../after-the-verb/">Yorùbá verbs made of two words</a> <a href="../../topics/?t=food">Everything about food</a> <a href="../../">All the games</a></footer>
+<footer><a href="../joining/">How Yorùbá words grow together</a> <a href="../eating/">Food in Yorùbá</a> <a href="../doing/">Bring, take and give in Yorùbá</a> <a href="../at-home/">House and home in Yorùbá</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../after-the-verb/">Yorùbá verbs made of two words</a> <a href="../../topics/?t=food">Everything about food</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>

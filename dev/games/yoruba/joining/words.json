@@ -1,0 +1,1397 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "lori": {
+   "yo": "lórí",
+   "en": "on",
+   "say": "kit:lori_atop",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The “í” of {ní} is lost. Its high tone moves to the “o”. The “n” turns into “l”."
+  },
+  "dana": {
+   "yo": "dáná",
+   "en": "cook",
+   "say": "kit:dana_cook",
+   "of": [
+    {
+     "yo": "dá",
+     "en": "make"
+    },
+    {
+     "yo": "iná",
+     "en": "fire",
+     "say": "kit:ina_fire"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "Here the “i” of {iná} is lost. {dá} keeps its vowel and its high tone."
+  },
+  "ranti": {
+   "yo": "rántí",
+   "en": "remember",
+   "say": "kit:ranti_remember",
+   "of": [
+    {
+     "yo": "rán",
+     "en": "remind",
+     "say": "kit:ran_send"
+    },
+    {
+     "yo": "etí",
+     "en": "ear",
+     "say": "kit:eti_ear"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "The “e” of {etí} is lost."
+  },
+  "ninu": {
+   "yo": "nínú",
+   "en": "in",
+   "say": "kit:ninu_inside",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "inú",
+     "en": "inside"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The noun begins with “i”, so the “n” stays as it is."
+  },
+  "korin": {
+   "yo": "kọrin",
+   "en": "sing",
+   "say": "kit:korin_sing",
+   "of": [
+    {
+     "yo": "kọ",
+     "en": "sing",
+     "say": "kit:ko_recite"
+    },
+    {
+     "yo": "orin",
+     "en": "song",
+     "say": "kit:orin_song"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "Both vowels have a middle tone. So has the one that is left."
+  },
+  "soro": {
+   "yo": "sọ̀rọ̀",
+   "en": "talk",
+   "say": "kit:soro_talk",
+   "of": [
+    {
+     "yo": "sọ",
+     "en": "say",
+     "say": "kit:so_say"
+    },
+    {
+     "yo": "ọ̀rọ̀",
+     "en": "word"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "{sọ} has a middle tone, but {ọ̀rọ̀} begins low. So the joined word begins low."
+  },
+  "wole": {
+   "yo": "wọlé",
+   "en": "enter",
+   "of": [
+    {
+     "yo": "wọ̀",
+     "en": "enter"
+    },
+    {
+     "yo": "ilé",
+     "en": "house",
+     "say": "kit:ile_home"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "{wọ̀} is low, but {ilé} begins in the middle. So the joined word begins in the middle."
+  },
+  "kawe": {
+   "yo": "kàwé",
+   "en": "read",
+   "of": [
+    {
+     "yo": "kà",
+     "en": "read",
+     "say": "kit:ka_read"
+    },
+    {
+     "yo": "ìwé",
+     "en": "book"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "Both vowels are low. So is the one that is left."
+  },
+  "jade": {
+   "yo": "jáde",
+   "en": "go out",
+   "of": [
+    {
+     "yo": "já",
+     "en": "reach"
+    },
+    {
+     "yo": "òde",
+     "en": "outside"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "{já} is high, so {jáde} begins high."
+  },
+  "lonii": {
+   "yo": "lónìí",
+   "en": "today",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "òní",
+     "en": "today",
+     "say": "kit:oni_today"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4,
+    4
+   ],
+   "marks": {
+    "1": 1,
+    "3": 2
+   },
+   "how": "The low tone of {òní} moves on to the last vowel, which is high. That vowel now goes down and up, so it is written twice."
+  },
+  "lola": {
+   "yo": "lọ́la",
+   "en": "tomorrow",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at",
+     "say": "kit:ni_at"
+    },
+    {
+     "yo": "ọ̀la",
+     "en": "tomorrow"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The last vowel of {ọ̀la} has a middle tone. Here the low tone is no longer written."
+  },
+  "kekoo": {
+   "yo": "kẹ́kọ̀ọ́",
+   "en": "study",
+   "of": [
+    {
+     "yo": "kọ́",
+     "en": "learn"
+    },
+    {
+     "yo": "ẹ̀kọ́",
+     "en": "lesson"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4,
+    4
+   ],
+   "marks": {
+    "1": 1,
+    "3": 2
+   },
+   "how": "The low tone of {ẹ̀kọ́} moves on to the last vowel, just as it does in {lónìí}."
+  },
+  "pana": {
+   "yo": "paná",
+   "en": "put out a fire",
+   "say": "kit:pana_extinguish_fire",
+   "of": [
+    {
+     "yo": "pa",
+     "en": "put out"
+    },
+    {
+     "yo": "iná",
+     "en": "fire",
+     "say": "kit:ina_fire"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The “i” of {iná} is lost, but the “a” of {pa} stays."
+  },
+  "sise": {
+   "yo": "ṣiṣẹ́",
+   "en": "work",
+   "of": [
+    {
+     "yo": "ṣe",
+     "en": "do",
+     "say": "kit:se_to_do"
+    },
+    {
+     "yo": "iṣẹ́",
+     "en": "work"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "Here the “i” stays. {ṣe} usually gives up its vowel."
+  },
+  "foso": {
+   "yo": "fọṣọ",
+   "en": "wash clothes",
+   "of": [
+    {
+     "yo": "fọ̀",
+     "en": "wash",
+     "say": "kit:fo_wash"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "clothes",
+     "say": "kit:aso_cloth"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "With {aṣọ}, the verb keeps its vowel."
+  },
+  "fapo": {
+   "yo": "fàpò",
+   "en": "wash a bag",
+   "of": [
+    {
+     "yo": "fọ̀",
+     "en": "wash",
+     "say": "kit:fo_wash"
+    },
+    {
+     "yo": "àpò",
+     "en": "bag"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "With {àpò}, the same verb loses its vowel."
+  },
+  "onile": {
+   "yo": "onílé",
+   "en": "owner of a house",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "ilé",
+     "en": "house",
+     "say": "kit:ile_home"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "marks": {
+    "2": 2
+   },
+   "how": "The noun begins with “i”, so only one “i” is lost."
+  },
+  "olowo": {
+   "yo": "olówó",
+   "en": "rich person",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "owó",
+     "en": "money",
+     "say": "kit:owo_money"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "marks": {
+    "2": 2
+   },
+   "how": "The “í” is lost, so its high tone moves to the next vowel. In front of “o”, the “n” turns into “l”."
+  },
+  "eleja": {
+   "yo": "ẹlẹ́ja",
+   "en": "fish seller",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "ẹja",
+     "en": "fish"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "marks": {
+    "2": 2
+   },
+   "how": "The “o” in front has turned into “ẹ”, like the first vowel of {ẹja}."
+  },
+  "alaso": {
+   "yo": "aláṣọ",
+   "en": "cloth seller",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "marks": {
+    "2": 2
+   },
+   "how": "The “o” in front has turned into “a”, like the first vowel of {aṣọ}."
+  },
+  "olopaa": {
+   "yo": "ọlọ́pàá",
+   "en": "police officer",
+   "of": [
+    {
+     "yo": "oní",
+     "en": "one who has"
+    },
+    {
+     "yo": "ọ̀pá",
+     "en": "baton"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    5
+   ],
+   "marks": {
+    "2": 2,
+    "4": 3
+   },
+   "how": "“One who has a baton.” The low tone of {ọ̀pá} moves on, so the last vowel is written twice."
+  },
+  "kaabo": {
+   "yo": "káàbọ̀",
+   "en": "welcome",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greeting"
+    },
+    {
+     "yo": "àbọ̀",
+     "en": "coming back",
+     "say": "kit:abo_arrival"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The “ú” turns into “á”, like the vowel beside it. Both tones stay: first high, then low."
+  },
+  "kuuse": {
+   "yo": "kúuṣẹ́",
+   "en": "greeting for work",
+   "of": [
+    {
+     "yo": "kú",
+     "en": "greeting"
+    },
+    {
+     "yo": "iṣẹ́",
+     "en": "work"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "In front of “i” it is the other way round: the “i” turns into “u”."
+  },
+  "ileese": {
+   "yo": "iléeṣẹ́",
+   "en": "company",
+   "of": [
+    {
+     "yo": "ilé",
+     "en": "house",
+     "say": "kit:ile_home"
+    },
+    {
+     "yo": "iṣẹ́",
+     "en": "work"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "A company is a “house of work”. The “i” turns into “e”, like the vowel in front of it."
+  },
+  "kofo": {
+   "yo": "Kòfowórọlá",
+   "en": "a name",
+   "of": [
+    {
+     "yo": "kò",
+     "en": "not"
+    },
+    {
+     "yo": "fi",
+     "en": "use"
+    },
+    {
+     "yo": "owó",
+     "en": "money",
+     "say": "kit:owo_money"
+    },
+    {
+     "yo": "rà",
+     "en": "buy"
+    },
+    {
+     "yo": "ọlá",
+     "en": "honour"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+   ],
+   "marks": {},
+   "how": "“They did not use money to buy honour.” {fi} loses its “i”. {rà} loses its vowel together with its low tone."
+  },
+  "ogun": {
+   "yo": "Ògúnbíyìí",
+   "en": "a name",
+   "of": [
+    {
+     "yo": "Ògún",
+     "en": "Ògún"
+    },
+    {
+     "yo": "bí",
+     "en": "gave birth to"
+    },
+    {
+     "yo": "èyí",
+     "en": "this"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    8
+   ],
+   "marks": {
+    "7": 6
+   },
+   "how": "“Ògún gave birth to this one.” Ògún is the god of iron. The low tone of {èyí} has moved on to the last vowel."
+  },
+  "dupe": {
+   "yo": "dúpẹ́",
+   "en": "give thanks",
+   "of": [
+    {
+     "yo": "dá",
+     "en": "make"
+    },
+    {
+     "yo": "ọpẹ́",
+     "en": "thanks"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "An “a” and an “ọ” meet, but the vowel that is left is “u”. Nobody we have read explains it. The high tone is where you expect it."
+  },
+  "ibusun": {
+   "yo": "ibùsùn",
+   "en": "bed",
+   "say": "kit:ibusun_bed",
+   "of": [
+    {
+     "yo": "ibi",
+     "en": "place"
+    },
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "sùn",
+     "en": "sleep"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "marks": {},
+   "how": "A bed is a place to sleep. Where the two vowels “i” meet, the word now has one “u”, like the vowel in {sùn}."
+  },
+  "ibeji": {
+   "yo": "ìbejì",
+   "en": "twins",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "bí",
+     "en": "give birth"
+    },
+    {
+     "yo": "èjì",
+     "en": "two"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "Two were born. {bí} is high, but its high tone is lost. It stood between two low tones."
+  },
+  "ibose": {
+   "yo": "ìbọ̀sẹ̀",
+   "en": "sock",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "bọ̀",
+     "en": "put on"
+    },
+    {
+     "yo": "ẹsẹ̀",
+     "en": "foot",
+     "say": "kit:ese_leg"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "A sock is something you put on your foot. {bọ̀} keeps its low tone here, although {wọ̀} lost it in {wọlé}."
+  },
+  "seto": {
+   "yo": "ṣètò",
+   "en": "organise",
+   "of": [
+    {
+     "yo": "ṣe",
+     "en": "make",
+     "say": "kit:se_to_do"
+    },
+    {
+     "yo": "ètò",
+     "en": "plan"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": ""
+  },
+  "sare": {
+   "yo": "sáré",
+   "en": "run",
+   "say": "kit:sare_run",
+   "of": [
+    {
+     "yo": "sá",
+     "en": "run"
+    },
+    {
+     "yo": "eré",
+     "en": "race"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": ""
+  },
+  "jale": {
+   "yo": "jalè",
+   "en": "steal",
+   "of": [
+    {
+     "yo": "jà",
+     "en": "fight"
+    },
+    {
+     "yo": "olè",
+     "en": "thief"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": ""
+  },
+  "toka": {
+   "yo": "tọ́ka",
+   "en": "point",
+   "say": "kit:toka_point",
+   "of": [
+    {
+     "yo": "tọ́",
+     "en": "be straight"
+    },
+    {
+     "yo": "ìka",
+     "en": "finger"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": ""
+  },
+  "woran": {
+   "yo": "wòran",
+   "en": "watch",
+   "say": "kit:woran_watch",
+   "of": [
+    {
+     "yo": "wò",
+     "en": "look",
+     "say": "kit:wo_to_look"
+    },
+    {
+     "yo": "ìran",
+     "en": "sight"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": ""
+  },
+  "sere": {
+   "yo": "ṣeré",
+   "en": "play",
+   "say": "kit:sere_play",
+   "of": [
+    {
+     "yo": "ṣe",
+     "en": "do",
+     "say": "kit:se_to_do"
+    },
+    {
+     "yo": "eré",
+     "en": "game"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": ""
+  },
+  "tawe": {
+   "yo": "tàwé",
+   "en": "sell books",
+   "of": [
+    {
+     "yo": "tà",
+     "en": "sell"
+    },
+    {
+     "yo": "ìwé",
+     "en": "book"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": ""
+  },
+  "gbera": {
+   "yo": "gbéra",
+   "en": "set off",
+   "of": [
+    {
+     "yo": "gbé",
+     "en": "lift"
+    },
+    {
+     "yo": "ara",
+     "en": "body"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": ""
+  }
+ },
+ "say": {
+  "kit:ni_at": {
+   "yo": "ní",
+   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
+  },
+  "kit:ile_home": {
+   "yo": "ilé",
+   "audio": "audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3"
+  },
+  "kit:ri_see": {
+   "yo": "rí",
+   "audio": "audio/daef2462-ee29-4aa8-bf6e-25ea01137894.mp3"
+  },
+  "ex:cc0a18a6": {
+   "yo": "Bàbá ń sọ̀rọ̀ lórí fóònù.",
+   "en": "Father is talking on the phone.",
+   "audio": "audio/ex-cc0a18a6-a200-48bb-b264-6efe70dc165a.mp3",
+   "at": [
+    0.08,
+    0.45,
+    0.61,
+    1.05,
+    1.37
+   ],
+   "end": 1.8
+  },
+  "ex:ed5dea1a": {
+   "yo": "Ọmọ náà gbé ọwọ́ rẹ̀ sókè.",
+   "en": "The child raised his hand up.",
+   "audio": "audio/ex-ed5dea1a-66e9-465c-88b3-1339a0b99c0b.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.74,
+    1.43,
+    1.91,
+    2.1
+   ],
+   "end": 3.03
+  },
+  "ex:252ea183": {
+   "yo": "Ó rẹ́rìn-ín sí mi",
+   "en": "he/She laughed at me",
+   "audio": "audio/ex-252ea183-1af6-4c0b-a5c2-44e98b74fecf.mp3",
+   "at": [
+    0.09,
+    0.32,
+    0.76,
+    1.09
+   ],
+   "end": 1.25
+  },
+  "kit:obe_knife": {
+   "yo": "ọ̀bẹ",
+   "audio": "audio/e48e8ae2-fa3a-4781-ae06-6914a451e35f.mp3"
+  },
+  "kit:lori_atop": {
+   "yo": "lórí",
+   "audio": "audio/0a67a677-5f37-449b-95bb-de6f06511cdb.mp3"
+  },
+  "kit:ori_head": {
+   "yo": "orí",
+   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
+  },
+  "kit:dana_cook": {
+   "yo": "dáná",
+   "audio": "audio/743881a6-8d85-4a00-a824-5c68a458400e.mp3"
+  },
+  "kit:ina_fire": {
+   "yo": "iná",
+   "audio": "audio/f9742a3e-233a-4587-8174-2d03342bbd36.mp3"
+  },
+  "kit:ranti_remember": {
+   "yo": "rántí",
+   "audio": "audio/c2d41a77-00ef-4712-8dc1-72b655dd8c5a.mp3"
+  },
+  "kit:ran_send": {
+   "yo": "rán",
+   "audio": "audio/cf6417ad-8cd0-4794-a32a-1dc1bc918440.mp3"
+  },
+  "kit:eti_ear": {
+   "yo": "etí",
+   "audio": "audio/426c0970-424e-42db-8bdb-63cc72310ecc.mp3"
+  },
+  "kit:ninu_inside": {
+   "yo": "nínú",
+   "audio": "audio/60adf871-d2bf-4c2b-8ff0-8118473be554.mp3"
+  },
+  "kit:korin_sing": {
+   "yo": "kọrin",
+   "audio": "audio/a9c48a1c-f41a-4994-af03-f4892b4d45e9.mp3"
+  },
+  "kit:ko_recite": {
+   "yo": "kọ",
+   "audio": "audio/6cde57af-e17b-40db-9665-caeafc3391ca.mp3"
+  },
+  "kit:orin_song": {
+   "yo": "orin",
+   "audio": "audio/ec4c3ced-c9d5-4929-8e0e-1f0e200f879f.mp3"
+  },
+  "kit:soro_talk": {
+   "yo": "sọ̀rọ̀",
+   "audio": "audio/a11d746f-6cf9-4e2a-abcf-bff94cb2da1a.mp3"
+  },
+  "kit:so_say": {
+   "yo": "sọ",
+   "audio": "audio/6255d988-e4aa-43ed-93b3-73e37feb805a.mp3"
+  },
+  "kit:ka_read": {
+   "yo": "kà",
+   "audio": "audio/49dd1630-e11f-4609-a592-1f134dc4c4e7.mp3"
+  },
+  "kit:oni_today": {
+   "yo": "òní",
+   "audio": "audio/a40d71bd-0136-4f77-8f4d-1294762e816d.mp3"
+  },
+  "kit:pana_extinguish_fire": {
+   "yo": "paná",
+   "audio": "audio/d25aaa6f-8865-4250-8614-cfdbcf5ef249.mp3"
+  },
+  "kit:se_to_do": {
+   "yo": "ṣe",
+   "audio": "audio/16edee46-ac41-4410-b92a-669e2d57bf57.mp3"
+  },
+  "kit:fo_wash": {
+   "yo": "fọ̀",
+   "audio": "audio/9238a30e-bd66-4edb-af57-792564ac5e39.mp3"
+  },
+  "kit:aso_cloth": {
+   "yo": "aṣọ",
+   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
+  },
+  "kit:owo_money": {
+   "yo": "owó",
+   "audio": "audio/14828a88-5c8e-4cc7-8f94-f29d2f07d628.mp3"
+  },
+  "kit:abo_arrival": {
+   "yo": "àbọ̀",
+   "audio": "audio/72f18d4a-64be-4d83-80dd-6ce0854d018c.mp3"
+  },
+  "kit:ibusun_bed": {
+   "yo": "ibùsùn",
+   "audio": "audio/02b47a84-2202-4429-8ae0-9e9868c8eca5.mp3"
+  },
+  "kit:ese_leg": {
+   "yo": "ẹsẹ̀",
+   "audio": "audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3"
+  },
+  "kit:sare_run": {
+   "yo": "sáré",
+   "audio": "audio/07d034c1-234f-49a4-8695-96bd9f594a93.mp3"
+  },
+  "kit:toka_point": {
+   "yo": "tọ́ka",
+   "audio": "audio/e3be1d17-a95f-4939-866f-61ad33516f97.mp3"
+  },
+  "kit:woran_watch": {
+   "yo": "wòran",
+   "audio": "audio/a13a79b7-2e28-436e-8f62-1facb9ab52da.mp3"
+  },
+  "kit:wo_to_look": {
+   "yo": "wò",
+   "audio": "audio/2ef217ce-9324-4165-b9c7-536650615199.mp3"
+  },
+  "kit:sere_play": {
+   "yo": "ṣeré",
+   "audio": "audio/92d6efd6-0960-47df-9d37-57b945df5362.mp3"
+  },
+  "ex:0c8e3d10": {
+   "yo": "Mo fẹ́ràn láti kọ orin.",
+   "en": "I like singing songs.",
+   "audio": "audio/ex-0c8e3d10-833e-47a0-ab0a-1a4f06aaaa83.mp3",
+   "at": [
+    0.01,
+    0.29,
+    0.67,
+    1.06,
+    1.24
+   ],
+   "end": 1.59
+  },
+  "ex:2a12f378": {
+   "yo": "Kò lọ sí ilé-ẹ̀kọ́ lónìí.",
+   "en": "He/She did not go to school today.",
+   "audio": "audio/ex-2a12f378-d926-46fd-812a-6219afcc77a4.mp3",
+   "at": [
+    0.01,
+    0.25,
+    0.52,
+    0.94,
+    1.65
+   ],
+   "end": 2.42
+  },
+  "ex:463df2e7": {
+   "yo": "Màá lọ sí ọjà lọ́la.",
+   "en": "I will go to the market tomorrow.",
+   "audio": "audio/ex-463df2e7-0228-4f70-8a24-af791d957b8b.mp3",
+   "at": [
+    0.33,
+    0.77,
+    0.96,
+    1.83,
+    2.54
+   ],
+   "end": 3.74
+  },
+  "ex:0d444f71": {
+   "yo": "Onílé náà kí àwọn àlejò.",
+   "en": "The house owner greeted the visitors.",
+   "audio": "audio/ex-0d444f71-0f2a-42b6-9215-f09f2cb7bf9b.mp3",
+   "at": [
+    0.3,
+    0.81,
+    1.07,
+    1.19,
+    1.73
+   ],
+   "end": 2
+  },
+  "kit:irori_pillow": {
+   "yo": "ìrọ̀rí",
+   "audio": "audio/0c56a58f-c885-476d-8f85-8f20fee936b1.mp3"
+  }
+ },
+ "pick": [
+  [
+   "dana",
+   "jade"
+  ],
+  [
+   "korin",
+   "soro"
+  ],
+  [
+   "wole",
+   "kawe"
+  ]
+ ],
+ "guess": [
+  {
+   "word": "sere",
+   "right": 1,
+   "why": "Both vowels are in the middle."
+  },
+  {
+   "word": "sare",
+   "right": 2,
+   "why": "sá is high, and a high tone is not lost."
+  },
+  {
+   "word": "seto",
+   "right": 0,
+   "why": "ṣe is not high, so ètò decides. It begins low."
+  },
+  {
+   "word": "jale",
+   "right": 1,
+   "why": "jà is not high, so olè decides. It begins in the middle."
+  },
+  {
+   "word": "toka",
+   "right": 2,
+   "why": "tọ́ is high, although ìka begins low."
+  },
+  {
+   "word": "tawe",
+   "right": 0,
+   "why": "tà is not high, so ìwé decides. It begins low."
+  },
+  {
+   "word": "gbera",
+   "right": 2,
+   "why": "gbé is high."
+  },
+  {
+   "word": "woran",
+   "right": 0,
+   "why": "wò is not high, so ìran decides. It begins low."
+  }
+ ],
+ "moments": {
+  "phone": [
+   {
+    "pic": "phone",
+    "act": "Give Father the phone",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Father is talking on the phone.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "Father"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "sọ̀rọ̀",
+       "en": "talk"
+      },
+      {
+       "yo": "lórí",
+       "en": "on"
+      },
+      {
+       "yo": "fóònù",
+       "en": "phone"
+      }
+     ],
+     "say": "ex:cc0a18a6"
+    }
+   }
+  ],
+  "raise": [
+   {
+    "pic": "raise",
+    "act": "Lift her hand",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The child raised her hand.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "gbé",
+       "en": "lift"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand"
+      },
+      {
+       "yo": "rẹ̀",
+       "en": "her"
+      },
+      {
+       "yo": "sókè",
+       "en": "up"
+      }
+     ],
+     "say": "ex:ed5dea1a"
+    }
+   }
+  ],
+  "laugh": [
+   {
+    "pic": "laugh",
+    "act": "Make her laugh",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "She laughed at me.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "she"
+      },
+      {
+       "yo": "rẹ́rìn-ín",
+       "en": "laugh"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      }
+     ],
+     "say": "ex:252ea183"
+    }
+   }
+  ],
+  "see": [
+   {
+    "t": "Soup",
+    "pic": "soup",
+    "act": "Take the lid off",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "see soup",
+     "words": [
+      {
+       "yo": "rí",
+       "en": "see",
+       "say": "kit:ri_see"
+      },
+      {
+       "yo": "ọbẹ̀",
+       "en": "soup"
+      }
+     ],
+     "made": "rọ́bẹ̀",
+     "is": "see soup"
+    }
+   },
+   {
+    "t": "A knife",
+    "pic": "knife",
+    "act": "Take the lid off",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "see a knife",
+     "words": [
+      {
+       "yo": "rí",
+       "en": "see",
+       "say": "kit:ri_see"
+      },
+      {
+       "yo": "ọ̀bẹ",
+       "en": "knife",
+       "say": "kit:obe_knife"
+      }
+     ],
+     "made": "rọ́bẹ",
+     "is": "see a knife"
+    }
+   }
+  ]
+ }
+}

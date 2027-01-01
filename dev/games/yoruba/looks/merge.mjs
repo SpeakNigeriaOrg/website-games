@@ -14,6 +14,7 @@
 //          moves   high and low meet, and the noun's next vowel is high: the low moves onto that vowel, which is then written twice (37 of 40)
 //   copy   in front of a long vowel, the vowels of oní turn into the vowel of the noun (ọlọ́jà, aláàánú), but not in front of i (onílé)
 //   greet  kú keeps its vowel and its tone in front of a noun, but the two vowels become the same: u in front of i, otherwise the vowel of the noun (káàbọ̀, kúuṣẹ́)
+//   phrase two nouns that keep both beats: the two vowels become the same, and an i always gives way (iléeṣẹ́, aráàlú)
 //   L      n in front of any vowel but i is l (219 of 220)
 import { parse } from '../thank-you-2/tune.js';
 /** the words that break a rule, each with what it does and who writes it so. A new one belongs here only with a source. */
@@ -37,6 +38,7 @@ export const ODD = {
   'ẹẹ́ta': 'of owó, “money”, only a vowel and the high tone are left (Wiktionary)',
   'èédú': 'dídú loses its d in front (Wiktionary)',
   'wádòwádò': 'wá odò, two words that have grown together, said twice (Wiktionary)',
+  'ògúnbíyìí': 'bí keeps its i, and the e of èyí is lost (Wiktionary)',
   'dití': 'di keeps its i, and the e of etí is lost (Wiktionary)',
   'nìyí': 'the i of ni stays (a Yorùbá speaker, 1 January 2027; Yorùbá Yé Mi)',
   'agbárí': 'the i in front of igbá has become a (Wiktionary gives the two words, but no reason)',
@@ -53,7 +55,7 @@ export function merge(whole, of, keep) {
     const A = P[k], B = P[k + 1]; if (!A.length || !B.length) continue;
     if (twice(k)) { joins.push({ a: of[k].yo, b: of[twice(k)].yo, vowel: 'twice', tone: 'twice' }); A.forEach((_, i) => fine.add(at(k, i))); continue; } // the verb said twice: only its beginning stays in front, usually with í
     const va = A.findLastIndex((l) => V.includes(l.c)); if (va < 0 || !V.includes(B[0].c) || A.slice(va + 1).some((l) => l.c !== 'N')) continue;
-    const a = at(k, va), b = at(k + 1, 0), na = slot.get(a), nb = slot.get(b); if (na !== undefined && nb !== undefined) { if (bare(of[k].yo) === 'kú') { const x = N[na], y = N[nb], hum = B[0].c === 'I'; joins.push({ a: of[k].yo, b: of[k + 1].yo, vowel: 'greet', tone: 'both' }); fine.add(a); fine.add(b); if (!same(x, y) || !same(x, hum ? A[va] : B[0])) odd.push(`kú + ${of[k + 1].yo}: the two vowels should become the same, ${hum ? 'u' : name(B[0])}`); if (x.tone !== 2 || y.tone !== B[0].tone) odd.push(`kú + ${of[k + 1].yo}: both tones should stay`); } else if (bare(of[k].yo) === 'oní' && A.every((l, i) => N[slot.get(at(k, i))].c === (i === 1 ? 'L' : B[0].c))) { joins.push({ a: of[k].yo, b: of[k + 1].yo, vowel: 'copy', tone: 'both', l: true }); A.forEach((_, i) => fine.add(at(k, i))); } continue; } // oní in front of a long vowel: its own vowels turn into that one (aláàánú)
+    const a = at(k, va), b = at(k + 1, 0), na = slot.get(a), nb = slot.get(b); if (na !== undefined && nb !== undefined) { if (bare(of[k].yo) === 'kú') { const x = N[na], y = N[nb], hum = B[0].c === 'I'; joins.push({ a: of[k].yo, b: of[k + 1].yo, vowel: 'greet', tone: 'both' }); fine.add(a); fine.add(b); if (!same(x, y) || !same(x, hum ? A[va] : B[0])) odd.push(`kú + ${of[k + 1].yo}: the two vowels should become the same, ${hum ? 'u' : name(B[0])}`); if (x.tone !== 2 || y.tone !== B[0].tone) odd.push(`kú + ${of[k + 1].yo}: both tones should stay`); } else if (bare(of[k].yo) === 'oní' && A.every((l, i) => N[slot.get(at(k, i))].c === (i === 1 ? 'L' : B[0].c))) { joins.push({ a: of[k].yo, b: of[k + 1].yo, vowel: 'copy', tone: 'both', l: true }); A.forEach((_, i) => fine.add(at(k, i))); } else if (!same(A[va], B[0]) && same(N[na], N[nb]) && same(N[na], B[0].c === 'I' ? A[va] : B[0])) { joins.push({ a: of[k].yo, b: of[k + 1].yo, vowel: 'phrase', tone: 'both' }); fine.add(a); fine.add(b); if (N[na].tone !== A[va].tone || N[nb].tone !== B[0].tone) odd.push(`${of[k].yo} + ${of[k + 1].yo}: both tones should stay`); } continue; } // oní in front of a long vowel: its own vowels turn into that one (aláàánú)
     const say = `${of[k].yo} + ${of[k + 1].yo}`, n = na ?? nb, J = { a: of[k].yo, b: of[k + 1].yo }; if (n === undefined) { odd.push(`${say}: both vowels are gone`); continue; }
     const r = N[n], ta = A[va].tone, tb = B[0].tone, noun = V.includes(A[0].c) && A.some((l, i) => i && V.includes(l.c)), small = SMALL.includes(bare(of[k].yo)), own = bare(of[k].yo) === 'oní', pre = k && P[k - 1].length === 1 ? P[k - 1][0].tone : null, verb = !noun && !small && !own;
     for (const q of [a, b]) fine.add(q); A.slice(va + 1).forEach((_, i) => fine.add(at(k, va + 1 + i)));
@@ -92,4 +94,11 @@ export function fit(whole, of) {
     go(k + 1, [...done, ...mine], null); go(k + 1, [...done, ...l(mine).map((d, i) => (i === va ? { ...d, join: true } : d))], 'first'); go(k + 1, [...done, ...l(mine).slice(0, va)], 'first'); const stay = l(mine).map((d, i) => (i === va ? { ...d, join: true } : d)); go(k + 1, [...done, ...stay], 'second'); if (next.slice(1).some((x) => V.includes(x.c))) { go(k + 1, [...done, ...stay], 'long'); go(k + 1, [...done, ...l(mine).slice(0, va)], 'longer'); }
   };
   go(0, [], null); return best;
+}
+/** where each tone mark that stands on a new letter came from, for the picture: { new letter: old letter } */
+export function moved(whole, of, keep) {
+  const old = of.flatMap((p) => parse(p.yo).flatMap((w) => w.letters)), N = parse(whole.yo).flatMap((w) => w.letters), left = old.map((o, i) => i).filter((i) => old[i].up && V.includes(old[i].c)), marks = {};
+  const stays = new Set(); N.forEach((l, n) => { if (l.up && old[keep[n]].up === l.up) stays.add(keep[n]); });
+  N.forEach((l, n) => { if (!l.up || old[keep[n]].up === l.up) return; const i = left.filter((q) => !stays.has(q) && old[q].up === l.up && Math.abs(q - keep[n]) <= 4).sort((a, b) => Math.abs(a - keep[n]) - Math.abs(b - keep[n]))[0]; if (i !== undefined) { marks[n] = i; stays.add(i); } });
+  return marks;
 }

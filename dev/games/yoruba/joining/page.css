@@ -1,0 +1,11 @@
+/* what this page adds to ../greetings/page.css */
+.grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; }
+@media (min-width: 760px) { .grows { grid-template-columns: 1fr 1fr; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }
+#short ul.plain { padding-left: 1.1em; list-style: disc; } #short ul.plain li { display: list-item; margin: 0 0 .5em; }
+.look[data-scene=pick], .look[data-scene=guess] { max-width: 560px; margin: 0 auto; }
+.pick p { margin: 0 0 8px; } .pick p span { display: inline-block; min-width: 9.5rem; }
+.pick button, #guess-choices button { font: inherit; color: inherit; background: #f7ecd0; border: 2px solid #211c1b; border-radius: 6px; padding: 6px 12px; min-height: 44px; margin: 0 4px 4px 0; text-decoration: none; }
+.pick button[aria-pressed=true], #guess-choices button.yes { background: #1f3170; color: #fff; }
+#guess-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; } #guess-choices button { margin: 0; min-width: 5.5rem; } #guess-choices button:disabled:not(.yes) { opacity: .45; }
+#guess-says { min-height: 3em; }
+.tones { border-collapse: collapse; width: 100%; margin: 12px 0; } .tones th, .tones td { border: 1px solid #a98d5b; padding: 8px 10px; text-align: left; vertical-align: top; font-weight: 400; } .tones td b { display: block; font-weight: 400; color: #8f241c; } .tones small { font-size: .9em; }

@@ -78,7 +78,7 @@ const PAGE = [
   { part: 4, h: 'Cooking it', p: ['Before you can call anybody to eat, somebody has to cook. Here are four things that you may hear in a kitchen while the rice is on the fire.'] },
   { id: 'cook', at: [moments('cook', M.cook)] },
   { id: 'patience', before: ['The boy is not the only one who finds the waiting hard. There is a proverb about cooking that people use for any work that takes long:'], verse: ['Kò sí ohun tí sùúrù-ú sè tí kò jinná', 'There is nothing that patience cooks that is not well cooked.'], q: 'The proverb is from the collection of Oyekan Owomoyela.' },
-  { id: 'dana', h: 'The fire in the word', before: ['Cooking began with lighting a fire, and the word still says so.'], at: [grows(HISTORY, 'dana')], after: ['Many dishes have a word of their own for how they are made. <a href="../cooking/">You can pound, press, stir and fry on the page about cooking.</a>'] },
+  { id: 'dana', h: 'The fire in the word', before: ['Before you could cook, you had to light a fire. That is why the word for cooking has a fire in it.'], at: [grows(HISTORY, 'dana')], after: ['Many dishes have a word of their own for how they are made. <a href="../cooking/">You can pound, press, stir and fry on the page about cooking.</a>'] },
   { id: 'cut', h: 'Cut it and eat it', at: [moments('cut', M.cut)], after: ['It works with other verbs as well. {Adé ń ra ẹran jẹ}: Adé is buying meat and eating it.'], q: 'Adé and his meat are from a grammar by Oluseye Adesola.' },
 
   { part: 5, h: 'Eating together', p: ['The food is ready and the guests have said yes. Now wash your hands.'] },
@@ -158,7 +158,7 @@ ${PAGE.map(block).join('\n')}
 </section>
 <nav class="where" aria-label="Parts of this page">${['All', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../cooking/">Cooking in Yorùbá</a> <a href="../in-colour/">Colours in Yorùbá</a> <a href="../creatures/">Animals in Yorùbá</a> <a href="../doing/">Bring, take and give in Yorùbá</a> <a href="../at-home/">House and home in Yorùbá</a> <a href="../after-the-verb/">Yorùbá verbs made of two words</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../counting/">Numbers in Yorùbá</a> <a href="../../rush/">Lunch Rush, a game</a> <a href="../../">All the games</a></footer>
+<footer><a href="../joining/">How Yorùbá words grow together</a> <a href="../cooking/">Cooking in Yorùbá</a> <a href="../in-colour/">Colours in Yorùbá</a> <a href="../creatures/">Animals in Yorùbá</a> <a href="../doing/">Bring, take and give in Yorùbá</a> <a href="../at-home/">House and home in Yorùbá</a> <a href="../after-the-verb/">Yorùbá verbs made of two words</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../counting/">Numbers in Yorùbá</a> <a href="../../rush/">Lunch Rush, a game</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>

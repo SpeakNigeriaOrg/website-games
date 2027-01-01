@@ -10,6 +10,7 @@
 // @run yoruba/feelings
 // @run yoruba/first
 // @run yoruba/greetings
+// @run yoruba/joining
 // @realtime
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), K = () => Object.values(window).find((v) => v && typeof v === 'object' && Array.isArray(v.scenes) && v.ready); while (!K()) await wait(50); if (K().demo) K().demo.off = true; await wait(600);
 const d = document.createElement('div'), bad = []; d.style.cssText = 'position:fixed;inset:0;background:#dcb766;z-index:99999;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start';
