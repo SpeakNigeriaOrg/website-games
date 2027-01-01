@@ -1,3 +1,4 @@
+import { side } from './world.js';
 // Players for finding out whether listening pays. All of them have the same hands: the same reaction, the same aim, the same slips. They differ only in what they know.
 //   ear     knows the way once the voice has said the word           half   the same, but mishears one syllable in four
 //   eye     knows a syllable only when it is written on the card     wild   jumps at any step it could reach, letters or not
@@ -44,7 +45,7 @@ export class Human {
       this.go = { p, t: w.t + move * this.r(.85, 1.25), miss: { keys: 0, thumb: 15, mouse: 9 + D * .03, trackpad: 11 + D * .05 }[this.device] * this.gauss(), was: p.x };
     }
     const o = this.go; if (w.t < o.t) { if (o.t - w.t > .12) o.was = o.p.x; return; } // they aim where the step was a moment ago
-    const x = o.was + o.miss, y = o.p.y - 18 + (this.device === 'keys' || this.device === 'thumb' ? 0 : this.gauss() * 6); this.x = x; this.y = y; const at = open.indexOf(o.p); this.jumps++; hand.press({ x, y: this.device === 'thumb' ? null : y, key: open.length === 1 ? 0 : at === 0 ? -1 : at === open.length - 1 ? 1 : 0 }); this.up = w.t + this.r(.08, .2); this.go = null; this.look = w.t + .6;
+    const x = o.was + o.miss, y = o.p.y - 18 + (this.device === 'keys' || this.device === 'thumb' ? 0 : this.gauss() * 6); this.x = x; this.y = y; this.jumps++; hand.press({ x, y: this.device === 'thumb' ? null : y, key: side(o.p) }); this.up = w.t + this.r(.08, .2); this.go = null; this.look = w.t + .6;
   }
   nearestTo(open, x) { return open.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a)); }
 }

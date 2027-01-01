@@ -2,7 +2,7 @@
 // Rules and jumping: world.js. Words: words.js. Painting: scene.js. Sound: sound.js. Players that are not people: bots.js.
 import { createShell, path, sfx } from '../engine/engine.js';
 import { pool as makePool, planner, plain, bare, apart } from './words.js';
-import { World, STEP } from './world.js';
+import { World, STEP, side } from './world.js';
 import { Bot } from './bots.js';
 import { makeScene } from './scene.js';
 import * as sound from './sound.js';
@@ -27,8 +27,8 @@ const note = (as, url, texts, p) => { if (DEV) heard.push({ t: +(w?.t ?? 0).toFi
 
 // ---- the device in hand: a finger, or a laptop's keys and pointer. Told at the start, and again as soon as the other one is used
 let laptop = matchMedia('(hover: hover) and (pointer: fine)').matches; const KEY = { '-1': '←', 0: '↑', 1: '→' }, cap = (k) => `<kbd>${k}</kbd>`;
-const how = () => (laptop ? `<p class="how">${cap('←')} ${cap('↑')} ${cap('→')} pick the left, middle or right step. Or click the step.</p><p class="how">${cap('↓')} says the word again.</p>` : '<p class="how">Tap the step you want to jump to.</p>') + '<p class="how">The water waits while you listen and think.</p>';
-const firstTip = () => { const p = w.rows[1].plats[0], d = Math.sign(Math.round((p.x - w.g.x) / 40)); return laptop ? `Press ${cap(KEY[d])}, or click the step.` : 'Tap the step to jump to it.'; };
+const how = () => (laptop ? `<p class="how">${cap('←')} ${cap('↑')} ${cap('→')} jump to the left, middle or right step in the next row up. Or click that step.</p><p class="how">${cap('↓')} says the word again.</p>` : '<p class="how">Tap a step in the next row up to jump to it.</p>') + '<p class="how">The water waits while you listen and think.</p>';
+const firstTip = () => { const p = w.rows[1].plats[0]; return laptop ? `Press ${cap(KEY[side(p)])}, or click the step.` : 'Tap the step to jump to it.'; };
 
 // ---- the word being climbed: its picture, its English, and a box for each syllable, filled as the goat lands on it
 function show(q) {
@@ -55,7 +55,7 @@ const on = {
   wrong(p, q) {
     sound.crack(); scene.shake(.5); scene.chips(p.x, p.y - 20, 10, ['#b1714c', '#e9dcc0', '#8a5636']); close(p, q);
   },
-  tumble() { scene.squash(.8); },
+  tumble() { scene.squash(.8); }, nothing() { scene.squash(.85); }, // a key for a place with no step in it
   finish(q, clean, rows, fly) { slots(q); sound.drum(rows); scene.shake(.35); scene.chips(w.g.x, w.g.y, 14, ['#ffd35c', '#f6f0e0', '#a33a2a', '#27609c'], 330); note('finished word', q.word.audio, q.word.pieces); sound.say(q.word.audio, 'built', { start: q.word.start }); bloom(q); tip(''); $('word').hidden = true; nearOff(); tip(''); const n = w.streak; if (fly) { flash(`${n} in a row! Fly!`); sfx.best(); scene.party(w.g.x, w.g.y); } else if (q.breath) flash('A breath back!'); else if (n === 2) flash('2 in a row! A higher throw!'); else if (n === 3 || n === 4) flash(`${n} in a row!`); },
   drum() { sound.drum(2); }, launch() { scene.squash(1.42); scene.dust(w.g.x, w.g.y, 12); },
   lost() { $('word').hidden = true; }, water() { sound.water(); },

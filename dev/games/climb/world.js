@@ -14,6 +14,8 @@ const V0 = 792, UP = 1900, CUT = 3400, DOWN = 2700, FALL_MAX = 1000, RUN = 540, 
 export const lead = (streak) => 360 + 70 * Math.min(6, streak);
 export const TAP = .07, COYOTE = .1, BUFFER = .15;
 const COLS = [66, 180, 294], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/** Which of the three places across the tower a step is in: -1 left, 0 middle, 1 right. The keys, and the keys drawn on the steps, both go by this. */
+export const side = (p) => Math.round((p.x0 - W / 2) / 114);
 /** How the water keeps pace. It is never faster than this player has climbed: skill.able is their own speed on empty steps, in units a second, thinking and all; skill.think
  * how long they take over a fork they know, skill.puzzle over one that is new. Both are measured as they play and kept from climb to climb. push says how much of that speed the water has. It grows a little with every
  * clean word and with height, and drops after a wrong step or a ducking, so a beginner stays dry and the fast game is where a climber arrives. */
@@ -55,10 +57,11 @@ export class World {
     const g = this.g; this.held = true; this.want = this.t; this.goal = null; if (y !== null) for (const r of this.rows) if (r.y > g.y + 20) for (const p of r.plats) if (p.state === 'solid' && !p.off && Math.abs(x - p.x) <= p.w / 2 + 6 && y < p.y + 12 && y > p.y - (r.kind === 'say' ? 52 : 32)) this.goal = p;
     this.wish = clamp(x, 18, W - 18); if (g.on || this.wet) g.target = this.wish; else if (!this.goal || this.goal.y <= (g.sure ? g.sure.y : g.up + ROW) + 5) this.aim(x); this.tryJump();
   }
-  /** -1 left, 0 middle, 1 right: a key goes straight to a step of the next row, whatever stands there. */
+  /** -1 left, 0 middle, 1 right: a key goes to the step in that place in the next row, as the directions say. A step alone in its row takes any key. With a choice of steps and none in
+   * that place, the goat stays where it is (from the water it hops), because nobody is to be charged for a step they did not choose. */
   key(d) {
     const g = this.g, land = g.on || this.wet ? null : g.sure?.row ?? this.rows.find((r) => r.y > g.up + 10), r = land ? this.rows.find((q) => q.y > land.y + 10) : this.ahead_(); if (!r) return this.press(g.x);
-    const open = this.open(r).filter((p) => p !== g.on).sort((a, b) => a.x - b.x), p = open.length < 2 ? open[0] : d < 0 ? open[0] : d > 0 ? open.at(-1) : open.length > 2 ? open[1] : this.nearest(r, g.x); if (p) this.press(p.x, p.y - 10); else this.press(g.x);
+    const open = this.open(r).filter((p) => p !== g.on), p = open.length < 2 ? open[0] : open.find((o) => side(o) === d); if (p) this.press(p.x, p.y - 10); else if (!open.length) this.press(g.x); else if (this.wet) this.press(COLS[d + 1]); else this.on.nothing?.();
   }
   aim(x) { const g = this.g; x = clamp(x, 18, W - 18); if (g.sure) { if (Math.abs(x - (g.aimed ?? x)) < 14 && x !== this.wish) return; const o = this.over(g.sure.row, x); if (o || g.leap === 'drum') g.sure = o ?? this.nearest(g.sure.row, x); else if (g.leap !== 'wet') { g.sure = null; g.target = x; } } else g.target = x; g.aimed = x; }
   open(row) { return row.plats.filter((p) => p.state === 'solid' && !p.off); }

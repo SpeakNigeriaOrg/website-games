@@ -2,7 +2,7 @@
 import { T, mix, dk, lt, g, use, rr, reseed, line, inside, dab, rect, R, paint, stroke, INK2, roughen, cel, celCanvas } from '../artkit/core.js';
 import { bush, roofline, pane, MINT, BUTTER, PINKW, LEAF } from '../artkit/props.js';
 import { tileCanvas } from '../artkit/patterns.js';
-import { W, ROW } from './world.js';
+import { W, ROW, side } from './world.js';
 import { bare, plain } from './words.js';
 
 cel('climb:grain', [0, 0, 4, 4], () => {});
@@ -127,7 +127,7 @@ export function makeScene(cv) {
       // which step the pointer would take, and which key goes to which step
       if ((keys || hover) && !w.ended && !G.spring && (G.on || w.wet)) { const r = w.ahead_(), open = r ? w.open(r).filter((p) => p !== G.on).sort((a, b) => a.x - b.x) : [];
         if (hover && r) { const p = w.over(r, hover); if (p) { x.strokeStyle = '#fffaf0'; x.lineWidth = 5; x.beginPath(); x.roundRect(X(p.x) - (p.w / 2 + 6) * s, Y(r.y) - 6 * s, (p.w + 12) * s, (r.kind === 'say' ? 58 : 38) * s, 8); x.stroke(); } }
-        after = () => { if (keys) open.forEach((p, i) => { const one = open.length === 1, turn = one ? (p.x < gx - 20 ? -1 : p.x > gx + 20 ? 1 : 0) : i === 0 ? -1 : i === open.length - 1 ? 1 : 0, bx = X(p.x), by = Y(r.y) - 19 * s; x.fillStyle = '#fffaf0'; x.strokeStyle = INK2; x.lineWidth = 2.6; x.beginPath(); x.roundRect(bx - 15, by - 15, 30, 30, 6); x.fill(); x.stroke(); x.save(); x.translate(bx, by); x.rotate(turn * Math.PI / 2); x.lineWidth = 3.4; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(0, 8); x.lineTo(0, -7); x.moveTo(-6, -1); x.lineTo(0, -7); x.lineTo(6, -1); x.stroke(); x.restore(); }); }; }
+        after = () => { if (keys) open.forEach((p) => { const turn = side(p), bx = X(p.x), by = Y(r.y) - 19 * s; x.fillStyle = '#fffaf0'; x.strokeStyle = INK2; x.lineWidth = 2.6; x.beginPath(); x.roundRect(bx - 15, by - 15, 30, 30, 6); x.fill(); x.stroke(); x.save(); x.translate(bx, by); x.rotate(turn * Math.PI / 2); x.lineWidth = 3.4; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(0, 8); x.lineTo(0, -7); x.moveTo(-6, -1); x.lineTo(0, -7); x.lineTo(6, -1); x.stroke(); x.restore(); }); }; }
       drawGoat(w, dt, gx, gy); steps(true); after?.(); water(w, dt); // letters above the goat hang in front of it, so its horns never hide them
       if ((w.wet || w.breath < 3) && !w.ended) for (let n = 0; n < 3; n++) { const left = clamp(w.breath - n, 0, 1), bx = (w.wet ? X(gx) : L.x0 + L.w - 74) + (n - 1) * 26, by = w.wet ? Y(gy) + 28 * s : vH - 30; x.beginPath(); x.arc(bx, by, 11, 0, 7); x.fillStyle = 'rgba(243,234,212,.6)'; x.fill(); x.lineWidth = 2.4; x.strokeStyle = INK2; x.stroke(); if (left > 0) { x.beginPath(); x.arc(bx, by, 9 * left, 0, 7); x.fillStyle = '#7fd4e0'; x.fill(); } } // the breaths left: in the water under the goat, else at the foot of the screen, never over a letter
       for (let n = fx.length - 1; n >= 0; n--) { const f = fx[n]; f.t += dt; if (f.t > f.life) { fx.splice(n, 1); continue; } f.vy += f.g * dt; f.x += f.vx * dt; f.y += f.vy * dt; const u = f.t / f.life; x.globalAlpha = 1 - u; x.fillStyle = f.col; const r = f.r * s * (f.puff ? 1 + u : 1); x.beginPath(); x.arc(X(f.x), Y(f.y), r, 0, 7); x.fill(); } x.globalAlpha = 1;
