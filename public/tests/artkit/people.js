@@ -58,6 +58,7 @@ function lips(k, m) {
   const M = (n, fn) => cel('m_' + n, [-30, -20, 36, 24], fn, O), chin = (y, w) => line([[-w, y], [0, y + 1.4], [w, y]], mix(k[1], k[2], .3), 1.4);
   M('calm', () => draw([-1.4, .7, .8, .7, -2.2], 1.04, .92)); M('smile', () => draw([-4.4, .4, 2, .4, -5.4], 1.24, .88, 1)); M('beam', () => draw([-7.4, 0, 3.4, .2, -8.6], 1.5, .92, 1));
   M('oh', () => { const e = '-4.4,-4 1,-6 6.4,-4 7,1.6 2,5.6 -3,4.8 -5.4,.6'; paint(e, '#33130f', { coat: 0 }); line(e, D, 3.6, { closed: 1, even: 1 }); });
+  M('say', () => { const e = '-9.6,-5.4 -2,-4 4,-4.4 11,-6.6 9.4,3 3.6,9 -3.4,8.6 -8.4,2.6'; paint(e, '#33130f', { coat: 0 }); paint('-4.4,6.6 -1.6,3.2 3.4,3.2 6,5 3,8 -2.6,8', '#c4594f', { coat: 0 }); paint('-7.6,-4.4 -2,-3.2 4,-3.6 9,-5.2 8.2,-2.2 2,-1 -6.6,-1.8', '#f6ead6', { coat: 0 }); line(e, D, 3.6, { closed: 1, even: 1 }); });
   M('wince', () => { draw([3.6, -1.4, 2.4, -2, -4.4], 1.16, .7); line([[m.w * 1.3, -8], [m.w * 1.5, -4], [m.w * 1.36, 0]], k[2], 1.6); chin(12, 5); }); M('glum', () => { draw([5, .4, -1.2, .4, 5.4], 1.1, .85); chin(m.lo + 7, 5); });
   M('press', () => { draw([1.4, 0, -.6, -.8, -3.4], .8, .62); line([[m.w + 1, -6.4], [m.w + 3.4, -3], [m.w + 1.6, .4]], mix(k[1], k[2], .5), 1.5); });
   M('puff', () => { const a = m.w; paint([[a, -9], [a + 7, -13], [a + 14, -8], [a + 15, 1], [a + 8, 8], [a, 5]], mix(k[0], k[3], .22), { coat: 0 }); line([[a + 10, -12], [a + 16, -4], [a + 14, 4], [a + 7, 9]], k[2], 2); draw([.6, 0, 0, -.4, -1], .74, 1); });
@@ -357,7 +358,7 @@ const pointCel = (k) => cel('h_point', [-8, -22, 40, 22], () => { const F = '4,-
 // ---- faces: whole drawings that are swapped, never bent. No mouth here shows teeth, and there is no way to ask for one ------------
 const F0 = { mouth: 'calm', eN: 'open', eF: 'open', bN: 0, bF: 0, brN: 0, brF: 0 };
 const FACES = { neutral: { ...F0 }, smile: { ...F0, mouth: 'smile', bN: 2, bF: 1 }, joy: { ...F0, mouth: 'beam', eN: 'happy', eF: 'happy', bN: 3, bF: 3 }, talking: { ...F0, mouth: 'oh', bN: 2, bF: 1 }, surprised: { ...F0, mouth: 'oh', eN: 'wide', eF: 'wide', bN: 7, bF: 6, gx: 0, gy: 0 }, sad: { ...F0, mouth: 'glum', eN: 'half', eF: 'half', bN: 3, bF: 3, brN: 12, brF: -12, gy: .7 }, sleeping: { ...F0, eN: 'shut', eF: 'shut' }, unsure: { ...F0, mouth: 'press', eN: 'half', bN: -1, bF: 6, brF: 4, gx: -1 }, yuck: { ...F0, mouth: 'wince', eN: 'squeeze', eF: 'half', bN: -3, bF: 3, brN: -12, brF: 14 }, puffed: { ...F0, mouth: 'puff', eN: 'half', bN: -1, bF: 7, brN: -6 } };
-const MOUTHS = ['calm', 'smile', 'beam', 'oh', 'wince', 'glum', 'press', 'puff'];
+const MOUTHS = ['calm', 'smile', 'beam', 'oh', 'say', 'wince', 'glum', 'press', 'puff'];
 // ---- poses: joints, from the neck. fx,fy and nx,ny: the far and near hand; lx,ly and rx,ry: the ankles; lean, hr: body and head; rot: the whole of them ----
 const POSE0 = { x: 0, y: 0, rot: 0, lean: 0, hr: 4, hx: 0, hy: 0, up: 0, gx: -.4, gy: .1, ...F0, hF: 'flat', hN: 'flat', rF: null, rN: null, bend: 1, bendN: -1, kF: 1, kN: 1, aF: 0, aN: 0, sit: 0, ride: 0, lapk: 'lap', base: 0, shoes: 1, hold: '', holdR: 0, go: 0, run: 0, ph: 0 };
 const POSES = {

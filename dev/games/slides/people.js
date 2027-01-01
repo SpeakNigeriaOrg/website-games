@@ -5,7 +5,7 @@ import { NEAR } from './art/near.js';
 export const art = (name) => file(`slides/art/${name}.webp`);
 // how far apart two people must be while they do something wide, in heights of the tallest
 const REACH = { open: 1.2, sleep: 1.25, prostrate: 1.2, cook: 1.05, climb: .95, play: .95, sweep: .85, pack: .85, fall: 1.2, wash: .9 };
-const LEFT = /^(open|cook|sweep|pack|wash|play)$/; // what they work at stands on their left, so they stand a little to the right
+const LEFT = /^(open|cook|sweep|pack|wash|play|chat)$/; // what they work at stands on their left, so they stand a little to the right
 /** gets a picture, and tries again when it does not come: a weak connection often drops one. If it is there already, ok is called at once */
 export function fetchPic(src, ok, lost, priority, n = 0) { const i = new Image(); let done = false; const go = () => { if (done) return; done = true; ok?.(src); }; if (priority) i.fetchPriority = priority; i.onload = go; i.onerror = () => { if (n < 6) setTimeout(() => fetchPic(src, ok, lost, priority, n + 1), 600 * 2 ** n); else lost?.(); }; i.src = src; if (i.complete && i.naturalWidth) go(); }
 /** one square picture of somebody doing something, for tiles and cards */
