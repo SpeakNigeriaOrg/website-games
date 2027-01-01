@@ -1,6 +1,6 @@
 // The pictures of the page about cooking. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
-import { Hinge, clamp, ease, links, load, mixn, read, scenes, small, start } from '../looks/looks.js';
-import { Grown } from '../looks/grow.js';
+import { clamp, ease, links, load, mixn, read, scenes, small, start } from '../looks/looks.js';
+import { Grow } from '../looks/grow.js';
 import { Cold, Moments, PIC, boy, flame, girl, nav, orangeAt, person, room, stand, table, turned } from '../looks/acts.js';
 import { demo } from '../looks/demo.js';
 import '../looks/onescreen.js';
@@ -61,5 +61,5 @@ Cold.tiles = {
   fish: (x, y, h) => { plate(x, y - 20 - h * 5, 1.5, T.yellow); fish(x - 2, y - 28 - h * 5, 1.15); }
 };
 Cold.wrong = (c) => ['No, that is ', yo(c.yo), `, ${c.en}. In it is `, yo(c.of[1].yo), `, “${c.of[1].en}”.`]; Cold.yes = (c, all) => ['Yes. ', yo(c.of[0].yo), `, “${c.of[0].en}”, and `, yo(c.of[1].yo), `, “${c.of[1].en}”.${all ? ' You have read the whole menu.' : ''}`];
-links(); await start({ moments: Moments, grow: Grown, hinge: Hinge, cold: Cold }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
+links(); await start({ moments: Moments, grow: Grow, cold: Cold }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
 window.COOK = { ready: true, DATA, scenes, demo: demo(scenes, { cold: () => { } }) }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

@@ -1,6 +1,6 @@
 // The pictures of the page about family words. The two families are kin.js, the children are ../feelings/puppets.js, what the reader does is ../looks/acts.js, and the words are in words.json (build.mjs).
-import { CREAM, INKY, NOTE, Hinge, before, clamp, ease, hush, links, load, mixn, now, scenes, small, start, still, width, write, read } from '../looks/looks.js';
-import { Grown } from '../looks/grow.js';
+import { CREAM, INKY, NOTE, before, clamp, ease, hush, links, load, mixn, now, scenes, small, start, still, width, write, read } from '../looks/looks.js';
+import { Grow } from '../looks/grow.js';
 import { Joined, MOOD, Moments, PIC, TAU, boy, girl, ground, held, hill, nav, person, room, stand, sun, turned } from '../looks/acts.js';
 import { demo } from '../looks/demo.js';
 import '../looks/onescreen.js';
@@ -95,5 +95,5 @@ Object.assign(PIC, {
   // ---- Dàda cannot fight
   brave: { tall: 34, back: street, pull: [92, 0], ms: 900, grip: (W, y, v) => [W / 2 - 128 + 128 * v, y - 30, 74, 110], draw(W, y, h, v) { const x = W / 2; for (let i = 0; i < 17; i++) { const a = Math.PI * (.92 + i * 1.16 / 16); dab(x - 58 + Math.cos(a) * 27, y - 112 + Math.sin(a) * 31, 9, 9, T.black); } boy(x - 58, y + 14, .36, { mouth: v > .9 ? 'smile' : 'glum', brow: v > .9 ? 0 : 6, gx: 1 }); stand(person('boy', .36), x + 116, y + 14, 0, v > .9 ? 0 : .3 * h); child('f', x - 128 + 128 * v, y + 14, .24, { hr: h * 8 }); if (v > .9) small('leave him alone!', x + 10, y - 176, { z: 1.15 }); } }
 });
-links(); await start({ tree: Tree, line: Line, moments: Moments, grow: Grown, hinge: Hinge }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
+links(); await start({ tree: Tree, line: Line, moments: Moments, grow: Grow }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
 window.KIN = { ready: true, DATA, scenes, demo: demo(scenes, { tree: (s) => { if (s.mode !== 'find') s.show(s.mode === 'touch' ? 'eg' : 'mym'); }, line: (s) => s.move(s.bride ? 3 : 1) }) }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

@@ -10,7 +10,10 @@ export class Grow extends Scene {
     this.of = w.of.map((p) => { const ls = letters(p.yo), S = setOut(ls), a = x; x += S.w + GAP; return { p, ls, at: S.at.map((q) => q + a), x: a, w: S.w }; }); this.wide = x - GAP;
     this.old = this.of.flatMap((o) => o.ls.map((l, i) => ({ l, x: o.at[i] }))); this.new = letters(w.yo); this.out = setOut(this.new); this.z = Math.min(.46, 318 / this.wide);
   }
-  plan() { this.H = 240; this.top = 62; this.line = [192, 178, 164]; }
+  /** a tone mark reaches 146 above the line its letter stands on (blot in looks.js), so the room above the top row follows from the size of the letters: no page needs a layout of its own */
+  plan() { const more = Math.max(0, Math.ceil(146 * this.z + 9) - 62); this.top = 62 + more;
+    // the meaning under a word with a dot stands lower; a high mark below it then needs the lines lower too
+    const low = this.of.some((o) => o.p.en && o.ls.some((l) => l.dot)) && this.new.some((l) => l.up && l.tone === 2) ? Math.max(0, Math.ceil(this.top + 46 + 142 * this.z - (164 + more))) : 0; this.H = 240 + more + low; this.line = [192, 178, 164].map((y) => y + more + low); }
   back() { this.wall(LINEN); for (const y of this.line) line([[24, y + 3], [180, y + 4], [336, y + 3]], SHADE, 1.6, { even: 1 }); }
   /** how far it is, 0 to 1, always at the same speed */
   get far() { const a = this.anim.t; return a ? clamp((now() - a.t0) / a.ms) : this.t; }
@@ -26,9 +29,7 @@ export class Grow extends Scene {
       this.new.forEach((l, n) => { const i = w.keep[n], o = this.old[i].l, [X, G] = at.get(n), src = w.marks[n];
         if (src !== undefined) { const [x, y] = from(src), q = this.old[src].l, f = ease(u, .56, .84); mark({ ...l, c: f > .5 ? l.c : q.c }, mixn(x, X, f), mixn(y, G, f) - Math.sin(f * Math.PI) * 14, z, f > .1 ? NEW : INK, null, 1); return; }
         if (o.up && o.up !== l.up) { if (lose < .98) mark(o, X, G - lose * 12, z, INK, null, 1 - lose); } if (l.up) { const fresh = o.up !== l.up; mark(l, X, G, z, fresh || o.tone !== l.tone ? NEW : INK, null, fresh ? ease(u, .62, .84) : 1); } }); }
-    if (u < .1) arrow(180, 104, 0, 1, 24); small(w.en, 180, 229, { z: 1.15, a: ease(u, .82, .95), col: INKY });
+    if (u < .1) arrow(180, this.top + 42, 0, 1, 24); small(w.en, 180, this.H - 11, { z: 1.15, a: ease(u, .82, .95), col: INKY });
     this.spot('grow', 'g', 20, 20, 320, 196, `How ${w.yo}, ${w.en}, is made. Touch to see it again`, () => this.play(true));
   }
 }
-/** the same with more room above, so that the marks of large letters are not cut off */
-export class Grown extends Grow { plan() { super.plan(); if (this.z > .42) { this.H += 14; this.top += 14; this.line = this.line.map((y) => y + 14); } } }

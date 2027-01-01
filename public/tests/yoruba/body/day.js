@@ -217,8 +217,7 @@ class Play extends Touch {
 
 /** a word that nobody has explained: its old words stand there, and it is made when the reader has found out what it means */
 /** short words are written large, so the marks above them need more room at the top */
-class Grown extends Grow { plan() { super.plan(); if (this.z > .42) { this.H += 14; this.top += 14; this.line = this.line.map((y) => y + 14); } } }
-class Guess extends Grown {
+class Guess extends Grow {
   init() { this.n ??= 0; this.q = DATA.guess[this.n]; this.right = false; this.box.dataset.word = this.q.word; this.anim.t = 0; super.init(); this.says = document.getElementById('guess-says'); this.next = document.getElementById('guess-next'); this.says.textContent = 'What is it?'; this.next.hidden = true; this.next.onclick = () => { hush(); this.n = (this.n + 1) % DATA.guess.length; this.init(); this.size(); };
     document.getElementById('guess-choices').replaceChildren(...this.q.choices.map((c, i) => Object.assign(document.createElement('button'), { type: 'button', textContent: c, onclick: (e) => this.choose(i, e.currentTarget) }))); }
   spot(kind, id, x, y, w, h, label, fn) { return super.spot(kind, id, x, y, w, h, this.right ? label : `${this.w.of.map((o) => o.yo + (o.en ? ', ' + o.en : '')).join(' and ')}. What do they make?`, fn); }
@@ -227,7 +226,7 @@ class Guess extends Grown {
 }
 
 links(); for (const a of document.querySelectorAll('a[data-k]')) a.onclick = (e) => { e.preventDefault(); window.PAGE.say(a.dataset.k); };
-await start({ moments: Moments, grow: Grown, chart: Chart, touch: Touch, play: Play, birds: Birds, land: Land, hurt: Hurt, shoes: Shoes, find: Find, elder: Elder, guess: Guess, open: Open }, '.look');
+await start({ moments: Moments, grow: Grow, chart: Chart, touch: Touch, play: Play, birds: Birds, land: Land, hurt: Hurt, shoes: Shoes, find: Find, elder: Elder, guess: Guess, open: Open }, '.look');
 nav();
 { const bar = document.querySelector('.where'); new MutationObserver(() => { const a = bar.querySelector('[aria-current]'); if (a) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: still ? 'instant' : 'smooth' }); }).observe(bar, { subtree: true, attributeFilter: ['aria-current'] }); } // the strip is wider than a phone, so it follows the reader
 let tall; addEventListener('resize', () => { clearTimeout(tall); tall = setTimeout(() => { for (const s of scenes) if (Math.abs(s.box.clientWidth - s.k * s.W) > 1) s.size(); }, 300); }); // a window that only gets lower makes the pictures smaller too
