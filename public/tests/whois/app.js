@@ -1,16 +1,16 @@
 // Who Goes Where?: a small detective puzzle that is read. Everybody in the scene says something in Yorùbá; put each thing or person where their words allow. cases.js holds the cases,
 // solve.js what a clue means. Nothing is scored but this: how many cases were solved without touching a word to see its English.
-//   ?case=1..6   begin there      &one   only that case      ?first=1   show me first: a kind of clue shows its English the first time it comes up
+//   ?case=1..6   begin there      &one   only that case      ?first=1   show me first: a practice round with the English comes before each case
 import { createShell, sfx, finale, confetti, shuffle, first, reducedMotion, centre } from '../engine/engine.js';
 import { media } from '../engine/media.js';
 import { strip, art, film } from '../slides/people.js';
 import { TALL, STRIPS } from '../slides/art/meta.js';
-import { CASES, GLOSS, ANIMALS } from './cases.js';
+import { CASES, PRACTICE, GLOSS, ANIMALS } from './cases.js';
 import { broken, words } from './solve.js';
 const $ = (id) => document.getElementById(id), G = $('game'), calm = reducedMotion(), wait = (ms) => new Promise((r) => setTimeout(r, ms)), pic = (n) => media(art(n)), E = (tag, cls, html = '') => Object.assign(document.createElement(tag), { className: cls, innerHTML: html });
 const KEEP = 'yo-whois-v1', saved = (() => { try { return JSON.parse(localStorage.getItem(KEEP)) ?? {}; } catch { return {}; } })(), save = () => { if (!ONE) try { localStorage.setItem(KEEP, JSON.stringify({ at, clean })); } catch { /* this visit only */ } };
 const ONE = new URLSearchParams(location.search).has('one'), asked = +new URLSearchParams(location.search).get('case'); let at = asked >= 1 && asked <= CASES.length ? asked - 1 : Math.min(saved.at ?? 0, CASES.length - 1), clean = saved.clean ?? {}; // case id -> solved without help
-let C = null, where = {}, pieces = new Map(), targets = [], figs = new Map(), lines = [], sel = null, drag = null, helped = false, phase = 'start', turn = 0, answer = null; const met = new Set();
+let C = null, where = {}, pieces = new Map(), targets = [], figs = new Map(), lines = [], sel = null, drag = null, helped = false, phase = 'start', turn = 0, answer = null, drill = false;
 
 // ---- painted people
 function figure(who) {
@@ -24,7 +24,7 @@ const isAnimal = (w) => ANIMALS.includes(w);
 let wordT = 0; const hush = () => { $('word').classList.remove('on'); document.querySelectorAll('.line b.on').forEach((b) => b.classList.remove('on')); };
 function bubble(clues) {
   const b = E('div', 'bubble'); for (const q of clues) { const l = E('div', 'line'); l.lang = 'yo'; words(q.yo, GLOSS).forEach((w, i) => { if (i) l.append(' '); l.append(Object.assign(document.createElement('b'), { textContent: w.text })); l.lastChild.dataset.en = w.en; });
-    if (first.on && !met.has(q.pattern)) { const s = E('small', ''); s.lang = 'en'; s.textContent = q.en; l.append(s); } met.add(q.pattern); b.append(l); lines.push({ q, e: l }); }
+    if (drill) { const s = E('small', ''); s.lang = 'en'; s.textContent = q.en; l.append(s); } b.append(l); lines.push({ q, e: l }); }
   b.addEventListener('click', (ev) => { ev.stopPropagation(); let bestB = null, d = 1e9; for (const w of b.querySelectorAll('b')) for (const r of w.getClientRects()) { const x = Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), y = Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom), k = x + y * 2; if (k < d) { d = k; bestB = [w, r]; } } if (bestB) tell(...bestB); });
   return b;
 }
@@ -34,8 +34,8 @@ function tell(w, r) {
 
 // ---- a case on the screen. A piece is what is carried (a thing in 'give', a person or an animal in 'put'); a target is where it can go
 function build() {
-  for (const f of figs.values()) f.stop(); hush(); turn++; C = CASES[at]; where = {}; pieces = new Map(); figs = new Map(); lines = []; targets = []; sel = null; helped = false; const give = C.kind === 'give';
-  G.replaceChildren(); const bg = `url("${pic('place-' + C.place)}")`; G.style.backgroundImage = give ? bg : 'none'; const h = E('header', ''); h.append(E('b', '', `${ONE ? '' : `<i>${at + 1} of ${CASES.length}</i> `}${C.title}`), E('span', '', C.ask)); G.append(h);
+  for (const f of figs.values()) f.stop(); hush(); turn++; C = (drill ? PRACTICE : CASES)[at]; G.classList.toggle('drill', drill); where = {}; pieces = new Map(); figs = new Map(); lines = []; targets = []; sel = null; helped = false; const give = C.kind === 'give';
+  G.replaceChildren(); const bg = `url("${pic('place-' + C.place)}")`; G.style.backgroundImage = give ? bg : 'none'; const h = E('header', ''); h.append(E('b', '', `${ONE ? '' : `<i>${at + 1} of ${CASES.length}</i> `}${C.title}`), E('span', '', `${drill ? '<em>Practice, with English.</em> ' : first.on ? '<em>On your own now.</em> ' : ''}${C.ask}`)); if (drill) { const b = E('button', 'skip', 'Skip'); b.type = 'button'; b.setAttribute('aria-label', 'Skip the practice'); b.onclick = () => { if (phase !== 'play') return; sfx.tap(); drill = false; build(); }; h.append(b); } G.append(h);
   const tray = E('div', 'tray'), byWho = (w) => C.clues.filter((q) => q.by === w);
   const target = (id, e) => { const t = { id, e }; targets.push(t); e.dataset.choice = ''; e.__tap = () => touchTarget(t); return t; };
   if (give) { const rows = E('div', 'rows'); for (const w of C.people) { const r = E('div', 'who'), man = E('div', 'man'), hand = E('div', 'hand'), f = figure(w); f.act('smile'); man.append(f.e); r.append(man, bubble(byWho(w)), hand); rows.append(r); figs.set(w, f); const t = target(w, r); t.hold = hand; r.addEventListener('click', () => touchTarget(t)); } G.append(rows, tray); }
@@ -94,22 +94,22 @@ function odd(q) {
   const w = q.mean.who, P = pieces.get(w), box = C.kind === 'give' ? targets.find((t) => t.id === w).e.querySelector('.man') : P.e; figs.get(w)?.act('look'); box.append(E('span', 'huh', '?')); if (C.kind === 'give') box.lastChild.style.cssText = `top:auto;bottom:calc(var(--u) * ${TALL[w] * 1.02})`; const thing = C.kind === 'give' ? [...pieces.values()].find((p) => p.on?.id === w).e : isAnimal(w) ? P.e : null; if (!calm) thing?.animate([0, -9, 9, -6, 6, 0].map((r) => ({ rotate: r + 'deg' })), { duration: 700, delay: 200 });
 }
 async function solved() {
-  const k = turn; phase = 'solved'; shell.choices = () => [...document.querySelectorAll('.next')]; clean[C.id] = clean[C.id] || !helped; const give = C.kind === 'give', box = (w) => give ? targets.find((t) => t.id === w).e.querySelector('.man') : pieces.get(w).e; hush();
+  const k = turn; phase = 'solved'; shell.choices = () => [...document.querySelectorAll('.next')]; if (!drill) clean[C.id] = clean[C.id] || !helped; const give = C.kind === 'give', box = (w) => give ? targets.find((t) => t.id === w).e.querySelector('.man') : pieces.get(w).e; hush();
   const act = async (w) => { const f = figs.get(w), list = C.acts?.[w] ?? C.acts?.all ?? []; if (!f) { if (!calm) box(w).animate([{ translate: '0 0' }, { translate: '0 -18px' }, { translate: '0 0' }], { duration: 340, iterations: 4, easing: 'ease-out' }); return; } (give ? box(w).parentElement : box(w)).classList.add(give ? 'acting' : 'glad'); for (const [i, a] of list.entries()) { if (i) await wait(1300); if (k !== turn) return; f.act(a); } };
   const done = new Set(); for (const { q, e } of lines) { if (k !== turn) return; e.classList.add('true'); sfx.step?.(done.size); const w = q.mean?.who ?? q.by; if (!done.has(w)) { done.add(w); act(w); } await wait(520); }
   for (const w of C.people) if (!done.has(w)) { done.add(w); act(w); } confetti(innerWidth / 2, innerHeight * .35, 34); sfx.win?.(); await wait(1900); if (k !== turn) return; sheet();
 }
 function sheet() {
-  const last = ONE || at === CASES.length - 1, o = E('div', 'solved'), s = E('div', 'sheet', `<h2>Solved: ${C.title}</h2><dl>${[...new Map(C.clues.map((q) => [q.yo, q])).values()].map((q) => `<dt lang="yo">${q.yo}</dt><dd>${q.en}</dd>`).join('')}</dl>`), b = E('button', 'next', last ? 'Finish' : `Next: ${CASES[at + 1].title}`); b.type = 'button'; b.dataset.choice = ''; s.append(b); o.append(s); document.body.append(o); if (!calm) s.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
-  phase = 'sheet'; shell.unlock(); b.addEventListener('click', () => { if (phase !== 'sheet') return; sfx.tap(); o.remove(); if (ONE) { phase = 'end'; finale(`<p>${C.title}: solved!</p>`, open, { best: false }); } else if (last) { at = 0; save(); end(); } else { at++; save(); open(); } });
+  const last = ONE || at === CASES.length - 1, o = E('div', 'solved'), s = E('div', 'sheet', `<h2>${drill ? 'Now read it on your own' : `Solved: ${C.title}`}</h2>${drill ? '<p>The next round has the same kind of sentences, but no English. If you get stuck, touch a word.</p>' : ''}<dl>${[...new Map(C.clues.map((q) => [q.yo, q])).values()].map((q) => `<dt lang="yo">${q.yo}</dt><dd>${q.en}</dd>`).join('')}</dl>`), b = E('button', 'next', drill ? 'On my own' : last ? 'Finish' : `Next: ${CASES[at + 1].title}`); b.type = 'button'; b.dataset.choice = ''; s.append(b); o.append(s); document.body.append(o); if (!calm) s.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+  phase = 'sheet'; shell.unlock(); b.addEventListener('click', () => { if (phase !== 'sheet') return; sfx.tap(); o.remove(); if (drill) { drill = false; build(); } else if (ONE) { phase = 'end'; finale(`<p>${C.title}: solved!</p>`, open, { best: false }); } else if (last) { at = 0; save(); end(); } else { at++; save(); open(); } });
 }
-function open() { shell.choices = null; build(); }
+function open() { shell.choices = null; drill = first.on; build(); }
 function end() {
   phase = 'end'; const n = CASES.filter((c) => clean[c.id]).length, f = finale(`<div class="end"><h2>All six solved</h2><p>${n ? `${n === 6 ? 'All of them' : n} without touching a word for help.` : 'Play again, and see how many you can solve without touching a word for help.'}</p><div class="tiles">${CASES.map((c, i) => `<button type="button" data-i="${i}">${clean[c.id] ? '⭐ ' : ''}${c.title}</button>`).join('')}</div></div>`, () => { clean = {}; at = 0; save(); open(); }, { best: false });
   f.querySelector('.end').style.cssText = 'display:grid;gap:10px;justify-items:center;width:100%'; f.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { f.remove(); at = +b.dataset.i; open(); }; });
 }
 const shell = createShell({ first: true, kit: false, answerable: true, onIdle: () => {}, onStart: () => { document.querySelector('.how-card')?.remove(); open(); } });
 document.body.append(Object.assign(E('div', 'how-card', `<h1>Who Goes Where?</h1><p>Read what everybody says, and put everything in its place. Touch a word to see its English.</p>`)));
-{ const s = document.querySelector('.first-switch small'), say = () => { const t = first.on ? 'Each new kind of sentence comes with its English, once.' : 'Off: everything is in Yorùbá from the start.'; if (s.textContent !== t) s.textContent = t; }; if (s) { say(); new MutationObserver(say).observe(s, { childList: true }); } } // the engine's words speak of a ring, which would give the answer away here
+{ const s = document.querySelector('.first-switch small'), say = () => { const t = first.on ? 'You practise each puzzle with the English first. Then you read one without it.' : 'Off: no practice. Everything is in Yorùbá from the start.'; if (s.textContent !== t) s.textContent = t; }; if (s) { say(); new MutationObserver(say).observe(s, { childList: true }); } } // the engine's words speak of a ring, which would give the answer away here
 addEventListener('pointerdown', (e) => { if (!e.target.closest?.('.bubble')) hush(); }, true); addEventListener('resize', fit); new ResizeObserver(fit).observe(G); document.fonts?.ready.then(fit);
-window.__game = { get phase() { return phase; }, get case() { return C; }, get at() { return at; }, get pieces() { return [...pieces.values()]; }, get targets() { return targets; }, get lines() { return lines; }, get helped() { return helped; }, get clean() { return clean; }, state };
+window.__game = { get phase() { return phase; }, get case() { return C; }, get drill() { return drill; }, get at() { return at; }, get pieces() { return [...pieces.values()]; }, get targets() { return targets; }, get lines() { return lines; }, get helped() { return helped; }, get clean() { return clean; }, state };

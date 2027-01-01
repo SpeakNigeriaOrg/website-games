@@ -23,7 +23,7 @@ export const GAMES = [
    },
    {
     "yo": "Mo fẹ́ràn ajá, ṣùgbọ́n mi ò fẹ́ràn ajá dúdú.",
-    "en": "I like dogs, but I don’t like black dogs.",
+    "en": "I like dogs, but not black dogs.",
     "page": [
      "whois/?case=3&one=1",
      "the puzzle “A New Pet”"
@@ -54,8 +54,40 @@ export const GAMES = [
     ]
    },
    {
+    "yo": "Bàbá wà lẹ́yìn ajá.",
+    "en": "Father is behind the dog.",
+    "page": [
+     "whois/?case=4&one=1",
+     "the puzzle “The Line at the Stall”"
+    ]
+   },
+   {
+    "yo": "Ìyá wà lẹ́yìn bàbá.",
+    "en": "Mother is behind Father.",
+    "page": [
+     "whois/?case=4&one=1",
+     "the puzzle “The Line at the Stall”"
+    ]
+   },
+   {
+    "yo": "Ọmọ wà lẹ́yìn ìyá ìyá.",
+    "en": "The child is behind Grandmother.",
+    "page": [
+     "whois/?case=4&one=1",
+     "the puzzle “The Line at the Stall”"
+    ]
+   },
+   {
+    "yo": "Ìyá wà níwájú ìyá ìyá.",
+    "en": "Mother is in front of Grandmother.",
+    "page": [
+     "whois/?case=4&one=1",
+     "the puzzle “The Line at the Stall”"
+    ]
+   },
+   {
     "yo": "Mo fẹ́ràn bàtà, ṣùgbọ́n mi ò fẹ́ràn bàtà funfun.",
-    "en": "I like shoes, but I don’t like white shoes.",
+    "en": "I like shoes, but not white shoes.",
     "page": [
      "whois/?case=5&one=1",
      "the puzzle “Caps and Shoes”"
@@ -86,6 +118,14 @@ export const GAMES = [
     ]
    },
    {
+    "yo": "Mo fẹ́ bàtà dúdú.",
+    "en": "I want black shoes.",
+    "page": [
+     "whois/?case=5&one=1",
+     "the puzzle “Caps and Shoes”"
+    ]
+   },
+   {
     "yo": "Mi ò fẹ́ràn ìrẹsì.",
     "en": "I don’t like rice.",
     "page": [
@@ -102,16 +142,24 @@ export const GAMES = [
     ]
    },
    {
-    "yo": "Ìyá wà lẹ́yìn bàbá.",
-    "en": "Mother is behind Father.",
+    "yo": "Mi ò fẹ́ràn ẹ̀wà.",
+    "en": "I don’t like beans.",
     "page": [
      "whois/?case=6&one=1",
      "the puzzle “Food at the Party”"
     ]
    },
    {
-    "yo": "Mi ò fẹ́ràn ẹ̀wà.",
-    "en": "I don’t like beans.",
+    "yo": "Mo fẹ́ràn àsáró.",
+    "en": "I like yam porridge.",
+    "page": [
+     "whois/?case=6&one=1",
+     "the puzzle “Food at the Party”"
+    ]
+   },
+   {
+    "yo": "Mo fẹ́ràn ẹ̀wà.",
+    "en": "I like beans.",
     "page": [
      "whois/?case=6&one=1",
      "the puzzle “Food at the Party”"
