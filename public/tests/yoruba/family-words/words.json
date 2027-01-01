@@ -4,7 +4,6 @@
   "obi": {
    "yo": "òbí",
    "en": "parent",
-   "kind": "seam",
    "of": [
     {
      "yo": "ò",
@@ -15,15 +14,17 @@
      "en": "to give birth"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    1,
+    2
+   ],
+   "marks": {},
+   "how": "The vowel in front turns “to give birth” into a person who does it."
   },
   "ibeji": {
    "yo": "ìbejì",
    "en": "twins",
-   "lost": true,
-   "kind": "seam",
    "of": [
     {
      "yo": "ì",
@@ -38,15 +39,19 @@
      "en": "two"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    2.5
-   ]
+    3,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "Two were born. The “í” of {bí} drops out, and the “e” of {èjì} loses its low tone."
   },
   "akobi": {
    "yo": "àkọ́bí",
    "en": "the first born",
-   "kind": "seam",
    "of": [
     {
      "yo": "à",
@@ -61,15 +66,19 @@
      "en": "to give birth"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    3
-   ]
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "Nothing is lost here. The last piece is “to give birth”, so the first born is the one who was born first."
   },
   "igbeyin": {
    "yo": "àbígbẹ̀yìn",
    "en": "the last born",
-   "kind": "seam",
    "of": [
     {
      "yo": "à",
@@ -84,15 +93,23 @@
      "en": "last"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    3
-   ]
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "marks": {},
+   "how": "This is the one who was born last. Here too every letter stays."
   },
   "ojoibi": {
    "yo": "ọjọ́-ìbí",
    "en": "birthday",
-   "kind": "seam",
    "of": [
     {
      "yo": "ọjọ́",
@@ -104,14 +121,20 @@
      "en": "birth"
     }
    ],
-   "seam": [
-    3
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "The two words stand side by side."
   },
   "iyekan": {
    "yo": "iyèkan",
    "en": "brother or sister by one mother",
-   "kind": "seam",
    "of": [
     {
      "yo": "iye",
@@ -122,14 +145,22 @@
      "en": "one"
     }
    ],
-   "seam": [
-    2.5
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "marks": {
+    "2": 3
+   },
+   "how": "The “ọ̀” of {ọ̀kan} drops out, but its low tone moves to the vowel before it."
   },
   "obakan": {
    "yo": "ọbàkan",
    "en": "brother or sister by one father",
-   "kind": "seam",
    "of": [
     {
      "yo": "ọba",
@@ -140,9 +171,18 @@
      "en": "one"
     }
    ],
-   "seam": [
-    2.5
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "marks": {
+    "2": 3
+   },
+   "how": "The “ọ̀” of {ọ̀kan} drops out, but its low tone moves to the vowel before it."
   }
  },
  "say": {

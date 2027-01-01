@@ -152,6 +152,9 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
 .top .aloud { margin: .2em 0; font-size: 1.25rem; } .top .aloud b { color: #a3281f; }
 
 /* what this page adds to ../greetings/page.css */
-.look button[data-t=have] { cursor: grab; } .look button[data-t=have]:active { cursor: grabbing; }
+.look button[data-t=book], .look button[data-t=dad] { cursor: grab; } .look button[data-t=book]:active, .look button[data-t=dad]:active { cursor: grabbing; }
 #find-says { min-height: 1.6em; }
-#have-tells > div { white-space: normal; }
+#house-tells > div, #whose-tells > div, #road-tells > div { white-space: normal; }
+.names li { grid-template-columns: minmax(8.4rem, max-content) 1fr; column-gap: .6rem; }
+.grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; }
+@media (min-width: 760px) { .grows { grid-template-columns: 1fr 1fr; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }

@@ -4,7 +4,6 @@
   "omodo": {
    "yo": "ọmọdó",
    "en": "pestle",
-   "kind": "seam",
    "of": [
     {
      "yo": "ọmọ",
@@ -15,14 +14,19 @@
      "en": "mortar"
     }
    ],
-   "seam": [
-    3
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "The “o” at the front of {odó} drops out."
   },
   "omolo": {
    "yo": "ọmọlọ",
    "en": "hand stone",
-   "kind": "seam",
    "of": [
     {
      "yo": "ọmọ",
@@ -33,14 +37,19 @@
      "en": "grindstone"
     }
    ],
-   "seam": [
-    3
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "Here it is the first “ọ” of {ọlọ} that drops out."
   },
   "gunyan": {
    "yo": "gúnyán",
    "en": "pound yam",
-   "kind": "seam",
    "of": [
     {
      "yo": "gún",
@@ -52,14 +61,20 @@
      "say": "kit:iyan_pounded_yam"
     }
    ],
-   "seam": [
-    3
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "marks": {},
+   "how": "The “i” of {iyán} drops out. Both high tones stay."
   },
   "sesu": {
    "yo": "seṣu",
    "en": "boil yam",
-   "kind": "seam",
    "of": [
     {
      "yo": "sè",
@@ -71,66 +86,91 @@
      "say": "kit:isu_yam"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The “i” of {iṣu} drops out. {sè} loses its low tone, as it does in front of every food."
   },
   "dindin": {
    "yo": "díndín",
    "en": "fried",
-   "kind": "seam",
    "of": [
     {
-     "yo": "dí",
-     "en": "",
-     "note": "dí is the first sound of dín, “fry”, said with í."
+     "yo": "dín",
+     "en": "fry"
     },
     {
      "yo": "dín",
      "en": "fry"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "{dín} has the sound “í” in it already, so the whole word stands here twice."
   },
   "sise": {
    "yo": "sísè",
    "en": "boiled",
-   "kind": "seam",
    "of": [
     {
-     "yo": "sí",
-     "en": "",
-     "note": "sí is the first sound of sè, “boil”, said with í."
+     "yo": "sè",
+     "en": "boil"
+    },
+    {
+     "yo": "í",
+     "en": ""
     },
     {
      "yo": "sè",
      "en": "boil"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The verb stands here twice. Only its first letter is left in front, and {í} joins it."
   },
   "sisun": {
    "yo": "sísun",
    "en": "roasted",
-   "kind": "seam",
    "of": [
     {
-     "yo": "sí",
-     "en": "",
-     "note": "sí is the first sound of sun, “roast”, said with í."
+     "yo": "sun",
+     "en": "roast"
+    },
+    {
+     "yo": "í",
+     "en": ""
     },
     {
      "yo": "sun",
      "en": "roast"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    3,
+    4,
+    5,
+    6
+   ],
+   "marks": {},
+   "how": "The verb stands here twice. Only its first letter is left in front, and {í} joins it."
   }
  },
  "say": {
