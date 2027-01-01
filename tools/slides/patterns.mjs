@@ -9,11 +9,13 @@ export const FRAMES = [
   { id: 'because', a: ['{sentence}, nítorí pé {reason}', 'nítorí pé {reason}'], show: '{sentence}, nítorí pé {reason}.', en: '…, because ….', from: 'feel' },
   { id: 'but', a: ['Mo fẹ́ràn {what I like}, ṣùgbọ́n mi ò fẹ́ràn {what I don’t like}', '{sentence}, ṣùgbọ́n {sentence}'], en: 'I like …, but I don’t like ….', from: 'like' },
   { id: 'when', a: ['Bí mo bá {first}, mo máa ń {then}'], q: ['Bí o bá {first}, kí lo máa ń ṣe', 'Bí o bá {first}, kí lo máa ń mu'], en: 'When I …, I ….', from: 'habit' },
-  { id: 'name', q: ['Kí ni orúkọ rẹ', 'Kí ni orúkọ àwọn òbí rẹ'], a: ['Orúkọ mi ni {name}', 'Orúkọ àwọn òbí mi ni {name}', 'Orúkọ mi ni', 'Orúkọ àwọn òbí mi ni'], show: 'Orúkọ mi ni {name}.', en: 'My name is ….' },
-  { id: 'from', q: ['Níbo lo ti wá'], a: ['Mo wá láti ìpínlẹ̀ {state}', 'Mo wá láti ìpínlẹ̀'], show: 'Mo wá láti ìpínlẹ̀ {state}.', en: 'I come from … State.' },
+  { id: 'name', q: ['Kí ni orúkọ rẹ', 'Kí ni orúkọ àwọn òbí rẹ', 'Kí ni orúkọ {animal} rẹ'], a: ['Orúkọ {animal} mi ni', 'Orúkọ mi ni {name}', 'Orúkọ àwọn òbí mi ni {name}', 'Orúkọ mi ni', 'Orúkọ àwọn òbí mi ni'], show: 'Orúkọ mi ni {name}.', en: 'My name is ….' },
+  { id: 'from', q: ['Níbo lo ti wá', 'Níbo ni {person} ti wá'], a: ['Mo wá láti ìpínlẹ̀ {state}', 'Mo wá láti ìpínlẹ̀', '{person} wá láti ìpínlẹ̀'], show: 'Mo wá láti ìpínlẹ̀ {state}.', en: 'I come from … State.' },
+  { id: 'comeback', q: ['Níbo lo ti ń bọ̀'], a: ['Mò ń bọ̀ láti {place}'], en: 'I am coming (back) from ….', from: 'goto' },
   { id: 'puthand', a: ['Fọwọ́ sórí {part of the body}', 'Ẹ fọwọ́ sórí {part of the body}'], mark: '!', en: 'Put your hand on your …!', from: 'order' },
+  { id: 'touch', a: ['Fọwọ́ kan nǹkan {colour}', 'Fọwọ́ kan {thing}'], mark: '!', en: 'Touch …!', from: 'puthand' },
   { id: 'hurts', a: ['{part of the body} mi ń dùn mí', '{part of the body} ń dùn mí'], show: '{part of the body} mi ń dùn mí.', en: 'My … hurts.', from: 'ing' },
-  { id: 'matter', q: ['Kí ló ń ṣe ẹ́', 'Kí ló dé', 'Kí ló dé, ọ̀rẹ́ mi'], show: 'Kí ló ń ṣe ẹ́? Kí ló dé?', fixed: true, en: 'What is the matter? What happened?' },
+  { id: 'matter', q: ['Kí ló ń ṣe ẹ́', 'Kí ló dé', '{person}, kí ló dé'], show: 'Kí ló ń ṣe ẹ́? Kí ló dé?', fixed: true, en: 'What is the matter? What happened?' },
   { id: 'feel', a: ['{feeling} ń {does what} mí', '{feeling} ń {does what} mi', '{feeling} pa mí', '{feeling} {does what}'], q: ['Ṣé {feeling} ń {does what} ẹ́', 'Ṣé {feeling} ń {does what} ẹ'], show: '{feeling} ń {does what} mí.', en: 'I am …. (hunger, cold, fear … does something to me)', from: 'hurts' },
   { id: 'inside', a: ['Inú mi {dùn, bàjẹ́}', 'Inú ń bí mi'], q: ['Ṣé inú rẹ dùn'], show: 'Inú mi {dùn, bàjẹ́}.', en: 'I am … (happy, sad).', from: 'feel' },
   { id: 'dont', a: ['Má {action}', 'Ẹ má {action}'], mark: '!', en: 'Don’t …!', from: 'order' },
@@ -26,14 +28,14 @@ export const FRAMES = [
   { id: 'want', q: ['Kí lo fẹ́', 'Mélòó lo fẹ́'], a: ['Mo fẹ́ {thing}'], en: 'I want ….' },
   { id: 'howmany', q: ['{thing} mélòó lo ní', '{thing} mélòó ni {who} ní', 'Mélòó ni'], a: ['Mo ní {thing} {number}', 'Ó ní {thing} {number}', 'Mi ò ní àbúrò'], show: 'Mo ní {thing} {number}.', en: 'I have (one, two …) ….' },
   { id: 'have', q: ['Ṣé o ní {thing}', 'Kí lo ní'], a: ['Mo ní {thing}', 'Mi ò ní {thing}'], en: 'I have ….', from: 'want' },
-  { id: 'goto', q: ['Níbo lò ń lọ'], a: ['Mò ń lọ sí {place}'], en: 'I am going to ….', from: 'ing' },
+  { id: 'goto', q: ['Níbo lò ń lọ'], a: ['Mò ń lọ sí {place}', 'Mò ń lọ sílé'], en: 'I am going to ….', from: 'ing' },
   { id: 'where', q: ['Níbo ni {thing} wà', 'Kí ló wà nínú {place}'], a: ['{thing} wà {on, under, in} {place}', '{thing} wà lọ́wọ́ mi', 'Ó wà {on, under, in} {place}', '{lórí, lábẹ́, nínú, lẹ́yìn, níwájú} {place}'], show: '{thing} wà {on, under, in} {place}.', en: 'The … is (on, under, in) the ….' },
   { id: 'bring', a: ['Mú {thing} wá', 'Ẹ mú {thing} wá', 'Lọ mú {thing} wá {from}'], mark: '!', en: 'Bring …!', from: 'order' },
   { id: 'lost', q: ['{thing} mi dà'], a: ['{thing} rẹ rèé'], show: '{thing} mi dà?', en: 'Where is my …?', from: 'where' },
   { id: 'can', q: ['Ṣé {who} lè {action}', 'Kí lo lè ṣe'], a: ['{who} lè {action}', '{who} kò lè {action}', 'kò lè {action}'], show: '{who} lè {action}.', en: '… can ….', from: 'ing' },
   { id: 'as', a: ['Ẹ {action} bí {animal}'], mark: '!', en: '… like a …!', from: 'order' },
   { id: 'already', q: ['Ṣé o ti {action}'], a: ['Mo ti {action}'], en: 'I have … already.', from: 'bought' },
-  { id: 'yesterday', q: ['Kí lo ṣe ní àná', 'Kí lo jẹ ní àná'], a: ['Ní àná, {what happened}'], en: 'Yesterday, ….', from: 'bought' },
+  { id: 'yesterday', q: ['Kí lo ṣe lánàá', 'Kí lo jẹ lánàá'], a: ['Lánàá, {what happened}'], en: 'Yesterday, ….', from: 'bought' },
   { id: 'habit', q: ['Kí lo máa ń ṣe ní {time of day}', 'Ìgbà wo lo máa ń {action}', 'Kí lo máa ń ṣe'], a: ['{who} máa ń {action} ní {time of day}', '{who} máa ń {action}', 'Mo máa ń'], show: '{who} máa ń {action} ní {time of day}.', en: '… usually … in the (morning …).', from: 'ing' },
   { id: 'will', q: ['Kí lo máa ṣe lọ́la', 'Kí lo máa rà lọ́la'], a: ['Màá {action} lọ́la', '{who} máa {action} lọ́la'], en: 'I will … tomorrow.', from: 'habit' },
   { id: 'born', q: ['Oṣù wo ni wọ́n bí ọ'], a: ['Wọ́n bí {person} ní oṣù {month}', 'Wọ́n bí mi ní oṣù {month}', 'Wọ́n bí mi ní'], show: 'Wọ́n bí mi ní oṣù {month}.', en: 'I was born in ….' },
@@ -45,9 +47,9 @@ export const FRAMES = [
   { id: 'occasion', a: ['Ẹ kú {occasion}'], mark: '!', en: 'a greeting for (the rain, a wedding …)', from: 'greet' },
   { id: 'greet', a: ['Ẹ káàárọ̀, {person}', '{greeting}, {person}', '{greeting}', 'Ẹ {greeting}'], mark: '!', show: 'Ẹ káàárọ̀, {person}!', en: 'Good morning, …!' },
   { id: 'how', q: ['Báwo ni'], a: ['Dáadáa ni'], fixed: true, en: 'How are things? Fine!', from: 'greet' },
-  { id: 'chain', a: ['Èyí ni {who} {whose} mi'], show: 'Èyí ni {who} {whose} mi.', en: 'This is my father’s older brother (… of my …).', from: 'thisis' },
-  { id: 'thisis', q: ['Ta ni èyí', 'Ta ni ìwọ'], a: ['Èyí ni {person}', 'Èyí ni mi', 'Èyí ni'], en: 'This is ….', from: 'itis' },
-  { id: 'see', q: ['Kí lo rí'], a: ['Mo rí {thing}'], en: 'I see ….', from: 'want' },
+  { id: 'chain', a: ['{who} {whose} mi nìyí', '{who} {whose} mi ni'], show: '{who} {whose} mi nìyí.', en: 'This is my father’s older brother (… of my …).', from: 'thisis' },
+  { id: 'thisis', q: ['Ta ni yẹn', 'Ta ni ìwọ'], a: ['{person} mi nìyí', '{person} mi ni', 'mi nìyí', 'mi ni'], show: '{person} mi nìyí.', en: 'This is ….', from: 'itis' },
+  { id: 'see', q: ['Kí lo rí', 'Kí lo rí ní alẹ́'], a: ['Mo rí {thing}'], en: 'I see ….', from: 'want' },
   { id: 'bought', q: ['Kí ni {person} rà'], a: ['{person} ra {thing}', '{person} ra {thing} fún mi'], show: '{person} ra {thing}.', en: '… bought ….', from: 'ing' },
   { id: 'doingwhat', q: ['Kí ni {person} ń {action}', 'Kí lò ń ṣe', 'Kí ni wọ́n ń ṣe', 'Kí ni {who} ń ṣe'], show: 'Kí ni {person} ń {action}?', en: 'What is … doing?', from: 'ing' },
   { id: 'describe', q: ['Ṣé {thing} náà {what it is like}', 'Ṣé {thing} {what it is like}'], a: ['{thing} náà {what it is like}', '{thing} mi {what it is like}', '{thing} {what it is like}', 'kò {what it is like}'], show: '{thing} (náà) {what it is like}.', en: 'The … is (big, clean, hot …).', from: 'itis' },
@@ -57,13 +59,13 @@ export const FRAMES = [
   { id: 'pronoun', a: ['{you, he, we …} ń {action}'], en: 'You, he or she, we, you all, they are ….', from: 'iam' },
   { id: 'ing', a: ['{person} ń {action}'], en: '… is ….', from: 'order' },
   { id: 'whose', q: ['{thing} ta ni', '{thing} ta ni èyí'], a: ['Tèmi ni', 'Tìrẹ ni', '{thing} {owner} ni', '{thing} {owner}'], show: '{thing} {owner} ni. / Tèmi ni!', en: 'It is Mother’s …. / It is mine!', from: 'thisis' },
-  { id: 'itis', q: ['Kí ni èyí', 'Kí ni'], a: ['{thing} ni', 'Ó dára ni'], en: 'It is ….' },
+  { id: 'itis', q: ['Kí ni èyí', 'Kí ni yẹn', 'Kí ni'], a: ['{thing} ni', 'Ó dára ni'], en: 'It is ….' },
   { id: 'order', a: ['Ẹ {action}', 'Adé, {action}'], mark: '!', en: '…, everybody!' },
 ];
 /** a short name for each, for lists and links */
-export const NAME = { because: 'because', but: 'but', when: 'when I …, I …', name: 'my name is', from: 'where I come from', puthand: 'put your hand on', hurts: 'it hurts', matter: 'what is the matter?', feel: 'hungry, cold, scared', inside: 'happy, sad', dont: 'don’t!', lets: 'let us', liketo: 'I like to (do)', and: 'this and that', like: 'I like', wantdo: 'I want to (do)', want: 'I want', howmany: 'how many', have: 'I have', goto: 'going to', where: 'where it is', bring: 'bring it!', lost: 'where is mine?', can: 'can', as: 'like a frog!', already: 'already done', yesterday: 'yesterday', habit: 'what I usually do', will: 'tomorrow', born: 'born in (month)', age: 'my age', price: 'the price', whose: 'whose it is', gave: 'gave to', giveme: 'give me!', with: 'come … with me', occasion: 'greeting for an occasion', greet: 'greeting for the time of day', how: 'how are things?', thisis: 'who it is', chain: 'my father’s brother', see: 'I see', bought: 'who bought what', doingwhat: 'what is … doing?', describe: 'what it is like', did: 'done and over', wear: 'I put on', iam: 'I am (doing)', pronoun: 'you, he, we, they', ing: 'who is doing what', kind: 'thing and colour', itis: 'it is', order: 'orders' };
+export const NAME = { because: 'because', but: 'but', when: 'when I …, I …', name: 'my name is', from: 'where I come from', comeback: 'coming back from', touch: 'touch it!', puthand: 'put your hand on', hurts: 'it hurts', matter: 'what is the matter?', feel: 'hungry, cold, scared', inside: 'happy, sad', dont: 'don’t!', lets: 'let us', liketo: 'I like to (do)', and: 'this and that', like: 'I like', wantdo: 'I want to (do)', want: 'I want', howmany: 'how many', have: 'I have', goto: 'going to', where: 'where it is', bring: 'bring it!', lost: 'where is mine?', can: 'can', as: 'like a frog!', already: 'already done', yesterday: 'yesterday', habit: 'what I usually do', will: 'tomorrow', born: 'born in (month)', age: 'my age', price: 'the price', whose: 'whose it is', gave: 'gave to', giveme: 'give me!', with: 'come … with me', occasion: 'greeting for an occasion', greet: 'greeting for the time of day', how: 'how are things?', thisis: 'who it is', chain: 'my father’s brother', see: 'I see', bought: 'who bought what', doingwhat: 'what is … doing?', describe: 'what it is like', did: 'done and over', wear: 'I put on', iam: 'I am (doing)', pronoun: 'you, he, we, they', ing: 'who is doing what', kind: 'thing and colour', itis: 'it is', order: 'orders' };
 /** the small words that make sentences. Game days repeat, so these begin on a teaching day too */
-const SMALL = 'ń ni ti sí láti àti ṣùgbọ́n pẹ̀lú lè máa màá wo èwo ìgbà mélòó fún bí nítorí lo ló lò ta kí níbo lórí lábẹ́ nínú lẹ́yìn níwájú sórí dà rèé náà jẹ́ ká mẹ́ta mẹ́rin'.split(' ').map((t) => t.normalize('NFC'));
+const SMALL = 'ń ni ti sí láti àti ṣùgbọ́n pẹ̀lú lè máa màá wo èwo ìgbà mélòó fún bí nítorí yẹn nìyí lánàá lo ló lò ta kí níbo lórí lábẹ́ nínú lẹ́yìn níwájú sórí dà rèé náà jẹ́ ká mẹ́ta mẹ́rin'.split(' ').map((t) => t.normalize('NFC'));
 const PHRASE = ['Bẹ́ẹ̀ni', 'Rárá', 'Mi ò mọ̀', 'Ó yé mi', 'Kò yé mi', 'Ẹ jọ̀ọ́', 'Jọ̀ọ́', 'ẹ tún un sọ', 'Mò ń ronú', 'Pẹ̀lẹ́', 'Ẹ pẹ̀lẹ́', 'O ṣe é', 'Ẹ ṣe é', 'Má bínú', 'Ẹ má bínú', 'Ẹ káàbọ̀', 'Ó rẹ̀ mí', 'Bẹ́ẹ̀ni, jọ̀ọ́', 'Rárá, o ṣe é', 'Ó dàbọ̀', 'ìyá ìyá', 'bàbá bàbá'];
 const nfc = (t) => t.normalize('NFC'), low = (t) => nfc(t).toLowerCase(), esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** slots given as a list, {ra, wọ, mu}, may only hold these */

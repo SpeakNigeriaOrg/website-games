@@ -17,7 +17,7 @@ const PATH_P = [
   ['This is the sentence from above. In front of a day you usually say {ní}, “on”. {ní} and {ọ̀la} run together: the vowel of {ní} is lost, its {n} turns into {l}, and its high tone moves on to the next vowel. That makes {lọ́la}. {màá} is “I will”.'],
   ['{ọ̀túnla} is “the day after tomorrow”. With {ní} it becomes {lọ́túnla}, just as {ọ̀la} became {lọ́la}.'],
   ['{ìjẹta} is “the day before yesterday”. With {ní} it becomes {níjẹta}. In front of an {i} the {n} stays, so there is no {l} this time.', 'The word has {ẹ̀ta} in it, although English would say “two days ago”. Yorùbá counts today as the first day, yesterday as the second, and the day before yesterday as the third. <a href="../counting/#days">Count the days with her on the numbers page.</a>'.replace('{ẹ̀ta}', 'the number three')],
-  ['{àná} is “yesterday”. Here {ní} and {àná} are said one after the other. You will also hear them run together, {lánàá}, and “today” becomes {lónìí} in the same way. {pàdé} can mean “meet” or “met”, because a Yorùbá verb does not change for the past. The word for yesterday is what tells you.']
+  ['{àná} is “yesterday”. In the recording {ní} and {àná} are said one after the other. Most of the time they run together: {lánàá}. Two things happen. In front of any vowel except {i}, the {n} of {ní} turns into {l}. The high tone of {ní} takes the place of the low tone on {àná}, and that low tone moves on to the next vowel, which is why there are two vowels at the end. “Today” becomes {lónìí} in the same way. {pàdé} can mean “meet” or “met”, because a Yorùbá verb does not change for the past. The word for yesterday is what tells you.']
 ].map((p, i) => ({ key: i, rows: [PATH[i]], p }));
 // ---- one day
 const SKY = [
@@ -39,7 +39,7 @@ const C = s('aago', 'clock'), NI = k('ni_to_be', 'it is', 'ni'), PAST = s('kọj
 const at = (h, m) => { const [a, b] = [H[h][1], H[h + 1]?.[1]]; const r = m === 0 ? row(`It is ${a} o’clock.`, AAGO, hour(h), NI) : m === 10 ? row(`It is ten past ${a}.`, AAGO, hour(h), PAST, MIN, TEN) : m === 30 ? row(`It is half past ${a}.`, AAGO, hour(h), HALF) : row(`It is ten to ${b}.`, AAGO, hour(h + 1), SHORT, MIN, TEN); s(r.words.map((w) => w.yo).join(' '), ''); return r; };
 const CLOCK = [at(3, 0), at(3, 10), at(3, 30), at(3, 50), at(4, 0)];
 const CLOCK_P = [
-  ['{aago} is the clock. It is a short way of saying {agogo}, a bell, and the question about the time still asks how often it has struck: {Aago mélòó ni ó lù?}'],
+  ['{aago} is the clock. It is a short way of saying {agogo}, a bell, and the question about the time still asks how often it has struck: {Aago mélòó ló lù?}'],
   ['{kọjá} is to pass, and you can also use it for walking past a house. The sentence says that the clock has passed three by ten minutes.'],
   ['{ààbọ̀} is a half, so this is “three o’clock and a half”.'],
   ['In the second half of the hour you name the next hour, as in English. {ku} says how much is still missing: ten minutes are missing before it is four.'],
@@ -101,7 +101,7 @@ const PAGE = [
   { part: 2, h: 'Morning, afternoon and night' },
   { id: 'day', at: [look('sky', 'role="group" aria-label="A house, a farm, and the sun that you can pull along"'), tells('sky-tells', SKY_P)], after: ['The greeting changes with the sun as well. <a href="../greetings/">Good morning, good afternoon and good night are on the greetings page.</a>'] },
   { part: 3, h: 'What time is it?' },
-  { id: 'clock', at: [look('clock', 'role="group" aria-label="A clock with a hand that you can pull"'), tells('clock-tells', CLOCK_P)], after: ['You can ask in two ways. {Aago mélòó ni ó lù?} How many has the clock struck? {Kí ni aago wí?} What does the clock say?'], q: 'From Rowlands, Yorùbá Yé Mi and Wiktionary.' },
+  { id: 'clock', at: [look('clock', 'role="group" aria-label="A clock with a hand that you can pull"'), tells('clock-tells', CLOCK_P)], after: ['You can ask in two ways. {Aago mélòó ló lù?} How many has the clock struck? {Kí ni aago wí?} What does the clock say?'], q: 'From Rowlands, Yorùbá Yé Mi and Wiktionary.' },
   { part: 4, h: 'Last year, next year, every day' },
   { id: 'pass', at: [moments('pass', M.pass)] },
   { id: 'again', at: [moments('again', M.again)] },

@@ -77,11 +77,13 @@ const M = {
   ]
 };
 // ---- words that are made of older ones
+s('Mò ń lọ sílé', 'I am going home');
 const HISTORY = {
   lori: grown(k('lori_atop', 'on', 'lórí'), [s('ní', 'at'), k('ori_head', 'head', 'orí')], [0, 2, 3, 4], 'The “í” of {ní} drops out, but its high tone moves to the next vowel. The “n” turns into “l”.', { 1: 1 }),
   sori: grown(s('sórí', 'onto'), [s('sí', 'to'), k('ori_head', 'head', 'orí')], [0, 2, 3, 4], 'The same happens with {sí}, but the “s” stays as it is.', { 1: 1 }),
   ninu: grown(k('ninu_inside', 'in', 'nínú'), [s('ní', 'at'), s('inú', 'inside, belly')], [0, 1, 3, 4], '{inú} begins with an “i”. The two vowels become one, and the “n” stays.'),
   nita: grown(k('nita_outside', 'outside', 'níta'), [s('ní', 'at'), s('ìta', 'outside')], [0, 1, 3, 4], 'The two vowels become one, which has the high tone of {ní}.'),
+  sile: grown(s('sílé', 'home, to the house'), [s('sí', 'to'), s('ilé', 'house')], [0, 1, 3, 4], 'One “i” is enough, and it has the high tone of {sí}.'),
   soke: grown(s('sókè', 'up'), [s('sí', 'to'), s('òkè', 'top, hill')], [0, 2, 3, 4], 'The “í” of {sí} drops out, and its high tone moves to the “o”.', { 1: 1 }),
   wole: grown(s('wọlé', 'come in'), [s('wọ̀', 'enter'), s('ilé', 'house')], [0, 1, 3, 4], 'The “i” of {ilé} drops out, and {wọ̀} loses its low tone.'),
   onile: grown(s('onílé', 'owner of the house'), [s('oní', 'one who has'), s('ilé', 'house')], [0, 1, 2, 4, 5], 'The two vowels in the middle become one.'),
@@ -101,7 +103,7 @@ const PAGE = [
 
   { part: 2, h: 'Put the book away', p: ['You know {sí} and {ní} from Father’s way home: {sí} while he was on the way, and {ní} when he was there. Yorùbá does the same with everything that you carry around the house. But here the small word is joined to the place, so that only its first letter is left.'] },
   { id: 'house', before: ['Carry the book to another place, and watch the yellow letter.'], at: [look('house', 'role="group" aria-label="A house with its front wall taken off, and a book to put somewhere"'), tells('house-tells', HOUSE_P)] },
-  { id: 'made', h: 'Where the letter comes from', at: [grows(HISTORY, 'lori', 'sori', 'ninu')], after: ['{sí} is always {s}. {ní} keeps its {n} in front of an {i}, and turns into {l} in front of any other vowel.', 'So “on” is really “at the head”. <a href="../body/#shoes">On the body page a boy looks for his shoes at the head, the back and the side of things.</a>'], q: 'The old words are from Wiktionary, and the rule about {n} and {l} is in the textbook Yorùbá Yé Mi.' },
+  { id: 'made', h: 'Where the letter comes from', at: [grows(HISTORY, 'lori', 'sori', 'sile', 'ninu')], after: ['So Father can simply say {Mò ń lọ sílé}, “I am going home”. {sí} is always {s}. {ní} keeps its {n} in front of an {i}, and turns into {l} in front of any other vowel.', 'So “on” is really “at the head”. <a href="../body/#shoes">On the body page a boy looks for his shoes at the head, the back and the side of things.</a>'], q: 'The old words are from Wiktionary, and the rule about {n} and {l} is in the textbook Yorùbá Yé Mi.' },
   { id: 'pillow', before: ['You can also hear the two words one after the other, without joining them:'], at: [moments('pillow', M.pillow)] },
   { id: 'sit', h: 'People and shoes', before: ['You need the right letter for people too, and when you ask somebody to do something.'], at: [moments('sit', M.sit)] },
   { id: 'outside', before: ['Outside and up work in the same way, although they are not parts of a body. {òkè}, “up”, is also the word for a hill.'], at: [grows(HISTORY, 'nita', 'soke')] },

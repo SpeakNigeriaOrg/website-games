@@ -823,10 +823,6 @@
    ],
    "end": 1.82
   },
-  "kit:owo_hand": {
-   "yo": "ọwọ́",
-   "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
-  },
   "kit:eti_ear": {
    "yo": "etí",
    "audio": "audio/426c0970-424e-42db-8bdb-63cc72310ecc.mp3"
@@ -871,6 +867,10 @@
   "kit:ese_leg": {
    "yo": "ẹsẹ̀",
    "audio": "audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3"
+  },
+  "kit:owo_hand": {
+   "yo": "ọwọ́",
+   "audio": "audio/1ca2316a-ce9a-4c3e-a87f-e79f81cb522e.mp3"
   },
   "kit:eyin_tooth": {
    "yo": "eyín",
@@ -1610,19 +1610,12 @@
    "en": "Put your hand on your ear.",
    "words": [
     {
-     "yo": "fi",
-     "en": "put",
-     "say": "kit:fi_to_use_something_to_do_something_else"
+     "yo": "Fọwọ́",
+     "en": "put your hand"
     },
     {
-     "yo": "ọwọ́",
-     "en": "hand",
-     "say": "kit:owo_hand"
-    },
-    {
-     "yo": "sí",
-     "en": "to",
-     "say": "kit:si_toward"
+     "yo": "sórí",
+     "en": "on"
     },
     {
      "yo": "etí",
@@ -1635,19 +1628,12 @@
    "en": "Put your hand on your nose.",
    "words": [
     {
-     "yo": "fi",
-     "en": "put",
-     "say": "kit:fi_to_use_something_to_do_something_else"
+     "yo": "Fọwọ́",
+     "en": "put your hand"
     },
     {
-     "yo": "ọwọ́",
-     "en": "hand",
-     "say": "kit:owo_hand"
-    },
-    {
-     "yo": "sí",
-     "en": "to",
-     "say": "kit:si_toward"
+     "yo": "sórí",
+     "en": "on"
     },
     {
      "yo": "imú",
@@ -1660,19 +1646,12 @@
    "en": "Put your hand on your shoulder.",
    "words": [
     {
-     "yo": "fi",
-     "en": "put",
-     "say": "kit:fi_to_use_something_to_do_something_else"
+     "yo": "Fọwọ́",
+     "en": "put your hand"
     },
     {
-     "yo": "ọwọ́",
-     "en": "hand",
-     "say": "kit:owo_hand"
-    },
-    {
-     "yo": "sí",
-     "en": "to",
-     "say": "kit:si_toward"
+     "yo": "sórí",
+     "en": "on"
     },
     {
      "yo": "èjìká",
@@ -1685,19 +1664,12 @@
    "en": "Put your hand on your chest.",
    "words": [
     {
-     "yo": "fi",
-     "en": "put",
-     "say": "kit:fi_to_use_something_to_do_something_else"
+     "yo": "Fọwọ́",
+     "en": "put your hand"
     },
     {
-     "yo": "ọwọ́",
-     "en": "hand",
-     "say": "kit:owo_hand"
-    },
-    {
-     "yo": "sí",
-     "en": "to",
-     "say": "kit:si_toward"
+     "yo": "sórí",
+     "en": "on"
     },
     {
      "yo": "àyà",
@@ -1710,19 +1682,12 @@
    "en": "Put your hand on your belly.",
    "words": [
     {
-     "yo": "fi",
-     "en": "put",
-     "say": "kit:fi_to_use_something_to_do_something_else"
+     "yo": "Fọwọ́",
+     "en": "put your hand"
     },
     {
-     "yo": "ọwọ́",
-     "en": "hand",
-     "say": "kit:owo_hand"
-    },
-    {
-     "yo": "sí",
-     "en": "to",
-     "say": "kit:si_toward"
+     "yo": "sórí",
+     "en": "on"
     },
     {
      "yo": "ikùn",
@@ -1735,19 +1700,12 @@
    "en": "Put your hand on your knee.",
    "words": [
     {
-     "yo": "fi",
-     "en": "put",
-     "say": "kit:fi_to_use_something_to_do_something_else"
+     "yo": "Fọwọ́",
+     "en": "put your hand"
     },
     {
-     "yo": "ọwọ́",
-     "en": "hand",
-     "say": "kit:owo_hand"
-    },
-    {
-     "yo": "sí",
-     "en": "to",
-     "say": "kit:si_toward"
+     "yo": "sórí",
+     "en": "on"
     },
     {
      "yo": "orúnkún",

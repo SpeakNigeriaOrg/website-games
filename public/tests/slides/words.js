@@ -21,7 +21,8 @@ export const W = {
   // people
   // small words and describing words for the slides in which something is moved, pulled bigger or chased (Wiktionary)
   tobi: { yo: 'tóbi', en: 'big', k: 'v', src: 'w' }, kere: { yo: 'kéré', en: 'small', k: 'v', src: 'w' }, ga: { yo: 'ga', en: 'tall', k: 'v', src: 'w' }, kuru: { yo: 'kúrú', en: 'short', k: 'v', src: 'w' }, lori: { yo: 'lórí', en: 'on', k: 'p', src: 'w' }, labe: { yo: 'lábẹ́', en: 'under', k: 'p', src: 'w' }, ninu: { yo: 'nínú', en: 'in', k: 'p', src: 'w' }, leyin: { yo: 'lẹ́yìn', en: 'behind', k: 'p', src: 'd' }, niwaju: { yo: 'níwájú', en: 'in front of', k: 'p', src: 'd' },
-  // where we go
+  // where we go, and the way back
+  bo_: V('bọ̀', 'come back', 'coming back', 'walk'), kan_: V('kàn', 'touch', 'touching', 'touch'),
   ileiwe: N('ilé ìwé', 'school', { src: 's', draw: 'school' }), ileidana: N('ilé ìdáná', 'kitchen', { src: 's', draw: 'kitchen' }), oja: N('ọjà', 'market', { draw: 'market' }),
   oluko: N('olùkọ́', 'teacher', { src: 'w', the: 'The teacher', cast: ['miss'], draw: 'teacher' }), akekoo: N('akẹ́kọ̀ọ́', 'student', { src: 'w', draw: 'student' }), ogbeni: N('Ọ̀gbẹ́ni', 'Mr', { src: 'w', cast: ['dad'], act: 'wave' }), omidan: N('Omidan', 'Miss', { src: 'w', cast: ['miss'], act: 'wave' }), aya: N('Aya', 'Mrs', { src: 'w', cast: ['mum'], act: 'wave' }),
   baba: N('bàbá', 'father', { the: 'Father', cast: ['dad'], act: 'smile' }), mama: N('màmá', 'mother', { the: 'Mother', cast: ['mum'], act: 'smile' }), iya: N('ìyá', 'mother', { the: 'Mother', cast: ['mum'], act: 'smile' }), omo: N('ọmọ', 'child', { the: 'The child', cast: ['child'], act: 'smile' }),

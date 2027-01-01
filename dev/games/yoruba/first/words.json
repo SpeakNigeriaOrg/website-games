@@ -55,6 +55,30 @@
     1
    ]
   },
+  "niyi": {
+   "yo": "nìyí",
+   "en": "this is",
+   "of": [
+    {
+     "yo": "ni",
+     "en": "it is that"
+    },
+    {
+     "yo": "èyí",
+     "en": "this"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 2
+   },
+   "how": "The “è” drops out, but its low tone stays and moves to the vowel of {ni}."
+  },
   "rira": {
    "yo": "rírà",
    "en": "buying",

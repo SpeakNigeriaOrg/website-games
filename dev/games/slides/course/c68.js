@@ -4,6 +4,7 @@ const g = (w) => ['Ẹ', 'kú', w + '!'];
 export default [
   { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome! Today we play.', act: 'wave', tell: 'Say “Òjò ń rọ̀!”: the children hold out their hands. “Òtútù ń mú mi!”: they shiver. “Ooru ń mú mi!”: they fan themselves.' },
   { kind: 'bubble', scenes: [
+    { bg: 'yard', cast: ['child'], acts: ['look'], thing: '=puddles', en: 'The sky is clear now, but there are puddles everywhere. What happened?', right: ['Lánàá', ',', { n: 'òjò' }, { v: 'rọ̀' }, '.'], mean: 'Yesterday, it rained.', from: [rains, shines, ['Lánàá', ',', { n: 'òjò' }, { v: 'rọ̀' }, '.']], tell: 'Without ń it is over: òjò rọ̀. With ń it is happening now: òjò ń rọ̀.' },
     { sky: 'noon', cast: ['friend'], acts: ['fan'], en: 'The sun is high.', right: hot, mean: 'I am hot.', from: [cold, hot, rains] },
     { cast: ['child'], acts: ['shiver'], en: 'The wind is blowing.', right: cold, mean: 'I am cold.', from: [cold, hot, shines] },
     { cast: ['mum', 'child'], acts: ['look', 'call'], by: 1, thing: '=umbrella', en: 'I tell Mother to take an umbrella.', right: rains, mean: 'It is raining.', from: [shines, hot, rains] },

@@ -3,6 +3,7 @@ import { CREAM, Hinge, clamp, ease, hush, links, load, mixn, now, read, scenes, 
 import { Cloth, Joined, Moments, PIC, boy, girl, hill, nav, person, room, stand, sun, table, turned } from '../looks/acts.js';
 import { DARK, WOODY, bush, hut, oval, pot, shape, shoes, street, tree, stall } from '../looks/props.js';
 import { Pull } from '../looks/pull.js';
+import { Grow } from '../looks/grow.js';
 const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 const $ = (id) => document.getElementById(id), RED1 = '#a52a1f';
 const clipped = (P, fn) => { g.save(); g.beginPath(); g.rect(...P); g.clip(); fn(); g.restore(); };
@@ -52,5 +53,5 @@ Object.assign(PIC, {
   oil: { tall: 30, back: street, pull: [-86, 0], ms: 1300, grip: (W, y, v) => [W / 2 + 126 - 86 * v, y - 90, 96, 220], draw(W, y, h, v) { const x = W / 2, near = v > .9; carrier(x - 74, y + 18, .43, (a, b) => pot(a, b + 18, .6, 0), { gx: 1, mouth: near ? 'oh' : 'smile' }); const X = x + 126 - 86 * v; carrier(X, y + 18, .43, (a, b) => { shape([[a - 36, b + 14, 1], [a + 36, b + 14, 1], [a + 26, b + 30, 1], [a - 26, b + 30, 1]], '#c9974e', 2.4, { dir: 2 }); shape([[a - 32, b + 14, 1], [a - 14, b - 4], [a, b - 10], [a + 16, b - 4], [a + 32, b + 14, 1]], '#c0673a', 2.4, { dir: 6 }); }, { gx: -1, mouth: 'smile' }); if (near) for (const [a, b] of [[-38, 6], [-46, 20], [-34, 30]]) dab(X + a, y - 160 + b + h * 8, 4, 4, '#c0673a'); } },
   wet: { tall: 30, back(W, y) { street(W, y); }, pull: [128, 0], ms: 1500, grip: (W, y, v) => [W / 2 - 80 + 140 * v, y - 26, 140, 90], draw(W, y, h, v) { const x = W / 2; hut(x - 88, y - 4, 1.1); shape([[x + 18, 58], [x + 12, 42], [x + 28, 30], [x + 44, 32], [x + 54, 14], [x + 78, 8], [x + 98, 18], [x + 120, 14], [x + 138, 28], [x + 158, 34], [x + 162, 50], [x + 148, 60], [x + 90, 62]], '#55656b', 2.6, { dir: 3 }); reseed(3); for (let i = 0; i < 22; i++) { const a = x + 14 + (i * 37 % 150), b = 62 + ((i * 53 + v * 500) % (y - 70)); line([[a, b], [a - 4, b + 15]], '#4f86a6', 2.6, { even: 1 }); } cuckoo(x - 80 + 140 * v, y + 18, v > .6, h); } }
 });
-links(); await start({ lamp: Lamp, gate: Gate, moments: Moments, seam: Cloth, hinge: Hinge }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
+links(); await start({ lamp: Lamp, gate: Gate, moments: Moments, seam: Cloth, hinge: Hinge, grow: Grow }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
 window.FIRST = { ready: true, DATA, scenes }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

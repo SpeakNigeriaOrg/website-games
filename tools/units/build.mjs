@@ -8,6 +8,7 @@ const G = new URL('../../dev/games/', import.meta.url).pathname, read = (f) => J
 const plain = (t) => t.normalize('NFC').toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{M}\s-]/gu, ' ').replace(/\s+/g, ' ').trim(), patterns = new Map(plan.patterns.map((p) => [p.id, p]));
 const said = new Map(), token = new Map(), first = (m, k, n) => { if (!m.has(k) || m.get(k) > n) m.set(k, n); };
 for (const c of plan.classes) { for (const s of c.say) { first(said, plain(s[0]), c.n); for (const t of plain(s[0]).split(' ')) first(token, t, c.n); } for (const f of c.fresh) { first(said, plain(f[0]), c.n); for (const t of plain(f[0]).split(' ')) first(token, t, c.n); } }
+for (const c of plan.classes) for (const l of c.slides ?? []) for (const [yo] of l.say ?? []) if (!said.has(plain(yo))) said.set(plain(yo), c.n); // a sentence of one slide counts too, when it is not one of the main sentences of its class
 const heard = new Map(); for (const e of read('content/examples.json').examples) if (e.releaseOk && !e.captureFault && !e.checks?.length && !heard.has(plain(e.display))) heard.set(plain(e.display), e);
 const lessons = new Map(), lesson = (p) => { if (!lessons.has(p)) { const f = `${G}yoruba/${p}/index.html`; lessons.set(p, fs.existsSync(f) ? ` ${plain(fs.readFileSync(f, 'utf8'))} ` : null); } return lessons.get(p); };
 /** The class by which children have met every word of it and its pattern; null when a word never comes */

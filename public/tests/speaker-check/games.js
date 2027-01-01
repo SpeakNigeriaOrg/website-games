@@ -210,16 +210,16 @@ export const GAMES = [
   "note": "Some of these are silly on purpose. Mark one wrong only if the Yorùbá is wrong, and write which one.",
   "rows": [
    {
-    "yo": "Ajá ń sùn.\nAjá ń rìn.\nAjá ń fò.\nAjá ń mu omi.",
-    "en": "The dog is sleeping. The dog is walking. The dog is jumping. The dog is drinking water.",
+    "yo": "Ajá ń rìn.\nAjá ń fò.\nAjá ń mu omi.",
+    "en": "The dog is walking. The dog is jumping. The dog is drinking water.",
     "page": [
      "signs/?yard=1",
      "the game"
     ]
    },
    {
-    "yo": "Ológbò ń sáré.\nOlógbò ń rìn.\nOlógbò ń jẹun.\nOlógbò ń fò.\nOlógbò ń mu omi.",
-    "en": "The cat is running. The cat is walking. The cat is eating. The cat is jumping. The cat is drinking water.",
+    "yo": "Ológbò ń sáré.\nOlógbò ń rìn.\nOlógbò ń jẹun.\nOlógbò ń mu omi.",
+    "en": "The cat is running. The cat is walking. The cat is eating. The cat is drinking water.",
     "page": [
      "signs/?yard=1",
      "the game"
@@ -290,40 +290,40 @@ export const GAMES = [
     ]
    },
    {
-    "yo": "Ọmọ ń jókòó.\nỌmọ ń sọ̀rọ̀.\nỌmọ ń sunkún.\nỌmọ ń kọrin.\nỌmọ ń pàtẹ́wọ́.\nỌmọ ń rìn.\nỌmọ ń sáré.\nỌmọ ń fò.\nỌmọ ń gbá ilé.\nỌmọ ń fọ aṣọ.\nỌmọ ń dáná.\nỌmọ ń jó.\nỌmọ ń ṣeré.",
-    "en": "The child is sitting down. The child is talking. The child is crying. The child is singing. The child is clapping. The child is walking. The child is running. The child is jumping. The child is sweeping the house. The child is washing clothes. The child is cooking. The child is dancing. The child is playing.",
+    "yo": "Ọmọ ń rìn.\nỌmọ ń sáré.\nỌmọ ń fò.\nỌmọ ń gbá ilé.\nỌmọ ń dáná.\nỌmọ ń jó.\nỌmọ ń ṣeré.",
+    "en": "The child is walking. The child is running. The child is jumping. The child is sweeping the house. The child is cooking. The child is dancing. The child is playing.",
     "page": [
      "signs/?yard=1",
      "the game"
     ]
    },
    {
-    "yo": "Ìyá ń jókòó.\nÌyá ń rẹ́rìn-ín.\nÌyá ń sunkún.\nÌyá ń kọrin.\nÌyá ń pàtẹ́wọ́.\nÌyá ń rìn.\nÌyá ń sáré.\nÌyá ń fò.\nÌyá ń sùn.\nÌyá ń mu omi.\nÌyá ń dáná.\nÌyá ń ka ìwé.\nÌyá ń jó.\nÌyá ń ṣeré.",
-    "en": "Mother is sitting down. Mother is laughing. Mother is crying. Mother is singing. Mother is clapping. Mother is walking. Mother is running. Mother is jumping. Mother is sleeping. Mother is drinking water. Mother is cooking. Mother is reading a book. Mother is dancing. Mother is playing.",
+    "yo": "Ìyá ń rìn.\nÌyá ń sáré.\nÌyá ń fò.\nÌyá ń sùn.\nÌyá ń ṣeré.",
+    "en": "Mother is walking. Mother is running. Mother is jumping. Mother is sleeping. Mother is playing.",
     "page": [
      "signs/?yard=1",
      "the game"
     ]
    },
    {
-    "yo": "Bàbá ń jẹun.\nBàbá ń rẹ́rìn-ín.\nBàbá ń sunkún.\nBàbá ń kọrin.\nBàbá ń kọ.\nBàbá ń rìn.\nBàbá ń sáré.\nBàbá ń fò.\nBàbá ń sùn.\nBàbá ń gbá ilé.\nBàbá ń fọ aṣọ.\nBàbá ń ka ìwé.\nBàbá ń jó.\nBàbá ń ṣeré.",
-    "en": "Father is eating. Father is laughing. Father is crying. Father is singing. Father is writing. Father is walking. Father is running. Father is jumping. Father is sleeping. Father is sweeping the house. Father is washing clothes. Father is reading a book. Father is dancing. Father is playing.",
+    "yo": "Bàbá ń kọ.\nBàbá ń rìn.\nBàbá ń sáré.\nBàbá ń fò.\nBàbá ń gbá ilé.\nBàbá ń ṣeré.",
+    "en": "Father is writing. Father is walking. Father is running. Father is jumping. Father is sweeping the house. Father is playing.",
     "page": [
      "signs/?yard=1",
      "the game"
     ]
    },
    {
-    "yo": "Ìyá ìyá ń jókòó.\nÌyá ìyá ń sọ̀rọ̀.\nÌyá ìyá ń jẹun.\nÌyá ìyá ń rẹ́rìn-ín.\nÌyá ìyá ń sunkún.\nÌyá ìyá ń pàtẹ́wọ́.\nÌyá ìyá ń kọ.\nÌyá ìyá ń rìn.\nÌyá ìyá ń sáré.\nÌyá ìyá ń fò.\nÌyá ìyá ń sùn.\nÌyá ìyá ń mu omi.\nÌyá ìyá ń gbá ilé.\nÌyá ìyá ń fọ aṣọ.\nÌyá ìyá ń dáná.\nÌyá ìyá ń ṣeré.",
-    "en": "Grandmother is sitting down. Grandmother is talking. Grandmother is eating. Grandmother is laughing. Grandmother is crying. Grandmother is clapping. Grandmother is writing. Grandmother is walking. Grandmother is running. Grandmother is jumping. Grandmother is sleeping. Grandmother is drinking water. Grandmother is sweeping the house. Grandmother is washing clothes. Grandmother is cooking. Grandmother is playing.",
+    "yo": "Ìyá ìyá ń jókòó.\nÌyá ìyá ń sọ̀rọ̀.\nÌyá ìyá ń jẹun.\nÌyá ìyá ń sunkún.\nÌyá ìyá ń pàtẹ́wọ́.\nÌyá ìyá ń kọ.\nÌyá ìyá ń rìn.\nÌyá ìyá ń sáré.\nÌyá ìyá ń fò.\nÌyá ìyá ń sùn.\nÌyá ìyá ń mu omi.\nÌyá ìyá ń gbá ilé.\nÌyá ìyá ń fọ aṣọ.\nÌyá ìyá ń dáná.\nÌyá ìyá ń ṣeré.",
+    "en": "Grandmother is sitting down. Grandmother is talking. Grandmother is eating. Grandmother is crying. Grandmother is clapping. Grandmother is writing. Grandmother is walking. Grandmother is running. Grandmother is jumping. Grandmother is sleeping. Grandmother is drinking water. Grandmother is sweeping the house. Grandmother is washing clothes. Grandmother is cooking. Grandmother is playing.",
     "page": [
      "signs/?yard=1",
      "the game"
     ]
    },
    {
-    "yo": "Bàbá bàbá ń jókòó.\nBàbá bàbá ń sọ̀rọ̀.\nBàbá bàbá ń jẹun.\nBàbá bàbá ń rẹ́rìn-ín.\nBàbá bàbá ń sunkún.\nBàbá bàbá ń kọrin.\nBàbá bàbá ń pàtẹ́wọ́.\nBàbá bàbá ń kọ.\nBàbá bàbá ń rìn.\nBàbá bàbá ń sáré.\nBàbá bàbá ń fò.\nBàbá bàbá ń sùn.\nBàbá bàbá ń mu omi.\nBàbá bàbá ń gbá ilé.\nBàbá bàbá ń fọ aṣọ.\nBàbá bàbá ń dáná.\nBàbá bàbá ń ka ìwé.\nBàbá bàbá ń ṣeré.",
-    "en": "Grandfather is sitting down. Grandfather is talking. Grandfather is eating. Grandfather is laughing. Grandfather is crying. Grandfather is singing. Grandfather is clapping. Grandfather is writing. Grandfather is walking. Grandfather is running. Grandfather is jumping. Grandfather is sleeping. Grandfather is drinking water. Grandfather is sweeping the house. Grandfather is washing clothes. Grandfather is cooking. Grandfather is reading a book. Grandfather is playing.",
+    "yo": "Bàbá bàbá ń jókòó.\nBàbá bàbá ń sọ̀rọ̀.\nBàbá bàbá ń jẹun.\nBàbá bàbá ń rẹ́rìn-ín.\nBàbá bàbá ń sunkún.\nBàbá bàbá ń kọrin.\nBàbá bàbá ń pàtẹ́wọ́.\nBàbá bàbá ń kọ.\nBàbá bàbá ń rìn.\nBàbá bàbá ń sáré.\nBàbá bàbá ń fò.\nBàbá bàbá ń mu omi.\nBàbá bàbá ń gbá ilé.\nBàbá bàbá ń fọ aṣọ.\nBàbá bàbá ń dáná.\nBàbá bàbá ń ṣeré.",
+    "en": "Grandfather is sitting down. Grandfather is talking. Grandfather is eating. Grandfather is laughing. Grandfather is crying. Grandfather is singing. Grandfather is clapping. Grandfather is writing. Grandfather is walking. Grandfather is running. Grandfather is jumping. Grandfather is drinking water. Grandfather is sweeping the house. Grandfather is washing clothes. Grandfather is cooking. Grandfather is playing.",
     "page": [
      "signs/?yard=1",
      "the game"

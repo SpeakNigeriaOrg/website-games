@@ -3,7 +3,7 @@
 //   node dev/games/yoruba/first/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/first/build.mjs --check    changes nothing; fails if anything is out of date
 import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, X, cut, k, s, sent, line, row, made, J, prose, moments, cloths, plain, block, known, tells } = kit('stress-forms.md');
+const { SAY, X, cut, k, s, sent, line, row, made, J, prose, moments, cloths, grown, grows, plain, block, known, tells } = kit('stress-forms.md');
 const cap = (w) => ({ ...w, yo: w.yo[0].toUpperCase() + w.yo.slice(1) }), LO = s('ló', 'it is that', { say: cut('e29574c8', 2) }), NI = k('ni_to_be', 'it is that', 'ni');
 const WHO = [k('mama_mother', 'mother', 'màmá'), k('baba_father', 'father', 'bàbá')], WHAT = [k('aso_cloth', 'cloth', 'aṣọ'), k('bata_shoe', 'shoes', 'bàtà')], PLACE = k('oja_market', 'market', 'ọjà'), RA = s('ra', 'bought', { say: cut('2c4d6718', 1) }), GONE = k('ra_buy', 'bought', 'rà'), AT = k('ni_at', 'at, in', 'ní'), FROM = s('ti', 'there');
 // ---- the first picture: a lamp over a stage. English shouts the word, Yorùbá brings it to the front
@@ -40,6 +40,7 @@ const N = s('ni', 'it is that'), HISTORY = {
   lo3: J(s('ló', 'it is that he or she'), [N, s('ó', 'he or she')], [1], { loses: 1 }),
   la: J(s('la', 'it is that we'), [N, s('a', 'we')], [1], { loses: 1 }),
   le: J(s('lẹ', 'it is that you, several or older'), [N, s('ẹ', 'you')], [1], { loses: 1 }),
+  niyi: grown(s('nìyí', 'this is'), [N, s('èyí', 'this')], [0, 1, 3, 4], 'The “è” drops out, but its low tone stays and moves to the vowel of {ni}.', { 1: 2 }),
   rira: J(s('rírà', 'buying'), [s('rí', 'its beginning, once more'), s('rà', 'to buy')], [2]),
   fifo: J(s('fífọ́', 'breaking'), [s('fí', 'its beginning, once more'), s('fọ́', 'to break')], [2]),
   pipe: J(s('pípẹ́', 'taking long'), [s('pí', 'its beginning, once more'), s('pẹ́', 'to take long')], [2])
@@ -68,7 +69,7 @@ const PAGE = [
   { id: 'sayings', at: [moments('sayings', M.sayings)], q: 'Numbers 290 and 1496 in Oyekan Owomoyela’s collection of proverbs.' },
 
   { part: 6, h: 'Everyday sentences with ni' },
-  { id: 'met', before: ['{ni} is not only for correcting somebody. Many small everyday sentences are built in the same way: [[Èyí ni ìwé mi.|ex:6128c040]] This is my book. [[Èyí ni ilé mi.|ex:524a5451]] This is my house. {Àlàáfíà ni}: all is well. And {bẹ́ẹ̀ ni}, yes, says “it is so”. People often type these small words without the marks: ni, lo, ko.', 'Questions are built like this too. {ta} is “who”, {kí} is “what” and {níbo} is “where”, and each of them stands at the front with {ni} behind it, just where the lamp put Mother, the cloth and the market. <a href="../asking/">There is a page about questions.</a>'] },
+  { id: 'met', before: ['{ni} is not only for correcting somebody. When you show people your book, your dog or your mother, English begins with “this is”. Yorùbá begins with the one you are showing: {Ìwé mi nìyí.} This is my book. {Ajá mi nìyí.} This is my dog. {Ìyá mi nìyí.} This is my mother. The last word is {ni} run together with {èyí}, “this”.'], at: [grows(HISTORY, 'niyi')], after: ['You can also put “this” at the front: [[Èyí ni ìwé mi.|ex:6128c040]] [[Èyí ni ilé mi.|ex:524a5451]] This is my house. That fits when you choose one from several: this one, and not that one.', 'Other small sentences have {ni} at the end. {Àlàáfíà ni}: all is well. And {bẹ́ẹ̀ ni}, yes, says “it is so”. People often type these small words without the marks: ni, lo, ko.', 'Questions are built like this too. {ta} is “who”, {kí} is “what” and {níbo} is “where”, and each of them stands at the front with {ni} behind it, just where the lamp put Mother, the cloth and the market. <a href="../asking/">There is a page about questions.</a>'] },
 
   { part: 7, h: 'Answer what was asked', p: ['Here are the three question words from just above, without any English. Both answers are true, but only one of them is an answer to the question.'] },
   { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture, and a question about it"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo"></button><button type="button" lang="yo"></button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`] }

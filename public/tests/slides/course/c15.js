@@ -11,6 +11,9 @@ export default [
   { kind: 'build', title: 'Fear lands on you. What is that?', parts: [['bà', 'land on', 'v'], ['ẹ̀rù', 'fear']], whole: 'bẹ̀rù', draw: 'guestfear', en: 'to be afraid', why: 'Fear lands on you, like a bird. Put má in front, and you say: don’t be afraid!' },
   { kind: 'cards', words: ['s_pele', 's_sunkun', 's_beru', 's_binu'] },
   { kind: 'friends', hidden: true, lead: '“Your friend looks strange. Something has happened! Then we ask: Kí ló dé?”', title: 'Your friend looks strange. Ask!', q: ['Kí', 'ló', { v: 'dé' }, '?'], qEn: 'What is the matter? What has happened?', p: ['f_baje', 'f_binu', 'f_eru', 'f_ebi', 'f_re'], line: [{ p: 0 }, '.'], lineEn: 'I am {0}.', en: { f_baje: 'sad', f_binu: 'angry', f_eru: 'scared', f_ebi: 'hungry', f_re: 'tired' }, hear: ['Pẹ̀lẹ́', ',', { name: 1 }, '!'], hearEn: 'Sorry, {name}!', turns: 5, tell: 'The child who answers makes the face first and waits for the question. The friend answers with something kind: “Pẹ̀lẹ́! Má sunkún!”' },
-  { kind: 'bubble', lead: '“Now it is your friend who needs you.”', scenes: COMFORT },
+  { kind: 'bubble', lead: '“Now it is your friend who needs you.”', scenes: [
+    { bg: 'yard', cast: ['friend', 'child'], acts: ['cry', 'call'], by: 1, en: 'He holds his head. What does she ask?', right: ['Kí', 'ló', { v: 'dé' }, '?'], mean: 'What is the matter?', from: [['Kí', 'ló', { v: 'dé' }, '?'], ['Kí', 'ni', 'èyí', '?'], ['Kí', 'ni', { n: 'orúkọ' }, 'rẹ', '?']] },
+    { bg: 'yard', cast: ['friend', 'child'], acts: ['cry', 'listen'], by: 0, en: 'It is his head that hurts. What does he say?', right: [{ n: 'Orí' }, 'mi', 'ń', { v: 'dùn' }, 'mí', '.'], mean: 'My head hurts.', from: [[{ n: 'Ẹsẹ̀' }, 'mi', 'ń', { v: 'dùn' }, 'mí', '.'], [{ n: 'Orí' }, 'mi', 'ń', { v: 'dùn' }, 'mí', '.'], [{ n: 'Etí' }, 'mi', 'ń', { v: 'dùn' }, 'mí', '.']] },
+    ...COMFORT] },
   { kind: 'bye', words: ['f_dun', 'f_baje', 'f_binu', 's_pele', 's_sunkun', 's_beru', 's_binu'] },
 ];

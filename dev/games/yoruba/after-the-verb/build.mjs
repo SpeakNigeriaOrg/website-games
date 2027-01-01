@@ -89,7 +89,7 @@ const by = (w) => { const f = WORDS.find((x) => x.id === s(w, '').yo); assert(f,
 const COLD = { water: by('pọnmi'), wood: by('gégi'), house: by('kọ́lé'), sweep: by('gbálẹ̀'), wash: by('fọṣọ'), fish: by('pẹja'), fire: by('paná'), sell: by('tàwé') }, COLD_ORDER = ['fish', 'house', 'sell', 'water', 'fire', 'sweep', 'wood', 'wash'];
 
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`, cards = (key) => `<div class="cards${M[key].length === 3 ? ' three' : ''}">${M[key].map((m, i) => `<div class="one">${m.q ?? ''}${moments(`${key}-${i}`, [m])}</div>`).join('\n')}</div>`;
-const asks = (yo_, en) => `<p class="asks"><span lang="yo">${prose(`{${yo_}}`).replace(/<[^>]+>/g, '')}</span> ${en}</p>`; M.ask[0].q = asks('Kí ni ò ń ṣe?', 'What are you doing?'); M.ask[1].q = asks('Kí ni ò ń kà?', 'What are you reading?');
+const asks = (yo_, en) => `<p class="asks"><span lang="yo">${prose(`{${yo_}}`).replace(/<[^>]+>/g, '')}</span> ${en}</p>`; M.ask[0].q = asks('Kí lò ń ṣe?', 'What are you doing?'); M.ask[1].q = asks('Kí lò ń kà?', 'What are you reading?');
 const table = (head, rows) => `<div class="names pairs"><table>${head ? `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${prose(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const field = `<div class="answer">${tabs([{ key: 'verb', t: 'By the verb' }, { key: 'thing', t: 'By the noun' }], 'field-tabs').replace(/^<div class="answer">|<\/div>$/g, '')}</div>
 <div id="field"><ul class="nofield">${WORDS.map((w) => `<li>${yo(w.yo)} ${w.en}</li>`).join('')}</ul></div>`;

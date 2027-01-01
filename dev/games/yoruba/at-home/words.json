@@ -98,6 +98,28 @@
    "marks": {},
    "how": "The two vowels become one, which has the high tone of {ní}."
   },
+  "sile": {
+   "yo": "sílé",
+   "en": "home, to the house",
+   "of": [
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "ilé",
+     "en": "house"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "One “i” is enough, and it has the high tone of {sí}."
+  },
   "soke": {
    "yo": "sókè",
    "en": "up",
