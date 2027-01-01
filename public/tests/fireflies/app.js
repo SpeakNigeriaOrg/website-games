@@ -2,7 +2,7 @@
 // Three of them fill the jar with light, and the light shows what the word means. Now and then one firefly flies across the yard singing a whole sentence, and you touch
 // when the word goes by. It is for words nobody has taught yet: the ear is all it asks. Every voice is a recording (weekly/words.json); nothing is joined together.
 //   ?words=12   the words of week 12 of the live classes (without it: week 3)     ?path=…&week=…  opened from the page of weekly games
-import { createShell, sfx, finale, path, setPace, shuffle, reducedMotion } from '../engine/engine.js';
+import { createShell, sfx, finale, path, setPace, shuffle, reducedMotion, first as showMe } from '../engine/engine.js';
 import { media } from '../engine/media.js';
 import { say, hush, tape } from '../engine/clip.js';
 import { bush, roofline } from '../artkit/props.js';
@@ -64,12 +64,14 @@ async function word(o, on) { stage = 'word'; $('again').hidden = false; await sa
 async function catchOne(o, n, near) {
   const id = ++round, others = shuffle(POOL.filter((w) => w.who === o.who && !!w.cut === !!o.cut && unlike(w, o))).sort((a, b) => near ? b.like(o) - a.like(o) : a.like(o) - b.like(o)).slice(0, Math.max(6, n * 2)), pick = shuffle(others).slice(0, n - 1), all = shuffle([o, ...pick]); all.forEach((w) => tape(w.audio)); flies = flies.filter((f) => f.to || f.away);
   all.forEach((w, i) => fly({ w, i, n: all.length, ok: w === o })); stage = 'catch'; let done; const caught = new Promise((r) => { done = r; }), first = { ok: true }; let hold = false;
+  const ring = () => { const f = !hold && live().find((q) => q.ok && q.sang); return f ? { x: f.px - 30, y: f.py - 34, w: 60, h: 66 } : null; }, ask = () => showMe.ask(o.yo, ring), shown = ask(); // show me first: a ring round the one that sang it, as soon as it has sung
+  if (shown) tip('Wait for the ring, then touch that firefly.');
   touch = (X, y) => { const f = live().sort((a, b) => Math.hypot(a.px - X, a.py - y) - Math.hypot(b.px - X, b.py - y))[0]; if (!f || Math.hypot(f.px - X, f.py - y) > 86) return; if (!f.sang && f !== singer) { f.py -= 14; sfx.tick(); return; } // not one that has yet to sing: that could only be luck
-    if (f.ok) { touch = () => {}; singer = null; hush(); f.to = L.jar; spark(f.px, f.py); sfx.pop(); for (const q of live()) { q.away = 1; q.vx = q.px < W / 2 ? -.2 : .2; } done(first.ok); }
-    else { first.ok = false; f.away = 1; f.vx = f.px < W / 2 ? -.3 : .3; sfx.soft(); hold = true; hush(); if (singer === f) singer = null; tip('Not that one. Listen again.'); setTimeout(async () => { if (id !== round) return; await word(o); await wait(350); hold = false; if (id === round) stage = 'catch'; }, 260); } };
+    if (f.ok) { showMe.end(); touch = () => {}; singer = null; hush(); f.to = L.jar; spark(f.px, f.py); sfx.pop(); for (const q of live()) { q.away = 1; q.vx = q.px < W / 2 ? -.2 : .2; } done(first.ok); }
+    else { showMe.end(false); first.ok = false; f.away = 1; f.vx = f.px < W / 2 ? -.3 : .3; sfx.soft(); hold = true; hush(); if (singer === f) singer = null; tip('Not that one. Listen again.'); setTimeout(async () => { if (id !== round) return; await word(o); await wait(350); hold = false; if (id === round) { stage = 'catch'; if (shown) ask(); } }, 260); } };
   (async () => { await wait(620); let turn = 0; while (id === round && live().some((f) => f.ok)) { if (hold) { await wait(80); continue; } const f = live()[turn++ % live().length]; const heard = await say(f.w, () => { singer = f; f.sang = true; }); if (singer === f) singer = null; if (!heard && !hold) continue; await wait(near ? 330 : 430); if (turn && turn % (live().length * 2) === 0 && id === round && !hold && live().some((q) => q.ok)) { tip('This is the word.'); await word(o); stage = 'catch'; await wait(500); tip('Which one sang it?'); } } })();
   replay = async () => { if (hold) return; hold = true; singer = null; await word(o); await wait(300); hold = false; stage = 'catch'; };
-  const ok = await caught; round++; tries++; if (!ok) missed++; return ok;
+  const ok = await caught; round++; if (shown) return ok; tries++; if (!ok) missed++; return ok;
 }
 let replay = () => {};
 /** A sentence flies past, and the word is somewhere in it. */
@@ -98,7 +100,7 @@ async function evening() {
 function big(o) { flies = flies.filter((f) => f.to || f.away); singer = null; if (o) { const f = fly({ w: o, i: 0, n: 1, ok: true }); f.px = W / 2; f.py = f.hy - 40; singer = f; } else for (const f of flies) { f.away = 1; f.vx = .15; } }
 const bar = (n, of) => { shell.progressEl.innerHTML = ''; for (let i = 0; i < of; i++) { const s = document.createElement('i'); s.style.cssText = `display:inline-block;width:20px;height:20px;border-radius:50%;margin:0 3px;background:${i < n ? '#ffd23f' : '#ffffff55'};${i < n ? 'box-shadow:0 0 12px #ffd23f' : ''}`; shell.progressEl.append(s); } shell.progressEl.setAttribute('aria-label', `${n} of ${of} words`); };
 
-const shell = createShell({ kit: false, onStart: async () => { await ready; evening(); } }); document.querySelector('.replay-btn')?.remove(); document.querySelector('.ear')?.remove(); $('again').hidden = true;
+const shell = createShell({ kit: false, first: true, onStart: async () => { await ready; evening(); } }); document.querySelector('.replay-btn')?.remove(); document.querySelector('.ear')?.remove(); $('again').hidden = true;
 const ready = fetch('../weekly/words.json').then((r) => r.json()).then((d) => { const p = plan(d.weeks, Math.min(46, Math.max(1, +Q.get('words') || 3)), Q.get('take') ?? new Date().toDateString()); SETS = p.sets; POOL = p.pool; SETS.forEach((o) => { tape(o.audio).catch(() => {}); if (o.image) new Image().src = at(o.image); }); stage = 'ready'; });
 cv.addEventListener('pointerdown', (e) => { e.preventDefault(); touch(e.clientX, e.clientY); }); $('again').onclick = () => replay();
 addEventListener('keydown', (e) => { if (/^[1-4]$/.test(e.key)) { const f = live().sort((a, b) => a.hy - b.hy || a.hx - b.hx)[+e.key - 1]; if (f) touch(f.px, f.py); } else if (e.key === ' ' && comet) { e.preventDefault(); touch(0, 0); } });

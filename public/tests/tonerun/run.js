@@ -77,8 +77,8 @@ export class Run {
     this.items.push(it); this.decks.push(...it.decks); this.cursor = it.decks.at(-1).at + B * (1 + (n.rest2 ?? 0.5)); // the finished word is left up for a moment
   }
   step(dt) {
-    // the first time a height is met, time all but stops at the plank's edge until the hand has found it
-    const first = this.teach && this.decks.find((d) => d.state === 'ahead'), w = first && this.teach.has(first.tone) && first.at - this.t < 0.45 && this.want !== first.lane ? first : null;
+    // the first time a height is met, and for every plank of a word that is being shown (it.shown: a ring round the right pad; nothing in it is counted), time all but stops at the plank's edge until the hand has found it
+    const first = this.decks.find((d) => d.state === 'ahead'), shown = first?.it.shown && !first.dusty && !first.given, w = first && (this.teach?.has(first.tone) || shown) && first.at - this.t < 0.45 && this.want !== first.lane ? first : null;
     if (w !== this.waiting) { this.waiting = w; this.on.teach?.(w); }
     if (w) { this.changes = []; if (this.aim && this.aim.lane !== this.want) { this.aim = null; if (!this.held) this.go(0); } } // finding the right hand while time waits is not mashing
     const s = !w && this.asked, stop = s && (s.waited ?? 0) < (s.it.wait ?? 0) && s.choice === undefined && s.at - this.t < 0.42 ? s : null; if (stop !== this.stopped) { this.stopped = stop; this.on.wait?.(stop); }
@@ -114,11 +114,11 @@ export class Run {
   land(d, late) {
     d.doneAt = this.judged = this.t; this.on_ = d; this.teach?.delete(d.tone);
     if (d.given) { d.state = 'step'; this.on.given?.(d); this.ended(d); return; }
-    if (late <= IN_STEP) { d.state = 'step'; this.steps++; this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); this.flow = Math.min(1, this.flow + 0.09); this.on.land?.(d); }
-    else { d.state = 'late'; this.lates++; this.streak = 0; this.flow = Math.max(0, this.flow - 0.06); this.on.late?.(d); }
+    if (late <= IN_STEP) { d.state = 'step'; if (!d.it.shown) { this.steps++; this.streak++; } this.bestStreak = Math.max(this.bestStreak, this.streak); this.flow = Math.min(1, this.flow + 0.09); this.on.land?.(d); }
+    else { d.state = 'late'; if (!d.it.shown) { this.lates++; this.streak = 0; } this.flow = Math.max(0, this.flow - 0.06); this.on.late?.(d); }
     this.ended(d);
   }
-  miss(d) { d.state = 'miss'; d.her = this.want; d.doneAt = this.judged = this.t; this.misses++; this.streak = 0; this.flow = Math.max(0, this.flow - 0.28); this.trip = 1; this.stun = 0.5; // the street catches its breath too: a moment to see what it was
+  miss(d) { d.state = 'miss'; d.her = this.want; d.doneAt = this.judged = this.t; if (!d.it.shown) { this.misses++; this.streak = 0; } this.flow = Math.max(0, this.flow - 0.28); this.trip = 1; this.stun = 0.5; // the street catches its breath too: a moment to see what it was
     this.on.miss?.(d); this.ended(d); }
   ended(d) { const it = d.it; if (d.i !== it.decks.length - 1) return; const n = (s) => it.decks.filter((x) => x.state === s).length; it.missed = n('miss'); it.late = n('late'); if (d.state !== 'step') this.cursor += this.beat; this.on.word?.(it); }
 }

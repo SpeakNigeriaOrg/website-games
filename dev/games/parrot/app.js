@@ -6,7 +6,7 @@
 // the child taps the other button. A miss costs two seeds, not the whole row: guessing (50/50) still drifts nowhere,
 // and one slip no longer undoes a good run.
 // When the row is full, away from a first meeting: the dash. Fifteen seconds, as many as you can, misses cost only time.
-import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, centre, ghost, finale, shuffle, pick, sleep, realTime, el, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, centre, ghost, finale, shuffle, pick, sleep, realTime, el, path, first } from '../engine/engine.js';
 import { fit as parrotFit, APART } from './fit.js';
 import { media } from '../engine/media.js'; // (fit() here is the layout)
 
@@ -152,6 +152,7 @@ async function choose(choice) {
   busy = true;
   const heard = shell.heard(); // fed or bonked before the parrot has said anything: a guess
   if (phase === 'answer') { if (!heard) queue.lucky(); answer(choice === turn.correct); }
+  first.end(choice === turn.correct);
   shell.lock();
   audio.stop(); // answering cuts the parrot short
   sfx.tap();
@@ -162,15 +163,16 @@ async function choose(choice) {
     }
     if (dash) { queue.miss(); queue.remember(turn.word.id, RIGHT_OR_SILLY); sfx.bump(); jolt([{ transform: 'translateX(0)' }, { transform: 'translateX(-4%)' }, { transform: 'translateX(4%)' }, { transform: 'translateX(0)' }], 240); await say(turn.word); return nextTurn(); }
     queue.miss();
-    spillSeeds();
+    if (!queue.shownThisTurn) spillSeeds();
     await (choice === 'seed' ? react.seedSilly() : react.hammerRight());
     phase = 'fix';
     busy = false;
+    if (queue.shownThisTurn) first.ask(turn.word.id, ringed);
     shell.unlock();
     return;
   }
   // fix step: only the right button does something; the other one makes the right one wiggle
-  if (choice !== turn.correct) { sfx.soft(); wiggle(turn.correct === 'seed' ? seedBtn : hammerBtn); busy = false; shell.unlock(); return; }
+  if (choice !== turn.correct) { sfx.soft(); wiggle(turn.correct === 'seed' ? seedBtn : hammerBtn); busy = false; if (queue.shownThisTurn) first.ask(turn.word.id, ringed); shell.unlock(); return; }
   if (choice === 'seed') { await flySeed(); parrot.classList.add('happy'); await sleep(400); parrot.classList.remove('happy'); }
   else { await bonk(); fx.squawk(); await sleep(300); await say(turn.word); }
   endTurn();
@@ -200,12 +202,18 @@ async function endDash() {
   finale(`<img src="${media('../art/parrot.png')}" alt="" style="height:30vh"><div class="finale-seeds">${seedIcon().repeat(n)}</div>`, startRound);
 }
 
+/** Show me first: the button that answers this turn, once it can be touched. */
+const ringed = () => (busy ? null : turn.correct === 'seed' ? seedBtn : hammerBtn);
+
 async function nextTurn() {
   busy = true;
   if (dash && performance.now() > dash.until) return endDash();
   let word = queue.next();
   if (!word) { queue = new Queue(path.active ? shuffle(round) : memory.order(pool), { owed: queue.owed }); word = queue.next(); }
-  turn = makeTurn(word, nextSilly());
+  // the first time a word is shown, the parrot names it right; the dash shows nothing
+  const showing = !dash && first.ask(word.id, ringed);
+  if (showing) queue.shown();
+  turn = makeTurn(word, showing ? false : nextSilly());
   phase = 'answer';
   audio.preload([turn.word.audio, turn.said.audio]);
   shell.lock();
@@ -264,6 +272,7 @@ function pathPool() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: parrotFit.voices });
     pool = parrotFit.curated.map((id) => content.byId[id]).filter((w) => w && parrotFit.canUse(w));
@@ -284,7 +293,7 @@ const shell = createShell({
   },
   replay: () => (busy ? null : promptTurn()), // no replay in the middle of a reaction
   onIdle: async () => {
-    if (phase === 'fix') { await shell.doReplay(); await ghost.tap(turn.correct === 'seed' ? seedBtn : hammerBtn); }
+    if (phase === 'fix') { await shell.doReplay(); if (!first.showing) await ghost.tap(turn.correct === 'seed' ? seedBtn : hammerBtn); }
     else if (phase === 'answer') shell.doReplay();
   },
 });

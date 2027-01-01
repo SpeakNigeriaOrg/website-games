@@ -69,3 +69,6 @@ body.game { background: #c9b48c; color: var(--ink); font-family: Andika, sans-se
 }
 @media (orientation: landscape) and (max-width: 760px) { .order small { box-sizing: border-box; padding-right: 22px; } }
 @media (prefers-reduced-motion: reduce) { .order, #card.end { animation: none; } }
+
+/* the switch Show me first stands above the play button, except where that is at the side */
+@media (orientation: portrait) { .first-switch { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); } }

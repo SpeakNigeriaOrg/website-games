@@ -4,7 +4,7 @@
 //   Help         Father says a sentence from his balloon. The first touch also picks the thing up; the next touch, somewhere else, takes it there. Every place the
 //                thing in the hand can go is marked, never the right one. What he said is written in the balloon only after it has been done.
 // What counts: the first thing done after his words had begun to be heard, out of everything that can be done here (fit.js, PAIRS). A missed one comes back.
-import { createShell, loadContent, audio, sfx, memory, progressStrip, finale, shuffle, path, setPace, reducedMotion, el } from '../engine/engine.js';
+import { createShell, loadContent, audio, sfx, memory, progressStrip, finale, shuffle, path, setPace, reducedMotion, el, first as showFirst } from '../engine/engine.js';
 import { analytics } from '../engine/analytics.js';
 import { recordingOf } from '../engine/recording.js';
 import { turnCue } from '../engine/turncue.js';
@@ -21,7 +21,9 @@ const SLOTS = ONLY.length || path.pickLevel([5, 6, 7]), MOST = SLOTS + 6, $ = (i
 let mode = Q.get('mode') ?? (path.active || (kept.told && kept.met.length >= 8) ? 'help' : 'look'), names = {}, lines = {}, strip = null, token = 0, seen = [], turn = null, lastSaid = null, turned = false, finished = false, turns = 0, stars = 0, plan = []; const LOG = [];
 
 const json = async (f) => (await fetch(KIT + f)).json(), low = (s) => s.normalize('NFC').toLowerCase();
-const shell = createShell({ onStart: start, replay: again, answerable: true, onIdle: idle }), ready = load();
+// on a word trail he says each sentence once, in the order of its story, and what he has eaten is gone: nothing can come back there, so nothing is shown first
+const SHOWS = !ONLY.length && !path.bundle;
+const shell = createShell({ first: SHOWS, onStart: start, replay: again, answerable: true, onIdle: idle }), ready = load();
 async function load() {
   const [content, exs, timings] = await Promise.all([loadContent({ props: [...new Set(Object.values(THINGS).filter(Boolean))] }), json('examples.json'), json('timings.json')]), rows = Object.values(content.props), ex = Object.fromEntries(exs.examples.map((e) => [e.id, e]));
   // a thing whose own recording the kit rules out (or that has no word yet) is shown without a sound, never with a stand-in
@@ -140,9 +142,15 @@ function help(t, id) {
   if (h && CAN[h][id]) { mark(); t.res([h, id]); t.res = null; places.innerHTML = ''; return; }
   if (id === 'dad') { if (h) { room.dadNo(); sfx.soft(); } else shell.doReplay(); return; }
   if (up === id && about(id).length) { shell.lock(); audio.stop(); room.dadHush(); talking = false; speech('rest'); shell.prompt(async (live) => { const go = () => live() && turn === t; await tell(id, go, false); if (go()) await room.wait(200); if (go()) await ask(t, go); }, { answerable: true, again: true }); return; }
-  name(id); if (CAN[id]) { room.take(id); if (!kept.told) { hint.textContent = 'Now touch where it goes.'; hint.classList.add('on', 'high'); } mark(); if (!Object.keys(CAN[id]).some((p) => p === 'dad' || seen.includes(p))) showSwipe(); } else if (id === 'ilekun') room.swing('ilekun'); else { room.hop(id, .6); sfx.tick(); }
+  name(id); if (CAN[id]) { room.take(id); if (!kept.told) { hint.textContent = 'Now touch where it goes.'; hint.classList.add('on', 'high'); } mark(); if (t.shown) turnToNext(t); else if (!Object.keys(CAN[id]).some((p) => p === 'dad' || seen.includes(p))) showSwipe(); } else if (id === 'ilekun') room.swing('ilekun'); else { room.hop(id, .6); sfx.tick(); }
   t.named = !talking; if (!talking && names[id].url) { audio.stop(); sound(names[id], () => turn === t && t.phase === 'ask' && up === id); } // while he speaks he is not talked over: the name is only written
 }
+/** Show me first: what to touch next: the thing to take (or the fridge it is in), then where it goes. null while hot food cools in the hand. */
+function nextTouch(t) {
+  const h = room.held(), near = (l) => l.find((id) => seen.includes(id)) ?? l[0]; if (t.task.take.includes(h)) return t.task.cool && !room.cooled() ? null : t.task.to.includes('dad') ? 'dad' : near(t.task.to);
+  const id = near(t.task.take); return room.inside(id) && !room.isOpen('fridge') ? 'fridge' : id;
+}
+const turnToNext = (t) => { const id = nextTouch(t); if (id && id !== 'dad' && !seen.includes(id)) room.view.turnTo(room.yawFor(id)); };
 /** Two contrasting pairs, one thing that is out of sight, then others; what the learning path asks for first. One of a kind. */
 function makePlan() {
   if (ONLY.length) return ONLY.map((id) => usable().find((t) => t.ex === id)).filter(Boolean); // in the order given: a trail lets him be hungry before he has eaten
@@ -155,10 +163,11 @@ function makePlan() {
 const eaten = [];
 async function play() {
   eaten.length = 0;
-  const mine = ++token, on = () => mine === token; finished = false; turns = stars = 0; plan = makePlan(); strip = progressStrip(shell, SLOTS); hide(); speech(''); shell.lock(); audio.preload(plan.map((p) => lineOf(p).url)); await Promise.race([Promise.all([room.reset(), room.dadStep(true)]), room.wait(1100)]); if (!on()) return; look();
+  const mine = ++token, on = () => mine === token; finished = false; turns = stars = 0; let free = 0; plan = makePlan(); strip = progressStrip(shell, SLOTS); hide(); speech(''); shell.lock(); audio.preload(plan.map((p) => lineOf(p).url)); await Promise.race([Promise.all([room.reset(), room.dadStep(true)]), room.wait(1100)]); if (!on()) return; look();
   if (!kept.told) { hint.textContent = path.bundle ? 'Listen. Touch what he needs, then touch where it goes.' : 'Father needs help. Listen, then do what he says: touch a thing, then touch where it goes.'; hint.classList.remove('high'); hint.classList.add('on'); }
-  while (on() && plan.length && stars < SLOTS && turns < MOST) {
+  while (on() && plan.length && stars < SLOTS && turns - free < MOST) {
     const task = plan.shift(), line = lineOf(task), t = (turn = { task, line, phase: 'ask', misses: 0, lucky: false, named: false }); nudges = 0; hide(); let done = null, did = null, tries = 0;
+    t.shown = SHOWS && showFirst.ask(task.ex ?? task.name, () => { const id = turn === t && t.phase === 'ask' && nextTouch(t); return id && (id === 'dad' || seen.includes(id)) ? room.rectOf(id) : null; }); if (t.shown) { free++; turnToNext(t); } // it earns nothing and comes back without the ring
     for (;;) {
       const answered = new Promise((r) => { t.res = r; }); done ??= shell.decision({ options: PAIRS.length, by: 'meaning', targets: () => seen.map(room.rectOf) }); const first = !tries++;
       shell.prompt(async (live) => { const go = () => live() && on(); if (!first) { speech('rest'); await room.wait(650); } if (go()) await ask(t, go); }, { answerable: true, again: !first });
@@ -168,8 +177,8 @@ async function play() {
       if (++t.misses === 1 && !t.lucky) analytics.miss(); room.dadNo(); sfx.soft(); if (path.bundle) { hint.textContent = WHY[task.kind]; hint.classList.add('on'); hint.classList.remove('high'); } room.letGo(); room.hot(); // it goes back to its place, still hot, and he says it again
       if (t.misses >= 3) { did = [task.take[0], task.to[0]]; if (task.cool) { room.cool(1500); await room.wait(1500); if (!on()) return; } const see = room.yawFor(did[0]); room.view.turnTo(see); await room.wait(500); if (!on()) return; break; } // enough: it happens by itself, earns nothing and comes back
     }
-    turns++; const clean = !t.misses && !t.lucky; if (!kept.told) { kept.told = true; save(); } if (!t.lucky) for (const w of task.words) memory.seen(w, !t.misses, { kind: 'chosen', choices: PAIRS.length }); clean ? sfx.step(stars) : sfx.pop();
-    if (clean || path.gentle) { stars++; strip.add(); } else plan.splice(Math.min(plan.length, 2), 0, task); // a missed one comes back, and must then be right the first time
+    showFirst.end(t.misses < 3); turns++; const clean = !t.misses && !t.lucky && !t.shown; if (!kept.told) { kept.told = true; save(); } if (!t.lucky && !t.shown) for (const w of task.words) memory.seen(w, !t.misses, { kind: 'chosen', choices: PAIRS.length }); clean ? sfx.step(stars) : sfx.pop();
+    if (clean || path.gentle && !t.shown) { stars++; strip.add(); } else plan.splice(Math.min(plan.length, 2), 0, task); // a missed one comes back, and must then be right the first time
     await does(t, did, on); if (!on()) return; shell.lock(); hide(); speech(''); audio.stop(); turn = null; for (const e of eaten) room.gone(e); await Promise.race([room.reset(), room.wait(700)]); for (const e of eaten) room.gone(e); look(); // what he has eaten does not come back
   }
   if (on()) end();
@@ -190,7 +199,7 @@ async function end() {
 // ---- which of the two. The button says where it leads
 const face = () => { modeBtn.innerHTML = mode === 'help' ? '<i>🔍</i>Look around' : '<i>🍲</i>Help Father'; };
 function set(m) {
-  mode = m; token++; exploring++; turn = null; finished = false; nudges = 0; tookTurn = true; acting = false; talking = false; shell.lock(); audio.stop(); room.dadHush(); hide(); speech(''); places.innerHTML = ''; hint.classList.remove('on'); swipe.classList.remove('on'); face();
+  showFirst.end(false); mode = m; token++; exploring++; turn = null; finished = false; nudges = 0; tookTurn = true; acting = false; talking = false; shell.lock(); audio.stop(); room.dadHush(); hide(); speech(''); places.innerHTML = ''; hint.classList.remove('on'); swipe.classList.remove('on'); face();
   if (m === 'help') play(); else { shell.progressEl.innerHTML = ''; lastSaid = null; Promise.all([room.reset(), room.dadStep(false)]).then(look); shell.unlock(); look(); }
 }
 modeBtn.addEventListener('click', () => { if (finished) return; sfx.tap(); set(mode === 'help' ? 'look' : 'help'); }); face();

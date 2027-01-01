@@ -3,7 +3,7 @@
 // Run with --query="path=..&focus=..&level=..".
 const g = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (f, ms = 40000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout'); await wait(80); } };
-const ready = () => until(() => g.finished || (!g.locked && g.want.length));
+const ready = async () => { await until(() => g.finished || (!g.locked && g.want.length)); await wait(40); }; // and a frame or two, so that what is on the screen has been drawn
 const q = new URLSearchParams(location.search), focus = (q.get('focus') || '').split(',').filter(Boolean), level = +q.get('level') || 1;
 await ready();
 const missing = focus.filter((id) => !g.words.includes(id));

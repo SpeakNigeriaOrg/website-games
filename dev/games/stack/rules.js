@@ -26,7 +26,7 @@ export class Stall {
   /** pool: words.js. on: { spawn, land, near, sew, clear, order, reveal, rise, roll, level, over, close }. long: seconds the day lasts. need: seconds a piece this player has been needing, from an earlier run. made: how often each word has been built on earlier days, by id. */
   constructor({ pool, on = {}, rand = Math.random, seen = new Set(), level = 1, lesson = true, made = {}, need = 4, long = DAY_S }) {
     Object.assign(this, { pool, rand, seen, lesson, made, score: 0, ears: 0, heat: 0, third: false, riseAt: 0, rest: 0, ease: 0, clock: 0, long, closed: false, times: [need, need, need, need, need], shy: lesson ? 6 : 0, sweep: 0, t: 0, pieces: [], orders: [], active: null, queue: [], built: [], junk: 0, dry: 0, over: false, wait: 0.5, uid: 1, bigAt: lesson ? 3 : 2, base: level, landed: 0, chain: 0, given: [] });
-    this.on = new Proxy(on, { get: (o, k) => o[k] ?? (() => {}) }); this.lately = []; this.level = level;
+    this.on = new Proxy(on, { get: (o, k) => o[k] ?? (() => {}) }); this.lately = []; this.back = []; /* words to ask for again: { word, at } */ this.ringed = false; /* the page shows where this piece goes: it falls more slowly */ this.level = level;
   }
   pick(a) { return a[Math.floor(this.rand() * a.length)]; }
   begin() { this.fillOrders(); while (this.queue.length < 2) this.queue.push(this.make()); }
@@ -35,7 +35,7 @@ export class Stall {
   /** Seconds this player needs for a piece: the slower ones of the last eight. */
   get need() { const l = [...this.times].sort((a, b) => a - b); return l[Math.floor(l.length * 0.75)]; }
   took(s) { this.times.push(Math.min(9, s)); if (this.times.length > 8) this.times.shift(); }
-  get kind() { return this.ease > 0 ? 1.35 : 1; }
+  get kind() { return (this.ease > 0 ? 1.35 : 1) * (this.ringed ? 1.8 : 1); }
   get fall() { return Math.min(14, Math.max(fallTime(this.level), this.need * slack(this.level)) * this.kind); }
   /** Everything holds still for s seconds (there is something to read); the hand still works. */
   breathe(s) { this.rest = Math.max(this.rest, s); }
@@ -48,6 +48,7 @@ export class Stall {
   }
   nextWord() {
     const n = this.built.length, used = (w) => this.orders.some((o) => o.word.id === w.id), fresh = (w) => !used(w) && !this.lately.includes(w.id) && !this.orders.some((o) => o.word.gloss === w.gloss), L = this.level;
+    const due = this.back.findIndex((b) => b.at <= n && !used(b.word) && !(b.word.big && this.top >= 5)); if (due >= 0) return this.back.splice(due, 1)[0].word;
     if (n >= this.bigAt && !this.orders.some((o) => o.big) && this.top < 5) { // four free columns are asked of nobody in trouble // first the ones not built before; among those, one that uses a word built a moment ago
       const ids = new Set(this.built.map((w) => w.id)), rank = (q) => (this.made[q.id] ?? 0) * 10 - (q.parts.some((p) => ids.has(p.id)) ? 1 : 0), b = this.pool.bigs.filter(fresh).sort((p, q) => rank(p) - rank(q)), k = this.lesson && n < this.shy ? 1 : Math.min(b.length, L < 3 ? 3 : 6), w = b[Math.floor(this.rand() * k)]; if (w) { this.bigAt = n + 4; return w; } }
     const len = n < this.shy ? [2] : L < 2 ? [2, 2, 3] : L < 4 ? [2, 3, 3] : [2, 3, 3, 4], want = this.pick(len), long = (k) => this.pool.words.filter((w) => fresh(w) && !this.clash(w) && w.pieces.length === k && new Set(w.pieces).size > (n < 3 ? 1 : 0)); let all = long(want); if (!all.length) all = long(3); if (!all.length) all = long(2); // there are few long words

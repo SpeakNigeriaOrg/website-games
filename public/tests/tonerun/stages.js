@@ -46,7 +46,7 @@ const small = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'and', 'in', 'for', '
 const sense = (w) => w.gloss.toLowerCase().split(/[;(]/)[0].split(/[^a-z']+/).filter((x) => x && !small.has(x)).map((x) => x.replace(/(ing|e)$/, ''));
 
 /** next(run) for Run. rnd: a random source, so a robot's run can be repeated. */
-export function plan(stage, words, { rnd = Math.random, lately = [], known = new Set() } = {}) { // known: ids answered right by ear before; any other word waits for its answer as long as it takes, and these for two seconds; only the last run does not wait for them. // lately: ids run lately, once for each time; the least met come first
+export function plan(stage, words, { rnd = Math.random, lately = [], known = new Set(), show = null } = {}) { // show: is this word still to be shown first, with a ring round the right pad? Then it comes back three words later without one // known: ids answered right by ear before; any other word waits for its answer as long as it takes, and these for two seconds; only the last run does not wait for them. // lately: ids run lately, once for each time; the least met come first
   const used = new Map(), queue = [], history = []; let n = 0, bad = 0, clean = 0, twins = false;
   const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const said = (w) => history.some((h) => h === w || sense(h).some((x) => sense(w).includes(x))); // no meaning under two words in one run, and a word again only when its way of going has no other
@@ -56,16 +56,16 @@ export function plan(stage, words, { rnd = Math.random, lately = [], known = new
     const k = shuffle([...g.keys()]).sort((a, b) => !g.get(a).some((w) => !said(w)) - !g.get(b).some((w) => !said(w)) || (used.get(a) ?? 0) - (used.get(b) ?? 0))[0]; used.set(k, (used.get(k) ?? 0) + 1); const l = shuffle(g.get(k)); return l.filter((w) => !said(w)).sort((a, b) => (stage.known ? known.has(b.id) - known.has(a.id) : 0) || lately.filter((i) => i === a.id).length - lately.filter((i) => i === b.id).length)[0] ?? l[0];
   }
   const next = () => {
-    if (n >= stage.words) return null; let help = stage.help(n), w = null, back = false, note = stage.note?.[n];
-    const due = note ? -1 : queue.findIndex((q) => q.at <= n); if (due >= 0) // (a word that comes back waits for a word there is something to say about)
-      { const q = queue.splice(due, 1)[0]; ({ word: w, help } = q); back = true; }
+    const again = queue.findIndex((q) => q.again); if (n >= stage.words - (show ? 2 : 0) && again < 0 && (n >= stage.words || !queue.length)) return null; let help = stage.help(n), w = null, back = false, note = stage.note?.[n];
+    let due = note ? -1 : queue.findIndex((q) => q.at <= n); if (due < 0 && !note && n >= stage.words - 2) due = again; if (due >= 0) // (a word that comes back waits for a word there is something to say about)
+      { const q = queue.splice(due, 1)[0]; ({ word: w, help } = q); back = !q.again; }
     else if (stage.first?.[n]) w = words.find((x) => x.id === stage.first[n]);
     else if (stage.twins && !twins && n >= stage.twins) { const a = shuffle(words.filter((x) => x.twin))[0], b = a && words.find((x) => x.id === a.twin); twins = true; if (a) { w = a; help = 'read'; note = 'twin'; queue.push({ word: b, at: n + 1, help: 'read' }, { word: shuffle([a, b])[0], at: n + 2, help: 'blank' }); } }
     w ??= fresh(); if (bad >= 2 && !back) { help = EASIER[help]; bad = 0; }
-    n++; history.push(w); return { word: w, help, back, note, wait: help === 'see' ? 0 : help === 'read' || !known.has(w.id) ? Infinity : stage.known ? 0 : 2, familiar: known.has(w.id), beat: stage.pace?.(clean) ?? stage.beat, rest2: stage.rest, ...ground(w.tones, help, stage.level !== false, rnd) };
+    n++; history.push(w); const shown = !!show?.(w); return { word: w, help, back, note, shown, wait: help === 'see' ? 0 : shown || help === 'read' || !known.has(w.id) ? Infinity : stage.known ? 0 : 2, familiar: known.has(w.id), beat: stage.pace?.(clean) ?? stage.beat, rest2: stage.rest, ...ground(w.tones, help, stage.level !== false, rnd) };
   };
   /** Tell the plan how a word went. Run asks for the next word only after this. */
-  next.went = (it) => { if (!it.missed && !it.late) clean++; const poor = it.missed + it.late, much = poor && poor * 2 >= it.decks.filter((d) => d.dusty || it.help === 'see').length; bad = much ? bad + 1 : 0; if (much && !it.back && !queue.some((q) => q.word === it.word)) queue.push({ word: it.word, help: EASIER[it.help], at: n }, { word: it.word, help: it.help, at: n + 4 }); };
+  next.went = (it) => { if (it.shown) { if (!it.missed || n < stage.words) queue.push({ word: it.word, help: it.help, at: n + 2, again: true }); return; } if (!it.missed && !it.late) clean++; const poor = it.missed + it.late, much = poor && poor * 2 >= it.decks.filter((d) => d.dusty || it.help === 'see').length; bad = much ? bad + 1 : 0; if (much && !it.back && !queue.some((q) => q.word === it.word)) queue.push({ word: it.word, help: EASIER[it.help], at: n }, { word: it.word, help: it.help, at: n + 4 }); };
   return next;
 }
 /** How much slower than the run's own pace this player is given: 1 is full pace. It never gets ahead of what they have just shown: a word done

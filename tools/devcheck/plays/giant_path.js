@@ -18,7 +18,7 @@ g.tap(g.target);
 const asked = new Set(), log = [];
 let wrong = false;
 for (let i = 0; i < 40; i++) {
-  await wait(() => g.finished || g.speed || !g.locked);
+  await wait(() => g.finished || g.speed || !g.locked); await pause(40); // a frame or two, so that what is on the screen has been drawn
   if (g.finished || g.speed) break;
   asked.add(g.target);
   if (i === 2 && !wrong) { // a wrong part: it says its own name, the target comes back
@@ -31,7 +31,7 @@ await wait(() => g.speed || g.finished);
 if (g.speed) {
   window.__shot('speed');
   while (g.speed && !g.finished && !document.querySelector('.giant.collapsed')) {
-    await wait(() => g.finished || !g.speed || !g.locked || document.querySelector('.giant.collapsed'), 20000);
+    await wait(() => g.finished || !g.speed || !g.locked || document.querySelector('.giant.collapsed'), 20000); await pause(40);
     if (!g.speed || g.finished || !g.target || document.querySelector('.giant.collapsed')) break;
     g.tap(g.target); await pause(150);
   }

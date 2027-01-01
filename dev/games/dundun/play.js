@@ -46,7 +46,7 @@ export function planPiece(piece, { words, lines }, { first = null, met = [], aga
     done++; return q.shift() ?? null; } };
 }
 /** The words of a turn whose tune was not known. */
-export function missed(u) { let at = 0; return (u.item.parts ?? [u.item]).filter((w) => { const mine = u.strokes.filter((s) => s.rep === 0 && s.i >= at && s.i < at + w.tones.length); at += w.tones.length; return mine.some((s) => s.state !== 'ahead' && !right(s)); }); }
+export function missed(u) { if (u.ringed) return []; let at = 0; return (u.item.parts ?? [u.item]).filter((w) => { const mine = u.strokes.filter((s) => s.rep === 0 && s.i >= at && s.i < at + w.tones.length); at += w.tones.length; return mine.some((s) => s.state !== 'ahead' && !right(s)); }); }
 
 /** The dance: a night of it. It is lost when everybody has gone home, and won when morning comes. known: ids met in pieces; the rest are read from their marks first. */
 export const NIGHT = 36; // turns from dark to daylight
@@ -57,6 +57,7 @@ export function planDance(known, more, { words }, { rnd = Math.random } = {}) {
     if (last?.kind === 'dawn') return null; if (n > NIGHT) return { kind: 'dawn' }; if (!n++) return { kind: 'count' };
     if (last?.kind === 'word') for (const w of missed(last)) back.push({ item: w, at: n + 2 });
     if (n % 7 === 0) { const w = shuffled(all(), rnd).find((q) => !recent.includes(q) && partner(q, all())), c = w && cards(w, all(), rnd); if (c) return c; }
+    if (last?.ringed) for (const w of last.item.parts ?? [last.item]) back.push({ item: w, at: n + 2 }); // it was shown: now it is asked
     const due = back.findIndex((b) => b.at <= n); if (due >= 0) return { kind: 'word', item: back.splice(due, 1)[0].item, help: 'ear' };
     if (n % 5 === 0 && wait.length) { const id = wait.pop(); met.add(id); back.push({ item: words.get(id), at: n + 2 }); return { kind: 'word', item: words.get(id), help: 'marks' }; }
     if (n > 9 && n % 3 === 0) return { kind: 'word', item: pairOf(draw(), draw()), help: 'ear' };
@@ -109,7 +110,7 @@ export class Play {
   wait(u) {
     const idle = this.t - Math.max(u.openAt, u.lastTap); if (idle < 0 || u.asleep) return;
     if (idle > 5 * (u.saidAgain + 1) && u.saidAgain < 3 && !(u.taps && u.saidAgain)) { u.saidAgain++; this.on('again', u); }
-    if (this.dance) { const usual = [...this.thinks].sort((a, b) => a - b)[this.thinks.length >> 1] ?? 4, patience = Math.max(5, usual * 2.2, 13 - this.turns.length * 0.25); if (idle > patience * ((u.bored ?? 0) + 1)) { u.bored = (u.bored ?? 0) + 1; this.streak = 0; this.come(-1); if (this.people <= 0) { this.gone = true; u.end = this.t + 0.6; } this.on('bored', u); if (u.bored >= 2 && !this.gone) { u.asleep = true; this.on('asleep', u); } } }
+    if (this.dance && !u.ringed) { const usual = [...this.thinks].sort((a, b) => a - b)[this.thinks.length >> 1] ?? 4, patience = Math.max(5, usual * 2.2, 13 - this.turns.length * 0.25); if (idle > patience * ((u.bored ?? 0) + 1)) { u.bored = (u.bored ?? 0) + 1; this.streak = 0; this.come(-1); if (this.people <= 0) { this.gone = true; u.end = this.t + 0.6; } this.on('bored', u); if (u.bored >= 2 && !this.gone) { u.asleep = true; this.on('asleep', u); } } }
     else if (idle > 21) { u.asleep = true; this.on('asleep', u); }
   }
   /** The tune has been played through. What did they know? And now the same in time: two beats to get ready, then on the pulse. */
@@ -117,7 +118,7 @@ export class Play {
     const f = u.strokes.filter((s) => s.rep === 0), miss = f.filter((s) => s.state !== 'found'); u.known = !miss.length; u.near = u.help === 'ear' && f.length > 1 && miss.length === 1 && miss[0].i === 0; // a recording is sure about its steps and not about where it starts: missing only that is nearly knowing it
     u.shown = true; const k = Math.ceil((this.t - u.start) / u.beat + Math.max(1.6, 0.9 / u.beat)); u.timedAt = u.start + k * u.beat; const w = windows(u.gap);
     u.strokes.push(...f.map((s) => ({ i: s.i, rep: 1, tone: s.tone, at: u.timedAt + u.layout.at(s.i) * u.beat, state: 'ahead', tries: 0 }))); u.end = u.start + Math.ceil((u.strokes.at(-1).at + Math.max(w.edge, 0.7 * u.beat) - u.start) / u.beat) * u.beat;
-    if (this.dance && !u.known && !u.near) this.come(this.turns.length < 8 ? -1 : -Math.max(1, Math.min(miss.length, 1 + Math.floor(this.turns.length / 25)))); if (this.dance && this.people <= 0) this.gone = true;
+    if (this.dance && !u.known && !u.near && !u.ringed) this.come(this.turns.length < 8 ? -1 : -Math.max(1, Math.min(miss.length, 1 + Math.floor(this.turns.length / 25)))); if (this.dance && this.people <= 0) this.gone = true;
     this.on('found', u);
   }
   /** How fast next time? Only what they have shown: a little quicker after a pass played cleanly (more if they found the tune at a run), slower after a stumble. */
@@ -137,10 +138,10 @@ export class Play {
   come(n) { this.people = Math.max(this.dance ? 0 : 1, Math.min(FULL, this.people + n)); }
   /** Who comes and who goes: one more for a word well played, and nobody leaves except after a mistake. */
   finish(u) { if (u.done) return; u.done = true; if (u.kind !== 'word') return;
-    this.pace(u); const l = u.strokes.filter((s) => s.rep === 1), n = l.filter(right).length; u.clean = u.known && n === l.length; if (u.known) this.right += u.item.parts?.length ?? 1;
+    this.pace(u); const l = u.strokes.filter((s) => s.rep === 1), n = l.filter(right).length; u.clean = u.known && n === l.length; if (u.known && !u.ringed) this.right += u.item.parts?.length ?? 1;
     const poor = n * 2 < l.length; this.level = u.clean ? Math.min(4, this.level + 1) : poor ? Math.max(0, this.level - 1) : this.level;
     if (u.clean || (!this.dance && n === l.length)) { this.owed += !this.dance || this.turns.length <= 12 ? 1 : this.turns.length <= 36 ? 0.5 : 0.25; if (this.owed >= 1) { this.owed = 0; this.come(1); } } // a word played well in time brings somebody, however long it took to find
-    else if (poor && l.length) this.come(-1);
+    else if (poor && l.length && !u.ringed) this.come(-1);
     this.on('end', u); if (this.dance && this.people <= 0) this.gone = true; if (this.gone && this.ahead?.kind !== 'empty') this.leave(u.end);
   }
   /** The last one has gone: a moment to see the yard empty, and then it is over. */
@@ -168,13 +169,13 @@ export class Play {
   /** Which word did the drum say? */
   answer(item, t) {
     const u = this.turn; if (!/which|same/.test(u?.kind) || u.done) return null; const ok = u.kind === 'same' || item === u.item; u.taps++;
-    if (ok) { u.done = true; u.known = !u.wrongs; if (u.known && u.kind === 'which') { this.right++; this.streak++; this.best = Math.max(this.best, this.streak); this.come(1); } u.end = u.start + Math.ceil((t - u.start + (u.kind === 'same' ? 5 : 2)) / u.beat) * u.beat; } else { u.wrongs++; u.out = [...(u.out ?? []), item]; this.streak = 0; if (u.wrongs === 1) this.come(-1); }
+    if (ok) { u.done = true; u.known = !u.wrongs; if (u.known && u.kind === 'which' && !u.ringed) { this.right++; this.streak++; this.best = Math.max(this.best, this.streak); this.come(1); } u.end = u.start + Math.ceil((t - u.start + (u.kind === 'same' ? 5 : 2)) / u.beat) * u.beat; } else { u.wrongs++; u.out = [...(u.out ?? []), item]; this.streak = 0; if (u.wrongs === 1 && !u.ringed) this.come(-1); }
     this.on('answered', u, item, ok); if (this.dance && this.people <= 0 && !this.gone) { u.done = true; u.end = t + 1.2; this.leave(u.end); } return ok;
   }
   /** Everything asked so far, 0 to 1. The first time through a tune is what was known; the second counts half as much. */
-  get score() { let got = 0, of = 0; for (const u of this.turns) { if (u.kind === 'word') for (const s of u.strokes) { const w = (s.rep ? 0.5 : 1) * (u.help === 'ear' ? 1.5 : 1); of += w; got += w * (WORTH[s.state] || (u.near && !s.rep ? 0.5 : 0)) || 0; } if (u.kind === 'which') { of += 2; got += u.known ? 2 : 0; } } return of ? got / of : 0; }
+  get score() { let got = 0, of = 0; for (const u of this.turns) { if (u.ringed) continue; if (u.kind === 'word') for (const s of u.strokes) { const w = (s.rep ? 0.5 : 1) * (u.help === 'ear' ? 1.5 : 1); of += w; got += w * (WORTH[s.state] || (u.near && !s.rep ? 0.5 : 0)) || 0; } if (u.kind === 'which') { of += 2; got += u.known ? 2 : 0; } } return of ? got / of : 0; }
 }
 /** Of everything whose tune was asked for without its heights on show: how many were known the first time. */
-export const knownOf = (turns) => { const l = turns.filter((u) => u.kind === 'which' || (u.kind === 'word' && u.help !== 'see')); return [l.filter((u) => u.known).length, l.length]; };
+export const knownOf = (turns) => { const l = turns.filter((u) => !u.ringed && (u.kind === 'which' || (u.kind === 'word' && u.help !== 'see'))); return [l.filter((u) => u.known).length, l.length]; };
 export const STARS = [0.5, 0.72, 0.9];
 export const starsFor = (score) => STARS.filter((s) => score >= s).length;

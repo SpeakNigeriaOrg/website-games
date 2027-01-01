@@ -19,7 +19,7 @@ await until(() => g.word !== w || g.attempts === 0); log.push(`after retry joine
 await turn(); w = g.word; await drumN(w.syllables.length + 2); __shot('too-many'); await wait(600);
 await turn(); log.push(`many attempts=${g.attempts}`); await drumN(w.syllables.length);
 // the rest right
-for (let k = 0; k < 20 && !g.finished; k++) {
+for (let k = 0; k < 40 && !g.finished; k++) {
   await until(() => g.finished || (g.word && !g.locked && g.taps === 0));
   if (g.finished) break;
   if (g.word.syllables.length >= 3 && !log.some((l) => l.startsWith('long'))) { log.push(`long ${g.word.display}`); __shot('long-word'); await wait(500); }

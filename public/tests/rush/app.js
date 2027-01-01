@@ -4,7 +4,7 @@
 // Nothing is explained on a card. A new order arrives with its picture and its words written out, the thing it asks for lands on the worktop at that moment, and
 // an arrow points at the next touch for anybody who hesitates (hint). Only what has been heard before comes under a lid.
 //   ?shift=7  opens that shift (7 is the long lunch, 8 the night shift)      ?fresh  as if nobody had played here before      ?go  starts without the card (for checks)
-import { audio, sfx, memory, path, reducedMotion } from '../engine/engine.js';
+import { audio, sfx, memory, path, reducedMotion, first as showMe } from '../engine/engine.js';
 import { recordingOf, usable } from '../engine/recording.js';
 import { loadSentences } from '../engine/sentences.js';
 import { actor, animalActor, FACES } from '../artkit/puppet.js';
@@ -74,12 +74,21 @@ function saying(i, q) {
 }
 const GOLD = '#ffd34d', ROSE = '#ff9a82';
 
+// ---- show me first: a ring round the next right touch for an order that is new, one person at a time (rules.js, ring)
+let ringed = null; const given = new Set();
+function ringAt(c) {
+  if (!running || G.over || c.phase !== 'want') return null; const o = ORDERS[c.order], h = G.hand; if (o.do) return btn[o.do === 'plate' ? 'plate' + c.seat : o.do]; if (h && o.take.includes(h.item)) return btn['seat' + c.seat];
+  const k = o.take.find((q) => G.tops.includes(q) && G.out(q) && (!G.stock[q] || G.stock[q].n)) ?? o.take.find((q) => G.tops.includes(q)); return btn[k && THINGS[k].plated && G.clean < 1 && !(h && THINGS[h.item].plated) ? 'sink' : k];
+}
+const askRing = (c) => { ringed = showMe.ask(c.order, () => ringAt(c)) ? c : null; }, dropRing = (met = false) => { if (!ringed) return; if (met) given.add(ringed.order); showMe.end(met); ringed = null; };
+function ringNext() { if (ringed && (G.seats[ringed.seat] !== ringed || !ringed.ring)) dropRing(); if (ringed) return; const c = G.seats.find((q) => q?.ring && q.phase === 'want' && q.begun); if (c) askRing(c); }
+
 // ---- what the rules say has happened
 const at = (c) => L.seats[c.seat];
 let lastNo = -9; const gone = (was) => (was > 1 ? [{ text: `×${was} gone` }] : []);
 const ON = {
   come({ c }) { const s = at(c); let name; do name = CAST[turn++ % CAST.length]; while ([...crowd.values()].some((v) => v.name === name)); const zoo = guests(), v = zoo.length && turn % 7 === 3 && ![...crowd.values()].some((q) => q.b) ? guest(zoo[(turn / 7 | 0) % zoo.length], c.seat) : person(name, c.seat, personK()), side = s.x > L.w / 2 || (G.seats.length === 1) ? 1 : -1; v.side = side; v.a.t.p.x = side * ((side > 0 ? L.w - s.x : s.x) + 90) / v.k; v.a.go(-v.a.t.p.x * v.k, 300, 'run'); v.in = clock; crowd.set(c.id, v); sfx._noise(.12, .05, 900, 300); },
-  say({ c, order, ms: m }) { speak(order); if (order === 'hot') note('hot', c); else if (c.shown) { if (!hold || hold === c) note(order, c, { more: c.teach ? NOTE[order]?.() : '' }); } else { hold = null; quiet(); if ((kept.told.lid ?? 0) < 3 && (kept.ear[order] ?? 0) < 1 && c.said === 1) { kept.told.lid = (kept.told.lid ?? 0) + 1; tip('You’ve heard this one. Beat the lid!', c); hold = c; } }
+  say({ c, order, ms: m }) { speak(order); if (order !== 'hot' && c.said === 1 && !c.ring && !ringed && given.has(order)) showMe.ask(order, () => null); if (order === 'hot') note('hot', c); else if (c.shown) { if (!hold || hold === c) note(order, c, { more: c.teach ? NOTE[order]?.() : '' }); } else { hold = null; quiet(); if ((kept.told.lid ?? 0) < 3 && (kept.ear[order] ?? 0) < 1 && c.said === 1) { kept.told.lid = (kept.told.lid ?? 0) + 1; tip('You’ve heard this one. Beat the lid!', c); hold = c; } }
     const v = crowd.get(c.id); v?.a.say(m); if (v) v.jump = clock; hit('ask' + c.seat); },
   teach({ c, order }) { hit('ask' + c.seat); note(order, c, { more: NOTE[order]?.() }); hold = c; const o = ORDERS[order]; for (const k of G.tops) if ((o.take?.length === 1 && o.take[0] === k) || o.do === k) { hit(k); after(.12, () => { spray(L.slots[k].x, L.slots[k].y, '#ffd34d', 8); sfx._tone(520, .16, 'triangle', .1, 1.6); }); } },
   early({ c }) { hit('ask' + c.seat); sfx.tick(); tell(c.seat, [{ text: 'Listen first!' }], .9); },
@@ -93,12 +102,14 @@ const ON = {
   give({ c, item }) { const from = drag0 ?? lift(item, true)[0], to = G.s.sit && THINGS[item].plated ? plateAt(c.seat) : { ...chest(c.seat), w: fit(item, 74, 58) }, v = crowd.get(c.id); if (v) v.coming = item; fly(PIC[item], from, to, { land: () => { hit('plate' + c.seat); if (v) { v.coming = null; if (!(G.s.sit && THINGS[item].plated)) v.item = item; else v.dish = item; v.a.hop(1, 16, 80); } sfx._tone(190, .08, 'sine', .22, .6); sfx._noise(.05, .1, 2600, 900); } }); },
   /** Refused: the dish goes all the way to them and comes all the way back, and their bubble says no to it. */
   wrong({ c, item, was }) {
+    if (c === ringed) { dropRing(); askRing(c); }
     const v = crowd.get(c.id), s = at(c); if (v) { v.no = { item: item ?? 'plate', until: clock + 1.15 }; v.a.t.cut(); v.a.joints({ hr: 0, hx: 0 }, 1); v.a.shake(3).face('yuck'); v.mood = null; after(1.2, () => v.a.face('neutral')); } hit('ask' + c.seat); shakeAt['seat' + c.seat] = clock; hold = null; quiet();
     if (item) { const from = lift(item, true)[0], to = { ...chest(c.seat), w: from.w }; fly(PIC[item], from, to, { dur: .13, land: () => { sfx.bump(); sfx._noise(.08, .14, 1200, 300); fly(PIC[item], to, slotAt(item), { dur: .42, arc: 90, spin: 6.28, land: () => hit(item) }); } }); } else sfx.bump();
     const drink = item && ORDERS[c.order].take?.length > 1 && !ORDERS[c.order].take.includes(item); tell(c.seat, [{ text: drink ? 'That’s a drink!' : item ? `Not ${THINGS[item].en}!` : 'Not finished yet!', c: ROSE }, ...gone(was)], 1.4); lastNo = clock; broke(was);
   },
   hot({ c }) { crowd.get(c.id)?.a.face('surprised'); after(.2, () => sfx._noise(.4, .08, 6000, 2500)); },
   paid({ c, order, item, ear, coins, x: k, tried }) {
+    if (c === ringed) dropRing(true); c.ring = false;
     // the ticked sign is not put up while somebody else is speaking under a lid: it would pass for their words
     const v = crowd.get(c.id), s = at(c); if (!hold || hold === c || !G.seats.includes(hold)) { hold = null; if (!G.talk || G.talk.c.shown) { const first = ear && (kept.told.beat ?? 0) < 2; if (first) { kept.told.beat = (kept.told.beat ?? 0) + 1; } note(order, c, { tick: true, more: first ? 'By ear! You beat the lid.' : '' }); if (first) keep = clock + 1.6; } else quiet(); } if (item) kept.plates++; if (ear) for (const id of [ORDERS[order].word ?? THINGS[ORDERS[order].name].word]) memory.seen(id, true, { kind: 'chosen', choices: G.tops.length });
     after(ORDERS[order].do ? .05 : .17, () => { if (!L) return; v?.a.face(ear ? 'joy' : 'smile'); if (ear) { v?.a.hop(k > 2 ? 2 : 1, 34, 95); sfx.step(Math.min(13, G.streak + 1)); setTimeout(() => sfx._tone(1568, .12, 'sine', .07), 70); } else sfx.pop(); tell(c.seat, ear ? [{ text: `By ear ×${k}`, c: GOLD, ear: true }, G.s.lives && G.lives < G.s.lives ? { text: `+${coins}   ${G.streak % 8} of 8`, heart: true } : { text: `+${coins}` }] : tried ? [{ text: 'Second try' }, { text: `+${coins}` }] : c.open ? [{ text: `+${coins}` }] : [{ text: 'Saw it' }, { text: `+${coins}` }]); spray(s.x, L.counter - 40, '#ffd34d', Math.min(16, ear ? 5 + k * 2 : 4), coinAt()); hud(); });
@@ -213,7 +224,7 @@ let idle = 0, forWhom = null; function next() {
 }
 /** Nothing to do but wait for a lid: the arrow in their bubble beckons, because hearing it again lifts the lid sooner. */
 let glowing = null; function glow() { glowing = null; if (!running || clock - idle < 1.8 || G.talk) return; const c = G.seats.filter((q) => q?.phase === 'want' && !q.shown && q.ended !== null && G.t - q.ended > 2.2).sort((a, b) => a.left - b.left)[0]; if (!c || G.seats.some((q) => q?.shown && q.phase === 'want')) return; glowing = c; if ((kept.told.more ?? 0) < 3 && kept.told.asked !== c.id) { kept.told.more = (kept.told.more ?? 0) + 1; kept.told.asked = c.id; hold = c; tip(`Not sure? ${mouse ? 'Click' : 'Tap'} them to hear it again. Twice lifts the lid.`, c); } }
-let pointed = null; function hint() { glow(); pointed = running ? next() : null; if (!pointed) return; const m = /^(seat|plate)(\d)/.exec(pointed), s = m ? L.seats[+m[2]] : L.slots[pointed], X = s.x, up = m?.[1] === 'seat', Y = m ? (up ? L.counter + 14 : L.counter + 14) : s.y - Math.min(s.d * .34, 50), e = calm ? 0 : Math.abs(Math.sin(clock * 5)) * 12;
+let pointed = null; function hint() { if (running) ringNext(); if (showMe.showing) { glowing = pointed = null; return; } glow(); pointed = running ? next() : null; if (!pointed) return; const m = /^(seat|plate)(\d)/.exec(pointed), s = m ? L.seats[+m[2]] : L.slots[pointed], X = s.x, up = m?.[1] === 'seat', Y = m ? (up ? L.counter + 14 : L.counter + 14) : s.y - Math.min(s.d * .34, 50), e = calm ? 0 : Math.abs(Math.sin(clock * 5)) * 12;
   if (!m && forWhom && pointed !== 'sink') { const q = at(forWhom); x.save(); x.lineCap = 'round'; x.setLineDash([1, 13]); x.lineDashOffset = calm ? 0 : clock * 40; for (const [w, c] of [[10, BLACK], [6, GOLD]]) { x.lineWidth = w; x.strokeStyle = c; x.beginPath(); x.moveTo(X, Y - 60); x.quadraticCurveTo((X + q.x) / 2 + (q.x === X ? 26 : 0), Math.min(Y - 60, L.work), q.x, L.counter + 6); x.stroke(); } x.restore(); } // from the dish to the person it is for
   x.save(); x.translate(X, up ? (L.wide ? L.counter + 4 : Y) + e * (L.wide ? .6 : 1) : Y - e); if (up) x.scale(L.wide ? .8 : 1, L.wide ? -.8 : -1); x.beginPath(); x.moveTo(0, 0); x.lineTo(-20, -23); x.lineTo(-8, -23); x.lineTo(-8, -46); x.lineTo(8, -46); x.lineTo(8, -23); x.lineTo(20, -23); x.closePath(); x.lineJoin = 'round'; x.lineWidth = 7; x.strokeStyle = BLACK; x.stroke(); x.fillStyle = '#ffd34d'; x.fill(); x.restore(); }
 function patience(c) { const s = at(c), w = 78, p = Math.max(0, c.left / c.wait), Y = L.counter + 4, X = s.x - w / 2; x.fillStyle = BLACK; rrect(X - 3, Y - 3, w + 6, 14, 7); x.fill(); x.fillStyle = p > .55 ? '#7fb069' : p > .28 ? '#f2b33d' : '#e0533a'; rrect(X, Y, Math.max(8, w * p), 8, 4); x.fill(); }
@@ -263,10 +274,13 @@ function rows() { card.querySelectorAll('[data-say]').forEach((b) => { const l =
 const PAGES = () => `<a href="${path.back_}">All the games</a>`;
 /** Every shift there is so far, with its stars or its best. */
 const shifts = () => `<div class="pick">${Array.from({ length: NIGHT }, (_, i) => i + 1).filter((i) => (i === NIGHT ? golds() >= GOLDS : i <= kept.shift)).map((i) => `<button data-go="${i}"><b>${title(i)}</b><span>${i < LONG ? '★'.repeat(kept.stars[i] ?? 0) + '<s>' + '★'.repeat(3 - (kept.stars[i] ?? 0)) + '</s>' : kept.best[i] ? `Best ${kept.best[i]}` : i === NIGHT ? 'The lids never lift' : 'Until three walk out'}</span></button>`).join('')}</div>`;
-function wire() { rows(); card.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { n = +b.dataset.go; build(); start(); })); card.querySelector('[data-again]')?.addEventListener('click', () => { build(); start(); }); card.querySelector('[data-home]')?.addEventListener('click', () => { build(); open(true); }); card.querySelector('[data-words]')?.addEventListener('click', wordsPage); }
+function wire() { rows(); wireSwitch(); card.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { n = +b.dataset.go; build(); start(); })); card.querySelector('[data-again]')?.addEventListener('click', () => { build(); start(); }); card.querySelector('[data-home]')?.addEventListener('click', () => { build(); open(true); }); card.querySelector('[data-words]')?.addEventListener('click', wordsPage); }
+/** The engine's switch (createShell, first), drawn here because this game has its own start card. */
+const SWITCH = '<button type="button" class="first-switch" role="switch"><i aria-hidden="true"></i><span><b>Show me first</b><small></small></span></button>';
+function wireSwitch() { const b = card.querySelector('.first-switch'); if (!b) return; const draw = () => { b.setAttribute('aria-checked', showMe.on); b.querySelector('small').textContent = showMe.on ? 'New words have a ring round the answer. Then they come back without it.' : 'Off: you are asked from the start.'; }; b.addEventListener('click', () => { showMe.on = !showMe.on; sfx.tap(); draw(); }); draw(); }
 /** The way in. The first time ever it is one sentence and a button; after that, home: where to play, what is known, the way out. */
 function open(home) {
-  running = false; const back = home === true || kept.shift > 1; card.innerHTML = `<div class="sheet"><h1>Lunch Rush</h1>${back ? `<p>${saving()}</p>${shifts()}` : `<p>Everybody is hungry, and everybody orders in Yorùbá.</p>${HOW()}`}${home === true ? '' : `<button class="go start-btn">${back ? `Open ${title(n).toLowerCase()}` : 'Open up'}</button>`}${back ? `<div class="also">${TILES().length ? `<button data-words>Your words</button>` : ''}${PAGES()}</div>` : ''}</div>`;
+  running = false; const back = home === true || kept.shift > 1; card.innerHTML = `<div class="sheet"><h1>Lunch Rush</h1>${back ? `<p>${saving()}</p>${shifts()}` : `<p>Everybody is hungry, and everybody orders in Yorùbá.</p>${HOW()}`}${SWITCH}${home === true ? '' : `<button class="go start-btn">${back ? `Open ${title(n).toLowerCase()}` : 'Open up'}</button>`}${back ? `<div class="also">${TILES().length ? `<button data-words>Your words</button>` : ''}${PAGES()}</div>` : ''}</div>`;
   card.classList.add('on'); wire(); card.querySelector('.go')?.addEventListener('click', start);
 }
 /** What has been asked for so far, to be heard again in peace. */
@@ -277,7 +291,7 @@ const title = (k) => (k === LONG ? 'The long lunch' : k === NIGHT ? 'The night s
 const saving = () => { const b = COMES.find((q) => kept.purse < q.at); return `${kept.purse} coins in all.${b ? ` At ${b.at}: ${b.what}.` : ''}`; };
 const settle = () => { const got = COMES.filter((b) => kept.purse >= b.at && !kept.have[b.id]); for (const b of got) kept.have[b.id] = 1; return got; };
 path.back_ = path.active ? path.back.href : '../';
-function build() { cut(); G = new Shift(shiftOf(n), { ms, ear: kept.ear, heard: kept.heard, me: kept.me, emit: (t, d) => ON[t]?.(d) }); crowd.clear(); for (const l of [later, flyers, bits, pops, leaving, news]) l.length = 0; sec = -1; starsOn = 0; noteT = keep = -9; hold = null; idle = clock; $('line').classList.remove('on'); $('ear').classList.remove('broke'); size(); hud(); tick(); show(); }
+function build() { cut(); dropRing(); G = new Shift(shiftOf(n), { ring: (o) => showMe.on && !given.has(o) && (kept.ear[o] ?? 0) < 3, ms, ear: kept.ear, heard: kept.heard, me: kept.me, emit: (t, d) => ON[t]?.(d) }); crowd.clear(); for (const l of [later, flyers, bits, pops, leaving, news]) l.length = 0; sec = -1; starsOn = 0; noteT = keep = -9; hold = null; idle = clock; $('line').classList.remove('on'); $('ear').classList.remove('broke'); size(); hud(); tick(); show(); }
 function start() { audio.ctx.resume?.().catch(() => {}); cut(); card.classList.remove('on'); if (G.over || G.t > 0) build(); running = true; last = 0; sfx.drum(1.3); if (Q.has('bot')) bot(); }
 function finish() {
   running = false; cut(); const long = !!G.s.lives, s = G.stars(), best = kept.best[n] ?? 0, had = golds(), ok = long || s > 0; Object.assign(kept, { ear: G.ear, heard: G.heard, me: G.me }); kept.stars[n] = Math.max(kept.stars[n] ?? 0, s); kept.best[n] = Math.max(best, G.coins); const before = kept.purse; kept.purse += G.coins; for (const [k, v] of Object.entries(G.caught)) kept.caught[k] = (kept.caught[k] ?? 0) + v; const got = settle(); if (ok) { kept.shift = Math.max(kept.shift, Math.min(LONG, n + 1)); path.done(Math.max(1, s)); } save(); hud();

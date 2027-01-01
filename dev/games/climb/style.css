@@ -62,3 +62,6 @@ kbd { display: inline-block; min-width: 25px; padding: 0 3px; font: inherit; fon
 @media (orientation: landscape) and (min-width: 1200px) and (min-height: 561px) { #word, .bloom { zoom: 1.2; right: calc((50vw + 37.5vh + 14px) / 1.2); top: calc(27vh / 1.2); max-width: calc((50vw - 37.5vh - 28px) / 1.2); } }
 
 #other { width: 100%; min-height: 52px; margin: 0 0 12px; font-size: 18px !important; font-weight: 700 !important; background: #fffaf0; border: 2px solid var(--ink); border-radius: 8px; } #card.end:not(.ready) #other { opacity: 0; }
+
+/* the switch Show me first stands above the play button */
+.first-switch { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); } @media (orientation: landscape) and (max-height: 560px) { .first-switch { bottom: 118px; } } @media (orientation: landscape) and (min-height: 561px) { .first-switch { bottom: 130px; } }

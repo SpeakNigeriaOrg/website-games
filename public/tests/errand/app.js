@@ -5,7 +5,7 @@
 // the thing says its own word and goes back to its place, and Grandma asks again; that request returns two later.
 // Only first tries fill the strip. Late in the full game she asks for two things in a row; either order is fine.
 // Demand: meaning, among many known things at once (no picture to match, no small set of choices).
-import { loadContent, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, finale, shuffle, sleep, el, centre, path, first } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -222,6 +222,14 @@ async function ask(live = () => true) {
   for (let i = 0; i < left.length && live(); i++) { await talk(left[i].audio); if (i < left.length - 1) await sleep(600); }
 }
 
+/** She asks, and the child may answer at once. Show me first: a thing she asks for that is new has the ring (of two, one after the other). */
+function askNow() {
+  const ring = (w) => first.ask(w.id, () => things.find((t) => t.word === w)?.el);
+  turn.ringed = turn.teaching ? null : turn.wants.filter((w) => !turn.got.includes(w)).find(ring) ?? null;
+  if (turn.ringed) queue.shown();
+  return shell.prompt(ask, { answerable: true });
+}
+
 function heart() {
   const r = grandma.getBoundingClientRect();
   const h = document.body.appendChild(el('div', 'heart', '💛'));
@@ -232,6 +240,7 @@ function heart() {
 async function bring(t, dragged) {
   if (shell.locked || !turn || turn.busy) return;
   turn.busy = true;
+  first.end(t.word === turn.ringed);
   shell.lock();
   t.el.classList.add('flying');
   t.el.classList.remove('dragging');
@@ -252,7 +261,7 @@ async function bring(t, dragged) {
     if (turn.got.length < turn.wants.length) {
       await sleep(350);
       turn.busy = false;
-      await shell.prompt(ask, { answerable: true });
+      await askNow();
       return;
     }
     await finishTurn();
@@ -270,8 +279,8 @@ async function bring(t, dragged) {
     turn.missed = true; turn.misses++;
     await sleep(250);
     turn.busy = false;
-    const heard = await shell.prompt(ask, { answerable: true });
-    if (heard && turn.misses >= 2) showDrag(things.find((x) => turn.wants.includes(x.word) && !turn.got.includes(x.word)));
+    const heard = await askNow();
+    if (heard && turn.misses >= 2 && !first.showing) showDrag(things.find((x) => turn.wants.includes(x.word) && !turn.got.includes(x.word)));
   }
 }
 
@@ -350,7 +359,7 @@ async function nextTurn() {
   }
   turn = { wants: req, got: [], missed: false, misses: 0, teaching: false };
   await sleep(500);
-  await shell.prompt(ask, { answerable: true });
+  await askNow();
 }
 
 let teachWord = null, roundWords = [];
@@ -370,6 +379,7 @@ async function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     await Promise.all([SHELF, TABLE, grandma.querySelector('img')].map((i) => i.decode().catch(() => {})));

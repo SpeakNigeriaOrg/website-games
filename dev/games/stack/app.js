@@ -1,6 +1,6 @@
 // Stack the Cloth. A voice says a word; its pieces fall as folded cloths; side by side, in order, they make the word and go. The pile must not reach the top.
 // Rules: rules.js. Words: words.js. Painting: scene.js. Sound: sound.js. Players that are not people: bots.js.
-import { createShell, sfx } from '../engine/engine.js';
+import { createShell, sfx, first as showMe } from '../engine/engine.js';
 import { pool as makePool, plain, apart } from './words.js';
 import { Stall, startLevel, DAY_WORDS } from './rules.js';
 import { choose } from './bots.js';
@@ -46,20 +46,28 @@ const once = (id, html, secs) => { if (told.has(id) || (game.top > 3 && id !== '
   told.add(id); kept.told = [...told]; keep(); tip(html, secs); game.breathe(Math.min(4, .8 + $('tip').textContent.length / 20)); return true; /* and the stall waits while it is read */ };
 function guide(a) { // as a piece appears
   const n = game.built.length, o = game.orders[0], known = game.orders.some((q) => q.word.pieces.includes(a.text));
-  if (game.lesson && n === 0) { if (game.landed === 0) { tip(`${yo(o.word.display)} means ${o.word.gloss.split(',')[0]}. ${mouse ? `Move ${yo(a.text)} where you like, then click.` : `Slide ${yo(a.text)} where you like, then let go.`}`, 99); if (!mouse) wave(); } else if (help()?.length) tip(`Now put ${yo(a.text)} right beside it.`, 99); else { const w = o.word.pieces; tip(`${yo(w[1])} goes on the right of ${yo(w[0])}. Leave it some room.`, 99); } return; }
+  if (game.lesson && n === 0) { if (showMe.showing) tip(`${game.landed ? '' : `${yo(o.word.display)} means ${o.word.gloss.split(',')[0]}. `}${mouse ? `Move ${yo(a.text)} into the ring, then click.` : `Slide ${yo(a.text)} into the ring, then let go.`}`, 99); else if (game.landed === 0) { tip(`${yo(o.word.display)} means ${o.word.gloss.split(',')[0]}. ${mouse ? `Move ${yo(a.text)} where you like, then click.` : `Slide ${yo(a.text)} where you like, then let go.`}`, 99); if (!mouse) wave(); } else if (help()?.length) tip(`Now put ${yo(a.text)} right beside it.`, 99); else { const w = o.word.pieces; tip(`${yo(w[1])} goes on the right of ${yo(w[0])}. Leave it some room.`, 99); } return; }
   const big = a.part && game.orders.find((q) => q.big && q.word.pieces.includes(a.text)); if (big) { const [p, q] = big.word.parts; once('big', `${yo(p.text)} means ${p.gloss.split(',')[0]}, ${yo(q.text)} means ${q.gloss.split(',')[0]}. Put them side by side.`, 9); return; }
   if (a.part && !a.part.audio && once('mute', `${MUTE} ${yo(a.text)} isn't recorded yet, so it comes without its voice.`, 5)) return;
   if (told.has('ear') && game.orders.some((q) => q.said !== null && game.left(q) > 0 && game.left(q) < game.hush(q)) && once('bar', 'Every cloth you put down takes one bit off the gold bar.', 6)) return;
   if (!known) once('stray', `${yo(a.text)} isn't in ${game.orders.length > 1 ? 'these words' : 'this word'}. Put it out of the way.`, 6);
 }
 function wave() { const h = $('hand'); h.classList.add('on'); const { x0, w, floor, ch } = scene.L, y = floor - ch * 2.4; h.getAnimations().forEach((a) => a.cancel()); h.animate([.5, .2, .75, .5].map((u) => ({ transform: `translate(${x0 + w * u - 26}px, ${y}px)` })), { duration: 3200, iterations: Infinity, easing: 'ease-in-out' }); }
-const help = () => { const a = game?.active; if (!a || at !== 'play' || !game.lesson || game.built.length > 1) return null; return game.orders.flatMap((o) => (o.open ?? []).filter((c) => c.now && o.word.pieces[c.i] === a.text)); };
+const help = () => { const a = game?.active; if (!a || showMe.showing || at !== 'play' || !game.lesson || game.built.length > 1) return null; return game.orders.flatMap((o) => (o.open ?? []).filter((c) => c.now && o.word.pieces[c.i] === a.text)); };
+
+// ---- show me first: a ring round the place for this piece, while its word is new. The word is wanted again two words later, with no ring
+let ringing = null; const sole = (o) => (q) => q === o;
+function show(a) {
+  const g = game, mine = g.orders.filter((o) => o.big === !!a.part && o.word.pieces.some((t, i) => t === a.text && !o.have[i])).sort((p, q) => q.have.filter(Boolean).length - p.have.filter(Boolean).length), o = mine[0]; ringing = null; g.ringed = false; if (!o) { showMe.end(false); return; }
+  const x = choose(g, a, sole(o), () => 0, -1); if (!showMe.ask(o.word.id, () => (at === 'play' && g === game && g.active === a ? { x: scene.X(x), y: scene.Y(g.floor({ x, w: a.w })), w: a.w * scene.L.cw, h: scene.L.ch } : null))) return;
+  ringing = o; g.ringed = true; o.ringed = true; o.word.pieces.forEach((_, i) => g.show(o, i)); // its letters too, so it does not count as caught by ear
+}
 
 // ---- what happens on the stall
 const on = {
   order(o) { orderCard(o); for (const p of o.word.parts ?? []) image(p.image); sound.load(o.word.audio); setTimeout(() => { if (game?.orders.includes(o)) speak(o, 'order'); }, game?.built.length ? (o.big ? 900 : 500) : 250); setTimeout(() => game?.said(o), 4000); },
   spawn(a) {
-    scene.spawn(a); const url = a.part ? a.part.audio : pool.sounds.get(a.text); if (!url) note('piece', { silent: 'not recorded yet' }); if (url) sound.say(url, 'piece', { start: a.part?.start ?? 0, alive: () => game?.active === a, onStart: () => note('piece', { sounds_like: rough(a.text) }) });
+    scene.spawn(a); show(a); const url = a.part ? a.part.audio : pool.sounds.get(a.text); if (!url) note('piece', { silent: 'not recorded yet' }); if (url) sound.say(url, 'piece', { start: a.part?.start ?? 0, alive: () => game?.active === a, onStart: () => note('piece', { sounds_like: rough(a.text) }) });
     if (finger && !finger.dead) steer(finger.x); guide(a);
   },
   land(a) { byHand = !!a.dropped; landedAt = performance.now(); scene.land(a); $('hand').classList.remove('on'); },
@@ -76,6 +84,7 @@ const on = {
   roll() { sfx.bump(); once('roll', 'No room there, so it rolled to the nearest gap.', 5); },
   rise(row) { scene.rise(row); sound.rise(); once('rise', 'New cloth comes in from below while your pile is low.', 6); },
   clear(c) {
+    const met = c.hits.find((h) => h.o === ringing); if (met) { showMe.end(); game.back.push({ word: met.o.word, at: game.built.length + 2 }); } ringing = null;
     const g = game, first = c.hits[0], big = c.hits.find((h) => h.o.big); const wait = scene.clear(c), n = g.built.length; tip('');
     for (const h of c.hits) { const el = h.o.el; if (el) { const seat = document.createElement('div'); seat.className = 'seat'; el.replaceWith(seat); h.o.el = null; } }
     setTimeout(() => { if (game !== g) return; sound.flourish(Math.floor(n / 5) + c.chain, !!big || c.hits.some((h) => h.ear)); if (big) scene.bump(); c.hits.forEach((h) => { bloom(h); sound.say(h.o.word.audio, 'built', { start: h.o.word.start, onStart: () => note('built', { ...(h.ear ? { counts_double: h.known ? 'from memory' : 'by ear' } : {}), picture: h.o.word.gloss, sounds_like: rough(h.o.word.display) }) }); }); $('count').firstChild.textContent = g.score; if (c.swept.length > 3) flash(`${c.swept.length} cloths swept away!`, c.swept.length > 6); if (!g.pieces.length && n > 4) flash('All clear!'); $('count').classList.remove('pop'); void $('count').offsetWidth; $('count').classList.add('pop'); }, wait * 1000);
@@ -85,8 +94,8 @@ const on = {
     if (n > 5 && told.has('ear') && !asked) setTimeout(() => once('again', 'Touch a picture to hear its word again.', 5), 1500);
   },
   level(l, quicker) { if (!quicker) return; sound.later(); const s = $('count').querySelector('small'); s.textContent = 'faster!'; s.className = 'fast'; setTimeout(() => { s.textContent = 'points'; s.className = ''; }, 2200); },
-  close() { at = 'fell'; const g = game; finger = null; $('bloom').innerHTML = ''; sound.hush(); tip('Closing time!', 9); scene.close(g.pieces); g.pieces = []; sound.flourish(5, true); setTimeout(() => { if (game === g) finish(g); }, 1900); },
-  over(a) { at = 'fell'; const g = game; finger = null; scene.lost = a; $('bloom').innerHTML = ''; sound.hush(); tip('The pile reached the top.', 9); setTimeout(() => { if (game !== g) return; scene.topple(g.pieces); g.pieces = []; sound.topple(); }, 900); setTimeout(() => { if (game === g) finish(g); }, 2300); },
+  close() { at = 'fell'; showMe.end(false); const g = game; finger = null; $('bloom').innerHTML = ''; sound.hush(); tip('Closing time!', 9); scene.close(g.pieces); g.pieces = []; sound.flourish(5, true); setTimeout(() => { if (game === g) finish(g); }, 1900); },
+  over(a) { at = 'fell'; showMe.end(false); const g = game; finger = null; scene.lost = a; $('bloom').innerHTML = ''; sound.hush(); tip('The pile reached the top.', 9); setTimeout(() => { if (game !== g) return; scene.topple(g.pieces); g.pieces = []; sound.topple(); }, 900); setTimeout(() => { if (game === g) finish(g); }, 2300); },
 };
 scene.onThud = (p, hard) => { if (at === 'play') sound.thud(p.text, hard); };
 /** A few words under the shelf, where nothing falls: what a clear was worth. */
@@ -152,6 +161,6 @@ function frame(now) {
 }
 document.body.dataset.at = 'start'; $('card').innerHTML = '<h1>Stack the Cloth</h1><p>Every cloth is a piece of a Yorùbá word. Put words together, and don\'t let the pile reach the top before closing time.</p>' + (mouse ? '<p class="how"><b>Move</b> the pointer, <b>click</b> to drop.<br>Or <kbd>←</kbd> <kbd>→</kbd> and <kbd>space</kbd>.</p>' : '<p class="how"><b>Slide</b> to choose a place, <b>let go</b> to drop.</p>'); $('card').className = 'on first';
 const painted = (async () => { await Promise.all([document.fonts.load('700 30px Andika'), document.fonts.load('500 15px Andika')]); scene.layout(); scene.prepare(); place(); addEventListener('resize', () => { scene.layout(); place(); fitSlots(); if (game) drawNext(); }); await ready; if (at === 'start') attract(); requestAnimationFrame(frame); })();
-createShell({ kit: false, onStart: async () => { await Promise.all([ready, painted]); start(); }, replay() {} });
+createShell({ kit: false, first: true, onStart: async () => { await Promise.all([ready, painted]); start(); }, replay() {} });
 document.querySelector('.start-btn')?.focus({ preventScroll: true });
 if (DEV) window.__game = { get day() { return day; }, get game() { return game; }, get at() { return at; }, get pool() { return pool; }, get heard() { return heard; }, get ms() { return ms; }, scene, start, x: (c) => scene.X(c) + scene.L.cw / 2, go(n) { still = performance.now() + n; return new Promise((r) => setTimeout(r, n + 30)); } };

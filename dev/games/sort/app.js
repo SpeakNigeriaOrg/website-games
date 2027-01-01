@@ -6,7 +6,7 @@
 // the place shakes its head, the parcel opens just long enough to show the thing and say its word, closes, and
 // comes back two parcels later. Only first-try placements fill the strip. The first parcel of a session is
 // carried by the ghost hand; that thing stays as an example. Demand: meaning from the heard word alone (apply).
-import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path, first } from '../engine/engine.js';
 import { fit, PLACES, PLACE_ORDER, placeOf } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -180,6 +180,7 @@ addEventListener('pointercancel', (e) => release(e, true));
 
 async function drop(p, dragged) {
   turn.busy = true;
+  first.end(p.id === turn.place.id);
   shell.lock();
   sfx.whoosh();
   const t = offsetTo(p.el);
@@ -285,8 +286,9 @@ async function nextTurn() {
     await drop(place, true);
     return;
   }
+  if (first.ask(word.id, () => place.el)) queue.shown();
   const heard = await shell.prompt(async () => { await sleep(150); await say(); }, { answerable: true });
-  if (heard && turn?.helped) await ghost.tap(place.el); // after two misses of this word, the hand shows where it goes
+  if (heard && turn?.helped && !first.showing) await ghost.tap(place.el); // after two misses of this word, the hand shows where it goes
 }
 
 /** The ghost hand presses the parcel and drags it to the place. */
@@ -333,6 +335,7 @@ function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     startRound();

@@ -5,7 +5,7 @@
 // eating on the mat...), the verb plays again, a star fills. Wrong: he goes there, looks puzzled ("?"), the place's
 // own verb plays, he comes back and the asked verb plays again; that verb returns two turns later. Only first tries
 // fill the strip. The first turn of a session is shown by the ghost hand. Demand: a verb's meaning from the word.
-import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, finale, shuffle, sleep, el, centre, path, first } from '../engine/engine.js';
 import { fit, PLACES } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -189,6 +189,7 @@ addEventListener('pointercancel', (e) => release(e, true));
 
 async function go(p, dragged) {
   turn.busy = true;
+  first.end(p === turn.place);
   shell.lock();
   if (!dragged) sfx.whoosh();
   const to = offsetOf(spotOf(p));
@@ -307,8 +308,8 @@ async function wrong(p) {
   turn.missed = true; turn.misses++;
   await sleep(300);
   turn.busy = false;
-  const heard = await shell.prompt(() => say(), { answerable: true });
-  if (heard && turn.misses >= 2) await shell.prompt(() => showDrag(turn.place));
+  const heard = await askNow();
+  if (heard && turn.misses >= 2 && !first.showing) await shell.prompt(() => showDrag(turn.place));
 }
 
 /** The ghost hand drags a see-through boy to the place (teaching turn, or after two misses). */
@@ -346,7 +347,14 @@ async function nextTurn() {
   turn = { word, place: places.find((p) => p.word === word), teaching, busy: false, missed: false, misses: 0, acting: null };
   await sleep(450);
   if (teaching) await shell.prompt(async () => { await say(); await sleep(250); await showDrag(turn.place); await sleep(200); await say(); });
-  else await shell.prompt(() => say(), { answerable: true });
+  else await askNow();
+}
+
+/** The verb is said, and the child may answer at once. Show me first: a new verb's place has the ring. */
+function askNow() {
+  const { place, teaching } = turn;
+  if (!teaching && first.ask(turn.word.id, () => place.el)) queue.shown();
+  return shell.prompt(() => say(), { answerable: true });
 }
 
 function endRound() {
@@ -367,6 +375,7 @@ function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     await Promise.all([kidImg, WALK, ...Object.values(poseImgs)].map((i) => i.decode().catch(() => {})));

@@ -12,7 +12,7 @@ const missing = usable.filter((id) => !g.words.includes(id));
 if (missing.length) throw new Error('focus verbs not in the yard: ' + missing + ' (yard: ' + g.words + ')');
 const expect = Math.max({ 1: 2, 2: 4, 3: 6 }[level], usable.length);
 if (g.places.length !== expect) throw new Error(`level ${level}: ${g.places.length} places, expected ${expect}`);
-const ready = () => until(() => g.finished || (!g.locked && g.want));
+const ready = async () => { await until(() => g.finished || (!g.locked && g.want)); await wait(40); }; // and a frame or two, so that what is on the screen has been drawn
 await ready();
 const asked = new Set();
 let turns = 0, wrongs = 0;

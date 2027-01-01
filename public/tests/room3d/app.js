@@ -5,7 +5,7 @@
 //                answer, every thing goes back to how it was, and often the thing cannot be seen until the stage is turned.
 // What counts: a first answer made after the recording had begun to be heard, out of everything in the room. A missed one comes back.
 // Building blocks: where one thing's name is a recorded part of another's (content/parts.json), hearing the longer name lights the part in both.
-import { createShell, loadContent, audio, sfx, memory, progressStrip, finale, shuffle, path, setPace, reducedMotion, el } from '../engine/engine.js';
+import { createShell, loadContent, audio, sfx, memory, progressStrip, finale, shuffle, path, setPace, reducedMotion, el, first as showFirst } from '../engine/engine.js';
 import { analytics } from '../engine/analytics.js';
 import { recordingOf } from '../engine/recording.js';
 import { turnCue } from '../engine/turncue.js';
@@ -21,7 +21,7 @@ const SLOTS = path.pickLevel([4, 5, 6]), MOST = SLOTS + 5, $ = (id) => document.
 let mode = Q.get('mode') ?? (path.active || (kept.told && kept.met.length >= 8) ? 'do' : 'explore'), names = {}, lines = [], links = [], strip = null, token = 0, seen = [], turn = null, lastSaid = null, turned = false, finished = false, turns = 0, stars = 0, plan = [], ready = null; const LOG = [];
 
 const json = async (f) => (await fetch(KIT + f)).json(), low = (s) => s.normalize('NFC').toLowerCase();
-const shell = createShell({ onStart: start, replay: again, answerable: true, onIdle: idle });
+const shell = createShell({ first: true, onStart: start, replay: again, answerable: true, onIdle: idle });
 ready = load();
 async function load() {
   const [content, exs, timings, parts] = await Promise.all([loadContent({ props: THINGS }), json('examples.json'), json('timings.json'), json('parts.json')]), rows = Object.values(content.props);
@@ -164,11 +164,13 @@ function next(last, owed) {
 }
 
 async function play() {
-  const mine = ++token, on = () => mine === token; finished = false; turns = stars = 0; asked = new Set(); plan = makePlan(); strip = progressStrip(shell, SLOTS); hide(); let last = null; const owed = new Set();
+  const mine = ++token, on = () => mine === token; finished = false; turns = stars = 0; let free = 0; asked = new Set(); plan = makePlan(); strip = progressStrip(shell, SLOTS); hide(); let last = null; const owed = new Set();
   audio.preload(plan.map((p) => p.url)); shell.lock(); speech(''); await room.dadStep(true); if (!on()) return; look();
   if (!kept.told) { hint.textContent = 'Father is talking about something in the room. Find it.'; hint.classList.add('on'); }
-  while (on() && plan.length && stars < SLOTS && turns < MOST) {
+  while (on() && plan.length && stars < SLOTS && turns - free < MOST) {
     const line = next(last, owed), t = (turn = { line, phase: 'ask', misses: 0, lucky: false, wasHidden: !seen.includes(line.id) }); last = line.id; nudges = 0; hide(); let first = null, done = null;
+    // show me first: the ring is on the thing he means, and the stage turns to it if it is out of sight. It earns nothing and comes back without the ring
+    const shown = showFirst.ask(line.id, () => (turn === t && t.phase === 'ask' && seen.includes(line.id) ? room.rectOf(line.id) : null)); if (shown) { free++; if (t.wasHidden) room.view.turnTo(room.yawFor(line.id)); }
     for (;;) {
       const answered = new Promise((r) => { t.res = r; }), before = first; first = null; done ??= shell.decision({ options: THINGS.length, by: 'meaning', targets: () => seen.map(room.rectOf) });
       // open from the first moment: whatever he or the room is saying, an answer cuts it short
@@ -180,8 +182,8 @@ async function play() {
       if (t.misses === 1 && !t.lucky) analytics.miss(); room.shake(id); room.dadNo(); sfx.soft(); name(id); // what was touched is named: that is what it is, and it is not what he said
       first = async (go) => { if (names[id].url) await sound(names[id], go); else await room.wait(500); if (go() && t.misses >= 3) { room.view.turnTo(room.yawFor(line.id)); await room.wait(450); if (go()) room.hop(line.id); } }; // three tries: the stage shows where it is; it earns nothing and comes back
     }
-    turns++; const clean = !t.misses && !t.lucky; if (!kept.told) { kept.told = true; save(); }
-    if (line.credit && !t.lucky) memory.seen(line.id, !t.misses, { kind: 'chosen', choices: THINGS.length }); clean ? sfx.step(stars) : sfx.pop();
+    showFirst.end(t.misses < 6); turns++; const clean = !t.misses && !t.lucky && !shown; if (!kept.told) { kept.told = true; save(); }
+    if (line.credit && !t.lucky && !shown) memory.seen(line.id, !t.misses, { kind: 'chosen', choices: THINGS.length }); clean ? sfx.step(stars) : sfx.pop();
     if (clean) { owed.delete(line.id); stars++; strip.add(); } else { owed.add(line.id); plan.splice(Math.min(plan.length, 2), 0, line); } // a missed one comes back, and counts when it is right
     await found(t, on); if (!on()) return; shell.lock();
     if (turns % 3 && stars < SLOTS && seen.length > THINGS.length - 4) { const y = room.view.yaw > 0 ? -.98 : .98; room.view.turnTo(y); seen = room.visibleAt(y); } // everything was in view: the stage swings to a side, so something is out of sight again
@@ -204,7 +206,7 @@ async function end() {
 
 // ---- which of the two. The button says where it leads
 function set(m) {
-  mode = m; token++; exploring++; turn = null; finished = false; nudges = 0; tookTurn = true; shell.lock(); audio.stop(); room.dadHush(); hide(); speech(''); hint.classList.remove('on'); swipe.classList.remove('on');
+  showFirst.end(false); mode = m; token++; exploring++; turn = null; finished = false; nudges = 0; tookTurn = true; shell.lock(); audio.stop(); room.dadHush(); hide(); speech(''); hint.classList.remove('on'); swipe.classList.remove('on');
   modeBtn.innerHTML = m === 'do' ? '<i>🔍</i>Look around' : '<i>👂</i>Listen';
   if (m === 'do') play(); else { shell.progressEl.innerHTML = ''; lastSaid = null; room.dadStep(false).then(look); shell.unlock(); look(); }
 }

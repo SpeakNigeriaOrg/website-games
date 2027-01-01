@@ -15,7 +15,9 @@ const expected = focus.filter((id) => kit.words.some((w) => w.id === id && ok(w)
 await until(() => g.phase === 'prompt' || g.phase === 'choose');
 if (document.querySelector('.mode-picker')) throw new Error('mode picker shown on the path');
 if (g.mode !== want) throw new Error('mode ' + g.mode + ', wanted ' + want);
-const missing = expected.filter((id) => !g.words.includes(id));
+// a lap has room for 4 words at level 1 and 8 after that: with more focus words than that, it must be full and hold nothing else
+const room = q.get('only') && want !== 'sequence' ? (level === 1 ? 4 : 8) : Infinity, missing = expected.length > room ? [] : expected.filter((id) => !g.words.includes(id));
+if (expected.length > room && (new Set(g.words).size !== room || g.words.some((id) => !expected.includes(id)))) throw new Error('not a full lap of focus words: ' + g.words);
 if (missing.length) throw new Error('focus words not in the lap: ' + missing.join(','));
 await wait(600); window.__shot('approach');
 const road = document.getElementById('road');

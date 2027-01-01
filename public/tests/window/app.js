@@ -8,7 +8,7 @@
 //
 // What counts. An answer is evidence only if the word had been heard: one made before 350 ms of it had sounded plays out in full, but is
 // neither recorded nor credited, and the word comes back. A word missed in this round comes back, and fills its place when it is right (engine.js, Owed).
-import { loadContent, createShell, audio, onTap, memory, progressStrip, finale, shuffle, pick, path, setPace, el } from '../engine/engine.js';
+import { loadContent, createShell, audio, onTap, memory, progressStrip, finale, shuffle, pick, path, setPace, el, first } from '../engine/engine.js';
 import { analytics } from '../engine/analytics.js';
 import { fit, FOODS, ANIMALS, KIN } from './fit.js';
 import { S, C, bubble, layout, setView, paintNear, guest, shutter, setPlates, lift, rattle, rattleLid, carry, nudge, putBack, takeAway, clearTable, crumble, plateBox, windowBox, bubbleAt, gaze, zoomIn, zoomOut, tableTo, knock, wait, hurry, run, step, touched, STAT } from './stage.js';
@@ -29,7 +29,7 @@ function turnDial(which, by, why) { const to = Math.max(0, Math.min(which === 'e
 function noteEar(clean) { dial.first = [...dial.first, clean ? 1 : 0].slice(-8); if (dial.first.length === 8) { const n = dial.first.reduce((a, b) => a + b); if (n >= 7) turnDial('ear', 1, `${n} of 8 right first`); else if (n <= 4) turnDial('ear', -1, `${n} of 8 right first`); } save(); }
 function noteHand(near) { dial.near = [...dial.near, near ? 1 : 0].slice(-8); const n = dial.near.reduce((a, b) => a + b, 0); if (n >= 3) turnDial('hand', -1, `${n} touches beside the plate`); else if (dial.near.length === 8 && n === 0) turnDial('hand', 1, 'eight clean touches'); save(); }
 
-let content, pool = [], strip, turn = null, phase = 'start', owed = new Map(), turns = 0, last = null, inRow = 0, right = new Set(), tail = Promise.resolve(), nags = 0, onOpen = null, round = 0, ended = false, ready = Promise.resolve(), scale = 0;
+let content, pool = [], strip, turn = null, phase = 'start', owed = new Map(), turns = 0, last = null, inRow = 0, right = new Set(), tail = Promise.resolve(), nags = 0, onOpen = null, round = 0, shownTurns = 0, ended = false, ready = Promise.resolve(), scale = 0;
 const word = (id) => content.byId[id], met = (id) => !!memory.read()[id], live = () => S.plates.filter((p) => !p.gone && !p.leaving);
 
 // ---- voice: one at a time, in turn
@@ -55,7 +55,7 @@ function touchWindow(i) {
   if (phase === 'meet') { if (q.shut.p.o < .1 && !q.seen) { q.seen = true; fx.shutter(); q.shut.cut().to(170, { o: 1 }, 'back'); q.guest.t.cut(); q.guest.t.p.drop = 0; q.guest.d.act.pop(q.guest.t); memory.seen(q.guest.id, true, { kind: 'shown' }); name(q.guest.id); if (S.slots.every((s) => s.seen)) onOpen?.(); } else if (S.clock > S.talkUntil) { q.guest.d.act.joy(q.guest.t.cut()); name(q.guest.id); } return; }
   if (phase === 'ask') answer(i); else knock(i);
 }
-function answer(x) { const t = turn; if (!t?.res) return; const r = t.res; t.res = null; phase = 'busy'; t.heard ??= t.onset != null && performance.now() - t.onset >= HEARD_MS || (DEV && Q.has('early')); fx.touch(); shell.lock(); bubble.cut().to(90, { s: 0 }, 'in'); r(x); sync(); }
+function answer(x) { const t = turn; if (!t?.res) return; const r = t.res; t.res = null; first.end((S.mode === 'who' ? S.slots[x].guest.id : x.food) === t.id); phase = 'busy'; t.heard ??= t.onset != null && performance.now() - t.onset >= HEARD_MS || (DEV && Q.has('early')); fx.touch(); shell.lock(); bubble.cut().to(90, { s: 0 }, 'in'); r(x); sync(); }
 // a touch that lands beside a plate goes to the nearest one, as far as the hand dial allows; one on a guest hears it again
 document.getElementById('a').addEventListener('pointerdown', (e) => {
   if (phase === 'end') { hurry(); return; } if (S.mode === 'who' || !live().length) return; let best = null, bd = 1e9; for (const p of live()) { const d = Math.hypot(e.clientX - p.home[0], e.clientY - p.home[1]) / (p.d / 2); if (d < bd) { bd = d; best = p; } }
@@ -64,7 +64,9 @@ document.getElementById('a').addEventListener('pointerdown', (e) => {
 
 // ---- asking. The prompt can be answered at any moment while it plays
 function ask(t) {
-  turn = t; phase = 'ask'; S.speaker = t.slot; sync(); idleAt = S.clock + 3200; __log('open', t.id);
+  turn = t; phase = 'ask'; S.speaker = t.slot; sync();
+  if (first.ask(t.id, () => (S.mode === 'who' ? windowBtn[S.slots.findIndex((q) => q.guest.id === t.id)] : plateBtn[live().find((p) => p.food === t.id)?.i]))) t.shown = true;
+  idleAt = S.clock + 3200; __log('open', t.id);
   const done = new Promise((r) => { t.res = r; }); shell.prompt(t.say, { answerable: true }); return done;
 }
 const swell = () => bubble.cut().to(170, { s: 1, r: 0 }, 'whip'), settle = (t) => { if (phase === 'ask' && turn === t) bubble.to(160, { s: .8 }, 'io'); };
@@ -75,7 +77,9 @@ const calls = (t) => async (on_ = () => true) => { S.speaker = null; swell(); C.
 
 /** The turn is over: what it proved, what it earned. n: how many could have been touched. */
 function credit(t, n) {
-  turns++; last = t.id; const clean = !t.missed; (shell.stats.decisions ??= []).push({ t: Math.round(performance.now()), options: t.heard ? n : 0, by: t.heard ? 'meaning' : 'none' });
+  turns++; last = t.id;
+  if (t.shown) { shownTurns++; (shell.stats.decisions ??= []).push({ t: Math.round(performance.now()), options: 0, by: 'none' }); owed.set(t.id, { left: 1, shown: true }); return false; } // Show me first: nothing was asked yet, so it is owed
+  const clean = !t.missed; (shell.stats.decisions ??= []).push({ t: Math.round(performance.now()), options: t.heard ? n : 0, by: t.heard ? 'meaning' : 'none' });
   if (!t.heard) { owed.set(t.id, { left: Math.max(1, owed.get(t.id)?.left ?? 0) }); return false; }
   memory.seen(t.id, clean, { kind: 'chosen', choices: n }); noteEar(clean); inRow = clean ? 0 : inRow + 1;
   if (!clean) { analytics.miss(); owed.set(t.id, { left: 1 }); return false; }
@@ -130,6 +134,7 @@ async function call(want, sure = false) {
   if (turns) for (const q of S.slots) { q.guest.t.p.drop = 200; q.guest.d.act.peek(q.guest.t.to(160, { drop: 0 }, 'back')); }
   if (S.slots.some((q) => !met(q.guest.id))) { // the first meeting: open them, and hear who it is
     phase = 'meet'; sync(); __log('open', 'meet'); idleAt = S.clock + 2500; const all = new Promise((r) => { onOpen = r; }); shell.unlock(); await all; onOpen = null; await wait(20); await tail; await wait(160);
+    phase = 'busy'; sync(); // from here a tap may not open a window again: the question comes next
     for (const q of S.slots) { q.guest.d.act.duck(q.guest.t.cut()); q.shut.cut().to(160, { o: 0 }, 'in'); q.seen = false; } fx.shut(); await wait(170); for (const q of S.slots) q.guest.d.act.peek(q.guest.t); await wait(120);
   }
   const id = sure && want ? want : pick(S.slots).guest.id, t = { id, slot: null, missed: false }; t.say = calls(t); await tail;
@@ -155,21 +160,22 @@ async function both() {
   // both say what they want; the one with the bubble was the last to speak, and eats first
   const first = Math.random() * 2 | 0; let told = false;
   await serve(first, a, n, { next: b, say(t) { const mine = asks(t, first, a), theirs = asks(t, 1 - first, b); return async (on = () => true) => { if (!told) { told = true; await theirs(on); if (!on()) return; await wait(120); } if (on()) await mine(on); }; } });
-  if (turns < MOST_TURNS) await serve(1 - first, b, n - 1);
+  if (turns < mostTurns()) await serve(1 - first, b, n - 1);
 }
 
-async function feed(add, want) {
+async function feed(add, want, sure = false) {
   if (S.mode !== 'close') { phase = 'busy'; clearTable(); sync(); await zoomIn(Math.random() * 2 | 0); }
-  const foods = await table(plates(add), want), id = pick(askable(foods)); await serve(0, id, foods.length); // want: a missed word is on the table again, but its being there does not say that it is the one
+  const foods = await table(plates(add), want), id = sure ? want : pick(askable(foods)); await serve(0, id, foods.length); // want: a missed word is on the table again, but its being there does not say that it is the one
 }
 /** Which of `ids` may be asked for: every plate on the table, so that nothing can be ruled out by eye. Only a word still owed must wait for another. */
 const askable = (ids) => { const l = ids.filter((id) => id !== last || !owed.has(id)); return l.length ? l : ids; };
 /** A word that is owed, once another word has come between. */
 const due = () => [...owed].filter(([id]) => id !== last).map(([id]) => id)[0];
-const again = (id) => (ANIMALS.includes(id) ? call(id) : feed(1, id));
+const again = (id) => { const sure = !!owed.get(id)?.shown; return ANIMALS.includes(id) ? call(id, sure) : feed(1, id, sure); }; // a word only shown is asked for certain
+const mostTurns = () => MOST_TURNS + shownTurns; // a turn that showed the answer is not one of them
 
 async function play() {
-  const mine = ++round, on = () => mine === round && turns < MOST_TURNS; turns = 0; owed = new Map(); right = new Set(); last = null; inRow = 0; ended = false; strip = progressStrip(shell, SLOTS, ''); analytics.turns(SLOTS);
+  const mine = ++round, on = () => mine === round && turns < mostTurns(); turns = shownTurns = 0; owed = new Map(); right = new Set(); last = null; inRow = 0; ended = false; strip = progressStrip(shell, SLOTS, ''); analytics.turns(SLOTS);
   const foods = FOODS.map(word).filter((w) => w && fit.canUse(w)), order = path.active ? path.choose(foods, foods.length, memory.order(foods)) : memory.order(foods), known = order.filter((w) => met(w.id)), size = path.pickLevel([4, 5, known.length < 5 ? 5 : 8]);
   // never a table full of strangers: two new foods a round once some are known, five in a first round
   let fresh = known.length < 2 ? 5 : 2; pool = []; for (const w of order) if (pool.length < size && (met(w.id) || path.focus.includes(w.id) || fresh-- > 0)) pool.push(w.id);
@@ -207,6 +213,7 @@ S.tick = () => {
 };
 
 const shell = createShell({
+  first: true,
   answerable: true, lockBudget: 2000,
   onStart: async () => { shell.lock(); try { content = await loadContent({ voices: fit.voices }); } catch (e) { console.error('the kit did not load', e); return; } audio.preload([...FOODS, ...ANIMALS].map((id) => word(id)?.audio)); play(); },
   replay: (on) => (phase === 'ask' ? turn?.say(on) : null),

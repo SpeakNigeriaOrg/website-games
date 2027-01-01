@@ -5,7 +5,7 @@
 // and speak again. Only clean turns count; a missed scene comes back two scenes later.
 // Listening test: the balloons look identical and carry no text; which phrase fits is only in the audio.
 // Distractors are only phrases that clearly do not fit the scene (e.g. never pẹ̀lẹ́ against a spill).
-import { loadContent, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, onTap, centre, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, onTap, centre, path, first } from '../engine/engine.js';
 import { fit, SCENES } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -100,6 +100,7 @@ async function choose(b) {
   if (shell.locked || !balloons.includes(b)) return;
   if (!shell.heard()) queue.lucky(); // the balloons look alike: before one has spoken there is nothing to choose by
   answer(b.right);
+  first.end(b.right);
   shell.lock();
   sfx.tap();
   await speak(b);
@@ -118,10 +119,11 @@ async function choose(b) {
   animate(x.el, [{ transform: `translate(${rx.left - x.el.getBoundingClientRect().left}px, ${rx.top - x.el.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 400, fill: 'none' });
   await animate(y.el, [{ transform: `translate(${ry.left - y.el.getBoundingClientRect().left}px, ${ry.top - y.el.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 400, fill: 'none' });
   answer = shell.decision({ options: 2 });
+  ringRight();
   await shell.prompt(async (live) => {
     await sleep(200);
     await balloonsSpeak(live);
-    if (live() && misses >= 2) await ghost.tap(balloons.find((q) => q.right).el);
+    if (live() && misses >= 2 && !first.showing) await ghost.tap(balloons.find((q) => q.right).el);
   }, { answerable: true });
 }
 
@@ -153,6 +155,9 @@ function heartBurst() {
   }
 }
 
+/** Show me first: the balloon that fits has the ring while its phrase is new. */
+function ringRight() { if (first.ask(sc.phrase, () => balloons.find((b) => b.right)?.el)) queue.shown(); }
+
 async function nextScene() {
   sc = queue.next();
   if (!sc || queue.finished) {
@@ -166,10 +171,11 @@ async function nextScene() {
   await leadIn();
   await showBalloons();
   answer = shell.decision({ options: 2 });
+  ringRight();
   await shell.prompt(async (live) => {
     await sleep(250);
     await balloonsSpeak(live);
-    if (live() && teaching) await ghost.hoverEach(balloons.map((q) => q.el), 600);
+    if (live() && teaching && !first.showing) await ghost.hoverEach(balloons.map((q) => q.el), 600);
   }, { answerable: true });
 }
 
@@ -189,6 +195,7 @@ function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     startRound();

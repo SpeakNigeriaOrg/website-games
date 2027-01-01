@@ -8,7 +8,7 @@
 // the compound comes back two items later. Only first-try turns fill the strip. Replay: the parts again, then the
 // two pictures bob (both, never one). The first turn is taught by the ghost hand and does not count.
 // The finale shows the pot and what was built this round: each compound's picture with its parts small beside it.
-import { HEARD_MS, loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, path } from '../engine/engine.js';
+import { HEARD_MS, loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, path, first } from '../engine/engine.js';
 import { fit, partsOf, clean, FOILS } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -221,8 +221,10 @@ async function brew() {
     t.answer = shell.decision({ options: t.choices.length, by: 'none' }); // the parts are pictures and so is the whole: no word is needed
   });
   if (t === turn && t.early) { t.openAt -= HEARD_MS; return choose(t.early); }
+  // show me first: the ring is on the whole word
+  if (t === turn && !t.teaching && first.ask(t.target.id, () => t.choices.find((c) => c.word === t.target).el)) queue.shown();
   // teaching turn: the ghost hand shows the whole word. It does not count.
-  if (t === turn && (t.teaching || (path.only && !built.length && !t.missed && words[0] === t.target))) ghost.tap(t.choices.find((c) => c.word === t.target).el);
+  if (t === turn && !first.showing && (t.teaching || (path.only && !built.length && !t.missed && words[0] === t.target))) ghost.tap(t.choices.find((c) => c.word === t.target).el);
 }
 
 /** Tapping a part says it again (between turns' prompts only). */
@@ -241,6 +243,7 @@ async function choose(c) {
   sfx.tap();
   const right = turn.choices.find((x) => x.word === turn.target);
   turn.answer?.(c === right);
+  first.end(c === right);
   if (c === right) {
     await celebrate(right);
     await tellOf(turn.target);
@@ -349,6 +352,7 @@ function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     trail = await onTrail;

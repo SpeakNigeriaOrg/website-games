@@ -51,6 +51,8 @@ export function createStreet(canvas) {
     clearShops() { for (const h of shops) { h.on = false; h.g.visible = h.sign.visible = h.pad.visible = false; } }, clearCars() { for (const c of cars) { c.on = false; c.m.visible = false; } },
     sparkle(x, y, s, n = 24) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, u = 1 + Math.random() * 4; bits[bitAt++ % 60] = { p: [x, y, -s], v: [Math.cos(a) * u, 2 + Math.random() * 5, Math.sin(a) * u], life: 1 }; } },
     screenOf(h) { one.copy(h.board.getWorldPosition(one)); one.applyMatrix4(cam.matrixWorldInverse); one.x += lean.value.x * one.z * one.z; one.y += lean.value.y * one.z * one.z; one.applyMatrix4(cam.projectionMatrix); return [(one.x + 1) / 2 * W, (1 - one.y) / 2 * H]; },
+    /** The round picture board of a shop on the page, { x, y, w, h }; null behind us. */
+    boxOf(h) { const [X, Y] = api.screenOf(h), d = h.s + cam.position.z; if (d < 1) return null; const r = 2.12 * (H / 2) / Math.tan(cam.fov * Math.PI / 360) / d; return { x: X - r, y: Y - r, w: r * 2, h: r * 2 }; },
     traffic(kindAt, lane, s, v) { const c = cars.find((q) => !q.on && q.kind === kindAt) ?? cars.find((q) => !q.on); if (!c) return; Object.assign(c, { on: true, lane, s, v, x: lane * LANE }); c.m.visible = true; c.m.rotation.y = 0; if (c.kind === 'goat') { c.v = 0; c.x = (lane || 1) * 6; c.m.rotation.y = lane > 0 ? Math.PI / 2 : -Math.PI / 2; } },
     draw(dt) {
       time += dt; const target = S.parked ? 0 : S.want * (S.hurt > 0 ? 0.4 : 1); S.v += (target - S.v) * Math.min(1, dt * (S.parked ? 7 : S.hurt > 0 ? 8 : 1.7)); S.s += S.v * dt; S.hurt = Math.max(0, S.hurt - dt); S.joy = Math.max(0, S.joy - dt * 0.8); S.no = Math.max(0, S.no - dt * 1.5);

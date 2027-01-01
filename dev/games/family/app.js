@@ -6,7 +6,7 @@
 // When the right one is found the name is said again and each part lights what it means: the step, the parent, the person.
 // Tapping somebody else teaches: they say who they are, their own parts light up, and the photographer asks again. A name found only
 // that way is called again later, and its picture goes on the strip once it has been found without help (the engine's Queue).
-import { HEARD_MS, loadContent, path, createShell, sfx, Queue, memory, progressStrip, finale, shuffle, pick, realTime, setPace, confetti } from '../engine/engine.js';
+import { HEARD_MS, loadContent, path, createShell, sfx, Queue, memory, progressStrip, finale, shuffle, pick, realTime, setPace, confetti, first as showFirst } from '../engine/engine.js';
 import { phrase, preload } from '../engine/sentence.js';
 import { PARENTS, KIN, fit } from './fit.js';
 import { person, courtyard, step } from './people.js';
@@ -46,14 +46,16 @@ const area = (p) => { const near = (d, far) => Math.min(far, ...folk.filter((q) 
 /** The first part of an aunt's or uncle's name says only older or younger; nobody can be found by it. The second must have begun too. */
 const heardEnough = () => shell.heard(1, HEARD_MS + (want?.age ? (want.at ? want.at[1] - want.at[0] : 0.55) * 1000 : 0));
 const decide = () => (want.answer = shell.decision({ options: folk.length, targets: () => folk.map(area) }));
-async function call(p) { want = p; missed = 0; turn++; calls++; shell.question(); decide(); let done; const end = new Promise((r) => (done = r)); want.done = done; ask(); await end; }
+/** Show me first: the ring is on the person who was called. */
+const ring = () => { const p = want; if (showFirst.ask(p.id, () => (phase === 'ask' && want === p ? { x: p.x - L.h * 0.34, y: p.y - L.h * 1.1, w: L.h * 0.68, h: L.h * 1.12 } : null))) queue.shown(); };
+async function call(p) { want = p; missed = 0; turn++; calls++; shell.question(); decide(); ring(); let done; const end = new Promise((r) => (done = r)); want.done = done; ask(); await end; }
 
 async function choose(p) {
-  if (phase !== 'ask' || !want) return; shell.touched(); const mine = ++turn; asking = 0; if (!missed && !heardEnough()) queue.lucky(); want.answer(p === want); shell.lock(); phase = 'busy'; // touched before the name was called: a guess
+  if (phase !== 'ask' || !want) return; shell.touched(); const mine = ++turn; asking = 0; if (!missed && !heardEnough()) queue.lucky(); want.answer(p === want); showFirst.end(p === want); shell.lock(); phase = 'busy'; // touched before the name was called: a guess
   if (p === want) {
     flash = 1; sfx._noise(0.09, 0.3, 6000, 2500); setTimeout(() => sfx._noise(0.06, 0.2, 3000, 1200), 90); navigator.vibrate?.(15); p.joy = 1; const pic = snap(p); if (queue.done()) strip.add(`<img src="${pic}" alt="">`); queue.remember(p.id); if (!known.includes(p)) known.push(p);
     await realTime(260); if (quick) { await realTime(240); } else { sfx.cheer(); await name(p, true); } if (mine === turn) { const d = want.done; want = null; phase = 'idle'; d(); }
-  } else { if (missed++ === 0) queue.miss(); p.joy = 0.5; await name(p, true); if (mine !== turn) return; await realTime(300); if (mine === turn) { decide(); ask(); } }
+  } else { if (missed++ === 0) queue.miss(); p.joy = 0.5; await name(p, true); if (mine !== turn) return; await realTime(300); if (mine === turn) { decide(); ring(); ask(); } }
 }
 /** The photograph: that person, cut from the picture on the screen. */
 function snap(p) { const c = document.createElement('canvas'), d = canvas.width / W, s = L.h * 0.62; c.width = c.height = 96; c.getContext('2d').drawImage(canvas, (p.x - s / 2) * d, (p.y - L.h * 1.12) * d, s * d, s * d, 0, 0, 96, 96); return c.toDataURL('image/jpeg', 0.85); }
@@ -76,6 +78,6 @@ async function round() {
 }
 canvas.addEventListener('pointerdown', (e) => { const p = folk.filter((q) => q.in > 0.6).map((q) => [Math.hypot((e.clientX - q.x) / (L.wide ? 0.55 : 0.8), e.clientY - (q.y - L.h * 0.5)), q]).sort((a, b) => a[0] - b[0])[0]; if (p && p[0] < L.h * 0.62) choose(p[1]); else if (Math.abs(e.clientX - W / 2) < 60 && e.clientY > (L.wide ? 0.66 : 0.85) * H) shell.doReplay(); });
 let at = -1; addEventListener('keydown', (e) => { if (phase !== 'ask' || document.querySelector('.start-overlay, .finale')) return; const row = [...folk].sort((a, b) => a.x - b.x || a.y - b.y); if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { at = (at + (e.key === 'ArrowLeft' ? -1 : 1) + row.length) % row.length; row.forEach((p, i) => (p.glow = i === at ? 2 : 0)); } else if ((e.key === ' ' || e.key === 'Enter') && row[at]) { e.preventDefault(); choose(row[at]); } });
-const shell = createShell({ onStart: async () => { byId = { ...(await loadContent({ voices: 'any' })).byId }; if (!byId[PARENTS.baba.id]) { const c = await (await fetch('../content/content.json')).json(), w = c.words.find((q) => q.id === PARENTS.baba.id); byId[w.id] = { ...w, audio: new URL(media('../content/' + w.audio), location.href).href }; } byId[PARENTS.baba.id] = { ...byId[PARENTS.baba.id], play: PARENTS.baba.play }; preload([PARENTS.baba.id, PARENTS.iya.id, ...KIN.map((k) => k.id)].map((i) => byId[i]).filter(Boolean)); round(); }, answerable: true, replay: async () => { if (want) { turn++; await ask(); } }, onIdle: () => { if (phase === 'ask') { turn++; ask(); } } });
+const shell = createShell({ first: true, onStart: async () => { byId = { ...(await loadContent({ voices: 'any' })).byId }; if (!byId[PARENTS.baba.id]) { const c = await (await fetch('../content/content.json')).json(), w = c.words.find((q) => q.id === PARENTS.baba.id); byId[w.id] = { ...w, audio: new URL(media('../content/' + w.audio), location.href).href }; } byId[PARENTS.baba.id] = { ...byId[PARENTS.baba.id], play: PARENTS.baba.play }; preload([PARENTS.baba.id, PARENTS.iya.id, ...KIN.map((k) => k.id)].map((i) => byId[i]).filter(Boolean)); round(); }, answerable: true, replay: async () => { if (want) { turn++; await ask(); } }, onIdle: () => { if (phase === 'ask') { turn++; ask(); } } });
 shell.lock(); layout(); addEventListener('resize', layout); let prev = performance.now(); requestAnimationFrame(function f(t) { const dt = Math.min(0.05, Math.max(0, (t - prev) / 1000)); prev = t; draw(dt); requestAnimationFrame(f); });
 window.__game = { get phase() { return phase; }, get heard() { return heardEnough(); }, get clean() { return queue?.clean ?? 0; }, get want() { return want && { id: want.id, x: want.x, y: want.y - L.h * 0.5 }; }, get folk() { return folk.map((p) => ({ id: p.id, x: p.x, y: p.y - L.h * 0.5 })); }, get lit() { return { ...lit, parent: lit.parent?.id, who: lit.who?.id }; }, get calls() { return calls; } };

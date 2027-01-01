@@ -1,7 +1,7 @@
 // Talking Drum. The voice says a word, the drum plays its tune, and you answer on your drum, in time.
 // Rules: play.js. Words: words.js. Painting: scene.js, dancers.js. Sound: sound.js.
 //   ?piece=1..6 or ?piece=dance   straight to it      ?still   the song moves only when window.__game.go(ms) says so
-import { createShell } from '../engine/engine.js';
+import { createShell, first as showMe } from '../engine/engine.js';
 import { load, PIECES, FIRST, MORE } from './words.js';
 import { Play, planPiece, planDance, starsFor, knownOf, windows, GAP, NIGHT } from './play.js';
 import { makeScene, COL, LANE } from './scene.js';
@@ -58,10 +58,16 @@ const voiceLog = (w) => ({ voice: (w.audio.match(/([0-9a-f]{6})[0-9a-f-]*\.mp3$/
 /** While the drum asks: the word it says in each bar. After a wrong guess it plays that word's own tune once, so the two can be heard side by side. */
 const barWord = (u, bar) => u.says?.[bar] ?? u.item;
 
+/** Show me first: a ring round the next drum to strike (or the card to choose), the first time a word comes up. What is shown is not counted (play.js, ringed), and the word comes back without it. */
+function show(u) {
+  const ids = (u.item.parts ?? [u.item]).map((w) => w.id), pad = (tone) => { const [a, top, w] = scene.L.pads[0], h = scene.L.padH; return { x: a, y: top + ['high', 'mid', 'low'].indexOf(tone) * h + 3, w, h: h - 6 }; };
+  return showMe.ask(ids, () => { if (play?.turn !== u || u.done) return null; if (u.kind === 'which') { const i = S.cards?.findIndex((c) => c.item === u.item) ?? -1; if (i < 0 || now < u.start + u.item.tones.length * u.unit * u.beat) return null; const [X, Y, w, h] = scene.cardBox(i, S.cards.length); return { x: X - w / 2, y: Y - h / 2, w, h }; }
+    const s = play.finding(u) && now >= u.openAt - 0.1 && u.strokes.find((q) => q.state === 'ahead'); return s ? pad(s.tone) : null; });
+}
 const lantern = (w, open, lane) => w.syl.map((text, i) => ({ text, tone: w.tones[i], at: lane === null ? LANE[w.tones[i]] : lane, open, state: 'ahead' }));
 /** A turn begins: what hangs in the air, and everything that will happen in it, as [time, what to do]. */
 function turn(u) {
-  const b = u.beat, at = (q) => u.start + q * b, w = u.item; moments = []; hops = []; S.want = null; S.quiet = u.kind === 'touch'; S.yours = /touch|which|same|solo|rest/.test(u.kind); $('run').hidden = !($('done').hidden = u.kind !== 'solo'); S.cards = null; S.tint = u.help === 'see'; S.ball = null; for (const q of w?.parts ?? (w ? [w] : [])) { image(q); if (!STILL) sound.fetchVoice(q.audio); }
+  const b = u.beat, at = (q) => u.start + q * b, w = u.item; showMe.end(false); u.ringed = /^(word|which)$/.test(u.kind) && show(u); moments = []; hops = []; S.want = null; S.quiet = u.kind === 'touch'; S.yours = /touch|which|same|solo|rest/.test(u.kind); $('run').hidden = !($('done').hidden = u.kind !== 'solo'); S.cards = null; S.tint = u.help === 'see'; S.ball = null; for (const q of w?.parts ?? (w ? [w] : [])) { image(q); if (!STILL) sound.fetchVoice(q.audio); }
   $('bar').hidden = dance; $('bar').firstChild.style.width = `${Math.round((play.plan.progress ?? 0) * 100)}%`;
   if (u.kind === 'count') { scene.clear(); card(null); if (u.topic) kept.told = [...new Set([...(kept.told ?? []), u.topic])], keep(); if (first && !kept.begun) { kept.begun = true; keep(); } say(dance ? 'Keep them dancing till morning! Get a tune wrong and somebody goes home.' : TELL[u.topic] ?? NEW.count); return; }
   S.dawn = dance ? Math.min(1, play.turns.length / NIGHT) : 0;
@@ -76,12 +82,12 @@ function turn(u) {
   if (u.kind === 'touch') { say(TOUCH[w.tones[0]](w.display)); moments.push([at(u.layout.voice[0].at) + 0.35, () => { S.want = w.tones[0]; }]); return; }
   u.layout.drum.forEach((d, i) => { hops.push([at(d.at), d.i, false]); moments.push([at(d.at), () => { if (!i) sound.say({ t: now, drum: pitch(w.tones) }); const l = S.lanterns[d.i]; if (l.state === 'ahead') { l.flash = 1; l.pop = 0.8; } scene.hit(d.tone); S.press = { tone: d.tone, a: 0.9 }; }]); });
   say(u.last ? 'One last time, all by ear.' : w.line && u.help === 'see' ? 'A whole sentence now.' : w.pair ? 'Two words. Listen…' : u.help === 'ear' ? 'Listen: only the voice.' : 'Listen…');
-  moments.push([u.openAt - 0.1, () => { if (!play.finding(u) || u.note) return; S.yours = true; S.flash = 1; if (!u.taps) say(NEW[topic], true); }]);
+  moments.push([u.openAt - 0.1, () => { if (!play.finding(u) || u.note) return; S.yours = true; S.flash = 1; if (!u.taps) say(u.ringed ? 'Strike the drum with the ring round it. Take your time.' : NEW[topic], true); }]);
   if (first && u.help === 'see' && !w.line) moments.push([u.openAt + 1.2, () => { u.showMe = true; hint(u); }]);
   moments.sort((p, q) => p[0] - q[0]);
 }
 /** Light the drum that is wanted next: at the very start, and for somebody who has missed the same stroke twice. */
-function hint(u) { const s = play.finding(u) && u.strokes.find((q) => q.state === 'ahead'); S.want = s && (u.showMe || s.tries > 1) ? s.tone : null; }
+function hint(u) { const s = play.finding(u) && u.strokes.find((q) => q.state === 'ahead'); S.want = s && !showMe.showing && (u.showMe || s.tries > 1) ? s.tone : null; }
 /** The tune is found: now the lanterns hang at their heights, and the ball counts two beats in and lands on each on the beat. */
 function inTime(u) {
   const b = u.beat; hops = [[u.timedAt - 2 * b, -1, true], [u.timedAt - b, -1, true], ...u.strokes.filter((s) => s.rep === 1).map((s) => [s.at, s.i, true])]; moments.push([Math.max(now + 0.45, u.timedAt - 2 * b), () => { u.note = null; S.want = null; S.flash = 1; S.lanterns.forEach((l) => { l.state = 'ahead'; }); say('Now in time, with the ball!', true); }]); moments.sort((p, q) => p[0] - q[0]);
@@ -116,8 +122,9 @@ const HAPPENS = {
   astray(s, tone) { const u = play.turn, l = S.lanterns[s.i]; scene.ghost(s.i, tone, s.tone); l.shake = 1; if (u.kind === 'touch') { S.want = s.tone; return; } const hid = !l.open; l.open = true; l.at = LANE[s.tone]; l.state = 'ahead'; note(u, (hid ? WAS : HOW)[s.tone](l.text), s); hint(u); streak(); },
   again(u) { sound.hush(); const v = u.layout.voice, t0_ = sound.ctx.currentTime + 0.05; v.forEach((q) => { if (!STILL) sound.voice(q.item, t0_ + (q.at - v[0].at) * u.beat); sound.say({ t: +(now + (q.at - v[0].at) * u.beat).toFixed(2), ...voiceLog(q.item) }); }); if (u.saidAgain > 1 && !u.note) { u.showMe ||= u.help === 'see'; hint(u); } },
   asleep(u) { S.quiet = true; say(NEW.rest, true); }, awake(u) { S.quiet = false; say(''); }, bored(u) { S.people = play.people; S.joy = 0; S.still = 1.6; if (!u.note) say('Somebody got tired of waiting.'); },
-  found(u) { card(u.item); if (S.people !== play.people) { S.people = play.people; S.joy = 0; S.still = 1.2; } if (u.known) { S.joy = Math.max(S.joy, 0.35); say(u.help === 'see' ? 'You found it!' : 'You knew it!', true); } inTime(u); },
+  found(u) { if (u.ringed) showMe.end(); card(u.item); if (S.people !== play.people) { S.people = play.people; S.joy = 0; S.still = 1.2; } if (u.known) { S.joy = Math.max(S.joy, 0.35); say(u.ringed ? 'That is its tune!' : u.help === 'see' ? 'You found it!' : 'You knew it!', true); } inTime(u); },
   answered(u, item, ok) {
+    if (u.ringed) { showMe.end(ok); if (!ok) show(u); }
     const c = S.cards.find((q) => q.item === item), box = (q) => scene.cardBox(S.cards.indexOf(q), S.cards.length); S.people = play.people;
     if (u.kind === 'same') { S.joy = 0.8; u.logged = 1e9; S.cards.forEach((q) => { q.right = true; const [x, y] = box(q); scene.spark(x, y, '#ffe08a', 16, 260); }); say(`${u.options.map((o) => yo(o.display)).join(' or ')}? Either! They share one tune, and the tune is all a drum can say.`); if (!STILL) { sound.cheer(true); u.options.forEach((o, i) => sound.voice(o, sound.ctx.currentTime + 0.5 + i * 1.3)); } u.options.forEach((o, i) => sound.say({ t: +(now + 0.5 + i * 1.3).toFixed(2), ...voiceLog(o) })); streak(); return; }
     if (ok) { c.right = true; if (!u.gaveUp) { S.joy = 0.8; sound.cheer(true); const [x, y] = box(c); scene.spark(x, y, '#ffe08a', 30, 320); } say(`${yo(item.display)}, ${item.gloss}. That is what it said.`); if (!STILL) sound.voice(item, sound.ctx.currentTime + 0.1); sound.say({ t: now, ...voiceLog(item) }); }
@@ -135,8 +142,8 @@ const HAPPENS = {
     else { S.cards = show.map((o) => ({ item: o, word: o.display, gloss: o.gloss, img: image(o) })); say(run ? `They heard ${show.map((o) => yo(o.display)).join(', then ')}!` : show.length > 1 ? `Is it ${show.map((o) => yo(o.display)).join(' or ')}? They have the same tune.` : `They heard ${yo(show[0].display)}: ${show[0].gloss}!`, true); }
     if (!STILL) sound.cheer(true); (run ?? [show[0]]).forEach((w, i) => { if (!STILL) sound.voice(w, sound.ctx.currentTime + 0.35 + i * 1.1); sound.say({ t: +(now + 0.35 + i * 1.1).toFixed(2), ...voiceLog(w) }); });
   },
-  end(u) { S.people = play.people; const l = u.strokes.filter((s) => s.rep === 1), n = l.filter((s) => /spot|good|loose/.test(s.state)).length; if (n === l.length) { S.joy = 0.7; if (!STILL) sound.cheer(u.item.line); } else if (n * 2 < l.length) { S.joy = 0; S.still = 1.4; } for (const w of u.item.parts ?? [u.item]) if (!w.line && u.known && !kept.met.includes(w.id)) kept.met.push(w.id); streak(); },
-  over() { S.people = play.people; S.still = 0; finish(); },
+  end(u) { S.people = play.people; const l = u.strokes.filter((s) => s.rep === 1), n = l.filter((s) => /spot|good|loose/.test(s.state)).length; if (n === l.length) { S.joy = 0.7; if (!STILL) sound.cheer(u.item.line); } else if (n * 2 < l.length) { S.joy = 0; S.still = 1.4; } for (const w of u.item.parts ?? [u.item]) if (!w.line && u.known && !u.ringed && !kept.met.includes(w.id)) kept.met.push(w.id); streak(); },
+  over() { showMe.end(false); S.people = play.people; S.still = 0; finish(); },
 };
 /** Every word they have met, this piece's first; and the first three. */
 const vocabulary = () => [...new Set([...PIECES[piece].words, ...FIRST, ...kept.met])].map((id) => data.words.get(id)).filter(Boolean);
@@ -201,7 +208,7 @@ const row = (here) => `<div class="pieces">${PIECES.map((_, i) => `<button data-
 const coming = (i) => (i === 'dance' ? 'Night: keep them dancing till morning.' : `${i + 1} ends in a sentence: “${data.lines[PIECES[i].line].gloss.replace(/\.$/, '')}”`);
 const icon = (w) => (w.image ? `<img src="${w.image}" alt="">` : '');
 function finish() {
-  if (!play?.over || $('page').classList.contains('end')) return; const n = starsFor(play.score), line = dance ? null : data.lines[PIECES[piece].line], [knew, asks_] = knownOf(play.turns), known = new Set(play.turns.filter((u) => u.known && u.help !== 'see' && u.item).flatMap((u) => (u.item.parts ?? [u.item]).map((w) => w.id))); let best = false;
+  if (!play?.over || $('page').classList.contains('end')) return; const n = starsFor(play.score), line = dance ? null : data.lines[PIECES[piece].line], [knew, asks_] = knownOf(play.turns), known = new Set(play.turns.filter((u) => u.known && !u.ringed && u.help !== 'see' && u.item).flatMap((u) => (u.item.parts ?? [u.item]).map((w) => w.id))); let best = false;
   if (dance) { best = play.right > (kept.dance ?? 0); kept.dance = Math.max(kept.dance ?? 0, play.right); } else kept.stars[piece] = Math.max(kept.stars[piece] ?? 0, n); keep(); scene.clear(); card(null); say(''); $('run').hidden = true; $('bar').hidden = true; $('again').hidden = $('done').hidden = true; S.yours = false; S.want = null; S.joy = dance ? 0 : 1.6; yard = dance ? 2 : play.people; if (!play.locked) kept.pace = { ...kept.pace, [hand]: +play.gap.toFixed(3) }; keep(); S.ball = null; if (!STILL && !dance) sound.cheer(true);
   const list = dance ? [...new Set(play.turns.filter((u) => u.item).flatMap((u) => u.item.parts ?? [u.item]))].slice(-8) : [line, ...PIECES[piece].words, ...(first ? FIRST : [])].map((w) => (w.line ? w : data.words.get(w))), next = dance ? null : PIECES[piece + 1] ? piece + 1 : null, P = $('page');
   P.className = 'end fresh'; setTimeout(() => P.classList.remove('fresh'), 1100); // a hand still drumming must not press what has just appeared under it
@@ -212,7 +219,7 @@ function finish() {
 }
 
 const asked = Q.get('piece'), fresh = PIECES.findIndex((_, i) => !kept.stars[i]); let from = asked === 'dance' ? 'dance' : asked ? Math.max(0, Math.min(5, asked - 1)) : fresh < 0 ? 'dance' : fresh; // Play goes on from where they left off
-const shell = createShell({ kit: false, onStart: async () => { await loading; shell.unlock(); begin(from); } }); shell.clearIdle();
+const shell = createShell({ kit: false, first: true, onStart: async () => { await loading; shell.unlock(); begin(from); } }); shell.clearIdle();
 const P = $('page'); P.className = 'title'; P.innerHTML = `<h1>Talking Drum</h1><p>Every ${yo('Yorùbá')} word has a tune: low, middle, high. A drummer plays the tune, and people hear the word.</p><p id="how">${how()}</p>${Object.keys(kept.stars).length || kept.begun ? `<div class="row">${row(from)}<p class="hint"></p></div>` : ''}`;
 P.onclick = (e) => { const b = e.target.closest('[data-go]'); if (!b) return; from = b.dataset.go === 'dance' ? 'dance' : +b.dataset.go; document.querySelector('.start-btn').click(); };
 shell.homeEl.addEventListener('click', () => { if (play && !play.over && shell.homeEl.classList.contains('armed')) say('Touch the house once more to leave.'); });

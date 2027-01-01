@@ -52,3 +52,13 @@ body.low #line { max-width: 340px; padding: 0 10px 2px; } body.low #line.whose::
 @keyframes beat { 50% { scale: 1.12; } }
 @keyframes open { from { scale: .92; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+/* Show me first: the ring and the switch, as in engine.css, which this game does not load */
+.first-ring { position: fixed; left: 0; top: 0; z-index: 45; box-sizing: border-box; pointer-events: none; border: 6px solid #ffb300; border-radius: 22px; box-shadow: 0 0 0 3px #2b2118, 0 0 26px 8px #ffe27acc, inset 0 0 0 2px #2b2118; opacity: 0; transition: opacity .15s; }
+.first-ring.on { opacity: 1; } .first-ring i { position: absolute; left: 50%; top: calc(100% - 12px); font: normal 40px/1 system-ui; filter: drop-shadow(0 2px 2px #0006); animation: firsthand .9s ease-in-out infinite; }
+@keyframes firsthand { from { transform: translate(-50%, 12px); } 50% { transform: translate(-50%, 0); } to { transform: translate(-50%, 12px); } }
+.first-switch { box-sizing: border-box; width: 100%; margin: 8px 0; display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: center; text-align: left; padding: 7px 12px; min-height: 60px; border: 2px solid #2b2118; border-radius: 16px; background: #fff; color: #2b2118; font: 17px/1.25 Andika, sans-serif; cursor: pointer; }
+.first-switch b, .first-switch small { display: block; } .first-switch small { font-size: 15px; color: #5f5142; }
+.first-switch i { width: 58px; height: 34px; border-radius: 17px; background: #b9ad9c; position: relative; } .first-switch i::after { content: ''; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .15s; } .first-switch[aria-checked=true] i { background: #1f7a4d; } .first-switch[aria-checked=true] i::after { transform: translateX(24px); }
+@media (max-height: 480px) { .first-switch { min-height: 48px; padding: 4px 12px; margin: 4px 0; } .first-switch small { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .first-ring i { animation: none; } }

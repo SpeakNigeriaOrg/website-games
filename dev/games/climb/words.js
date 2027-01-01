@@ -67,6 +67,7 @@ export function planner(pool, { rand = Math.random, lesson = false, met = {}, fi
     used.push(w); return { word: w, n, again, fresh, give: L.give, rows: w.pieces.map((t, i) => shuffle([{ text: t, ok: true }, ...beside(w, i, L).map((o) => ({ text: o, ok: false }))])) };
   };
   next.done = (w) => { count[w.id] = (count[w.id] ?? 0) + 1; };
+  next.again = (w, n) => { if (!back.some((b) => b.word === w)) back.push({ word: w, at: n + 3 }); }; // its steps had a ring round them: it comes back soon without
   next.missed = (w, n) => { if (!back.some((b) => b.word === w)) back.push({ word: w, at: n + 4 }); };
   return next;
 }

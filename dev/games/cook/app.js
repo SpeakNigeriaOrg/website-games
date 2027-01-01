@@ -5,7 +5,7 @@
 //   ingredient that was wrong hops out, so the pot itself tells the child which half they heard.
 //   Later the fire matters too: low, middle or high flame gives the syllable its tone.
 // Stages (kept between visits): 0 far-apart sounds, 2 by 2; 1 three of each with easily confused ones; 2 the fire.
-import { setPace, loadContent, path, createShell, audio, sfx, progressStrip, finale, shuffle, pick, sleep } from '../engine/engine.js';
+import { setPace, loadContent, path, createShell, audio, sfx, progressStrip, finale, shuffle, pick, sleep, first } from '../engine/engine.js';
 import { T, model, shadow, TAU } from '../engine/lowpoly.js';
 import { PEOPLE } from '../home/things.js';
 import { pantry, write, TONES } from './tray.js';
@@ -68,21 +68,28 @@ async function cook() {
   if (phase !== 'cook') return; phase = 'taste'; shell.lock(); audio.stop(); talking = false; const c = inPot.c.text, v = inPot.v.text, made = P.mix(c, v, order.tones ? heat : order.x.tone); boil = 1.6; steam(6); sfx.boing(); await sleep(240);
   letter(said, write(c, v, made.tone), COL[made.tone], 190); said.s.visible = true; saidK = 0; await audio.play(media('../' + made.audio)); await sleep(180); await audio.play(media('../' + made.audio)); await sleep(160);
   const x = order.x, right = c === x.c && v === x.v && made.tone === x.tone;
+  first.end(right);
   if (right) {
     joy = 1; sfx.cheer(); steam(6); const w = wordFor(x); if (w) { paintDish(w); dish.s.visible = true; dishK = 0; await sleep(280); await audio.play(w.audio); await sleep(620); } else await sleep(700);
-    const k = (save.seen[x.text] ??= { n: 0, clean: 0 }); k.n++; if (!misses) { k.clean++; strip.add('🍲'); } keep(); log.push(x.text + (misses ? '*' : '')); cooked++; dish.s.visible = said.s.visible = false; finish(misses === 0); return;
+    if (!order.shown) { const k = (save.seen[x.text] ??= { n: 0, clean: 0 }); k.n++; if (!misses) { k.clean++; strip.add('🍲'); } keep(); } log.push(x.text + (misses ? '*' : '')); cooked++; dish.s.visible = said.s.visible = false; finish(misses === 0); return;
   }
   misses++; no = 1; sfx.soft(); await sleep(420); said.s.visible = false; const out = []; if (c !== x.c) out.push(inPot.c); if (v !== x.v) out.push(inPot.v); delete inPot.t; await Promise.all(out.map((i) => hop(i, true)));
-  phase = 'cook'; shell.unlock(); if (misses >= 2) hint(); ask();
+  phase = 'cook'; shell.unlock(); ring(); if (misses >= 2) hint(); ask();
+}
+/** Show me first: the ring is on the right consonant, then the right vowel, then the right fire. */
+function ring() {
+  const o = order, next = () => [['c', o.x.c], ['v', o.x.v], ...(o.tones ? [['t', o.x.tone]] : [])].find(([k, t]) => inPot[k]?.text !== t);
+  return first.ask(o.x.text, () => { const n = phase === 'cook' && order === o && next(), it = n && items.find((i) => i.kind === n[0] && i.text === n[1]); if (!it || it.path) return null;
+    const [x, y] = screen(it.at), r = Math.abs(screen([it.at[0] + (it.kind === 't' ? 0.5 : 0.72), it.at[1], it.at[2]])[0] - x); return { x: x - r, y: y - r, w: r * 2, h: r * 2 }; });
 }
 /** After two misses the right ones wriggle. */
-function hint() { for (const i of items) if ((i.kind === 'c' && i.text === order.x.c) || (i.kind === 'v' && i.text === order.x.v) || (i.kind === 't' && order.tones && i.text === order.x.tone)) i.hint = 1; }
+function hint() { if (first.showing) return; for (const i of items) if ((i.kind === 'c' && i.text === order.x.c) || (i.kind === 'v' && i.text === order.x.v) || (i.kind === 't' && order.tones && i.text === order.x.tone)) i.hint = 1; }
 const wordFor = (x) => { const L = kit.filter((w) => w.image && !w.imageCheck && w.audio && w.syllables?.some((s) => s.text.normalize('NFC') === x.text.normalize('NFC'))); return L.length ? pick(L.sort((a, b) => a.syllables.length - b.syllables.length).slice(0, 3)) : null; };
 function paintDish(w) { const g = dish.g, img = new Image(); g.clearRect(0, 0, 384, 384); const base = () => { g.fillStyle = '#e4572e'; g.beginPath(); g.arc(192, 192, 186, 0, TAU); g.fill(); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(192, 192, 164, 0, TAU); g.fill(); }; base(); dish.up(); img.onload = () => { base(); g.save(); g.beginPath(); g.arc(192, 192, 164, 0, TAU); g.clip(); const k = 250 / Math.max(img.naturalWidth, img.naturalHeight); g.globalCompositeOperation = 'multiply'; g.drawImage(img, 192 - img.naturalWidth * k / 2, 192 - img.naturalHeight * k / 2, img.naturalWidth * k, img.naturalHeight * k); g.restore(); dish.up(); }; img.crossOrigin = 'anonymous'; img.src = w.image; }
 async function serve(o, who) {
   for (const g of Object.values(guests)) g.g.visible = false; order = o; misses = 0; inPot = {}; heat = o.tones ? 'mid' : o.x.tone; clear(); for (const c of shuffle(o.cs)) item('c', c); for (const v of shuffle(o.vs)) item('v', v); if (o.tones) for (const t of TONES) if (o.tones.includes(t)) item('t', t); fit(); for (const i of items) i.at = [...i.home];
   guest = guests[who]; guest.g.visible = true; arrive = 0; joy = no = 0; o.audio = o.x.audio; audio.preload([...o.cs.flatMap((c) => o.vs.flatMap((v) => (o.tones ?? [o.x.tone]).map((t) => media('../' + P.mix(c, v, t).audio))))]); await sleep(420);
-  const end = new Promise((r) => (finish = r)); phase = 'cook'; shell.unlock(); ask(); return end;
+  const end = new Promise((r) => (finish = r)); phase = 'cook'; shell.unlock(); o.shown = ring(); ask(); return end;
 }
 function orders(n) {
   const only = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('stage'), stage = only ? +only : path.active ? path.level - 1 : save.stage, out = [], used = new Set(), at = (x) => (save.seen[x.text]?.clean ?? 0) + Math.random() * 1.2 - (wordFor(x) ? 0.8 : 0);
@@ -92,7 +99,7 @@ function orders(n) {
 }
 async function round() {
   shell.progressEl.replaceChildren(); const L = orders(path.pickLevel([5, 6, 6])), who = shuffle(['gran', 'gramps', 'tot']); strip = progressStrip(shell, L.length, '🍲'); cooked = 0; log = []; let clean = 0;
-  for (const [i, o] of L.entries()) { if (await serve(o, who[i % 3])) clean++; await sleep(150); }
+  const line = [...L]; for (let i = 0, o; (o = line.shift()); i++) { const ok = await serve(o, who[i % 3]); if (o.shown) line.splice(Math.min(2, line.length), 0, o); else if (ok) clean++; await sleep(150); } // an order that was shown comes back two guests later
   if (clean >= L.length - 1) save.stage = Math.min(2, save.stage + 1); else if (clean < L.length / 3) save.stage = Math.max(0, save.stage - 1); keep(); phase = 'done'; joy = 1; sfx.win(); await sleep(800); finale('<div style="font-size:64px">🍲</div>', round);
 }
 
@@ -104,7 +111,7 @@ const ray = new T.Raycaster(), flat = new T.Plane(new T.Vector3(0, 1, 0), -1.4);
 canvas.addEventListener('pointermove', (e) => { if (!drag || drag.id !== e.pointerId) return; if (!drag.far && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 9) return; drag.far = true; ray.setFromCamera(new T.Vector2(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2), cam); if (ray.ray.intersectPlane(flat, v3)) drag.it.want = [v3.x, 1.4 + Math.max(0, 0.6 - Math.abs(v3.z + 0.5)) * 1.2, v3.z]; });
 for (const up of ['pointerup', 'pointercancel']) canvas.addEventListener(up, (e) => { if (!drag || drag.id !== e.pointerId) return; const { it, far } = drag; drag = null; it.want = null; if (!far) { put(it); return; } const [px, py] = screen(IN), d = Math.hypot(px - e.clientX, py - e.clientY); if (phase === 'cook' && d < Math.max(90, Math.min(W, H) * 0.24)) put(it); else fly(it, it.home, 300, 0.5); });
 let focus = -1; addEventListener('keydown', (e) => { if (document.querySelector('.start-overlay, .finale') || !['ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(e.key)) return; e.preventDefault(); const L = items.filter((i) => i.state === 'home'); if (!L.length) return; if (e.key.startsWith('Arrow')) { focus = (focus + (e.key === 'ArrowLeft' ? -1 : 1) + L.length) % L.length; for (const i of L) i.sel = false; L[focus].sel = true; } else if (L[focus]?.sel) { L[focus].sel = false; put(L[focus]); } });
-const shell = createShell({ onStart: async () => { const [content, s] = await Promise.all([loadContent({ voices: 'single' }), fetch('../content/syllables.json').then((r) => r.json()), document.fonts.load('700 100px Andika', 'bẹ́ọ̀')]); kit = content.words; P = pantry(s.syllables); round(); }, replay: async () => { if (phase === 'cook') await ask(); }, answerable: true, onIdle: () => { if (phase === 'cook') { ask(); if (misses) hint(); } shell.armIdle(7000); } });
+const shell = createShell({ first: true, onStart: async () => { const [content, s] = await Promise.all([loadContent({ voices: 'single' }), fetch('../content/syllables.json').then((r) => r.json()), document.fonts.load('700 100px Andika', 'bẹ́ọ̀')]); kit = content.words; P = pantry(s.syllables); round(); }, replay: async () => { if (phase === 'cook') await ask(); }, answerable: true, onIdle: () => { if (phase === 'cook') { ask(); if (misses) hint(); } shell.armIdle(7000); } });
 shell.lock();
 
 // ---------------------------------------------------------------- moving

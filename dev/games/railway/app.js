@@ -1,7 +1,7 @@
 // Sentence Train: every carriage is a word or two, and the whole train says a sentence. Change a carriage and it says something else; then build the train you hear, and
 // then the one you want to say. No clock. A carriage that does not belong rolls back and says what it means. The voice is always a whole recorded sentence (trains.js).
 //   ?t=animals   which sentences      ?level=1..3   how many trains and how many spare carriages
-import { createShell, sfx, finale, path, setPace, shuffle, reducedMotion, el } from '../engine/engine.js';
+import { createShell, sfx, finale, path, setPace, shuffle, reducedMotion, el, first as showFirst } from '../engine/engine.js';
 import { media } from '../engine/media.js';
 import { say, hush, tape } from '../engine/clip.js';
 import { bush, frond } from '../artkit/props.js';
@@ -80,15 +80,18 @@ async function build(t) {
     ok = false; t.busy = true; hush(); const to = gap.getBoundingClientRect(), later = all.slice(i).some((c) => c[0] === b.car[0]); await glide(b, [{ transform: 'none' }, { transform: `translate(${to.left - from.left}px,${to.top - from.top}px)`, offset: .45 }, { transform: `translate(${to.left - from.left + 9}px,${to.top - from.top}px)`, offset: .55 }, { transform: 'none' }], 760); sfx.bump();
     tip(`“${b.car[0]}” means “${b.car[1]}”. ${later ? 'It comes later in the sentence.' : hearing ? 'Listen again.' : 'You need “' + all[i][1] + '”.'}`); t.busy = false; if (hearing) voice(t.s);
   });
-  t.ready = true; if (hearing) { await wait(200); voice(t.s); } await full; t.ready = false; $('siding').innerHTML = ''; await wait(380); hush(); view(t.s); ask(t.s.en); $('track').classList.add('told'); $('hear').hidden = false; sfx.step(Math.min(9, first)); await voice(t.s); said.push(t.s); await next('Next train'); return ok;
+  // show me first: the ring is on the carriage that comes next. The sentence then comes back without it: later in the round if it is there already, else two trains on
+  t.shown = showFirst.ask(t.s.id, () => [...document.querySelectorAll('#siding .car:not(.gone)')].find((b) => b.car[0] === t.want));
+  if (t.shown) { const at = turns.indexOf(t); if (!turns.slice(at + 1).some((o) => o.how !== 'swap' && o.s.id === t.s.id)) turns.splice(at + 3, 0, { ...t, shown: false, ready: false, busy: false }); }
+  t.ready = true; if (hearing) { await wait(200); voice(t.s); } await full; showFirst.end(); t.ready = false; $('siding').innerHTML = ''; await wait(380); hush(); view(t.s); ask(t.s.en); $('track').classList.add('told'); $('hear').hidden = false; sfx.step(Math.min(9, first)); await voice(t.s); said.push(t.s); await next('Next train'); return ok;
 }
 const bar = (n) => { shell.progressEl.innerHTML = turns.map((_, i) => `<i style="display:inline-block;width:15px;height:11px;margin:0 2px;border-radius:3px;border:2px solid #2b2118;background:${i < n ? '#1f7a4d' : '#fff8ec'}"></i>`).join(''); shell.progressEl.setAttribute('aria-label', `${n} of ${turns.length} trains`); };
 async function play() {
   const book = await ready; first = 0; said = []; G.done = false; turns = round(topic, { mix: shuffle, level: path.active ? path.level : 3 }); for (const t of turns) for (const s of [t.s, ...(t.others ?? [])]) { s.audio = book.get(s.id); tape(s.audio).catch(() => {}); }
-  for (const [i, t] of turns.entries()) { turn = t; bar(i); const ok = await (t.how === 'swap' ? swap(t) : build(t)); if (ok && t.how !== 'swap') first++; $('hear').hidden = true; await leave(); } bar(turns.length); turn = null; G.done = true; tip(''); ask(''); $('card').classList.add('blank');
-  const list = [...new Map(said.map((s) => [s.id, s])).values()], f = finale(`<p>${first} of ${turns.length - 1} trains right the first time</p><div class="lines">${list.map((s, i) => `<button type="button" data-i="${i}"><span lang="yo">${s.cars.map((c) => c[0]).join(' ')}</span><small>${s.en}</small></button>`).join('')}</div>`, play, { score: first });
+  for (let i = 0; i < turns.length; i++) { const t = turns[i]; turn = t; bar(i); const ok = await (t.how === 'swap' ? swap(t) : build(t)); if (ok && t.how !== 'swap' && !t.shown) first++; $('hear').hidden = true; await leave(); } bar(turns.length); turn = null; G.done = true; tip(''); ask(''); $('card').classList.add('blank');
+  const list = [...new Map(said.map((s) => [s.id, s])).values()], f = finale(`<p>${first} of ${turns.filter((t) => t.how !== 'swap' && !t.shown).length} trains right the first time</p><div class="lines">${list.map((s, i) => `<button type="button" data-i="${i}"><span lang="yo">${s.cars.map((c) => c[0]).join(' ')}</span><small>${s.en}</small></button>`).join('')}</div>`, play, { score: first });
   f.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => voice(list[+b.dataset.i]); });
 }
-const shell = createShell({ kit: false, onStart: play }); document.querySelector('.replay-btn')?.remove(); document.querySelector('.ear')?.remove();
+const shell = createShell({ first: true, kit: false, onStart: play }); document.querySelector('.replay-btn')?.remove(); document.querySelector('.ear')?.remove();
 const ready = Promise.all([fetch('../content/examples.json').then((r) => r.json()), document.fonts.load('700 19px Andika', 'ẹ̀')]).then(([d]) => new Map((d.examples ?? d.sentences ?? d).map((e) => [e.id.slice(0, 8), e.audio])));
 $('card').classList.add('blank'); ask('Every carriage is a word or two. The whole train says a sentence.'); land(); addEventListener('resize', land);

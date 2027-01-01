@@ -12,7 +12,7 @@
 //   Dance    every lantern lit: the words come round on a beat with the drum answering, and the drum is the child's.
 // The guide fades as the ear takes over (S.help): 2 = coloured stars that stay, 1 = stars seen once, then only their
 // number, 0 = by ear. A clean word lowers it, a hard one raises it. The third miss on a star always shows it.
-import { setPace, loadContent, path, createShell, audio, sfx, Queue, memory, finale, shuffle, pick, sleep } from '../engine/engine.js';
+import { setPace, loadContent, path, createShell, audio, sfx, Queue, memory, finale, shuffle, pick, sleep, first } from '../engine/engine.js';
 setPace(1); // timed by hand
 import { fit, MAX_SYL } from './fit.js';
 import { strike, speak, beat, SEMIS } from './drum.js';
@@ -22,7 +22,7 @@ import { createStage, COL } from './stage.js';
 const stage = createStage(document.getElementById('c')), S = stage.S, canvas = document.getElementById('c');
 const ROUND = path.pickLevel([4, 6, 6]), SKILL = 'yo-gangan-ear-v1'; // how much guide this child last needed
 let lesson = null; // opened by a word trail: the word is written with its marks, the guide goes sooner, and what is asked is said in English
-let tunes, stepS, pool, queue, word = null, misses = 0, gen = 0, clean = 0, phase = 'idle', done = [], call = null, turnEnd = null, taught = false, streak = 0, heard = 0;
+let tunes, stepS, pool, queue, word = null, misses = 0, gen = 0, clean = 0, phase = 'idle', done = [], call = null, turnEnd = null, taught = false, streak = 0, heard = 0, shown = false; // shown: this word's answer has the ring (show me first)
 const imgs = new Map();
 const image = (w) => { if (!imgs.has(w.id)) { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = w.image; imgs.set(w.id, i); } return imgs.get(w.id); };
 const tuneOf = (w) => tunes[w.id], shape = (w) => tuneOf(w).syl.map((s) => s[1][0]).join('');
@@ -79,7 +79,11 @@ async function drumWord(w) {
   await say(w, S.help > 0); if (g !== gen) return;
   if (!taught) { await sleep(250); await drumSay(w, { slow: 1.7 }); if (g !== gen) return; } // the first time: the drum shows where each tone lives
   if (S.help < 2) { await sleep(500); S.stars.forEach((s) => (s.show = false)); if (S.ribbon) S.ribbon.a = 0; } else if (S.ribbon) S.ribbon.a = 0.45;
-  const end = once(); phase = 'play'; S.turn = 'play'; if (!taught) S.pulse = S.stars[0].tone; shell.unlock(); write(w, done.length < 1 ? 'Now you. Strike the drum in the middle, where the star is.' : 'Now you. Strike it high, in the middle, or low.');
+  const end = once(); phase = 'play'; S.turn = 'play';
+  // show me first: the ring is on the part of the drum to strike next
+  shown = first.ask(w.id, () => { const s = phase === 'play' && word === w && S.stars[S.at], [a, b] = stage.L.drum, h = (b - a) / 3; return s ? { x: 15, y: stage.bandY(s.tone) - h / 2 + 10, w: stage.W - 30, h: h - 20 } : null; });
+  if (first.on && !shown && S.help > 1) { S.help = 1; S.stars.forEach((s) => (s.show = false)); if (S.ribbon) S.ribbon.a = 0; } // it was shown before: now by ear
+  if (!taught && !shown) S.pulse = S.stars[0].tone; shell.unlock(); write(w, done.length < 1 ? 'Now you. Strike the drum in the middle, where the star is.' : 'Now you. Strike it high, in the middle, or low.');
   await end; taught = true;
 }
 function judge(tone, x, y) {
@@ -87,17 +91,19 @@ function judge(tone, x, y) {
   if (tone === star.tone) {
     const [sx, sy] = stage.starXY(i, S.stars.length, tone);
     S.at++; S.pulse = null; star.tries = 0; stage.dart(x, y, sx, sy, COL[tone], () => { star.lit = true; star.pop = 1; stage.sparks(sx, sy, COL[tone], 10, 130); });
-    if (S.at === S.stars.length) wordDone(); else if (!taught) S.pulse = S.stars[S.at].tone;
+    if (S.at === S.stars.length) wordDone(); else if (!taught && !shown) S.pulse = S.stars[S.at].tone;
   } else {
     misses++; queue.miss(); queue.pending = queue.pending.filter((w, k, a) => a.indexOf(w) === k); star.tries = (star.tries || 0) + 1; star.shake = 1; star.miss = { tone, a: 1.3 };
-    if (star.tries >= 2) star.show = true; if (star.tries >= 3) S.pulse = star.tone;
+    if (star.tries >= 2) star.show = true; if (star.tries >= 3 && !shown) S.pulse = star.tone;
   }
 }
 async function wordDone() {
+  first.end();
   phase = 'reward'; S.turn = 'listen'; shell.lock(); const g = ++gen, w = word, L = S.lantern, ok = misses === 0;
   await sleep(430); if (S.ribbon) S.ribbon.a = 0.45; await drumSay(w); if (g !== gen) return;
   L.to = 1; const [lx, ly, ls] = stage.L.lan; stage.sparks(lx, ly, '#ffd45c', 26, 260); S.joy = 1; sfx.cheer(); write(w, markOf(w)); await sleep(120);
   await say(w, false); if (g !== gen) return; await sleep(lesson ? 1100 : 160);
+  if (shown) { L.to = 0; S.stars = []; S.ribbon = null; await sleep(600); turnEnd?.(); return; } // it was shown, so the lantern goes dark again and waits for its real turn
   if (voice.on) { await echo(w); if (g !== gen) return; }
   L.flying = true; S.stars = []; S.ribbon = null; sfx.whoosh(); await sleep(660);
   S.hung.push({ img: L.img, pop: 1 }); S.lantern = null; strike(5, { gain: 0.5, ring: 0.4 });
@@ -171,7 +177,7 @@ async function round() {
   for (const w of chosen) if (pickd.length < ROUND && !pickd.includes(w) && !isSolo(w)) pickd.push(w);
   pickd.sort((a, b) => tuneOf(a).syl.length - tuneOf(b).syl.length); S.total = pickd.length; pickd.forEach(image);
   queue = new Queue(pickd, { cleanToWin: pickd.length });
-  for (const [i, w] of pickd.entries()) { queue.current = w; queue.missedThisTurn = false; await drumWord(w); if (i % 2 === 1) await who(); }
+  const line = [...pickd]; for (let n = 0, w; (w = line.shift());) { queue.current = w; queue.missedThisTurn = false; await drumWord(w); if (shown) line.splice(Math.min(2, line.length), 0, w); else if (++n % 2 === 0) await who(); }
   if (path.level > 1) try { localStorage.setItem(SKILL, clean >= pickd.length - 1 ? Math.min(1, S.help + 1) : 2); } catch {}
   await sleep(300); await dance();
 }
@@ -202,6 +208,7 @@ addEventListener('keydown', (e) => {
 });
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     const [content, m] = await Promise.all([loadContent({ voices: fit.voices }), fetch('../content/melodies.json').then((r) => r.json())]);
     lesson = await path.trail(); if (lesson) { document.body.append(spell); document.body.classList.add('of-trail'); S.left = 78; S.mic = 'none'; stage.layout(); }
@@ -209,10 +216,10 @@ const shell = createShell({
     round();
   },
   replay: async () => { if (phase === 'play') { const was = S.turn; S.turn = 'listen'; const show = S.help > 0 || S.stars.some((s) => s.show); if (S.ribbon) S.ribbon.a = 1; await say(word, show); if (S.help < 2) { await sleep(300); S.stars.forEach((s) => { if (!s.lit && !(s.tries >= 2)) s.show = false; }); if (S.ribbon) S.ribbon.a = 0; } S.turn = was; } else if (phase === 'who') await drumSay(call.target, { show: !lesson }); },
-  onIdle: () => { if (phase === 'play' && S.help === 2) S.pulse = S.stars[S.at]?.tone; shell.doReplay(); },
+  onIdle: () => { if (phase === 'play' && S.help === 2 && !shown) S.pulse = S.stars[S.at]?.tone; shell.doReplay(); },
 });
 if (!navigator.mediaDevices?.getUserMedia) S.mic = 'none';
 shell.lock(); stage.layout(); addEventListener('resize', stage.layout);
 let last = performance.now(); requestAnimationFrame(function frame(t) { const dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t; stage.draw(dt); requestAnimationFrame(frame); });
 
-window.__game = { get phase() { return phase; }, get word() { return word?.display; }, get next() { return S.stars[S.at]?.tone; }, get help() { return S.help; }, get lit() { return S.hung.length; }, get total() { return S.total; }, get misses() { return misses; }, get spelled() { return spell.textContent; }, get answer() { return S.choices.findIndex((c) => c.w === call?.target); }, get choices() { return S.choices.length; }, get heard() { return heard; }, get mic() { return S.mic; }, micAt: stage.micAt, get turn() { return S.turn; }, get pool() { return pool?.length; }, bandY: stage.bandY, box: (i) => stage.choiceBox(i, S.choices.length), get locked() { return shell.locked; } };
+window.__game = { get phase() { return phase; }, get word() { return word?.display; }, get next() { return S.stars[S.at]?.tone; }, get help() { return S.help; }, get lit() { return S.hung.length; }, get total() { return S.total; }, get misses() { return misses; }, get spelled() { return spell.textContent; }, get answer() { return S.choices.findIndex((c) => c.w === call?.target); }, get choices() { return S.choices.length; }, get heard() { return heard; }, get shown() { return shown; }, get mic() { return S.mic; }, micAt: stage.micAt, get turn() { return S.turn; }, get pool() { return pool?.length; }, bandY: stage.bandY, box: (i) => stage.choiceBox(i, S.choices.length), get locked() { return shell.locked; } };

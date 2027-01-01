@@ -2,7 +2,7 @@
 // Each row offers two identical stones that speak their syllables in turn; the frog jumps onto the
 // tapped one. A wrong stone sinks, the frog climbs back, and the row comes again with the stones swapped.
 // Only crossings with no splash build the village. Demand: hearing (which syllable is in the word).
-import { loadContent, path, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el } from '../engine/engine.js';
+import { loadContent, path, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, first } from '../engine/engine.js';
 import { fit } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -100,13 +100,19 @@ async function promptStep(live = () => true) {
   if (!live()) return;
   await sleep(300);
   await speakRow(word.rows[rowIndex], live);
-  if (live() && isTeaching && rowIndex === 0) await ghost.hoverEach(word.rows[rowIndex].stones.map((s) => s.el), 500);
+  if (live() && isTeaching && rowIndex === 0 && !first.showing) await ghost.hoverEach(word.rows[rowIndex].stones.map((s) => s.el), 500);
+}
+
+/** Show me first: the ring is on the right stone of the row the frog is at. */
+function ringRow() {
+  if (first.ask(word.id, () => { const s = word.rows[rowIndex].stones.find((x) => x.right); return s.crossed ? null : s.el; })) queue.shown();
 }
 
 async function activateRow() {
   const row = word.rows[rowIndex];
   row.stones.forEach((s) => s.el.classList.remove('faint'));
   row.answer = shell.decision({ options: 2, by: 'sound' });
+  ringRow();
   await shell.prompt(promptStep, { answerable: true });
 }
 
@@ -116,6 +122,8 @@ async function choose(stone) {
   if (!row.stones.includes(stone)) return;
   if (!shell.heard(2)) queue.lucky(); // the word, and at least one stone: the stones look alike, so before that it is a guess
   row.answer(stone.right);
+  if (!stone.right) first.end(false);
+  else if (rowIndex === word.rows.length - 1) first.end();
   shell.lock();
   sfx.tap();
   await placeFrog(stone.x, stone.y, 520);
@@ -150,6 +158,7 @@ async function choose(stone) {
     row.stones.reverse();
     await sleep(300);
     row.answer = shell.decision({ options: 2, by: 'sound' });
+    ringRow();
     await shell.prompt(promptStep, { answerable: true });
   }
 }
@@ -214,6 +223,7 @@ function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     pool = content.words.filter((w) => !w.flags.some((f) => /clip|no_speech/.test(f))).flatMap((w) => w.syllables);

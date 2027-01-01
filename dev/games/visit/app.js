@@ -7,7 +7,7 @@
 // child can work it out because the other two are known. Inside, the stranger says its name twice.
 // The session starts with three guests who each say their name as they arrive (the only names given away).
 // Listening test: all guests look like what they are; which one is wanted is only in the audio.
-import { loadContent, createShell, audio, sfx, Owed, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, onTap, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, Owed, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, onTap, path, first } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): clean turns to fill the strip, guests waiting
@@ -23,6 +23,7 @@ const $ = (id) => document.getElementById(id);
 const yard = $('yard'), art = $('art'), guestsEl = $('guests'), door = $('door'), doorway = $('doorway');
 
 let content, pool, strip, slots, known, unmet, lastIn, owed, early = false, answer = () => {}, target, misses, turnNo, nextStrangerTurn, teaching = true, inside, L = {};
+let shown = false, toAsk = new Set(); // Show me first: this turn's guest is ringed; guests shown once and still to be asked for
 
 // ------------------------------------------------------------ layout
 
@@ -162,16 +163,18 @@ async function nextTurn() {
   const here = slots.filter(Boolean);
   const due = here.find((g) => g.stranger && g.waited + 1 >= g.revealAt);
   const knownHere = here.filter((g) => !g.stranger);
-  const missedHere = knownHere.filter((g) => owed.has(g.word.id) && g.word !== target?.word);
+  const missedHere = knownHere.filter((g) => (owed.has(g.word.id) || toAsk.has(g.word.id)) && g.word !== target?.word);
   if (due) target = due;
   else if (missedHere.length && Math.random() < 0.7) target = pick(missedHere);
   else target = pick(knownHere.filter((g) => g.word !== target?.word).length ? knownHere.filter((g) => g.word !== target?.word) : knownHere);
   misses = 0; early = false;
   answer = shell.decision({ options: here.length });
+  shown = first.ask(target.word.id, () => target.el);
   audio.preload(here.map((g) => g.word.audio));
   await shell.prompt(async (live) => {
     await sleep(250);
     await namePrompt();
+    if (teaching && first.showing) teaching = false; // the ring has shown what to do
     if (teaching && live()) { await sleep(200); await ghost.hoverEach(slots.map((g) => g.el), 600); teaching = false; }
   }, { answerable: true });
 }
@@ -180,6 +183,7 @@ async function choose(g) {
   if (shell.locked || !slots.includes(g)) return;
   if (misses === 0 && !shell.heard()) early = true; // let in before the name was called: a guess, whoever it was
   answer(g === target);
+  first.end(g === target);
   shell.lock();
   sfx.tap();
   if (g === target) return letIn(g);
@@ -192,15 +196,17 @@ async function choose(g) {
   await sayName(target);
   await sleep(150);
   answer = shell.decision({ options: slots.length, by: 'none' }); // the right one has just said who it is
+  if (shown) first.ask(target.word.id, () => target.el);
   shell.unlock();
-  if (misses >= 2) { shell.lock(); await ghost.tap(target.el); shell.unlock(); }
+  if (misses >= 2 && !first.showing) { shell.lock(); await ghost.tap(target.el); shell.unlock(); }
 }
 
 async function letIn(g) {
   // it counts by the engine's rule: right the first time, whenever that is; let in before anybody had knocked, it counts here and the memory is not told
   const right = misses === 0;
   let clean = false;
-  if (!right) owed.miss(g.word.id); else clean = owed.right(g.word.id);
+  if (shown) toAsk.add(g.word.id); // nothing was asked yet: it comes back
+  else if (!right) owed.miss(g.word.id); else { clean = owed.right(g.word.id); toAsk.delete(g.word.id); }
   const i = slots.indexOf(g);
   slots[i] = null;
   const said = audio.play(g.word.audio);
@@ -214,7 +220,7 @@ async function letIn(g) {
     await sleep(250);
     for (let k = 0; k < 2; k++) { peek.classList.add('speaking'); await audio.play(g.word.audio); peek.classList.remove('speaking'); await sleep(300); }
   } else await sleep(200);
-  if (!early) memory.seen(g.word.id, right);
+  if (!early && !shown) memory.seen(g.word.id, right);
   lastIn[g.word.id] = turnNo;
   if (clean) {
     const r = doorway.getBoundingClientRect();
@@ -234,7 +240,7 @@ async function startRound() {
   const n = path.active ? Math.min(3, Math.max(WAITING, pool.filter((w) => path.focus.includes(w.id)).length)) : 3;
   SLOT_X = SLOT_XS[n];
   slots = Array(n).fill(null);
-  known = new Set(); lastIn = {}; owed = new Owed(); inside = []; target = null; turnNo = 0; nextStrangerTurn = 1;
+  known = new Set(); lastIn = {}; owed = new Owed(); toAsk = new Set(); inside = []; target = null; turnNo = 0; nextStrangerTurn = 1;
   $('winL').querySelector('.waving').innerHTML = ''; $('winR').querySelector('.waving').innerHTML = '';
   strip = progressStrip(shell, ROUND, '🏠');
   const order = path.active ? pool : memory.order(pool);
@@ -268,6 +274,7 @@ function pathGuests() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     pool = fit.curated.map((id) => content.byId[id]).filter((w) => w && fit.canUse(w));

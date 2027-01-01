@@ -6,7 +6,7 @@
 // and the child taps it. The first turn is a teaching turn with one animal and a ghost hand.
 // Demand: meaning. The peek shows every animal equally, and the prompt is only sound, so a child who
 // ignores the audio is left guessing among two or three bushes.
-import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, centre, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, centre, path, first } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -183,6 +183,7 @@ async function tapBush(bush) {
   current.busy = true;
   if (!current.teaching && !shell.heard()) queue.lucky(); // a bush touched before the name was called
   current.answer?.(bush.animal === current.target);
+  first.end(bush.animal === current.target);
   shell.lock();
   sfx.tap();
   const a = bush.animal;
@@ -259,6 +260,7 @@ async function nextTurn() {
   while (residents < want) { await arrive(cast[residents]); residents++; await sleep(200); }
   current = { target: cast.find((a) => a.word === word), missed: false };
   current.answer = shell.decision({ options: bushes.length });
+  if (first.ask(word.id, () => bushes[current.target.bush].el)) queue.shown();
   await shell.prompt(promptTurn, { answerable: true });
 }
 
@@ -298,6 +300,7 @@ function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     pool = fit.curated.map((id) => content.byId[id]).filter((w) => w && fit.canUse(w));

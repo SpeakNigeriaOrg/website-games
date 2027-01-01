@@ -23,7 +23,7 @@
 // From the learning path: straight into a lap with the step's words (no picker), syllables mode unless ?mode= names
 // another; level 1 is a short, unhurried lap (4 gates; sequence: 3 two-syllable words). ?mode= also skips the picker
 // outside the path.
-import { setPace, loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el } from '../engine/engine.js';
+import { setPace, loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, first } from '../engine/engine.js';
 setPace(1); // timed by hand
 import { fit, BAD, lookAlike, syllableWord, pictureWord, sequenceWord } from './fit.js';
 import { createWorld, KY, ROAD, calm } from './world.js';
@@ -44,6 +44,7 @@ addEventListener('resize', resize);
 // Speeds in road units/s (the kart's distance from the camera is 1 unit). A streak raises the cruising speed.
 const PACE = calm ? 0.45 : 1, PASS_Z = 1.0, SHOW_Z = 14, EASE = 0.45; // EASE: seconds to settle to a new speed
 const cruise = () => PACE * ((path.level === 1 ? 6.4 : path.level === 2 ? 7.4 : 8.2) + (path.level === 1 ? 0.3 : 0.5) * Math.min(streak, 6));
+const KICK = PACE * [1.5, 2.5, 4][path.level - 1]; // the younger children's race: it should feel like driving, not like being thrown forward (Okada Race is the fast one)
 const motion = { s: 0, v: 0, target: 0, last: 0, shake: 0, zoom: 0 };
 const LANE = { left: -ROAD / 2, right: ROAD / 2 };
 const drive = { x: 0, vx: 0, to: 0 }; // the kart across the road: a spring, so it answers at once and leans as it goes
@@ -54,7 +55,7 @@ function frame(t) {
   // sure of the lane: held for a moment after the prompt, away from a first meeting
   const sure = pair && !pair.held && phase === 'choose' && pair.lane && path.level > 1 && t - pair.steeredAt > (path.only ? 280 : 600);
   if (sure) pair.answer(pair.gates.find((g) => g.side === pair.lane).opt.right); // decided: until the gates come there is nothing more to choose
-  motion.v += (motion.target * (sure ? (path.only ? 3.2 : 1.7) : 1) - motion.v) * (1 - Math.exp(-dt / EASE));
+  motion.v += (motion.target * (sure ? (path.only ? 2 : path.level === 3 ? 1.35 : 1.15) : 1) - motion.v) * (1 - Math.exp(-dt / EASE));
   motion.s += motion.v * dt;
   // a replay holds the gates off until it has been heard; the road keeps coming
   if (pair?.held) pair.g += motion.v * dt;
@@ -237,6 +238,7 @@ async function launchPair(options) {
   pair.done = new Promise((r) => (pair.resolve = r));
   phase = 'prompt';
   shell.unlock();
+  if (first.ask(word.id, () => pair?.gates.find((g) => g.opt.right)?.card)) queue.shown();
   const gen = ++promptGen;
   await sayPrompt(gen);
   if (phase === 'prompt') phase = 'choose';
@@ -277,6 +279,7 @@ async function arrive() {
   promptGen++; // a prompt or replay still playing stops here
   audio.stop();
   if (gate) p.answer(gate.opt.right);
+  first.end(!!gate?.opt.right && (mode !== 'sequence' || seq.i === word.syllables.length - 1));
   if (gate && wove(p)) queue.lucky();
   if (!gate) await passNone();
   else { phase = 'drive'; shell.lock(); if (gate.opt.right) await passRight(gate); else await passWrong(gate); }
@@ -300,7 +303,7 @@ async function passRight(gate) {
   sfx.whoosh(); sfx.pop();
   navigator.vibrate?.(12);
   gate.card.classList.add('won');
-  motion.v += 9 * PACE; // through the gate: a kick of speed, which settles into the faster cruise
+  motion.v += KICK; // through the gate: a small push, which settles into the cruise
   scene.burst(scene.X(drive.x, 1), KY - 0.12, 16, ['#ffd23f', '#fff3b0', '#29a36a']);
   if (mode === 'sequence') return passRightSyllable(gate);
   const said = audio.play(word.audio);
@@ -459,7 +462,7 @@ async function completeWord() {
 /** The road runs into a new place: it opens out from the horizon while the kart sprints into it. */
 async function transformTrack(n) {
   sfx.whoosh(); setTimeout(() => sfx.win(), 250);
-  motion.v += 7 * PACE;
+  motion.v += KICK;
   await scene.turnTo(n);
 }
 
@@ -502,8 +505,8 @@ function showModePicker() {
   shell.progressEl.innerHTML = '';
   const pics = shuffle(pictureWords().filter((w) => w.imageSource === 'approved')).slice(0, 2);
   const picker = document.body.appendChild(el('div', 'mode-picker', `<div class="mode-row">
-    <button class="mode-btn" data-mode="syllables" ><span class="mini">${WAVE}</span><span class="mini">${WAVE}</span><span class="mode-name">Find the sound</span></button>
     <button class="mode-btn" data-mode="pictures" >${pics.map((w) => `<span class="mini"><img src="${w.image}" alt=""></span>`).join('')}<span class="mode-name">Find the picture</span></button>
+    <button class="mode-btn" data-mode="syllables" ><span class="mini">${WAVE}</span><span class="mini">${WAVE}</span><span class="mode-name">Find the sound</span></button>
     <button class="mode-btn seq" data-mode="sequence" >${SEQ_ICON}<span class="mode-name">Build the word</span></button>
   </div>`));
   for (const b of picker.querySelectorAll('.mode-btn')) b.addEventListener('click', () => { sfx.pop(); picker.remove(); startLap(b.dataset.mode); });
@@ -524,6 +527,7 @@ addEventListener('pointermove', (e) => {
 for (const up of ['pointerup', 'pointercancel']) addEventListener(up, () => { finger = null; });
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: path.only && ASKED === 'pictures' ? 'any' : fit.voices }); // pictures cut up no word, so whoever said it will do
     sylPool = content.words.filter((w) => !w.flags.some((f) => BAD.test(f))).flatMap((w) => w.syllables).filter((s) => s.audio && !s.flags.some((f) => BAD.test(f)));

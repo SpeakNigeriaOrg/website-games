@@ -6,7 +6,7 @@
 //             if not it brings the wrong thing, Grandma shakes her head, and the chick runs back to be taught that one again.
 // So a mistake comes back as something the chick does, and putting it right is teaching, not being corrected.
 // The chick remembers between visits (yo-baby-v1), and grows with every word it really knows.
-import { setPace, loadContent, path, createShell, audio, sfx, memory, progressStrip, finale, shuffle, oneOfEachSameMeaning, sleep } from '../engine/engine.js';
+import { setPace, loadContent, path, createShell, audio, sfx, memory, progressStrip, finale, shuffle, oneOfEachSameMeaning, sleep, first as ring } from '../engine/engine.js';
 import { T, model, shadow, TAU } from '../engine/lowpoly.js';
 import { PEOPLE } from '../home/things.js';
 import { fit as rule } from './fit.js';
@@ -48,12 +48,16 @@ async function teach(card) {
   about = card; phase = 'come'; shell.lock(); const [x, , z] = card.home; await run(x * 0.62, z + 1.15 + (Math.abs(x) < 0.5 ? 0.3 : 0)); card.pop = 1; thought.visible = true; sfx.pop(); C.look = card;
   // the right word, one from this round, and one from outside when there is one
   const others = shuffle(set.filter((c) => c !== card).map((c) => c.w)), L = shuffle([card.w, others[0], spare.length && Math.random() < 0.6 ? spare[Math.floor(Math.random() * spare.length)] : others[1] ?? spare[0]]); bubbles.forEach((b, i) => { b.w = L[i]; b.k = 0; b.on = b.s.visible = true; b.heard = false; b.held = false; b.at = [...b.home]; }); audio.preload(L.map((w) => w.audio)); await sleep(260);
-  const end = new Promise((r) => (finish = r)); phase = 'teach'; shell.unlock(); for (const b of bubbles) { if (phase !== 'teach') break; await hear(b); await sleep(160); if (phase !== 'teach' || bubbles.some((q) => q.touched)) break; } if (first && phase === 'teach') guide(); await end; bubbles.forEach((b) => { b.touched = false; });
+  const end = new Promise((r) => (finish = r)); phase = 'teach'; shell.unlock(); const shown = ring.ask(card.w.id, () => bubbleBox(bubbles.find((b) => b.w === card.w))); for (const b of bubbles) { if (phase !== 'teach') break; await hear(b); await sleep(160); if (phase !== 'teach' || bubbles.some((q) => q.touched)) break; } if (first && phase === 'teach') guide(); await end; bubbles.forEach((b) => { b.touched = false; }); return shown;
 }
+/** Where a bubble is on the page. */
+const bubbleBox = (b) => { const [x, y] = screen(b.at), r = screen([b.at[0] + 0.68, b.at[1], b.at[2]])[0] - x; return { x: x - r, y: y - r, w: 2 * r, h: 2 * r }; };
+/** Teaches them all. Show me first: those whose bubble had a ring are asked about once more, with no ring, before the chick shows what it knows. */
+async function lessons(todo) { for (let n = 0; todo.length && n < 3; n++) { const again = []; for (const c of todo) if (await teach(c)) again.push(c); const last = todo.at(-1); todo = shuffle(again); if (todo.length > 1 && todo[0] === last) todo.push(todo.shift()); } }
 /** The first time only: a hand carries a bubble to the chick, without saying which. */
-async function guide() { first = false; const b = bubbles[1], t0 = performance.now(); hand.style.opacity = 1; while (performance.now() - t0 < 2600 && phase === 'teach' && !bubbles.some((q) => q.touched)) { const k = Math.min(1, ((performance.now() - t0) % 1300) / 1000), a = screen(b.home), c = screen([C.at[0], 0.8, C.at[2]]); hand.style.transform = `translate(${a[0] + (c[0] - a[0]) * k}px, ${a[1] + (c[1] - a[1]) * k}px)`; await new Promise(requestAnimationFrame); } hand.style.opacity = 0; }
+async function guide() { first = false; const b = (ring.showing && bubbles.find((q) => q.w === about.w)) || bubbles[1], t0 = performance.now(); hand.style.opacity = 1; while (performance.now() - t0 < 2600 && phase === 'teach' && !bubbles.some((q) => q.touched)) { const k = Math.min(1, ((performance.now() - t0) % 1300) / 1000), a = screen(b.home), c = screen([C.at[0], 0.8, C.at[2]]); hand.style.transform = `translate(${a[0] + (c[0] - a[0]) * k}px, ${a[1] + (c[1] - a[1]) * k}px)`; await new Promise(requestAnimationFrame); } hand.style.opacity = 0; }
 async function give(b) {
-  if (phase !== 'teach') return; phase = 'learn'; shell.lock(); hush(); thought.visible = false; for (const q of bubbles) if (q !== b) q.on = q.s.visible = false; b.held = false; await fly(b, [C.at[0], 1.5 * C.size, C.at[2] + 0.4], 260, 0.4); b.on = b.s.visible = false; C.eat = 1; sfx.boing(); belief.set(about, b.w); await sleep(220);
+  if (phase !== 'teach') return; ring.end(b.w === about.w); phase = 'learn'; shell.lock(); hush(); thought.visible = false; for (const q of bubbles) if (q !== b) q.on = q.s.visible = false; b.held = false; await fly(b, [C.at[0], 1.5 * C.size, C.at[2] + 0.4], 260, 0.4); b.on = b.s.visible = false; C.eat = 1; sfx.boing(); belief.set(about, b.w); await sleep(220);
   await speak(b.w, C); await sleep(120); finish(); // it says back what it was told, whatever that was
 }
 async function show() {
@@ -73,7 +77,7 @@ const grow = () => { C.size = Math.min(1.45, 0.92 + Object.keys(knows).length * 
 async function round() {
   shell.progressEl.replaceChildren(); log = []; const pool = [...all.values()], order = path.choose(pool, pool.length, memory.order(pool)), words = oneOfEachSameMeaning(order).slice(0, N); spare = shuffle(order.filter((w) => !words.includes(w))).slice(0, 5);
   belief = new Map(); set = cards.slice(0, words.length); await Promise.all(words.map((w, i) => { const c = cards[i]; Object.assign(c, { w, done: false, gone: false, again: false, heldBy: false, path: null, pop: 1 }); const im = new Image(); im.crossOrigin = 'anonymous'; im.src = w.image; return im.decode().catch(() => {}).then(() => paint(c.b, im)); })); cards.slice(words.length).forEach((c) => (c.w = null)); fit(); strip = progressStrip(shell, words.length, '🐣'); grow(); await sleep(300);
-  let todo = shuffle(set), guard = 0; while (todo.length && guard++ < 4) { for (const c of todo) await teach(c); todo = await show(); }
+  let todo = shuffle(set), guard = 0; while (todo.length && guard++ < 4) { await lessons(todo); todo = await show(); }
   phase = 'done'; G.joy = C.joy = 1; sfx.win(); await sleep(900); finale(`<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:330px">${words.map((w) => `<img src="${w.image}" alt="" style="width:74px;height:74px;object-fit:contain;border-radius:16px;background:#fff6de">`).join('')}</div>`, round);
 }
 // ---------------------------------------------------------------- hands
@@ -82,7 +86,7 @@ canvas.addEventListener('pointerdown', (e) => { if (drag || phase !== 'teach') r
 canvas.addEventListener('pointermove', (e) => { if (!drag || drag.id !== e.pointerId) return; if (!drag.far && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 9) return; if (!drag.far) { drag.far = true; if (!drag.b.heard) hear(drag.b); } drag.b.held = true; ray.setFromCamera(new T.Vector2(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2), cam); if (ray.ray.intersectPlane(lift, v3)) drag.b.at = [v3.x, 1.2, v3.z]; });
 for (const up of ['pointerup', 'pointercancel']) canvas.addEventListener(up, (e) => { if (!drag || drag.id !== e.pointerId) return; const { b, far } = drag; drag = null; b.held = false; if (far) { const [cx, cy] = screen([C.at[0], 0.8, C.at[2]]); if (Math.hypot(cx - e.clientX, cy - e.clientY) < Math.max(80, Math.min(W, H) * 0.2)) { give(b); return; } fly(b, b.home, 260, 0.2); return; } if (last2 === b && performance.now() - b.t < 1600) { last2 = null; give(b); } else { last2 = b; b.t = performance.now(); hear(b); } });
 let sel = -1; addEventListener('keydown', (e) => { if (phase !== 'teach' || !['ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(e.key)) return; e.preventDefault(); for (const q of bubbles) q.touched = true; if (e.key.startsWith('Arrow')) { sel = (sel + (e.key === 'ArrowLeft' ? 2 : 1) + (sel < 0 && e.key === 'ArrowLeft' ? 1 : 0)) % 3; hear(bubbles[sel]); } else if (sel >= 0) { const b = bubbles[sel]; sel = -1; give(b); } });
-const shell = createShell({ onStart: async () => { const content = await loadContent({ voices: 'single' }); for (const w of content.words) if (rule.canUse(w)) all.set(w.id, w); first = !Object.keys(knows).length; round(); }, replay: async () => { if (phase === 'teach') for (const b of bubbles) { if (phase !== 'teach') return; await hear(b); await sleep(120); } }, answerable: true, onIdle: () => { if (phase === 'teach') shell.doReplay(); shell.armIdle(9000); } });
+const shell = createShell({ first: true, onStart: async () => { const content = await loadContent({ voices: 'single' }); for (const w of content.words) if (rule.canUse(w)) all.set(w.id, w); first = !Object.keys(knows).length; round(); }, replay: async () => { if (phase === 'teach') for (const b of bubbles) { if (phase !== 'teach') return; await hear(b); await sleep(120); } }, answerable: true, onIdle: () => { if (phase === 'teach') shell.doReplay(); shell.armIdle(9000); } });
 shell.lock(); fit(); addEventListener('resize', fit); let last = performance.now(), frames = 0; const lerp = (a, b, k) => a + (b - a) * k;
 requestAnimationFrame(function frame(now) {
   const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)); last = now; time += dt; frames++; for (const o of [C, G]) for (const k of ['joy', 'sad', 'no', 'eat']) if (o[k]) o[k] = Math.max(0, o[k] - dt * (k === 'sad' ? 0.7 : 1.1));

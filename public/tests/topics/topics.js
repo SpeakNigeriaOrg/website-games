@@ -13,6 +13,7 @@ export const TOPICS = {
         path: [
           ['stretchy', 'Start here. Nothing can go wrong, and each name is heard slowly.', { words: ['aja_dog', 'erin_elephant', 'ehoro_rabbit', 'ijapa_tortoise', 'elede_pig'] }],
           ['yard', 'Now the names mean something: hear one, and find that animal.', { words: SMALL }],
+          ['rally', 'The same animals on the road: hear a name, and steer to that animal.', { mode: 'pictures', only: 1, words: SMALL }, { teaches: 'To know each name quickly.', tests: 'Knowing which animal the word means. Both gates show animals.' }],
           ['train', 'The same names, in pieces, to put together.', { words: ['aja_dog', 'erin_elephant', 'ijapa_tortoise'] }],
           ['baby', 'The child becomes the teacher. This shows you best what they remember.', { words: SMALL }],
           ['windows', 'Last, the animals do something: who is it, and what is it doing?', { words: ['aja_dog', 'ehoro_rabbit', 'adiye_chicken', 'maluu_cow'] }],
@@ -24,8 +25,9 @@ export const TOPICS = {
         art: { okere_squirrel: 'squirrel', ekun_leopard: 'leopard', esin_horse: 'horse', pepeye_duck: 'duck', eye_bird: 'bird', ejo_snake: 'snake', alangba_lizard: 'lizard', aja_dog: 'dog', erin_elephant: 'elephant', kiniun_lion: 'lion', ijapa_tortoise: 'tortoise' },
         can: 'By the end, you can say which animal you saw and where you saw it, and read the sentence too.',
         path: [
-          ['climb', 'Hear a name, and climb it. All the marks are written out.', { words: ['aja_dog', 'erin_elephant', 'ekun_leopard', 'ehoro_rabbit', 'elede_pig', 'okere_squirrel', 'ijapa_tortoise'] }],
-          ['railway', 'From names to sentences: “I saw a leopard at the zoo.” Change one carriage, and it was a lion.', { t: 'animals' }],
+          ['race', 'First, know who is who. Hear a name, and catch the lorry with that animal on its side.', { words: ['okere_squirrel', 'ekun_leopard', 'esin_horse', 'pepeye_duck', 'eye_bird', 'ejo_snake', 'alangba_lizard', 'aja_dog', 'erin_elephant', 'kiniun_lion', 'ijapa_tortoise'] }, { teaches: 'The names of eleven animals.', sit: 'Take turns: one rides, and the other says the name again. Play a second round if some animals are still a guess.' }],
+          ['climb', 'Now see how the names are written: hear one, and climb it.', { words: ['aja_dog', 'erin_elephant', 'ekun_leopard', 'ehoro_rabbit', 'elede_pig', 'okere_squirrel', 'ijapa_tortoise'] }],
+          ['railway', 'When you know the animals, put them in sentences: “I saw a leopard at the zoo.” Change one carriage, and it was a lion.', { t: 'animals' }],
           ['story', 'A story in thirteen sentences about a dog that barks at night.', { s: 'dog' }, { name: 'The Little Dog', img: 'story/thumb-dog.jpg', does: 'A dog barks at night, and a father comes to the door. Thirteen short sentences tell the story.' }],
           ['forehead', 'Put it all to use with other people: act the animal, and guess its name.', { deck: 'animals' }],
         ],

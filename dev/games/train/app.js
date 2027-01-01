@@ -10,7 +10,7 @@
 // Listening test: the carriages look identical, so which one goes where is only in the audio.
 // From the learning path: the step's words, shortest first; level 1 is only Missing Carriage (4 turns), level 2 is
 // 2 Missing Carriage turns then the teaching turn and 2 to put in order, level 3 the full plan.
-import { showWord, loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, realTime, el, centre } from '../engine/engine.js';
+import { showWord, loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, realTime, el, centre, first } from '../engine/engine.js';
 import { fit, TWO, THREE, toneless, cleanSyl } from './fit.js';
 
 const READING = new URLSearchParams(location.search).has('read');
@@ -309,14 +309,18 @@ const heardEnough = () => shell.heard(turn.level === 'missing' ? turn.word.sylla
 /** Which carriage comes next? The last one left over is no question. */
 const asks = () => { turn.answer = shell.decision({ options: turn.loose.length, by: turn.level === 'coupled' ? 'none' : turn.level === 'missing' ? 'sound' : 'order' }); };
 
+/** Show me first: the ring is on the carriage that comes next, one after another. */
+const ringNext = () => { if (first.ask(turn.word.id, () => correctCar()?.el)) queue.shown(); };
+
 async function startTurn() {
   shell.lock();
   await rollIn();
   asks();
+  if (turn.level !== 'coupled') ringNext();
   await shell.prompt(async (live) => {
     await promptTurn(live);
     if (!live()) return;
-    if (turn.level === 'missing' && teaching) await ghost.hoverEach(turn.loose.map((c) => c.el), 600);
+    if (turn.level === 'missing' && teaching && !first.showing) await ghost.hoverEach(turn.loose.map((c) => c.el), 600);
     if (turn.level === 'coupled') await ghost.tap(turn.loose[0].el);
   }, { answerable: true });
 }
@@ -327,6 +331,7 @@ async function couple(c) {
   if (slot < 0) return;
   if (turn.level !== 'coupled') { if (!heardEnough()) queue.lucky(); } // the carriages look alike: a guess until one has spoken
   turn.answer?.(c.idx === slot);
+  if (c.idx !== slot) first.end(false);
   shell.lock();
   sfx.tap();
   turn.loose = turn.loose.filter((x) => x !== c);
@@ -347,7 +352,7 @@ async function judge() {
   trainEl.classList.remove('rolling');
   await playTrain();
   const right = turn.slots.every((c, i) => c.idx === i);
-  if (right) return success();
+  if (right) { first.end(); return success(); }
   // wrong: comic wobble, then the first misplaced carriage pops off, with the ones behind it
   if (turn.level !== 'coupled') queue.miss(); // the shown turn is not in the queue
   turn.misses++;
@@ -356,8 +361,8 @@ async function judge() {
     { transform: `translateX(${-0.25 * L.U}px) rotate(3deg)` }, { transform: `translateX(${-0.25 * L.U}px) rotate(-2deg)` }, { transform: `translateX(${-0.25 * L.U}px) rotate(0)` }],
   { duration: 700, fill: 'none' });
   trainEl.style.transform = '';
-  const first = turn.slots.findIndex((c, i) => c.idx !== i);
-  const off = turn.level === 'missing' ? [turn.gap] : turn.slots.map((_, i) => i).filter((i) => i >= first);
+  const bad = turn.slots.findIndex((c, i) => c.idx !== i);
+  const off = turn.level === 'missing' ? [turn.gap] : turn.slots.map((_, i) => i).filter((i) => i >= bad);
   sfx.pop();
   await Promise.all(off.map((i, k) => {
     const c = turn.slots[i];
@@ -367,13 +372,14 @@ async function judge() {
   }));
   await sleep(300);
   asks();
+  if (turn.level !== 'coupled') ringNext();
   await shell.prompt(async (live) => {
     await sayWord();
     if (!live()) return;
     await sleep(400);
     if (turn.level === 'missing') { await playTrain(live); await sleep(400); }
     for (const c of [...turn.loose]) { if (!live()) return; await speak(c); await sleep(280); }
-    if (live() && turn.misses >= 2) await ghost.tap(correctCar().el);
+    if (live() && turn.misses >= 2 && !first.showing) await ghost.tap(correctCar().el);
   }, { answerable: true });
 }
 
@@ -477,6 +483,7 @@ function bindCar(c) {
 addEventListener('resize', () => place());
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     const clean = content.words.filter((w) => w.audio && !w.flags.some((f) => /clip|no_speech|more_than_one|repair_rejected/.test(f)));

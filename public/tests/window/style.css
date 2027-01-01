@@ -11,7 +11,8 @@ body.game { background: #d9b45f; touch-action: none; }
 #hot button[hidden] { display: none; }
 .key-focus { outline: 5px solid #1b1210; outline-offset: -3px; box-shadow: inset 0 0 0 7px #dba02c; }
 
-.start-overlay { background: none; backdrop-filter: none; align-items: end; padding-bottom: 5vh; }
+.start-overlay { background: none; backdrop-filter: none; align-items: end; padding-bottom: max(5vh, 126px); } /* above the Show me first switch; on a wide screen the switch stands to the left of it */
+@media (orientation: landscape) { .start-overlay { padding-bottom: 5vh; } .first-switch { left: 12px; transform: none; width: min(400px, calc(50vw - 19vmin - 28px)); } }
 .start-btn { width: min(38vmin, 170px); height: min(38vmin, 170px); background: var(--go) center / contain no-repeat; box-shadow: none; font-size: 0; }
 .home-btn { width: 56px; height: 56px; top: calc(4px + env(safe-area-inset-top, 0px)); left: calc(4px + env(safe-area-inset-left, 0px)); padding: 0; background: var(--home) center / 48px no-repeat; box-shadow: none; opacity: .92; }
 .home-btn svg { visibility: hidden; }

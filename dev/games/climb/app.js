@@ -1,6 +1,6 @@
 // Up, Goat! A word is said, and its syllables are the way up. Steps that are not in the word crack underfoot; the water is rising.
 // Rules and jumping: world.js. Words: words.js. Painting: scene.js. Sound: sound.js. Players that are not people: bots.js.
-import { createShell, path, sfx } from '../engine/engine.js';
+import { createShell, path, sfx, first as showMe } from '../engine/engine.js';
 import { pool as makePool, planner, plain, bare, apart } from './words.js';
 import { World, STEP, side } from './world.js';
 import { Bot } from './bots.js';
@@ -45,8 +45,11 @@ let sharp = Q.has('sharp'); // the listening exercise: steps with the same lette
 let held = null; const nearOff = () => { nearFor = 0; $('near').classList.remove('on'); if (held) tip(...held); }; // one message at a time
 const once = (id, html, secs) => { if (told.has(id)) return false; told.add(id); kept.told = [...told]; keep(); tip(html, secs); return true; };
 
+// ---- show me first: a ring round the next right step of a word that is new. It comes back later in the climb without one (words.js, again)
+const ringed = (q) => () => { const r = at === 'play' && w.cur === q && shown === q && q.rows.find((o) => !q.have[o.i]), p = r && r.plats.find((o) => o.ok); if (!p) return null; const s = scene.L.s, b = { x: scene.X(p.x - p.w / 2), y: scene.Y(p.y) - 6, w: p.w * s, h: 52 * s }; return b.y > 60 && b.y < innerHeight - 20 ? b : null; };
 const on = {
   word(q) {
+    q.ringed = showMe.ask(q.word.id, ringed(q));
     speak(q, 'word', 'word'); for (const r of q.rows) for (const p of r.plats) sound.load(clip(p)); const n = w.words[w.k + 1]; if (n) { sound.load(n.word.audio); new Image().src = n.word.image; }
     if (!lesson) return; if (q.give === 'part') once('part', 'Listen for the rest of it.', 6); if (q.give === 'ear') once('ear', 'Just your ears now. Stand still, and the steps say themselves.', 6);
   },
@@ -54,14 +57,15 @@ const on = {
   land(p, hard) { if (lesson && !w.begun && p.y >= 200) { w.begun = true; w.begin(); } scene.squash(1 - .34 * hard); scene.dust(p.x + (w.g.x - p.x), p.y, 4 + Math.round(6 * hard)); sound.hoof(hard); if (lesson && w.words[0] && !w.words[0].done && p.row.kind === 'empty' && p.y === 300) first(); const q = w.cur; if (lesson && q.n === 1 && !q.done && p.y === q.from - 100) tip(`${yo(q.word.display)}, ${q.word.gloss}: ${q.word.pieces.map(yo).join(', then ')}.`, 5); },
   right(p, q) { if (nearFor > 0) nearFor = Math.min(nearFor, .5); sound.right(w.flow + 1); slots(q); if (!p.row.last) said(p, 'step'); scene.chips(p.x, p.y, 5, ['#ffd35c', '#f6f0e0']); if (lesson && q.n === 0) first(); },
   wrong(p, q) {
+    if (q.ringed) { showMe.end(false); showMe.ask(q.word.id, ringed(q)); }
     sound.crack(); scene.shake(.5); scene.chips(p.x, p.y - 20, 10, ['#b1714c', '#e9dcc0', '#8a5636']); close(p, q);
   },
   tumble() { scene.squash(.8); }, nothing() { scene.squash(.85); }, // a key for a place with no step in it
-  finish(q, clean, rows, fly) { slots(q); sound.drum(rows); scene.shake(.35); scene.chips(w.g.x, w.g.y, 14, ['#ffd35c', '#f6f0e0', '#a33a2a', '#27609c'], 330); note('finished word', q.word.audio, q.word.pieces); sound.say(q.word.audio, 'built', { start: q.word.start }); bloom(q); tip(''); $('word').hidden = true; nearOff(); tip(''); const n = w.streak; if (fly) { flash(`${n} in a row! Fly!`); sfx.best(); scene.party(w.g.x, w.g.y); } else if (q.breath) flash('A breath back!'); else if (n === 2) flash('2 in a row! A higher throw!'); else if (n === 3 || n === 4) flash(`${n} in a row!`); },
+  finish(q, clean, rows, fly) { if (q.ringed) { showMe.end(); w.next.again(q.word, q.n); } slots(q); sound.drum(rows); scene.shake(.35); scene.chips(w.g.x, w.g.y, 14, ['#ffd35c', '#f6f0e0', '#a33a2a', '#27609c'], 330); note('finished word', q.word.audio, q.word.pieces); sound.say(q.word.audio, 'built', { start: q.word.start }); bloom(q); tip(''); $('word').hidden = true; nearOff(); tip(''); const n = w.streak; if (fly) { flash(`${n} in a row! Fly!`); sfx.best(); scene.party(w.g.x, w.g.y); } else if (q.breath) flash('A breath back!'); else if (n === 2) flash('2 in a row! A higher throw!'); else if (n === 3 || n === 4) flash(`${n} in a row!`); },
   drum() { sound.drum(2); }, launch() { scene.squash(1.42); scene.dust(w.g.x, w.g.y, 12); },
-  lost() { $('word').hidden = true; }, water() { sound.water(); },
+  lost() { showMe.end(false); $('word').hidden = true; }, water() { sound.water(); },
   splash() { sound.splash(); scene.drops(w.g.x, w.water, 14); if (nearFor <= 0) once('wet', 'Quick, jump out!', 4); },
-  over() { at = 'under'; sound.hush(); sound.under(); scene.drops(w.g.x, w.water, 20); tip(''); const g = w; setTimeout(() => { if (g === w) finish(g); }, 1300); },
+  over() { at = 'under'; showMe.end(false); sound.hush(); sound.under(); scene.drops(w.g.x, w.water, 20); tip(''); const g = w; setTimeout(() => { if (g === w) finish(g); }, 1300); },
 };
 /** What a step says. The right one plays the syllable as it was said in this very word, slowly; the others, the kit's clearest clip of that syllable. The same speaker throughout. */
 const clip = (p) => (p.ok ? p.row.q.word.clips[p.row.i] : pool.sounds.get(p.text));
@@ -79,7 +83,7 @@ function close(p, q) {
   d.innerHTML = `${head ? `<p>${head}</p>` : ''}<div><span class="no"><small>you</small>${marks(p.text)}<small>${twin ? apart(p.text, want.text) : ''}</small></span><span class="yes"><small>it's</small>${marks(want.text)}<small>${twin ? apart(want.text, p.text) : ''}</small></span></div>`; d.classList.add('on'); nearFor = 2.8;
   const [no, yes] = d.querySelectorAll('div > span'), alive = () => g === w && at === 'play' && g.cur === q, lit = (e) => ({ alive, onStart: () => e.classList.add('lit'), onEnd: () => e.classList.remove('lit') }); said(p, 'your step', 'near', lit(no)); said(want, 'the right step', 'near', lit(yes)); speak(q, 'word', 'word again');
 }
-function first() { const q = w.words[0], t = q.word.pieces; tip(q.i ? `Now ${yo(t[q.i])}. The next gold one.` : `${yo(q.word.display)} means ${q.word.gloss}. Jump on ${yo(t[0])}, then ${yo(t[1])}.`, 99); }
+function first() { const q = w.words[0], t = q.word.pieces; tip(q.i ? `Now ${yo(t[q.i])}. The next ${showMe.showing ? 'one with a ring' : 'gold one'}.` : `${yo(q.word.display)} means ${q.word.gloss}. Jump on ${yo(t[0])}, then ${yo(t[1])}.`, 99); }
 /** A finished word goes up into the bar at the top, where it covers nothing, until the next one is said. */
 function bloom(q) { const d = document.createElement('div'), i = q.word.within; $('bloom').querySelectorAll('.bloom').forEach((e) => e.remove()); d.className = 'bloom'; d.innerHTML = `<img src="${q.word.image}" alt=""><span><b>${marks(q.word.display)}</b><small>${q.word.gloss}</small>${i ? `<small class="in">${yo(i.display)}, ${i.gloss}, is in it</small>` : ''}</span>`; $('bloom').append(d); }
 function flash(text) { const d = document.createElement('div'); d.className = 'flash'; d.textContent = text; $('bloom').append(d); setTimeout(() => d.remove(), 1500); }
@@ -100,16 +104,16 @@ addEventListener('keyup', (e) => { if (e.code === key) { key = null; w?.lift(); 
 const lat = { all: [], t: 0, touch() { lat.t = performance.now(); lat.y = w.g.y; }, drawn() { if (lat.t && w && w.g.y !== lat.y) { lat.all.push(performance.now() - lat.t); lat.t = 0; } } };
 
 function wave() { // where to touch, until the first two jumps have been made
-  const h = $('hand'), show = lesson && !laptop && at === 'play' && w.jumps < 3 && w.g.on && !w.g.spring && w.t > .6 && (w.jumps < 2 || stood > 2.5); h.classList.toggle('on', !!show); if (!show) return; const r = w.rows.find((q) => q.y > w.g.y + 40), p = r?.plats.find((q) => q.ok !== false); if (p) h.style.transform = `translate(${scene.X(p.x) - 27}px, ${scene.Y(p.y) + 4 + Math.abs(Math.sin(w.t * 4)) * 16}px)`; // its fingertip taps the step itself
+  const h = $('hand'), show = lesson && !laptop && at === 'play' && w.jumps < 3 && w.g.on && !w.g.spring && w.t > .6 && (w.jumps < 2 || stood > 2.5); h.classList.toggle('on', !!show); if (!show) return; const r = w.rows.find((q) => q.y > w.g.y + 40), p = r?.plats.find((q) => q.ok !== false); if (p?.ok && showMe.showing) h.classList.remove('on'); else if (p) h.style.transform = `translate(${scene.X(p.x) - 27}px, ${scene.Y(p.y) + 4 + Math.abs(Math.sin(w.t * 4)) * 16}px)`; // its fingertip taps the step itself
 }
 function start() {
   demo = null; sound.hush(); $('card').className = ''; $('card').innerHTML = ''; held = null; nearOff(); telling = null; $('bloom').innerHTML = ''; heard = []; finger = null; shown = null; stood = 0; told = new Set(kept.told); lesson = !sharp && !(kept.best >= 25); at = document.body.dataset.at = 'play'; $('hud').hidden = false; $('word').hidden = true;
-  const plan = planner(pool, { rand, lesson, met: kept.met ?? {}, first: path.focus, ease: +(Q.get('ease') ?? 0), sharp }), from = +(Q.get('from') ?? (sharp || lesson || Q.has('ease') ? 0 : kept.best >= 600 ? 28 : kept.best >= 400 ? 18 : kept.best >= 200 ? 8 : kept.best >= 100 ? 3 : 0)), next = (n) => plan(n + from); next.missed = (q, n) => plan.missed(q, n); next.done = plan.done;
+  const plan = planner(pool, { rand, lesson, met: kept.met ?? {}, first: path.focus, ease: +(Q.get('ease') ?? 0), sharp }), from = +(Q.get('from') ?? (sharp || lesson || Q.has('ease') ? 0 : kept.best >= 600 ? 28 : kept.best >= 400 ? 18 : kept.best >= 200 ? 8 : kept.best >= 100 ? 3 : 0)), next = (n) => plan(n + from); next.missed = (q, n) => plan.missed(q, n); next.again = plan.again; next.done = plan.done;
   w = new World({ next, on, rand, lesson, skill: kept.skill }); scene.reset(w); $('high').textContent = '0 m'; $('best').textContent = kept.best ? `highest ${kept.best} m` : ''; keyed = 0; tip(lesson ? firstTip() : '', 99); 
 }
 const tile = (q) => `<button class="tile" data-id="${q.id}"><img src="${q.image}" alt=""><b lang="yo">${q.display}</b><small>${q.gloss}</small></button>`;
 function finish(g) {
-  const h = Math.round(g.top / 100), was = kept.best ?? 0; kept.best = Math.max(kept.best ?? 0, h); const met = (kept.met ??= {}), _ = (kept.skill = g.skill), fresh = new Set(g.built.filter((q) => q.fresh).map((q) => q.word.id)); for (const q of g.built) met[q.word.id] = (met[q.word.id] ?? 0) + 1; keep(); at = document.body.dataset.at = 'end'; $('hud').hidden = $('word').hidden = true; held = null; nearOff(); h > was && was ? sfx.best() : sfx.cheer();
+  const h = Math.round(g.top / 100), was = kept.best ?? 0; kept.best = Math.max(kept.best ?? 0, h); const met = (kept.met ??= {}), _ = (kept.skill = g.skill), fresh = new Set(g.built.filter((q) => q.fresh).map((q) => q.word.id)); for (const q of g.built) if (!q.ringed) met[q.word.id] = (met[q.word.id] ?? 0) + 1; keep(); at = document.body.dataset.at = 'end'; $('hud').hidden = $('word').hidden = true; held = null; nearOff(); h > was && was ? sfx.best() : sfx.cheer();
   const left = g.cur && !g.cur.done && shown === g.cur && !g.built.some((q) => q.word === g.cur.word) ? g.cur.word : null, uniq = [...new Map(g.built.map((q) => [q.word.id, q.word])).values()].sort((a, b) => fresh.has(b.id) - fresh.has(a.id));
   $('card').innerHTML = `<section><p class="n">${h < 5 ? 'The water was quick this time.' : `${h} m up!`}</p>${was ? `<p>${h > was ? `Your highest yet. It was ${was} m.` : h === was ? 'The same as your highest.' : `Your highest is ${was} m.`}</p>` : ''}<button id="again">Climb again</button>${path.active && !sharp ? '' : `<button id="other">${sharp ? 'The ordinary climb' : 'Listen for the tone: steps with the same letters'}</button>`}${uniq.length ? `<p>${uniq.length === 1 ? 'The word' : `The ${uniq.length} words`} you climbed. Touch one to hear it.</p><div class="tiles${uniq.length > 6 ? ' many' : ''}">${uniq.map(tile).join('')}</div>` : ''}${left ? `<p>And the one you were on:</p><div class="tiles one">${tile(left)}</div>` : ''}</section>`;
   $('card').className = 'on end'; $('again').onclick = start; if ($('other')) $('other').onclick = () => { sharp = !sharp; start(); }; setTimeout(() => { $('card').classList.add('ready'); $('again')?.focus({ preventScroll: true }); }, 900); // a tap still meant for the goat finds nothing to press
@@ -126,10 +130,10 @@ function frame(now) {
   if (at === 'play') { const h = `${Math.round(w.top / 100)} m`; if ($('high').textContent !== h) { $('high').textContent = h; if (kept.best && w.top / 100 > kept.best && !w.record) { w.record = true; flash('Your highest yet!'); sfx.best(); } } if (w.rise && !told.has('water') && w.k > 0 && tipFor <= 0 && w.t - w.g.landed > .3 && w.g.on) once('water', "The water's rising. Up you go!", 4); if (tipFor > 0 && (tipFor -= dt) <= 0) tip(''); wave();
     if (nearFor > 0 && (nearFor -= dt) <= 0) nearOff(); stood = (w.g.on || w.wet) && !w.g.spring && !sound.busy() ? stood + dt : Math.min(stood, 0); if (stood > (w.cur.fresh || w.cur.wrong ? .2 : .4) && !telling && shown === w.cur && w.g.on?.state !== 'crack' && !(lesson && w.k === 0)) { const r = w.ahead_(); if (r?.q === w.cur) tell(r); else if (stood > 4) { stood = 0; speak(w.cur, 'word', 'word again'); } }
     if (Math.floor(w.breath) !== w.puff) { if (w.wet) sound.bubble(w.breath); w.puff = Math.floor(w.breath); } if (told.size === 0 && w.jumps === 3) tip(''); }
-  scene.warm(g.rows); scene.draw(g, dt, acc / STEP, { keys: g === w && laptop && keyed < 12 && (lesson ? w.k < 4 : w.k < 1), hover: g === w && laptop ? hover : null, best: at === 'start' ? 0 : kept.best ?? 0, glow: g === demo || (lesson && w?.k === 0) }); lat.drawn();
+  scene.warm(g.rows); scene.draw(g, dt, acc / STEP, { keys: g === w && laptop && keyed < 12 && (lesson ? w.k < 4 : w.k < 1), hover: g === w && laptop ? hover : null, best: at === 'start' ? 0 : kept.best ?? 0, glow: g === demo || (lesson && w?.k === 0 && !showMe.showing) }); lat.drawn();
   if (DEV) { ms.push([real, performance.now() - t0]); if (ms.length > 3000) ms.shift(); }
 }
 document.body.dataset.at = 'start'; $('card').innerHTML = '<h1>Up, Goat!</h1><p>A voice says a Yorùbá word. Jump from sound to sound up the tower, and stay ahead of the water.</p>' + how() + (sharp ? '<p class="how"><b>Listening for tone:</b> here the steps beside each other have the same letters, and only a dot or the height of the voice tells them apart.</p>' : ''); $('card').className = 'on first';
 const painted = (async () => { await Promise.all([document.fonts.load('700 30px Andika'), document.fonts.load('500 15px Andika')]); scene.layout(); scene.prepare(); addEventListener('resize', () => { scene.layout(); scene.prepare(); }); await ready; if (at === 'start') attract(); requestAnimationFrame(frame); })();
-createShell({ kit: false, onStart: async () => { await Promise.all([ready, painted]); start(); }, replay() {} });
+createShell({ kit: false, first: true, onStart: async () => { await Promise.all([ready, painted]); start(); }, replay() {} });
 if (DEV) window.__game = { get world() { return w; }, get at() { return at; }, get pool() { return pool; }, get heard() { return heard; }, get ms() { return ms; }, get latency() { return lat.all; }, scene, start, x: (u) => scene.X(u), go(n) { still = performance.now() + n; return new Promise((r) => setTimeout(r, n + 30)); } };

@@ -158,3 +158,13 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .word-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px -8px; max-height: 46vh; overflow-y: auto; }
 .word-tile { width: 86px; padding: 6px 4px 8px; border: 2px solid #e6d5b4; border-radius: 14px; background: #fff; color: #2b2118; font-family: Andika, system-ui, sans-serif; cursor: pointer; }
 .word-tile img { display: block; width: 56px; height: 56px; object-fit: contain; margin: 0 auto 2px; } .word-tile b { display: block; font-size: 18px; line-height: 1.35; } .word-tile span { display: block; font-size: 14px; line-height: 1.2; }
+
+/* Show me first (engine.js, first): the ring round an answer that is being shown, and the switch on the start screen. */
+.first-ring { position: fixed; left: 0; top: 0; z-index: 45; pointer-events: none; border: 6px solid #ffb300; border-radius: 22px; box-shadow: 0 0 0 3px #2b2118, 0 0 26px 8px #ffe27acc, inset 0 0 0 2px #2b2118; opacity: 0; transition: opacity .15s; }
+.first-ring.on { opacity: 1; } .first-ring i { position: absolute; left: 50%; top: calc(100% - 12px); font: normal 40px/1 system-ui; filter: drop-shadow(0 2px 2px #0006); animation: firsthand .9s ease-in-out infinite; }
+@keyframes firsthand { from { transform: translate(-50%, 12px); } 50% { transform: translate(-50%, 0); } to { transform: translate(-50%, 12px); } }
+.first-switch { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(92vw, 400px); display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: center; text-align: left; padding: 9px 14px; min-height: 60px; border: 2px solid #2b2118; border-radius: 18px; background: #fff; color: #2b2118; font: 17px/1.25 Andika, system-ui, sans-serif; cursor: pointer; }
+.first-switch b, .first-switch small { display: block; } .first-switch small { font-size: 15px; color: #5f5142; }
+.first-switch i { width: 58px; height: 34px; border-radius: 17px; background: #b9ad9c; position: relative; } .first-switch i::after { content: ''; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .15s; } .first-switch[aria-checked=true] i { background: #1f7a4d; } .first-switch[aria-checked=true] i::after { transform: translateX(24px); }
+@media (max-height: 480px) { .first-switch { bottom: 6px; min-height: 48px; padding: 4px 12px; } .first-switch small { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .first-ring i { animation: none; } }

@@ -1,6 +1,6 @@
 // Run the Tune. A word is said; the road ahead rises and falls the way the voice did; you run it, and your feet play it back on a drum.
 // Rules: run.js. Words: tones.js. Painting: scene.js. Sound: sound.js.
-import { createShell, loadContent, sfx } from '../engine/engine.js';
+import { createShell, loadContent, sfx, first as showMe } from '../engine/engine.js';
 import { pool } from './tones.js';
 import { Run } from './run.js';
 import { STAGES, EASE, easeAfter, easeFor, plan, starsFor, short as toNext } from './stages.js';
@@ -50,11 +50,17 @@ const ring = (d, her = d.her) => { if (shown !== d.it) return; $('tune').querySe
 
 /** The answer given for a hidden syllable, on its line before the dust has cleared. */
 const chosen = (d) => { if (shown !== d.it) return; $('tune').querySelectorAll(`u.her[data-i="${d.i}"]`).forEach((u) => u.remove()); ring(d, d.choice); };
+/** Show me first: a ring round the right pad, plank by plank, the first time a word comes up. */
+const given = new Set(), padFor = (it) => () => {
+  const d = it.decks.find((q) => q.state === 'ahead' && !q.given); if (document.body.dataset.at !== 'run' || !d) return null; if (d.dusty ? run.asked !== d : d.at - run.t > it.beat * 1.5) return null;
+  const before = d.dusty && it.help !== 'read' && it.decks[d.i - 1], base = before ? before.lane : 0, way = Math.sign(d.lane - base); return $({ 1: 'up', '-1': 'down', 0: base && (!laptop || d.open.includes(0)) ? (base > 0 ? 'up' : 'down') : 'mid' }[way]);
+};
 /** The street has stopped for an answer. First only the pads that could be right light up; then what is being asked, and how to say it; then the word again. */
 let patience = [];
 function waiting(d) {
   patience.forEach(clearTimeout); patience = []; for (const id of ['up', 'mid', 'down']) $(id).classList.remove('want'); if (!d) { say(''); return; }
   const before = d.it.help !== 'read' && d.it.decks[d.i - 1], base = before ? before.lane : 0, can = (w) => d.open.some((l) => Math.sign(l - base) === w), same = d.open.includes(base);
+  if (d.it.shown) { $('mid').classList.remove('want'); patience.push(setTimeout(() => say(`Take your time. ${laptop ? 'The ring shows which key.' : 'Tap the pad with the ring.'}`), 700)); return; }
   if (can(1)) $('up').classList.add('want'); if (can(-1)) $('down').classList.add('want'); const again = base && (!laptop || d.open.includes(0)); if (same) $(again ? (base > 0 ? 'up' : 'down') : 'mid').classList.add('want');
   const q = before ? [can(1) && 'up', can(-1) && 'down', same && 'level'] : ['high', 'low', 'the middle'], list = q.filter(Boolean), how = !same ? '' : laptop ? (again ? ` Level: ${base > 0 ? '↑' : '↓'} again, or click.` : ` ${before ? 'Level' : 'The middle'}: Space, or click.`) : base ? ` Level: tap ${base > 0 ? 'High' : 'Low'}.` : ` ${before ? 'Level' : 'The middle'}: tap Middle.`;
   patience.push(setTimeout(() => say(`Take your time. ${d.it.help === 'read' ? 'The card shows the way.' : `${before ? 'Did the voice go' : 'Did it start'} ${list.slice(0, -1).join(', ')} or ${list.at(-1)}?`}${how}`), 700));
@@ -65,7 +71,7 @@ const say = (html, ms) => { clearTimeout(hush); $('tip').classList.toggle('on', 
 const on = {
   beat(b) { const it = run.items.find((q) => !q.said), before = it && b % 2 === 0 && it.say - run.t < run.beat * 1.05; sound.pulse(b, run.flow, before); },
   note(it) { if (!$('board').querySelector('p.bad')) $('board').hidden = true; say(NOTE[it.note](it.word)); },
-  say(it) { board(it); if (!it.note) say(''); if (it.word.tones[0] === 'mid' && it.word.syl.length === 1 && run.teach?.has('mid')) { it.lesson = true; say(TIP.mid(it.word.display, it.word)); $('mid').classList.add('want'); } went.push(it); if (DEV) heard.push({ t: +run.t.toFixed(2), semitonesFromTheMiddle: it.word.syl.map((s) => s.st) }); sound.voice(it.word.audio, it.word.start); it.word.syl.forEach((s, i) => (it.hidden[i] && it.help !== 'read') || setTimeout(() => mark(it, i, 'lit', 1000 * (s.to - s.from)), 1000 * (s.from - it.word.start))); },
+  say(it) { board(it); if (!it.note) say(''); if (it.word.tones[0] === 'mid' && it.word.syl.length === 1 && run.teach?.has('mid')) { it.lesson = true; say(TIP.mid(it.word.display, it.word)); if (!it.shown) $('mid').classList.add('want'); } went.push(it); showMe.ask(it.word.id, padFor(it)); if (DEV) heard.push({ t: +run.t.toFixed(2), semitonesFromTheMiddle: it.word.syl.map((s) => s.st) }); sound.voice(it.word.audio, it.word.start); it.word.syl.forEach((s, i) => (it.hidden[i] && it.help !== 'read') || setTimeout(() => mark(it, i, 'lit', 1000 * (s.to - s.from)), 1000 * (s.from - it.word.start))); },
   move(lane, prev) { scene.move(lane, prev); sound.whoosh(); },
   land(d) { scene.land(d); sound.drum(d.tone); mark(d.it, d.i, 'lit', 260); streak(); },
   given(d) { scene.given(d); sound.drum(d.tone, 0.7); mark(d.it, d.i, 'lit', 260); },
@@ -77,8 +83,8 @@ const on = {
     if (!chose && !told.late) { told.late = true; say('Late! Be at the right height <b>before</b> the plank arrives.', 3200); } },
   miss(d) { scene.miss(d); sound.thud(); sound.voice(d.it.word.syl[d.i].audio); mark(d.it, d.i, 'no'); scene.bubble(d.her > d.lane ? 'too high' : 'too low'); if (shown === d.it) { ring(d); caption(why(d), true); } streak(); },
   home() { sfx.cheer(); say(''); $('board').hidden = true; },
-  word(it) { next.went(it); kept.ease = easeAfter(kept.ease ?? EASE.first, it); if (it.help === 'ear' || it.help === 'blank') { const k = new Set(kept.known); if (!it.missed && !it.late) k.add(it.word.id); else k.delete(it.word.id); kept.known = [...k]; } if (it.note || it.lesson) say(''); if (!it.missed && !it.late) { scene.joy(); setTimeout(() => sound.chime(Math.min(9, run.streak >> 1)), 140); } },
-  teach(d) { if (d) say(TIP[d.tone](d.it.word.syl[d.i].text, d.it.word)); else if (!run.items.some((q) => q.lesson && q.missed === undefined)) say(''); $('up').classList.toggle('want', d?.tone === 'high'); $('down').classList.toggle('want', d?.tone === 'low'); },
+  word(it) { next.went(it); if (it.shown) { showMe.end(!it.missed); if (!it.missed) given.add(it.word.id); } else kept.ease = easeAfter(kept.ease ?? EASE.first, it); if (it.shown) { /* not counted */ } else if (it.help === 'ear' || it.help === 'blank') { const k = new Set(kept.known); if (!it.missed && !it.late) k.add(it.word.id); else k.delete(it.word.id); kept.known = [...k]; } if (it.note || it.lesson) say(''); if (!it.missed && !it.late) { scene.joy(); setTimeout(() => sound.chime(Math.min(9, run.streak >> 1)), 140); } },
+  teach(d) { if (d && !run.teach?.has(d.tone)) return; if (d) say(TIP[d.tone](d.it.word.syl[d.i].text, d.it.word)); else if (!run.items.some((q) => q.lesson && q.missed === undefined)) say(''); $('up').classList.toggle('want', d?.tone === 'high' && !d.it.shown); $('down').classList.toggle('want', d?.tone === 'low' && !d.it.shown); },
 };
 let wore = 'plain';
 const streak = () => { const n = run.streak, s = $('streak'); s.textContent = n >= 3 ? `${n} in a row` : ''; s.classList.remove('pop'); void s.offsetWidth; if (n >= 3) s.classList.add('pop'); const c = clothFor(n); if (c !== wore && c !== 'plain') { sfx.best(); say('New cloth!', 1100); } wore = c; };
@@ -112,7 +118,7 @@ function place() {
 let next = null;
 const get = (word) => { img(word); sound.load(word.audio); word.syl.forEach((s) => sound.load(s.audio)); };
 function start(i) {
-  stage = Math.max(0, Math.min(STAGES.length - 1, i)); const st = STAGES[stage]; went = []; demo = null; next = plan(st, words, { lately: STAGES.flatMap((s, k) => kept['s' + k]?.last ?? []), known: { has: (id) => !!kept.known?.includes(id) } }); wore = 'plain'; scene.reset();
+  stage = Math.max(0, Math.min(STAGES.length - 1, i)); const st = STAGES[stage]; went = []; demo = null; next = plan(st, words, { lately: STAGES.flatMap((s, k) => kept['s' + k]?.last ?? []), known: { has: (id) => !!kept.known?.includes(id) }, show: showMe.on ? (w) => !given.has(w.id) : null }); showMe.end(false); wore = 'plain'; scene.reset();
   $('card').className = ''; document.body.dataset.at = 'run'; $('board').hidden = true; say(''); $('streak').textContent = ''; $('hud').hidden = $('pads').hidden = false; document.activeElement?.blur?.(); waiting(null);
   run = new Run({ beat: st.beat * (kept.ease ?? EASE.first), on: { ...on, over }, teach: st.teach ? new Set(['low', 'mid', 'high']) : null, next: (r) => { const n = next(r); if (n) { get(n.word); n.beat *= easeFor(kept.ease ?? EASE.first, n); } return n; } }); hand();
   for (const w of words) sound.load(w.audio); // the next word is chosen only just before it is said
@@ -149,6 +155,6 @@ let from = Q.has('stage') ? +Q.get('stage') - 1 : Math.min(STAGES.length - 1, ST
 if (Object.keys(kept).length && !Q.has('stage')) { stage = from; $('card').innerHTML = `<h1>Run the Tune</h1><p id="how"></p><h2>Run ${from + 1}: ${STAGES[from].name}</h2>${dots()}`; $('card').querySelectorAll('[data-stage]').forEach((b) => { b.onclick = async () => { from = +b.dataset.stage; document.querySelector('.start-btn').click(); }; }); }
 $('how').innerHTML = HOW();
 addEventListener('keydown', (e) => { if (document.body.dataset.at === 'start' && (SAME.includes(e.code) || KEY[e.code]) && !e.target.closest?.('button')) { e.preventDefault(); document.querySelector('.start-btn')?.click(); } });
-createShell({ onStart: async () => { await Promise.all([ready, painted]); start(from); }, replay() {} });
+createShell({ first: true, onStart: async () => { await Promise.all([ready, painted]); start(from); }, replay() {} });
 const painted = (async () => { await document.fonts.load('700 27px Andika'); const t0 = performance.now(); scene.layout(); if (DEV) window.__built = performance.now() - t0; place(); addEventListener('resize', () => { scene.layout(); place(); }); await ready; if (!run) attract(); requestAnimationFrame(frame); })();
 if (DEV) window.__game = { get run() { return run; }, get words() { return words; }, get went() { return went; }, heard, get ease() { return kept.ease; }, get stage() { return stage; }, start, scene, get ms() { return ms; }, get built() { return window.__built; }, go(n) { still = performance.now() + n; return new Promise((r) => setTimeout(r, n + 30)); } };

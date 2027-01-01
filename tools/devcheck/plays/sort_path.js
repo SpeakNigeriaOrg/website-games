@@ -10,7 +10,7 @@ const usable = focus.filter((id) => { const w = kit.words.find((x) => x.id === i
 await until(() => g.words.length);
 const missing = usable.filter((id) => !g.words.includes(id));
 if (missing.length) throw new Error('focus words not in the round: ' + missing + ' (round: ' + g.words + ')');
-const ready = () => until(() => g.finished || (!g.locked && g.want));
+const ready = async () => { await until(() => g.finished || (!g.locked && g.want)); await wait(40); }; // and a frame or two, so that what is on the screen has been drawn
 await ready();
 let turns = 0, wrongs = 0;
 for (let i = 0; i < 30 && !g.finished; i++) {

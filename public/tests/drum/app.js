@@ -7,7 +7,7 @@
 // Listening test: nothing on screen ever shows the number of syllables (no counter, no marks, and the
 // prompt's slow playback does not pulse anything per syllable).
 // From the learning path: the step's words, shortest first; level 1 is 4 words, level 2 is 6.
-import { loadContent, path, createShell, audio, sfx, Queue, memory, animate, confetti, finale, sleep, el, centre } from '../engine/engine.js';
+import { loadContent, path, createShell, audio, sfx, Queue, memory, animate, confetti, finale, sleep, el, centre, first } from '../engine/engine.js';
 import { fit, LEVELS, usable } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -21,6 +21,7 @@ const drum = $('drum'), pic = $('pic'), waiter = $('waiter'), party = $('party')
 let content, roundWords = [], queue, word, taps = 0, endTimer = null, attempts = 0, joined = 0, teaching = true, playing = null;
 let hearing = false; // the prompt is playing and may be cut off by a beat
 let answer = () => {}, counts = 2; // counts: how many different numbers of beats this round has
+let beatAt = 0; // when the last beat was struck
 let phase = 'wait'; // 'turn' only while the child may drum
 
 // ------------------------------------------------------------ word choice
@@ -79,7 +80,7 @@ function onDrum(e) {
   if (hearing) { hearing = false; shell.lock(); shell.unlock(); } // the first beat cuts the prompt off
   if (taps < word.syllables.length) beat(taps);
   else { sfx.drum(0.8); sfx.boing(); wobble(); }
-  taps++;
+  taps++; beatAt = performance.now();
   endTimer = setTimeout(endTurn, taps === word.syllables.length ? RIGHT_PAUSE : END_PAUSE);
 }
 
@@ -89,6 +90,7 @@ async function endTurn() {
   shell.lock();
   const n = word.syllables.length;
   answer(taps === n);
+  first.end(taps === n);
   await playing;
   if (taps === n) return success();
   queue.miss();
@@ -187,6 +189,8 @@ function startTurn() {
   taps = 0;
   answer = shell.decision({ options: counts, by: attempts ? 'none' : 'sound' }); // after a miss the hand has just shown it
   clearTimeout(endTimer);
+  // show me first: the ring is on the drum while a beat is still to come. It blinks at each beat, and after the last one it stays away
+  if (first.ask(word.id, () => (taps < word.syllables.length && performance.now() - beatAt > 160 ? drum : null))) queue.shown();
   shell.unlock();
 }
 
@@ -237,6 +241,7 @@ drum.addEventListener('pointerdown', onDrum);
 addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body && !e.repeat) onDrum(e); });
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     window.__game = {

@@ -1,5 +1,5 @@
 // A topic (?t=animals&l=1: the topic and the level) or one game (?g=train), for the grown-up who chooses. What has been played is kept on this device only.
-import { GAMES, ART } from './games.js';
+import { GAMES, ART, ageOf } from './games.js';
 import { TOPICS } from './topics.js';
 import { media } from '../engine/media.js';
 const Q = new URLSearchParams(location.search), main = document.getElementById('main'), KEY = 'yo-topics-v1', at = (f) => media(new URL('../' + f, import.meta.url).href), esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -22,7 +22,7 @@ function topic(id, l) {
   <div class="levels" role="group" aria-label="For whom">${[1, 2].map((n) => { const a = ART[n === 1 ? 'soft' : 'bold']; return `<button type="button" data-l="${n}" aria-pressed="${n === l}"><b>${a[0]}</b><span>${a[1]}</span></button>`; }).join('')}</div>
   <p class="soft" style="margin-top:10px;max-width:62ch">The ages are a guide. Somebody who is new to Yorùbá may like to start on the left at any age.</p>
   <section><h2>Meet the animals</h2><p>Touch each picture and say the word after the voice. A minute or two is enough.</p><div class="meet">${L.words.map((w) => `<button type="button" data-say="${w}"><img src="${at(L.art?.[w] ? `slides/art/${L.art[w]}.webp` : W[w].image)}" alt=""><b lang="yo">${esc(W[w].yo)}</b><small>${esc(W[w].en)}</small></button>`).join('')}</div></section>
-  <section><h2>Play, in this order</h2><p>${esc(L.can)} One or two games are plenty for a day. Come back tomorrow for the next.</p><ol class="path">${L.path.map(step).join('')}</ol></section>
+  <section><h2>Play, in this order</h2><p>${esc(L.can)} One or two games are plenty for a day. Come back tomorrow for the next.</p><p><b>Show me first</b> is on in most of these games. The first time a word comes up, a ring shows the right answer. After that the ring is gone, and you answer by yourself. You can turn it off on the first screen of a game.</p><ol class="path">${L.path.map(step).join('')}</ol></section>
   <section class="home"><h2>Then, with no screen</h2><p>${talk(L.home)}</p></section>
   <section class="more"><div><h2>With a class</h2><p>${esc(T.group)}</p><p><a href="../teachers/course/class/">Plans for the live classes</a>: animals are classes ${T.classes[0]} to ${T.classes[1]}. The <a href="../weekly/?w=${T.weeks[0]}">weekly games</a> for weeks ${T.weeks[0]} to ${T.weeks.at(-1)} go with them.</p></div>
   <div><h2>Learning by yourself</h2><p>Start on the right-hand level if you can read the marks, and say every sentence aloud before the voice does. To see how the names work:</p><ul>${T.look.map(([h, n, t]) => `<li><a href="../${h}">${esc(n)}</a>. ${esc(t)}</li>`).join('')}</ul></div></section>`;
@@ -32,8 +32,8 @@ function topic(id, l) {
 }
 function game(id) {
   const G = GAMES[id], [t, l] = (Q.get('from') ?? '').split('-'), from = TOPICS[t] ? { t, l: +l || 1 } : null, sets = Object.entries(TOPICS).flatMap(([k, T]) => Object.entries(T.levels).flatMap(([n, L]) => L.path.filter((p) => p[0] === id && p[2]?.words).map((p) => ({ t: k, l: +n, name: T.name, o: p[2] })))), one = G.like && GAMES[G.like];
-  let pick = from ? sets.findIndex((s) => s.t === from.t && s.l === from.l) : -1, ease = G.easy ? 1 : 0; document.title = `${G.name}: a Yorùbá game`;
-  main.innerHTML = `<a class="up" href="${from ? `?t=${from.t}&l=${from.l}` : '../#games'}">← ${from ? esc(TOPICS[from.t].name) : 'All the games'}</a><div class="one"><img src="${at(G.img)}" alt=""><div><p class="age ${G.art === 'soft' ? 'soft3' : ''}">${ART[G.art][0]}</p><h1>${esc(G.name)}</h1><p class="lead">${esc(G.does)}</p>
+  let pick = from ? sets.findIndex((s) => s.t === from.t && s.l === from.l) : -1, ease = G.easy ? (from?.l === 2 ? 3 : 1) : 0; document.title = `${G.name}: a Yorùbá game`;
+  main.innerHTML = `<a class="up" href="${from ? `?t=${from.t}&l=${from.l}` : '../#games'}">← ${from ? esc(TOPICS[from.t].name) : 'All the games'}</a><div class="one"><img src="${at(G.img)}" alt=""><div><p class="age ${G.art === 'soft' ? 'soft3' : ''}">${ageOf(G)}</p><h1>${esc(G.name)}</h1><p class="lead">${esc(G.does)}</p>
   <div class="choose">${sets.length ? `<p>Which words?</p><div class="row">${[['Any words', -1], ...sets.map((s, i) => [s.name, i])].map(([n, i]) => `<button type="button" data-w="${i}">${esc(n)}</button>`).join('')}</div>` : ''}${G.easy ? '<p>How hard?</p><div class="row"><button type="button" data-e="1">Easy to begin</button><button type="button" data-e="3">Harder</button></div>' : ''}<a class="btn" id="go">Play</a></div></div></div>
   <section class="one"><div><h2>What it is for</h2>${facts(G)}</div><div>${one ? `<h2>${G.art === 'soft' ? 'For somebody older' : 'For somebody younger'}</h2><p><a href="?g=${G.like}"><b>${esc(one.name)}</b></a>. ${esc(one.does)}</p>` : ''}</div></section>`;
   const set = () => { main.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.w === pick)); main.querySelectorAll('[data-e]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.e === ease)); const s = sets[pick]; document.getElementById('go').href = address(id, s?.o ?? {}, s ? { topic: s.t, level: s.l, ease: ease || undefined } : { ease: ease === 1 ? 1 : undefined }); };

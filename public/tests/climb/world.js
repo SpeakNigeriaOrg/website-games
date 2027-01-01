@@ -89,7 +89,7 @@ export class World {
     // ---- the water
     const gap = g.y - this.water, q = this.cur, need = q && !q.done && q.rows.find((r) => !q.have[r.i]), wait = this.t < q.told && q.told < 1e9, fork = g.on || this.wet ? need && !wait && this.rows.find((r) => r.y > Math.max(g.y, this.wet ? this.water : g.y) + 10) === need : false; let pace = 1;
     const soft = ease(this.top), S = this.skill; if (wait && (g.on || this.wet)) pace = 0;
-    else if (fork) { need.wait ??= Math.max(1, 2.5 * (q.fresh || q.wrong ? S.puzzle : S.think)) + 1.5; if ((need.wait -= dt) > 0) pace = 0; else pace = .5; } // looking, listening and thinking are free, two and a half times as long as this player usually takes, and at any height: only a climber who has shown they think fast is hurried
+    else if (fork) { need.wait ??= Math.max(1, 2.5 * (q.fresh || q.wrong ? S.puzzle : S.think)) + 1.5; if ((need.wait -= dt) > 0 || q.ringed) pace = 0; else pace = .5; } // looking, listening and thinking are free, two and a half times as long as this player usually takes, and at any height: only a climber who has shown they think fast is hurried
     if ((this.mercy = Math.max(0, (this.mercy ?? 0) - dt)) > 0) pace = 0; this.listening = pace === 0; this.calm = this.wet ? 1.2 : Math.max(0, (this.calm ?? 0) - dt);
     if (this.ebb > 0) { const d = Math.min(this.ebb, 260 * dt); this.ebb -= d; this.water -= d; }
     if (this.rise && !this.calm) { const near = Math.min(this.push, 2.5 + this.top / 8000) * S.able, far = Math.max(0, gap - lead(this.streak)) * .8; this.speed = (near + far) * pace; this.water += this.speed * dt; if (need) this.water = Math.min(this.water, Math.max(this.water - this.speed * dt, need.y - 40)); } // far below, it catches up, but only to where it can be seen coming

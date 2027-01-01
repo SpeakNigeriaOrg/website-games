@@ -5,7 +5,7 @@
 // again. Big separate parts come first (hair, leg, eye, chest), small ones later (knee, palm, teeth, ear...). For
 // the small parts the view moves in close (face, belly, hands or legs). After a clean round an unscored speed round ends
 // with the giant collapsing with laughter. Demand: meaning.
-import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, path, first } from '../engine/engine.js';
 import { fit, WORDS, EASY, HARD } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -162,6 +162,19 @@ function write(part, touched = false) { if (!told) return; const w = wordOf(part
 
 async function ask() { write(turn.part); await audio.play(wordOf(turn.part).audio); }
 
+/** Show me first: where a part is on the page (the leg: from the knee to the toes). */
+function partBox(part) {
+  const rs = ZONES.find((q) => q.part === part).rects, [a, b, c, d] = part === 'leg' ? [148, 815, 340, 1102] : rs[0];
+  const r = giant.getBoundingClientRect(), k = r.width / IMG_W;
+  return { x: r.left + a * k, y: r.top + b * k, w: (c - a) * k, h: (d - b) * k };
+}
+/** Rings the part when it is new. The speed round counts nothing, so there it only helps. */
+function ringPart() {
+  if (turn.teaching) return;
+  const { part } = turn;
+  if (first.ask(wordOf(part).id, () => partBox(part)) && !speed) queue.shown();
+}
+
 async function onGiantTap(e) {
   if (shell.locked || !turn || turn.busy) return;
   const h = hit(e.clientX, e.clientY);
@@ -170,6 +183,7 @@ async function onGiantTap(e) {
   shell.lock();
   // a knee, a thigh or a toenail is part of the leg: when the leg is asked, a tap there is right
   const right = h.part === turn.part || (turn.part === 'leg' && OF_LEG.includes(h.part));
+  first.end(right);
   if (right) {
     laughs++;
     const t = tickle(h.part, h.x, h.y, true);
@@ -188,6 +202,7 @@ async function onGiantTap(e) {
   await t;
   await sleep(told ? 1300 : 350); // on a trail there is something to read
   turn.busy = false;
+  ringPart();
   await shell.prompt(ask, { answerable: !turn.teaching });
 }
 
@@ -211,6 +226,7 @@ async function startTurn(part, teaching = false) {
   const v = viewFor(part);
   if (v !== view) await setView(v);
   await sleep(300);
+  ringPart();
   await shell.prompt(ask, { answerable: !turn.teaching });
   if (teaching) {
     const z = ZONES.find((q) => q.part === part).rects[0];
@@ -254,6 +270,7 @@ async function speedNext() {
   turn = { part: speed.list[speed.i++], missed: false };
   const v = viewFor(turn.part);
   if (v !== view) await setView(v);
+  ringPart();
   await shell.prompt(ask, { answerable: !turn.teaching });
 }
 
@@ -304,6 +321,7 @@ function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     words = Object.fromEntries(Object.entries(WORDS).map(([part, id]) => [part, content.byId[id]]));

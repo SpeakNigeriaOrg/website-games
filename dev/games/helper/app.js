@@ -11,7 +11,7 @@
 // Wrong: the tapped card wobbles and she asks again (the turn comes back two turns later); a second miss, and the ghost
 // hand shows it. Only first tries of real questions fill the strip (a lesson earns none), and a command is shown first
 // only to a player who has never met it. Levels: 1 = wipe, throw, hold; 2 = and don't touch; 3 = all five.
-import { loadContent, createShell, audio, sfx, onTap, Queue, memory, confetti, centre, finale, progressStrip, ghost, shuffle, sleep, el, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, onTap, Queue, memory, confetti, centre, finale, progressStrip, ghost, shuffle, sleep, el, path, first } from '../engine/engine.js';
 import { CMDS, THINGS, LEVELS, fit } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -74,6 +74,8 @@ const newQueue = (items, opts) => new Queue(items, { ...opts, key: (it) => it.ke
 /** She asks, and the child may answer at once. */
 async function askNow() {
   turn.answer = shell.decision({ options: keys.length, by: turn.teach ? 'none' : 'meaning' }); // a lesson has just shown the answer
+  // Show me first: in a lesson the ring marks what was just shown (the cycles ask it later); without a lesson it is the first showing
+  if (first.ask(turn.cmd.id, () => cards[turn.key]) && !turn.teach) queue.shown();
   await shell.prompt(say, { answerable: true });
 }
 
@@ -108,6 +110,7 @@ async function choose(key) {
   phase = 'busy';
   if (!turn.teach && !shell.heard()) queue.lucky(); // touched before she has said it
   turn.answer(key === turn.key);
+  first.end(key === turn.key);
   shell.lock();
   const card = cards[key];
   if (key === turn.key) {
@@ -184,6 +187,7 @@ function startRound() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     startRound();

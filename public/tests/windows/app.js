@@ -8,7 +8,7 @@
 // first tries fill the strip. The first pair of a session is shown by the ghost hand. The narrator says the sentence
 // "<animal> ń <action>", stitched from single-word recordings (combo.js say). Demand: composition (subject + action),
 // heard and recognised.
-import { loadContent, createShell, memory, audio, sfx, onTap, Queue, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
+import { loadContent, createShell, memory, audio, sfx, onTap, Queue, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path, first } from '../engine/engine.js';
 import { fit, FRAME } from './fit.js';
 import { SUBJECTS, ACTIONS, ACTION_APART, GRID_BY_LEVEL, combo, portrait, apartOk, isSubject, isAction } from '../combo.js';
 import { scene, artUrl } from '../combo_scene.js';
@@ -146,10 +146,14 @@ async function sayPair(s, a, win, live = () => true) {
 const canAct = () => !!turn && !turn.busy && !shell.locked;
 const isRight = (win) => win.s === turn.s && win.a === turn.a;
 
+/** Show me first: the ring is on the right window. */
+const ringIt = () => { if (!turn.teaching && first.ask([turn.s.id, turn.a.id], () => wins.find(isRight).el)) queue.shown(); };
+
 async function tapWindow(win) {
   if (!canAct()) return;
   turn.busy = true;
   shell.lock();
+  first.end(isRight(win));
   if (isRight(win)) await right(win);
   else await wrong(win);
 }
@@ -189,6 +193,7 @@ async function wrong(win) {
   turn.busy = false;
   // the answer is glowing: it can be touched at once
   const t = turn;
+  ringIt();
   await shell.prompt((live) => sayPair(t.s, t.a, null, live), { answerable: true });
 }
 
@@ -211,6 +216,7 @@ async function nextTurn() {
   winsEl.classList.remove('shut');
   await sleep(500);
   turn.busy = false;
+  ringIt();
   if (teaching) await shell.prompt(async () => { await sayPair(turn.s, turn.a); await sleep(300); await ghost.tap(wins.find(isRight).el); await sleep(200); await sayPair(turn.s, turn.a); });
   else await shell.prompt(() => sayPair(turn.s, turn.a));
 }
@@ -236,6 +242,7 @@ frameImg.src = media('../art/window_frame.png');
 frameImg.decode().then(() => { frameAspect = frameImg.naturalWidth / frameImg.naturalHeight; layout(); }).catch(() => {});
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     startRound();

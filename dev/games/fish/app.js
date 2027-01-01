@@ -8,7 +8,7 @@
 // Any other turns into the thing IT named, says it again, and slips back into the water, so a wrong guess teaches a word too;
 // then the whole school darts off and mixes. Only a request answered at the first try counts, and a missed one comes back (Queue).
 // (Until 2026-12 the fish leapt one at a time and the child waited for the right one: most of a round was waiting.)
-import { loadContent, createShell, audio, sfx, memory, Queue, HEARD_MS, confetti, finale, shuffle, pick, el, path, setPace, realTime, animate } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, memory, Queue, HEARD_MS, confetti, finale, shuffle, pick, el, path, setPace, realTime, animate, first } from '../engine/engine.js';
 import { fit, croakable } from './fit.js';
 import { media } from '../engine/media.js';
 setPace(1);
@@ -128,7 +128,7 @@ async function listen(f) { hush(); const mine = turn; for (const o of fishes) if
 function give(f) {
   if (phase !== 'fish' || !['up', 'held'].includes(f.state)) return; hush();
   if (!round.voiced && !f.knew) queue.lucky(); // sent up before it had said its word
-  round.answer(f.word === round.target); phase = 'fly'; shell.lock(); sfx.whoosh(); splash(f.x, f.y, 6); const c = canvas.getBoundingClientRect(), w = weave.getBoundingClientRect();
+  round.answer(f.word === round.target); first.end(f.word === round.target); phase = 'fly'; shell.lock(); sfx.whoosh(); splash(f.x, f.y, 6); const c = canvas.getBoundingClientRect(), w = weave.getBoundingClientRect();
   Object.assign(f, { state: 'fly', k: 0, x0: f.x, y0: f.y, x1: w.left - c.left + w.width / 2, y1: w.top - c.top - size() * 0.12 }); f.cx = (f.x0 + f.x1) / 2; f.cy = Math.min(f.y0, f.y1) - H * 0.12; f.land = () => landed(f);
 }
 async function landed(f) {
@@ -142,11 +142,13 @@ async function landed(f) {
     fishes.splice(fishes.indexOf(f), 1); if (counts) { const slot = slotsEl.children[filled++]; slot.innerHTML = `<img src="${f.word.image}" alt="">`; slot.classList.add('filled'); } sfx._tone(523 * 2 ** (caught * 2 / 12), 0.2, 'triangle', 0.14); done?.();
   } else {
     round.wrong++; if (!round.voiced) queue.miss(); sfx.soft(); grandma.classList.add('no'); f.thingTilt = -0.12; await audio.play(f.word.audio); await realTime(260); grandma.classList.remove('no');
-    f.thing = null; f.thingTilt = 0; const x = W * (0.25 + Math.random() * 0.5), y = H * (TOP + 0.16 + Math.random() * 0.2); Object.assign(f, { state: 'fly', k: 0, x0: f.x, y0: f.y, x1: x, y1: y, cx: (f.x + x) / 2, cy: f.y - H * 0.06, land: () => { splash(x, y, 16); sfx.splash(); f.state = 'swim'; for (const o of fishes) { o.dart = 1; o.a = o.want = Math.random() * 6.3; o.knew = false; } phase = 'fish'; decide(); shell.unlock(); ask(); if (round.wrong >= 2) for (const o of fishes) if (o.word === round.target) setTimeout(() => { if (phase === 'fish') { splash(o.x, o.y, 12); o.dart = 0.3; } }, 1500); } }); // after two, the river stirs where hers is
+    f.thing = null; f.thingTilt = 0; const x = W * (0.25 + Math.random() * 0.5), y = H * (TOP + 0.16 + Math.random() * 0.2); Object.assign(f, { state: 'fly', k: 0, x0: f.x, y0: f.y, x1: x, y1: y, cx: (f.x + x) / 2, cy: f.y - H * 0.06, land: () => { splash(x, y, 16); sfx.splash(); f.state = 'swim'; for (const o of fishes) { o.dart = 1; o.a = o.want = Math.random() * 6.3; o.knew = false; } phase = 'fish'; decide(); shell.unlock(); ask(); if (round.wrong >= 2 && !first.showing) for (const o of fishes) if (o.word === round.target) setTimeout(() => { if (phase === 'fish') { splash(o.x, o.y, 12); o.dart = 0.3; } }, 1500); } }); // after two, the river stirs where hers is
   }
 }
 /** Which fish? By its sound while she says the word, by what the picture is called once she is silent. */
-const decide = () => (round.answer = shell.decision({ options: fishes.length, by: round.voiced ? 'sound' : 'meaning', targets: () => { const r = canvas.getBoundingClientRect(), a = size() * 0.75; return fishes.map((f) => ({ x: r.left + f.x - a, y: r.top + f.y - a / 1.15, w: 2 * a, h: 2 * a / 1.15 })); } }));
+const decide = () => { if (first.ask(round.target.id, () => fishBox(fishes.find((f) => f.word === round.target)))) queue.shown(); round.answer = shell.decision({ options: fishes.length, by: round.voiced ? 'sound' : 'meaning', targets: () => fishes.map((f) => fishBox(f, 0.75)) }); };
+/** Where a fish is on the page. */
+function fishBox(f, k = 0.58) { const r = canvas.getBoundingClientRect(), a = size() * k; return { x: r.left + f.x - a, y: r.top + f.y - a / 1.15, w: 2 * a, h: 2 * a / 1.15 }; }
 let done = null;
 async function playRound() {
   phase = 'between'; round.wrong = 0; card.innerHTML = `<img src="${round.target.image}" alt="">`; card.classList.add('show'); card.style.opacity = ''; sfx.pop();
@@ -156,7 +158,7 @@ async function playRound() {
   animate(card, [{ transform: 'translateX(-50%) scale(1)', opacity: 1 }, { transform: 'translateX(-50%) translateY(30%) scale(.2)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'none' }).then(() => { if (phase === 'leave') card.classList.remove('show'); }); phase = 'leave'; for (const f of fishes) { f.dart = 1; f.want = f.a = f.x < W / 2 ? Math.PI : 0; } await realTime(520); card.classList.remove('show');
 }
 /** How it is done, once: a hand touches a fish, then sweeps up to Grandma. It does neither for real: the answer stays the child's. */
-async function show() { if (phase !== 'fish' || shown || fishes.some((f) => f.state !== 'swim')) return; const f = fishes[0], c = canvas.getBoundingClientRect(), w = weave.getBoundingClientRect(), hand = document.body.appendChild(el('div', 'ghost-hand', '👆')), x = c.left + f.x, y = c.top + f.y; Object.assign(hand.style, { left: x + 'px', top: y + 'px', transition: 'none' }); await hand.animate([{ transform: 'translate(-50%,20px)' }, { transform: 'translate(-50%,0) scale(.85)', offset: 0.2 }, { transform: 'translate(-50%,0) scale(1)', offset: 0.35 }, { transform: 'translate(-50%,0) scale(.85)', offset: 0.5 }, { transform: `translate(calc(-50% + ${w.left + w.width / 2 - x}px), ${w.top - y}px) scale(.85)`, offset: 0.9 }, { transform: `translate(calc(-50% + ${w.left + w.width / 2 - x}px), ${w.top - y}px) scale(1.1)`, opacity: 0 }], { duration: 2100, easing: 'ease-in-out' }).finished.catch(() => {}); hand.remove(); }
+async function show() { if (phase !== 'fish' || shown || fishes.some((f) => f.state !== 'swim')) return; const f = (first.showing && fishes.find((q) => q.word === round.target)) || fishes[0], c = canvas.getBoundingClientRect(), w = weave.getBoundingClientRect(), hand = document.body.appendChild(el('div', 'ghost-hand', '👆')), x = c.left + f.x, y = c.top + f.y; Object.assign(hand.style, { left: x + 'px', top: y + 'px', transition: 'none' }); await hand.animate([{ transform: 'translate(-50%,20px)' }, { transform: 'translate(-50%,0) scale(.85)', offset: 0.2 }, { transform: 'translate(-50%,0) scale(1)', offset: 0.35 }, { transform: 'translate(-50%,0) scale(.85)', offset: 0.5 }, { transform: `translate(calc(-50% + ${w.left + w.width / 2 - x}px), ${w.top - y}px) scale(.85)`, offset: 0.9 }, { transform: `translate(calc(-50% + ${w.left + w.width / 2 - x}px), ${w.top - y}px) scale(1.1)`, opacity: 0 }], { duration: 2100, easing: 'ease-in-out' }).finished.catch(() => {}); hand.remove(); }
 
 async function startGame() {
   plan = chooseTargets(); caught = 0; slotsEl.innerHTML = ''; slotsEl.style.setProperty('--n', plan.length); for (let i = 0; i < plan.length; i++) slotsEl.appendChild(el('span', 'slot'));
@@ -181,6 +183,7 @@ for (const up of ['pointerup', 'pointercancel']) addEventListener(up, (e) => {
 let ki = -1; addEventListener('keydown', (e) => { if (phase !== 'fish' || document.querySelector('.start-overlay, .finale')) return; const row = fishes; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { ki = (ki + (e.key === 'ArrowRight' ? 1 : -1) + row.length) % row.length; row.forEach((f, i) => (f.focus = i === ki)); shown = true; listen(row[ki]); } else if ((e.key === ' ' || e.key === 'Enter') && row[ki]?.state === 'up') { e.preventDefault(); row[ki].focus = false; give(row[ki]); ki = -1; } });
 
 const shell = createShell({
+  first: true,
   onStart: async () => { layout(); content = await loadContent({ voices: fit.voices }); startGame(); },
   answerable: true, replay: async () => { if (phase === 'fish') await ask(); }, onIdle: () => { if (phase === 'fish') { ask(); if (!shown) setTimeout(show, 900); shell.armIdle(8000); } },
 });

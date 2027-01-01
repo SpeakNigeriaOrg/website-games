@@ -4,7 +4,7 @@
 // double request, through to the finale. Works in portrait and --landscape.
 const g = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (f, ms = 40000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout'); await wait(80); } };
-const ready = () => until(() => g.finished || (!g.locked && g.want.length));
+const ready = async () => { await until(() => g.finished || (!g.locked && g.want.length)); await wait(40); }; // and a frame or two, so that what is on the screen has been drawn
 const ev = (type, target, x, y) => target.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, buttons: type === 'pointerup' ? 0 : 1 }));
 const c = (n) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 async function dragTo(id, to) {

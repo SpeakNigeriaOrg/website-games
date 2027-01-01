@@ -21,7 +21,7 @@ g.tap(g.target);
 await pause(450); window.__shot('tickle');
 let wrongs = 0, turns = 0, closeShot = false;
 for (let i = 0; i < 40; i++) {
-  await wait(() => g.finished || g.speed || !g.locked);
+  await wait(() => g.finished || g.speed || !g.locked); await pause(40); // a frame or two, so that what is on the screen has been drawn
   if (g.finished || g.speed) break;
   if (g.view !== 'whole' && !(window.__views ||= {})[g.view]) { window.__views[g.view] = 1; await pause(200); off = overlay(); window.__shot('zones-' + g.view); await pause(700); off(); }
   if (i === 1) { // tap the nose: no word
@@ -41,7 +41,7 @@ if (g.speed) {
   while (g.speed && !g.finished) {
     await wait(() => g.finished || !g.speed || !g.locked || document.querySelector('.giant.collapsed'), 20000);
     if (!g.speed || g.finished || !g.target || document.querySelector('.giant.collapsed')) break;
-    g.tap(g.target); speedTaps++;
+    await pause(40); g.tap(g.target); speedTaps++;
     await pause(150);
   }
   await wait(() => document.querySelector('.giant.collapsed'), 20000); await pause(1100); window.__shot('collapse');

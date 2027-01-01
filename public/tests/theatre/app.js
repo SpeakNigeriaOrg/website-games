@@ -9,7 +9,7 @@
 // the pair returns two turns later. Only first tries fill the strip. The first asked pair is shown by the ghost
 // hand. The narrator says the sentence "<animal> ń <action>", stitched from single-word recordings (combo.js say;
 // two bare words where a combination has none). Demand: composition (subject + action).
-import { loadContent, createShell, memory, audio, sfx, onTap, Queue, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path } from '../engine/engine.js';
+import { loadContent, createShell, memory, audio, sfx, onTap, Queue, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path, first } from '../engine/engine.js';
 import { fit, FRAME } from './fit.js';
 import { SUBJECTS, ACTIONS, GRID_BY_LEVEL, combo, portrait, apartOk, isSubject, isAction } from '../combo.js';
 import { scene, artUrl } from '../combo_scene.js';
@@ -196,6 +196,14 @@ async function show(s, a, after) {
   await sleep(Math.max(500, SHOW_MS - (performance.now() - t0)));
 }
 
+/** Show me first: the ring is on the right animal, then on the right action. */
+function ringNext() {
+  const t = turn;
+  if (t.teaching || !first.ask([t.s.id, t.a.id], () => (busy ? null : chosen.subject !== t.s ? pickOf(t.s).el : chosen.action !== t.a ? pickOf(t.a).el : null))) return;
+  t.shown = true;
+  queue.shown();
+}
+
 async function go() {
   busy = true;
   shell.lock();
@@ -213,6 +221,7 @@ async function go() {
     return;
   }
   const right = s === turn.s && a === turn.a;
+  first.end(right);
   if (right) {
     await show(s, a, async () => {
       sfx.cheer();
@@ -227,7 +236,7 @@ async function go() {
     await closeCurtain();
     showing?.stop();
     // the asked sentence, put together from its parts: made, out of as many as could have been. After the ghost hand has shown it, only met
-    memory.seen(FRAME, !turn.missed, { kind: 'made', choices: turn.teaching ? 1 : subjects.length * actions.length });
+    memory.seen(FRAME, !turn.missed, { kind: 'made', choices: turn.teaching || turn.shown ? 1 : subjects.length * actions.length });
     if (turn.teaching) firstTurn = false;
     chosen = { subject: null, action: null }; mark();
     busy = false; turn = null;
@@ -248,8 +257,9 @@ async function go() {
   turn.missed = true; turn.misses++;
   busy = false;
   await sleep(250);
+  ringNext();
   await shell.prompt(() => sayPair(turn.s, turn.a));
-  if (turn.misses >= 2) await shell.prompt(() => demo(turn));
+  if (turn.misses >= 2 && !first.showing) await shell.prompt(() => demo(turn));
 }
 
 /** The ghost hand taps the asked animal, then the asked action (the teaching turn, or after two misses). */
@@ -287,6 +297,7 @@ async function nextTurn() {
   turnNo++; nags = 0;
   turn = { s: pair.s, a: pair.a, teaching, missed: false, misses: 0 };
   await sleep(500);
+  ringNext();
   if (teaching) await shell.prompt(async () => { await sayPair(turn.s, turn.a); await sleep(300); await demo(turn); await sleep(200); await sayPair(turn.s, turn.a); });
   else await shell.prompt(() => sayPair(turn.s, turn.a));
 }
@@ -314,6 +325,7 @@ function startRound() {
 const pointOut = (live) => ghost.hoverEach([chosen.subject ? pickOf(chosen.subject).el : subjectRow.children[0], actionRow.children[0]].slice(chosen.subject ? 1 : 0, chosen.action ? 1 : 2), 600, live);
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     startRound();

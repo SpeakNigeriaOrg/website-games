@@ -4,7 +4,7 @@
 // fills its star when it is placed right.
 const g = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (f, ms = 40000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('timeout'); await wait(80); } };
-const ready = () => until(() => g.finished || (!g.locked && g.want));
+const ready = async () => { await until(() => g.finished || (!g.locked && g.want)); await wait(40); }; // and a frame or two, so that what is on the screen has been drawn
 const ptr = (type, target, x, y) => target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, buttons: type === 'pointerup' ? 0 : 1 }));
 const mid = (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 async function dragTo(x1, y1) {
@@ -31,7 +31,7 @@ for (let i = 0; i < 30 && !g.finished; i++) {
     if (g.locked || g.want !== want) throw new Error('a drop on nothing spent the turn');
     log.push('drop on nothing: back home');
   }
-  if (i === 2) {
+  if (!missed && i >= 2 && !document.querySelector('.first-ring.on')) { // with Show me first: the first parcel that has no ring
     missed = g.want; missedAt = seen.length - 1;
     const wrong = g.wrongPlace(), before = g.filled[wrong].length;
     await dragToPlace(wrong); await wait(900); window.__shot('wrong');
@@ -47,7 +47,8 @@ for (let i = 0; i < 30 && !g.finished; i++) {
   if (i === 0) { await wait(600); window.__shot('right'); }
 }
 await until(() => g.finished, 20000);
-if (seen.filter((w) => w === missed).length !== 2) throw new Error('the missed parcel was asked ' + seen.filter((w) => w === missed).length + ' times, not 2');
+const asked = seen.slice(missedAt).filter((w) => w === missed).length;
+if (asked !== 2) throw new Error('the missed parcel was asked ' + asked + ' times, not 2');
 const back = seen.indexOf(missed, missedAt + 1);
 if (back - missedAt !== 3) throw new Error(`missed parcel came back ${back - missedAt - 1} parcels later (order ${seen.join(',')})`);
 const placed = Object.values(g.filled).flat().length;

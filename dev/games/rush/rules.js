@@ -14,8 +14,8 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 export class Shift {
   /** s: shiftOf(n). ms: order id (or 'hot') -> seconds its recording lasts; an order without one is never asked. ear: how often each order has been caught by ear before; heard: how often heard. me: newcomer(), or what it had become. */
-  constructor(s, { ms, ear = {}, heard = {}, me = null, rand = Math.random, emit = () => {} }) {
-    Object.assign(this, { s, ms, ear: { ...ear }, heard: { ...heard }, me: { ...newcomer(), ...me }, rand, emit, t: 0, heat: 0, width: s.places[0], good: 0, lastPay: 0, lives: s.lives ?? 0, over: false, coins: 0, streak: 0, best: 0, served: 0, people: 0, byEar: 0, lost: 0, wrong: 0, caught: {}, asked: {} });
+  constructor(s, { ms, ear = {}, heard = {}, me = null, rand = Math.random, emit = () => {}, ring = null }) { // ring(order): is it to be shown first, with a ring round the right thing?
+    Object.assign(this, { s, ring, ms, ear: { ...ear }, heard: { ...heard }, me: { ...newcomer(), ...me }, rand, emit, t: 0, heat: 0, width: s.places[0], good: 0, lastPay: 0, lives: s.lives ?? 0, over: false, coins: 0, streak: 0, best: 0, served: 0, people: 0, byEar: 0, lost: 0, wrong: 0, caught: {}, asked: {} });
     this.tops = worktop(s); this.pool = s.on.filter((o) => ms[o] && !CHORES.includes(o) && !(s.night && !(ear[o] >= 3))); this.chores = (s.chores ?? []).filter((o) => ms[o] && !(s.night && !(ear[o] >= 3))); this.bag = [];
     this.stock = {}; for (const k of this.tops) if (THINGS[k].max) this.stock[k] = { n: THINGS[k].max, next: 0, hot: Array(THINGS[k].max).fill(0) };
     this.clean = s.sit ? PLATES : Infinity; this.dirty = 0; this.washing = 0; this.lid = 0; this.cloth = 0;
@@ -43,6 +43,8 @@ export class Shift {
   ask(c, order) {
     const wait = this.patience() * (ORDERS[order].rush ?? 1); Object.assign(c, { phase: 'want', order, wait, left: wait, said: 0, begun: false, ended: null, again: undefined, shown: false, tried: false, teach: !(this.heard[order] > 0), open: !(this.heard[order] > 0) || (order === 'eaten' && !(this.heard.jeun > 0)), // a dirty plate can only mean one thing until somebody has asked for more
       lid: this.lidTime(), full: this.lidTime() });
+    // shown first: the picture is out, nobody loses patience, and it is not caught by ear. It comes back two people later under its lid, and somebody more comes for it
+    c.ring = !this.s.night && !!this.ring?.(order) && !this.seats.some((q) => q && q !== c && q.ring && q.order === order); if (c.ring && !c.teach) { c.open = true; if (this.pool.includes(order)) { if (!this.s.lives) this.s.people++; this.again.push([this.s.lives ? this.come_ + 2 : Math.min(this.come_ + 2, this.s.people), order]); } }
     this.asked[order] = (this.asked[order] ?? 0) + 1; this.say(c);
   }
   /** How long a lid stays on: well over what this player has been needing without it. */
@@ -76,7 +78,7 @@ export class Shift {
       if (!c) { if (this.t >= this.free[i] && this.t - this.lastCome > .7 && i < this.width && !(this.come_ >= this.s.people)) this.come(i); return; }
       if (c.phase === 'in' && this.t >= c.until) this.ask(c, c.steps.shift());
       else if (c.phase === 'want') {
-        if (c.begun && !this.s.calm && !this.learning() && !(c.teach && !this.s.lives)) c.left -= dt; // nobody loses patience before they have had their turn to speak
+        if (c.begun && !this.s.calm && !this.learning() && !(c.teach && !this.s.lives) && !c.ring) c.left -= dt; // nobody loses patience before they have had their turn to speak
         if (!c.shown && c.ended !== null && ((this.opens(c) <= 0 && this.talk?.c !== c) || (!this.s.night && c.left < Math.min(this.me.eye * 1.2, c.wait * .3)))) { c.shown = true; c.shownAt = this.t; this.emit('show', { c }); this.say(c, false, true); } // the picture, and the words once more with it
         // a heart gone gives everybody else a moment
         if (c.left <= 0) { this.lost++; const cost = this.s.lives ? 0 : Math.min(this.coins, 20); this.coins -= cost; if (this.s.lives) { this.lives--; for (const o of this.seats) if (o && o !== c) o.left = Math.min(o.wait, o.left + 2.5); } this.heat = Math.max(0, this.heat - 40); this.width = Math.max(1, this.width - 1); this.good = 0; this.emit('lost', { c, cost, was: this.drop() }); this.go(c); if (this.s.lives && !this.lives) { this.over = true; this.emit('end', {}); } }
@@ -98,7 +100,7 @@ export class Shift {
   earOf(c) { const heard = c.ended !== null || (this.talk?.c === c && this.t - this.talk.from > .35), ear = heard && !c.open && (!c.shown || this.t - c.shownAt < GRACE) && !c.tried; if (this.talk?.c === c) this.hush(); return ear; }
   /** Not what they asked for: it goes back where it came from, they have waited longer for nothing, and they say it again. A mistake over something never heard before costs nothing. */
   drop() { const was = times(this.streak); this.streak = 0; return was; }
-  no(c, item) { if (!c.teach) { c.left -= c.wait * .18; c.tried = true; } this.wrong++; this.emit('wrong', { c, item, was: c.teach ? 1 : this.drop() }); if (item) this.putBack(true); if (this.talk?.c !== c) this.say(c, false, true); }
+  no(c, item) { if (!c.teach && !c.ring) { c.left -= c.wait * .18; c.tried = true; } this.wrong++; this.emit('wrong', { c, item, was: c.teach || c.ring ? 1 : this.drop() }); if (item) this.putBack(true); if (this.talk?.c !== c) this.say(c, false, true); }
   // ---- touches
   /** id: a thing on the worktop, 'seat0'.. (the person), 'ask0'.. (their bubble), 'plate0'.. or 'hand'. */
   tap(id) {

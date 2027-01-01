@@ -4,7 +4,7 @@
 // crumbs, and the goat says the word again. Wrong: it sniffs, says what it was offered, pushes it back and
 // asks again. Only first-try turns fill the strip; late in the round it asks for two foods in a row.
 // Demand: meaning (which picture the heard word names). Nothing on screen marks the wanted food.
-import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, path } from '../engine/engine.js';
+import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, path, first } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
 import { media } from '../engine/media.js';
 
@@ -133,6 +133,10 @@ async function ask(live = () => true) {
 /** The goat asks, and the child may answer at once. */
 async function askNow() {
   turn.answer = shell.decision({ options: turn.plates.filter((p) => !p.eaten).length });
+  const want = turn.wants[turn.step];
+  if (!turn.teaching && first.ask(want.id, () => turn?.plates.find((p) => p.word === want)?.el)) {
+    if (want === turn.target) queue.shown(); else if (!turn.later) { turn.later = true; queue.later(want); } // the second food of two comes back on its own
+  }
   await shell.prompt(ask, { answerable: true });
 }
 
@@ -141,6 +145,7 @@ async function choose(p) {
   turn.busy = true;
   if (!turn.teaching && !shell.heard()) queue.lucky(); // a plate grabbed before the goat has said the word
   turn.answer?.(p.word === turn.wants[turn.step]);
+  first.end(p.word === turn.wants[turn.step]);
   shell.lock();
   sfx.whoosh();
   const want = turn.wants[turn.step];
@@ -176,7 +181,7 @@ async function choose(p) {
     p.el.classList.remove('flying');
     p.el.style.transform = '';
     if (!turn.missed && !turn.teaching) queue.miss();
-    if (!turn.teaching) { wrongs++; if (wrongs % 3 === 0) setTimeout(shrink, 300); }
+    if (!turn.teaching && !queue.shownThisTurn) { wrongs++; if (wrongs % 3 === 0) setTimeout(shrink, 300); }
     turn.missed = true;
     await sleep(250);
     turn.busy = false;
@@ -288,6 +293,7 @@ function pathFoods() {
 }
 
 const shell = createShell({
+  first: true,
   onStart: async () => {
     content = await loadContent({ voices: fit.voices });
     foods = fit.curated.map((id) => content.byId[id]).filter((w) => w && fit.canUse(w));

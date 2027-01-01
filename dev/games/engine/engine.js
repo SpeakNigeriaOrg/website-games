@@ -96,6 +96,8 @@ export async function loadContent({ voices = 'any', allow = [], props = [] } = {
   content.words = content.words.filter((w) => may(w, 'prompt', allow).ok);
   content.words = oneOfEachSameMeaning(content.words);
   content.byId = Object.fromEntries(content.words.map((w) => [w.id, w]));
+  // from a topic's page: the older level has its own painted pictures (topics/topics.js)
+  if (path.topic) { const [t, l] = path.topic.split('-'), art = await import('../topics/topics.js').then((m) => m.TOPICS[t]?.levels[l]?.art ?? {}).catch(() => ({})); for (const [id, p] of Object.entries(art)) if (content.byId[id]) content.byId[id].image = media(new URL(`../slides/art/${p}.webp`, import.meta.url).href); }
   if (SHOW) { kitNow = content.byId; classWords ??= fetch(BASE + 'weekly/words.json').then((r) => r.json()).then((d) => new Map(d.weeks.flatMap((w) => w.words).filter((x) => x.kit).reverse().map((x) => [x.kit, x]))).catch(() => new Map()); await classWords; }
   return content;
 }
@@ -337,6 +339,7 @@ export function createShell(opts) {
   const earEl = el('div', 'ear', '<span aria-hidden="true">👂</span>');
   const progressEl = el('div', 'progress-strip');
   root.append(progressEl, replayEl, earEl, startEl);
+  if (opts.first) firstSwitch(startEl);
   // the kit downloads while the start button is showing (see loadContent). A page that never calls loadContent() passes
   // createShell({ kit: false }), or it downloads 675 KB it does not use.
   if (opts.kit !== false) { warmKit ??= kitText(); warmKit.catch(() => {}); }
@@ -605,6 +608,39 @@ export class Queue {
   /** Back two items later, past the next different word when there is one. */
   later(item) { const k = this.key(item), p = this.pending, next = p.findIndex((it) => this.key(it) !== k); p.splice(next < 0 ? p.length : Math.min(p.length, Math.max(2, next + 1)), 0, item); }
   get finished() { return this.clean >= this.cleanToWin || (!this.pending.length && !this.current); }
+}
+
+/** Show me first: the first time a word comes up, its answer has a ring round it, so nobody needs to know it yet; it comes back later in the same round with no ring.
+ * So one game teaches a word and then asks it. A switch on the start screen (createShell({ first: true })) turns it on or off, and the choice is kept on this device.
+ * From a topic's page it is on unless somebody has turned it off; ?first=1 or ?first=0 decides for one visit.
+ *   first.ask(ids, where)   the answer can be given now. ids: the word, or the list of words the answer needs. where(): the element to ring, or { x, y, w, h } on the page for a
+ *                           drawn thing, or null for a moment when there is nothing to point at. Returns true when it is being shown: then the turn asked nothing, so call
+ *                           queue.shown(), which brings it back. Call it again within a turn for the next step (the next carriage): the ring moves on
+ *   first.end(met = true)   the turn is over, or the ring should go. met: the answer was given, so next time it is asked
+ *   first.showing           the ring is up */
+const KEEP_FIRST = 'yo-show-first-v1', givenFirst = new Set(), note = (what, ids) => { if (DEV) (window.__firstLog ??= []).push([what, ids.join('+')]); }; let firstNow = null, ringEl = null;
+const keptFirst = () => { try { return localStorage.getItem(KEEP_FIRST); } catch { return null; } };
+function ringFrame() {
+  if (!firstNow) { ringEl?.classList.remove('on'); return; } requestAnimationFrame(ringFrame);
+  let r = null; try { r = firstNow.where(); } catch { /* it has gone */ } if (r instanceof Element) { const b = r.isConnected ? r.getBoundingClientRect() : null; r = b && { x: b.left, y: b.top, w: b.width, h: b.height }; }
+  ringEl ??= document.body.appendChild(el('div', 'first-ring', '<i aria-hidden="true">👆</i>')); const ok = r && r.w > 0 && !document.querySelector('.finale'); ringEl.classList.toggle('on', !!ok); if (!ok) return; if (DEV) firstNow.seen ??= (note('ring', firstNow.ids), true);
+  Object.assign(ringEl.style, { transform: `translate(${r.x - 7}px, ${r.y - 7}px)`, width: r.w + 14 + 'px', height: r.h + 14 + 'px' });
+}
+export const first = {
+  get on() { const q = params.get('first'); return q !== null ? q !== '0' : (keptFirst() ?? (path.topic ? '1' : '0')) === '1'; },
+  set on(v) { params.delete('first'); try { localStorage.setItem(KEEP_FIRST, v ? '1' : '0'); } catch { /* this visit only */ params.set('first', v ? '1' : '0'); } },
+  ask(ids, where) {
+    const list = [ids].flat().filter(Boolean); if (!first.on || !list.some((id) => !givenFirst.has(id))) { firstNow = null; note('asked', list); return false; }
+    note('shown', list); const going = !!firstNow; firstNow = { ids: list, where }; if (!going) requestAnimationFrame(ringFrame); return true;
+  },
+  end(met = true) { if (firstNow && met) { note('met', firstNow.ids); for (const id of firstNow.ids) givenFirst.add(id); } firstNow = null; },
+  get showing() { return !!firstNow; },
+};
+/** The switch, on the start screen. */
+function firstSwitch(box) {
+  const b = el('button', 'first-switch', '<i aria-hidden="true"></i><span><b>Show me first</b><small></small></span>'); b.type = 'button'; b.setAttribute('role', 'switch');
+  const draw = () => { b.setAttribute('aria-checked', first.on); b.querySelector('small').textContent = first.on ? 'New words have a ring round the answer. Then they come back without it.' : 'Off: you are asked from the start.'; };
+  b.addEventListener('click', () => { first.on = !first.on; sfx.tap(); draw(); }); draw(); box.append(b);
 }
 
 /** Per-player memory in the browser: when each word was last met, how often answered cleanly, and whether the last
