@@ -5,7 +5,7 @@ import { media } from '../engine/media.js';
 const Q = new URLSearchParams(location.search), main = document.getElementById('main'), KEY = 'yo-topics-v1', at = (f) => media(new URL('../' + f, import.meta.url).href), esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } }, keep = (m) => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch { /* private window */ } };
 const WRITTEN = new Set(['train', 'drum', 'stretchy', 'fish', 'baby', 'rally', 'house', 'where']); // these show the written word after a turn when they are asked to (engine.js, ?show)
-const [W, SETS] = await Promise.all(['words.json', '../units/sets.json'].map((f) => fetch(f).then((r) => r.json()))); let voice = null; const hear = (id) => { voice?.pause(); voice = new Audio(at(W[id].audio)); voice.play().catch(() => {}); return voice; };
+const [W, SETS] = await Promise.all(['words.json', '../units/sets.json'].map((f) => fetch(f).then((r) => r.json()))); let voice = null; const hear = (id) => { voice?.pause(); voice = new Audio(at(W[id]?.audio ?? id)); voice.play().catch(() => {}); return voice; };
 const facts = (g) => `<dl class="facts"><dt>Teaches</dt><dd>${esc(g.teaches)}</dd><dt>Tests</dt><dd>${esc(g.tests)}</dd>${g.not ? `<dt>Does not test</dt><dd>${esc(g.not)}</dd>` : ''}<dt>Playing together</dt><dd>${esc(g.sit)}</dd></dl>`;
 /** Where a game opens: with a topic's words or its own, and how hard. */
 export function address(game, o = {}, { topic, level, ease } = {}) {
@@ -14,12 +14,12 @@ export function address(game, o = {}, { topic, level, ease } = {}) {
 }
 const talk = (t) => esc(t).replace(/\{(\w+)\}/g, (_, id) => `<button type="button" class="say" lang="yo" data-say="${id}">${esc(W[id].yo)}</button> (${esc(W[id].en)})`).replace(/\[([^|\]]+)\|([^\]]+)\]/g, '<b class="say" lang="yo">$1</b> ($2)');
 /** What somebody meets first: recorded words, and the sentences of a practice set, which are heard where there is a recording and read where there is none */
-const meet = (L) => L.words.map((w) => `<button type="button" data-say="${w}"><img src="${at(L.art?.[w] ? `slides/art/${L.art[w]}.webp` : W[w].image)}" alt=""><b lang="yo">${esc(W[w].yo)}</b><small>${esc(W[w].en)}</small></button>`).join('') + lines(L).map((l) => `<div class="card"><img src="${at(l.pic)}" alt=""><b lang="yo">${esc(l.yo)}</b><small>${esc(l.en)}</small></div>`).join('');
-const lines = (L) => (L.sets ?? []).flatMap((s) => [...SETS[s].words, ...(SETS[s].lines.some((l) => l.pic) ? SETS[s].lines : SETS[s].frames).filter((l) => l.pic)]);
+const meet = (L) => L.words.map((w) => `<button type="button" data-say="${w}"><img src="${at(L.art?.[w] ? `slides/art/${L.art[w]}.webp` : W[w].image)}" alt=""><b lang="yo">${esc(W[w].yo)}</b><small>${esc(W[w].en)}</small></button>`).join('') + lines(L).map((l) => { const t = `${l.pic ? `<img src="${at(l.pic)}" alt="">` : ''}<b lang="yo">${esc(l.yo)}</b><small>${esc(l.en)}</small>`; return l.audio ? `<button type="button" data-audio="${l.audio}">${t}<i aria-hidden="true">🔊</i></button>` : `<div class="card">${t}</div>`; }).join('');
+const lines = (L) => (L.sets ?? []).flatMap((s) => { const S = SETS[s], drawn = (S.lines.some((l) => l.pic) ? S.lines : S.frames).filter((l) => l.pic); return [...S.words, ...(drawn.length ? drawn : S.lines)]; });
 /** Ten minutes together: what a grown-up does, step by step */
 const TEN = [['before', 'Before'], ['during', 'While you play'], ['stop', 'When to stop'], ['later', 'Later today'], ['signs', 'How you can tell it is working'], ['none', 'If you don’t speak Yorùbá']];
 const ten = (L) => (L.together ? `<section class="home"><h2>Ten minutes together</h2><dl class="ten">${TEN.filter(([k]) => L.together[k]).map(([k, t]) => `<dt>${t}</dt><dd>${talk(L.together[k])}</dd>`).join('')}</dl></section>` : `<section class="home"><h2>Then, with no screen</h2><p>${talk(L.home)}</p></section>`);
-const listen = () => main.querySelectorAll('[data-say]').forEach((b) => { b.onclick = () => { main.querySelector('.on')?.classList.remove('on'); b.classList.add('on'); hear(b.dataset.say).onended = () => b.classList.remove('on'); }; });
+const listen = () => main.querySelectorAll('[data-say], [data-audio]').forEach((b) => { b.onclick = () => { main.querySelector('.on')?.classList.remove('on'); b.classList.add('on'); hear(b.dataset.say ?? b.dataset.audio).onended = () => b.classList.remove('on'); }; });
 
 function topic(id, l) {
   const T = TOPICS[id], L = T.levels[l], m = read(); document.title = `${T.name} in Yorùbá: words and games`;
