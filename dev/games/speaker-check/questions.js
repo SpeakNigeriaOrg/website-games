@@ -6,7 +6,7 @@ export const GROUPS = [
     { yo: 'Rárá, o ṣe é.', en: 'No, thank you.', at: '85/5', ask: 'Is this how a child politely says no to food or drink?' },
     { yo: 'Mo fẹ́ mu omi, jọ̀ọ́.', en: 'I want to drink water, please.', at: '86/6', ask: 'Is jọ̀ọ́ at the end natural?' },
     { yo: 'Má bínú.', en: 'I am sorry. (I did something wrong)', at: '59/8', ask: 'Is this right from one child to another?' },
-    { yo: 'Káàárọ̀!', en: 'Good morning! (to a friend)', at: '37/3', ask: 'To a friend of the same age, is it Káàárọ̀, or something else?' },
+    { yo: 'Káàárọ̀!', en: 'Good morning! (to a friend)', at: '37/4', ask: 'To a friend of the same age, is it Káàárọ̀, or something else?' },
     { yo: 'Mi ò mọ̀.', en: 'I don’t know.', at: '6/2', ask: 'Is it right for a child to say this to a teacher?' },
     { yo: 'Ẹ jọ̀ọ́, ẹ tún un sọ.', en: 'Please say it again.', at: '4/6', ask: 'Is this what a child says to a teacher?' },
     { yo: 'Ṣé ó yé yín? Ó yé mi. Kò yé mi.', en: 'Do you understand? I understand. I don’t understand.', at: '10/9' },
@@ -24,7 +24,7 @@ export const GROUPS = [
     { yo: 'Ẹ fò bí àdàbà!', en: 'Fly like a dove!', at: '29/10' },
     { yo: 'Wá sílé!', en: 'Come home!', at: '17/2' }] },
   { title: 'Longer sentences', note: 'The patterns are in the textbooks. The sentences are ours.', rows: [
-    { yo: 'Báwo ni? Dáadáa ni!', en: 'How are things? I am fine!', at: '37/8', ask: 'Is this how two children of eight would greet each other?' },
+    { yo: 'Báwo ni? Dáadáa ni!', en: 'How are things? I am fine!', at: '37/9', ask: 'Is this how two children of eight would greet each other?' },
     { yo: 'Ojú mélòó lo ní? Mo ní ojú méjì.', en: 'How many eyes do you have? I have two eyes.', at: '12/5' },
     { yo: 'Ẹsẹ̀ mélòó ni ajá ní?', en: 'How many legs does a dog have?', at: '28/7' },
     { yo: 'Ṣé àdàbà lè fò? Bẹ́ẹ̀ni, ó lè fò. Rárá, kò lè fò.', en: 'Can the dove fly? Yes, it can. No, it can’t.', at: '30/5' },

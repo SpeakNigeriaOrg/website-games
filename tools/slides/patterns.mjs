@@ -4,7 +4,7 @@
 // A pattern is a question and its answer. q, a: frames; {slot} is open. en: the same in English. from: the pattern it grows out of. Order matters: a sentence belongs to the first pattern that fits, so the special ones stand before the general ones.
 import { classes } from './ledger.mjs';
 const NUM = 'kan|méjì|mẹ́ta|mẹ́rin|márùn-ún|mẹ́fà|méje|mẹ́jọ|mẹ́sàn-án|mẹ́wàá', WHERE = 'lórí|lábẹ́|nínú|lẹ́yìn|níwájú|lọ́wọ́|ní|lára', IS = 'tóbi|kéré|ga|kúrú|mọ́|gbóná|tutù|dùn|rẹwà púpọ̀|rẹwà', COLOUR = 'pupa|dúdú|funfun|ńlá|kékeré';
-const SLOT = { 'what was done': 'jó|sọ̀rọ̀|fọ aṣọ|rẹ́rìn-ín|jẹun|kọrin|sùn|ṣubú|kàwé', whose: 'bàbá|ìyá|ẹ̀gbọ́n|àbúrò', owner: 'ìyá|bàbá|ọmọkùnrin|ọmọbìnrin', number: NUM, 'on, under, in': WHERE, 'what it is like': IS, colour: COLOUR, feeling: 'ebi|òǹgbẹ|òtútù|ẹ̀rù|oorun|ooru', 'does what': 'pa|gbẹ|mú|bà|kùn|máa ń mú', 'you, he, we …': 'mò|ò|ó|à|ẹ̀|wọ́n', me: 'mi|ẹ|un|wa|yín|wọn', greeting: 'káàárọ̀|káàsán|káalẹ́|kúrọ̀lẹ́|kúulé|ẹ káàárọ̀|ẹ káàsán|ẹ káalẹ́|ẹ kúrọ̀lẹ́|ẹ kúulé', 'time of day': '(?:àárọ̀|ọ̀sán|ìrọ̀lẹ́|alẹ́|ìdájí|ìyálẹ̀ta|òru)' };
+const SLOT = { 'what was done': 'jó|sọ̀rọ̀|fọ aṣọ|rẹ́rìn-ín|jẹun|kọrin|sùn|ṣubú|kàwé', whose: 'bàbá|ìyá|ẹ̀gbọ́n|àbúrò', owner: 'ìyá|bàbá|ọmọkùnrin|ọmọbìnrin', number: NUM, 'on, under, in': WHERE, 'what it is like': IS, colour: COLOUR, feeling: 'ebi|òǹgbẹ|òtútù|ẹ̀rù|oorun|ooru', 'does what': 'pa|gbẹ|mú|bà|kùn|máa ń mú', 'you, he, we …': 'mò|ò|ó|à|ẹ̀|wọ́n', me: 'mi|ẹ|un|wa|yín|wọn', greeting: 'káàárọ̀|káàsán|káalẹ́|kúrọ̀lẹ́|kúulé|ẹ káàárọ̀|ẹ káàsán|ẹ káalẹ́|ẹ kúrọ̀lẹ́|ẹ kúulé', 'time of day': '(?:láàárọ̀|lọ́sàn-án|lálẹ́|lóru|ní ìrọ̀lẹ́|ní ìdájí|ní ìyálẹ̀ta)' };
 export const FRAMES = [
   { id: 'because', a: ['{sentence}, nítorí pé {reason}', 'nítorí pé {reason}'], show: '{sentence}, nítorí pé {reason}.', en: '…, because ….', from: 'feel' },
   { id: 'but', a: ['Mo fẹ́ràn {what I like}, ṣùgbọ́n mi ò fẹ́ràn {what I don’t like}', '{sentence}, ṣùgbọ́n {sentence}'], en: 'I like …, but I don’t like ….', from: 'like' },
@@ -36,7 +36,7 @@ export const FRAMES = [
   { id: 'as', a: ['Ẹ {action} bí {animal}'], mark: '!', en: '… like a …!', from: 'order' },
   { id: 'already', q: ['Ṣé o ti {action}'], a: ['Mo ti {action}'], en: 'I have … already.', from: 'bought' },
   { id: 'yesterday', q: ['Kí lo ṣe lánàá', 'Kí lo jẹ lánàá'], a: ['Lánàá, {what happened}'], en: 'Yesterday, ….', from: 'bought' },
-  { id: 'habit', q: ['Kí lo máa ń ṣe ní {time of day}', 'Ìgbà wo lo máa ń {action}', 'Kí lo máa ń ṣe'], a: ['{who} máa ń {action} ní {time of day}', '{who} máa ń {action}', 'Mo máa ń'], show: '{who} máa ń {action} ní {time of day}.', en: '… usually … in the (morning …).', from: 'ing' },
+  { id: 'habit', q: ['Kí lo máa ń ṣe {time of day}', 'Ìgbà wo lo máa ń {action}', 'Kí lo máa ń ṣe'], a: ['{who} máa ń {action} {time of day}', '{who} máa ń {action}', 'Mo máa ń'], show: '{who} máa ń {action} {time of day}.', en: '… usually … in the (morning …).', from: 'ing' },
   { id: 'will', q: ['Kí lo máa ṣe lọ́la', 'Kí lo máa rà lọ́la'], a: ['Màá {action} lọ́la', '{who} máa {action} lọ́la'], en: 'I will … tomorrow.', from: 'habit' },
   { id: 'born', q: ['Oṣù wo ni wọ́n bí ọ'], a: ['Wọ́n bí {person} ní oṣù {month}', 'Wọ́n bí mi ní oṣù {month}', 'Wọ́n bí mi ní'], show: 'Wọ́n bí mi ní oṣù {month}.', en: 'I was born in ….' },
   { id: 'age', q: ['Ọmọ ọdún mélòó ni ọ́'], a: ['Ọmọ ọdún {number of years} ni mí', 'Ọmọ ọdún ni mí', 'ni mí'], show: 'Ọmọ ọdún {number} ni mí.', en: 'I am … years old.', from: 'howmany' },
@@ -49,7 +49,7 @@ export const FRAMES = [
   { id: 'how', q: ['Báwo ni'], a: ['Dáadáa ni'], fixed: true, en: 'How are things? Fine!', from: 'greet' },
   { id: 'chain', a: ['{who} {whose} mi nìyí', '{who} {whose} mi ni'], show: '{who} {whose} mi nìyí.', en: 'This is my father’s older brother (… of my …).', from: 'thisis' },
   { id: 'thisis', q: ['Ta ni yẹn', 'Ta ni ìwọ'], a: ['{person} mi nìyí', '{person} mi ni', 'mi nìyí', 'mi ni'], show: '{person} mi nìyí.', en: 'This is ….', from: 'itis' },
-  { id: 'see', q: ['Kí lo rí', 'Kí lo rí ní alẹ́'], a: ['Mo rí {thing}'], en: 'I see ….', from: 'want' },
+  { id: 'see', q: ['Kí lo rí', 'Kí lo rí lálẹ́'], a: ['Mo rí {thing}'], en: 'I see ….', from: 'want' },
   { id: 'bought', q: ['Kí ni {person} rà'], a: ['{person} ra {thing}', '{person} ra {thing} fún mi'], show: '{person} ra {thing}.', en: '… bought ….', from: 'ing' },
   { id: 'doingwhat', q: ['Kí ni {person} ń {action}', 'Kí lò ń ṣe', 'Kí ni wọ́n ń ṣe', 'Kí ni {who} ń ṣe'], show: 'Kí ni {person} ń {action}?', en: 'What is … doing?', from: 'ing' },
   { id: 'describe', q: ['Ṣé {thing} náà {what it is like}', 'Ṣé {thing} {what it is like}'], a: ['{thing} náà {what it is like}', '{thing} mi {what it is like}', '{thing} {what it is like}', 'kò {what it is like}'], show: '{thing} (náà) {what it is like}.', en: 'The … is (big, clean, hot …).', from: 'itis' },

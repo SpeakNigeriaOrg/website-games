@@ -4,6 +4,7 @@
 // @run yoruba/at-home
 // @run yoruba/body
 // @run yoruba/cooking
+// @run yoruba/days
 // @run yoruba/describing
 // @run yoruba/eating
 // @run yoruba/family-words

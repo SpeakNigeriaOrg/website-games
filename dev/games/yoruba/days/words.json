@@ -64,6 +64,32 @@
     3
    ]
   },
+  "lale": {
+   "yo": "lálẹ́",
+   "en": "at night",
+   "say": "kit:lale_at_night",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "alẹ́",
+     "en": "night",
+     "say": "kit:ale_evening"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The “í” of {ní} drops out, and its high tone moves to the “a”. The “n” turns into “l”."
+  },
   "iseju": {
    "yo": "ìṣẹ́jú",
    "en": "minute",
@@ -299,6 +325,14 @@
   "kit:mo_clean": {
    "yo": "mọ́",
    "audio": "audio/71109592-7727-4f5f-a339-746dfcbeebee.mp3"
+  },
+  "kit:lale_at_night": {
+   "yo": "lálẹ́",
+   "audio": "audio/00be6119-ac5f-4ee5-97af-af2a82d04db6.mp3"
+  },
+  "kit:ale_evening": {
+   "yo": "alẹ́",
+   "audio": "audio/5f71d316-816d-48e9-a487-cd2af995d52f.mp3"
   },
   "kit:seere_january": {
    "yo": "Ṣẹẹrẹ",

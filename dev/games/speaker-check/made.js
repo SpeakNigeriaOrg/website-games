@@ -29,10 +29,10 @@ export const MADE = [
     "ask": "Is this right for a thing that is far away?"
    },
    {
-    "yo": "Mo fẹ́ràn láti máa kàwé ní alẹ́. Mo máa ń fọyín ní àárọ̀.",
-    "en": "I like to read at night. I brush my teeth in the morning.",
-    "at": "66/9",
-    "ask": "You say lánàá and sílé. Do you also say lálẹ́ and láàárọ̀, or do you keep the two words apart?"
+    "yo": "Mo máa ń kàwé ní ìyálẹ̀ta. A máa ń ṣeré ní ìrọ̀lẹ́.",
+    "en": "I read in the late morning. We play in the evening.",
+    "at": "66/6",
+    "ask": "We now say láàárọ̀, lọ́sàn-án, lálẹ́ and lóru. What happens in front of an i? Is it níyálẹ̀ta and nírọ̀lẹ́, or do you keep the two words apart?"
    },
    {
     "yo": "Mò ń lọ sí ilé ìwé. Mò ń lọ sí ọjà.",
@@ -301,7 +301,7 @@ export const MADE = [
     "at": "63/5"
    },
    {
-    "yo": "Kí lo máa ń ṣe ní àárọ̀? Ìgbà wo lo máa ń ṣeré?",
+    "yo": "Kí lo máa ń ṣe láàárọ̀? Ìgbà wo lo máa ń ṣeré?",
     "en": "What do you do in the morning? When do you play?",
     "at": "65/6"
    },

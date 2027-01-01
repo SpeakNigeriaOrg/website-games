@@ -3,7 +3,7 @@
 //   node dev/games/yoruba/days/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/days/build.mjs --check    changes nothing; fails if anything is out of date
 import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, X, cut, k, s, sent, line, row, made, J, prose, moments, cloths, plain, block, known, tells } = kit('time-forms.md');
+const { SAY, X, cut, k, s, sent, line, row, made, J, prose, moments, cloths, grown, grows, plain, block, known, tells } = kit('time-forms.md');
 // ---- the first picture: a path with five days on it. order: today, tomorrow, the day after, and then the two behind him
 const PATH = [
   sent('fd574be3', 'I arrived today.', ['today', 'it is that', 'I', 'arrived']),
@@ -87,6 +87,7 @@ const HISTORY = {
   ana: J(k('ana_yesterday', 'yesterday', 'àná'), [s('à', ''), k('na_spend', 'to spend', 'ná')], [1]),
   ojumo: J(s('ojúmọ́', 'day, daybreak'), [k('oju_eye', 'face', 'ojú'), k('mo_clean', 'to be clean', 'mọ́')], [3]),
   idaji: J(s('ìdájí', 'before dawn'), [s('ì', ''), s('dá', 'alone'), s('jí', 'to wake up')], [1, 3]),
+  lale: grown(k('lale_at_night', 'at night', 'lálẹ́'), [s('ní', 'at'), k('ale_evening', 'night', 'alẹ́')], [0, 2, 3, 4], 'The “í” of {ní} drops out, and its high tone moves to the “a”. The “n” turns into “l”.', { 1: 1 }),
   iseju: J(s('ìṣẹ́jú', 'minute'), [s('ì', ''), s('ṣẹ́jú', 'to blink')], [1])
 };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
@@ -99,7 +100,8 @@ const PAGE = [
   { part: 1, h: 'Seven days, and what their names say' },
   { id: 'week', at: [moments('week', M.week)], after: ['These seven names are the ones that are taught, written and sung. In 1969 Rowlands wrote that not many people used them, and today you will hear them side by side with the names from English and Arabic.', 'Before there was a week of seven days there was the market week. Its markets are four days apart, and it is called a week of five, because the first market day is counted again at the end: {lọ́rọọrún}, every five days.'], q: 'The meanings are from Wiktionary, Yorùbá Yé Mi and Rowlands’ Teach Yourself Yoruba. The market week is described by A. B. Ellis (1894) and Samuel Johnson (1897).' },
   { part: 2, h: 'Morning, afternoon and night' },
-  { id: 'day', at: [look('sky', 'role="group" aria-label="A house, a farm, and the sun that you can pull along"'), tells('sky-tells', SKY_P)], after: ['The greeting changes with the sun as well. <a href="../greetings/">Good morning, good afternoon and good night are on the greetings page.</a>'] },
+  { id: 'day', at: [look('sky', 'role="group" aria-label="A house, a farm, and the sun that you can pull along"'), tells('sky-tells', SKY_P)] },
+  { id: 'when', h: 'In the morning, at night', before: ['In these recordings {ní} and the time are said as two words. Most of the time people run them together:'], at: [grows(HISTORY, 'lale')], after: ['So you hear {lálẹ́}, at night, and {lóru}, in the middle of the night. “In the morning” is {láàárọ̀} and “in the afternoon” is {lọ́sàn-án}. These two get one vowel more, as {lánàá} did: the low tone at the beginning of {àárọ̀} and {ọ̀sán} moves onto the high vowel after it, and that vowel is then written twice.', 'The greeting changes with the sun as well. <a href="../greetings/">Good morning, good afternoon and good night are on the greetings page.</a>'] },
   { part: 3, h: 'What time is it?' },
   { id: 'clock', at: [look('clock', 'role="group" aria-label="A clock with a hand that you can pull"'), tells('clock-tells', CLOCK_P)], after: ['You can ask in two ways. {Aago mélòó ló lù?} How many has the clock struck? {Kí ni aago wí?} What does the clock say?'], q: 'From Rowlands, Yorùbá Yé Mi and Wiktionary.' },
   { part: 4, h: 'Last year, next year, every day' },
