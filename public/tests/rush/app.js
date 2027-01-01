@@ -3,7 +3,7 @@
 // Nothing is ever locked: a touch counts at once, whoever is speaking and whatever is in the air.
 // Nothing is explained on a card. A new order arrives with its picture and its words written out, the thing it asks for lands on the worktop at that moment, and
 // an arrow points at the next touch for anybody who hesitates (hint). Only what has been heard before comes under a lid.
-//   ?shift=4  opens that shift (4 is the long lunch, 5 the night shift)      ?fresh  as if nobody had played here before      ?go  starts without the card (for checks)
+//   ?shift=7  opens that shift (7 is the long lunch, 8 the night shift)      ?fresh  as if nobody had played here before      ?go  starts without the card (for checks)
 import { audio, sfx, memory, path, reducedMotion } from '../engine/engine.js';
 import { recordingOf, usable } from '../engine/recording.js';
 import { loadSentences } from '../engine/sentences.js';
@@ -18,6 +18,8 @@ const Q = new URLSearchParams(location.search), KEEP = 'yo-rush-v1', $ = (id) =>
 const blank = () => ({ shift: 1, stars: {}, best: {}, ear: {}, heard: {}, told: {}, plates: 0, purse: 0, caught: {}, have: {}, me: null }), kept = (() => { if (Q.has('fresh')) return blank(); try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEEP) || '{}') }; } catch { return blank(); } })(), save = () => { if (!Q.has('fresh')) try { localStorage.setItem(KEEP, JSON.stringify(kept)); } catch {} };
 const cv = $('c'), screen2d = cv.getContext('2d'), hot = $('hot'), card = $('card'), BLACK = '#211c1b';
 let x = screen2d; // drawing goes here: the screen, or for a moment a picture on a card
+// there used to be three short shifts, now six: what was won in the old ones is kept
+if (!kept.six) { const to = { 1: 2, 2: 4, 3: 6, 4: LONG, 5: NIGHT }, move = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [to[k] ?? k, v])); Object.assign(kept, { six: 1, stars: move(kept.stars), best: move(kept.best), shift: { 2: 3, 3: 5, 4: LONG }[kept.shift] ?? 1 }); save(); }
 let n = Math.min(NIGHT, Math.max(1, +Q.get('shift') || kept.shift)), G = null, L = null, layers = null, dpr = 1, zoom = 1, clock = 0, running = false, LINES = {}, ms = {};
 
 // ---- what is said: only recordings that may be played, whole
@@ -297,7 +299,7 @@ document.addEventListener('contextmenu', (e) => e.preventDefault());
 // ---- for checks: what there is to see, and players that touch the real buttons (tools/devcheck/plays/rush.js)
 const centre = (id) => { const b = btn[id]; if (!b || b.hidden) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 function bot(kind = Q.get('bot') || 'ear') { const b = new Bot(kind), g = G; (function go() { if (g !== G || g.over) return; const id = running && b.move(g); if (id && btn[id] && !btn[id].hidden) btn[id].dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); setTimeout(go, 25); })(); }
-await ready; if (Q.has('fresh') && n > 1) { kept.plates = 9; kept.told.lid = 3; for (let i = 1; i < n; i++) for (const k of SHIFTS[i - 1].on) { kept.heard[k] = 1; kept.ear[k] = 3; } if (n > 3) kept.heard.eaten = 1; kept.shift = n; } settle(); // a later shift opened by itself, for checks
+await ready; if (Q.has('fresh') && n > 1) { kept.plates = 9; kept.told.lid = 3; for (let i = 1; i < n; i++) for (const k of SHIFTS[i - 1].on) { kept.heard[k] = 1; kept.ear[k] = 3; } if (n > 5) kept.heard.eaten = 1; kept.shift = n; } settle(); // a later shift opened by itself, for checks
 await document.fonts.load('700 20px Andika'); build();
 // the people are painted while the card is up, one at a time, so that nobody's first step costs a frame
 (async () => { for (const id of guests()) paintFrame(document.createElement('canvas').getContext('2d'), guest(id, 0).a.items(), 1); for (const name of CAST) { const v = person(name, 0, personK()), u = Math.ceil(Math.max(.1, Math.min(2.2, dpr * v.k)) * 5) / 5, t = document.createElement('canvas').getContext('2d'); for (const f of ['neutral', 'smile', 'joy', 'sad', 'unsure', 'puffed', 'surprised', 'talking']) { Object.assign(v.a.t.p, FACES[f]); paintFrame(t, v.a.items(), u); await new Promise((r) => setTimeout(r, 0)); } v.a.t.p.run = 1; paintFrame(t, v.a.items(), u); } window.__game.painted = true; })();

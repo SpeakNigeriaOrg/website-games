@@ -1,15 +1,15 @@
-// @query fresh&shift=3
+// @query fresh&shift=6
 // Lunch Rush: plays a whole shift by touching the real buttons, as somebody who understands what is said. Checks that every recording played is the one
 // for what that person wants, that what they were given is what the recording asks for, that nobody can be left without a picture, that a wrong dish and only
 // a mistake ends the run by ear, that the sign never shows other words over an order under a lid, and that listening earns its stars.
-// --query="fresh&shift=4&secs=100" does the same for the long lunch, for so many seconds.
+// --query="fresh&shift=7&secs=100" does the same for the long lunch, for so many seconds.
 const g0 = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms)), bad = []; while (!g0.running) await wait(50);
 const kit = await (await fetch('../content/examples.json')).json(), words = (await (await fetch('../content/content.json')).json()).words, g = g0.G, heard = {}, LONG = +new URLSearchParams(location.search).get('secs') || 1e9; let said = 0, late = 0;
 const TAKES = { 'I want to eat yam.': ['isu'], 'I want to drink water.': ['omi'], 'Bring water for me.': ['omi'], 'I want to eat pounded yam and egusi soup.': ['iyan'] }; // read from the kit's own gloss, not from orders.js
 const fileOf = (id) => { const o = g0.ORDERS[id]; return o.ex ? kit.examples.find((e) => e.id === o.ex) : words.find((w) => w.id === g0.THINGS[o.name].word); };
 const pay = g.pay.bind(g); g.pay = (c, due) => { const f = fileOf(c.order), want = TAKES[f.gloss] ?? (g0.ORDERS[c.order].name ? [g0.ORDERS[c.order].name] : null), was = g.streak, had = g.coins, tried = c.tried; if (due.item && want && !want.includes(due.item)) bad.push(`"${f.display}" was satisfied by ${due.item}`); if (/eaten/i.test(f.gloss) && due.item) bad.push(`"${f.display}" was satisfied by food`); pay(c, due); const got = g.coins - had - (due.last ? 10 : 0); if (due.ear ? got % 10 || got < 20 : got !== (tried ? 5 : 10)) bad.push(`${due.ear ? 'by ear' : 'from the picture'} paid ${got}`); if (g.streak < was) bad.push('a right serve cost the run by ear'); };
 // one wrong dish on purpose, first: it is refused, ends the run, and is explained
-const one = () => g.out('osan') && g.seats.find((q) => q?.phase === 'want' && q.begun && !q.teach && g0.ORDERS[q.order].take?.length === 1 && q.order !== 'osan'), press = (id) => document.querySelector(`#hot [data-id="${id}"]`).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+const one = () => g.tops.includes('osan') && g.out('osan') && g.seats.find((q) => q?.phase === 'want' && q.begun && !q.teach && g0.ORDERS[q.order].take?.length === 1 && q.order !== 'osan'), press = (id) => document.querySelector(`#hot [data-id="${id}"]`).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
 g0.bot('ear'); while (!one() && !g.over) await wait(5); if (one()) { const c = one(); g.putBack(); g.streak = 5; const n = g.served; press('osan'); press('seat' + c.seat); const e = document.querySelector('#ear'); if (g.streak || g.served !== n || !c.tried) bad.push('a wrong dish did not end the run'); if (e.textContent !== '×3' || !e.classList.contains('broke')) bad.push('the badge did not show the run ending'); __shot('refused'); }
 let shot = 0, last = null;
 while (!g.over && g.t < LONG) {

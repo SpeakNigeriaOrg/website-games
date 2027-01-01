@@ -31,22 +31,26 @@ export const ORDERS = {
 export const HOT = 'a4bcd53e-247e-48e2-88c5-8824ca105f24';
 export const CHORES = ['cover', 'cloth'];
 
-/** Three short shifts bring in the words and the ways of the place; then the long lunch, which presses harder until three people have walked out.
+/** Six short shifts bring in the words and the ways of the place, one thing at a time: two foods, two more, then a second person at the counter, then patience that runs out, then
+ * plates to wash, then three at once. It used to be three, and a beginner met four foods and two customers in the first minute and a quarter. Then the long lunch, which presses harder until three people have walked out.
  * A short shift is so many people, not so many seconds: slow hands get the same lunch as quick ones, and its stars are for listening.
  * places: at the counter, at the start and at the most (rules.js opens another when the player is on top of it, and shuts one after a walk-out).
  * calm: nobody runs out of patience. sit: they eat here, and the plate comes back. more: how often somebody asks to eat again instead of being done.
- * chore: how often somebody first wants a thing done. shaky: how many orders not yet caught by ear may be about before another new one comes.
+ * chore: how often somebody first wants a thing done. shaky: how many orders not yet caught by ear may be about before another new one comes. apart: and at least so many people between two new ones. easy: how much longer than they need people wait.
  * on: what may be asked. Whatever has never been heard is brought in one at a time, in this order, with its picture. stars: coins for one, two, three. */
 const FIRST = ['isu', 'omi', 'buredi', 'osan'], MORE = ['ebi', 'iyan', 'iresi'], ALL = [...FIRST, ...MORE, 'jeun', 'wara', 'cover', 'ogede', 'bring', 'ewa', 'cloth', 'ounje', 'now'];
 export const SHIFTS = [
-  { people: 12, places: [1, 2], calm: true, shaky: 1, on: FIRST, stars: [90, 160, 230] },
-  { people: 16, places: [1, 3], shaky: 2, on: [...FIRST, 'ebi', 'iyan'], stars: [130, 240, 400] },
-  { people: 18, places: [2, 3], shaky: 2, sit: 2.4, on: [...FIRST, ...MORE], stars: [200, 340, 520] },
-  { lives: 3, places: [2, 3], shaky: 2, sit: 2, more: .4, chore: .14, on: ALL, stars: [] },
+  { people: 8, places: [1, 1], calm: true, shaky: 1, apart: 3, on: ['isu', 'omi'], stars: [60, 100, 140] },
+  { people: 10, places: [1, 1], calm: true, shaky: 1, apart: 3, on: FIRST, stars: [80, 130, 190] },
+  { people: 12, places: [1, 2], calm: true, shaky: 1, apart: 3, on: [...FIRST, 'ebi', 'iyan'], stars: [90, 160, 230] },
+  { people: 12, places: [1, 2], easy: 2, shaky: 1, apart: 3, on: [...FIRST, ...MORE], stars: [100, 180, 260] },
+  { people: 14, places: [1, 2], easy: 1.7, shaky: 1, sit: 2.4, on: [...FIRST, ...MORE], stars: [130, 220, 340] },
+  { people: 18, places: [1, 3], easy: 1.7, shaky: 2, sit: 2.4, on: [...FIRST, ...MORE], stars: [200, 340, 520] },
+  { lives: 3, places: [1, 3], shaky: 1, apart: 5, sit: 2, more: .4, chore: .14, on: ALL, stars: [] },
   { lives: 3, places: [2, 3], shaky: 9, night: true, sit: 1.8, more: .4, chore: .16, on: ALL, stars: [] },
 ];
 /** The long lunch; then the night shift, where no lid ever lifts. It opens once so many orders have been learned by ear. */
-export const LONG = 4, NIGHT = 5, GOLDS = 10;
+export const LONG = 7, NIGHT = 8, GOLDS = 10;
 export const shiftOf = (n) => { const i = Math.min(n, NIGHT), s = SHIFTS[i - 1]; return { ...s, n: i, chores: s.lives ? CHORES : [] }; };
 /** What comes to the place as the coins of every shift together add up. Nothing is spent. animal: who starts coming to lunch. */
 export const COMES = [{ id: 'plants', at: 300, what: 'plants on the counter' }, { id: 'lights', at: 1200, what: 'a string of lights' }, { id: 'goat', at: 2500, animal: 1, what: 'a goat who wants lunch' }, { id: 'cloth', at: 5000, what: 'a new tablecloth' }, { id: 'hen', at: 8000, animal: 1, what: 'a hungry hen' }, { id: 'dog', at: 12000, animal: 1, what: 'a hungry dog' }, { id: 'cow', at: 18000, animal: 1, what: 'a very hungry cow' }];

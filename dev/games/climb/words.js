@@ -29,14 +29,18 @@ const FIRST = ['aja_dog', 'fila_hat', 'keru_carry_load'];
 //   written   the letters are on the card from the start (the bottom of the tower: match what you read, and hear it as you land on it)
 //   part      only the first syllable is; after that the voice is the only thing that knows the way
 //   ear       nothing is, until you have landed on it
-const LEVEL = (n) => (n < 3 ? { give: 'written', len: 2, twin: 0, kinds: [], wide: 2 } : n < 5 ? { give: 'part', len: 2, twin: 0, kinds: [], wide: 2 } : n < 8 ? { give: 'ear', len: 3, twin: 0, kinds: [], wide: 2 }
-  : n < 13 ? { give: 'ear', len: 3, twin: .6, kinds: ['dot'], wide: 2 } : n < 19 ? { give: 'ear', len: 3, twin: .85, kinds: ['dot', 'far'], wide: 2.4 } : n < 26 ? { give: 'ear', len: 4, twin: .9, kinds: ['dot', 'far'], wide: 3 } : { give: 'ear', len: 4, twin: 1, kinds: ['dot', 'far', 'near'], wide: 3 });
+// It gets there slowly: the first dozen words can be read off the card, and letters that differ only by a dot or a tone wait until some thirty words have been climbed.
+const LEVEL = (n) => { const L = (give, len, twin = 0, kinds = [], wide = 2) => ({ give, len, twin, kinds, wide });
+  return n < 6 ? L('written', 2) : n < 12 ? L('part', 2) : n < 18 ? L('ear', 2) : n < 28 ? L('ear', 3) : n < 40 ? L('ear', 3, .35, ['dot']) : n < 55 ? L('ear', 3, .6, ['dot', 'far'], 2.3) : n < 75 ? L('ear', 4, .85, ['dot', 'far'], 2.7) : L('ear', 4, 1, ['dot', 'far', 'near'], 3); };
 export const level = LEVEL;
+// The weekly games (weekly/) ask for a gentler climb. ease 1: the letters stay on the card much longer, and no step ever has the same letters as the one beside it.
+// ease 2: late in the climb a step may differ by the dot under a letter. Never by the tone alone.
+const GENTLE = (n, ease) => ({ give: n < 6 ? 'written' : n < 12 ? 'part' : 'ear', len: n < 8 ? 2 : 3, twin: ease > 1 && n >= 14 ? .4 : 0, kinds: ease > 1 && n >= 14 ? ['dot'] : [], wide: 2 });
 
 /** next(n) -> { word, give, fresh, rows: [[{ text, ok }]] }. met: id -> how many times it has been climbed to the top, kept from climb to climb.
  * A word met for the first time (fresh) has nothing alike beside its steps: any ear can work it out, and its letters are shown as it is climbed.
  * The next time, look-alikes stand beside them. A climb begins with old friends, so that knowing them buys height; one that went wrong comes back four words later. */
-export function planner(pool, { rand = Math.random, lesson = false, met = {}, first = [] } = {}) {
+export function planner(pool, { rand = Math.random, lesson = false, met = {}, first = [], ease = 0 } = {}) {
   const used = [], back = [], count = { ...met }; const any = (a) => a[Math.floor(rand() * a.length)], shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function beside(w, i, L) { // what stands next to syllable i
     const t = w.pieces[i], want = Math.floor(L.wide) + (rand() < L.wide % 1 ? 1 : 0) - 1, out = [], add = (o) => { if (o && o !== t && !out.includes(o)) out.push(o); };
@@ -47,7 +51,7 @@ export function planner(pool, { rand = Math.random, lesson = false, met = {}, fi
     return out;
   }
   const next = (n) => {
-    const base = LEVEL(n); let L = base, w = null, again = false; const due = back.findIndex((b) => b.at <= n); if (due >= 0) { w = back.splice(due, 1)[0].word; again = true; }
+    const base = ease ? GENTLE(n, ease) : LEVEL(n); let L = base, w = null, again = false; const due = back.findIndex((b) => b.at <= n); if (due >= 0) { w = back.splice(due, 1)[0].word; again = true; }
     // words asked for by the page that opened this one (weekly/) come before any other, twice each, and may be a syllable longer
     if (!w && first.length) w = shuffle(pool.words.filter((q) => first.includes(q.id) && !used.slice(-2).includes(q) && q.pieces.length <= L.len + 1)).map((q) => [used.filter((u) => u === q).length, q]).filter(([k]) => k < 2).sort((a, b) => a[0] - b[0] || a[1].pieces.length - b[1].pieces.length)[0]?.[1] ?? null;
     if (!w && lesson && FIRST[n] && !count[FIRST[n]]) w = pool.words.find((q) => q.id === FIRST[n]);

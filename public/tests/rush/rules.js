@@ -25,7 +25,7 @@ export class Shift {
   /** Orders already brought in that this player has yet to catch by ear. */
   shaky() { return this.pool.filter((o) => !this.intro.includes(o) && !(this.ear[o] > 0)); }
   /** Is it time for something new? Only when what is already here has been caught by ear, or has had a fair number of tries. */
-  ripe() { return this.intro.length && (this.shaky().length < this.s.shaky || this.since >= (this.s.lives ? 8 : 5)) && this.since >= (this.come_ < 2 ? 0 : this.s.lives ? 3 : 1); }
+  ripe() { return this.intro.length && (this.shaky().length < this.s.shaky || this.since >= (this.s.lives ? 8 : 5)) && this.since >= (this.come_ < 2 ? 0 : this.s.apart ?? 1); }
   /** What the next person wants. A new order is asked again at once if it is the only thing there is, and in any case two, four and seven people later, while it is still in the ear. */
   draw() {
     const at = ++this.come_; this.since++; if (this.ripe() && !CHORES.includes(this.intro[0])) { const o = this.intro.shift(), alone = this.pool.length - this.intro.filter((q) => !CHORES.includes(q)).length < 2; this.since = 0; for (const d of alone ? [1, 3, 5] : [2, 4, 7]) this.again.push([at + d, o]); return (this.lastOrder = o); }
@@ -48,7 +48,7 @@ export class Shift {
   /** How long a lid stays on: well over what this player has been needing without it. */
   lidTime() { return this.s.night ? 1e9 : clamp(this.me.ear * 1.6, 3, 11); }
   /** How long somebody waits: long enough for the lid, and then for this player to see to everybody at the counter. In the long lunch that shrinks and shrinks; a walk-out gives some of it back. */
-  patience() { const easy = clamp(this.me.ear * 1.6, 3, 11) + 2.4 * this.me.eye * this.width + 2; return this.s.lives ? Math.max(2.8, easy * (.2 + 1.05 * Math.exp(-this.heat / 140))) : easy * 1.25; }
+  patience() { const easy = clamp(this.me.ear * 1.6, 3, 11) + 2.4 * this.me.eye * this.width + 2; return this.s.lives ? Math.max(2.8, easy * (.2 + 1.05 * Math.exp(-this.heat / 220))) : easy * (this.s.easy ?? 1.25); }
   /** Another place at the counter once the last few were served with time to spare; one fewer after a walk-out. */
   pace(c, ear) {
     const m = this.me, since = Math.max(this.lastPay, ear ? c.ended ?? this.t : c.shownAt ?? this.t); if (ear) m.ear = clamp(m.ear + (this.t - since - m.ear) * .3, 1, 9); else if (!c.open && !c.tried) m.ear = Math.min(9, m.ear * 1.06); if (!ear && c.shownAt !== undefined) m.eye = clamp(m.eye + (this.t - since - m.eye) * .25, .8, 8);
