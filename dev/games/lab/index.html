@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yorùbá Games Lab</title>
-<base href="../">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="whats-new/progress.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../whats-new/progress.css">
 <style>
   :root { --ink: #2b2118; --paper: #fff8ec; --card: #ffffff; --muted: #6b5d4f; --accent: #b93d17; --line: #eadcc4; --sand: #f7ead2; --shadow: 0 6px 0 rgba(0,0,0,.14); color-scheme: light; }
   * { box-sizing: border-box; }
@@ -116,26 +115,26 @@
 <body>
 <header>
   <div>
-    <p><a href="./">← The games page for families and teachers</a></p>
+    <p><a href="../">← The games page for families and teachers</a></p>
     <h1>Yorùbá Games Lab</h1>
     <p>This is where we try out Yorùbá games and lessons while we build them. The words and sentences are spoken by real people, most of them by one fluent speaker.</p>
     <p>Some things here work well and some are first attempts. Each one says which it is.</p>
   </div>
-  <img class="hero" src="art/hero_landing.png" alt="Children playing in a village square with a frog, a parrot, a goat and a drum">
+  <img class="hero" src="../art/hero_landing.png" alt="Children playing in a village square with a frog, a parrot, a goat and a drum">
 </header>
 <main>
   <section id="new">
     <h2>What’s new on the lesson pages</h2>
     <p>The latest changes, then how far along each lesson page is. “New to you” marks what went up since your last visit.</p>
     <ul class="changes" id="changes"></ul>
-    <a class="more" href="whats-new/">See every change</a>
+    <a class="more" href="../whats-new/">See every change</a>
     <ul class="pages" id="pagelist"></ul>
-    <a class="more onphone" href="whats-new/#pages">See all the lesson pages</a>
+    <a class="more onphone" href="../whats-new/#pages">See all the lesson pages</a>
   </section>
   <section class="part">
     <h2>Start here: what would you like to do?</h2>
     <p>Pick one. The things in it are in a good order, but nothing is locked.</p>
-    <a id="trail" href="bundle/?b=eat"><img src="bundle/thumb.jpg" alt=""><span><b>Start with a word trail: Hunger Is Killing Me</b>That is how you say you are hungry in Yorùbá. A girl says it in front of an empty plate, a fisherman turns out to have something to do with it, and you end up in the kitchen with Father.</span><i aria-hidden="true">➜</i></a>
+    <a id="trail" href="../bundle/?b=eat"><img src="../bundle/thumb.jpg" alt=""><span><b>Start with a word trail: Hunger Is Killing Me</b>That is how you say you are hungry in Yorùbá. A girl says it in front of an empty plate, a fisherman turns out to have something to do with it, and you end up in the kitchen with Father.</span><i aria-hidden="true">➜</i></a>
     <nav id="jump" aria-label="Ways to start"></nav>
     <div id="ways"></div>
   </section>
@@ -157,10 +156,12 @@
   <p>Some pictures are stand-ins until better ones are chosen.</p>
 </footer>
 <script type="module">
-import { changes, pages, seenBefore } from './whats-new/progress.js';
-changes(document.getElementById('changes'), { most: 3, seen: seenBefore() }); pages(document.getElementById('pagelist'));
+import { changes, pages, seenBefore } from '../whats-new/progress.js';
+changes(document.getElementById('changes'), { root: '../', most: 3, seen: seenBefore() }); pages(document.getElementById('pagelist'), { root: '../' });
 </script>
-<script>
+<script type="module">
+import { media } from '../engine/media.js';
+const pic = (f) => media(new URL('../' + f, import.meta.url).href);
 // The list of everything. One line each, always { href, img, name, tag, text }: tools/packsheets/build.mjs reads the names from it.
 // Where a thing stands on the page, what kind it is and how finished it is are in SHELVES below. A line added here and not
 // there still shows, on the first shelf ("Just added"). The section names here are only for whoever edits this list.
@@ -372,18 +373,18 @@ const info = (g) => { const [kinds, state] = g.info ?? placed.get(g.href) ?? SHE
 const make = (tag, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
 function picture(g) {
   const i = make('img'); i.alt = ''; i.loading = 'lazy';
-  i.onerror = () => { i.onerror = null; i.src = 'art/hero_landing.png'; }; i.src = g.img; return i;
+  i.onerror = () => { i.onerror = null; i.src = pic('art/hero_landing.png'); }; i.src = pic(g.img); return i;
 }
 function marks(g) {
   const { kinds, state } = info(g), m = make('span', 'marks'); m.append(make('span', 'kind', kinds.join(', then ').replace(/, then (\w)/, (_, c) => ', then ' + c.toLowerCase())));
   if (state) m.append(make('span', 'mark', state)); return m;
 }
-function tile(g) { const a = make('a', 'tile'), d = make('div'); a.href = g.href; d.append(make('b', '', g.name), marks(g), make('p', '', g.text)); a.append(picture(g), d); return a; }
-function pick(g, line) { const a = make('a', 'pick'), d = make('div'); a.href = g.href; d.append(make('b', '', g.name), make('span', '', line), marks(g)); a.append(picture(g), d); return a; }
+function tile(g) { const a = make('a', 'tile'), d = make('div'); a.href = '../' + g.href; d.append(make('b', '', g.name), marks(g), make('p', '', g.text)); a.append(picture(g), d); return a; }
+function pick(g, line) { const a = make('a', 'pick'), d = make('div'); a.href = '../' + g.href; d.append(make('b', '', g.name), make('span', '', line), marks(g)); a.append(picture(g), d); return a; }
 const $ = (id) => document.getElementById(id);
 
 for (const w of WAYS) {
-  const j = make('a', '', w.short); j.href = 'lab/#' + w.id; $('jump').append(j);
+  const j = make('a', '', w.short); j.href = '#' + w.id; $('jump').append(j);
   const c = make('section', 'way'), ol = make('ol'); c.id = w.id; c.append(make('h3', '', w.name), make('p', '', w.text), ol);
   for (const [h, line] of w.picks) if (things.has(h)) { const li = make('li'); li.append(pick(things.get(h), line)); ol.append(li); }
   $('ways').append(c);
