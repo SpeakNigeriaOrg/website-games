@@ -4,7 +4,7 @@
 //   home    something to do together. {id} is a word that can be heard, [Yorùbá|meaning] is written only
 //   classes the live classes about it      look: [address, name, what it is] for somebody who learns by themselves
 import { SETS } from '../units/sets.js';
-const SMALL = SETS['animals-first'].kit, MORE = SETS['animals-more'].kit, DOING_FEEL = ['rerin-in_laugh', 'patewo_clap', 'jeun_eat', 'mu_to_drink', 'sun_to_sleep'], DOING = ['sare_run', 'rin_to_walk', 'jokoo_sit', 'sun_to_sleep', 'jeun_eat', 'mu_to_drink', 'rerin-in_laugh', 'soro_talk'];
+const SMALL = SETS['animals-first'].kit, MORE = SETS['animals-more'].kit, FOOD = ['iresi_rice', 'buredi_bread', 'isu_yam', 'iyan_pounded_yam', 'osan_orange', 'ibepe_papaya'], DOING_FEEL = ['rerin-in_laugh', 'patewo_clap', 'jeun_eat', 'mu_to_drink', 'sun_to_sleep'], DOING = ['sare_run', 'rin_to_walk', 'jokoo_sit', 'sun_to_sleep', 'jeun_eat', 'mu_to_drink', 'rerin-in_laugh', 'soro_talk'];
 export const TOPICS = {
   animals: {
     name: 'Animals', meet: ['Meet the animals', 'Touch each picture and say the word after the voice. A minute or two is enough.'], inClass: 'animals are classes', alone: 'Start on the right-hand level if you can read the marks, and say every sentence aloud before the voice does. To see how the names work:', pics: ['elephant', 'tortoise', 'hen', 'dog'], line: 'Dog, hen, elephant, tortoise: who they are and what they are doing.', classes: [27, 32], weeks: [14, 15, 16],
@@ -134,7 +134,73 @@ export const TOPICS = {
     },
     look: [['yoruba/doing/#part-6', 'Bring, take and give', 'Part 6: one small word says whether it will happen, is happening or has happened.']],
     group: 'One child acts, and the others say the whole sentence. Then the child who said it first may act.',
+    teach: {
+      goal: 'The children say who is doing what, for example [Ajá ń sùn|The dog is sleeping], with any person and any action they know.',
+      open: ['To open with', '3 minutes', ['Say [Ọmọ ń rìn|The child is walking] and walk on the spot. The children do it with you and say it.', 'Do the same with [Ọmọ ń sùn|The child is sleeping] and [Ọmọ ń jẹun|The child is eating].', 'Now only act. The children say the sentence.']],
+      main: 'Make it happen',
+      ways: [
+        { name: 'One screen', link: ['../signs/?yard=1&one=1', 'Open the yard'], steps: ['A dog stands in the gate. Ask what it should do so that you can get past.', 'The class chooses and says the whole sentence aloud, for example [Ajá ń sùn|The dog is sleeping]. Nobody touches the screen before that.', 'One child pushes the signs, and the others say where to go.', 'Press Start over. Now make the other sentence, [Ajá ń sáré|The dog is running], and see what the dog does.'] },
+        { name: 'A phone each', link: ['../race/?set=what-is-he-doing&first=1', 'Open the race'], steps: ['Paste the link for the children. Everybody rides for two minutes.', 'Say stop. Everybody puts the phone down.', 'Each child acts one sentence from a road sign. The others say it.', 'Ride for two more minutes. Then ask for a sentence that was not in the game, with another person or an animal.'] },
+        { name: 'No screen', steps: ['Write [Ajá|The dog], [Ọmọ|The child] and [Ìyá|Mother] on three sheets of paper, and [sùn|sleep], [sáré|run] and [jẹun|eat] on three more. Write [ń|happening now] on one.', 'The child with [ń|happening now] stands in the middle and stays there. Somebody comes to the left, and an action comes to the right.', 'The class reads the sentence aloud, and everybody acts it.', 'Change one sheet and read again. The child in the middle never changes.'] },
+      ],
+      check: ['Can each child do it?', '3 minutes', ['Act something for each child and ask who is doing what. The child answers with a whole sentence.', 'If a child says only the action, say the whole sentence and let them repeat it.', 'A child who finds this easy makes the next one up, and you act it.']],
+      homework: ['Okada Race with the same kind of sentence. It shows the answer the first time each sentence comes.', '../race/?set=what-is-he-doing&first=1'],
+    },
+  },
+  food: {
+    name: 'Food and being hungry', pics: ['iyanplate', 'one-eat-child', 'rice', 'one-drink-child'], line: 'Rice, bread, yam, and how to ask for them.', classes: [81, 88], weeks: [41, 42, 43, 44], inClass: 'food has classes', meet: ['Meet the food', 'Touch each picture and say the word after the voice. Which of them have you eaten?'],
+    alone: 'Choose the right-hand level. Say what you want before you look at the English. The lesson shows why you can’t say only “eat” in Yorùbá:',
+    levels: {
+      1: {
+        words: FOOD, can: 'By the end, your child can hear the name of a food and find it.',
+        path: [
+          ['baby', 'Start here. Your child teaches a chick the names of the food.', { words: FOOD }],
+          ['hungry', 'A goat asks for something to eat. Your child finds it.', { words: FOOD }],
+          ['parrot', 'Is it really bread, or is the parrot being silly?', { words: FOOD }],
+        ],
+        together: {
+          before: 'Look in the kitchen for two of these: {iresi_rice}, {buredi_bread}, {isu_yam}, {osan_orange}. Listen to their names.',
+          during: 'When the goat asks for something, say the word yourself too, and wait. Don’t point.',
+          stop: 'After one game, or when the goat is full.',
+          later: 'Put the two foods on the table and say one of the names. Your child gives you the right one. Then your child asks, and you give.',
+          signs: 'They look at the right food when they hear its name, even with no picture.',
+          none: 'Play the word, say it once after the voice, and use it at dinner. Your child will hear it from you every time that food is there.',
+        },
+      },
+      2: {
+        words: [], sets: ['hungry-or-not'], voice: 'Lunch Rush speaks in recorded sentences. The puzzle and the yard are read.',
+        meet: ['Meet the sentences', 'Touch the ones with a speaker to hear them. Read the others aloud.'],
+        can: 'By the end, you can say that you are hungry, what you want to eat, and that you have eaten.',
+        path: [
+          ['rush', 'People come in hungry and say what they want. The first shift is slow.', { shift: 1 }],
+          ['whois', 'A party with five dishes. Everybody likes something different. Who stands where?', { case: 6, one: 1 }, { does: 'Five people say what they like and what they don’t like. Put each of them at the right dish.', teaches: '“I like” and “I don’t like” with food, and who is in front of whom.', sit: 'This one is hard. Do it together, and begin with the sentences that say “I don’t like”.' }],
+          ['signs', 'There is yam in the gate. Say that you are hungry, and you can eat it.', { yard: 5, one: 1 }, { teaches: 'The order of the words in Ebi ń pa mí: hunger comes first, and “me” comes last.' }],
+        ],
+        together: {
+          before: 'Agree that before dinner everybody has to say one sentence in Yorùbá.',
+          during: 'In Lunch Rush, one of you listens and says what the customer wants. The other one finds it.',
+          stop: 'After one shift.',
+          later: 'Ask [Ṣé o ti jẹun?|Have you eaten?]. The answer is [Bẹ́ẹ̀ni, mo ti jẹun|Yes, I have eaten] or [Rárá, ebi ń pa mí!|No, I am hungry!].',
+          signs: 'They tell you that they are hungry before you ask.',
+          none: 'Lunch Rush says every sentence for you, so begin there. Repeat what the customers say.',
+        },
+      },
+    },
+    look: [['yoruba/eating/', 'Eating and drinking in Yorùbá', 'You always eat something, and some of it you drink.'], ['bundle/?b=eat', 'Hunger Is Killing Me', 'One idea followed a long way, from food to sentences.']],
+    group: 'Put five foods, or pictures of them, where everybody sees them. One child asks for one, and another brings it.',
+    teach: {
+      goal: 'The children say [Ebi ń pa mí|I am hungry] and what they want, for example [Mo fẹ́ jẹ iṣu|I want to eat yam], and answer [Ṣé o ti jẹun?|Have you eaten?].',
+      open: ['To open with', '3 minutes', ['Hold your tummy and say [Ebi ń pa mí|I am hungry]. Ask the children [Ṣé o ti jẹun?|Have you eaten?].', 'Each child answers [Bẹ́ẹ̀ni, mo ti jẹun|Yes, I have eaten] or [Rárá, ebi ń pa mí!|No, I am hungry!].']],
+      main: 'Lunch is ready',
+      ways: [
+        { name: 'One screen', link: ['../whois/?case=6&one=1', 'Open the puzzle'], steps: ['Give each of the people in the picture to a child. That child reads their sentence aloud.', 'The class says what it means. Touch a word if nobody knows it.', 'Ask who can’t stand at the rice. Work out together where everybody goes.', 'When the puzzle is solved, each child says one food they like and one they don’t, for example [Mo fẹ́ràn ìrẹsì|I like rice] and [Mi ò fẹ́ràn àsáró|I don’t like yam porridge].'] },
+        { name: 'A phone each', link: ['../rush/?shift=1', 'Open Lunch Rush'], steps: ['Paste the link for the children. Everybody plays the first shift.', 'Say stop. Everybody puts the phone down.', 'Each child orders something from you with a whole sentence from the game. You say whether there is any left.'] },
+        { name: 'No screen', steps: ['Lay out five foods, or write their names on five sheets of paper.', 'One child is the cook. The others come one after the other and say what they want: [Mo fẹ́ jẹ iṣu|I want to eat yam].', 'The cook gives it to them. If somebody says only the name of the food, the cook waits for the whole sentence.', 'After three customers, somebody else is the cook.'] },
+      ],
+      check: ['Can each child do it?', '3 minutes', ['Ask each child [Kí lo fẹ́?|What do you want?]. The child answers with a whole sentence.', 'If a child says only the food, say the sentence for them and let them repeat it.']],
+      homework: ['The first shift of Lunch Rush. Everything in it is spoken.', '../rush/?shift=1'],
+    },
   },
 };
 /** Topics that are planned and have no page yet. They follow the units of the live classes. */
-export const SOON = ['Where is it?', 'Food and being hungry', 'My face and body', 'My family', 'Greetings', 'Colours', 'Numbers'];
+export const SOON = ['Where is it?', 'My face and body', 'My family', 'Greetings', 'Colours', 'Numbers'];
