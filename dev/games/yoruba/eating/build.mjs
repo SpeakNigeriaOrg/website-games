@@ -81,7 +81,7 @@ const PAGE = [
   { id: 'else', how: 'Lift a cloth, then touch an old word.', at: [cloths('jaye', 'jiya', 'jere')], after: ['The next word is the name for a sore mouth. It means “do not eat pepper”.'], more: [cloths('majata')], q: 'This is how Wiktionary explains them.' },
 
   { part: 6, h: 'What does he want?', p: ['Now nobody tells you in English. Read the boards and give it to him.'] },
-  { id: 'serve', at: [look('table', 'data-mode="find" role="group" aria-label="A boy at a table, and seven things to give him"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'], after: ['<a href="../../rush/">In Lunch Rush you do this against the clock.</a>'] }
+  { id: 'serve', at: [look('table', 'data-mode="find" role="group" aria-label="A boy at a table, and seven things to give him"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'], after: ['<a href="../../rush/">In Lunch Rush you do this against the clock.</a> There are <a href="../../topics/?t=food&amp;l=2">more games about food and being hungry</a>, and <a href="../../topics/?t=food">easier ones for a small child</a>.'] }
 ];
 const HEAR = (id, yo, en) => { k(id, en, yo); return `<li>${prose(`[[${yo}|kit:${id}]]`)} <span>${en}</span></li>`; }, list = (h, l) => `<div><h3>${h}</h3><ul>${l.map((x) => HEAR(...x)).join('')}</ul></div>`;
 const names = `<section class="part" id="names">

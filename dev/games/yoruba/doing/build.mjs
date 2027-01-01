@@ -89,7 +89,7 @@ const PAGE = [
   { id: 'away', at: [moments('away', M.away)], after: ['“Help” opens too: [[Jọ̀wọ́, ràn mí lọ́wọ́.|ex:c7257e12]] Please, help me. <a href="../thank-you-2/#help">On the thank-you page you can open that one yourself.</a>'] },
 
   { part: 6, h: 'Will take, is taking, has taken' },
-  { id: 'drive', at: [look('drive', 'role="group" aria-label="A road, a lorry, and the market at the end"'), tells('drive-tells', DRIVE_P)], after: ['It is the same with the sleeper from above. In {Oorun ti gbé e lọ} there are two verbs, and one {ti}.'], q: 'The rule is in Oluseye Adesola’s Yorùbá grammar.' },
+  { id: 'drive', at: [look('drive', 'role="group" aria-label="A road, a lorry, and the market at the end"'), tells('drive-tells', DRIVE_P)], after: ['It is the same with the sleeper from above. In {Oorun ti gbé e lọ} there are two verbs, and one {ti}.', '<a href="../../topics/?t=doing&amp;l=2">Practise this with two games</a>: read who is doing what, and then make such a sentence yourself.'], q: 'The rule is in Oluseye Adesola’s Yorùbá grammar.' },
 
   { part: 7, h: 'Verbs joined to a noun', p: ['Some verbs have a noun joined to them: the usual object of the verb. <a href="../after-the-verb/">The page about the word after the verb explains how this works.</a>'] },
   { id: 'inside', how: 'Lift a cloth, then touch an old word.', at: [cloths('sare', 'korin', 'patewo', 'kunle')] },

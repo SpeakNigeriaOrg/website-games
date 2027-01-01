@@ -5,7 +5,7 @@ const HERE = import.meta.dirname, G = [
   ['People', 'How you greet, thank and speak to somebody depends on who they are to you.', [
     ['greetings', 'Greetings', 'Good morning to good night, and greetings that say what you have noticed about somebody.', 1],
     ['thank-you-2', 'Thank you', 'One family on New Year’s Day, and the many ways they thank each other.', 1],
-    ['family-words', 'Family', 'Who was born first, aunts and uncles, and how you speak about your elders.']]],
+    ['family-words', 'Family', 'Everybody has a place, and it depends on who was there first. Even twins have an older one.', 1]]],
   ['You and your day', 'Say how you are, what you need, where things are and when.', [
     ['body', 'Parts of the body', 'The names, and the many other words that are made from them.', 1],
     ['feelings', 'Feelings', 'One girl’s day: hungry, scared, sad, glad and loved.', 1],
