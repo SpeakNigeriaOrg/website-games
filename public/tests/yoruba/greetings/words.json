@@ -748,7 +748,7 @@
    ]
   },
   "stand": {
-   "yo": "ẹ kú ìdúró",
+   "yo": "ẹ kúùdúró",
    "en": "greetings on standing there",
    "of": [
     {
@@ -864,7 +864,7 @@
     "act": "Let the sun move on",
     "undo": "Touch it to do it again",
     "row": {
-     "en": "I see that you are standing and waiting.",
+     "en": "",
      "words": [
       {
        "yo": "ẹ",
@@ -880,7 +880,9 @@
        "yo": "ìdúró",
        "en": "the standing"
       }
-     ]
+     ],
+     "made": "ẹ kúùdúró",
+     "is": "I see that you are standing and waiting."
     }
    },
    {
