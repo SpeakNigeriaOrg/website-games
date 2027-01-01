@@ -8,6 +8,7 @@
 // @run yoruba/eating
 // @run yoruba/family-words
 // @run yoruba/feelings
+// @run yoruba/first
 // @run yoruba/greetings
 // @realtime
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), K = () => Object.values(window).find((v) => v && typeof v === 'object' && Array.isArray(v.scenes) && v.ready); while (!K()) await wait(50); if (K().demo) K().demo.off = true; await wait(600);

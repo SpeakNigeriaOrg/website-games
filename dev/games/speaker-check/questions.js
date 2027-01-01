@@ -11,6 +11,9 @@ export const GROUPS = [
     { yo: 'Ẹ jọ̀ọ́, ẹ tún un sọ.', en: 'Please say it again.', at: '4/6', ask: 'Is this what a child says to a teacher?' },
     { yo: 'Ṣé ó yé yín? Ó yé mi. Kò yé mi.', en: 'Do you understand? I understand. I don’t understand.', at: '10/9' },
     { yo: 'Mò ń ronú.', en: 'I am thinking. (give me a moment)', at: '12/8' }] },
+  { title: 'Words that have grown together', note: 'From the lessons. We ask about the tone marks.', rows: [
+    { yo: 'kọ́wèé', en: 'to study (learn + book)', ask: 'Does the end of the word go down and up, as in kẹ́kọ̀ọ́? Would you write it kọ́wèé or kọ́wé?' },
+    { yo: 'ìgboyà', en: 'courage', ask: 'Is the middle of the word really level, and not high as in gbóyà?' }] },
   { title: 'What the teacher asks the children to do', rows: [
     { yo: 'Ẹ fẹ́!', en: 'Fan yourselves!', at: '17/10', ask: 'Can fẹ́ stand alone here, or does it need something after it?' },
     { yo: 'Ẹ kó!', en: 'Pick up!', at: '19/8', ask: 'Can kó stand alone?' },

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { usable } from '../../engine/recording.js';
 import { align, parse } from '../thank-you-2/tune.js';
+import { merge } from './merge.mjs';
 export const nfc = (t) => t.normalize('NFC'), low = (t) => nfc(t).toLowerCase().replace(/[.,!?;“”]/g, '');
 const at = (f) => new URL(f, import.meta.url), read = (f) => JSON.parse(fs.readFileSync(at('../../content/' + f), 'utf8'));
 export function kit(sources) {
@@ -34,7 +35,7 @@ export function kit(sources) {
   const moments = (key, M) => `<div class="moments" id="m-${key}">${M.length > 1 ? tabs(M) : ''}<div class="look" data-scene="moments" data-key="${key}"></div>\n${tells('t-' + key, M.map((m) => ({ ...m, rows: [m.row, ...(m.then ? [m.then] : [])] })))}</div>`;
   const cloths = (...c) => `<div class="cloths n${c.length}">${c.map((n) => `<div class="look" id="w-${n}" data-scene="seam" data-word="${n}"></div>`).join('')}</div>\n<p class="also answer" aria-live="polite"></p>`;
   /** a word that is shown growing out of its original words (./grow.js). keep: for each letter of the new word, which letter of the old ones it was; marks: { new letter: old letter } where a tone has moved to another letter */
-  const grown = (whole, of, keep, note, marks = {}) => { const o = of.flatMap((p) => parse(p.yo).flatMap((x) => x.letters)), n = parse(whole.yo).flatMap((x) => x.letters); assert.equal(keep.length, n.length, whole.yo); assert(keep.every((i, k) => o[i] && (!k || i > keep[k - 1])), whole.yo); for (const [a, b] of Object.entries(marks)) assert.equal(n[a].up, o[b].up, whole.yo); return { ...whole, of, keep, marks, how: note }; };
+  const grown = (whole, of, keep, note, marks = {}) => { const o = of.flatMap((p) => parse(p.yo).flatMap((x) => x.letters)), n = parse(whole.yo).flatMap((x) => x.letters); assert.equal(keep.length, n.length, whole.yo); assert(keep.every((i, k) => o[i] && (!k || i > keep[k - 1] || (i === keep[k - 1] && n[k].c === n[k - 1].c))), whole.yo); for (const [a, b] of Object.entries(marks)) assert.equal(n[a].up, o[b].up, whole.yo); const m = merge(whole, of, keep); if (process.env.MERGES) console.log('MERGE ' + JSON.stringify({ page: sources, keep, yo: whole.yo, of: of.map((p) => p.yo), ...m })); assert(!m.odd.length || m.known, `${whole.yo} follows no rule in looks/merge.mjs: ${m.odd.join('; ')}. Check the older words; a real exception goes into ODD there, with its source`); return { ...whole, of, keep, marks, how: note }; };
   const grows = (H, ...c) => `<div class="grows">${c.map((n) => `<div class="grown"><div class="look" id="w-${n}" data-scene="grow" data-word="${n}"></div><div class="answer"><p class="nojs">${H[n].of.map((p) => yo(p.yo)).join(' + ')}: ${yo(H[n].yo)}, ${H[n].en}</p><p>${prose(H[n].how)}</p></div></div>`).join('')}</div>`;
   const plain = (o) => Object.fromEntries(Object.entries(o).map(([key, w]) => [key, { ...w, of: w.of.map((p) => (p.note ? { ...p, note: p.note.replace(/[{}]/g, '') } : p)) }]));
   const block = (d) => 'part' in d ? `</section>
