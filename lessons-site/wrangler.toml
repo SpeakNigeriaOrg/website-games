@@ -1,0 +1,14 @@
+# lessons.speaknigeria.org: the lesson pages, on their own. node tools/lessons_site.mjs --deploy builds and publishes it.
+name = "speaknigeria-lessons"
+main = "src/worker.js"
+compatibility_date = "2026-04-07"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "lessons.speaknigeria.org", custom_domain = true }]
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"

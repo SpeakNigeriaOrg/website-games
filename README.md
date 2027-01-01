@@ -86,3 +86,13 @@ python3 -m http.server 8000 --directory dev        # story game in trial
 
 The story game expects port 8000 locally - that's how it decides to load
 images from `/story-media/` instead of R2 (see `dev/story/app.js`).
+
+## The lessons site
+
+`lessons.speaknigeria.org` is a Cloudflare Worker of its own (`lessons-site/`). It serves the lesson pages from `dev/games/yoruba/`
+behind the same password as `/tests/`. It does not update when `main` changes. After changing a lesson:
+
+    node tools/assemble_site.mjs --tests
+    node tools/lessons_site.mjs --deploy
+
+The front page is written by `dev/games/yoruba/front.mjs`.

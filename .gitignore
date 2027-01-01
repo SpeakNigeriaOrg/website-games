@@ -41,3 +41,7 @@ tools/kit/left_out.json
 plan/
 dev/games/artlab/BRIEF2.md
 dev/games/artlab/BRIEF3.md
+
+# made by tools/lessons_site.mjs
+lessons-site/dist/
+lessons-site/.wrangler/
