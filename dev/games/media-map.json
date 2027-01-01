@@ -1,6 +1,6 @@
 {
  "about": "What is in the media bucket: path -> fingerprint. Written by tools/kit/publish.mjs, read by tools/assemble_site.mjs. Do not edit; commit it.",
- "version": "00a406dea595",
+ "version": "2bf307812d05",
  "list": {
   "agbara-tones/thumb.jpg": "cdc9f1ad",
   "art/basket.png": "f9b0eca0",
@@ -2124,6 +2124,7 @@
   "content/img/ya_comb.webp": "843d8727",
   "content/img/yara_igbalejo_living_room.webp": "e4f98088",
   "content/img/yara_room.webp": "1c48ec0e",
+  "copyme/thumb.jpg": "cb62cda5",
   "dundun/thumb.jpg": "e6043bfd",
   "eq-listen/audio/abo_plate_current.mp3": "2aacd36d",
   "eq-listen/audio/abo_plate_gentle.mp3": "36609a52",
@@ -3293,6 +3294,7 @@
   "tonelesson/thumb.jpg": "f12eee15",
   "tonerun/thumb.jpg": "4fb5c5ac",
   "verbtone/thumb.jpg": "596de5b7",
+  "whois/thumb.jpg": "a5f03df0",
   "window/thumb.png": "54acdebb",
   "wordweb/art/adun.webp": "5b07ed8c",
   "wordweb/art/afefe.webp": "5eb83000",
