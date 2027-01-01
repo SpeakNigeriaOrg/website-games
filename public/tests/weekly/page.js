@@ -21,7 +21,7 @@ let voice = null; const hear = (a) => { voice?.pause(); voice = new Audio(media(
 /** What the listening game is this week: words to come, words already met, or both */
 const earKind = (n) => { const e = D.ears[n]; return !n ? 'Words for your first class' : e.focus.length + e.review.length < 6 ? 'New words to listen to' : !e.new ? 'Listen again: words you have met' : e.new < 3 ? 'New words and old ones' : 'Words for your next class'; };
 /** ... and the other one. Only games that bring the words of the classes say so */
-const MET = /&w\b|^forehead|^fireflies|^say|^home|^rush|^space-kitchen/, playKind = (n, w) => (w.two ? 'For two or more' : n && MET.test(w.play) ? 'Words you have met' : 'Just for fun');
+const MET = /&w\b|&set=|^forehead|^fireflies|^say|^home|^rush|^space-kitchen/, playKind = (n, w) => (w.two ? 'For two or more' : n && MET.test(w.play) ? 'Words you have met' : 'Just for fun');
 
 function week(n) {
   const w = WEEKS[n], m = read(), done = (s) => !!m[`w${n}-${s}`], two = D.weeks[n - 1]?.titles;
