@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-01T07:14', page: 'teachers/course/', title: 'Lesson plans: the goal of every slide says what the children learn', text: 'Each goal now names the words and sentences on that slide, instead of a general remark. The notes, the instructions in the slides and “How the course works” are written more plainly too.' },
   { at: '2027-01-01T07:04', page: 'teachers/course/', title: 'Lesson plans: the name Adé has its capital letter', text: 'In the lesson plans of classes 2, 4, 8, 16 and 80 the name was written adé.' },
   { at: '2027-01-01T07:03', page: 'teachers/course/', title: 'Lesson plans: choose the unit and the class from menus', text: 'At the top of every lesson plan there is now a menu of the twelve units and a menu of the classes in the unit.' },
   { at: '2027-01-01T06:58', page: 'slides/', title: 'Who is doing what now begins on a teaching day', text: 'Ìyá ń sọ̀rọ̀ is taught in class 3 and practised in class 4. Olùkọ́ ni is taught in class 1. A check now also looks at the small words, such as ń, so that none begins on a game day.' },

@@ -6,26 +6,27 @@ import fs from 'node:fs';
 import { play, tidy, big } from './play.mjs';
 import { classes, read } from './ledger.mjs';
 import { NOTES } from './notes.mjs';
+import { goalOf } from './goals.mjs';
 import { patterns as patternsOf, table, chart, stageOf, whoOf, UNITS } from './glance.mjs';
 const R = new URL('../../dev/games/', import.meta.url), OUT = new URL('teachers/course/', R), { W } = await import(new URL('slides/words.js', R)), { plain } = await import(new URL('slides/ui.js', R)), { fillIn, enIn } = await import(new URL('slides/kinds/talk.js', R)), { WEEKS, GAMES } = await import(new URL('weekly/weeks.js', R));
 const C = await classes(), bad = [], nfc = (t) => t.normalize('NFC'), esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// ---------------------------------------------------------------- what each kind of slide is for: [its name when it has no title of its own, what it is for]
+// ---------------------------------------------------------------- the name of a slide that has no title of its own; what it is for is written by goals.mjs
 const KIND = {
-  hello: ['Hello', 'Welcome each child by name. A quick question brings back the last class.'], bye: ['Goodbye', 'Look at the words of today once more, and say goodbye.'], steps: ['Our class', 'How to behave in class.'], cards: ['New words', 'You say it, they say it after you. Then the word in a sentence.'],
-  line: ['Say it about yourself', 'Every child says the sentence with something of their own in it.'], film: ['A short film', 'They see what happens and guess what the people say, before you explain anything.'], simon: ['Do what you hear', 'They listen and move. It shows you who has understood, without anybody having to speak.'],
-  change: ['Change the sentence', 'One sentence, and pictures that change one part of it. This is where they find out how the sentence works.'], ask: ['Which one is it?', 'Everybody answers at the same time, so you see who knows the new words.'], friends: ['Two children talk', 'One child asks and another one answers.'],
-  parrot: ['Is the parrot right?', 'They compare what they see with what they hear, and say yes or no.'], mime: ['Guess what I am doing', 'One child acts a word, the others say it.'], caller: ['One child is the teacher', 'A child gives the orders, so they have to say them clearly.'], from: ['Where are you from?', 'Every child finds their family’s place on the map.'],
-  build: ['A word made of other words', 'They guess what two words they know become when they are joined.'], act: ['Say who does what', 'A child chooses a person and an action, and says the sentence.'], windows: ['In which window?', 'Listening: which of the pictures did you say?'], body: ['Touch and say', 'They touch a place on the picture and name it.'],
-  sort: ['Two boxes', 'They have to know what each word means to put it in the right box.'], board: ['Three in a row', 'Many words again, quickly, in a game that somebody wins.'], stage: ['Put it on the stage', 'They hear a sentence and build the scene, so they need every word of it.'], coming: ['What is coming', 'They see in pictures what the next words are about.'],
-  ours: ['A sentence of my own', 'Every child makes a true sentence, and the class listens to them one by one.'], bubble: ['What do they say?', 'A small scene, and they choose what a Yorùbá child would say.'], song: ['Song', 'Sing it together. The tune of the song helps them remember the words.'], think: ['Under the cloth', 'They practise what to say when they need time, and when they don’t know.'],
-  visit: ['Who comes?', 'Hunger, cold and sleep come to visit. This shows them why the sentence is put this way.'], pairs: ['Pairs', 'Find a picture and its words.'], scene: ['A picture full of things', 'They find the new things in the place where they belong.'], torch: ['With a torch', 'It is dark. They look for the thing that you name.'],
-  scrub: ['Rub it clean', 'Everybody rubs at once, and says what they are cleaning.'], put: ['Put it somewhere', 'They move a thing, and hear and say where it is.'], seek: ['Hide and find', 'One child knows where it is. The others have to ask, and to listen.'], river: ['Cross the river', 'They remember a few words in the right order.'],
-  shop: ['Shopping', 'They hear a list and put the right things in the basket.'], size: ['Pull it bigger', 'The picture grows and shrinks, and the word changes with it.'], likes: ['Do you like it?', 'Everybody shows what they like. Then they say it.'], heard: ['What did the child say?', 'They listen for the small words that turn yes into no.'],
-  spell: ['Put it in order', 'They build a word or a sentence from its pieces.'], sky: ['Move the sun', 'The sun moves, and the greeting changes.'], abc: ['The letters', 'Each letter with a word they know.'], beats: ['Clap the pieces', 'They clap a word and see where it can be cut.'], moving: ['Put in ń', 'With ń the picture moves; without it, it is over.'], moment: ['Now, or over?', 'They hear one small sound and know when it happened.'],
-  tree: ['Family tree', 'They see who belongs to whom, and say it.'], missing: ['Who has gone?', 'They look, remember, and say who is missing.'], persons: ['Who is it?', 'The light shows who is meant, and the small word changes.'], meant: ['Whom does she mean?', 'They listen for the small word that says who it is.'], season: ['The seasons', 'What the sky and the ground do at each time of the year.'],
-  year: ['The year', 'The twelve months, with the weather and the farm.'], birthday: ['Birthdays', 'Every child puts their name on a month.'], months: ['Which month?', 'They listen and touch the month.'], cowries: ['Shells', 'They count, and see how a number is made.'], lay: ['Lay the shells', 'They hear a number and lay down as many.'], sums: ['How is it made?', 'They count what is missing, and see why the number has its name.'],
-  riddle: ['Riddles', 'You call, they answer, and then they guess.'] };
+  hello: 'Hello', bye: 'Goodbye', steps: 'Our class', cards: 'New words',
+  line: 'Say it about yourself', film: 'A short film', simon: 'Do what you hear',
+  change: 'Change the sentence', ask: 'Which one is it?', friends: 'Two children talk',
+  parrot: 'Is the parrot right?', mime: 'Guess what I am doing', caller: 'One child is the teacher', from: 'Where are you from?',
+  build: 'A word made of other words', act: 'Say who does what', windows: 'In which window?', body: 'Touch and say',
+  sort: 'Two boxes', board: 'Three in a row', stage: 'Put it on the stage', coming: 'What is coming',
+  ours: 'A sentence of my own', bubble: 'What do they say?', song: 'Song', think: 'Under the cloth',
+  visit: 'Who comes?', pairs: 'Pairs', scene: 'A picture full of things', torch: 'With a torch',
+  scrub: 'Rub it clean', put: 'Put it somewhere', seek: 'Hide and find', river: 'Cross the river',
+  shop: 'Shopping', size: 'Pull it bigger', likes: 'Do you like it?', heard: 'What did the child say?',
+  spell: 'Put it in order', sky: 'Move the sun', abc: 'The letters', beats: 'Clap the pieces', moving: 'Put in ń', moment: 'Now, or over?',
+  tree: 'Family tree', missing: 'Who has gone?', persons: 'Who is it?', meant: 'Whom does she mean?', season: 'The seasons',
+  year: 'The year', birthday: 'Birthdays', months: 'Which month?', cowries: 'Shells', lay: 'Lay the shells', sums: 'How is it made?',
+  riddle: 'Riddles' };
 
 // ---------------------------------------------------------------- the sentences of a slide, whole, as somebody says them
 /** 1 what the class is built on, 2 other sentences: the page of a class shows the first ones first */
@@ -42,7 +43,7 @@ function sayings(s) {
 const seen = {}, DAY = { standard: 'Teaching day', game: 'Game day', talk: 'Conversation day' }, SONG = new Set(['song', 'hello']);
 const all = C.map((c) => {
   const words = [...new Set(c.slides.flatMap((s) => s.words))].filter((id) => W[id]?.yo), fresh = words.filter((id) => !seen[id]); for (const id of words) (seen[id] ??= []).push(c.n);
-  const slides = c.slides.map(({ i, kind, title, s }) => { const [name, why] = KIND[kind] ?? (bad.push(`no text for a slide of the kind ${kind}`), ['', '']); return { i, kind, title: title || (s.lead && kind === 'cards' ? '' : '') || name, why, say: sayings(s) }; });
+  const slides = c.slides.map(({ i, kind, title, s }) => { const say = sayings(s), why = goalOf(s, { W, say, n: c.n, fresh: new Set(fresh) }); if (!KIND[kind] || !why || /undefined|\*\*|\(\)|“”|example[:,] ?\.|[:,] \./.test(why)) bad.push(`goals.mjs: nothing good for ${c.n}/${i} ${kind}: ${why}`); return { i, kind, title: title || KIND[kind], why: why ?? '', say }; });
   return { n: c.n, title: c.title, day: c.day, words, fresh, slides, text: c.slides.flatMap((s) => [...s.lines.map((l) => l.yo), ...play(s.s).says.map((l) => l.yo), ...sayings(s.s).map((l) => l.yo), ...s.words.map((w) => W[w].yo), ...(s.s.words ?? []).map((w) => (typeof w === 'string' ? W[w]?.yo : W[w.w]?.yo) ?? '')]) };
 });
 /** Yorùbá in the notes is checked against what is really said up to that class */
@@ -57,7 +58,7 @@ const pages = all.map((c) => {
   const old = all[c.n - 3], w = weekOf(c.n), set = w !== null && WEEKS[w], every = c.slides.flatMap((s) => s.say), first = []; for (const top of [1, 2]) for (const s of c.slides) for (const o of s.say.filter((q) => q.top === top).slice(0, { friends: 6, cards: 3, change: 1 }[s.kind] ?? 2)) if (first.length < 10 && !first.some((q) => q.yo === o.yo)) first.push(o); const order = new Map(every.map((o, i) => [o.yo, i])); first.sort((a, b) => order.get(a.yo) - order.get(b.yo));
   const pair = (o) => [o.yo, o.en, ...(o.ask ? [1] : [])];
   let week = null; if (old) { const q = old.slides.flatMap((s) => (s.kind === 'friends' ? [s] : [])).map((s) => ({ s, q: s.say.find((o) => o.ask), a: s.say.find((o) => !o.ask) })).filter((x) => x.q && x.a && !/orúkọ/i.test(x.q.yo)).at(-1), ws = (old.fresh.length >= 3 ? old.fresh : old.words).filter((id) => !/[ …]/.test(W[id].yo) && W[id].en), pick = [0, .5, .99].map((f) => ws[Math.floor(f * ws.length)]).filter((x, i, l) => x && l.indexOf(x) === i); week = { n: old.n, title: old.title, words: pick.map((id) => [W[id].yo, W[id].en]), ...(q ? { q: pair(q.q), a: pair(q.a), i: q.s.i } : {}) }; }
-  return { n: c.n, title: c.title, day: c.day, can, stuck, skip: skip.map((k) => parseInt(k)), fresh: c.fresh.map((id) => [W[id].yo, W[id].en]), back: c.words.filter((id) => !c.fresh.includes(id)).map((id) => [W[id].yo, W[id].en]), say: first.map(pair), slides: c.slides.map((s) => { const d = C[c.n - 1].slides[s.i - 1].s, talk = c.slides.find((q) => q.kind === 'friends') === s; return { t: s.title, st: stageOf(s.kind), who: whoOf(s.kind), why: s.why + (talk ? ' Give it the most time.' : ''), ...(d.lead ? { lead: d.lead } : {}), ...(d.tell ? { tell: d.tell } : {}), say: s.say.map(pair) }; }), week, ...(set ? { home: { w, ear: set.ear && GAMES[set.ear.split('&')[0]][0], play: GAMES[set.play.split('&')[0]][0], line: home(set.home) } } : {}) };
+  return { n: c.n, title: c.title, day: c.day, can, stuck, skip: skip.map((k) => parseInt(k)), fresh: c.fresh.map((id) => [W[id].yo, W[id].en]), back: c.words.filter((id) => !c.fresh.includes(id)).map((id) => [W[id].yo, W[id].en]), say: first.map(pair), slides: c.slides.map((s) => { const d = C[c.n - 1].slides[s.i - 1].s, talk = c.slides.find((q) => q.kind === 'friends') === s; return { t: s.title, st: stageOf(s.kind), who: whoOf(s.kind), why: s.why + (talk ? ' Give this slide the most time.' : ''), ...(d.lead ? { lead: d.lead } : {}), ...(d.tell ? { tell: d.tell } : {}), say: s.say.map(pair) }; }), week, ...(set ? { home: { w, ear: set.ear && GAMES[set.ear.split('&')[0]][0], play: GAMES[set.play.split('&')[0]][0], line: home(set.home) } } : {}) };
 });
 
 // ---------------------------------------------------------------- where each word and each kind of sentence comes back
