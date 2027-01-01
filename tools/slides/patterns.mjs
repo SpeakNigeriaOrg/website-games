@@ -3,7 +3,7 @@
 //   --left    the sentences that belong to no pattern, so that nothing is overlooked            --class 27    the patterns of one class with what fills the slots
 // A pattern is a question and its answer. q, a: frames; {slot} is open. en: the same in English. from: the pattern it grows out of. Order matters: a sentence belongs to the first pattern that fits, so the special ones stand before the general ones.
 import { classes } from './ledger.mjs';
-const NUM = 'kan|méjì|mẹ́ta|mẹ́rin|márùn-ún|mẹ́fà|méje|mẹ́jọ|mẹ́sàn-án|mẹ́wàá', WHERE = 'lórí|lábẹ́|nínú|lẹ́yìn|níwájú|lọ́wọ́|ní|lára', IS = 'tóbi|kéré|ga|kúrú|mọ́|gbóná|tutù|dùn|rẹwà púpọ̀|rẹwà', COLOUR = 'pupa|dúdú|funfun|ńlá|kékeré';
+const NUM = 'kan|méjì|mẹ́ta|mẹ́rin|márùn-ún|mẹ́fà|méje|mẹ́jọ|mẹ́sàn-án|mẹ́wàá|mọ́kànlá|méjìlá|mẹ́tàlá|mẹ́rìnlá|mẹ́ẹ̀ẹ́dógún|mẹ́rìndínlógún', WHERE = 'lórí|lábẹ́|nínú|lẹ́yìn|níwájú|lọ́wọ́|ní|lára', IS = 'tóbi|kéré|ga|kúrú|mọ́|gbóná|tutù|dùn|rẹwà púpọ̀|rẹwà', COLOUR = 'pupa|dúdú|funfun|ńlá|kékeré';
 const SLOT = { 'what was done': 'jó|sọ̀rọ̀|fọ aṣọ|rẹ́rìn-ín|jẹun|kọrin|sùn|ṣubú|kàwé', whose: 'bàbá|ìyá|ẹ̀gbọ́n|àbúrò', owner: 'ìyá|bàbá|ọmọkùnrin|ọmọbìnrin', number: NUM, 'on, under, in': WHERE, 'what it is like': IS, colour: COLOUR, feeling: 'ebi|òǹgbẹ|òtútù|ẹ̀rù|oorun|ooru', 'does what': 'pa|gbẹ|mú|bà|kùn|máa ń mú', 'you, he, we …': 'mò|ò|ó|à|ẹ̀|wọ́n', me: 'mi|ẹ|un|wa|yín|wọn', greeting: 'káàárọ̀|káàsán|káalẹ́|kúrọ̀lẹ́|kúulé|ẹ káàárọ̀|ẹ káàsán|ẹ káalẹ́|ẹ kúrọ̀lẹ́|ẹ kúulé', 'time of day': '(?:láàárọ̀|lọ́sàn-án|lálẹ́|lóru|ní ìrọ̀lẹ́|ní ìdájí|ní ìyálẹ̀ta)' };
 export const FRAMES = [
   { id: 'because', a: ['{sentence}, nítorí pé {reason}', 'nítorí pé {reason}'], show: '{sentence}, nítorí pé {reason}.', en: '…, because ….', from: 'feel' },
