@@ -104,7 +104,7 @@ export const MADE = [
       "I have two spoons."
      ]
     ],
-    "at": "22/3",
+    "at": "22/4",
     "plan": true
    },
    {
@@ -117,7 +117,7 @@ export const MADE = [
       "I am hungry! Mother is cooking."
      ]
     ],
-    "at": "22/3",
+    "at": "22/4",
     "plan": true
    },
    {
@@ -135,7 +135,7 @@ export const MADE = [
       "Where is my cup?"
      ]
     ],
-    "at": "24/2",
+    "at": "24/3",
     "plan": true
    },
    {
@@ -153,7 +153,7 @@ export const MADE = [
       "I am happy!"
      ]
     ],
-    "at": "24/2",
+    "at": "24/3",
     "plan": true
    },
    {
@@ -171,7 +171,7 @@ export const MADE = [
       "I have come from the kitchen."
      ]
     ],
-    "at": "26/6",
+    "at": "26/5",
     "plan": true
    },
    {
@@ -184,7 +184,7 @@ export const MADE = [
       "Put your hand on your book!"
      ]
     ],
-    "at": "26/8",
+    "at": "26/7",
     "plan": true
    },
    {
@@ -566,7 +566,7 @@ export const MADE = [
       "I like to read at night."
      ]
     ],
-    "at": "66/9",
+    "at": "66/8",
     "plan": true
    },
    {
@@ -793,7 +793,7 @@ export const MADE = [
    {
     "yo": "Níbo ni ṣíbí wà? Kí ló wà nínú àpò ìwé?",
     "en": "Where is the spoon? What is in the school bag?",
-    "at": "26/7"
+    "at": "26/6"
    },
    {
     "yo": "Kí lo fẹ́? Mélòó lo fẹ́?",
