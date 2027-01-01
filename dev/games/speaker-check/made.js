@@ -1,6 +1,36 @@
 // Sentences written for the classes, for a fluent speaker to judge. plan: not in a class yet; at is where it would go.
 export const MADE = [
  {
+  "title": "Questions that came up from the first answers",
+  "note": "The answer to each one changes many classes.",
+  "rows": [
+   {
+    "yo": "Níbo lo ti wá?\nKí lo fẹ́?\nṢíbí mélòó lo ní?",
+    "en": "Where have you come from? What do you want? How many spoons do you have?",
+    "at": "3/2",
+    "ask": "In the classes we write ni o everywhere: Níbo ni o ti wá? Kí ni o fẹ́? Ṣíbí mélòó ni o ní? Should all of these be lo, or only some? Which should the children see when they read?"
+   },
+   {
+    "yo": "Ta ni èyí? Bàbá ni.",
+    "en": "Who is this? It is Father.",
+    "at": "10/8",
+    "ask": "A child holds up a photo, or points to a picture close by. Is èyí right here, or is it still Ta ni yẹn?"
+   },
+   {
+    "yo": "Èyí ni ìyá mi. Èyí ni bàbá mi.",
+    "en": "This is my mother. This is my father.",
+    "at": "49/7",
+    "ask": "A child shows a family photo. Is èyí ni right for a parent, or is there a more respectful way?"
+   },
+   {
+    "yo": "Ìyá ń fọ aṣọ. Wọ́n ń kọrin.",
+    "en": "Mother is washing clothes. She is singing.",
+    "at": "55/5",
+    "ask": "We say wọ́n for a parent or an older person, and ó for a child. Is it also wọ́n for an older brother or sister, and for a teacher?"
+   }
+  ]
+ },
+ {
   "title": "New: old patterns inside new subjects",
   "note": "These are not in the classes yet. Each card is one short moment in a class. It brings back a sentence that the children learned earlier.",
   "rows": [
@@ -23,18 +53,18 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Ta ni èyí?\nÈyí ni bàbá. Ó ra rédíò.",
+    "yo": "Ta ni yẹn?\nBàbá ni. Bàbá ra rédíò.",
     "scene": "Somebody comes into the living room with a new radio.",
     "said": [
      [
       "Q",
-      "Ta ni èyí?",
-      "Who is this?"
+      "Ta ni yẹn?",
+      "Who is that?"
      ],
      [
       "A",
-      "Èyí ni bàbá. Ó ra rédíò.",
-      "This is Father. He bought a radio."
+      "Bàbá ni. Bàbá ra rédíò.",
+      "It is Father. Father bought a radio."
      ]
     ],
     "at": "18/4",
@@ -121,12 +151,12 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Níbo ni o ti wá?\nMo wá láti ilé ìdáná.",
+    "yo": "Níbo lo ti wá?\nMo wá láti ilé ìdáná.",
     "scene": "Two friends meet on the way through the house.",
     "said": [
      [
       "Q",
-      "Níbo ni o ti wá?",
+      "Níbo lo ti wá?",
       "Where have you come from?"
      ],
      [
@@ -136,8 +166,7 @@ export const MADE = [
      ]
     ],
     "at": "26/6",
-    "plan": true,
-    "ask": "For somebody who is on the way right now, is it Níbo ni o ti wá, or Níbo ni o ti ń bọ̀?"
+    "plan": true
    },
    {
     "yo": "Fi ọwọ́ sí ìwé rẹ!",
@@ -379,7 +408,7 @@ export const MADE = [
     "ask": "Does a child call him bàbá bàbá to his face? If not, what do they say?"
    },
    {
-    "yo": "Níbo ni bàbá bàbá rẹ ti wá?\nÓ wá láti ìpínlẹ̀…",
+    "yo": "Níbo ni bàbá bàbá rẹ ti wá?\nBàbá bàbá mi wá láti ìpínlẹ̀…",
     "scene": "Two children talk about their grandfathers.",
     "said": [
      [
@@ -389,8 +418,8 @@ export const MADE = [
      ],
      [
       "A",
-      "Ó wá láti ìpínlẹ̀…",
-      "He comes from … State."
+      "Bàbá bàbá mi wá láti ìpínlẹ̀…",
+      "My grandfather comes from … State."
      ]
     ],
     "at": "52/6",
@@ -745,8 +774,8 @@ export const MADE = [
     "at": "18/4"
    },
    {
-    "yo": "Kí ni ìyá ń fọ̀? Ó ń fọ aṣọ.",
-    "en": "What is Mother washing? She is washing clothes.",
+    "yo": "Kí ni ìyá ń fọ̀? Ìyá ń fọ aṣọ.",
+    "en": "What is Mother washing? Mother is washing clothes.",
     "at": "20/3"
    },
    {

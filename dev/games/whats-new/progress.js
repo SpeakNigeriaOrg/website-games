@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2026-12-31T21:18', page: 'slides/', title: 'Respect for parents in four classes', text: 'A Yorùbá speaker told us that ó is wrong for a father. Classes 18, 20, 47 and 48 now say Father or Mother, or show a child.' },
   { at: '2026-12-31T16:44', page: 'speaker-check/', title: 'Is this how you say it? Who says what', text: 'Each new card now tells what is happening and which child speaks, one short turn at a time.' },
   { at: '2026-12-31T16:17', page: 'speaker-check/', title: 'Is this how you say it? Every sentence to check', text: 'The page for a fluent speaker now holds every sentence we wrote for the classes. First come 32 ideas for bringing older patterns back inside new subjects, then questions and answers, then all the others.' },
   { at: '2026-12-31T13:51', page: 'yoruba/greetings/', title: 'Greetings: what people are greeted for', look: [['What people are greeted for', 'notice'], ['One baby, four greetings', 'baby'], ['One greeting, three meanings', 'depends']], text: 'The page now has a main idea: the greetings show what people notice about each other. A new part follows a new baby, where the danger, the washing, the money and the visit are each greeted. Another shows one greeting as a hello, a thank-you and a joke, depending on what the two people know.' },
