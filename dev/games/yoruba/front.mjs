@@ -10,6 +10,7 @@ const HERE = import.meta.dirname, G = [
     ['body', 'Parts of the body', 'The names, and the many other words that are made from them.', 1],
     ['feelings', 'Feelings', 'One girl’s day: hungry, scared, sad, glad and loved.', 1],
     ['eating', 'Food', 'Whoever is there is called to the food. What to say, what they answer, and who wants what.', 1],
+    ['cooking', 'Cooking', 'Pound it, press it, stir it or fry it. The dish decides which word you need.', 1],
     ['at-home', 'House and home', 'Come home with Father, answer the door and put things away: to a place, and at a place.', 1],
     ['days', 'Days and time', 'Yesterday and tomorrow, the days of the week and the clock.']]],
   ['The world around you', 'Name what you see, count it and say what it is like.', [
