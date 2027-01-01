@@ -1,6 +1,6 @@
 // The pictures of the page about house and home. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
-import { CREAM, NOTE, Hinge, before, board, clamp, ease, hush, letter, letters, links, load, mixn, now, read, scenes, setOut, small, speak, start, still, width } from '../looks/looks.js';
-import { Grown } from '../looks/grow.js';
+import { CREAM, NOTE, before, board, clamp, ease, hush, letter, letters, links, load, mixn, now, read, scenes, setOut, small, speak, start, still, width } from '../looks/looks.js';
+import { Grow } from '../looks/grow.js';
 import { Joined, Moments, PIC, arrow, bird, boy, flame, girl, held, hill, nav, person, room, stand, table, turned } from '../looks/acts.js';
 import { demo } from '../looks/demo.js';
 import { close } from '../looks/onescreen.js';
@@ -139,5 +139,5 @@ Object.assign(PIC, {
   brick: { tall: 50, back: street, pull: [-78, -62], free: 1, ms: 1200, grip: (W, y, v) => [W / 2 + 34 - 78 * v, y - 30 - 62 * v, 86, 66], draw(W, y, h, v) { const x = W / 2; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (r < 3 || c < 2) block(x - 138 + c * 39 + (r % 2) * 10, y + 14 - r * 19); dadAt(x + 92, y + 16, .32, 1, h * .5); block(x + 34 - 78 * v + (v > .98 ? -6 : 0), mixn(y - 16, y - 43, v) - Math.sin(v * Math.PI) * 30 - h * 3); if (v < .5) block(x + 34, y + 14); } },
   thief: { tall: 50, back(W, y) { street(W, y); paint(rect(-4, 26, W / 2 - 40, y - 20, 0), '#e2b878', { dir: 86, bw: 16 }); line([[W / 2 - 44, 26], [W / 2 - 44, y + 8]], T.black, 2.4, { even: 1 }); shape([[-6, 34, 1], [-6, 4, 1], [W / 2 - 66, 4, 1], [W / 2 - 26, 34, 1]], T.red, 2.4, { dir: 4 }); doorway(W / 2 - 104, y + 6, 74, 150); night(W, y - 20, .45); }, pull: [150, 0], ms: 1700, grip: (W, y, v) => [W / 2 - 74 + 150 * v, y - 70, 120, 180], draw(W, y, h, v) { const x = W / 2 - 74 + 150 * v, Y = y + 14 - Math.abs(Math.sin(v * 12)) * 5; stand(person('k_mym', .31), x + 6, Y, 0, h * .3); const sx = x - 32, sy = Y - 62; line([[sx + 26, sy - 62], [sx - 8, sy - 96]], T.black, 3); line([[sx - 6, sy - 62], [sx - 20, sy - 92]], T.black, 3); shape(rect(sx - 26, sy - 74, 44, 34, .4), '#4c5560', 2.2); paint(rect(sx - 21, sy - 69, 34, 22, 0), '#a9cfdc', { coat: 0 }); shape([[sx - 26, sy - 48], [sx - 42, sy - 8], [sx - 30, sy + 24], [sx + 14, sy + 26], [sx + 26, sy - 6], [sx + 14, sy - 48], [sx - 4, sy - 40]], '#b79a6b', 2.4, { dir: 70 }); line([[sx + 10, sy - 44], [sx + 34, sy - 66]], '#b79a6b', 7); } }
 });
-links(); await start({ house: House, whose: Whose, road: Road, moments: Moments, grow: Grown, hinge: Hinge }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
+links(); await start({ house: House, whose: Whose, road: Road, moments: Moments, grow: Grow }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
 window.HOME = { ready: true, DATA, scenes, demo: demo(scenes, { house: (s) => { if (!s.seek) s.give('bed'); }, road: (s) => s.walk('come'), whose: (s) => s.open('king') }) }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

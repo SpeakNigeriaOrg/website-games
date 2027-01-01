@@ -1,6 +1,6 @@
 // The pictures of the page about food. What the reader does is ../looks/acts.js, the looks are ../looks/looks.js, and the words are in words.json (build.mjs).
-import { CREAM, NOTE, Hinge, before, clamp, ease, hush, links, load, mixn, now, read, scenes, small, start, still } from '../looks/looks.js';
-import { Grown } from '../looks/grow.js';
+import { CREAM, NOTE, before, clamp, ease, hush, links, load, mixn, now, read, scenes, small, start, still } from '../looks/looks.js';
+import { Grow } from '../looks/grow.js';
 import { Joined, Moments, PIC, arrow, basin, boy, flame, girl, ground, held, nav, orangeAt, person, room, stand, table, turned } from '../looks/acts.js';
 import { demo } from '../looks/demo.js';
 import '../looks/onescreen.js';
@@ -76,5 +76,5 @@ Object.assign(PIC, {
   lick: { tall: 60, back: room, pull: [-52, -62], free: 1, ms: 1100, grip: (W, y, v) => [W / 2 + 40 - 62 * v, y - 66 - 56 * v, 84, 84], draw(W, y, h, v) { const x = W / 2, z = .54, bx = x - 52, nx = mixn(150, 12, v), ny = mixn(158, 14, v) - Math.sin(v * 3.1) * 12, [hx, hy] = hand(bx, y + 18, z, nx, ny), a = mixn(1.15, -.9, v); table(x - 4, y + 14, 150, 44); const B = [[x + 12, y - 62, 1], [x + 92, y - 62, 1], [x + 74, y - 38], [x + 30, y - 38]]; shape(oval(x + 52, y - 62, 40, 9), '#6b4a30', 2.2, { coat: 0 }); paint(oval(x + 52, y - 61, 33, 6), '#b8662a', { coat: 0 }); girl(bx, y + 18 - (v > .9 ? h * 4 : 0), z, { gx: 1 - v, gy: .5 * (1 - v), nx, ny, hN: 'fist', mouth: v > .93 ? 'beam' : v > .55 ? 'oh' : 'press' }); const tx = hx + Math.cos(a - .5) * 15 * (v > .5 ? -1 : 1), ty = hy + (v > .5 ? -5 : 12); line([[hx, hy], [tx, ty]], T.black, 9.5, { even: 1 }); line([[hx, hy], [tx, ty]], '#7a4b31', 6.5, { even: 1 }); if (v > .08 && v < .95) dab(tx, ty, 4.4, 4.4, '#b8662a'); shape(B, '#7a3f22', 2.4); } },
   cake: { tall: 60, back: room, pull: [-74, -34], free: 1, ms: 1000, grip: (W, y, v) => [W / 2 + 56 - 74 * v, y - 70 - 44 * v, 72, 66], draw(W, y, h, v) { const x = W / 2, z = .52, bx = x - 62, e = ease(v, .5, 1), nx = mixn(72, 10, e), ny = mixn(120, 16, e), [hx, hy] = hand(bx, y + 18, z, nx, ny); table(x + 6, y + 14, 140, 44); const c = (X, Y, w, cut) => { shape(rect(X - w, Y - 28, 2 * w, 28, .5), '#b5643c', 2.3); line([[X - w, Y - 16], [X - w * .3, Y - 11], [X + w * .4, Y - 17], [X + w, Y - 12]], T.white, 5); if (cut) line([[X - w, Y - 27], [X + w, Y - 27]], T.white, 6, { even: 1 }); }; c(x + 100, y - 44, 32, 1); girl(bx, y + 18 - h * 5, z, { gx: 1 - e, nx, ny, hN: 'grip', mouth: v > .93 ? 'beam' : e > .5 ? 'oh' : 'smile' }); if (v < .95) c(mixn(x + 54, hx - 4, v), mixn(y - 44, hy + 10, v), 12, 1); } }
 });
-links(); await start({ table: Table, moments: Moments, grow: Grown, hinge: Hinge }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
+links(); await start({ table: Table, moments: Moments, grow: Grow }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
 window.EAT = { ready: true, DATA, scenes, demo: demo(scenes, { table: (s) => { if (!s.find) s.give('orange'); } }) }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
