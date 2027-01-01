@@ -333,7 +333,7 @@
      "source": "content/parts.json; search-demand.md row 8",
      "status": "recording needed",
      "inKit": false,
-     "dictionaryEntry": "in the database, unrecorded",
+     "dictionaryEntry": "in the database, recorded, not in the kit",
      "heardInsideRecordedSentences": [
       {
        "id": "b739ecf5-724b-4421-9fa5-259424742724",
@@ -478,6 +478,13 @@
      "status": "recording needed",
      "inKit": false,
      "dictionaryEntry": "no entry found in parts.json",
+     "heardInsideRecordedSentences": [
+      {
+       "id": "9dcaf2b0-66ef-43e7-b11b-69788e24a477",
+       "display": "Ṣé ó wà nílé? Rárá, kò sí nílé.",
+       "gloss": "Is he/she at home? No, he/she isn't at home."
+      }
+     ],
      "clipsNeeded": [
       "rárá (natural take)",
       "rárá (slow take, syllable by syllable)"
@@ -583,7 +590,7 @@
      "source": "serp-quality.md section 9",
      "status": "recording needed",
      "inKit": false,
-     "dictionaryEntry": "in the database, unrecorded",
+     "dictionaryEntry": "in the database, recorded, not in the kit",
      "heardInsideRecordedSentences": [
       {
        "id": "a8d2c7a3-b09f-4962-915f-090c0186e49e",
@@ -920,6 +927,11 @@
        "id": "55280e75-09ec-4aea-b979-73e4a166c678",
        "display": "Kẹ́tẹ́kẹ́tẹ́ abìlà ní àwọ̀ dúdú àti funfun.",
        "gloss": "A zebra has black and white colours."
+      },
+      {
+       "id": "eed8cbc7-bd43-4df1-86c3-265e00895c0f",
+       "display": "Aṣọ yìí ní ìlà dúdú.",
+       "gloss": "his cloth has a black stripe."
       }
      ],
      "clipsNeeded": [

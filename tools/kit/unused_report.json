@@ -1,54 +1,55 @@
 {
- "builtAt": "2026-12-25T19:57:07.191Z",
+ "builtAt": "2027-01-01T20:09:22.615Z",
  "note": "Counts only. Made by tools/kit/export_unused.mjs from a read-only session.",
  "examples": {
-  "inDatabase": 378,
+  "inDatabase": 428,
   "byKindInDatabase": {
-   "sentence": 370,
+   "sentence": 420,
    "derived term": 7,
    "derived phrase": 1
   },
-  "exported": 377,
+  "exported": 427,
   "byKind": {
-   "sentence": 369,
+   "sentence": 419,
    "derived term": 7,
    "derived phrase": 1
   },
   "leftOut": {
    "a voice the kit does not label": 1
   },
-  "withAudio": 377,
+  "withAudio": 427,
   "captureFault": {
    "clipping": 4,
    "speech_starts_from_silence": 3
   },
   "headwordInKit": 313,
-  "noCheckRaised": 349,
+  "noCheckRaised": 391,
   "checks": {
-   "slow for its length: perhaps more than one attempt, or noise kept": 14,
+   "slow for its length: perhaps more than one attempt, or noise kept": 18,
    "a pause over 1 s: perhaps more than one attempt": 4,
    "capture: clipping": 4,
    "gloss differs from the entry's": 4,
    "a soft first sound may be cut": 1,
-   "its word has been respelled since": 5,
+   "its word has been respelled since": 8,
    "capture: speech_starts_from_silence": 3,
-   "fast for its length: perhaps cut short": 1
+   "fast for its length: perhaps cut short": 1,
+   "unexpected characters": 1
   },
   "wordInText": {
-   "exact": 335,
-   "no": 34,
-   "other tones": 8
+   "exact": 377,
+   "no": 41,
+   "other tones": 9
   },
-  "headwordRespelledSince": 9,
-  "allTokensInKit": 33,
-  "allTokensSpelledInKit": 43,
-  "tokens": 2097,
-  "tokensInKit": 1194,
-  "distinctTokensNotInKit": 310,
-  "seconds": 954.9,
+  "headwordRespelledSince": 12,
+  "allTokensInKit": 34,
+  "allTokensSpelledInKit": 45,
+  "tokens": 2366,
+  "tokensInKit": 1312,
+  "distinctTokensNotInKit": 358,
+  "seconds": 1105,
   "byPerson": {
    "Tolani": 2,
-   "Femi": 375
+   "Femi": 425
   }
  },
  "parts": {
@@ -63,12 +64,12 @@
   "pictureComplete": 20,
   "distinctPartsOfKitWords": 162,
   "partsOfKitWordsByStatus": {
-   "bound, not recorded": 5,
-   "free, recorded but not in the kit": 7,
+   "bound, recorded but not in the kit": 3,
+   "bound, not recorded": 4,
+   "free, recorded but not in the kit": 18,
    "free, in the kit with audio": 118,
-   "free, not recorded": 25,
-   "bound, in the kit with audio": 5,
-   "bound, recorded but not in the kit": 2
+   "free, not recorded": 14,
+   "bound, in the kit with audio": 5
   },
   "partsOfKitWordsWithPicture": 60,
   "boundPiecesInKitWithAudio": 12,
@@ -108,22 +109,22 @@
  "inDatabaseNotInAnyKitFile": {
   "exampleRecordings": 1,
   "naturalTakes": {
-   "inDatabase": 474,
-   "notCarried": 73,
-   "notCarriedReleaseAgreed": 60,
+   "inDatabase": 524,
+   "notCarried": 123,
+   "notCarriedReleaseAgreed": 110,
    "notCarriedReleaseUnknown": 13
   },
   "slowTakes": {
-   "inDatabase": 379,
+   "inDatabase": 429,
    "note": "the kit carries the syllable clips cut from these, never the slow take itself"
   },
   "syllableClips": {
-   "inDatabase": 1115,
-   "notCarried": 379
+   "inDatabase": 1234,
+   "notCarried": 498
   },
-  "recordedWordsNotInKit": 64,
-  "recordedBoundPiecesNotInKit": 2,
-  "recordedPartsOfKitWordsNotInKit": 9,
+  "recordedWordsNotInKit": 114,
+  "recordedBoundPiecesNotInKit": 9,
+  "recordedPartsOfKitWordsNotInKit": 21,
   "decompositionsOfKitWordsNotInKit": 0,
   "decompositionsThatDiffer": 0,
   "picturesOfKitWordsWithoutOne": 0,
@@ -134,7 +135,7 @@
   },
   "entriesNotInKit": {
    "all": 165,
-   "recorded": 64,
+   "recorded": 114,
    "phrases": 26
   },
   "videos": 0

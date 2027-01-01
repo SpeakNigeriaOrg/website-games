@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-25T19:57:07.191Z",
- "kitBuiltAt": "2026-12-25T19:57:22.732Z",
+ "builtAt": "2027-01-01T20:09:22.615Z",
+ "kitBuiltAt": "2027-01-01T20:10:06.389Z",
  "note": "The database's present answer to \"what is this word made of\", for every kit word, and part -> words. Made by tools/kit/export_unused.mjs; content.json is not changed. hasAudio and hasImage mean the kit can play or show the part today; recordedInDatabase and pictureInDatabase mean a rebuild could.",
  "counts": {
   "kitWords": 391,
@@ -14,12 +14,12 @@
   "pictureComplete": 20,
   "distinctPartsOfKitWords": 162,
   "partsOfKitWordsByStatus": {
-   "bound, not recorded": 5,
-   "free, recorded but not in the kit": 7,
+   "bound, recorded but not in the kit": 3,
+   "bound, not recorded": 4,
+   "free, recorded but not in the kit": 18,
    "free, in the kit with audio": 118,
-   "free, not recorded": 25,
-   "bound, in the kit with audio": 5,
-   "bound, recorded but not in the kit": 2
+   "free, not recorded": 14,
+   "bound, in the kit with audio": 5
   },
   "partsOfKitWordsWithPicture": 60,
   "boundPiecesInKitWithAudio": 12,
@@ -341,7 +341,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": true
     }
@@ -390,7 +390,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     },
@@ -402,7 +402,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": true
     }
@@ -493,7 +493,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     },
@@ -907,7 +907,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     },
@@ -980,7 +980,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     }
@@ -1162,7 +1162,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     }
@@ -1223,7 +1223,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     }
@@ -6573,7 +6573,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     },
@@ -6806,7 +6806,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     }
@@ -9258,7 +9258,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     }
@@ -9967,7 +9967,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     },
@@ -10090,7 +10090,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     },
@@ -12113,7 +12113,7 @@
      "inKit": false,
      "hasAudio": false,
      "hasImage": false,
-     "recordedInDatabase": false,
+     "recordedInDatabase": true,
      "pictureInDatabase": false,
      "hasParts": false
     }
@@ -13771,7 +13771,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "a-_nominalizing_prefix",
@@ -13881,7 +13881,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "akara_fried_beans",
@@ -13900,7 +13900,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "ale_evening",
@@ -13919,7 +13919,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "amohunmaworan_television",
@@ -14217,7 +14217,7 @@
    ],
    "breakdown": "teach",
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "i-_abstract_or_instrument",
@@ -14274,7 +14274,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "ila_mark",
@@ -14293,7 +14293,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "inu_inside",
@@ -14403,7 +14403,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "kere_to_be_small",
@@ -14464,7 +14464,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "obinrin_woman",
@@ -14536,7 +14536,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "oyinbo_white_person",
@@ -14587,7 +14587,7 @@
    ],
    "breakdown": "teach",
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "sibe_to_there",
@@ -14638,7 +14638,7 @@
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": false
+   "recorded": true
   },
   {
    "id": "wo_you",
@@ -14673,7 +14673,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -14898,7 +14898,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -14930,7 +14930,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -14946,7 +14946,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -14962,7 +14962,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -15530,7 +15530,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -15731,7 +15731,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
    "words": [
@@ -16190,7 +16190,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -16209,7 +16209,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -16454,7 +16454,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -16519,7 +16519,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -16633,7 +16633,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -16715,7 +16715,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -16731,7 +16731,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -17385,7 +17385,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -17725,7 +17725,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
    "words": [
@@ -18126,7 +18126,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -18142,7 +18142,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
@@ -18224,7 +18224,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [],
@@ -18240,7 +18240,7 @@
    "inKit": false,
    "hasAudio": false,
    "hasImage": false,
-   "recordedInDatabase": false,
+   "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
    "words": [],

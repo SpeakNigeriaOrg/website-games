@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-25T19:57:22.732Z",
+ "builtAt": "2027-01-01T20:10:06.389Z",
  "voice": "Femi (femi.o + legacy speaker3); Tolani (Tolani + legacy speaker2) or Dapo (legacy speaker1) where Femi lacks a usable take",
  "processor": "v5 (local export, not yet applied to the database)",
  "words": [
@@ -2977,7 +2977,8 @@
    "labels": [],
    "examples": [
     "17545874-f2b8-49a0-852f-6c24d1635d8f",
-    "8950a487-169c-4209-a22c-a76e674d0012"
+    "8950a487-169c-4209-a22c-a76e674d0012",
+    "1fb36a5c-710e-4a58-8223-a7998fcd705a"
    ]
   },
   {
@@ -3482,7 +3483,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "b3a566bf-c259-4e49-a485-9d96770cdb21"
+    "b3a566bf-c259-4e49-a485-9d96770cdb21",
+    "8be711df-ce8e-41d8-b996-38789917e60e"
    ]
   },
   {
@@ -5231,7 +5233,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "d414c37b-7c17-4b89-8d3a-5396cebe78d8"
+    "d414c37b-7c17-4b89-8d3a-5396cebe78d8",
+    "35310747-ef38-4284-910d-b07c4af40b1b"
    ]
   },
   {
@@ -6541,7 +6544,8 @@
    "labels": [],
    "examples": [
     "733a49a1-e30b-4ee1-89a4-c9f4bd7209ea",
-    "6a3bebd6-640c-4633-a705-1d2cb5cfc02b"
+    "6a3bebd6-640c-4633-a705-1d2cb5cfc02b",
+    "a669db08-38ab-4617-b237-717b22fd1f80"
    ]
   },
   {
@@ -6596,7 +6600,9 @@
    },
    "role": "word",
    "labels": [],
-   "examples": []
+   "examples": [
+    "cab8793d-dfe2-4747-a418-1c2ea150ba94"
+   ]
   },
   {
    "voice": "speaker2",
@@ -8720,7 +8726,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "88e8cd1e-8be1-47fa-ab91-aa8ee900d4a9"
+    "88e8cd1e-8be1-47fa-ab91-aa8ee900d4a9",
+    "f6315348-a13c-4a30-ac58-cf28f71239b5"
    ]
   },
   {
@@ -8775,7 +8782,9 @@
    },
    "role": "word",
    "labels": [],
-   "examples": []
+   "examples": [
+    "248ca177-0bfa-4c9d-a8f5-950adab1bf8b"
+   ]
   },
   {
    "voice": "femi.o",
@@ -11359,7 +11368,8 @@
    "labels": [],
    "examples": [
     "beb2832a-3cc6-4bae-a084-fa58bf9710bd",
-    "3ae3aaca-ef07-484d-883c-3296f6ac5d63"
+    "3ae3aaca-ef07-484d-883c-3296f6ac5d63",
+    "14db0d7c-b5a2-4648-bc19-7c4c97f73ee5"
    ]
   },
   {
@@ -12122,6 +12132,7 @@
    "labels": [],
    "examples": [
     "72ecaf6c-8234-468e-9293-fd1758d2cf86",
+    "37312a46-2811-49ba-ac60-3f99138a740d",
     "df2abc0e-7cfb-4a4b-b616-5708b3c24c17"
    ]
   },
@@ -13001,7 +13012,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "52f75069-aadf-47a5-a27a-af485c4ebd35"
+    "52f75069-aadf-47a5-a27a-af485c4ebd35",
+    "bf27383b-4d01-4830-a144-132f68e8d35b"
    ]
   },
   {
@@ -20742,7 +20754,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "4474a7c2-6588-4000-841e-3446f90bc398"
+    "4474a7c2-6588-4000-841e-3446f90bc398",
+    "d3ae6adc-874c-4191-806e-1673f72064b9"
    ]
   },
   {
@@ -22584,7 +22597,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "3db20d05-be26-41a8-a241-265108d64b3e"
+    "3db20d05-be26-41a8-a241-265108d64b3e",
+    "248ca177-0bfa-4c9d-a8f5-950adab1bf8b"
    ]
   },
   {
@@ -26628,7 +26642,8 @@
    ],
    "examples": [
     "cb94dd0b-f219-443c-b250-2ea28652c642",
-    "50374b2f-6eea-42ab-8f96-ff282b2a2996"
+    "50374b2f-6eea-42ab-8f96-ff282b2a2996",
+    "5595dc42-715c-4284-b9f4-4c0a657b6114"
    ]
   },
   {
@@ -27158,7 +27173,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "07c9e2b6-14a3-4652-9613-776670bb6938"
+    "07c9e2b6-14a3-4652-9613-776670bb6938",
+    "37312a46-2811-49ba-ac60-3f99138a740d"
    ]
   },
   {
@@ -28493,7 +28509,8 @@
    "labels": [],
    "examples": [
     "51f55bc5-2e04-4bb2-b34b-c442f77c68b3",
-    "710fcc2a-d495-4826-9956-a6200c5abc16"
+    "710fcc2a-d495-4826-9956-a6200c5abc16",
+    "86955834-c550-4fd5-ada1-8ad7cb8c5d2f"
    ]
   },
   {
@@ -32877,7 +32894,8 @@
    "role": "word",
    "labels": [],
    "examples": [
-    "d2447a76-dc33-471e-ad6c-7a9552e1874a"
+    "d2447a76-dc33-471e-ad6c-7a9552e1874a",
+    "231023c0-a034-443b-9083-afdada14c570"
    ]
   },
   {
