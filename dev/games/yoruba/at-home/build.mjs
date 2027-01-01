@@ -3,7 +3,7 @@
 //   node dev/games/yoruba/at-home/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/at-home/build.mjs --check    changes nothing; fails if anything is out of date
 import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, cut, k, s, line, row, sent, J, prose, ps, moments, cloths, plain, block, known, tells } = kit('home-forms.md');
+const { SAY, cut, k, s, line, row, sent, prose, ps, moments, grown, grows, plain, block, known, tells } = kit('home-forms.md');
 // ---- the house: while the book is on its way the place word begins with s, and when it lies still the first letter turns round
 const book = s('ìwé', 'the book', { say: cut('8028d52a', 2) }), the = s('náà', '', { say: cut('8028d52a', 3) }), put = s('Fi', 'put', { say: cut('5bf920a9', 0) }), is = s('wà', 'is', { say: cut('48164e64', 2) });
 const table = k('tabili_table', 'the table', 'tábìlì'), bed = k('ibusun_bed', 'the bed', 'ibùsùn'), chair = k('aga_chair', 'the chair', 'àga'), box = s('àpótí', 'the box');
@@ -78,46 +78,46 @@ const M = {
 };
 // ---- words that are made of older ones
 const HISTORY = {
-  lori: J(k('lori_atop', 'on', 'lórí'), [s('ní', 'at'), k('ori_head', 'head', 'orí')], [1], { loses: 1 }),
-  sori: J(s('sórí', 'onto'), [s('sí', 'to'), k('ori_head', 'head', 'orí')], [1], { loses: 1 }),
-  ninu: J(k('ninu_inside', 'in', 'nínú'), [s('ní', 'at'), s('inú', 'inside, belly')], [1], { loses: 1 }),
-  nita: J(k('nita_outside', 'outside', 'níta'), [s('ní', 'at'), s('ìta', 'outside')], [1], { loses: 1 }),
-  soke: J(s('sókè', 'up'), [s('sí', 'to'), s('òkè', 'top, hill')], [1], { loses: 1 }),
-  wole: J(s('wọlé', 'come in'), [s('wọ̀', 'enter'), s('ilé', 'house')], [2], { loses: 1 }),
-  onile: J(s('onílé', 'owner of the house'), [s('oní', 'one who has'), s('ilé', 'house')], [2], { loses: 1 }),
-  igbale: J(s('ìgbálẹ̀', 'broom'), [s('ì', ''), k('gba_sweep', 'sweep', 'gbá'), k('ile_land', 'ground', 'ilẹ̀')], [1, 4], { loses: 1 }),
-  dubule: J(s('dùbúlẹ̀', 'lie down'), [s('dùbú', 'lie across'), k('ile_land', 'ground', 'ilẹ̀')], [4], { loses: 1 }),
-  ibusun: J(k('ibusun_bed', 'bed', 'ibùsùn'), [k('ibi_place', 'place', 'ibi'), s('ì', ''), k('sun_to_sleep', 'sleep', 'sùn')], [2, 3], { loses: 1 }),
-  iyewu: J(s('ìyẹ̀wù', 'bedroom'), [s('ì', ''), s('yọ', 'take off'), s('ẹ̀wù', 'clothes')], [1, 2], { loses: 1 }),
-  eyele: J(s('ẹyẹlé', 'pigeon'), [k('eye_bird', 'bird', 'ẹyẹ'), s('ilé', 'house')], [3], { loses: 1 }),
-  hatfall: J(s('àwòṣífìlà', 'look up and lose your hat'), [s('à', ''), k('wo_to_look', 'look', 'wò'), s('ṣí', 'fall off'), k('fila_hat', 'hat', 'fìlà')], [1, 3, 5], { loses: 1 })
+  lori: grown(k('lori_atop', 'on', 'lórí'), [s('ní', 'at'), k('ori_head', 'head', 'orí')], [0, 2, 3, 4], 'The “í” of {ní} drops out, but its high tone moves to the next vowel. The “n” turns into “l”.', { 1: 1 }),
+  sori: grown(s('sórí', 'onto'), [s('sí', 'to'), k('ori_head', 'head', 'orí')], [0, 2, 3, 4], 'The same happens with {sí}, but the “s” stays as it is.', { 1: 1 }),
+  ninu: grown(k('ninu_inside', 'in', 'nínú'), [s('ní', 'at'), s('inú', 'inside, belly')], [0, 1, 3, 4], '{inú} begins with an “i”. The two vowels become one, and the “n” stays.'),
+  nita: grown(k('nita_outside', 'outside', 'níta'), [s('ní', 'at'), s('ìta', 'outside')], [0, 1, 3, 4], 'The two vowels become one, and it has the high tone of {ní}.'),
+  soke: grown(s('sókè', 'up'), [s('sí', 'to'), s('òkè', 'top, hill')], [0, 2, 3, 4], 'The “í” of {sí} drops out, and its high tone moves to the “o”.', { 1: 1 }),
+  wole: grown(s('wọlé', 'come in'), [s('wọ̀', 'enter'), s('ilé', 'house')], [0, 1, 3, 4], 'The “i” of {ilé} drops out, and {wọ̀} loses its low tone.'),
+  onile: grown(s('onílé', 'owner of the house'), [s('oní', 'one who has'), s('ilé', 'house')], [0, 1, 2, 4, 5], 'The two vowels in the middle become one.'),
+  igbale: grown(s('ìgbálẹ̀', 'broom'), [s('ì', ''), k('gba_sweep', 'sweep', 'gbá'), k('ile_land', 'ground', 'ilẹ̀')], [0, 1, 2, 3, 5, 6], 'A broom is for sweeping the ground.'),
+  dubule: grown(s('dùbúlẹ̀', 'lie down'), [s('dùbú', 'lie across'), k('ile_land', 'ground', 'ilẹ̀')], [0, 1, 2, 3, 5, 6], 'When you lie down, you lie across the ground.'),
+  ibusun: grown(k('ibusun_bed', 'bed', 'ibùsùn'), [k('ibi_place', 'place', 'ibi'), s('ì', ''), k('sun_to_sleep', 'sleep', 'sùn')], [0, 1, 3, 4, 5, 6], 'A bed is a place for sleeping. The vowel in the middle turns into “ù”, like the one after it.'),
+  iyewu: grown(s('ìyẹ̀wù', 'bedroom'), [s('ì', ''), s('yọ', 'take off'), s('ẹ̀wù', 'clothes')], [0, 1, 3, 4, 5], 'The bedroom is where you take off your clothes.'),
+  eyele: grown(s('ẹyẹlé', 'pigeon'), [k('eye_bird', 'bird', 'ẹyẹ'), s('ilé', 'house')], [0, 1, 2, 4, 5], 'The “i” of {ilé} drops out.'),
+  hatfall: grown(s('àwòṣífìlà', 'look up and lose your hat'), [s('à', ''), k('wo_to_look', 'look', 'wò'), s('ṣí', 'fall off'), k('fila_hat', 'hat', 'fìlà')], [0, 1, 2, 3, 4, 5, 6, 7, 8], 'You look up, and your hat falls off. Every letter stays.')
 };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
   { part: 1, h: 'Somebody is at the door', p: ['Father can walk straight into his own house. A visitor cannot.'] },
   { id: 'door', at: [moments('door', M.door)], after: ['She is welcomed with {káàbọ̀}, and she can answer with {kúulé}, which greets you for your house. <a href="../greetings/">Welcome, and what else people are greeted for, is on the greetings page.</a>'] },
   { id: 'goat', h: 'The goat', before: ['What happens to somebody who walks in without calling? A poet tells us about a goat.'], at: [moments('goat', M.goat)], q: 'The poem is Ìkíni by D. A. Ọbasa. We have it from an article by Akintunde Akinyẹmi, 2017.' },
-  { id: 'comein', h: 'The house in the words', before: ['“Come in” and “the owner of the house” both have {ilé} at the end.'], how: 'Touch a cloth to lift it, then touch an old word.', at: [cloths('wole', 'onile')] },
+  { id: 'comein', h: 'The house in the words', before: ['“Come in” and “the owner of the house” both have {ilé} at the end.'], at: [grows(HISTORY, 'wole', 'onile')] },
 
   { part: 2, h: 'Put the book away', p: ['You know {sí} and {ní} from Father’s way home: {sí} while he was on the way, and {ní} when he was there. Yorùbá does the same with everything that you carry around the house. But here the small word is joined to the place, and only its first letter is left.'] },
   { id: 'house', before: ['Carry the book to another place, and watch the yellow letter.'], at: [look('house', 'role="group" aria-label="A house with its front wall taken off, and a book to put somewhere"'), tells('house-tells', HOUSE_P)] },
-  { id: 'made', h: 'Where the letter comes from', how: 'Touch a cloth to lift it, then touch an old word.', at: [cloths('lori', 'sori', 'ninu')], after: ['{sí} is always {s}. {ní} keeps its {n} in front of an {i}, and turns into {l} in front of any other vowel.', 'So “on” is really “at the head”. <a href="../body/#shoes">On the body page a boy looks for his shoes at the head, the back and the side of things.</a>'], q: 'The old words are from Wiktionary, and the rule about {n} and {l} is in the textbook Yorùbá Yé Mi.' },
+  { id: 'made', h: 'Where the letter comes from', at: [grows(HISTORY, 'lori', 'sori', 'ninu')], after: ['{sí} is always {s}. {ní} keeps its {n} in front of an {i}, and turns into {l} in front of any other vowel.', 'So “on” is really “at the head”. <a href="../body/#shoes">On the body page a boy looks for his shoes at the head, the back and the side of things.</a>'], q: 'The old words are from Wiktionary, and the rule about {n} and {l} is in the textbook Yorùbá Yé Mi.' },
   { id: 'pillow', before: ['You can also hear the two words one after the other, without joining them:'], at: [moments('pillow', M.pillow)] },
   { id: 'sit', h: 'People and shoes', before: ['You need the right letter for people too, and when you ask somebody to do something.'], at: [moments('sit', M.sit)] },
-  { id: 'outside', before: ['Outside and up work in the same way, although they are not parts of a body. {òkè}, “up”, is also the word for a hill.'], at: [cloths('nita', 'soke')] },
+  { id: 'outside', before: ['Outside and up work in the same way, although they are not parts of a body. {òkè}, “up”, is also the word for a hill.'], at: [grows(HISTORY, 'nita', 'soke')] },
 
   { part: 3, h: 'A day’s work in the house', p: ['Everything is in its place, but the floor is dusty, and in the evening somebody has to put out the lamp.'] },
   { id: 'sweep', at: [moments('sweep', M.sweep)] },
-  { id: 'ground', h: 'House and ground', before: ['Be careful with {ilé}, “house”, and {ilẹ̀}, “ground”. The second one has a dot under it, and it goes down at the end instead of up. You sweep the ground, and you lie down across it, and so it is in both of these words:'], at: [cloths('igbale', 'dubule')] },
+  { id: 'ground', h: 'House and ground', before: ['Be careful with {ilé}, “house”, and {ilẹ̀}, “ground”. The second one has a dot under it, and it goes down at the end instead of up. You sweep the ground, and you lie down across it, and so it is in both of these words:'], at: [grows(HISTORY, 'igbale', 'dubule')] },
   { id: 'water', h: 'Is there any water?', at: [moments('water', M.water)], q: 'Both sentences are in an article by Mary Amaechi and Bolanle Arokoyo, 2022.' },
-  { id: 'sleep', h: 'Going to bed', before: ['One of these words is the place where you sleep, and the other is the room where you take your clothes off.'], at: [cloths('ibusun', 'iyewu')], q: 'All of these are from Wiktionary.' },
+  { id: 'sleep', h: 'Going to bed', before: ['One of these words is the place where you sleep, and the other is the room where you take your clothes off.'], at: [grows(HISTORY, 'ibusun', 'iyewu')], q: 'All of these are from Wiktionary.' },
 
   { part: 4, h: 'Who lives there?', p: ['A house is somebody’s home. If you put a word after {ilé}, it says whose home it is, or what the house is for.'] },
   { id: 'whose', at: [look('whose', 'role="group" aria-label="Six houses with their doors shut"'), tells('whose-tells', WHO_P)] },
   { id: 'family', h: 'The people are the house', before: ['{ilé} can also mean the family that lives there. In the old towns many relatives lived around one big yard, with the animals in the middle. It is called {agbo ilé}, “a flock of houses”. A proverb about choosing a name has the family in mind too:'], verse: ['Ilé là ńwò ká tó sọmọ lórúkọ', 'We look at the home before we give a child a name.'], after: ['So a name should fit the family that the child is born into. <a href="../family-words/">More about who belongs to a family is on the page about family.</a>'], q: 'The yard was described by Samuel Johnson in the 1890s. The proverb is from the collection of Oyekan Owomoyela, and Michael Ajadi explains that the house in it is the family.' },
-  { id: 'gecko', h: 'And who else lives in yours?', at: [moments('gecko', M.gecko)], after: ['The pigeon is named after the house too: it is the bird of the house.'], more: [cloths('eyele')] },
+  { id: 'gecko', h: 'And who else lives in yours?', at: [moments('gecko', M.gecko)], after: ['The pigeon is named after the house too: it is the bird of the house.'], more: [grows(HISTORY, 'eyele')] },
   { id: 'build', h: 'Builder and burglar', before: ['Two people are named after what they do to a house. In writing, only a dot tells them apart.'], at: [moments('build', M.build)], q: 'The names are from Wiktionary.' },
-  { id: 'hat', h: 'The tallest house', at: [moments('hat', M.hat), cloths('hatfall')] },
+  { id: 'hat', h: 'The tallest house', at: [moments('hat', M.hat), grows(HISTORY, 'hatfall')] },
 
   { part: 5, h: 'Where is the book?', p: ['Somebody has moved the book again, and now there is no English. Look at the first letter of the place. If it is {s}, take the book there. If it is {l} or {n}, the book is there already, and you have to find it in the dark.'] },
   { id: 'seek', at: [look('house', 'data-mode="seek" role="group" aria-label="A house at night, and six places to look"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'], after: ['To practise this, play <a href="../../topics/?t=where&amp;l=2">four games about where things are</a>. For a small child there are <a href="../../topics/?t=where">easier ones</a>.'] }

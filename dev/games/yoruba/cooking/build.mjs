@@ -3,7 +3,7 @@
 //   node dev/games/yoruba/cooking/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/cooking/build.mjs --check    changes nothing; fails if anything is out of date
 import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, k, s, line, row, sent, J, prose, moments, cloths, plain, block, known } = kit('cooking-forms.md');
+const { SAY, k, s, line, row, sent, prose, moments, grown, grows, plain, block, known } = kit('cooking-forms.md');
 const again = 'Touch it to do it again', I = ['I', '-ing'], yam = k('isu_yam', 'yam', 'iṣu'), iyan = k('iyan_pounded_yam', 'pounded yam', 'iyán'), amala = k('amala_amala', 'àmàlà', 'àmàlà'), ogi = k('ogi_pap_raw', 'pap', 'ògì'), meat = k('eran_meat', 'meat', 'ẹran');
 const M = {
   pound: [{ pic: 'pound', act: 'Pound the yam', undo: again, row: line('Mò ń gún iyán', 'I am pounding yam.', ...I, 'pound', iyan), p: ['{gún} is to pound, and {iyán} is pounded yam. The yam is boiled first. Then it goes into the mortar, and you pound until there are no lumps left.'] }],
@@ -38,13 +38,13 @@ const M = {
   ]
 };
 const HISTORY = {
-  omodo: J(s('ọmọdó', 'pestle'), [k('omo_child', 'child', 'ọmọ'), s('odó', 'mortar')], [3], { loses: 1 }),
-  omolo: J(s('ọmọlọ', 'hand stone'), [k('omo_child', 'child', 'ọmọ'), s('ọlọ', 'grindstone')], [3], { loses: 1 }),
-  gunyan: J(s('gúnyán', 'pound yam'), [s('gún', 'pound'), iyan], [3], { loses: 1 }),
-  sesu: J(s('seṣu', 'boil yam'), [s('sè', 'cook'), yam], [2], { loses: 1 }),
-  dindin: J(s('díndín', 'fried'), [s('dí', '', { note: '{dí} is the first sound of {dín}, “fry”, said with {í}.' }), s('dín', 'fry')], [2], { loses: 1 }),
-  sise: J(s('sísè', 'boiled'), [s('sí', '', { note: '{sí} is the first sound of {sè}, “boil”, said with {í}.' }), s('sè', 'boil')], [2], { loses: 1 }),
-  sisun: J(s('sísun', 'roasted'), [s('sí', '', { note: '{sí} is the first sound of {sun}, “roast”, said with {í}.' }), s('sun', 'roast')], [2], { loses: 1 })
+  omodo: grown(s('ọmọdó', 'pestle'), [k('omo_child', 'child', 'ọmọ'), s('odó', 'mortar')], [0, 1, 2, 4, 5], 'The “o” at the front of {odó} drops out.'),
+  omolo: grown(s('ọmọlọ', 'hand stone'), [k('omo_child', 'child', 'ọmọ'), s('ọlọ', 'grindstone')], [0, 1, 2, 4, 5], 'Here it is the first “ọ” of {ọlọ} that drops out.'),
+  gunyan: grown(s('gúnyán', 'pound yam'), [s('gún', 'pound'), iyan], [0, 1, 2, 4, 5, 6], 'The “i” of {iyán} drops out. Both high tones stay.'),
+  sesu: grown(s('seṣu', 'boil yam'), [s('sè', 'cook'), yam], [0, 1, 3, 4], 'The “i” of {iṣu} drops out. {sè} loses its low tone, as it does in front of every food.'),
+  dindin: grown(s('díndín', 'fried'), [s('dín', 'fry'), s('dín', 'fry')], [0, 1, 2, 3, 4, 5], '{dín} has the sound “í” in it already, so the whole word stands here twice.'),
+  sise: grown(s('sísè', 'boiled'), [s('sè', 'boil'), s('í', ''), s('sè', 'boil')], [0, 2, 3, 4], 'The verb stands here twice. Only its first letter is left in front, and {í} joins it.'),
+  sisun: grown(s('sísun', 'roasted'), [s('sun', 'roast'), s('í', ''), s('sun', 'roast')], [0, 3, 4, 5, 6], 'The verb stands here twice. Only its first letter is left in front, and {í} joins it.'),
 };
 const dish = (yo, en, a, b) => ({ ...s(yo, en), of: [a, b] }), COLD = {
   egg: dish('ẹyin díndín', 'fried eggs', s('ẹyin', 'egg'), s('dín', 'fry')),
@@ -57,7 +57,7 @@ const dish = (yo, en, a, b) => ({ ...s(yo, en), of: [a, b] }), COLD = {
 const PAGE = [
   { part: 1, h: 'Three dishes, three words', p: ['Pounded yam, {ẹ̀bà} and {àmàlà} look a little alike on the plate. Each of them is a smooth mound, and you break off pieces with your fingers and dip them in soup. In the kitchen they are made in three different ways. You have pounded the yam already, so now make the other two.'] },
   { id: 'make', at: [moments('make', M.make)], after: ['Families do not all use the same words. Some people say {ro ẹ̀bà}, because they stir it as well.'], q: 'The words for the three dishes are from a study of cooking verbs by Oha and Ajuwon, 2019, from the Yorùbá course of the University of Georgia and from Yorùbá Wikipedia.' },
-  { id: 'child', h: 'The child of the mortar', before: ['The stick that you pounded with has a name too. It is {ọmọdó}, the child of the mortar. Pepper is ground between two stones, a big one that lies still and a small one in your hand, and the small one is a child as well.'], how: 'Touch a cloth to lift it, then touch an old word.', at: [cloths('omodo', 'omolo')], q: 'From Wiktionary.' },
+  { id: 'child', h: 'The child of the mortar', before: ['The stick that you pounded with has a name too. It is {ọmọdó}, the child of the mortar. Pepper is ground between two stones, a big one that lies still and a small one in your hand, and the small one is a child as well.'], at: [grows(HISTORY, 'omodo', 'omolo')], q: 'From Wiktionary.' },
   { id: 'general', h: 'If you don’t know the word', before: ['Use {sè}, “cook”. It is right for almost every dish. If you don’t want to name a dish at all, say [[dáná|kit:dana_cook]], “make a fire”.'], after: ['Some people name the food after {dáná} as well: [[Ìyá mi ń dáná ìrẹsì fún wa.|ex:d81ce32f]] “My mother is cooking rice for us.” <a href="../eating/#part-3">“Eat” has two forms like this, one with a food and one without, and the page about food shows them.</a>'] },
 
   { part: 2, h: 'The word rises before the food', p: ['The word for pressing is {tẹ̀}, with a low voice. But you said {tẹ ẹ̀bà}, and there the mark was gone, because the word is now said with a middle voice. The same thing happened to {rò}, “stir”, in {ro àmàlà}. Here are two more, and this time you can hear them.'] },
@@ -77,10 +77,10 @@ const PAGE = [
 
   { part: 6, h: 'What people learned in the kitchen', p: ['Many Yorùbá proverbs come from the kitchen, because everybody knew what happens there. You have now pounded, stirred and boiled, so you will understand these three.'] },
   { id: 'life', at: [moments('life', M.life)], q: 'The proverbs are from Oyekan Owomoyela’s collection. He also explains how the first two are used. What we say about the needle is our own explanation.' },
-  { id: 'fast', h: 'Two words that grow together', before: ['In the proverbs, {gún iyán} has become {gúnyán}, and {se iṣu} has become {seṣu}. The two vowels in the middle meet, and only one of them stays. You will hear this whenever people speak at their normal speed.'], at: [cloths('gunyan', 'sesu')], after: ['There is one more proverb for the cook: {Ẹní gúnyán kalẹ̀ yóò júbà ọbẹ̀}. Whoever has pounded yam must honour the soup. Pounded yam is eaten with soup, so the one needs the other. People say this about being good to those you need.'], q: 'This proverb and its use are from Owomoyela too.' },
+  { id: 'fast', h: 'Two words that grow together', before: ['In the proverbs, {gún iyán} has become {gúnyán}, and {se iṣu} has become {seṣu}. The two vowels in the middle meet, and only one of them stays. You will hear this whenever people speak at their normal speed.'], at: [grows(HISTORY, 'gunyan', 'sesu')], after: ['There is one more proverb for the cook: {Ẹní gúnyán kalẹ̀ yóò júbà ọbẹ̀}. Whoever has pounded yam must honour the soup. Pounded yam is eaten with soup, so the one needs the other. People say this about being good to those you need.'], q: 'This proverb and its use are from Owomoyela too.' },
 
-  { part: 7, h: 'Read the menu', p: ['The names of many dishes tell you what was done to them. Fried eggs are {ẹyin díndín}, and {díndín} is made from {dín}, “fry”. You take the first sound of the verb, say it with {í}, and put it in front.'] },
-  { id: 'names-of', how: 'Touch a cloth to lift it, then touch an old word.', at: [cloths('dindin', 'sise', 'sisun')], after: ['A maize cob from the fire is {àgbàdo sísun}, and a boiled egg is {ẹyin sísè}.'] },
+  { part: 7, h: 'Read the menu', p: ['The names of many dishes tell you what was done to them. A boiled egg is {ẹyin sísè}, and {sísè} is made from {sè}, “boil”. You take the first sound of the verb, say it with {í}, and put it in front.'] },
+  { id: 'names-of', at: [grows(HISTORY, 'sise', 'sisun', 'dindin')], after: ['A maize cob from the fire is {àgbàdo sísun}, and fried eggs are {ẹyin díndín}.'] },
   { id: 'menu', h: 'Now find the dish', before: ['Here are six dishes without any English. Look for the verb inside the second word.'], at: ['<div class="look" data-scene="cold" role="group" aria-label="The name of a dish, and six pictures to choose from"></div>', '<div class="answer"><p class="says" id="cold-says" aria-live="polite"></p><button type="button" class="next" id="cold-next" hidden>Another dish</button></div>'], after: ['The food is ready. <a href="../eating/">On the page about food you can call somebody to eat it with you.</a>', '<a href="../../topics/?t=food">The page with everything about food</a> has the soups, the market, the farm and many more words, and there are games to practise them. <a href="../../space-kitchen/">In one of them you help in a kitchen.</a>'], q: 'The names of the dishes are from Wiktionary, the textbook Yorùbá Yé Mi and our own classes.' }
 ];
 const HEAR = ([yo, en, id]) => { if (id) k(id, en, yo); else s(yo, en); return `<li>${prose(id ? `[[${yo}|kit:${id}]]` : `{${yo}}`)} <span>${en}</span></li>`; }, list = (h, l) => `<div><h3>${h}</h3><ul>${l.map(HEAR).join('')}</ul></div>`;

@@ -3,7 +3,7 @@
 //   node dev/games/yoruba/eating/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/eating/build.mjs --check    changes nothing; fails if anything is out of date
 import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, k, s, line, row, sent, J, prose, ps, moments, cloths, plain, block, known, tells } = kit('food-forms.md');
+const { SAY, k, s, line, row, sent, prose, ps, moments, grown, grows, plain, block, known, tells } = kit('food-forms.md');
 // ---- the table: what he takes decides the verb
 const I = s('Mo', 'I'), want = s('fẹ́', 'want'), jẹ = s('jẹ', 'eat'), mu = k('mu_to_drink', 'drink', 'mu');
 const HAVE = {
@@ -51,15 +51,15 @@ const M = {
 };
 // ---- words that are made of older ones
 const HISTORY = {
-  jeun: J(k('jeun_eat', 'eat', 'jẹun'), [jẹ, s('ohun', 'thing')], [2], { loses: 1 }),
-  ounje: J(food, [s('ohun', 'thing'), s('jíjẹ', 'to be eaten')], [3], { loses: 1 }),
-  mumi: J(s('mumi', 'drink water'), [mu, s('omi', 'water')], [2], { loses: 1 }),
-  dana: J(k('dana_cook', 'cook', 'dáná'), [s('dá', 'make'), k('ina_fire', 'fire', 'iná')], [2], { loses: 1 }),
-  jiya: J(s('jìyà', 'suffer'), [jẹ, s('ìyà', 'suffering')], [1], { loses: 1 }),
-  jaye: J(s('jayé', 'enjoy life'), [jẹ, s('ayé', 'life')], [1], { loses: 1 }),
-  majata: J(s('májata', 'a sore mouth'), [s('má', 'do not'), jẹ, k('ata_pepper', 'pepper', 'ata')], [2, 3], { loses: 1 }),
-  ifabela: J(s('ìfábẹ̀lá', 'for scooping and licking stew'), [s('ì', ''), s('fá', 'scoop'), s('ọbẹ̀', 'stew'), s('lá', 'lick')], [1, 3, 5], { loses: 1 }),
-  jere: J(s('jèrè', 'earn'), [jẹ, s('èrè', 'reward')], [1], { loses: 1 })
+  jeun: grown(k('jeun_eat', 'eat', 'jẹun'), [jẹ, s('ohun', 'thing')], [0, 1, 4, 5], 'The first two letters of {ohun} drop out, and only “un” is left of it.'),
+  ounje: grown(food, [s('ohun', 'thing'), s('jíjẹ', 'to be eaten')], [0, 2, 3, 6, 7], 'The “h” drops out of {ohun}. {jíjẹ} loses its first two letters, but the high tone stays and moves to the “u”.', { 1: 5 }),
+  mumi: grown(s('mumi', 'drink water'), [mu, s('omi', 'water')], [0, 1, 3, 4], 'The “o” of {omi} drops out.'),
+  dana: grown(k('dana_cook', 'cook', 'dáná'), [s('dá', 'make'), k('ina_fire', 'fire', 'iná')], [0, 1, 3, 4], 'The “i” of {iná} drops out. Both high tones stay.'),
+  jiya: grown(s('jìyà', 'suffer'), [jẹ, s('ìyà', 'suffering')], [0, 2, 3, 4], 'Only the “j” of {jẹ} is left.'),
+  jaye: grown(s('jayé', 'enjoy life'), [jẹ, s('ayé', 'life')], [0, 2, 3, 4], 'To enjoy life is to eat it.'),
+  majata: grown(s('májata', 'a sore mouth'), [s('má', 'do not'), jẹ, k('ata_pepper', 'pepper', 'ata')], [0, 1, 2, 4, 5, 6], 'The “ẹ” of {jẹ} drops out, because {ata} begins with a vowel.'),
+  ifabela: grown(s('ìfábẹ̀lá', 'for scooping and licking stew'), [s('ì', ''), s('fá', 'scoop'), s('ọbẹ̀', 'stew'), s('lá', 'lick')], [0, 1, 2, 4, 5, 6, 7], 'The “ọ” of {ọbẹ̀} drops out. The {ì} in front turns everything that you do with this finger into a name.'),
+  jere: grown(s('jèrè', 'earn'), [jẹ, s('èrè', 'reward')], [0, 2, 3, 4], 'When you earn something, you eat the reward.')
 };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
@@ -72,24 +72,24 @@ const PAGE = [
   { id: 'suck', h: 'Eat it or drink it?', before: ['It depends on what your mouth does. If you bite and chew it, it is {jẹ}. If you suck it, or swallow it like water, it is {mu}.'], at: [moments('suck', M.suck)], after: ['A baby at the breast does {mu}, and so does somebody who smokes.'], q: 'The orange is from Wiktionary. The rule about biting and sucking is our own way of putting it.' },
 
   { part: 3, h: 'When you don’t say which food', p: ['You called the visitors with {jẹun}, but for yam the boy said {jẹ}. Both mean “eat”. {jẹ} always needs something to eat after it. If you don’t want to say what it is, you say “eat a thing”, and that is {jẹun}.'] },
-  { id: 'thing', how: 'Touch a cloth to lift it, then touch an old word.', at: [cloths('jeun', 'ounje', 'mumi')], after: ['If you name the food, it takes the place of the “thing”: {Mo fẹ́ jẹun} is “I want to eat”, and {Mo fẹ́ jẹ iṣu} is “I want to eat yam”. The word for food, {oúnjẹ}, is made of the same two pieces the other way round.', '<a href="../after-the-verb/">Reading, singing and fishing work like this too, and they have a page of their own.</a>'], q: 'From an article by Olufunmilayọ Ogunkẹyẹ, 2004, and from Wiktionary. Linguists call a verb like this an inherent complement verb.' },
+  { id: 'thing', at: [grows(HISTORY, 'jeun', 'ounje', 'mumi')], after: ['If you name the food, it takes the place of the “thing”: {Mo fẹ́ jẹun} is “I want to eat”, and {Mo fẹ́ jẹ iṣu} is “I want to eat yam”. The word for food, {oúnjẹ}, is made of the same two pieces the other way round.', '<a href="../after-the-verb/">Reading, singing and fishing work like this too, and they have a page of their own.</a>'], q: 'From an article by Olufunmilayọ Ogunkẹyẹ, 2004, and from Wiktionary. Linguists call a verb like this an inherent complement verb.' },
   { id: 'eaten', h: 'Have you eaten?', before: ['You can also ask whether somebody has eaten at all. Here there is no food to name either, so you need {jẹun}.'], at: [moments('eaten', M.eaten)] },
 
   { part: 4, h: 'Cooking it', p: ['Before you can call anybody to eat, somebody has to cook. Here are four things that you may hear in a kitchen while the rice is on the fire.'] },
   { id: 'cook', at: [moments('cook', M.cook)] },
   { id: 'patience', before: ['The boy is not the only one who finds the waiting hard. There is a proverb about cooking that people use for any work that takes long:'], verse: ['Kò sí ohun tí sùúrù-ú sè tí kò jinná', 'There is nothing that patience cooks that is not well cooked.'], q: 'The proverb is from the collection of Oyekan Owomoyela.' },
-  { id: 'dana', h: 'The fire in the word', before: ['Cooking began with lighting a fire, and the word still says so.'], at: [cloths('dana')], after: ['Many dishes have a word of their own for how they are made. <a href="../cooking/">You can pound, press, stir and fry on the page about cooking.</a>'] },
+  { id: 'dana', h: 'The fire in the word', before: ['Cooking began with lighting a fire, and the word still says so.'], at: [grows(HISTORY, 'dana')], after: ['Many dishes have a word of their own for how they are made. <a href="../cooking/">You can pound, press, stir and fry on the page about cooking.</a>'] },
   { id: 'cut', h: 'Cut it and eat it', at: [moments('cut', M.cut)], after: ['It works with other verbs as well. {Adé ń ra ẹran jẹ}: Adé is buying meat and eating it.'], q: 'Adé and his meat are from a grammar by Oluseye Adesola.' },
 
   { part: 5, h: 'Eating together', p: ['The food is ready and the guests have said yes. Now wash your hands.'] },
   { id: 'wash', at: [moments('wash', M.wash)], q: 'The proverb is from the collection of Oyekan Owomoyela. He translates “a person”, and the word is {ọmọ}, “child”.' },
   { id: 'share', h: 'One bowl or two?', at: [moments('share', M.share)], q: 'Who eats from one bowl is described by Reuben Ikọtun.' },
-  { id: 'lick', h: 'The finger for the stew', before: ['One of your fingers even has its name from the stew.'], at: [moments('lick', M.lick), cloths('ifabela')], after: ['<a href="../body/">The other names for parts of you are on the page about the body.</a>'], q: 'The name and its history are from Wiktionary.' },
+  { id: 'lick', h: 'The finger for the stew', before: ['One of your fingers even has its name from the stew.'], at: [moments('lick', M.lick), grows(HISTORY, 'ifabela')], after: ['<a href="../body/">The other names for parts of you are on the page about the body.</a>'], q: 'The name and its history are from Wiktionary.' },
   { id: 'cake', h: 'If you like it', at: [moments('cake', M.cake)] },
   { id: 'alone', h: 'Eating alone', before: ['And if nobody is there to call? One proverb wonders about a man without a wife or children who is whistling happily:'], verse: ['Orí-i kí ní ńyá àpọ́n tó ńsúfèé? Nítorí pé yó gùn-ún-yán fúnra ẹ̀ yó nìkan jẹ́?', 'Why is the bachelor so happy that he whistles? Because he will pound yam for himself and eat it alone?'], after: ['People say it about somebody who has no one to share life and meals with.'], q: 'This proverb too is from Oyekan Owomoyela’s collection.' },
 
   { part: 6, h: 'What else can you eat?', p: ['{jẹ} is used for more than food. “To enjoy life” is “to eat life”, and “to suffer” is “to eat suffering”. In these words only the first letter of {jẹ} is left.'] },
-  { id: 'else', how: 'Touch a cloth to lift it, then touch an old word.', at: [cloths('jaye', 'jiya', 'jere')], after: ['The next word is the name for a sore mouth. It means “do not eat pepper”.'], more: [cloths('majata')], q: 'This is how Wiktionary explains them.' },
+  { id: 'else', at: [grows(HISTORY, 'jaye', 'jiya', 'jere')], after: ['The next word is the name for a sore mouth. It means “do not eat pepper”.'], more: [grows(HISTORY, 'majata')], q: 'This is how Wiktionary explains them.' },
 
   { part: 7, h: 'Now you are the host', p: ['Your guest tells you what he wants, and this time there is no English. Read the boards and give it to him.'] },
   { id: 'serve', at: [look('table', 'data-mode="find" role="group" aria-label="A boy at a table, and seven things to give him"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'], after: ['<a href="../../rush/">In Lunch Rush you do this against the clock.</a> <a href="../../topics/?t=food">The page with everything about food</a> has more words, sentences and games.'] }

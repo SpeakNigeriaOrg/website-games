@@ -3,7 +3,7 @@
 //   node dev/games/yoruba/family-words/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/family-words/build.mjs --check    changes nothing; fails if anything is out of date
 import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, k, s, line, row, made, J, yo, prose, tells, moments, cloths, plain, block, known, X } = kit('family-forms.md');
+const { SAY, k, s, line, row, made, yo, prose, tells, moments, grown, grows, plain, block, known, X } = kit('family-forms.md');
 const older = k('egbon_older_sibling', 'older sibling', 'ẹ̀gbọ́n'), younger = k('aburo_younger_sibling', 'younger sibling', 'àbúrò'), father = s('bàbá', 'father'), mother = k('iya_mother', 'mother', 'ìyá'), man = k('okunrin_man', 'man', 'ọkùnrin'), woman = s('obìnrin', 'woman'), my = k('mi_my', 'my', 'mi'), child = s('ọmọ', 'child');
 const bi = s('bí', 'to give birth'); k('e_you', 'you');
 
@@ -43,8 +43,8 @@ const there = [s('wọ́n', 'they'), s('wà', 'are there')], M = {
 
 const u = (t, en) => s(t, en), i_ = u('ì', ''), a_ = u('à', ''), o_ = u('ò', ''), one = u('ọ̀kan', 'one');
 const HISTORY = {
-  obi: J(u('òbí', 'parent'), [o_, bi], [1]), ibeji: J(u('ìbejì', 'twins'), [i_, bi, u('èjì', 'two')], [1, 2.5], { loses: true, lost: true }), akobi: J(u('àkọ́bí', 'the first born'), [a_, u('kọ́', 'first'), bi], [1, 3]), igbeyin: J(u('àbígbẹ̀yìn', 'the last born'), [a_, bi, u('gbẹ̀yìn', 'last')], [1, 3]), ojoibi: J(u('ọjọ́-ìbí', 'birthday'), [k('ojo_day', 'day', 'ọjọ́'), u('ìbí', 'birth')], [3]),
-  iyekan: J(u('iyèkan', 'brother or sister by one mother'), [u('iye', 'mother'), one], [2.5], { loses: true }), obakan: J(u('ọbàkan', 'brother or sister by one father'), [u('ọba', 'father'), one], [2.5], { loses: true })
+  obi: grown(u('òbí', 'parent'), [o_, bi], [0, 1, 2], 'The vowel in front turns “to give birth” into a person who does it.'), ibeji: grown(u('ìbejì', 'twins'), [i_, bi, u('èjì', 'two')], [0, 1, 3, 4, 5], 'Two were born. The “í” of {bí} drops out, and the “e” of {èjì} loses its low tone.'), akobi: grown(u('àkọ́bí', 'the first born'), [a_, u('kọ́', 'first'), bi], [0, 1, 2, 3, 4], 'Nothing is lost here. The last piece is “to give birth”, so the first born is the one who was born first.'), igbeyin: grown(u('àbígbẹ̀yìn', 'the last born'), [a_, bi, u('gbẹ̀yìn', 'last')], [0, 1, 2, 3, 4, 5, 6, 7, 8], 'This is the one who was born last. Here too every letter stays.'), ojoibi: grown(u('ọjọ́-ìbí', 'birthday'), [k('ojo_day', 'day', 'ọjọ́'), u('ìbí', 'birth')], [0, 1, 2, 3, 4, 5], 'The two words stand side by side.'),
+  iyekan: grown(u('iyèkan', 'brother or sister by one mother'), [u('iye', 'mother'), one], [0, 1, 2, 4, 5, 6], 'The “ọ̀” of {ọ̀kan} drops out, but its low tone moves to the vowel before it.', { 2: 3 }), obakan: grown(u('ọbàkan', 'brother or sister by one father'), [u('ọba', 'father'), one], [0, 1, 2, 4, 5, 6], 'The “ọ̀” of {ọ̀kan} drops out, but its low tone moves to the vowel before it.', { 2: 3 })
 };
 
 const look = (n, attrs = '') => `<div class="look" data-scene="${n}" ${attrs}></div>`, tell = (id, o) => tells(id, Object.entries(o).map(([key, p]) => ({ key, t: '', rows: [KIN[key].row], p })));
@@ -74,8 +74,8 @@ const PAGE = [
   { id: 'twins', at: [moments('twins', M.twins)], q: 'From E. C. Rowlands and Augustine Agwuele. Rowlands gives another reason why the second twin is the elder: in a procession the most important person walks at the back.' },
 
   { part: 7, h: 'Words with a birth in them', p: ['Most places in a family begin with a birth. {bí} is “to give birth”, and you can find it inside many family words. If you know it, you can work out what they mean.'] },
-  { id: 'birth', how: 'Cloth with a seam is one word that was sewn together from older words. Touch it to lift the cloth, then touch an old word.', at: [cloths('obi', 'akobi', 'igbeyin', 'ibeji', 'ojoibi')], after: ['A parent is somebody who gives birth, and fathers are {òbí} too. Here are both of them: [[Ìfẹ́ àwọn òbí fún ọmọ wọn kò ní òpin.|ex:aab1b437]] “Parents’ love for their child has no end.”'], q: 'From Wiktionary. {ẹbí}, “family”, looks as if it belonged here too, but nobody there says so, and so we leave it out.' },
-  { id: 'half', h: 'One mother or one father', at: [cloths('iyekan', 'obakan')], after: ['In a family with several wives this was an important difference. Children of one mother stick together. {iye} and {ọba} are old words for mother and father.'], q: 'The words are from Wiktionary. That children of one mother feel closer to each other is what Oyeronke Oyewumi writes.' },
+  { id: 'birth', at: [grows(HISTORY, 'obi', 'akobi', 'igbeyin', 'ibeji', 'ojoibi')], after: ['A parent is somebody who gives birth, and fathers are {òbí} too. Here are both of them: [[Ìfẹ́ àwọn òbí fún ọmọ wọn kò ní òpin.|ex:aab1b437]] “Parents’ love for their child has no end.”'], q: 'From Wiktionary. {ẹbí}, “family”, looks as if it belonged here too, but nobody there says so, and so we leave it out.' },
+  { id: 'half', h: 'One mother or one father', at: [grows(HISTORY, 'iyekan', 'obakan')], after: ['In a family with several wives this was an important difference. Children of one mother stick together. {iye} and {ọba} are old words for mother and father.'], q: 'The words are from Wiktionary. That children of one mother feel closer to each other is what Oyeronke Oyewumi writes.' },
   { id: 'other', h: 'Children of other things', before: ['{ọmọ} is “child”. It is also in the names of things and animals that belong to something bigger.'], at: [moments('other', M.other)] },
 
   { part: 8, h: 'Who is it?', p: ['Now try it without the English. You hear the words, and you look for the person. Begin at yourself and follow the way.'] },

@@ -5,7 +5,6 @@
    "yo": "jẹun",
    "en": "eat",
    "say": "kit:jeun_eat",
-   "kind": "seam",
    "of": [
     {
      "yo": "jẹ",
@@ -16,15 +15,19 @@
      "en": "thing"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "The first two letters of {ohun} drop out, and only “un” is left of it."
   },
   "ounje": {
    "yo": "oúnjẹ",
    "en": "food",
    "say": "kit:ounje_food",
-   "kind": "seam",
    "of": [
     {
      "yo": "ohun",
@@ -35,14 +38,21 @@
      "en": "to be eaten"
     }
    ],
-   "seam": [
-    3
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    6,
+    7
+   ],
+   "marks": {
+    "1": 5
+   },
+   "how": "The “h” drops out of {ohun}. {jíjẹ} loses its first two letters, but the high tone stays and moves to the “u”."
   },
   "mumi": {
    "yo": "mumi",
    "en": "drink water",
-   "kind": "seam",
    "of": [
     {
      "yo": "mu",
@@ -54,15 +64,19 @@
      "en": "water"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The “o” of {omi} drops out."
   },
   "dana": {
    "yo": "dáná",
    "en": "cook",
    "say": "kit:dana_cook",
-   "kind": "seam",
    "of": [
     {
      "yo": "dá",
@@ -74,14 +88,18 @@
      "say": "kit:ina_fire"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The “i” of {iná} drops out. Both high tones stay."
   },
   "jiya": {
    "yo": "jìyà",
    "en": "suffer",
-   "kind": "seam",
    "of": [
     {
      "yo": "jẹ",
@@ -92,14 +110,18 @@
      "en": "suffering"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "Only the “j” of {jẹ} is left."
   },
   "jaye": {
    "yo": "jayé",
    "en": "enjoy life",
-   "kind": "seam",
    "of": [
     {
      "yo": "jẹ",
@@ -110,14 +132,18 @@
      "en": "life"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "To enjoy life is to eat it."
   },
   "majata": {
    "yo": "májata",
    "en": "a sore mouth",
-   "kind": "seam",
    "of": [
     {
      "yo": "má",
@@ -132,15 +158,20 @@
      "en": "pepper"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
+    1,
     2,
-    3
-   ]
+    4,
+    5,
+    6
+   ],
+   "marks": {},
+   "how": "The “ẹ” of {jẹ} drops out, because {ata} begins with a vowel."
   },
   "ifabela": {
    "yo": "ìfábẹ̀lá",
    "en": "for scooping and licking stew",
-   "kind": "seam",
    "of": [
     {
      "yo": "ì",
@@ -159,16 +190,21 @@
      "en": "lick"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    3,
-    5
-   ]
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "marks": {},
+   "how": "The “ọ” of {ọbẹ̀} drops out. The {ì} in front turns everything that you do with this finger into a name."
   },
   "jere": {
    "yo": "jèrè",
    "en": "earn",
-   "kind": "seam",
    "of": [
     {
      "yo": "jẹ",
@@ -179,9 +215,14 @@
      "en": "reward"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "When you earn something, you eat the reward."
   }
  },
  "say": {

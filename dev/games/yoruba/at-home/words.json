@@ -5,7 +5,6 @@
    "yo": "lórí",
    "en": "on",
    "say": "kit:lori_atop",
-   "kind": "seam",
    "of": [
     {
      "yo": "ní",
@@ -17,14 +16,20 @@
      "say": "kit:ori_head"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The “í” of {ní} drops out, but its high tone moves to the next vowel. The “n” turns into “l”."
   },
   "sori": {
    "yo": "sórí",
    "en": "onto",
-   "kind": "seam",
    "of": [
     {
      "yo": "sí",
@@ -36,15 +41,21 @@
      "say": "kit:ori_head"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The same happens with {sí}, but the “s” stays as it is."
   },
   "ninu": {
    "yo": "nínú",
    "en": "in",
    "say": "kit:ninu_inside",
-   "kind": "seam",
    "of": [
     {
      "yo": "ní",
@@ -55,15 +66,19 @@
      "en": "inside, belly"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "{inú} begins with an “i”. The two vowels become one, and the “n” stays."
   },
   "nita": {
    "yo": "níta",
    "en": "outside",
    "say": "kit:nita_outside",
-   "kind": "seam",
    "of": [
     {
      "yo": "ní",
@@ -74,14 +89,18 @@
      "en": "outside"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The two vowels become one, and it has the high tone of {ní}."
   },
   "soke": {
    "yo": "sókè",
    "en": "up",
-   "kind": "seam",
    "of": [
     {
      "yo": "sí",
@@ -92,14 +111,20 @@
      "en": "top, hill"
     }
    ],
-   "seam": [
-    1
-   ]
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The “í” of {sí} drops out, and its high tone moves to the “o”."
   },
   "wole": {
    "yo": "wọlé",
    "en": "come in",
-   "kind": "seam",
    "of": [
     {
      "yo": "wọ̀",
@@ -110,14 +135,18 @@
      "en": "house"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The “i” of {ilé} drops out, and {wọ̀} loses its low tone."
   },
   "onile": {
    "yo": "onílé",
    "en": "owner of the house",
-   "kind": "seam",
    "of": [
     {
      "yo": "oní",
@@ -128,14 +157,19 @@
      "en": "house"
     }
    ],
-   "seam": [
-    2
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "The two vowels in the middle become one."
   },
   "igbale": {
    "yo": "ìgbálẹ̀",
    "en": "broom",
-   "kind": "seam",
    "of": [
     {
      "yo": "ì",
@@ -152,15 +186,20 @@
      "say": "kit:ile_land"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    4
-   ]
+    2,
+    3,
+    5,
+    6
+   ],
+   "marks": {},
+   "how": "A broom is for sweeping the ground."
   },
   "dubule": {
    "yo": "dùbúlẹ̀",
    "en": "lie down",
-   "kind": "seam",
    "of": [
     {
      "yo": "dùbú",
@@ -172,15 +211,21 @@
      "say": "kit:ile_land"
     }
    ],
-   "seam": [
-    4
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "marks": {},
+   "how": "When you lie down, you lie across the ground."
   },
   "ibusun": {
    "yo": "ibùsùn",
    "en": "bed",
    "say": "kit:ibusun_bed",
-   "kind": "seam",
    "of": [
     {
      "yo": "ibi",
@@ -196,15 +241,20 @@
      "say": "kit:sun_to_sleep"
     }
    ],
-   "seam": [
-    2,
-    3
-   ]
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "marks": {},
+   "how": "A bed is a place for sleeping. The vowel in the middle turns into “ù”, like the one after it."
   },
   "iyewu": {
    "yo": "ìyẹ̀wù",
    "en": "bedroom",
-   "kind": "seam",
    "of": [
     {
      "yo": "ì",
@@ -219,15 +269,19 @@
      "en": "clothes"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
-    2
-   ]
+    3,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "The bedroom is where you take off your clothes."
   },
   "eyele": {
    "yo": "ẹyẹlé",
    "en": "pigeon",
-   "kind": "seam",
    "of": [
     {
      "yo": "ẹyẹ",
@@ -239,14 +293,19 @@
      "en": "house"
     }
    ],
-   "seam": [
-    3
-   ]
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "The “i” of {ilé} drops out."
   },
   "hatfall": {
    "yo": "àwòṣífìlà",
    "en": "look up and lose your hat",
-   "kind": "seam",
    "of": [
     {
      "yo": "à",
@@ -267,11 +326,19 @@
      "say": "kit:fila_hat"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     1,
+    2,
     3,
-    5
-   ]
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "marks": {},
+   "how": "You look up, and your hat falls off. Every letter stays."
   }
  },
  "say": {

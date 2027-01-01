@@ -30,3 +30,5 @@ export class Grow extends Scene {
     this.spot('grow', 'g', 20, 20, 320, 196, `How ${w.yo}, ${w.en}, is made. Touch to see it again`, () => this.play(true));
   }
 }
+/** the same with more room above, so that the marks of large letters are not cut off */
+export class Grown extends Grow { plan() { super.plan(); if (this.z > .42) { this.H += 14; this.top += 14; this.line = this.line.map((y) => y + 14); } } }
