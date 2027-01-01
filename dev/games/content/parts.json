@@ -1,60 +1,61 @@
 {
- "builtAt": "2027-01-01T20:09:22.615Z",
- "kitBuiltAt": "2027-01-01T20:10:06.389Z",
+ "builtAt": "2027-01-01T20:17:30.127Z",
+ "kitBuiltAt": "2027-01-01T20:17:27.334Z",
  "note": "The database's present answer to \"what is this word made of\", for every kit word, and part -> words. Made by tools/kit/export_unused.mjs; content.json is not changed. hasAudio and hasImage mean the kit can play or show the part today; recordedInDatabase and pictureInDatabase mean a rebuild could.",
  "counts": {
-  "kitWords": 391,
+  "kitWords": 423,
   "bySource": {
-   "decided: no parts": 183,
-   "kit and database agree": 120,
-   "undecided: nobody has answered": 88
+   "decided: no parts": 207,
+   "kit and database agree": 126,
+   "undecided: nobody has answered": 90
   },
-  "kitWordsWithParts": 120,
-  "audioComplete": 87,
+  "kitWordsWithParts": 126,
+  "audioComplete": 97,
   "pictureComplete": 20,
-  "distinctPartsOfKitWords": 162,
+  "distinctPartsOfKitWords": 171,
   "partsOfKitWordsByStatus": {
-   "bound, recorded but not in the kit": 3,
+   "bound, in the kit with audio": 7,
    "bound, not recorded": 4,
-   "free, recorded but not in the kit": 18,
-   "free, in the kit with audio": 118,
+   "free, recorded but not in the kit": 12,
+   "free, in the kit with audio": 132,
    "free, not recorded": 14,
-   "bound, in the kit with audio": 5
+   "bound, recorded but not in the kit": 2
   },
-  "partsOfKitWordsWithPicture": 60,
-  "boundPiecesInKitWithAudio": 12,
-  "boundPiecesInKitUsedByAKitWord": 5,
+  "partsOfKitWordsWithPicture": 65,
+  "boundPiecesInKitWithAudio": 17,
+  "boundPiecesInKitUsedByAKitWord": 7,
   "database": {
    "entries": 556,
    "decomposed": 184,
    "distinctParts": 222,
-   "decomposedNotInKit": 64
+   "decomposedNotInKit": 58
   },
   "byRole": {
-   "word": 296,
-   "affix": 12,
+   "word": 320,
+   "affix": 16,
    "name": 13,
    "chunk": 25,
    "letter": 1,
-   "grammar": 33,
+   "grammar": 36,
    "half": 5,
-   "echo": 6
+   "echo": 6,
+   "fossil": 1
   },
   "piecesByRole": {
-   "affix": 5,
-   "word": 31,
+   "affix": 4,
+   "word": 25,
    "fossil": 2,
    "grammar": 1
   },
-  "labelled": 3,
+  "labelled": 4,
   "loans": 19,
   "breakdowns": {
-   "teach": 101,
+   "teach": 107,
    "mention": 18,
    "hold": 1
   },
-  "homographs": 24,
-  "toneTwins": 65
+  "homographs": 27,
+  "toneTwins": 81
  },
  "newSinceKit": [],
  "words": [
@@ -369,13 +370,13 @@
      "id": "oko_vehicle",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     },
     {
      "id": "panapana_firefighter",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     }
    ],
    "breakdown": "teach",
@@ -387,8 +388,8 @@
      "display": "ọkọ̀",
      "gloss": "vehicle",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -399,8 +400,8 @@
      "display": "panápaná",
      "gloss": "firefighter",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -408,7 +409,7 @@
     }
    ],
    "source": "kit and database agree",
-   "audioComplete": false,
+   "audioComplete": true,
    "pictureComplete": false
   },
   {
@@ -798,7 +799,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "te_spread"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -886,7 +889,7 @@
      "id": "ika_finger",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     },
     {
      "id": "owo_hand",
@@ -904,8 +907,8 @@
      "display": "ìka",
      "gloss": "finger, toe",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -925,7 +928,7 @@
     }
    ],
    "source": "kit and database agree",
-   "audioComplete": false,
+   "audioComplete": true,
    "pictureComplete": false
   },
   {
@@ -1196,7 +1199,7 @@
      "id": "ila_mark",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     }
    ],
    "breakdown": "teach",
@@ -1220,8 +1223,8 @@
      "display": "ìlà",
      "gloss": "mark, line; facial marks",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -1229,7 +1232,7 @@
     }
    ],
    "source": "kit and database agree",
-   "audioComplete": false,
+   "audioComplete": true,
    "pictureComplete": false
   },
   {
@@ -1381,7 +1384,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "to_straight"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -6042,7 +6047,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "je_eat"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -6570,8 +6577,8 @@
      "display": "ọkọ̀",
      "gloss": "vehicle",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -7395,6 +7402,7 @@
    "reviewed": true,
    "homographs": [],
    "toneTwins": [
+    "kun_full",
     "kun_kneel"
    ],
    "parts": [],
@@ -9231,7 +9239,7 @@
      "id": "jowo_please",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     }
    ],
    "breakdown": "teach",
@@ -9255,8 +9263,8 @@
      "display": "jọ̀wọ́",
      "gloss": "please",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -9264,7 +9272,7 @@
     }
    ],
    "source": "kit and database agree",
-   "audioComplete": false,
+   "audioComplete": true,
    "pictureComplete": false
   },
   {
@@ -9964,8 +9972,8 @@
      "display": "-ní-",
      "gloss": "to have",
      "bound": true,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -10087,8 +10095,8 @@
      "display": "-ní-",
      "gloss": "to have",
      "bound": true,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -10700,7 +10708,9 @@
    "homographs": [
     "ko_write"
    ],
-   "toneTwins": [],
+   "toneTwins": [
+    "ko_negation"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -11528,7 +11538,9 @@
    "loan": null,
    "reviewed": true,
    "homographs": [],
-   "toneTwins": [],
+   "toneTwins": [
+    "ka_to_curl_or_fold_something"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -11633,7 +11645,9 @@
    "labels": [],
    "loan": null,
    "reviewed": false,
-   "homographs": [],
+   "homographs": [
+    "ko_not"
+   ],
    "toneTwins": [
     "ko_pack"
    ],
@@ -11701,7 +11715,9 @@
    "homographs": [
     "ko_recite"
    ],
-   "toneTwins": [],
+   "toneTwins": [
+    "ko_negation"
+   ],
    "parts": [],
    "breakdown": null,
    "so": null,
@@ -12086,7 +12102,7 @@
      "id": "ale_evening",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     }
    ],
    "breakdown": "teach",
@@ -12110,8 +12126,8 @@
      "display": "alẹ́",
      "gloss": "evening, night (7pm to 10pm)",
      "bound": false,
-     "inKit": false,
-     "hasAudio": false,
+     "inKit": true,
+     "hasAudio": true,
      "hasImage": false,
      "recordedInDatabase": true,
      "pictureInDatabase": false,
@@ -12119,7 +12135,7 @@
     }
    ],
    "source": "kit and database agree",
-   "audioComplete": false,
+   "audioComplete": true,
    "pictureComplete": false
   },
   {
@@ -13751,9 +13767,707 @@
    "source": "kit and database agree",
    "audioComplete": true,
    "pictureComplete": false
-  }
- ],
- "pieces": [
+  },
+  {
+   "id": "rara_no",
+   "display": "rárá",
+   "gloss": "no",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "particle",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "ko_not",
+   "display": "kò",
+   "gloss": "not (placed before a verb to negate it)",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "particle",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [
+    "ko_meet"
+   ],
+   "toneTwins": [
+    "ko_pack"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "beeko_no",
+   "display": "bẹ́ẹ̀kọ́",
+   "gloss": "No; it is not like that",
+   "glossFull": "No; it is not like that",
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "intj",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "bee_like_that",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "ko_negation",
+     "role": "grammar",
+     "here": null,
+     "counts": false
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "bee_like_that",
+     "display": "bẹ́ẹ̀",
+     "gloss": "like that",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "ko_negation",
+     "display": "kọ́",
+     "gloss": "Is not; a negation particle, used specifically with emphatic pronouns and nouns. Often used in the context of: \"it is not [X].\"",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "ko_negation",
+   "display": "kọ́",
+   "gloss": "Is not; a negation particle, used specifically with emphatic pronouns and nouns. Often used in the context of: \"it is not [X].\"",
+   "glossFull": null,
+   "role": "grammar",
+   "roleFrom": "dictionary",
+   "pos": "particle",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": true,
+   "homographs": [],
+   "toneTwins": [
+    "ko_recite",
+    "ko_write"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "jowo_please",
+   "display": "jọ̀wọ́",
+   "gloss": "please",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "intj",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "kun_full",
+   "display": "kún",
+   "gloss": "Full",
+   "glossFull": "To be full",
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [
+    "kun_kneel"
+   ],
+   "toneTwins": [
+    "kun_growl"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "ka_to_curl_or_fold_something",
+   "display": "ká",
+   "gloss": "to curl or fold something",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "ka_read"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "oko_vehicle",
+   "display": "ọkọ̀",
+   "gloss": "vehicle",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "oko_husband"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "panapana_firefighter",
+   "display": "panápaná",
+   "gloss": "firefighter",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "pana_extinguish_fire",
+     "role": "word",
+     "here": null,
+     "counts": true
+    },
+    {
+     "id": "pana_extinguish_fire",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "pana_extinguish_fire",
+     "display": "paná",
+     "gloss": "to extinguish a fire",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": true
+    },
+    {
+     "id": "pana_extinguish_fire",
+     "display": "paná",
+     "gloss": "to extinguish a fire",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": true
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "oko_oju_irin_train",
+   "display": "ọkọ̀ ojú irin",
+   "gloss": "train",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "oko_vehicle",
+     "role": "word",
+     "here": null,
+     "counts": true
+    },
+    {
+     "id": "oju_eye",
+     "role": "word",
+     "here": null,
+     "counts": true
+    },
+    {
+     "id": "irin_iron",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "oko_vehicle",
+     "display": "ọkọ̀",
+     "gloss": "vehicle",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "oju_eye",
+     "display": "ojú",
+     "gloss": "eye",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    },
+    {
+     "id": "irin_iron",
+     "display": "irin",
+     "gloss": "metal (in particular) iron",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "eran_meat",
+   "display": "ẹran",
+   "gloss": "meat",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "je_eat",
+   "display": "jẹ",
+   "gloss": "to eat, to consume",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "je_to_be"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "ale_evening",
+   "display": "alẹ́",
+   "gloss": "evening, night (7pm to 10pm)",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "undecided: nobody has answered"
+  },
+  {
+   "id": "atetedaye_created_first",
+   "display": "àtètèdáyé",
+   "gloss": "something created before anything else in the world",
+   "glossFull": "something created before anything else in the world",
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "atete_first",
+     "role": "word",
+     "here": null,
+     "counts": true
+    },
+    {
+     "id": "da_create",
+     "role": "word",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "aye_world",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "atete_first",
+     "display": "àtètè",
+     "gloss": "the first",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": true
+    },
+    {
+     "id": "da_create",
+     "display": "dá",
+     "gloss": "to create, to make, to initiate, to establish",
+     "bound": false,
+     "inKit": false,
+     "hasAudio": false,
+     "hasImage": false,
+     "recordedInDatabase": false,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "aye_world",
+     "display": "ayé",
+     "gloss": "world",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": true,
+     "recordedInDatabase": true,
+     "pictureInDatabase": true,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": false,
+   "pictureComplete": false
+  },
+  {
+   "id": "ege_cassava",
+   "display": "ẹ̀gẹ́",
+   "gloss": "cassava, manioc",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "gure_waterleaf",
+   "display": "gúre",
+   "gloss": "waterleaf",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "egba_jewelry",
+   "display": "ẹ̀gbà",
+   "gloss": "jewelry, bracelet",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "te_spread",
+   "display": "tẹ́",
+   "gloss": "to spread out or unfold",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "te_press"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "ika_finger",
+   "display": "ìka",
+   "gloss": "finger, toe",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "ahon_tongue",
+   "display": "ahọ́n",
+   "gloss": "tongue",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "opolo_frog",
+   "display": "ọ̀pọ̀lọ́",
+   "gloss": "frog, toad",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "la_big",
+   "display": "lá",
+   "gloss": "to be big",
+   "glossFull": "to be big",
+   "role": "fossil",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": true,
+   "labels": [
+    "obsolete"
+   ],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "ila_mark",
+   "display": "ìlà",
+   "gloss": "mark, line; facial marks",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "undecided: nobody has answered"
+  },
   {
    "id": "-ni-_to_have",
    "display": "-ní-",
@@ -13767,12 +14481,270 @@
    "loan": null,
    "reviewed": false,
    "homographs": [],
+   "toneTwins": [
+    "-ni-_interfix"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "-ni-_interfix",
+   "display": "-ni-",
+   "gloss": "interfix",
+   "glossFull": "interfix",
+   "role": "affix",
+   "roleFrom": "dictionary",
+   "pos": "interfix",
+   "notStandalone": true,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "-ni-_to_have"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "on-_agent_prefix",
+   "display": "òǹ-",
+   "gloss": "agent prefix",
+   "glossFull": "agent prefix",
+   "role": "affix",
+   "roleFrom": "dictionary",
+   "pos": "prefix",
+   "notStandalone": true,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
    "toneTwins": [],
    "parts": [],
    "breakdown": null,
    "so": null,
-   "recorded": true
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
   },
+  {
+   "id": "-bi-_infix",
+   "display": "-bí-",
+   "gloss": "infix",
+   "glossFull": "infix",
+   "role": "affix",
+   "roleFrom": "dictionary",
+   "pos": "interfix",
+   "notStandalone": true,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "asin_shrew",
+   "display": "asín",
+   "gloss": "shrew; (in particular) Nigerian shrew",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "ekute_rodent",
+   "display": "èkúté",
+   "gloss": "rat, or any rodent likely to be found in the house (such as mice or, in Nigeria, shrews).",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "to_straight",
+   "display": "tọ́",
+   "gloss": "to be straight",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [
+    "to_urinate"
+   ],
+   "parts": [],
+   "breakdown": null,
+   "so": null,
+   "hasImage": false,
+   "components": [],
+   "source": "decided: no parts"
+  },
+  {
+   "id": "toka_point",
+   "display": "tọ́ka",
+   "gloss": "to point",
+   "glossFull": "to point",
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "verb",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "to_straight",
+     "role": "word",
+     "here": null,
+     "counts": true
+    },
+    {
+     "id": "ika_finger",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "to_straight",
+     "display": "tọ́",
+     "gloss": "to be straight",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "ika_finger",
+     "display": "ìka",
+     "gloss": "finger, toe",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  },
+  {
+   "id": "atoka_carrot",
+   "display": "atọ́ka",
+   "gloss": "pointer, carrot",
+   "glossFull": null,
+   "role": "word",
+   "roleFrom": "dictionary",
+   "pos": "noun",
+   "notStandalone": false,
+   "labels": [],
+   "loan": null,
+   "reviewed": false,
+   "homographs": [],
+   "toneTwins": [],
+   "parts": [
+    {
+     "id": "a-_agent_prefix",
+     "role": "affix",
+     "here": null,
+     "counts": false
+    },
+    {
+     "id": "toka_point",
+     "role": "word",
+     "here": null,
+     "counts": true
+    }
+   ],
+   "breakdown": "teach",
+   "so": null,
+   "hasImage": false,
+   "components": [
+    {
+     "id": "a-_agent_prefix",
+     "display": "a-",
+     "gloss": "agent prefix",
+     "bound": true,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": false
+    },
+    {
+     "id": "toka_point",
+     "display": "tọ́ka",
+     "gloss": "to point",
+     "bound": false,
+     "inKit": true,
+     "hasAudio": true,
+     "hasImage": false,
+     "recordedInDatabase": true,
+     "pictureInDatabase": false,
+     "hasParts": true
+    }
+   ],
+   "source": "kit and database agree",
+   "audioComplete": true,
+   "pictureComplete": false
+  }
+ ],
+ "pieces": [
   {
    "id": "a-_nominalizing_prefix",
    "display": "à-",
@@ -13887,25 +14859,6 @@
    "id": "akara_fried_beans",
    "display": "àkàrà",
    "gloss": "a deep-fried ball made of beans",
-   "glossFull": null,
-   "role": "word",
-   "roleFrom": "dictionary",
-   "pos": "noun",
-   "notStandalone": false,
-   "labels": [],
-   "loan": null,
-   "reviewed": false,
-   "homographs": [],
-   "toneTwins": [],
-   "parts": [],
-   "breakdown": null,
-   "so": null,
-   "recorded": true
-  },
-  {
-   "id": "ale_evening",
-   "display": "alẹ́",
-   "gloss": "evening, night (7pm to 10pm)",
    "glossFull": null,
    "role": "word",
    "roleFrom": "dictionary",
@@ -14040,7 +14993,7 @@
      "id": "te_spread",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     },
     {
      "id": "ile_land",
@@ -14258,44 +15211,6 @@
    "recorded": true
   },
   {
-   "id": "ika_finger",
-   "display": "ìka",
-   "gloss": "finger, toe",
-   "glossFull": null,
-   "role": "word",
-   "roleFrom": "dictionary",
-   "pos": "noun",
-   "notStandalone": false,
-   "labels": [],
-   "loan": null,
-   "reviewed": false,
-   "homographs": [],
-   "toneTwins": [],
-   "parts": [],
-   "breakdown": null,
-   "so": null,
-   "recorded": true
-  },
-  {
-   "id": "ila_mark",
-   "display": "ìlà",
-   "gloss": "mark, line; facial marks",
-   "glossFull": null,
-   "role": "word",
-   "roleFrom": "dictionary",
-   "pos": "noun",
-   "notStandalone": false,
-   "labels": [],
-   "loan": null,
-   "reviewed": false,
-   "homographs": [],
-   "toneTwins": [],
-   "parts": [],
-   "breakdown": null,
-   "so": null,
-   "recorded": true
-  },
-  {
    "id": "inu_inside",
    "display": "inú",
    "gloss": null,
@@ -14373,37 +15288,18 @@
      "id": "je_eat",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     },
     {
      "id": "je_eat",
      "role": "word",
      "here": null,
-     "counts": false
+     "counts": true
     }
    ],
    "breakdown": "teach",
    "so": null,
    "recorded": false
-  },
-  {
-   "id": "jowo_please",
-   "display": "jọ̀wọ́",
-   "gloss": "please",
-   "glossFull": null,
-   "role": "word",
-   "roleFrom": "dictionary",
-   "pos": "intj",
-   "notStandalone": false,
-   "labels": [],
-   "loan": null,
-   "reviewed": false,
-   "homographs": [],
-   "toneTwins": [],
-   "parts": [],
-   "breakdown": null,
-   "so": null,
-   "recorded": true
   },
   {
    "id": "kere_to_be_small",
@@ -14438,7 +15334,8 @@
    "reviewed": false,
    "homographs": [],
    "toneTwins": [
-    "ko_meet"
+    "ko_meet",
+    "ko_not"
    ],
    "parts": [],
    "breakdown": null,
@@ -14457,7 +15354,9 @@
    "labels": [],
    "loan": null,
    "reviewed": false,
-   "homographs": [],
+   "homographs": [
+    "kun_full"
+   ],
    "toneTwins": [
     "kun_growl"
    ],
@@ -14518,27 +15417,6 @@
    "recorded": false
   },
   {
-   "id": "oko_vehicle",
-   "display": "ọkọ̀",
-   "gloss": "vehicle",
-   "glossFull": null,
-   "role": "word",
-   "roleFrom": "dictionary",
-   "pos": "noun",
-   "notStandalone": false,
-   "labels": [],
-   "loan": null,
-   "reviewed": false,
-   "homographs": [],
-   "toneTwins": [
-    "oko_husband"
-   ],
-   "parts": [],
-   "breakdown": null,
-   "so": null,
-   "recorded": true
-  },
-  {
    "id": "oyinbo_white_person",
    "display": "Òyìnbó",
    "gloss": "white person, European",
@@ -14556,38 +15434,6 @@
    "breakdown": null,
    "so": null,
    "recorded": false
-  },
-  {
-   "id": "panapana_firefighter",
-   "display": "panápaná",
-   "gloss": "firefighter",
-   "glossFull": null,
-   "role": "word",
-   "roleFrom": "dictionary",
-   "pos": "noun",
-   "notStandalone": false,
-   "labels": [],
-   "loan": null,
-   "reviewed": false,
-   "homographs": [],
-   "toneTwins": [],
-   "parts": [
-    {
-     "id": "pana_extinguish_fire",
-     "role": "word",
-     "here": null,
-     "counts": true
-    },
-    {
-     "id": "pana_extinguish_fire",
-     "role": "word",
-     "here": null,
-     "counts": true
-    }
-   ],
-   "breakdown": "teach",
-   "so": null,
-   "recorded": true
   },
   {
    "id": "sibe_to_there",
@@ -14670,8 +15516,8 @@
    "display": "-ní-",
    "gloss": "to have",
    "bound": true,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -14695,11 +15541,12 @@
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
+   "words": [
+    "atoka_carrot"
+   ],
    "wordsNotInKit": [
     "amohunmaworan_television",
-    "asoromagbesi_radio",
-    "atoka_carrot"
+    "asoromagbesi_radio"
    ]
   },
   "a-_nominalizing_prefix": {
@@ -14959,8 +15806,8 @@
    "display": "alẹ́",
    "gloss": "evening, night (7pm to 10pm)",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -15098,10 +15945,10 @@
    "recordedInDatabase": true,
    "pictureInDatabase": true,
    "hasParts": true,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "atetedaye_created_first"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "aworan_picture": {
    "id": "aworan_picture",
@@ -15130,10 +15977,10 @@
    "recordedInDatabase": true,
    "pictureInDatabase": true,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "atetedaye_created_first"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "ayo_joy": {
    "id": "ayo_joy",
@@ -15231,12 +16078,11 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
+    "beeko_no",
     "beeni_yes",
     "ma_se_bee_stop_that"
    ],
-   "wordsNotInKit": [
-    "beeko_no"
-   ]
+   "wordsNotInKit": []
   },
   "bo_return": {
    "id": "bo_return",
@@ -15266,11 +16112,10 @@
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
+    "atetedaye_created_first",
     "dana_cook"
    ],
-   "wordsNotInKit": [
-    "atetedaye_created_first"
-   ]
+   "wordsNotInKit": []
   },
   "daadaa_good": {
    "id": "daadaa_good",
@@ -15527,8 +16372,8 @@
    "display": "ẹ̀gbà",
    "gloss": "jewelry, bracelet",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -16187,18 +17032,18 @@
    "display": "ìka",
    "gloss": "finger, toe",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
-    "ika_owo_finger"
+    "ika_owo_finger",
+    "toka_point"
    ],
    "wordsNotInKit": [
-    "ika_ese_toe",
-    "toka_point"
+    "ika_ese_toe"
    ]
   },
   "ila_mark": {
@@ -16206,8 +17051,8 @@
    "display": "ìlà",
    "gloss": "mark, line; facial marks",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -16338,10 +17183,10 @@
    "recordedInDatabase": true,
    "pictureInDatabase": true,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "oko_oju_irin_train"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "isa_pit": {
    "id": "isa_pit",
@@ -16451,8 +17296,8 @@
    "display": "jẹ",
    "gloss": "to eat, to consume",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -16516,8 +17361,8 @@
    "display": "jọ̀wọ́",
    "gloss": "please",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -16630,16 +17475,16 @@
    "display": "kọ́",
    "gloss": "Is not; a negation particle, used specifically with emphatic pronouns and nouns. Often used in the context of: \"it is not [X].\"",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "beeko_no"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "ko_pack": {
    "id": "ko_pack",
@@ -16728,8 +17573,8 @@
    "display": "lá",
    "gloss": "to be big",
    "bound": true,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -17306,10 +18151,10 @@
    "recordedInDatabase": true,
    "pictureInDatabase": true,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "oko_oju_irin_train"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "oka_grain": {
    "id": "oka_grain",
@@ -17382,20 +18227,20 @@
    "display": "ọkọ̀",
    "gloss": "vehicle",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
    "words": [
     "oko_ayokele_car",
+    "oko_oju_irin_train",
     "oko_panapana_firetruck"
    ],
    "wordsNotInKit": [
     "oko_akero_bus",
-    "oko_ofuurufu_airplane",
-    "oko_oju_irin_train"
+    "oko_ofuurufu_airplane"
    ]
   },
   "okunrin_man": {
@@ -17712,18 +18557,18 @@
    "recordedInDatabase": true,
    "pictureInDatabase": true,
    "hasParts": true,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "panapana_firefighter"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "panapana_firefighter": {
    "id": "panapana_firefighter",
    "display": "panápaná",
    "gloss": "firefighter",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -18123,8 +18968,8 @@
    "display": "tẹ́",
    "gloss": "to spread out or unfold",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
@@ -18221,32 +19066,32 @@
    "display": "tọ́",
    "gloss": "to be straight",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": false,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "toka_point"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "toka_point": {
    "id": "toka_point",
    "display": "tọ́ka",
    "gloss": "to point",
    "bound": false,
-   "inKit": false,
-   "hasAudio": false,
+   "inKit": true,
+   "hasAudio": true,
    "hasImage": false,
    "recordedInDatabase": true,
    "pictureInDatabase": false,
    "hasParts": true,
-   "words": [],
-   "wordsNotInKit": [
+   "words": [
     "atoka_carrot"
-   ]
+   ],
+   "wordsNotInKit": []
   },
   "u_himherit": {
    "id": "u_himherit",

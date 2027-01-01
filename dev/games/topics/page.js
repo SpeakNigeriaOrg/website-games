@@ -24,7 +24,7 @@ const listen = () => main.querySelectorAll('[data-say], [data-audio]').forEach((
 function topic(id, l) {
   const T = TOPICS[id], L = T.levels[l], m = read(); document.title = `${T.name} in Yorùbá: words and games`;
   const step = ([g, why, o = {}, as = {}], i) => { const G = { ...GAMES[g], ...as }, key = `${id}-${l}-${g}${o.case ? `-${o.case}` : ''}`; return `<li><div class="pic"><img src="${at(G.img)}" alt="" loading="lazy">${m[key] ? '<span class="done">Played</span>' : ''}</div><div><h3>${i + 1}. ${esc(G.name)}</h3><p class="why">${esc(why)}</p>${facts(G)}<div class="row"><a class="btn" href="${esc(address(g, o, { topic: id, level: l }))}" data-step="${key}">${m[key] ? 'Play again' : 'Play'}</a>${as.name ? '' : `<a class="btn quiet" href="?g=${g}&from=${id}-${l}">More about this game</a>`}</div></div></li>`; };
-  main.innerHTML = `<a class="up" href="../">← All topics</a><h1>${esc(T.name)}</h1><p class="lead">${esc(T.line)} ${esc(L.voice ?? 'Every word here has a voice, so you can play even if you know no Yorùbá.')}</p>
+  main.innerHTML = `${T.world ? `<a class="up" href="?t=${id}">← Everything about food</a>` : '<a class="up" href="../">← All topics</a>'}<h1>${esc(T.name)}</h1><p class="lead">${esc(T.line)} ${esc(L.voice ?? 'Every word here has a voice, so you can play even if you know no Yorùbá.')}</p>
   <div class="levels" role="group" aria-label="For whom">${[1, 2].map((n) => { const a = ART[n === 1 ? 'soft' : 'bold']; return `<button type="button" data-l="${n}" aria-pressed="${n === l}"><b>${a[0]}</b><span>${a[1]}</span></button>`; }).join('')}</div>
   <p class="soft" style="margin-top:10px;max-width:62ch">The ages are a guide. Somebody who is new to Yorùbá may like to start on the left at any age.</p>
   <section><h2>${esc(L.meet?.[0] ?? T.meet[0])}</h2><p>${talk(L.meet?.[1] ?? T.meet[1])}</p><div class="meet">${meet(L)}</div></section>
@@ -34,8 +34,9 @@ function topic(id, l) {
   <div><h2>Learning by yourself</h2><p>${esc(T.alone)}</p><ul>${T.look.map(([h, n, t]) => `<li><a href="../${h}">${esc(n)}</a>. ${esc(t)}</li>`).join('')}</ul></div></section>`;
   main.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => { const n = +b.dataset.l; history.replaceState(null, '', `?t=${id}&l=${n}`); topic(id, n); main.querySelector(`[data-l="${n}"]`).focus({ preventScroll: true }); }; }); listen();
   // a page with no end of its own counts once somebody has been in it for a minute
-  main.querySelectorAll('[data-step]').forEach((a) => { a.onclick = () => { try { sessionStorage.setItem('topics-open', JSON.stringify([a.dataset.step, Date.now()])); } catch { /* nothing kept */ } }; });
+  marks();
 }
+function marks() { main.querySelectorAll('[data-step]').forEach((a) => { a.onclick = () => { try { sessionStorage.setItem('topics-open', JSON.stringify([a.dataset.step, Date.now()])); } catch { /* nothing kept */ } }; }); }
 /** The activity for teachers: to open with, the main part in three settings, a check, and the homework */
 function teach(id) {
   const T = TOPICS[id], P = T.teach, part = ([name, mins, steps]) => `<section><h2>${esc(name)} <span class="mins">${mins}</span></h2><ol class="steps">${steps.map((s) => `<li>${talk(s)}</li>`).join('')}</ol></section>`; document.title = `${T.name} in Yorùbá: an activity for a class`; let w = 0;
@@ -54,5 +55,5 @@ function game(id) {
   main.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { pick = +b.dataset.w; set(); }; }); main.querySelectorAll('[data-e]').forEach((b) => { b.onclick = () => { ease = +b.dataset.e; set(); }; }); set();
 }
 function back() { try { const o = JSON.parse(sessionStorage.getItem('topics-open')); if (!o) return; sessionStorage.removeItem('topics-open'); if (Date.now() - o[1] > 60000) { const m = read(); m[o[0]] ??= { t: Date.now() }; keep(m); } } catch { /* nothing kept */ } }
-function show() { back(); if (GAMES[Q.get('g')]) game(Q.get('g')); else if (Q.get('for') === 'class' && TOPICS[Q.get('t')]?.teach) teach(Q.get('t')); else if (TOPICS[Q.get('t')]) topic(Q.get('t'), +new URLSearchParams(location.search).get('l') === 2 ? 2 : 1); else location.replace('../'); }
+function show() { back(); if (GAMES[Q.get('g')]) game(Q.get('g')); else if (Q.get('for') === 'class' && TOPICS[Q.get('t')]?.teach) teach(Q.get('t')); else if (TOPICS[Q.get('t')]?.world && !/^[12]$/.test(Q.get('l'))) import('./world.js').then((m) => m.world(Q.get('t'), Q.get('p') ?? Q.get('l'), { main, at, esc, talk, address, listen, played: (k) => !!read()[k] })).then(marks); else if (TOPICS[Q.get('t')]) topic(Q.get('t'), +new URLSearchParams(location.search).get('l') === 2 ? 2 : 1); else location.replace('../'); }
 show(); addEventListener('pageshow', (e) => { if (e.persisted) show(); });

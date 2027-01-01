@@ -1,6 +1,6 @@
 {
- "builtAt": "2027-01-01T20:09:22.615Z",
- "kitBuiltAt": "2027-01-01T20:10:06.389Z",
+ "builtAt": "2027-01-01T20:17:30.127Z",
+ "kitBuiltAt": "2027-01-01T20:17:27.334Z",
  "processor": "ffmpeg decode + audio-repair + shared audioConditioning (word profile, -20 LUFS); mp3 q2 mono 48 kHz",
  "note": "Whole example recordings from the dictionary platform (word_examples), one per contributor per word. They are sentences and derived terms, never a word's pronunciation: play them whole. tokens[].kitId is an exact-spelling match to a kit word and is null where the kit has no such word (a low-tone verb before its object is written mid and will not match; see sameLettersOtherTones). captureFault is set by measurement alone; nobody has listened to these files. byWord: kit word -> example ids, best first (the word is in the sentence as spelled, no check raised, written for this word).",
  "counts": {
@@ -24,7 +24,7 @@
    "clipping": 4,
    "speech_starts_from_silence": 3
   },
-  "headwordInKit": 313,
+  "headwordInKit": 345,
   "noCheckRaised": 391,
   "checks": {
    "slow for its length: perhaps more than one attempt, or noise kept": 18,
@@ -43,11 +43,11 @@
    "other tones": 9
   },
   "headwordRespelledSince": 12,
-  "allTokensInKit": 34,
-  "allTokensSpelledInKit": 45,
+  "allTokensInKit": 38,
+  "allTokensSpelledInKit": 51,
   "tokens": 2366,
-  "tokensInKit": 1312,
-  "distinctTokensNotInKit": 358,
+  "tokensInKit": 1377,
+  "distinctTokensNotInKit": 334,
   "seconds": 1105,
   "byPerson": {
    "Tolani": 2,
@@ -104,10 +104,6 @@
    "n": 15
   },
   {
-   "text": "jọ̀wọ́",
-   "n": 14
-  },
-  {
    "text": "máa",
    "n": 14
   },
@@ -138,14 +134,6 @@
   {
    "text": "rẹ",
    "n": 9
-  },
-  {
-   "text": "jẹ",
-   "n": 9
-  },
-  {
-   "text": "ọkọ̀",
-   "n": 8
   },
   {
    "text": "dúró",
@@ -236,6 +224,10 @@
    "n": 5
   },
   {
+   "text": "kò",
+   "n": 5
+  },
+  {
    "text": "ẹranko",
    "n": 5
   },
@@ -268,10 +260,6 @@
    "n": 4
   },
   {
-   "text": "alẹ́",
-   "n": 4
-  },
-  {
    "text": "kọjá",
    "n": 4
   },
@@ -292,11 +280,32 @@
    "n": 4
   },
   {
-   "text": "kọ́",
+   "text": "gba",
    "n": 4
+  },
+  {
+   "text": "níwájú",
+   "n": 4
+  },
+  {
+   "text": "ihò",
+   "n": 4
+  },
+  {
+   "text": "lẹ́wà",
+   "n": 3
   }
  ],
  "byWord": {
+  "-bi-_infix": [
+   "6de84b69-46b0-45ed-aba9-53b949f31a9b"
+  ],
+  "-ni-_interfix": [
+   "d3ae6adc-874c-4191-806e-1673f72064b9"
+  ],
+  "-ni-_to_have": [
+   "7f514515-013f-46a7-b2a7-6e7bbffcd642"
+  ],
   "a-_agent_prefix": [
    "10cd8a61-48e7-4d1d-a7bf-8aebcbc5b975"
   ],
@@ -357,6 +366,9 @@
    "d9d6e3d5-28d9-4348-8ca1-07d9431b6d4d",
    "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec"
   ],
+  "ahon_tongue": [
+   "bf27383b-4d01-4830-a144-132f68e8d35b"
+  ],
   "aja_dog": [
    "3ae3aaca-ef07-484d-883c-3296f6ac5d63",
    "a8d2c7a3-b09f-4962-915f-090c0186e49e",
@@ -368,6 +380,12 @@
   ],
   "akeru_carries_loads": [
    "463564ef-308e-4f07-b12d-485db28bd509"
+  ],
+  "ale_evening": [
+   "231023c0-a034-443b-9083-afdada14c570",
+   "a8d2c7a3-b09f-4962-915f-090c0186e49e",
+   "e5e8300a-010d-45bf-9a84-bddf8129fb24",
+   "63c7eb11-37e5-4fe6-9bfb-9c9dded7c999"
   ],
   "alejo_guest": [
    "6bd1161f-aea2-4083-a9dc-6d20ccca132e",
@@ -395,6 +413,9 @@
    "d2447a76-dc33-471e-ad6c-7a9552e1874a",
    "231023c0-a034-443b-9083-afdada14c570"
   ],
+  "asin_shrew": [
+   "a071be74-295b-48f7-b430-fbe2847a6789"
+  ],
   "aso_cloth": [
    "294fcdac-fafd-4f55-96e1-ddc30456e17c",
    "dc7d1ecc-7755-4b55-b26b-c9457a0c6aee",
@@ -421,6 +442,12 @@
   ],
   "atete_first": [
    "3f41fec5-5dfc-42ae-b9e0-4e1eb7584fff"
+  ],
+  "atetedaye_created_first": [
+   "755989d8-cee5-4574-97d3-9a1162a436aa"
+  ],
+  "atoka_carrot": [
+   "5595dc42-715c-4284-b9f4-4c0a657b6114"
   ],
   "awo_plate": [
    "ceade3a9-aa04-4d21-9301-9de208230925",
@@ -476,6 +503,9 @@
    "72ecaf6c-8234-468e-9293-fd1758d2cf86",
    "37312a46-2811-49ba-ac60-3f99138a740d",
    "df2abc0e-7cfb-4a4b-b616-5708b3c24c17"
+  ],
+  "beeko_no": [
+   "37312a46-2811-49ba-ac60-3f99138a740d"
   ],
   "beeni_yes": [
    "6fa48926-e2a9-45b9-9fb6-cd65106e0567"
@@ -591,6 +621,9 @@
   "ebi_n_pa_e_you_hungry": [
    "aacd1edd-eb65-4111-b61e-c73645fb2ee0"
   ],
+  "egba_jewelry": [
+   "241863f1-09be-4f8e-a1bd-696159db88f7"
+  ],
   "egbon_baba_okunrin_older_paternal_uncle": [
    "b8075795-3c99-4ade-9359-8362bdecc9b0"
   ],
@@ -605,6 +638,9 @@
    "81d1845f-a632-4f42-8128-d0d1471d224c",
    "128e7f66-9c72-4d3d-98c7-2f773bedaf17"
   ],
+  "ege_cassava": [
+   "85d08d5c-a1cd-4795-820c-7a3166badd8d"
+  ],
   "ehoro_rabbit": [
    "733a49a1-e30b-4ee1-89a4-c9f4bd7209ea",
    "cbb0c800-b670-49c5-9774-9b280560c7bd"
@@ -615,6 +651,9 @@
   "ekun_leopard": [
    "f36094d5-cc68-490e-9d77-79676652e020"
   ],
+  "ekute_rodent": [
+   "8be711df-ce8e-41d8-b996-38789917e60e"
+  ],
   "elede_pig": [
    "71c3d878-e541-42bd-84b6-cc8fb7385393"
   ],
@@ -623,6 +662,10 @@
   ],
   "eni_person": [
    "2d1be7b3-bc1d-49c5-861d-db68a5fcf585"
+  ],
+  "eran_meat": [
+   "35310747-ef38-4284-910d-b07c4af40b1b",
+   "37ee880a-a64b-4e5a-8e7a-948f362bf203"
   ],
   "ere_game": [
    "8a654ab0-4314-4b88-82b1-f39ebc782c62",
@@ -822,6 +865,9 @@
   "gege_pencil": [
    "1e044f2d-3eb3-4961-b119-4143b9fcb4fa"
   ],
+  "gure_waterleaf": [
+   "39a404fd-49da-42d7-95d0-2921ee1bee77"
+  ],
   "han_show": [
    "33997675-f542-4d89-a565-5ba60b3ec66a",
    "50374b2f-6eea-42ab-8f96-ff282b2a2996"
@@ -882,6 +928,11 @@
    "8bf8b9b1-5a7b-4748-8753-d8401d60a761",
    "7ac77a40-39c3-494a-8b7e-66e39028a16f"
   ],
+  "ika_finger": [
+   "1fb36a5c-710e-4a58-8223-a7998fcd705a",
+   "17545874-f2b8-49a0-852f-6c24d1635d8f",
+   "8950a487-169c-4209-a22c-a76e674d0012"
+  ],
   "ika_owo_finger": [
    "17545874-f2b8-49a0-852f-6c24d1635d8f",
    "8950a487-169c-4209-a22c-a76e674d0012",
@@ -892,6 +943,11 @@
   ],
   "ikole_dustpan": [
    "ef58a011-b71f-4988-9c4a-4eebc5b61b03"
+  ],
+  "ila_mark": [
+   "eed8cbc7-bd43-4df1-86c3-265e00895c0f",
+   "d9f86a21-c874-446b-9986-2860ea624bac",
+   "733b2cb6-8926-4224-8494-570b2354ea72"
   ],
   "ile-iwe_school": [
    "09e6a1a9-3d98-4d22-81d7-27f001dac627"
@@ -1010,6 +1066,17 @@
   "ja_to_pluck_off": [
    "ceade3a9-aa04-4d21-9301-9de208230925"
   ],
+  "je_eat": [
+   "9e40d28d-5ab3-4498-bed2-7b811d8668f7",
+   "6186640a-1066-46a0-b07d-f802a1ca1edc",
+   "100dd84d-f51a-4949-8174-788f330d2741",
+   "b92ba7e7-1f0d-45cb-823c-164f0a264d29",
+   "daf15c01-d233-4414-bd36-27eed7664c6b",
+   "37ee880a-a64b-4e5a-8e7a-948f362bf203",
+   "898088a5-1574-4057-afe1-ffe61f4993b2",
+   "07577d7c-42bb-4c78-8370-b439a78838e3",
+   "b6209ce4-2ee0-48ee-bcfb-6e4fdf2b1eec"
+  ],
   "je_to_be": [
    "ce503e17-5046-47ad-b832-d46accd07382",
    "828325d1-e6f8-458a-8776-7d0175568c82",
@@ -1049,8 +1116,29 @@
    "9f7ec8f2-73b3-437a-9730-234c50231c7a",
    "557eb630-daf9-47ea-b499-3c6c5a2bf702"
   ],
+  "jowo_please": [
+   "b739ecf5-724b-4421-9fa5-259424742724",
+   "52f75069-aadf-47a5-a27a-af485c4ebd35",
+   "a4bcd53e-247e-48e2-88c5-8824ca105f24",
+   "2e5a483e-30d4-4f5d-8066-a0ca1822ecb9",
+   "29a6a649-d9a9-4add-832b-d7ba49845e4c",
+   "c7257e12-a95a-4c52-a6fa-3769e68f3022",
+   "af7b623a-9952-4f04-817b-038c24f0101b",
+   "514156b0-fbbc-456e-b2f0-d841c32665c3",
+   "b7fcb153-57c7-4b57-8775-995d1643c46a",
+   "8b04425c-450a-470b-9bf1-702cd36eec7e",
+   "277d2fbe-8c5f-4bf4-9639-4d8a696ff6a6",
+   "3cf38c14-a48d-4da1-aa85-3ce854d634e1",
+   "733b2cb6-8926-4224-8494-570b2354ea72",
+   "fcb78cd3-da6d-4a8b-9ae8-d4f29d611c94"
+  ],
   "ka_read": [
    "cd450920-ba36-4c9f-9a47-65426b8531f3"
+  ],
+  "ka_to_curl_or_fold_something": [
+   "3cae053c-5d1f-4e4a-922d-4762c381a0b0",
+   "062106bc-2700-4a63-964a-e8870d9f1a12",
+   "1fb36a5c-710e-4a58-8223-a7998fcd705a"
   ],
   "kan_touch": [
    "6ab5c21b-c6cf-48aa-aa12-17a2be1dec57",
@@ -1085,13 +1173,16 @@
    "0445b04e-d1c9-4aad-918d-708e9537de89"
   ],
   "ko_meet": [
-   "2a12f378-d926-46fd-812a-6219afcc77a4",
-   "aed40422-a95a-40b1-a9cc-b2fd585db86e",
-   "aab1b437-0f64-4b95-af4d-57a70e681555",
-   "2955f874-8779-4d32-b362-d56687a861f2",
-   "9dcaf2b0-66ef-43e7-b11b-69788e24a477",
-   "05cee2e2-9d17-4eba-b3a9-81d8ec4db6c9",
-   "37312a46-2811-49ba-ac60-3f99138a740d"
+   "2a12f378-d926-46fd-812a-6219afcc77a4"
+  ],
+  "ko_negation": [
+   "ba788c34-c8a3-4ba3-b3ad-38c06aacd440",
+   "d85468a0-df1c-42d1-adb4-393b341a0967",
+   "966f91b7-3acc-4c74-ac24-fec37dd9c482",
+   "dc327244-a9fb-4b67-9056-58ee0975bfc7"
+  ],
+  "ko_not": [
+   "05cee2e2-9d17-4eba-b3a9-81d8ec4db6c9"
   ],
   "ko_recite": [
    "147e0abb-4fb4-4b66-9ed0-1ef035fba540"
@@ -1108,8 +1199,14 @@
   "ku_greetings": [
    "d8291a6b-9f35-4e14-a6d9-f4e235c87930"
   ],
+  "kun_full": [
+   "86955834-c550-4fd5-ada1-8ad7cb8c5d2f"
+  ],
   "kun_growl": [
    "0bd13b75-872a-4213-93cb-efaa653b9cbe"
+  ],
+  "la_big": [
+   "c6ed111c-851f-4675-8889-caff1d852101"
   ],
   "labe_under": [
    "48164e64-5307-4d8c-9331-bc89f9d2f87b",
@@ -1806,8 +1903,21 @@
   "oko_husband": [
    "68995b7e-aff0-402d-be57-f2135921c963"
   ],
+  "oko_oju_irin_train": [
+   "cab8793d-dfe2-4747-a418-1c2ea150ba94"
+  ],
   "oko_panapana_firetruck": [
    "89b73c05-0d99-4578-be07-dd143a952f51"
+  ],
+  "oko_vehicle": [
+   "6a065ec5-6e7e-4376-9f39-0c74a7272c35",
+   "89b73c05-0d99-4578-be07-dd143a952f51",
+   "7c8ffafe-44b9-4f17-aaf1-f7021907ddc7",
+   "fd3c0c84-652c-4661-b040-f513aa6b50f6",
+   "ba92e610-eaa1-483b-ba73-c4fa69e9a5b1",
+   "f6315348-a13c-4a30-ac58-cf28f71239b5",
+   "cab8793d-dfe2-4747-a418-1c2ea150ba94",
+   "b2359249-6bd8-4d6c-a800-167bb11d611b"
   ],
   "okunrin_man": [
    "d85468a0-df1c-42d1-adb4-393b341a0967",
@@ -1903,6 +2013,9 @@
   "omo_ologbo_kitten": [
    "b3a566bf-c259-4e49-a485-9d96770cdb21"
   ],
+  "on-_agent_prefix": [
+   "01bdab76-f41a-45d0-9add-caf6988207e3"
+  ],
   "oni-_owner": [
    "0d444f71-0f2a-42b6-9215-f09f2cb7bf9b"
   ],
@@ -1914,6 +2027,9 @@
   ],
   "ooya_comb": [
    "9e5a34da-b113-49c9-9b38-af1a3e52f348"
+  ],
+  "opolo_frog": [
+   "827179b4-8855-4fb3-9283-cff9992dd91b"
   ],
   "ori_head": [
    "6bb825ad-3a7c-454a-8485-6dd7cb7f5f44",
@@ -1979,6 +2095,10 @@
   "pana_extinguish_fire": [
    "8e219a63-fb07-49d9-bb9d-fe609d1b76eb"
   ],
+  "panapana_firefighter": [
+   "e2722033-c2d6-4b64-9a8b-2e5c8694228c",
+   "89b73c05-0d99-4578-be07-dd143a952f51"
+  ],
   "pari_finish": [
    "22a3e344-b3ec-45a3-b6f7-711933e292dd",
    "5ff0c182-1182-44c5-8970-a38b7304a27b"
@@ -2013,6 +2133,9 @@
   ],
   "ranti_remember": [
    "58abe23a-1518-4c36-b468-2bcef01b580c"
+  ],
+  "rara_no": [
+   "9dcaf2b0-66ef-43e7-b11b-69788e24a477"
   ],
   "rerin-in_laugh": [
    "252ea183-1af6-4c0b-a5c2-44e98b74fecf",
@@ -2227,6 +2350,9 @@
   "te_press": [
    "a89ae14a-9c87-4879-9840-d653e5e69f8c"
   ],
+  "te_spread": [
+   "8f208b96-a2e5-4702-8711-24636ba1b155"
+  ],
   "ti_have": [
    "7c099fec-3a22-4232-9054-7c6a996c6c69"
   ],
@@ -2252,11 +2378,20 @@
   "to_enough": [
    "84057377-a826-4d3a-9e1d-d356ae40a449"
   ],
+  "to_straight": [
+   "733b2cb6-8926-4224-8494-570b2354ea72",
+   "bf27383b-4d01-4830-a144-132f68e8d35b"
+  ],
   "to_urinate": [
    "593b4533-4b87-4673-a5cc-974be2a2ef8b"
   ],
   "to_when_it": [
    "2f772d19-31d4-410e-9cb2-ce9bdfbc940b"
+  ],
+  "toka_point": [
+   "c13ce8d1-b83b-42bf-809a-4e3b0a7bf42b",
+   "17545874-f2b8-49a0-852f-6c24d1635d8f",
+   "5595dc42-715c-4284-b9f4-4c0a657b6114"
   ],
   "tolotolo_turkey": [
    "622c9c98-5422-4767-b36e-50632f34961e"
@@ -2818,13 +2953,14 @@
    "wordId": "pele_sorry",
    "wordIds": [
     "pele_sorry",
+    "jowo_please",
     "se_to_do"
    ],
    "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "ṣe",
@@ -4129,13 +4265,14 @@
    "gloss": "Please, look at me.",
    "wordId": "wo_to_look",
    "wordIds": [
-    "wo_to_look"
+    "wo_to_look",
+    "jowo_please"
    ],
    "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "wò",
@@ -6471,7 +6608,8 @@
      "text": "ka",
      "kitId": null,
      "sameLettersOtherTones": [
-      "ka_read"
+      "ka_read",
+      "ka_to_curl_or_fold_something"
      ]
     },
     {
@@ -7446,6 +7584,7 @@
     "o_gbona_hot",
     "ounje_food",
     "gbona_hot",
+    "jowo_please",
     "o_himherit",
     "fi_to_use_something_to_do_something_else"
    ],
@@ -7465,7 +7604,7 @@
     },
     {
      "text": "jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "dúró",
@@ -7523,7 +7662,8 @@
     "gbo_to_bark",
     "aja_dog",
     "n_is",
-    "ni_at"
+    "ni_at",
+    "ale_evening"
    ],
    "wordInKit": true,
    "tokens": [
@@ -7553,7 +7693,7 @@
     },
     {
      "text": "alẹ́",
-     "kitId": null
+     "kitId": "ale_evening"
     }
    ],
    "wordInText": "exact",
@@ -7897,6 +8037,8 @@
    "wordId": "oko_panapana_firetruck",
    "wordIds": [
     "oko_panapana_firetruck",
+    "oko_vehicle",
+    "panapana_firefighter",
     "de_cover",
     "wa_come",
     "ina_fire"
@@ -7905,14 +8047,11 @@
    "tokens": [
     {
      "text": "Ọkọ̀",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "oko_husband"
-     ]
+     "kitId": "oko_vehicle"
     },
     {
      "text": "panápaná",
-     "kitId": null
+     "kitId": "panapana_firefighter"
     },
     {
      "text": "náà",
@@ -8556,7 +8695,8 @@
    "wordId": "iyan_pounded_yam",
    "wordIds": [
     "iyan_pounded_yam",
-    "mo_i"
+    "mo_i",
+    "je_eat"
    ],
    "wordInKit": true,
    "tokens": [
@@ -8574,10 +8714,7 @@
     },
     {
      "text": "jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     },
     {
      "text": "Iyán",
@@ -8957,7 +9094,9 @@
     "ika_owo_finger",
     "ma_not",
     "se_to_do",
+    "toka_point",
     "si_toward",
+    "ika_finger",
     "owo_hand"
    ],
    "wordInKit": true,
@@ -8972,7 +9111,7 @@
     },
     {
      "text": "tọ́ka",
-     "kitId": null
+     "kitId": "toka_point"
     },
     {
      "text": "sí",
@@ -8992,7 +9131,7 @@
     },
     {
      "text": "ìka",
-     "kitId": null
+     "kitId": "ika_finger"
     },
     {
      "text": "ọwọ́",
@@ -9646,7 +9785,8 @@
      "text": "ka",
      "kitId": null,
      "sameLettersOtherTones": [
-      "ka_read"
+      "ka_read",
+      "ka_to_curl_or_fold_something"
      ]
     },
     {
@@ -9957,6 +10097,7 @@
    "wordIds": [
     "olu-_non_productive_agent",
     "n_is",
+    "ko_negation",
     "omo_child"
    ],
    "wordInKit": true,
@@ -9971,11 +10112,7 @@
     },
     {
      "text": "kọ́",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ko_recite",
-      "ko_write"
-     ]
+     "kitId": "ko_negation"
     },
     {
      "text": "àwọn",
@@ -10779,7 +10916,8 @@
     "oko_ayokele_car",
     "baba_father",
     "mi_my",
-    "ni_at"
+    "ni_at",
+    "oko_vehicle"
    ],
    "wordInKit": true,
    "tokens": [
@@ -10797,10 +10935,7 @@
     },
     {
      "text": "ọkọ̀",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "oko_husband"
-     ]
+     "kitId": "oko_vehicle"
     },
     {
      "text": "ayọ́kẹ́lẹ́",
@@ -10961,7 +11096,8 @@
    "wordId": "ounje_food",
    "wordIds": [
     "ounje_food",
-    "mo_i"
+    "mo_i",
+    "je_eat"
    ],
    "wordInKit": true,
    "tokens": [
@@ -10979,10 +11115,7 @@
     },
     {
      "text": "jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     },
     {
      "text": "oúnjẹ",
@@ -11011,7 +11144,7 @@
    "captureFault": null,
    "checks": [],
    "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensSpelledInKit": true
   },
   {
    "id": "4474a7c2-6588-4000-841e-3446f90bc398",
@@ -11082,7 +11215,8 @@
    "wordId": "isu_yam",
    "wordIds": [
     "isu_yam",
-    "mo_i"
+    "mo_i",
+    "je_eat"
    ],
    "wordInKit": true,
    "tokens": [
@@ -11100,10 +11234,7 @@
     },
     {
      "text": "jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     },
     {
      "text": "iṣu",
@@ -11131,7 +11262,7 @@
    "captureFault": null,
    "checks": [],
    "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensSpelledInKit": true
   },
   {
    "id": "eeb8687d-7f1b-4cf1-ab01-4e3378cd392b",
@@ -11504,8 +11635,7 @@
    "gloss": "we are no longer fighting",
    "wordId": "mo_against",
    "wordIds": [
-    "mo_against",
-    "ko_meet"
+    "mo_against"
    ],
    "wordInKit": true,
    "tokens": [
@@ -11519,7 +11649,11 @@
     },
     {
      "text": "kò",
-     "kitId": "ko_meet"
+     "kitId": null,
+     "kitCandidates": [
+      "ko_meet",
+      "ko_not"
+     ]
     },
     {
      "text": "jà",
@@ -12152,7 +12286,8 @@
    "wordId": "iresi_rice",
    "wordIds": [
     "iresi_rice",
-    "mo_i"
+    "mo_i",
+    "je_eat"
    ],
    "wordInKit": true,
    "tokens": [
@@ -12170,10 +12305,7 @@
     },
     {
      "text": "jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     },
     {
      "text": "ìrẹsì",
@@ -14110,6 +14242,7 @@
    "wordId": "esi_answer",
    "wordIds": [
     "esi_answer",
+    "jowo_please",
     "fun_give",
     "mi_my",
     "ni_at"
@@ -14118,7 +14251,7 @@
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "fún",
@@ -14225,13 +14358,14 @@
    "wordId": "ferese_window",
    "wordIds": [
     "ferese_window",
+    "jowo_please",
     "si_open"
    ],
    "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "ṣí",
@@ -16215,6 +16349,7 @@
    "wordIds": [
     "okunrin_man",
     "n_is",
+    "ko_negation",
     "omo_child",
     "ni_at"
    ],
@@ -16234,11 +16369,7 @@
     },
     {
      "text": "kọ́",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ko_recite",
-      "ko_write"
-     ]
+     "kitId": "ko_negation"
     },
     {
      "text": "àwọn",
@@ -16803,7 +16934,8 @@
      "text": "ka",
      "kitId": null,
      "sameLettersOtherTones": [
-      "ka_read"
+      "ka_read",
+      "ka_to_curl_or_fold_something"
      ]
     },
     {
@@ -16956,7 +17088,9 @@
    "wordIds": [
     "ge_je_bite",
     "omo_child",
-    "ge_cut"
+    "ge_cut",
+    "eran_meat",
+    "je_eat"
    ],
    "wordInKit": false,
    "tokens": [
@@ -16974,14 +17108,11 @@
     },
     {
      "text": "ẹran",
-     "kitId": null
+     "kitId": "eran_meat"
     },
     {
      "text": "jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     }
    ],
    "wordInText": "no",
@@ -17133,13 +17264,14 @@
    "wordId": "ran_lowo_help",
    "wordIds": [
     "ran_lowo_help",
+    "jowo_please",
     "ran_shine"
    ],
    "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "ràn",
@@ -17304,7 +17436,8 @@
     "de_cover",
     "baba_father",
     "ile_home",
-    "ni_at"
+    "ni_at",
+    "ale_evening"
    ],
    "wordInKit": true,
    "tokens": [
@@ -17326,7 +17459,7 @@
     },
     {
      "text": "alẹ́",
-     "kitId": null
+     "kitId": "ale_evening"
     }
    ],
    "wordInText": "exact",
@@ -17348,8 +17481,8 @@
    "syllablesPerSecond": 4.12,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "af7b623a-9952-4f04-817b-038c24f0101b",
@@ -17359,6 +17492,7 @@
    "wordId": "pade_shut",
    "wordIds": [
     "pade_shut",
+    "jowo_please",
     "ikoko_pot",
     "de_cover"
    ],
@@ -17366,7 +17500,7 @@
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "pa",
@@ -17474,7 +17608,6 @@
     "ife_love",
     "fun_give",
     "omo_child",
-    "ko_meet",
     "ni_at"
    ],
    "wordInKit": true,
@@ -17505,7 +17638,11 @@
     },
     {
      "text": "kò",
-     "kitId": "ko_meet"
+     "kitId": null,
+     "kitCandidates": [
+      "ko_meet",
+      "ko_not"
+     ]
     },
     {
      "text": "ní",
@@ -17547,13 +17684,14 @@
    "wordId": "si_open",
    "wordIds": [
     "si_open",
+    "jowo_please",
     "ilekun_door"
    ],
    "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "ṣí",
@@ -17722,13 +17860,14 @@
    "wordId": "fa_to_pull",
    "wordIds": [
     "fa_to_pull",
+    "jowo_please",
     "wa_come"
    ],
    "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "fà",
@@ -17906,13 +18045,14 @@
    "gloss": "Please, help me.",
    "wordId": "ran_shine",
    "wordIds": [
-    "ran_shine"
+    "ran_shine",
+    "jowo_please"
    ],
    "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "ràn",
@@ -20018,7 +20158,11 @@
    "tokens": [
     {
      "text": "Kò",
-     "kitId": "ko_meet"
+     "kitId": "ko_meet",
+     "kitCandidates": [
+      "ko_meet",
+      "ko_not"
+     ]
     },
     {
      "text": "lọ",
@@ -20128,7 +20272,8 @@
    "wordId": "duro_stop",
    "wordIds": [
     "duro_stop",
-    "ni_at"
+    "ni_at",
+    "ila_mark"
    ],
    "wordInKit": false,
    "tokens": [
@@ -20150,7 +20295,7 @@
     },
     {
      "text": "ìlà",
-     "kitId": null
+     "kitId": "ila_mark"
     }
    ],
    "wordInText": "exact",
@@ -20183,13 +20328,14 @@
    "wordId": "yi_swing",
    "wordIds": [
     "yi_swing",
+    "jowo_please",
     "si_toward"
    ],
    "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "yí",
@@ -21331,8 +21477,7 @@
     "owo_money",
     "lori_atop",
     "ohun_thing",
-    "ti_when",
-    "ko_meet"
+    "ti_when"
    ],
    "wordInKit": true,
    "tokens": [
@@ -21370,7 +21515,11 @@
     },
     {
      "text": "kò",
-     "kitId": "ko_meet"
+     "kitId": null,
+     "kitCandidates": [
+      "ko_meet",
+      "ko_not"
+     ]
     },
     {
      "text": "ṣe",
@@ -21744,16 +21893,14 @@
    "wordId": "temi_mine",
    "wordIds": [
     "temi_mine",
+    "oko_vehicle",
     "je_to_be"
    ],
    "wordInKit": false,
    "tokens": [
     {
      "text": "Ọkọ̀",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "oko_husband"
-     ]
+     "kitId": "oko_vehicle"
     },
     {
      "text": "ayọ́kẹ́lẹ́",
@@ -22359,6 +22506,7 @@
     "iho_imu_nostril",
     "o_himherit",
     "fi_to_use_something_to_do_something_else",
+    "ika_finger",
     "owo_hand",
     "imu_nose"
    ],
@@ -22374,7 +22522,7 @@
     },
     {
      "text": "ìka",
-     "kitId": null
+     "kitId": "ika_finger"
     },
     {
      "text": "ọwọ́",
@@ -23513,6 +23661,7 @@
     "nita_outside",
     "e_you",
     "je_to_be",
+    "ka_to_curl_or_fold_something",
     "ile_home"
    ],
    "wordInKit": true,
@@ -23527,10 +23676,7 @@
     },
     {
      "text": "ká",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ka_read"
-     ]
+     "kitId": "ka_to_curl_or_fold_something"
     },
     {
      "text": "pàdé",
@@ -23710,7 +23856,8 @@
    "wordId": "nibe_there",
    "wordIds": [
     "nibe_there",
-    "n_is"
+    "n_is",
+    "ko_negation"
    ],
    "wordInKit": true,
    "tokens": [
@@ -23724,11 +23871,7 @@
     },
     {
      "text": "kọ́",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ko_recite",
-      "ko_write"
-     ]
+     "kitId": "ko_negation"
     },
     {
      "text": "ẹ̀kọ́",
@@ -24219,6 +24362,7 @@
    "wordIds": [
     "ounje_aaro_breakfast",
     "mo_i",
+    "je_eat",
     "ounje_food",
     "mi_my"
    ],
@@ -24238,10 +24382,7 @@
     },
     {
      "text": "jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     },
     {
      "text": "oúnjẹ",
@@ -24287,7 +24428,8 @@
    "wordIds": [
     "ounje_ale_dinner",
     "mama_mother",
-    "ounje_food"
+    "ounje_food",
+    "ale_evening"
    ],
    "wordInKit": false,
    "tokens": [
@@ -24313,7 +24455,7 @@
     },
     {
      "text": "alẹ́",
-     "kitId": null
+     "kitId": "ale_evening"
     }
    ],
    "wordInText": "exact",
@@ -24348,6 +24490,7 @@
     "ounje_osan_lunch",
     "mo_i",
     "n_is",
+    "je_eat",
     "ounje_food",
     "ni_at",
     "agogo_bell"
@@ -24368,10 +24511,7 @@
     },
     {
      "text": "jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     },
     {
      "text": "oúnjẹ",
@@ -25707,10 +25847,9 @@
     "rara_no",
     "o_himherit",
     "wa_drive",
-    "ko_meet",
     "si_toward"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ṣé",
@@ -25733,11 +25872,15 @@
     },
     {
      "text": "Rárá",
-     "kitId": null
+     "kitId": "rara_no"
     },
     {
      "text": "kò",
-     "kitId": "ko_meet"
+     "kitId": null,
+     "kitCandidates": [
+      "ko_meet",
+      "ko_not"
+     ]
     },
     {
      "text": "sí",
@@ -25778,14 +25921,17 @@
    "wordId": "ko_not",
    "wordIds": [
     "ko_not",
-    "ko_meet",
     "jeun_eat"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Kò",
-     "kitId": "ko_meet"
+     "kitId": "ko_not",
+     "kitCandidates": [
+      "ko_meet",
+      "ko_not"
+     ]
     },
     {
      "text": "fẹ́",
@@ -25830,15 +25976,14 @@
    "wordIds": [
     "beeko_no",
     "oro_word",
-    "ko_meet",
     "ri_see",
     "bee_like_that"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Bẹ́ẹ̀kọ́",
-     "kitId": null
+     "kitId": "beeko_no"
     },
     {
      "text": "ọ̀rọ̀",
@@ -25850,7 +25995,11 @@
     },
     {
      "text": "kò",
-     "kitId": "ko_meet"
+     "kitId": null,
+     "kitCandidates": [
+      "ko_meet",
+      "ko_not"
+     ]
     },
     {
      "text": "rí",
@@ -25893,7 +26042,7 @@
     "ko_negation",
     "n_is"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Olùkọ́",
@@ -25905,11 +26054,7 @@
     },
     {
      "text": "kọ́",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ko_recite",
-      "ko_write"
-     ]
+     "kitId": "ko_negation"
     },
     {
      "text": "àwọn",
@@ -25955,11 +26100,11 @@
     "ni_at",
     "omi_water"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "fún",
@@ -26002,8 +26147,8 @@
    "checks": [
     "slow for its length: perhaps more than one attempt, or noise kept"
    ],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "c00945b1-4a56-4bd9-ba9e-17c4294d7b6a",
@@ -26081,7 +26226,7 @@
     "fun_give",
     "omi_water"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ife",
@@ -26093,10 +26238,7 @@
     },
     {
      "text": "kún",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "kun_growl"
-     ]
+     "kitId": "kun_full"
     },
     {
      "text": "fún",
@@ -26138,14 +26280,11 @@
     "ka_to_curl_or_fold_something",
     "aso_cloth"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ká",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ka_read"
-     ]
+     "kitId": "ka_to_curl_or_fold_something"
     },
     {
      "text": "aṣọ",
@@ -26188,14 +26327,11 @@
     "oko_vehicle",
     "ile_home"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ọkọ̀",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "oko_husband"
-     ]
+     "kitId": "oko_vehicle"
     },
     {
      "text": "náà",
@@ -26244,7 +26380,8 @@
    "wordIds": [
     "akero_passenger",
     "n_is",
-    "ni_at"
+    "ni_at",
+    "oko_vehicle"
    ],
    "wordInKit": false,
    "tokens": [
@@ -26274,10 +26411,7 @@
     },
     {
      "text": "ọkọ̀",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "oko_husband"
-     ]
+     "kitId": "oko_vehicle"
     }
    ],
    "wordInText": "exact",
@@ -26311,11 +26445,11 @@
     "panapana_firefighter",
     "n_is"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Panápaná",
-     "kitId": null
+     "kitId": "panapana_firefighter"
     },
     {
      "text": "ń",
@@ -26378,7 +26512,8 @@
     "eru_load",
     "o_himherit",
     "gbe_put",
-    "sinu_into"
+    "sinu_into",
+    "oko_vehicle"
    ],
    "wordInKit": false,
    "tokens": [
@@ -26404,10 +26539,7 @@
     },
     {
      "text": "ọkọ̀",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "oko_husband"
-     ]
+     "kitId": "oko_vehicle"
     }
    ],
    "wordInText": "other tones",
@@ -26443,6 +26575,7 @@
    "wordId": "oko_ofuurufu_airplane",
    "wordIds": [
     "oko_ofuurufu_airplane",
+    "oko_vehicle",
     "ofuurufu_sky",
     "n_is",
     "fo_jump",
@@ -26453,10 +26586,7 @@
    "tokens": [
     {
      "text": "Ọkọ̀",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "oko_husband"
-     ]
+     "kitId": "oko_vehicle"
     },
     {
      "text": "òfuurufú",
@@ -26602,18 +26732,16 @@
    "wordId": "oko_oju_irin_train",
    "wordIds": [
     "oko_oju_irin_train",
+    "oko_vehicle",
     "oju_eye",
     "irin_iron",
     "de_cover"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ọkọ̀",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "oko_husband"
-     ]
+     "kitId": "oko_vehicle"
     },
     {
      "text": "ojú",
@@ -26637,7 +26765,9 @@
     }
    ],
    "wordInText": "exact",
-   "kitPhrases": [],
+   "kitPhrases": [
+    "oko_oju_irin_train"
+   ],
    "syllables": 12,
    "voice": "femi.o",
    "person": "Femi",
@@ -26734,7 +26864,7 @@
     "ni_at",
     "oja_market"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ìyá",
@@ -26750,7 +26880,7 @@
     },
     {
      "text": "ẹran",
-     "kitId": null
+     "kitId": "eran_meat"
     },
     {
      "text": "ní",
@@ -26777,8 +26907,8 @@
    "syllablesPerSecond": 3.54,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "9e40d28d-5ab3-4498-bed2-7b811d8668f7",
@@ -26790,14 +26920,11 @@
     "je_eat",
     "ounje_food"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     },
     {
      "text": "oúnjẹ",
@@ -26842,7 +26969,7 @@
     "ara_body",
     "ni_at"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "A",
@@ -26878,7 +27005,7 @@
     },
     {
      "text": "alẹ́",
-     "kitId": null
+     "kitId": "ale_evening"
     }
    ],
    "wordInText": "exact",
@@ -26972,7 +27099,8 @@
    "wordId": "agbado_maize",
    "wordIds": [
     "agbado_maize",
-    "mo_i"
+    "mo_i",
+    "je_eat"
    ],
    "wordInKit": false,
    "tokens": [
@@ -26990,10 +27118,7 @@
     },
     {
      "text": "jẹ",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "je_to_be"
-     ]
+     "kitId": "je_eat"
     },
     {
      "text": "àgbàdo",
@@ -27032,13 +27157,14 @@
    "wordId": "tete_early",
    "wordIds": [
     "tete_early",
+    "jowo_please",
     "wa_come"
    ],
    "wordInKit": false,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "tètè",
@@ -27082,7 +27208,7 @@
     "je_to_be",
     "ninu_inside"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ìtàn",
@@ -27093,7 +27219,7 @@
     },
     {
      "text": "àtètèdáyé",
-     "kitId": null
+     "kitId": "atetedaye_created_first"
     },
     {
      "text": "jẹ́",
@@ -27158,7 +27284,7 @@
     "ege_cassava",
     "si_toward"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Àgbẹ̀",
@@ -27174,7 +27300,7 @@
     },
     {
      "text": "ẹ̀gẹ́",
-     "kitId": null
+     "kitId": "ege_cassava"
     },
     {
      "text": "sí",
@@ -27278,7 +27404,7 @@
     "gure_waterleaf",
     "fi_to_use_something_to_do_something_else"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "A",
@@ -27294,7 +27420,7 @@
     },
     {
      "text": "gúre",
-     "kitId": null
+     "kitId": "gure_waterleaf"
     },
     {
      "text": "se",
@@ -27342,7 +27468,7 @@
     "si_toward",
     "owo_hand"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ó",
@@ -27357,7 +27483,7 @@
     },
     {
      "text": "ẹ̀gbà",
-     "kitId": null
+     "kitId": "egba_jewelry"
     },
     {
      "text": "sí",
@@ -27470,7 +27596,7 @@
     "ori_head",
     "ibusun_bed"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ó",
@@ -27478,10 +27604,7 @@
     },
     {
      "text": "tẹ́",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "te_press"
-     ]
+     "kitId": "te_spread"
     },
     {
      "text": "aṣọ",
@@ -27536,9 +27659,10 @@
     "ika_finger",
     "e_you",
     "je_to_be",
+    "ka_to_curl_or_fold_something",
     "owo_hand"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ẹ",
@@ -27550,21 +27674,19 @@
     },
     {
      "text": "ká",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "ka_read"
-     ]
+     "kitId": "ka_to_curl_or_fold_something"
     },
     {
      "text": "ka",
      "kitId": null,
      "sameLettersOtherTones": [
-      "ka_read"
+      "ka_read",
+      "ka_to_curl_or_fold_something"
      ]
     },
     {
      "text": "ìka",
-     "kitId": null
+     "kitId": "ika_finger"
     },
     {
      "text": "ọwọ́",
@@ -27615,10 +27737,11 @@
     "ahon_tongue",
     "o_himherit",
     "fi_to_use_something_to_do_something_else",
+    "to_straight",
     "ounje_food",
     "wo_to_look"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ó",
@@ -27630,14 +27753,11 @@
     },
     {
      "text": "ahọ́n",
-     "kitId": null
+     "kitId": "ahon_tongue"
     },
     {
      "text": "tọ́",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "to_urinate"
-     ]
+     "kitId": "to_straight"
     },
     {
      "text": "oúnjẹ",
@@ -27668,8 +27788,8 @@
    "syllablesPerSecond": 3.2,
    "captureFault": null,
    "checks": [],
-   "allTokensInKit": false,
-   "allTokensSpelledInKit": false
+   "allTokensInKit": true,
+   "allTokensSpelledInKit": true
   },
   {
    "id": "b37c4cf6-03af-4812-a95a-e93ce9ce485f",
@@ -27738,7 +27858,7 @@
     "mo_i",
     "ri_see"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Mo",
@@ -27750,7 +27870,7 @@
     },
     {
      "text": "ọ̀pọ̀lọ́",
-     "kitId": null
+     "kitId": "opolo_frog"
     },
     {
      "text": "lẹ́gbẹ̀ẹ́",
@@ -27794,7 +27914,7 @@
     "omo_child",
     "n_is"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ọmọ",
@@ -27810,7 +27930,10 @@
     },
     {
      "text": "lá",
-     "kitId": null
+     "kitId": null,
+     "sameLettersOtherTones": [
+      "la_big"
+     ]
     },
     {
      "text": "oyin",
@@ -27930,7 +28053,7 @@
     "yii_this",
     "ni_at"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Aṣọ",
@@ -27946,7 +28069,7 @@
     },
     {
      "text": "ìlà",
-     "kitId": null
+     "kitId": "ila_mark"
     },
     {
      "text": "dúdú",
@@ -28048,7 +28171,7 @@
     "ni_at",
     "owo_money"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Mo",
@@ -28134,7 +28257,7 @@
     "-ni-_interfix",
     "agba_adult"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Àgbà",
@@ -28188,7 +28311,7 @@
    "wordIds": [
     "on-_agent_prefix"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "òǹkà",
@@ -28227,7 +28350,7 @@
    "wordIds": [
     "-bi-_infix"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "-bí-",
@@ -28309,7 +28432,7 @@
     "ri_see",
     "ile_home"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Mo",
@@ -28321,7 +28444,7 @@
     },
     {
      "text": "asín",
-     "kitId": null
+     "kitId": "asin_shrew"
     },
     {
      "text": "lẹ́gbẹ̀ẹ́",
@@ -28367,7 +28490,7 @@
     "olongbo_cat",
     "n_is"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ológbò",
@@ -28383,7 +28506,7 @@
     },
     {
      "text": "èkúté",
-     "kitId": null
+     "kitId": "ekute_rodent"
     }
    ],
    "wordInText": "exact",
@@ -28416,13 +28539,15 @@
    "wordId": "to_straight",
    "wordIds": [
     "to_straight",
-    "se_to_do"
+    "jowo_please",
+    "se_to_do",
+    "ila_mark"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Jọ̀wọ́",
-     "kitId": null
+     "kitId": "jowo_please"
     },
     {
      "text": "ṣe",
@@ -28438,7 +28563,7 @@
     },
     {
      "text": "ìlà",
-     "kitId": null
+     "kitId": "ila_mark"
     },
     {
      "text": "náà",
@@ -28450,10 +28575,7 @@
     },
     {
      "text": "tọ́",
-     "kitId": null,
-     "sameLettersOtherTones": [
-      "to_urinate"
-     ]
+     "kitId": "to_straight"
     }
    ],
    "wordInText": "exact",
@@ -28492,7 +28614,7 @@
     "si_toward",
     "ile_home"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Ó",
@@ -28500,7 +28622,7 @@
     },
     {
      "text": "tọ́ka",
-     "kitId": null
+     "kitId": "toka_point"
     },
     {
      "text": "sí",
@@ -28547,11 +28669,12 @@
    "wordId": "atoka_carrot",
    "wordIds": [
     "atoka_carrot",
+    "toka_point",
     "si_toward",
     "aworan_picture",
     "wa_drive"
    ],
-   "wordInKit": false,
+   "wordInKit": true,
    "tokens": [
     {
      "text": "Olùkọ́",
@@ -28563,7 +28686,7 @@
     },
     {
      "text": "atọ́ka",
-     "kitId": null
+     "kitId": "atoka_carrot"
     },
     {
      "text": "láti",
@@ -28571,7 +28694,7 @@
     },
     {
      "text": "tọ́ka",
-     "kitId": null
+     "kitId": "toka_point"
     },
     {
      "text": "sí",

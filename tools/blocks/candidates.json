@@ -1,5 +1,5 @@
 {
- "builtAt": "2027-01-01T20:10:13.266Z",
+ "builtAt": "2027-01-01T20:17:37.183Z",
  "note": "Candidates for a person to confirm. Nothing here is an answer. Set \"decision\" to the index of the right candidate, \"none\" (the word has no parts), or \"other\" with the parts written out. Shape-rule candidates are often wrong (see mining_report.json).",
  "credit": "Candidates from \"wiktionary-template\" and \"wiktionary-prose\", and the glosses of their parts, come from Wiktionary (en.wiktionary.org) by way of kaikki.org: Creative Commons Attribution-ShareAlike 4.0. Keep this credit with them.",
  "undecided": [
@@ -1344,6 +1344,79 @@
     }
    ],
    "decision": null
+  },
+  {
+   "id": "ale_evening",
+   "display": "alẹ́",
+   "gloss": "evening, night (7pm to 10pm)",
+   "hasPicture": false,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "a-",
+       "gloss": "non-gerundive nominalizing prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "lẹ́",
+       "gloss": "to approach the night, to be at dusk",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: evening, night (7pm to 10pm)",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "ila_mark",
+   "display": "ìlà",
+   "gloss": "mark, line; facial marks",
+   "hasPicture": false,
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "ì-",
+       "gloss": "nominalizing prefix",
+       "bound": true,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      },
+      {
+       "form": "là",
+       "gloss": "to cut, to divide, to separate, to slice",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "noun: mark",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": true,
+     "alsoFrom": [
+      "wiktionary-template",
+      "prefix+verb"
+     ]
+    }
+   ],
+   "decision": null
   }
  ],
  "noPartsVoteButACandidateExists": [
@@ -1601,9 +1674,9 @@
        "form": "jẹ",
        "gloss": "to eat",
        "bound": false,
-       "kitId": null,
-       "hasAudio": false,
-       "sameSpellingInKit": 0
+       "kitId": "je_eat",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
       },
       {
        "form": "ohun",
@@ -2312,6 +2385,194 @@
     }
    ],
    "decision": null
+  },
+  {
+   "id": "rara_no",
+   "display": "rárá",
+   "gloss": "no",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "verb+noun",
+     "parts": [
+      {
+       "form": "rá",
+       "gloss": "to crawl",
+       "bound": false,
+       "kitId": "ra_crawl",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ara",
+       "gloss": "body",
+       "bound": false,
+       "kitId": "ara_body",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the a is dropped; a tone differs",
+     "lettersExplained": true
+    },
+    {
+     "source": "reduplication",
+     "parts": [
+      {
+       "form": "rá",
+       "gloss": "to crawl",
+       "bound": false,
+       "kitId": "ra_crawl",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "rá",
+       "gloss": "to crawl",
+       "bound": false,
+       "kitId": "ra_crawl",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the same piece twice",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "jowo_please",
+   "display": "jọ̀wọ́",
+   "gloss": "please",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "verb+noun",
+     "parts": [
+      {
+       "form": "já",
+       "gloss": "to pluck off (usually referring to fruit or leaves)",
+       "bound": false,
+       "kitId": "ja_to_pluck_off",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "ọwọ́",
+       "gloss": "hand",
+       "bound": false,
+       "kitId": "owo_hand",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the á is dropped; a tone differs",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "oko_vehicle",
+   "display": "ọkọ̀",
+   "gloss": "vehicle",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ọ-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "o-_dot_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "kọ̀",
+       "gloss": "to refuse, reject",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "egba_jewelry",
+   "display": "ẹ̀gbà",
+   "gloss": "jewelry, bracelet",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "ẹ̀-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "e-_dot_low_nominalizing_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "gbà",
+       "gloss": "to take, accept",
+       "bound": false,
+       "kitId": "gba_to_take",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "the verb is a kit word",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "asin_shrew",
+   "display": "asín",
+   "gloss": "shrew; (in particular) Nigerian shrew",
+   "hasPicture": false,
+   "databaseSays": "no parts",
+   "candidates": [
+    {
+     "source": "prefix+verb",
+     "parts": [
+      {
+       "form": "a-",
+       "gloss": "noun-making prefix",
+       "bound": true,
+       "kitId": "a-_agent_prefix",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      },
+      {
+       "form": "sín",
+       "gloss": "to incise the body (usually in the process of traditional rituals)",
+       "bound": false,
+       "kitId": null,
+       "hasAudio": false,
+       "sameSpellingInKit": 0
+      }
+     ],
+     "note": "the verb is a Wiktionary verb",
+     "lettersExplained": true
+    }
+   ],
+   "decision": null
   }
  ],
  "databaseDiffersFromWiktionary": [
@@ -2329,9 +2590,9 @@
        "form": "ọkọ̀",
        "gloss": "vehicle",
        "bound": false,
-       "kitId": null,
-       "hasAudio": false,
-       "sameSpellingInKit": 0
+       "kitId": "oko_vehicle",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
       },
       {
        "form": "ayọ́kẹ́lẹ́",
@@ -2695,6 +2956,32 @@
      "note": "verb: to help",
      "wiktionarySenseAgreesWithKitGloss": true,
      "lettersExplained": true
+    }
+   ],
+   "decision": null
+  },
+  {
+   "id": "panapana_firefighter",
+   "display": "panápaná",
+   "gloss": "firefighter",
+   "hasPicture": false,
+   "databaseSays": "paná + paná",
+   "candidates": [
+    {
+     "source": "wiktionary-template",
+     "parts": [
+      {
+       "form": "paná",
+       "gloss": "to extinguish a fire",
+       "bound": false,
+       "kitId": "pana_extinguish_fire",
+       "hasAudio": true,
+       "sameSpellingInKit": 1
+      }
+     ],
+     "note": "noun: firefighter",
+     "wiktionarySenseAgreesWithKitGloss": true,
+     "lettersExplained": false
     }
    ],
    "decision": null

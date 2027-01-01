@@ -4,7 +4,7 @@
  "totals": {
   "intents": 20,
   "forms": 39,
-  "clipsNeeded": 68
+  "clipsNeeded": 62
  },
  "intents": [
   {
@@ -324,15 +324,15 @@
    "intent": "Please, to a friend or a child",
    "slug": "please",
    "demandRank": 8,
-   "status": "RECORDING NEEDED: no page is generated",
+   "status": "all forms held: a page can be specified",
    "note": "The please page is live with the form that carries ẹ. The bare word is heard inside three recorded sentences but has no take of its own.",
    "forms": [
     {
      "display": "jọ̀wọ́",
      "role": "please",
      "source": "content/parts.json; search-demand.md row 8",
-     "status": "recording needed",
-     "inKit": false,
+     "status": "held in the kit",
+     "inKit": true,
      "dictionaryEntry": "in the database, recorded, not in the kit",
      "heardInsideRecordedSentences": [
       {
@@ -351,16 +351,10 @@
        "gloss": "The food is hot; please wait a little for it to cool down."
       }
      ],
-     "clipsNeeded": [
-      "jọ̀wọ́ (natural take)",
-      "jọ̀wọ́ (slow take, syllable by syllable)"
-     ]
+     "clipsNeeded": []
     }
    ],
-   "clipsNeeded": [
-    "jọ̀wọ́ (natural take)",
-    "jọ̀wọ́ (slow take, syllable by syllable)"
-   ]
+   "clipsNeeded": []
   },
   {
    "intent": "Wife",
@@ -469,15 +463,15 @@
    "intent": "No",
    "slug": "yes-and-no",
    "demandRank": 14,
-   "status": "RECORDING NEEDED: no page is generated",
+   "status": "all forms held: a page can be specified",
    "forms": [
     {
      "display": "rárá",
      "role": "no",
      "source": "search-demand.md row 14",
-     "status": "recording needed",
-     "inKit": false,
-     "dictionaryEntry": "no entry found in parts.json",
+     "status": "held in the kit",
+     "inKit": true,
+     "dictionaryEntry": "in the kit",
      "heardInsideRecordedSentences": [
       {
        "id": "9dcaf2b0-66ef-43e7-b11b-69788e24a477",
@@ -485,16 +479,10 @@
        "gloss": "Is he/she at home? No, he/she isn't at home."
       }
      ],
-     "clipsNeeded": [
-      "rárá (natural take)",
-      "rárá (slow take, syllable by syllable)"
-     ]
+     "clipsNeeded": []
     }
    ],
-   "clipsNeeded": [
-    "rárá (natural take)",
-    "rárá (slow take, syllable by syllable)"
-   ]
+   "clipsNeeded": []
   },
   {
    "intent": "Yes",
@@ -588,8 +576,8 @@
      "display": "alẹ́",
      "role": "night, evening",
      "source": "serp-quality.md section 9",
-     "status": "recording needed",
-     "inKit": false,
+     "status": "held in the kit",
+     "inKit": true,
      "dictionaryEntry": "in the database, recorded, not in the kit",
      "heardInsideRecordedSentences": [
       {
@@ -608,17 +596,12 @@
        "gloss": "Mummy has prepared dinner."
       }
      ],
-     "clipsNeeded": [
-      "alẹ́ (natural take)",
-      "alẹ́ (slow take, syllable by syllable)"
-     ]
+     "clipsNeeded": []
     }
    ],
    "clipsNeeded": [
     "ẹ káalẹ́ (natural take)",
-    "ẹ káalẹ́ (slow take, syllable by syllable)",
-    "alẹ́ (natural take)",
-    "alẹ́ (slow take, syllable by syllable)"
+    "ẹ káalẹ́ (slow take, syllable by syllable)"
    ]
   },
   {

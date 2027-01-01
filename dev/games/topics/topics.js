@@ -148,7 +148,7 @@ export const TOPICS = {
     },
   },
   food: {
-    name: 'Food and being hungry', pics: ['iyanplate', 'one-eat-child', 'rice', 'one-drink-child'], line: 'Rice, bread, yam, and how to ask for them.', classes: [81, 88], weeks: [41, 42, 43, 44], inClass: 'food has classes', meet: ['Meet the food', 'Touch each picture and say the word after the voice. Which of them have you eaten?'],
+    name: 'Food and being hungry', world: 'Everything about food', whole: 'Cooking, sharing, the market, drinks and proverbs, in 20 parts', pics: ['iyanplate', 'one-eat-child', 'rice', 'one-drink-child'], line: 'Rice, bread, yam, and how to ask for them.', classes: [81, 88], weeks: [41, 42, 43, 44], inClass: 'food has classes', meet: ['Meet the food', 'Touch each picture and say the word after the voice. Which of them have you eaten?'],
     alone: 'Choose the right-hand level. Say what you want before you look at the English. The lesson shows why you can’t say only “eat” in Yorùbá:',
     levels: {
       1: {

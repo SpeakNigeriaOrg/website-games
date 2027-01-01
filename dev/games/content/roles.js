@@ -103,7 +103,16 @@ export const ROLE = {
   "ma_se_do_not": "chunk",
   "nle_hi": "chunk",
   "e_nle_hello": "chunk",
+  "rara_no": "grammar",
+  "ko_not": "grammar",
+  "ko_negation": "grammar",
+  "la_big": "fossil",
+  "-ni-_to_have": "affix",
+  "-ni-_interfix": "affix",
+  "on-_agent_prefix": "affix",
+  "-bi-_infix": "affix",
 };
 export const LABELS = {
   "alupupu_motorcycle": ["dated"],
+  "la_big": ["obsolete"],
 };

@@ -1,61 +1,61 @@
 {
- "builtAt": "2027-01-01T20:10:12.995Z",
- "kitBuiltAt": "2027-01-01T20:10:06.389Z",
- "decompositionsFrom": "content/parts.json (database, 2027-01-01T20:09:22.615Z)",
- "kitWords": 391,
- "decomposed": 120,
- "withTwoOrMoreParts": 115,
+ "builtAt": "2027-01-01T20:17:36.652Z",
+ "kitBuiltAt": "2027-01-01T20:17:27.334Z",
+ "decompositionsFrom": "content/parts.json (database, 2027-01-01T20:17:30.127Z)",
+ "kitWords": 423,
+ "decomposed": 126,
+ "withTwoOrMoreParts": 121,
  "letters": {
-  "fused": 40,
-  "exact": 61,
+  "fused": 42,
+  "exact": 65,
   "uncertain": 17,
   "tone": 2
  },
  "lettersTwoOrMore": {
-  "fused": 40,
-  "exact": 61,
+  "fused": 42,
+  "exact": 65,
   "uncertain": 12,
   "tone": 2
  },
  "spanSource": {
   "aligned": 53,
-  "estimated": 57,
+  "estimated": 63,
   "hand": 5
  },
  "joins": {
-  "elision": 33,
-  "joined": 38,
+  "elision": 35,
+  "joined": 42,
   "assimilation": 3,
-  "phrase": 62,
+  "phrase": 64,
   "harmony": 1,
   "contraction": 7
  },
- "playable": 51,
- "playableWithPicture": 25,
+ "playable": 59,
+ "playableWithPicture": 27,
  "playableBySpan": {
-  "aligned": 25,
-  "estimated": 24,
+  "aligned": 27,
+  "estimated": 30,
   "hand": 2
  },
  "playableByLetters": {
-  "exact": 33,
-  "fused": 18
+  "exact": 39,
+  "fused": 20
  },
- "playableWithAPicturelessPart": 40,
+ "playableWithAPicturelessPart": 47,
  "firstReason": {
-  "a part: no recording": 26,
-  "playable": 51,
-  "a part: take flagged": 24,
+  "a part: no recording": 22,
+  "playable": 59,
+  "a part: take flagged": 25,
   "stretch not believable": 5,
-  "letters not explained": 4,
+  "letters not explained": 5,
   "one source only (a derivation, not parts joined)": 5,
   "held back": 4,
   "the parts fill the same syllable: nothing to pull apart by ear": 1
  },
  "everyReason": {
   "whole: take flagged": 12,
-  "a part has no recording": 33,
-  "a part's take is flagged": 14,
+  "a part has no recording": 29,
+  "a part's take is flagged": 15,
   "letters not explained": 17,
   "one source only": 5,
   "held back": 4,
@@ -71,11 +71,15 @@
   "fi hàn (estimated): hàn 90 ms long, 10 ms of it sound",
   "dìmọ́ (estimated): mọ́ 20 ms long, 0 ms of it sound"
  ],
- "blockedOnlyByMissingRecordings": 20,
+ "blockedOnlyByMissingRecordings": 17,
  "recordingsThatCompleteAWordAlone": {
   "inú ()": [
    "ìjàpá inú omi",
    "sínú"
+  ],
+  "dá (to create, to make, to initiate, to esta)": [
+   "dáná",
+   "àtètèdáyé"
   ],
   "ẹkún (tears, cry, weeping)": [
    "sunkún"
@@ -83,29 +87,20 @@
   "ẹja (fish)": [
    "pẹja"
   ],
-  "ìka (finger, toe)": [
-   "ìka ọwọ́"
-  ],
   "dẹ̀ (to be soft or tender in texture)": [
    "ẹlẹ́dẹ̀"
   ],
-  "ìlà (mark, line; facial marks)": [
-   "abìlà"
+  "ayọ̀ (joy)": [
+   "ọkọ̀ ayọ́kẹ́lẹ́"
   ],
   "bàbà (dark red color; sorghum or copper)": [
    "ọkà bàbà"
-  ],
-  "dá (to create, to make, to initiate, to esta)": [
-   "dáná"
   ],
   "amóhùnmáwòrán (Television, TV; literally a thing that c)": [
    "ẹ̀rọ amóhùnmáwòrán"
   ],
   "obìnrin (woman, female)": [
    "àbúrò bàbá obìnrin"
-  ],
-  "alẹ́ (evening, night (7pm to 10pm))": [
-   "lálẹ́"
   ],
   "ihò (hole, empty space, cavity)": [
    "ihò etí"
@@ -119,6 +114,16 @@
  },
  "recordInThisOrder": [
   {
+   "record": "da_create",
+   "display": "dá",
+   "gloss": "to create, to make, to initiate, to establish",
+   "completes": [
+    "dáná",
+    "àtètèdáyé"
+   ],
+   "playableAfter": 61
+  },
+  {
    "record": "inu_inside",
    "display": "inú",
    "gloss": "",
@@ -126,7 +131,7 @@
     "ìjàpá inú omi",
     "sínú"
    ],
-   "playableAfter": 53
+   "playableAfter": 63
   },
   {
    "record": "abe_under",
@@ -135,16 +140,7 @@
    "completes": [
     "lábẹ́"
    ],
-   "playableAfter": 54
-  },
-  {
-   "record": "ale_evening",
-   "display": "alẹ́",
-   "gloss": "evening, night (7pm to 10pm)",
-   "completes": [
-    "lálẹ́"
-   ],
-   "playableAfter": 55
+   "playableAfter": 64
   },
   {
    "record": "amohunmaworan_television",
@@ -153,104 +149,7 @@
    "completes": [
     "ẹ̀rọ amóhùnmáwòrán"
    ],
-   "playableAfter": 56
-  },
-  {
-   "record": "baba_dark_red",
-   "display": "bàbà",
-   "gloss": "dark red color; sorghum or copper",
-   "completes": [
-    "ọkà bàbà"
-   ],
-   "playableAfter": 57
-  },
-  {
-   "record": "da_create",
-   "display": "dá",
-   "gloss": "to create, to make, to initiate, to establish",
-   "completes": [
-    "dáná"
-   ],
-   "playableAfter": 58
-  },
-  {
-   "record": "de_soft",
-   "display": "dẹ̀",
-   "gloss": "to be soft or tender in texture",
-   "completes": [
-    "ẹlẹ́dẹ̀"
-   ],
-   "playableAfter": 59
-  },
-  {
-   "record": "eja_fish",
-   "display": "ẹja",
-   "gloss": "fish",
-   "completes": [
-    "pẹja"
-   ],
-   "playableAfter": 60
-  },
-  {
-   "record": "ekun_tears",
-   "display": "ẹkún",
-   "gloss": "tears, cry, weeping",
-   "completes": [
-    "sunkún"
-   ],
-   "playableAfter": 61
-  },
-  {
-   "record": "iho_hole",
-   "display": "ihò",
-   "gloss": "hole, empty space, cavity",
-   "completes": [
-    "ihò etí"
-   ],
-   "playableAfter": 62
-  },
-  {
-   "record": "ika_finger",
-   "display": "ìka",
-   "gloss": "finger, toe",
-   "completes": [
-    "ìka ọwọ́"
-   ],
-   "playableAfter": 63
-  },
-  {
-   "record": "ila_mark",
-   "display": "ìlà",
-   "gloss": "mark, line; facial marks",
-   "completes": [
-    "abìlà"
-   ],
-   "playableAfter": 64
-  },
-  {
-   "record": "obinrin_woman",
-   "display": "obìnrin",
-   "gloss": "woman, female",
-   "completes": [
-    "àbúrò bàbá obìnrin"
-   ],
    "playableAfter": 65
-  },
-  {
-   "record": "sibe_to_there",
-   "display": "síbẹ̀",
-   "gloss": "To there (state of action)",
-   "completes": [
-    "síbẹ̀yẹn"
-   ],
-   "playableAfter": 66
-  },
-  {
-   "record": "oko_vehicle",
-   "display": "ọkọ̀",
-   "gloss": "vehicle",
-   "completes": [],
-   "playableAfter": 66
   },
   {
    "record": "ayo_joy",
@@ -259,23 +158,77 @@
    "completes": [
     "ọkọ̀ ayọ́kẹ́lẹ́"
    ],
+   "playableAfter": 66
+  },
+  {
+   "record": "baba_dark_red",
+   "display": "bàbà",
+   "gloss": "dark red color; sorghum or copper",
+   "completes": [
+    "ọkà bàbà"
+   ],
    "playableAfter": 67
   },
   {
-   "record": "panapana_firefighter",
-   "display": "panápaná",
-   "gloss": "firefighter",
+   "record": "de_soft",
+   "display": "dẹ̀",
+   "gloss": "to be soft or tender in texture",
    "completes": [
-    "ọkọ̀ panápaná"
+    "ẹlẹ́dẹ̀"
    ],
    "playableAfter": 68
+  },
+  {
+   "record": "eja_fish",
+   "display": "ẹja",
+   "gloss": "fish",
+   "completes": [
+    "pẹja"
+   ],
+   "playableAfter": 69
+  },
+  {
+   "record": "ekun_tears",
+   "display": "ẹkún",
+   "gloss": "tears, cry, weeping",
+   "completes": [
+    "sunkún"
+   ],
+   "playableAfter": 70
+  },
+  {
+   "record": "iho_hole",
+   "display": "ihò",
+   "gloss": "hole, empty space, cavity",
+   "completes": [
+    "ihò etí"
+   ],
+   "playableAfter": 71
+  },
+  {
+   "record": "obinrin_woman",
+   "display": "obìnrin",
+   "gloss": "woman, female",
+   "completes": [
+    "àbúrò bàbá obìnrin"
+   ],
+   "playableAfter": 72
+  },
+  {
+   "record": "sibe_to_there",
+   "display": "síbẹ̀",
+   "gloss": "To there (state of action)",
+   "completes": [
+    "síbẹ̀yẹn"
+   ],
+   "playableAfter": 73
   },
   {
    "record": "ko_pack",
    "display": "kó",
    "gloss": "to pack",
    "completes": [],
-   "playableAfter": 68
+   "playableAfter": 73
   },
   {
    "record": "eru_load",
@@ -284,14 +237,14 @@
    "completes": [
     "kẹ́rù"
    ],
-   "playableAfter": 69
+   "playableAfter": 74
   },
   {
    "record": "akara_fried_beans",
    "display": "àkàrà",
    "gloss": "a deep-fried ball made of beans",
    "completes": [],
-   "playableAfter": 69
+   "playableAfter": 74
   },
   {
    "record": "oyinbo_white_person",
@@ -300,14 +253,14 @@
    "completes": [
     "àkàrà òyìnbó"
    ],
-   "playableAfter": 70
+   "playableAfter": 75
   },
   {
    "record": "odo_young",
    "display": "ọ̀dọ́",
    "gloss": "young child or animal; teenager, youth",
    "completes": [],
-   "playableAfter": 70
+   "playableAfter": 75
   },
   {
    "record": "agutan_sheep",
@@ -316,7 +269,7 @@
    "completes": [
     "ọ̀dọ́ àgùtàn"
    ],
-   "playableAfter": 71
+   "playableAfter": 76
   }
  ],
  "blockedOnlyByFlaggedTakes": {
@@ -329,6 +282,9 @@
    "ìran",
    "ìyẹn",
    "àbọ̀"
+  ],
+  "ìlà": [
+   "abìlà"
   ],
   "ọmọ": [
    "ọmọ dáadáa",
@@ -426,14 +382,6 @@
    ]
   },
   {
-   "word": "ọkọ̀ panápaná",
-   "parts": "ọkọ̀ + panápaná",
-   "why": [
-    "ọkọ̀: no recording",
-    "panápaná: no recording"
-   ]
-  },
-  {
    "word": "àkàrà òyìnbó",
    "parts": "àkàrà + Òyìnbó",
    "why": [
@@ -464,13 +412,6 @@
    ]
   },
   {
-   "word": "ìka ọwọ́",
-   "parts": "ìka + ọwọ́",
-   "why": [
-    "ìka: no recording"
-   ]
-  },
-  {
    "word": "orúnkún",
    "parts": "orí + kún",
    "why": [
@@ -497,7 +438,7 @@
    "word": "abìlà",
    "parts": "abi- + ìlà",
    "why": [
-    "ìlà: no recording"
+    "ìlà: take flagged: repair_rejected"
    ]
   },
   {
@@ -584,7 +525,6 @@
    "word": "ọkọ̀ ayọ́kẹ́lẹ́",
    "parts": "ọkọ̀ + ayọ̀ + kẹ́lẹ́",
    "why": [
-    "ọkọ̀: no recording",
     "ayọ̀: no recording"
    ]
   },
@@ -722,7 +662,6 @@
    "word": "ẹ jọ̀ọ́",
    "parts": "ẹ + jọ̀wọ́",
    "why": [
-    "jọ̀wọ́: no recording",
     "letters not explained: the w of jọ̀wọ́ is gone"
    ]
   },
@@ -843,13 +782,6 @@
    ]
   },
   {
-   "word": "lálẹ́",
-   "parts": "ní + alẹ́",
-   "why": [
-    "alẹ́: no recording"
-   ]
-  },
-  {
    "word": "ìyẹn",
    "parts": "ì- + yẹn",
    "why": [
@@ -922,6 +854,13 @@
    "why": [
     "ohun: take flagged: clipping",
     "letters not explained: the h of ohun is gone"
+   ]
+  },
+  {
+   "word": "àtètèdáyé",
+   "parts": "àtètè + dá + ayé",
+   "why": [
+    "dá: no recording"
    ]
   }
  ],

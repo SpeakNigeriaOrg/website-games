@@ -1,22 +1,22 @@
 {
- "builtAt": "2027-01-01T20:10:13.266Z",
+ "builtAt": "2027-01-01T20:17:37.183Z",
  "kaikki": "6284 entries",
  "key": {
-  "kitWords": 391,
-  "decomposed": 120,
-  "noParts": 183,
-  "undecided": 88
+  "kitWords": 423,
+  "decomposed": 126,
+  "noParts": 207,
+  "undecided": 90
  },
  "score": {
   "wiktionary-template": {
-   "proposedOnDecomposed": 33,
-   "right": 25,
-   "sharesAPart": 8,
+   "proposedOnDecomposed": 36,
+   "right": 27,
+   "sharesAPart": 9,
    "different": 0,
    "proposedOnNoParts": 8,
-   "proposedOnUndecided": 25,
+   "proposedOnUndecided": 27,
    "precision": 0.61,
-   "precisionAmongDecomposed": 0.76,
+   "precisionAmongDecomposed": 0.75,
    "recall": 0.21
   },
   "wiktionary-prose": {
@@ -31,70 +31,70 @@
    "recall": 0.03
   },
   "phrase": {
-   "proposedOnDecomposed": 49,
-   "right": 41,
+   "proposedOnDecomposed": 50,
+   "right": 42,
    "sharesAPart": 7,
    "different": 1,
    "proposedOnNoParts": 0,
    "proposedOnUndecided": 0,
    "precision": 0.84,
    "precisionAmongDecomposed": 0.84,
-   "recall": 0.34
+   "recall": 0.33
   },
   "prefix+verb": {
    "proposedOnDecomposed": 10,
    "right": 7,
    "sharesAPart": 3,
    "different": 0,
-   "proposedOnNoParts": 18,
-   "proposedOnUndecided": 22,
-   "precision": 0.25,
+   "proposedOnNoParts": 21,
+   "proposedOnUndecided": 24,
+   "precision": 0.23,
    "precisionAmongDecomposed": 0.7,
    "recall": 0.06
   },
   "verb+noun": {
-   "proposedOnDecomposed": 17,
+   "proposedOnDecomposed": 19,
    "right": 6,
-   "sharesAPart": 10,
+   "sharesAPart": 12,
    "different": 1,
-   "proposedOnNoParts": 1,
+   "proposedOnNoParts": 3,
    "proposedOnUndecided": 1,
-   "precision": 0.33,
-   "precisionAmongDecomposed": 0.35,
+   "precision": 0.27,
+   "precisionAmongDecomposed": 0.32,
    "recall": 0.05
   },
   "ní+noun": {
-   "proposedOnDecomposed": 4,
-   "right": 4,
+   "proposedOnDecomposed": 5,
+   "right": 5,
    "sharesAPart": 0,
    "different": 0,
    "proposedOnNoParts": 0,
    "proposedOnUndecided": 0,
    "precision": 1,
    "precisionAmongDecomposed": 1,
-   "recall": 0.03
+   "recall": 0.04
   },
   "reduplication": {
-   "proposedOnDecomposed": 1,
-   "right": 1,
+   "proposedOnDecomposed": 2,
+   "right": 2,
    "sharesAPart": 0,
    "different": 0,
-   "proposedOnNoParts": 3,
+   "proposedOnNoParts": 4,
    "proposedOnUndecided": 0,
-   "precision": 0.25,
+   "precision": 0.33,
    "precisionAmongDecomposed": 1,
-   "recall": 0.01
+   "recall": 0.02
   }
  },
  "wiktionaryTemplateWhereSenseAgrees": {
-  "proposed": 33,
-  "right": 25,
+  "proposed": 36,
+  "right": 27,
   "onNoParts": 6,
   "precision": 0.64
  },
  "undecided": {
-  "undecidedWithACandidate": 37,
-  "undecidedWithAWiktionaryCandidate": 25,
+  "undecidedWithACandidate": 39,
+  "undecidedWithAWiktionaryCandidate": 27,
   "undecidedWithOnlyShapeCandidates": 12,
   "everyFreePartRecorded": 12
  },
@@ -118,7 +118,8 @@
     "ẹ̀rọ amóhùnmáwòrán: proposed ẹ̀rọ + a- + mú + ohùn + mú + àwòrán; database ẹ̀rọ + amóhùnmáwòrán",
     "òyìyà: proposed ò- + yíyà; database ò- + yà + yà",
     "ìkólẹ̀: proposed ì- + kó + ilẹ̀; database ì- + kó + ilé",
-    "ràn lọ́wọ́: proposed ràn + ní + ọwọ́; database rán + -ní- + ọwọ́"
+    "ràn lọ́wọ́: proposed ràn + ní + ọwọ́; database rán + -ní- + ọwọ́",
+    "panápaná: proposed paná; database paná + paná"
    ],
    "onNoParts": [
     "alùpùpù (motorcycle): a- + lù + pùpù",
@@ -213,18 +214,22 @@
     "dìmọ́: proposed dì + ọmọ; database dì + mọ́",
     "yára: proposed yà + ara; database yá + ara",
     "lọ́dún: proposed lọ + ọdún; database ní + ọdún",
+    "lálẹ́: proposed lọ + alẹ́; database ní + alẹ́",
     "lórí: proposed lọ + orí; database ní + orí",
     "níta: proposed nù + ìta; database ní + ìta",
     "níbẹ̀: proposed nù + ibẹ̀; database ní + ibẹ̀",
     "dàbọ̀: proposed dì + àbọ̀; database di + àbọ̀"
    ],
    "onNoParts": [
-    "yàrá (room): yà + ara"
+    "yàrá (room): yà + ara",
+    "rárá (no): rá + ara",
+    "jọ̀wọ́ (please): já + ọwọ́"
    ]
   },
   "ní+noun": {
    "right": [
     "lọ́dún",
+    "lálẹ́",
     "lórí",
     "níta",
     "níbẹ̀"
@@ -234,13 +239,15 @@
   },
   "reduplication": {
    "right": [
-    "kẹ́lẹ́kẹ́lẹ́"
+    "kẹ́lẹ́kẹ́lẹ́",
+    "panápaná"
    ],
    "different": [],
    "onNoParts": [
     "kẹ́tẹ́kẹ́tẹ́ (ass, donkey): kẹ́tẹ́ + kẹ́tẹ́",
     "dáadáa (well, good): dáa + dáa",
-    "tòlótòló (turkey): tòló + tòló"
+    "tòlótòló (turkey): tòló + tòló",
+    "rárá (no): rá + rá"
    ]
   }
  }
