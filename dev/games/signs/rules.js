@@ -52,3 +52,15 @@ export const walkable = (S, c) => free(S, c) || (!solid(S, c) && !signAt(S, c) &
 export const near = beside;
 /** The cells you can walk to from here without touching anything: for a finger that points at a place */
 export function walk(S, goal) { const from = new Map([[S.p, null]]), q = [S.p], ok = (c) => c === S.gate || walkable(S, c); while (q.length) { const c = q.shift(); if (c === goal) { const p = []; for (let k = c; from.get(k); k = from.get(k).c) p.unshift(from.get(k).d); return p; } for (const [d, v] of Object.entries(DIRS)) { const n = beside(S, c, v); if (n < 0 || from.has(n) || !ok(n)) continue; from.set(n, { c, d }); q.push(n); } } return null; }
+
+// ---- the way out, for the tool that checks the yards and for the guide in the game
+export const same = (S) => [S.signs.map((s) => s.w + s.at).sort().join(), S.animals.map((a) => `${a.at}${a.place ?? ''}${a.dir}`).join(), S.food.join()].join('|');
+/** Every place the player can stand without pushing (somebody who is running stands still here: then a way out found is a way out indeed) */
+export function region(S) { const seen = new Set([S.p]), list = [S.p]; for (let i = 0; i < list.length; i++) for (const v of Object.values(DIRS)) { const n = beside(S, list[i], v); if (n === S.gate && n >= 0) return { won: true, list }; if (n < 0 || seen.has(n) || !walkable({ ...S, p: -1 }, n)) continue; seen.add(n); list.push(n); } return { list }; }
+/** The steps that change something: into a sign, or into food */
+export const moves = (S, R, lines) => { const at = new Set([...S.signs.map((s) => s.at), ...S.food]), out = []; for (const p of R.list) for (const d of Object.keys(DIRS)) { if (!at.has(beside(S, p, DIRS[d]))) continue; const r = step({ ...S, p }, d, lines); if (r && !r.no) out.push([r.S, p, d]); } return out; };
+/** The shortest way out from here, as pushes: { path: [{ p: where to stand, d: which way }] } */
+export function solve(S0, lines, max = 250000) {
+  const seen = new Set(); let layer = [[S0, []]], n = 0; for (let depth = 0; layer.length; depth++) { const next = []; for (const [S, path] of layer) { const R = region(S); if (R.won) return { pushes: depth, path, states: n }; const k = same(S) + '|' + Math.min(...R.list); if (seen.has(k)) continue; seen.add(k); if (++n > max) return { states: n, gaveUp: true, depth };
+    for (const [T, p, d] of moves(S, R, lines)) { if (T.won) return { pushes: depth + 1, path: [...path, { p, d }], states: n }; next.push([T, [...path, { p, d }]]); } } layer = next; } return { states: n, none: true };
+}
