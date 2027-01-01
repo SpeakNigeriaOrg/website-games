@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { play, tidy, big } from './play.mjs';
 import { classes, read } from './ledger.mjs';
 import { NOTES } from './notes.mjs';
-import { patterns as patternsOf, table, chart, stageOf, whoOf } from './glance.mjs';
+import { patterns as patternsOf, table, chart, stageOf, whoOf, UNITS } from './glance.mjs';
 const R = new URL('../../dev/games/', import.meta.url), OUT = new URL('teachers/course/', R), { W } = await import(new URL('slides/words.js', R)), { plain } = await import(new URL('slides/ui.js', R)), { fillIn, enIn } = await import(new URL('slides/kinds/talk.js', R)), { WEEKS, GAMES } = await import(new URL('weekly/weeks.js', R));
 const C = await classes(), bad = [], nfc = (t) => t.normalize('NFC'), esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -72,7 +72,7 @@ const words = Object.entries(seen).map(([id, at]) => [W[id].yo, W[id].en, at]).f
 const star = (t) => esc(t).replace(/\*([^*]+)\*/g, '<b lang="yo">$1</b>'), first = (id) => patterns.find((p) => p.id === id)?.at[0] ?? (bad.push(`no kind of sentence called ${id}`), 0);
 const head = (title, up, css = '../page.css') => `<!doctype html>\n<html lang="en"><head>\n<!-- made by tools/slides/teach.mjs: change the words there, in notes.mjs or in why.mjs -->\n<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><link rel="icon" href="data:,"><link rel="stylesheet" href="${up}../slides/letters.css"><link rel="stylesheet" href="${css}"></head>\n<body>\n`;
 const files = {};
-files['plan.json'] = JSON.stringify({ classes: pages, patterns, words });
+files['plan.json'] = JSON.stringify({ units: UNITS.map(([t]) => t), classes: pages, patterns, words });
 const { WHY } = await import('./why.mjs');
 { const tools = { cls: (n) => `<a href="../class/?n=${n}">class ${n}</a>`, first, patterns, star, all, W, seen, words, joins: C.flatMap((c) => c.slides.filter((s) => s.kind === 'build').flatMap((s) => [s.s, ...(s.s.then ?? [])])).length, count: (k) => C.flatMap((c) => c.slides).filter((s) => s.kind === k).length, checked };
   files['why/index.html'] = head('How the course works', '../../') + WHY(tools) + '\n</body></html>\n'; }

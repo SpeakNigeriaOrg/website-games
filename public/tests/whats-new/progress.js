@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-01T07:03', page: 'teachers/course/', title: 'Lesson plans: choose the unit and the class from menus', text: 'At the top of every lesson plan there is now a menu of the twelve units and a menu of the classes in the unit.' },
   { at: '2027-01-01T06:58', page: 'slides/', title: 'Who is doing what now begins on a teaching day', text: 'Ìyá ń sọ̀rọ̀ is taught in class 3 and practised in class 4. Olùkọ́ ni is taught in class 1. A check now also looks at the small words, such as ń, so that none begins on a game day.' },
   { at: '2027-01-01T06:48', page: 'slides/', title: 'Game days repeat, teaching days teach', text: 'Sixteen kinds of sentence that used to begin on a game or conversation day, such as Mo ní ojú méjì, Mò ń lọ sí ilé ìwé and Màá ṣeré lọ́la, are now taught on the teaching day before. The game day practises them.' },
   { at: '2027-01-01T06:40', page: 'slides/', title: 'Clearer pictures for talk and listen', text: 'Sọ̀rọ̀ now shows an open mouth, a hand that talks along and a bubble full of words. Gbọ́ shows a hand behind the ear and sound coming in.' },
