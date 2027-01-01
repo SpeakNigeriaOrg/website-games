@@ -8,7 +8,7 @@ export const GROUPS = [
     { yo: 'Má bínú.', en: 'I am sorry. (I did something wrong)', at: '59/8', ask: 'Is this right from one child to another?' },
     { yo: 'Káàárọ̀!', en: 'Good morning! (to a friend)', at: '37/3', ask: 'To a friend of the same age, is it Káàárọ̀, or something else?' },
     { yo: 'Mi ò mọ̀.', en: 'I don’t know.', at: '6/2', ask: 'Is it right for a child to say this to a teacher?' },
-    { yo: 'Ẹ jọ̀ọ́, ẹ tún un sọ.', en: 'Please say it again.', at: '4/5', ask: 'Is this what a child says to a teacher?' },
+    { yo: 'Ẹ jọ̀ọ́, ẹ tún un sọ.', en: 'Please say it again.', at: '4/6', ask: 'Is this what a child says to a teacher?' },
     { yo: 'Ṣé ó yé yín? Ó yé mi. Kò yé mi.', en: 'Do you understand? I understand. I don’t understand.', at: '10/9' },
     { yo: 'Mò ń ronú.', en: 'I am thinking. (give me a moment)', at: '12/8' }] },
   { title: 'What the teacher asks the children to do', rows: [

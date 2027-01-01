@@ -737,7 +737,7 @@ export const MADE = [
    {
     "yo": "Kí ni orúkọ rẹ? Orúkọ mi ni Adé.",
     "en": "What is your name? My name is Adé.",
-    "at": "1/4"
+    "at": "1/5"
    },
    {
     "yo": "Kí ni èyí? Imú ni.",
