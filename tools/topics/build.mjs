@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import { GAMES, SETS } from '../../dev/games/topics/games.js';
 import { TOPICS } from '../../dev/games/topics/topics.js';
-const NAMES = { ketekete_donkey: 'donkey' }; // where the dictionary's first word is not the one a family would use
+const NAMES = { ketekete_donkey: 'donkey', lori_atop: 'on', ninu_inside: 'in' }; // where the dictionary's first word is not the one a family would use
 const G = new URL('../../dev/games/', import.meta.url).pathname, kit = new Map(JSON.parse(fs.readFileSync(G + 'content/content.json')).words.map((w) => [w.id, w])), bad = [], words = {};
 const has = (f, why) => { if (!fs.existsSync(G + f)) bad.push(`${why}: no ${f}`); }, short = (t) => t.split(/[,;(]/)[0].replace(/ of any species/, '').replace(/^An? /, '').trim();
 for (const [id, g] of Object.entries(GAMES)) { has(`${id}/index.html`, id); has(g.img, id); if (!SETS[g.set]) bad.push(`${id}: no set ${g.set}`); if (g.like && !GAMES[g.like]) bad.push(`${id}: like ${g.like}`); if (!g.sit || !g.does || !g.teaches || !g.tests) bad.push(`${id}: something is not filled in`); }

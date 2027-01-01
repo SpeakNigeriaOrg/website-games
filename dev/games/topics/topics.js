@@ -201,6 +201,50 @@ export const TOPICS = {
       homework: ['The first shift of Lunch Rush. Everything in it is spoken.', '../rush/?shift=1'],
     },
   },
+  where: {
+    name: 'Where is it?', pics: ['pos-on', 'pos-under', 'pos-in', 'pos-behind'], line: 'On, under, in and behind.', classes: [21, 30], weeks: [11, 12, 13, 15], inClass: 'this comes in classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Then put your hand on the table, under it and in a cup.'],
+    alone: 'Choose the right-hand level, and say each sentence aloud before you move anything. The lesson shows why there are two words for “on”:',
+    levels: {
+      1: {
+        words: ['lori_atop', 'labe_under', 'ninu_inside', 'aga_chair', 'ibusun_bed'], art: { lori_atop: 'pos-on', labe_under: 'pos-under', ninu_inside: 'pos-in' },
+        can: 'By the end, your child can hear “on”, “under” and “in”, and put something there or find it.',
+        path: [
+          ['hide', 'Start here. Put the puppy on things, under them and in them, and then find out where it is hiding.', {}],
+          ['parrot', 'The names of things at home. Is it really a shoe?', { words: ['aga_chair', 'ibusun_bed', 'bata_shoe', 'fila_hat', 'sibi_spoon', 'awo_plate'] }],
+          ['errand', 'Grandma needs something. Your child goes to fetch it.', { words: ['bata_shoe', 'fila_hat', 'sibi_spoon', 'aso_cloth'] }],
+        ],
+        together: {
+          before: 'Find a sock. Listen to {lori_atop}, {labe_under} and {ninu_inside} yourself first.',
+          during: 'Each time the voice says where, put your own hand there: on your knee, under your arm, in your pocket.',
+          stop: 'After one game.',
+          later: 'Your child closes their eyes, and you hide the sock. Then say only where to look: {lori_atop}, {labe_under} or {ninu_inside}. When they find it, they hide it and tell you.',
+          signs: 'They look in the right kind of place before they look everywhere else.',
+          none: 'Three words are enough for the sock game. Play each recording just before you need it.',
+        },
+      },
+      2: {
+        words: [], sets: ['where-is-it'], voice: 'In The Bedroom a voice says every sentence. In the puzzles and the yard you read them yourself.',
+        meet: ['Meet the sentences', 'The thing comes first, then [wà|is, in a place], then where. Touch the ones with a speaker to hear them, and read the others aloud.'],
+        can: 'By the end, you can say where something is, and understand it when somebody tells you.',
+        path: [
+          ['space-where', 'Listen first. Touch things in the bedroom to hear where they are, and then put them where the brother says.', {}],
+          ['whois', 'The animals got out, and somebody sends you messages about them. Put each animal where the message says.', { case: 2, one: 1 }, { does: 'Three messages say where three animals are. Put them there, and work out where the fourth one is.', teaches: '“On” and “under” with a tree and a table.', sit: 'One reads the messages aloud, and the other moves the animals.' }],
+          ['signs', 'Now say it yourself. A cat is in your way, and it goes wherever your sentence says.', { yard: 4, one: 1 }, { teaches: 'How to say where somebody is: who, the word for being in a place, and the place.' }],
+          ['whois', 'Five in a line at the stall. Who is in front, and who is behind?', { case: 4, one: 1 }, { does: 'Four sentences say who is in front of whom. Put everybody in line.', teaches: '“In front of” and “behind”.', sit: 'Stand up and make the line yourselves, with toys for the people who are missing.' }],
+        ],
+        together: {
+          before: 'Put a spoon on the table and a book in a bag.',
+          during: 'In the puzzles, read each sentence aloud and point to the place before you move anybody.',
+          stop: 'After two games.',
+          later: 'Ask [Níbo ni ṣíbí wà?|Where is the spoon?]. The answer is [Ṣíbí wà lórí tábìlì|The spoon is on the table]. Move it under the table and ask again.',
+          signs: 'They answer with the whole sentence, and begin to ask you.',
+          none: 'Begin with The Bedroom, which says every sentence for you, and repeat what the brother says.',
+        },
+      },
+    },
+    look: [['yoruba/at-home/', 'House and home in Yorùbá', 'Carry a book around a house, and see how the word for “on” changes when it arrives.']],
+    group: 'Hide something while one child looks away. The others say where it is, in a whole sentence, and the child goes straight there.',
+  },
 };
 /** Topics that are planned and have no page yet. They follow the units of the live classes. */
-export const SOON = ['Where is it?', 'My face and body', 'My family', 'Greetings', 'Colours', 'Numbers'];
+export const SOON = ['My face and body', 'My family', 'Greetings', 'Colours', 'Numbers'];

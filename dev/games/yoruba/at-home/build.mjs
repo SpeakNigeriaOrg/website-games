@@ -121,7 +121,7 @@ const PAGE = [
   { id: 'road', at: [look('road', 'role="group" aria-label="Father on the road, and his house"'), tells('road-tells', ROAD_P)], after: ['At home is {nílé}, or in one breath {ńlé}: [[Mi ò bá wọn ńlé|ex:625663d8]] I didn’t meet them at home.'], verse: ['Àjò kì í dùn kónílé má relé', 'No journey is so nice that the owner of the house does not go home.'], q: 'The saying is on Wiktionary.' },
 
   { part: 6, h: 'Where is the book?', p: ['Now there is no English. Look at the first letter: if it is {s}, take the book there. If it is {l} or {n}, the book is there already, and you have to find it in the dark.'] },
-  { id: 'seek', at: [look('house', 'data-mode="seek" role="group" aria-label="A house at night, and six places to look"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'] }
+  { id: 'seek', at: [look('house', 'data-mode="seek" role="group" aria-label="A house at night, and six places to look"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'], after: ['To practise this, play <a href="../../topics/?t=where&amp;l=2">four games about where things are</a>. For a small child there are <a href="../../topics/?t=where">easier ones</a>.'] }
 ];
 const HEAR = (id, yo, en) => { const w = k(id, en, yo); return `<li>${prose(w.say ? `[[${yo}|kit:${id}]]` : `{${yo}}`)} <span>${en}</span></li>`; }, list = (h, l) => `<div><h3>${h}</h3><ul>${l.map((x) => HEAR(...x)).join('')}</ul></div>`;
 const names = `<section class="part" id="names">

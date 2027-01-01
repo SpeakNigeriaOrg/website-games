@@ -34,4 +34,4 @@ dl.facts { margin: 10px 0 12px; display: grid; grid-template-columns: max-conten
 .ten { margin: 12px 0 0; display: grid; grid-template-columns: 200px 1fr; gap: 12px 24px; } .ten dt { font-weight: 700; } .ten dd { margin: 0; max-width: 60ch; } @media (max-width: 780px) { .ten { grid-template-columns: 1fr; gap: 2px; } .ten dd { margin-bottom: 12px; } }
 .steps { padding-left: 1.4em; margin: 12px 0 0; max-width: 64ch; } .steps li { margin-top: 10px; padding-left: 4px; } .mins { font-size: 17px; font-weight: 400; color: var(--soft); white-space: nowrap; }
 
-.meet button { position: relative; } .meet button i { position: absolute; right: 8px; top: 6px; font-style: normal; font-size: 16px; opacity: .7; }
+.meet button { position: relative; } .meet button i { position: absolute; right: 8px; top: 6px; font-style: normal; font-size: 16px; opacity: .7; } .meet button > b:first-child { margin-top: 26px; }
