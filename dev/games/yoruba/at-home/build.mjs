@@ -18,7 +18,7 @@ const PLACES = {
 };
 PLACES.table.at = sent('ee6f2df5', 'The book is on the table.', ['the book', '', 'is', 'on', 'the table']);
 const HOUSE_P = [
-  { key: 'on', rows: [PLACES.table.to, PLACES.table.at], p: ['The yellow letter is the one that changes. While the book is on its way it is {sórí}. When the book is lying there, it is {lórí}.'] },
+  { key: 'on', rows: [PLACES.table.to, PLACES.table.at], p: ['The yellow letter is the one that changes. While the book is on its way, “on” is {sórí}. When the book is lying there, “on” is {lórí}.'] },
   { key: 'under', rows: [PLACES.under.to, PLACES.under.at], p: ['On its way there it is {sábẹ́}, and once it is there it is {lábẹ́}. In English it is “under” both times.'] },
   { key: 'box', rows: [PLACES.box.to, PLACES.box.at], p: ['The first letter changes here as well, but this time to {n}: {sínú} while it is going in, {nínú} when it is in.'] },
   { key: 'out', rows: [PLACES.out.to, PLACES.out.at], p: ['It is {síta} on the way out and {níta} when it is outside.'] }
@@ -29,9 +29,9 @@ const SEEK = [['at', 'chair'], ['to', 'box'], ['at', 'bed'], ['to', 'under'], ['
 const father = k('baba_father', 'Father', 'Bàbá'), house = k('ile_home', 'home', 'ilé'), to = k('si_toward', 'to', 'sí'), in_ = k('ni_at', 'at', 'ní');
 const ROAD = { go: row('Father is going home.', father, k('n_is', '-ing', 'ń'), k('lo_go', 'goes', 'lọ'), to, house), come: { ...line('Bàbá dé ilé', 'Father has arrived home.', 'Father', 'arrived', 'home'), say: cut('e5e8300a', 0, 2) }, at: row('Father is at home.', father, is, in_, house) };
 const ROAD_P = [
-  { key: 'go', rows: [ROAD.go], p: ['He is still on the way, so there is {sí} in front of the house. Take him further.'] },
-  { key: 'come', rows: [ROAD.come], p: ['Now there is nothing between the verb and the house. {dé} already means that he has got there, and it needs neither {sí} nor {ní}.'] },
-  { key: 'at', rows: [ROAD.at], p: ['He is inside. Nothing is moving any more, and the word is {ní}.'] }
+  { key: 'go', rows: [ROAD.go], p: ['He is still on the way, so there is {sí}, “to”, in front of the house. Take him further.'] },
+  { key: 'come', rows: [ROAD.come], p: ['{dé} is “to arrive”. It already means that he has got there, and so nothing stands between it and the house.'] },
+  { key: 'at', rows: [ROAD.at], p: ['He is inside now, and he stays there. So the word in front of the house is {ní}, “at”.'] }
 ];
 // ---- who lives there? The word for the house comes first
 const whose = (en, id, yo, gloss, of, kitId) => ({ en, row: { ...row(en, { ...s('ilé', 'house'), say: SAY['kit:ile_home'] ? 'kit:ile_home' : undefined }, kitId ? k(kitId, gloss, of) : s(of, gloss)), ...(id ? { say: k(id, en, yo).say } : {}) } });
@@ -51,7 +51,7 @@ const WHO_P = [
 const again = 'Touch it to do it again';
 const M = {
   sit: [
-    { t: 'The chair', pic: 'sit', act: 'Push him down', undo: again, row: sent('7671e05a', 'I sat on the chair.', ['I', 'sat down', 'onto', 'the chair']), then: sent('48d0c825', 'I sat on the chair.', ['I', 'sat', 'on', 'the chair']), p: ['English has one sentence for both. In the first one he is coming down, and it is about how he got onto the chair. In the second one he is on it, and he stays there.'] },
+    { t: 'The chair', pic: 'sit', act: 'Push him down', undo: again, row: sent('7671e05a', 'I sat on the chair.', ['I', 'sat down', 'onto', 'the chair']), then: sent('48d0c825', 'I sat on the chair.', ['I', 'sat', 'on', 'the chair']), p: ['English has one sentence for both. With {sórí} he is just sitting down. With {lórí} he is already on the chair, and he stays there.'] },
     { t: 'The shoes', pic: 'rain', act: 'Bring the shoes in', undo: again, row: sent('2a73cd08', 'Do not leave your shoes outside.', ['do not', '', 'put', 'shoes', 'your', 'to outside']), p: ['It is {síta} and not {níta}, because the sentence is about putting them there.'] }
   ],
   pillow: [{ pic: 'pillow', act: 'Put the pillow on the bed', undo: again, row: sent('b07dd0d0', 'Father placed the pillow on the bed.', ['Father', 'carried', 'pillow', 'to', 'head', 'bed']), p: ['Here the two words are said one after the other, {sí orí}. That is right too. Said quickly, they become {sórí}.'] }],
@@ -66,7 +66,7 @@ const M = {
     { t: 'The lamp', pic: 'lamp', act: 'Turn the lamp down', undo: again, row: sent('8e219a63', 'Father put out the lamp.', ['Father', 'put out', 'lamp', 'the']), p: ['In {paná} there is {iná}, which is fire and also light. The verb is {pa}, “to kill”: you kill the fire.'] }
   ],
   water: [
-    { t: 'The first pot', pic: 'full', act: 'Lift the lid', undo: again, row: line('Omi wà', 'There is water.', k('omi_water', 'water', 'omi'), 'is there'), p: ['{wà} is the word that you had for the book on the table. If nothing comes after it, it only says that something is there.'] },
+    { t: 'The first pot', pic: 'full', act: 'Lift the lid', undo: again, row: line('Omi wà', 'There is water.', k('omi_water', 'water', 'omi'), 'is there'), p: ['{wà} is the word that you had for Father at home and for the book on the table. If nothing comes after it, it only says that something is there.'] },
     { t: 'The second pot', pic: 'dry', act: 'Lift the lid', undo: again, row: line('Omi kò sí', 'There is no water.', k('omi_water', 'water', 'omi'), 'not', 'there'), p: ['You might expect “not” and then {wà}. But when something is not there, the verb is another one, {sí}. It looks like the “to” from above, but it is a word of its own.'] }
   ],
   hat: [{ pic: 'hat', act: 'Look up to the top', undo: again, row: row('a skyscraper', s('ilé', 'building'), s('àwòṣífìlà', 'look up and lose your hat')), p: ['It is so tall that when you look up at it, your hat falls off behind you.'] }],
@@ -94,47 +94,46 @@ const HISTORY = {
 };
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
 const PAGE = [
-  { part: 1, h: 'To it, or at it?', p: ['Yorùbá always tells you whether something is on its way to a place or is there already. {sí} is for going there, and {ní} is for being there. Then comes the place.'] },
-  { id: 'sit', at: [moments('sit', M.sit)] },
-  { id: 'made', how: 'Lift a cloth, then touch an old word.', at: [cloths('lori', 'sori', 'ninu')], after: ['So the first letter is all that is left of {ní} or {sí}. {ní} keeps its {n} in front of an {i}, and turns into {l} in front of any other vowel. {sí} is always {s}.', '“On” really is “at the head”. <a href="../body/#shoes">On the body page a boy looks for his shoes at the head, the back and the side of things.</a>'], q: 'The old words are from Wiktionary, and the rule about {n} and {l} is in the textbook Yorùbá Yé Mi.' },
-  { id: 'pillow', at: [moments('pillow', M.pillow)] },
-  { id: 'outside', before: ['Not every place word is made from a part of the body. {òkè}, “up”, is also the word for a hill.'], at: [cloths('nita', 'soke')] },
-
-  { part: 2, h: 'Somebody is at the door' },
+  { part: 1, h: 'Somebody is at the door', p: ['Father can walk straight into his own house. A visitor cannot.'] },
   { id: 'door', at: [moments('door', M.door)], after: ['She is welcomed with {káàbọ̀}, and she can answer with {kúulé}, which greets you for your house. <a href="../greetings/">Welcome, and what else people are greeted for, is on the greetings page.</a>'] },
-  { id: 'comein', at: [cloths('wole', 'onile')] },
-  { id: 'goat', h: 'The goat', at: [moments('goat', M.goat)], q: 'The poem is Ìkíni by D. A. Ọbasa. We have it from an article by Akintunde Akinyẹmi, 2017.' },
+  { id: 'goat', h: 'The goat', before: ['What happens to somebody who walks in without calling? A poet tells us about a goat.'], at: [moments('goat', M.goat)], q: 'The poem is Ìkíni by D. A. Ọbasa. We have it from an article by Akintunde Akinyẹmi, 2017.' },
+  { id: 'comein', h: 'The house in the words', before: ['“Come in” and “the owner of the house” both have {ilé} at the end.'], how: 'Touch a cloth to lift it, then touch an old word.', at: [cloths('wole', 'onile')] },
 
-  { part: 3, h: 'Around the house' },
+  { part: 2, h: 'Put the book away', p: ['You know {sí} and {ní} from Father’s way home: {sí} while he was on the way, and {ní} when he was there. Yorùbá does the same with everything that you carry around the house. But here the small word is joined to the place, and only its first letter is left.'] },
+  { id: 'house', before: ['Carry the book to another place, and watch the yellow letter.'], at: [look('house', 'role="group" aria-label="A house with its front wall taken off, and a book to put somewhere"'), tells('house-tells', HOUSE_P)] },
+  { id: 'made', h: 'Where the letter comes from', how: 'Touch a cloth to lift it, then touch an old word.', at: [cloths('lori', 'sori', 'ninu')], after: ['{sí} is always {s}. {ní} keeps its {n} in front of an {i}, and turns into {l} in front of any other vowel.', 'So “on” is really “at the head”. <a href="../body/#shoes">On the body page a boy looks for his shoes at the head, the back and the side of things.</a>'], q: 'The old words are from Wiktionary, and the rule about {n} and {l} is in the textbook Yorùbá Yé Mi.' },
+  { id: 'pillow', before: ['You can also hear the two words one after the other, without joining them:'], at: [moments('pillow', M.pillow)] },
+  { id: 'sit', h: 'People and shoes', before: ['You need the right letter for people too, and when you ask somebody to do something.'], at: [moments('sit', M.sit)] },
+  { id: 'outside', before: ['Outside and up work in the same way, although they are not parts of a body. {òkè}, “up”, is also the word for a hill.'], at: [cloths('nita', 'soke')] },
+
+  { part: 3, h: 'A day’s work in the house', p: ['Everything is in its place, but the floor is dusty, and in the evening somebody has to put out the lamp.'] },
   { id: 'sweep', at: [moments('sweep', M.sweep)] },
-  { id: 'ground', before: ['The ground is in many words about the house. You sweep it, and you lie down across it.'], at: [cloths('igbale', 'dubule')], after: ['Be careful with {ilé}, house, and {ilẹ̀}, ground. There is a dot under the second one, and it goes down at the end instead of up.'] },
+  { id: 'ground', h: 'House and ground', before: ['Be careful with {ilé}, “house”, and {ilẹ̀}, “ground”. The second one has a dot under it, and it goes down at the end instead of up. You sweep the ground, and you lie down across it, and so it is in both of these words:'], at: [cloths('igbale', 'dubule')] },
   { id: 'water', h: 'Is there any water?', at: [moments('water', M.water)], q: 'Both sentences are in an article by Mary Amaechi and Bolanle Arokoyo, 2022.' },
-  { id: 'sleep', before: ['And two words for the evening. One is where you sleep, and the other is where you take your clothes off.'], at: [cloths('ibusun', 'iyewu')], q: 'All of these are from Wiktionary.' },
+  { id: 'sleep', h: 'Going to bed', before: ['One of these words is the place where you sleep, and the other is the room where you take your clothes off.'], at: [cloths('ibusun', 'iyewu')], q: 'All of these are from Wiktionary.' },
 
-  { part: 4, h: 'Whose house is it?', p: ['{ilé} is a house, and it is home. Put a word after it, and it is the house of somebody else.'] },
+  { part: 4, h: 'Who lives there?', p: ['A house is somebody’s home. If you put a word after {ilé}, it says whose home it is, or what the house is for.'] },
   { id: 'whose', at: [look('whose', 'role="group" aria-label="Six houses with their doors shut"'), tells('whose-tells', WHO_P)] },
-  { id: 'hat', at: [moments('hat', M.hat), cloths('hatfall')] },
+  { id: 'family', h: 'The people are the house', before: ['{ilé} can also mean the family that lives there. In the old towns many relatives lived around one big yard, with the animals in the middle. It is called {agbo ilé}, “a flock of houses”. A proverb about choosing a name has the family in mind too:'], verse: ['Ilé là ńwò ká tó sọmọ lórúkọ', 'We look at the home before we give a child a name.'], after: ['So a name should fit the family that the child is born into. <a href="../family-words/">More about who belongs to a family is on the page about family.</a>'], q: 'The yard was described by Samuel Johnson in the 1890s. The proverb is from the collection of Oyekan Owomoyela, and Michael Ajadi explains that the house in it is the family.' },
   { id: 'gecko', h: 'And who else lives in yours?', at: [moments('gecko', M.gecko)], after: ['The pigeon is named after the house too: it is the bird of the house.'], more: [cloths('eyele')] },
-  { id: 'build', h: 'One dot', at: [moments('build', M.build)], q: 'The names are from Wiktionary.' },
+  { id: 'build', h: 'Builder and burglar', before: ['Two people are named after what they do to a house. In writing, only a dot tells them apart.'], at: [moments('build', M.build)], q: 'The names are from Wiktionary.' },
+  { id: 'hat', h: 'The tallest house', at: [moments('hat', M.hat), cloths('hatfall')] },
 
-  { part: 5, h: 'Going home' },
-  { id: 'road', at: [look('road', 'role="group" aria-label="Father on the road, and his house"'), tells('road-tells', ROAD_P)], after: ['At home is {nílé}, or in one breath {ńlé}: [[Mi ò bá wọn ńlé|ex:625663d8]] I didn’t meet them at home.'], verse: ['Àjò kì í dùn kónílé má relé', 'No journey is so nice that the owner of the house does not go home.'], q: 'The saying is on Wiktionary.' },
-
-  { part: 6, h: 'Where is the book?', p: ['Now there is no English. Look at the first letter: if it is {s}, take the book there. If it is {l} or {n}, the book is there already, and you have to find it in the dark.'] },
+  { part: 5, h: 'Where is the book?', p: ['Somebody has moved the book again, and now there is no English. Look at the first letter of the place. If it is {s}, take the book there. If it is {l} or {n}, the book is there already, and you have to find it in the dark.'] },
   { id: 'seek', at: [look('house', 'data-mode="seek" role="group" aria-label="A house at night, and six places to look"'), '<div class="answer"><p class="says" id="find-says" aria-live="polite"></p><button type="button" class="next" id="find-next" hidden>Next</button></div>'], after: ['To practise this, play <a href="../../topics/?t=where&amp;l=2">four games about where things are</a>. For a small child there are <a href="../../topics/?t=where">easier ones</a>.'] }
 ];
 const HEAR = (id, yo, en) => { const w = k(id, en, yo); return `<li>${prose(w.say ? `[[${yo}|kit:${id}]]` : `{${yo}}`)} <span>${en}</span></li>`; }, list = (h, l) => `<div><h3>${h}</h3><ul>${l.map((x) => HEAR(...x)).join('')}</ul></div>`;
 const names = `<section class="part" id="names">
-<div class="answer opening"><h2>Words for the house</h2><p>${prose('At home is {nílé}: [[Mo wà ní ilé.|ex:21ad628e]] I am at home. People often type these words without the marks: ile, nile, ninu, lori, labe.')}</p></div>
+<div class="answer opening"><h2>Words for the house</h2><p>People often type these words without the marks: ile, nile, ninu, lori, labe.</p></div>
 <div class="names">
 ${list('Rooms and walls', [['ile_home', 'ilé', 'house, home'], ['yara_room', 'yàrá', 'room'], ['yara_igbalejo_living_room', 'yàrá ìgbàlejò', 'living room'], ['ile_idana_kitchen', 'ilé ìdáná', 'kitchen'], ['ilekun_door', 'ilẹ̀kùn', 'door'], ['ferese_window', 'fèrèsé', 'window'], ['ile_land', 'ilẹ̀', 'ground, floor']])}
 ${list('Things in it', [['tabili_table', 'tábìlì', 'table'], ['aga_chair', 'àga', 'chair'], ['ibusun_bed', 'ibùsùn', 'bed'], ['irori_pillow', 'ìrọ̀rí', 'pillow'], ['kokoro_key', 'kọ́kọ́rọ́', 'key'], ['aago_clock', 'aago', 'clock'], ['digi_mirror', 'dígí', 'mirror'], ['ero_amohunmaworan_television', 'ẹ̀rọ amóhùnmáwòrán', 'television']])}
 ${list('Where, and what you do', [['lori_atop', 'lórí', 'on'], ['ninu_inside', 'nínú', 'in'], ['labe_under', 'lábẹ́', 'under'], ['nita_outside', 'níta', 'outside'], ['nibe_there', 'níbẹ̀', 'there'], ['si_open', 'ṣí', 'to open'], ['pade_shut', 'padé', 'to shut'], ['gba_sweep', 'gbá', 'to sweep'], ['jokoo_sit', 'jókòó', 'to sit']])}
 </div>
 </section>`;
-const TOC = [['To it, or at it?', 'A chair, some shoes and a pillow.', 'To or at'], ['Somebody is at the door:', 'a visitor, and then a goat.', 'Door'], ['Around the house:', 'a broom, a lamp and two pots.', 'House'], ['Whose house is it?', 'Six doors, a tall building and a gecko.', 'Whose'], ['Going home:', 'on the way, just arrived, and there.', 'Road'], ['Where is the book?', 'Eight times, and half of them in the dark.', 'Find']];
+const TOC = [['Somebody is at the door.', 'A visitor who calls, and a goat that does not.', 'Door'], ['Put the book away.', 'On, under, in and outside, and the letter that changes.', 'Place'], ['A day’s work in the house.', 'A broom, a lamp and two pots.', 'Work'], ['Who lives there?', 'Bees, a king, a whole family and a gecko.', 'Whose'], ['Where is the book?', 'Eight times, and half of them in the dark.', 'Find']];
 const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'at-home/', title = 'House and home in Yorùbá';
-const desc = 'House and home in Yorùbá are both ilé. At home is nílé. Carry a book around a house and see how sórí, onto, turns into lórí, on. With rooms and furniture to hear.'.normalize('NFC');
+const desc = 'House and home in Yorùbá are both ilé. At home is nílé. Take Father home, answer the door, put things on, under and in others, and hear the rooms and furniture.'.normalize('NFC');
 const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['ilé', 'nílé', 'lórí', 'nínú', 'lábẹ́', 'níta'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'House and home', item: url }] }];
 const html = `<!doctype html>
 <!-- Made by build.mjs. Change it there. -->
@@ -166,15 +165,22 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>${prose('House and home are the same word, [[ilé|kit:ile_home]]. This one has a book in it, {ìwé}.')}</p>
-<p class="aloud">${prose('{Fi ìwé náà sórí tábìlì.}')}</p>
-<p>Put the book on the table.</p>
-<p class="aloud">${prose('{Ìwé náà wà lórí tábìlì.}')}</p>
-<p>The book is on the table.</p>
-<p>${prose('In English it is “on” both times. In Yorùbá it is {sórí} in the first sentence and {lórí} in the second. Carry the book somewhere else in the house, and watch the first letter of that word.')}</p>
+<p>${prose('House and home are the same word, [[ilé|kit:ile_home]].')}</p>
+<p class="aloud">${prose('{Bàbá ń lọ sí ilé.}')}</p>
+<p>Father is going home.</p>
+<p>Take him there, and watch the small word in front of the house.</p>
 </section>
-<div class="look first-wall" data-scene="house" role="group" aria-label="A house with its front wall taken off, and a book to put somewhere"></div>
-${tells('house-tells', HOUSE_P)}
+<div class="first-wall" id="road">${look('road', 'role="group" aria-label="Father on the road, and his house"')}
+${tells('road-tells', ROAD_P)}</div>
+<section class="part" id="idea">
+<div class="answer opening"><h2>Home is where you come back to</h2>
+<p>Yorùbá people have a saying about travelling:</p></div>
+<p class="verse"><span lang="yo">${s('Àjò kì í dùn kónílé má relé', '').yo}</span> No journey is so nice that the owner of the house does not go home.</p>
+<div class="answer"><p>So it matters whether you are still on the way or already there, and Yorùbá says it each time: ${prose('{sí}')} is for going somewhere, and ${prose('{ní}')} is for being there.</p>
+<p>${prose('At home is {ní ilé}, or in one word {nílé}: [[Mo wà ní ilé.|ex:21ad628e]] “I am at home.” There is a proverb about that as well. {Ilé-ni-mo-wà}, “I-was-at-home”, is never the guilty one. Whoever stayed at home cannot have done it.')}</p>
+<p>On this page you will come home, open the door to a visitor, put things away, and find out who lives in which house.</p>
+<p class="quiet">The first saying is from Wiktionary, and the second is from the collection of Oyekan Owomoyela.</p></div>
+</section>
 NAMES
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
