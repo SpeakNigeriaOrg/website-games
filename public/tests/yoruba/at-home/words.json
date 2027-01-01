@@ -360,7 +360,7 @@
     8
    ],
    "marks": {},
-   "how": "You look up, and your hat falls off. Every letter stays."
+   "how": "When you look up, your hat falls off. Every letter stays."
   }
  },
  "say": {
@@ -1523,7 +1523,7 @@
      ]
     },
     "then": {
-     "en": "And so they caught it and tied it up.",
+     "en": "So they caught it and tied it up.",
      "words": [
       {
        "yo": "ni",

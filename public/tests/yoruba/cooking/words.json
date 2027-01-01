@@ -922,7 +922,7 @@
     "act": "Take the yam to the mortar",
     "undo": "Touch it to do it again",
     "row": {
-     "en": "The pot cooks yam, and nobody hears.",
+     "en": "The pot cooks yam, but nobody hears it.",
      "words": [
       {
        "yo": "Ìkòkò",
