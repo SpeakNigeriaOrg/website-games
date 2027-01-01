@@ -1,6 +1,6 @@
 {
  "about": "What is in the media bucket: path -> fingerprint. Written by tools/kit/publish.mjs, read by tools/assemble_site.mjs. Do not edit; commit it.",
- "version": "416769bb81a9",
+ "version": "881723b20596",
  "list": {
   "agbara-tones/thumb.jpg": "cdc9f1ad",
   "art/basket.png": "f9b0eca0",
@@ -3139,6 +3139,7 @@
   "slides/art/prostrate-miss.webp": "61e82be6",
   "slides/art/prostrate-mum.webp": "9ef40b53",
   "slides/art/prostrate-uncle.webp": "6bc645e6",
+  "slides/art/puddles.webp": "0a1e13f8",
   "slides/art/puppy.webp": "041a0b50",
   "slides/art/puzzled-child.webp": "a81c9fde",
   "slides/art/puzzled-friend.webp": "925fea7d",
@@ -3340,6 +3341,7 @@
   "slides/art/touch-miss.webp": "d09c43dd",
   "slides/art/touch-mum.webp": "c2e4b22f",
   "slides/art/touch-uncle.webp": "33d728ca",
+  "slides/art/touching.webp": "4bc36f3e",
   "slides/art/towards.webp": "3f0d1930",
   "slides/art/towel.webp": "50d985f3",
   "slides/art/tree.webp": "9a3e2136",
