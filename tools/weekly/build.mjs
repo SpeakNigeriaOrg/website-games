@@ -34,7 +34,7 @@ for (let n = 1; n <= Math.ceil(CLASSES.length / 2); n++) {
 }
 // the Yorùbá in the things to do away from the screen: spelled as in class, with its recording where there is one; and a picture for every game
 const { WEEKS, GAMES } = await import(G + 'weekly/weeks.js'), say = {}, all = new Map(weeks.flatMap((w) => w.words).reverse().map((o) => [plain(o.yo), o]));
-for (const id of new Set(WEEKS.flatMap((w) => [...w.home.matchAll(/\{(?:q:)?(\w+)\}/g)].map((m) => m[1])))) { if (!W[id]?.yo) throw new Error(`weekly/weeks.js: no word "${id}" in slides/words.js`); const o = all.get(plain(W[id].yo)); say[id] = { yo: W[id].yo, en: W[id].en, ...(o && !o.cut ? { audio: o.audio } : {}) }; }
+for (const id of new Set(WEEKS.flatMap((w) => [...w.home.matchAll(/\{(?:q:)?(\w+)(?:\|[^}]*)?\}/g)].map((m) => m[1])))) { if (!W[id]?.yo) throw new Error(`weekly/weeks.js: no word "${id}" in slides/words.js`); const o = all.get(plain(W[id].yo)); say[id] = { yo: W[id].yo, en: W[id].en, ...(o && !o.cut ? { audio: o.audio } : {}) }; }
 const thumbs = Object.fromEntries(Object.keys(GAMES).map((g) => { const f = [`${g}/thumb.jpg`, `${g}/thumb.png`, `art/game_${g}.png`, `art/proto_${g}.png`].find((q) => fs.existsSync(G + q)); if (!f) throw new Error('no picture for ' + g); return [g, f]; }));
 for (const [n, w] of WEEKS.entries()) for (const x of [w.ear, w.play]) if (x && !GAMES[x.split('&')[0]]) throw new Error(`week ${n}: no game ${x}`);
 // the listening game of each week: which recorded words it can really play. new: words of next week nobody has met; old: met before. Too few, and it is filled up with the newest words it can use

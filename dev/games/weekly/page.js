@@ -12,7 +12,7 @@ function address(n, slot, what) {
   else { if (more.includes('w')) { q.set('focus', ids(kits(n))); q.set('review', ids([n - 1, n - 2].flatMap((k) => kits(k).filter((w) => w.fresh)))); } if (!q.has('level')) q.set('level', n < 8 ? 1 : 2); }
   return `../${game}/?${q}`;
 }
-const words = (t) => esc(t).replace(/\{(q:)?(\w+)\}/g, (_, q, id) => { const w = D.say[id], yo = esc(w.yo) + (q ? '?' : ''); return w.audio ? `<button type="button" class="say" lang="yo" data-a="${w.audio}" title="${esc(w.en)}">${yo}</button>` : `<b class="say" lang="yo" title="${esc(w.en)}">${yo}</b>`; });
+const words = (t) => { const means = (en) => (en ? ` <span class="en">(${esc(en)})</span>` : ''); return esc(t).replace(/\[([^|\]]+)\|([^\]]+)\]/g, (_, yo, en) => `<b class="say" lang="yo">${yo}</b>${means(en)}`).replace(/\{(q:)?(\w+)(?:\|([^}]*))?\}/g, (_, q, id, as) => { const w = D.say[id], yo = esc(w.yo) + (q ? '?' : ''), en = as ?? w.en; return (w.audio ? `<button type="button" class="say" lang="yo" data-a="${w.audio}">${yo}</button>` : `<b class="say" lang="yo">${yo}</b>`) + means(en); }); };
 let voice = null; const hear = (a) => { voice?.pause(); voice = new Audio(media(KIT + a)); voice.play().catch(() => {}); };
 
 /** What the listening game is this week: words to come, words already met, or both */
