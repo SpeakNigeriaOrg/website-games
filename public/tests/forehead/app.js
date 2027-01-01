@@ -64,7 +64,8 @@ const G = window.__game = { phase: 'load', hold: S.hold, deck: null, card: null,
 let content, decks = [], queue = [], timer = null, wake = null, token = 0;
 const deckById = (id) => decks.find((d) => d.id === id);
 const screen = (name, html) => { token++; document.querySelector('.detail')?.remove(); body.dataset.screen = name; body.dataset.hold = G.hold; G.phase = name; app.innerHTML = html; app.scrollTop = 0; };
-const refresh = () => { decks = build(content.words, memory.read(), recall, Date.now()); G.decks = decks.map((d) => ({ id: d.id, n: d.words.length, open: d.open })); };
+let met = null; // opened from the weekly games (?week=12): only words the classes have taught by then
+const refresh = () => { decks = build(met ? content.words.filter((w) => met.has(w.id)) : content.words, memory.read(), recall, Date.now()).filter((d) => !met || d.words.length >= KNOWN_MIN); G.decks = decks.map((d) => ({ id: d.id, n: d.words.length, open: d.open })); };
 
 // ---------------------------------------------------------------- home: choose how to hold it, choose a deck
 function fan(deck) {
@@ -319,6 +320,7 @@ G.refresh = () => { if (G.phase === 'home') home(); else refresh(); };
 G.hasExample = (id) => !!examples?.[id];
 G.tilt = (beta, gamma = 0) => onTilt({ beta, gamma }); // tests: what a tilt event would do
 content = await loadContent();
+if (+Q.get('week') > 0) met = await fetch('../weekly/words.json').then((r) => r.json()).then((d) => new Set(d.weeks.filter((w) => w.n <= +Q.get('week')).flatMap((w) => w.words.filter((x) => x.kit && !x.cut).map((x) => x.kit))), () => null);
 const cardIds = new Set(build(content.words).flatMap((d) => d.words.map((w) => w.id))); G.cards = cardIds.size;
 home();
 if (Q.get('deck') && deckById(Q.get('deck'))?.open) { S.briefed = true; ready(deckById(Q.get('deck'))); }

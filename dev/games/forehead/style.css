@@ -245,3 +245,5 @@ body.novoice::after { content: ""; position: fixed; z-index: 80; left: 50%; top:
   .mini { transition: none; } .mini.lit { transform: none; }
   [data-screen="play"] #app { transition: none; }
 }
+/* opened from the weekly games: its way back must not lie on the buttons while a round is on */
+[data-screen="play"] .weekly-back, [data-screen="count"] .weekly-back { display: none; }

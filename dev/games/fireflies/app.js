@@ -91,7 +91,7 @@ async function evening() {
     const times = i < 1 ? 3 : 2; for (let j = 0; j < times; j++) { await catchOne(o, i < 1 ? 2 + Math.min(j, 1) : i < 3 ? 3 : 4, i > 1 && j > 0); tip(''); glowTo = .12 * (j + 1); await wait(420); }
     glowTo = 1; sfx.cheer(); $('again').hidden = true; await wait(420); await card(`${picture(o)}<b lang="yo">${nice(o.yo)}</b><span>${nice(o.en)}</span>`, o);
     if (o.lines?.length && lines < 2 && i) { lines++; glowTo = .15; await listen(o, o.lines[Math.floor(rnd() * Math.min(2, o.lines.length))]); } bar(i + 1, total); }
-  stage = 'end'; $('again').hidden = true; tip(''); const f = finale(`<p class="soon">${path.active ? 'You will meet these words in your next classes.' : 'The words of tonight'}</p><div class="night">${SETS.map((o, i) => `<button type="button" data-i="${i}">${picture(o)}<span lang="yo">${nice(o.yo)}</span><small>${nice(o.en)}</small></button>`).join('')}</div>`, evening, { best: false });
+  stage = 'end'; $('again').hidden = true; tip(''); const f = finale(`<p class="soon">${path.active && +Q.get('words') > +path.week ? 'You will hear these words in your next classes.' : 'The words of tonight'}</p><div class="night">${SETS.map((o, i) => `<button type="button" data-i="${i}">${picture(o)}<span lang="yo">${nice(o.yo)}</span><small>${nice(o.en)}</small></button>`).join('')}</div>`, evening, { best: false });
   f.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => say(SETS[+b.dataset.i]); });
 }
 /** The word to catch, shown as a firefly in the middle while it is said. */
