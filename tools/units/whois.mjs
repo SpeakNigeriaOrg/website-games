@@ -3,9 +3,10 @@
 //   a sentence is not NFC or has a word with no English; a clue's meaning does not match its words (SAYS, NAMES);
 //   a case has not exactly one solution (also when "behind" is read as "right behind"), or a clue could be left out (the teaching cases excepted).
 // Then it plays every case by chance, as somebody would who reads nothing.
+// The practice rounds are checked in the same way; a practice may not have nearly the same answer as its case.
 //   node tools/units/whois.mjs [--made]
 import fs from 'node:fs';
-import { CASES, GLOSS, SAYS, NAMES } from '../../dev/games/whois/cases.js';
+import { CASES as REAL, PRACTICE, GLOSS, SAYS, NAMES } from '../../dev/games/whois/cases.js';
 import { solutions, broken, words } from '../../dev/games/whois/solve.js';
 import { SETS, WHO, DOES } from '../../dev/games/units/sets.js';
 const G = new URL('../../dev/games/', import.meta.url).pathname, read = (f) => JSON.parse(fs.readFileSync(G + f, 'utf8')), plan = read('teachers/course/plan.json'), bad = [], N = (t) => t.normalize('NFC');
@@ -14,6 +15,7 @@ const from = new Map(), add = (yo, where) => { if (!from.has(N(yo))) from.set(N(
 for (const c of plan.classes) { for (const [yo] of c.say) add(yo, `class ${c.n}`); for (const [yo] of [...c.say, ...c.fresh]) for (const t of plain(yo).split(' ')) taught.add(t); }
 for (const [id, S] of Object.entries(SETS)) { for (const [yo] of S.lines) add(yo, `set ${id}`); for (const F of S.frames ?? []) for (const w of F.who) for (const d of F.does) add([cap(WHO[w].yo), F.join, Array.isArray(d) ? d[0] : DOES[d].yo].filter(Boolean).join(' ') + '.', `frame in set ${id}`); }
 for (const e of read('content/examples.json').examples) add(e.display, 'examples.json');
+const CASES = [...REAL, ...PRACTICE.map((c) => ({ ...c, id: c.id + ', practice' }))]; for (const [i, c] of REAL.entries()) if (c.people.filter((p) => c.answer[p] === PRACTICE[i].answer[p]).length > 1) bad.push(`${c.id}: the practice gives the answer away`);
 const made = new Map(), has = (yo, part) => ` ${plain(yo)} `.includes(` ${plain(part)} `);
 for (const c of CASES) {
   for (const q of c.clues) {
@@ -31,4 +33,4 @@ if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }, ROUNDS = 200000;
 for (const c of CASES) { let hit = 0; for (let k = 0; k < ROUNDS; k++) { const t = mix(c.targets); if (!broken(c, Object.fromEntries(c.people.map((p, i) => [p, t[i].id]))).length) hit++; } const ways = c.people.reduce((n, _, i) => n * (i + 1), 1); console.log(`${c.id}: one solution, ${c.clues.filter((q) => q.mean).length} clues, right by chance ${(hit / ROUNDS * 100).toFixed(2)}% (1 in ${ways})`); }
 if (process.argv.includes('--made')) { for (const [yo, [p, en]] of made) console.log(`made\t${p}\t${yo}\t${en}`); for (const c of CASES) for (const q of c.clues) if (!q.made) console.log(`stands\t${q.where}\t${q.yo}`); }
-console.log(`cases ${CASES.length}, sentences ${new Set(CASES.flatMap((c) => c.clues.map((q) => q.yo))).size}, ours for a speaker to check ${made.size}`);
+console.log(`cases ${REAL.length}, each with a practice, sentences ${new Set(CASES.flatMap((c) => c.clues.map((q) => q.yo))).size}, ours for a speaker to check ${made.size}`);

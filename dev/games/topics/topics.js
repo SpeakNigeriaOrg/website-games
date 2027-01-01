@@ -173,7 +173,7 @@ export const TOPICS = {
         can: 'By the end, you can say that you are hungry, what you want to eat, and that you have eaten.',
         path: [
           ['rush', 'People come in hungry and say what they want. The first shift is slow.', { shift: 1 }],
-          ['whois', 'A party with five dishes. Everybody likes something different. Who stands where?', { case: 6, one: 1 }, { does: 'Five people say what they like and what they don’t like. Put each of them at the right dish.', teaches: '“I like” and “I don’t like” with food, and who is in front of whom.', sit: 'This one is hard. Do it together, and begin with the sentences that say “I don’t like”.' }],
+          ['whois', 'A party with five dishes. Everybody likes something different. Who stands where?', { case: 6, one: 1 }, { does: 'Five people say what they like and what they don’t like. Put each of them at the right dish.', teaches: '“I like” and “I don’t like” with food, and who is in front of whom.', sit: 'In the practice round you see the English. In the second round, begin with the sentences that say who doesn’t like something.' }],
           ['signs', 'There is yam in the gate. Say that you are hungry, and you can eat it.', { yard: 5, one: 1 }, { teaches: 'The order of the words in Ebi ń pa mí: hunger comes first, and “me” comes last.' }],
         ],
         together: {
