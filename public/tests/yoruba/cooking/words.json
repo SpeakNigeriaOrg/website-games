@@ -1,0 +1,1021 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "omodo": {
+   "yo": "ọmọdó",
+   "en": "pestle",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ọmọ",
+     "en": "child"
+    },
+    {
+     "yo": "odó",
+     "en": "mortar"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "omolo": {
+   "yo": "ọmọlọ",
+   "en": "hand stone",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "ọmọ",
+     "en": "child"
+    },
+    {
+     "yo": "ọlọ",
+     "en": "grindstone"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "gunyan": {
+   "yo": "gúnyán",
+   "en": "pound yam",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "gún",
+     "en": "pound"
+    },
+    {
+     "yo": "iyán",
+     "en": "pounded yam",
+     "say": "kit:iyan_pounded_yam"
+    }
+   ],
+   "seam": [
+    3
+   ]
+  },
+  "sesu": {
+   "yo": "seṣu",
+   "en": "boil yam",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "sè",
+     "en": "cook"
+    },
+    {
+     "yo": "iṣu",
+     "en": "yam",
+     "say": "kit:isu_yam"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "dindin": {
+   "yo": "díndín",
+   "en": "fried",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "dí",
+     "en": "",
+     "note": "dí is the first sound of dín, “fry”, said with í."
+    },
+    {
+     "yo": "dín",
+     "en": "fry"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "sise": {
+   "yo": "sísè",
+   "en": "boiled",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "sí",
+     "en": "",
+     "note": "sí is the first sound of sè, “boil”, said with í."
+    },
+    {
+     "yo": "sè",
+     "en": "boil"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  },
+  "sisun": {
+   "yo": "sísun",
+   "en": "roasted",
+   "kind": "seam",
+   "of": [
+    {
+     "yo": "sí",
+     "en": "",
+     "note": "sí is the first sound of sun, “roast”, said with í."
+    },
+    {
+     "yo": "sun",
+     "en": "roast"
+    }
+   ],
+   "seam": [
+    2
+   ]
+  }
+ },
+ "say": {
+  "kit:isu_yam": {
+   "yo": "iṣu",
+   "audio": "audio/fa447583-1d7d-4f9c-a701-b9cee7974952.mp3"
+  },
+  "kit:iyan_pounded_yam": {
+   "yo": "iyán",
+   "audio": "audio/dd747264-f81c-4250-9038-ed0d32bb08d5.mp3"
+  },
+  "kit:amala_amala": {
+   "yo": "àmàlà",
+   "audio": "audio/ebe36030-b638-4659-b141-3fb49e0bb6e0.mp3"
+  },
+  "kit:ogi_pap_raw": {
+   "yo": "ògì",
+   "audio": "audio/e9f379e5-9a74-4a92-8472-3b5e24ea49ea.mp3"
+  },
+  "kit:eran_meat": {
+   "yo": "ẹran",
+   "audio": "audio/daf65597-2785-4158-a71c-d4b4565ef5bc.mp3"
+  },
+  "ex:f826d3a6": {
+   "yo": "Ìyá mi po ògì fún mi.",
+   "en": "My mother prepared pap for me.",
+   "audio": "audio/ex-f826d3a6-475d-4b86-b0e3-d40b251b6838.mp3",
+   "at": [
+    0.02,
+    0.36,
+    0.6,
+    1.09,
+    1.4,
+    1.63
+   ],
+   "end": 1.81
+  },
+  "ex:2a0e25c5": {
+   "yo": "Ìyá mi se àmàlà fún wa.",
+   "en": "My mother cooked yam flour for us.",
+   "audio": "audio/ex-2a0e25c5-f719-47db-9a24-c6eca5a65846.mp3",
+   "at": [
+    0.08,
+    0.41,
+    0.55,
+    1.37,
+    1.93,
+    2.22
+   ],
+   "end": 2.4
+  },
+  "ex:39a404fd": {
+   "yo": "A fi gúre se ọbẹ̀.",
+   "en": "We used waterleaf to prepare soup.",
+   "audio": "audio/ex-39a404fd-49da-42d7-95d0-2921ee1bee77.mp3",
+   "at": [
+    0.01,
+    0.27,
+    0.59,
+    0.96,
+    1.29
+   ],
+   "end": 2.01
+  },
+  "ex:bf27383b": {
+   "yo": "Ó fi ahọ́n tọ́ oúnjẹ wò.",
+   "en": "He/She tasted the food with the tongue.",
+   "audio": "audio/ex-bf27383b-4d01-4830-a144-132f68e8d35b.mp3",
+   "at": [
+    0.04,
+    0.29,
+    0.71,
+    1.21,
+    1.35,
+    2.45
+   ],
+   "end": 2.69
+  },
+  "kit:ikoko_pot": {
+   "yo": "ìkòkò",
+   "audio": "audio/35da4f12-210c-4ba7-b7df-60dfc4d780b8.mp3"
+  },
+  "kit:ge_cut": {
+   "yo": "gé",
+   "audio": "audio/61e0158c-1502-4fe3-bd72-6561eb019d4c.mp3"
+  },
+  "kit:fo_wash": {
+   "yo": "fọ̀",
+   "audio": "audio/9238a30e-bd66-4edb-af57-792564ac5e39.mp3"
+  },
+  "kit:dana_cook": {
+   "yo": "dáná",
+   "audio": "audio/743881a6-8d85-4a00-a824-5c68a458400e.mp3"
+  },
+  "ex:d81ce32f": {
+   "yo": "Ìyá mi ń dáná ìrẹsì fún wa.",
+   "en": "My mother is cooking rice for us.",
+   "audio": "audio/ex-d81ce32f-a1e3-46e4-88d2-bb92a68f1279.mp3",
+   "at": [
+    0.61,
+    0.97,
+    1.17,
+    1.27,
+    1.9,
+    2.59,
+    2.85
+   ],
+   "end": 2.96
+  }
+ },
+ "cold": {
+  "egg": {
+   "yo": "ẹyin díndín",
+   "en": "fried eggs",
+   "of": [
+    {
+     "yo": "ẹyin",
+     "en": "egg"
+    },
+    {
+     "yo": "dín",
+     "en": "fry"
+    }
+   ]
+  },
+  "maize": {
+   "yo": "àgbàdo sísun",
+   "en": "roasted maize",
+   "of": [
+    {
+     "yo": "àgbàdo",
+     "en": "maize"
+    },
+    {
+     "yo": "sun",
+     "en": "roast"
+    }
+   ]
+  },
+  "boiled": {
+   "yo": "ẹyin sísè",
+   "en": "boiled eggs",
+   "of": [
+    {
+     "yo": "ẹyin",
+     "en": "egg"
+    },
+    {
+     "yo": "sè",
+     "en": "boil"
+    }
+   ]
+  },
+  "greens": {
+   "yo": "ẹ̀fọ́ rírò",
+   "en": "stirred greens",
+   "of": [
+    {
+     "yo": "ẹ̀fọ́",
+     "en": "greens"
+    },
+    {
+     "yo": "rò",
+     "en": "stir"
+    }
+   ]
+  },
+  "pepper": {
+   "yo": "ata lílọ̀",
+   "en": "ground pepper",
+   "of": [
+    {
+     "yo": "ata",
+     "en": "pepper"
+    },
+    {
+     "yo": "lọ̀",
+     "en": "grind"
+    }
+   ]
+  },
+  "fish": {
+   "yo": "ẹja gbígbẹ",
+   "en": "dried fish",
+   "of": [
+    {
+     "yo": "ẹja",
+     "en": "fish"
+    },
+    {
+     "yo": "gbẹ",
+     "en": "be dry"
+    }
+   ]
+  }
+ },
+ "coldOrder": [
+  "egg",
+  "maize",
+  "boiled",
+  "greens",
+  "pepper",
+  "fish"
+ ],
+ "coldAsk": "Which dish is it?",
+ "moments": {
+  "pound": [
+   {
+    "pic": "pound",
+    "act": "Pound the yam",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am pounding yam.",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "gún",
+       "en": "pound"
+      },
+      {
+       "yo": "iyán",
+       "en": "pounded yam",
+       "say": "kit:iyan_pounded_yam"
+      }
+     ]
+    }
+   }
+  ],
+  "make": [
+   {
+    "t": "Ẹ̀bà",
+    "pic": "press",
+    "act": "Pour it into the hot water",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am making ẹ̀bà.",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "tẹ",
+       "en": "press"
+      },
+      {
+       "yo": "ẹ̀bà",
+       "en": "ẹ̀bà"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Àmàlà",
+    "pic": "stir",
+    "act": "Stir the pot",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am making àmàlà.",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "ro",
+       "en": "stir"
+      },
+      {
+       "yo": "àmàlà",
+       "en": "àmàlà",
+       "say": "kit:amala_amala"
+      }
+     ]
+    }
+   }
+  ],
+  "rise": [
+   {
+    "t": "Pap",
+    "pic": "mix",
+    "act": "Mix the pap",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "the word by itself",
+     "words": [
+      {
+       "yo": "pò",
+       "en": "mix"
+      }
+     ]
+    },
+    "then": {
+     "en": "My mother made pap for me.",
+     "words": [
+      {
+       "yo": "Ìyá",
+       "en": "mother"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "po",
+       "en": "mixed"
+      },
+      {
+       "yo": "ògì",
+       "en": "pap"
+      },
+      {
+       "yo": "fún",
+       "en": "for"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      }
+     ],
+     "say": "ex:f826d3a6"
+    }
+   },
+   {
+    "t": "Àmàlà",
+    "pic": "serve",
+    "act": "Put the plate on the table",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "the word by itself",
+     "words": [
+      {
+       "yo": "sè",
+       "en": "cook"
+      }
+     ]
+    },
+    "then": {
+     "en": "My mother cooked àmàlà for us.",
+     "words": [
+      {
+       "yo": "Ìyá",
+       "en": "mother"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "se",
+       "en": "cooked"
+      },
+      {
+       "yo": "àmàlà",
+       "en": "àmàlà"
+      },
+      {
+       "yo": "fún",
+       "en": "for"
+      },
+      {
+       "yo": "wa",
+       "en": "us"
+      }
+     ],
+     "say": "ex:2a0e25c5"
+    }
+   }
+  ],
+  "fire": [
+   {
+    "t": "In water",
+    "pic": "boil",
+    "act": "Put the yam in the pot",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am boiling yam.",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "se",
+       "en": "cook"
+      },
+      {
+       "yo": "iṣu",
+       "en": "yam",
+       "say": "kit:isu_yam"
+      }
+     ]
+    }
+   },
+   {
+    "t": "In oil",
+    "pic": "fry",
+    "act": "Drop it in the oil",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am frying bean balls.",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "dín",
+       "en": "fry"
+      },
+      {
+       "yo": "àkàrà",
+       "en": "bean balls"
+      }
+     ]
+    }
+   },
+   {
+    "t": "In a dry pan",
+    "pic": "toast",
+    "act": "Shake the pan",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am roasting groundnuts.",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "yan",
+       "en": "toast"
+      },
+      {
+       "yo": "ẹ̀pà",
+       "en": "groundnuts"
+      }
+     ]
+    }
+   },
+   {
+    "t": "In the fire",
+    "pic": "roast",
+    "act": "Put the maize in the fire",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am roasting maize.",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "sun",
+       "en": "roast"
+      },
+      {
+       "yo": "àgbàdo",
+       "en": "maize"
+      }
+     ]
+    }
+   }
+  ],
+  "why": [
+   {
+    "t": "What with",
+    "pic": "greens",
+    "act": "Put the leaves in the pot",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "We made soup with waterleaf.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "fi",
+       "en": "used"
+      },
+      {
+       "yo": "gúre",
+       "en": "waterleaf"
+      },
+      {
+       "yo": "se",
+       "en": "cook"
+      },
+      {
+       "yo": "ọbẹ̀",
+       "en": "soup"
+      }
+     ],
+     "say": "ex:39a404fd"
+    }
+   },
+   {
+    "t": "To sell",
+    "pic": "sell",
+    "act": "Hand over the meat",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Olú is cooking meat to sell.",
+     "words": [
+      {
+       "yo": "Olú",
+       "en": "Olú"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "se",
+       "en": "cook"
+      },
+      {
+       "yo": "ẹran",
+       "en": "meat",
+       "say": "kit:eran_meat"
+      },
+      {
+       "yo": "tà",
+       "en": "sell"
+      }
+     ]
+    }
+   },
+   {
+    "t": "To eat",
+    "pic": "buy",
+    "act": "Give him the meat",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Adé is buying meat to eat.",
+     "words": [
+      {
+       "yo": "Adé",
+       "en": "Adé"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "ra",
+       "en": "buy"
+      },
+      {
+       "yo": "ẹran",
+       "en": "meat",
+       "say": "kit:eran_meat"
+      },
+      {
+       "yo": "jẹ",
+       "en": "eat"
+      }
+     ]
+    }
+   }
+  ],
+  "taste": [
+   {
+    "pic": "taste",
+    "act": "Let her taste it",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "She tasted the food with her tongue.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "she"
+      },
+      {
+       "yo": "fi",
+       "en": "used"
+      },
+      {
+       "yo": "ahọ́n",
+       "en": "tongue"
+      },
+      {
+       "yo": "tọ́",
+       "en": "touch"
+      },
+      {
+       "yo": "oúnjẹ",
+       "en": "food"
+      },
+      {
+       "yo": "wò",
+       "en": "look"
+      }
+     ],
+     "say": "ex:bf27383b"
+    }
+   }
+  ],
+  "fix": [
+   {
+    "t": "Too hard",
+    "pic": "hard",
+    "act": "Add some water",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "If it is too hard,",
+     "words": [
+      {
+       "yo": "Tí",
+       "en": "if"
+      },
+      {
+       "yo": "ó",
+       "en": "it"
+      },
+      {
+       "yo": "bá",
+       "en": ""
+      },
+      {
+       "yo": "le",
+       "en": "is hard"
+      },
+      {
+       "yo": "jù",
+       "en": "too much"
+      }
+     ]
+    },
+    "then": {
+     "en": "add a little water.",
+     "words": [
+      {
+       "yo": "fi",
+       "en": "put"
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "díẹ̀",
+       "en": "a little"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "i",
+       "en": "it"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Too soft",
+    "pic": "soft",
+    "act": "Add some flour",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "If it is too soft,",
+     "words": [
+      {
+       "yo": "Tí",
+       "en": "if"
+      },
+      {
+       "yo": "ó",
+       "en": "it"
+      },
+      {
+       "yo": "bá",
+       "en": ""
+      },
+      {
+       "yo": "rọ̀",
+       "en": "is soft"
+      },
+      {
+       "yo": "jù",
+       "en": "too much"
+      }
+     ]
+    },
+    "then": {
+     "en": "add a little yam flour.",
+     "words": [
+      {
+       "yo": "fi",
+       "en": "put"
+      },
+      {
+       "yo": "iyán",
+       "en": "yam flour"
+      },
+      {
+       "yo": "díẹ̀",
+       "en": "a little"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "i",
+       "en": "it"
+      }
+     ]
+    }
+   }
+  ],
+  "life": [
+   {
+    "t": "A secret",
+    "pic": "secret",
+    "act": "Take the yam to the mortar",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The pot cooks yam, and nobody hears.",
+     "words": [
+      {
+       "yo": "Ìkòkò",
+       "en": "pot",
+       "say": "kit:ikoko_pot"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "seṣu",
+       "en": "cook yam"
+      },
+      {
+       "yo": "ẹnìkan",
+       "en": "anybody"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "gbọ́",
+       "en": "hear"
+      }
+     ]
+    },
+    "then": {
+     "en": "When the yam gets into the mortar, there is noise.",
+     "words": [
+      {
+       "yo": "iṣú",
+       "en": "yam"
+      },
+      {
+       "yo": "dénú",
+       "en": "gets into"
+      },
+      {
+       "yo": "odó",
+       "en": "mortar"
+      },
+      {
+       "yo": "ariwó",
+       "en": "noise"
+      },
+      {
+       "yo": "ta",
+       "en": "breaks out"
+      }
+     ]
+    }
+   },
+   {
+    "t": "A wish",
+    "pic": "heat",
+    "act": "Put the pot on the fire",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The pot that is going to eat pepper",
+     "words": [
+      {
+       "yo": "Ìkòkò",
+       "en": "pot"
+      },
+      {
+       "yo": "tí",
+       "en": "that"
+      },
+      {
+       "yo": "yó",
+       "en": "will"
+      },
+      {
+       "yo": "jẹ",
+       "en": "eat"
+      },
+      {
+       "yo": "ata",
+       "en": "pepper"
+      }
+     ]
+    },
+    "then": {
+     "en": "will have a hot bottom first.",
+     "words": [
+      {
+       "yo": "ìdí",
+       "en": "bottom"
+      },
+      {
+       "yo": "ẹ̀",
+       "en": "its"
+      },
+      {
+       "yo": "á",
+       "en": "will"
+      },
+      {
+       "yo": "gbóná",
+       "en": "be hot"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The right tool",
+    "pic": "needle",
+    "act": "Pound with the needle",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "You cannot pound yam with a needle.",
+     "words": [
+      {
+       "yo": "Abẹ́rẹ́",
+       "en": "needle"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "ṣéé",
+       "en": "can be used"
+      },
+      {
+       "yo": "gúnyán",
+       "en": "to pound yam"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

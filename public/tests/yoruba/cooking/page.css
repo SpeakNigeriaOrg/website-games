@@ -1,0 +1,3 @@
+/* what this page adds to ../greetings/page.css */
+#cold-says { min-height: 1.6em; }
+.names li { grid-template-columns: minmax(5.4rem, max-content) 1fr; column-gap: .6rem; }

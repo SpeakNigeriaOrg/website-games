@@ -29,7 +29,7 @@ export default {
   ],
   end: [
     { h: 'If you are choosing for a child', p: 'For a child of about three to six, open the first page below: three gentle games with the names of foods, and ten minutes to spend together. For somebody of seven and up, open the second. Teachers find an activity for a class in the third.', read: [['topics/?t=food&l=1', 'First foods', 'Games in which a voice says every word'], ['topics/?t=food&l=2', 'Hungry or not', 'Whole sentences'], ['topics/?t=food&for=class', 'An activity for a class', 'About 15 minutes']] },
-    { h: 'Two lessons to read', read: [['yoruba/eating/', 'Food in Yorùbá: eat and drink', 'One meal, from the invitation to the last bite'], ['yoruba/feelings/', 'Feelings in Yorùbá', 'Why hunger does something to you']] },
+    { h: 'Three lessons to read', read: [['yoruba/cooking/', 'Cooking in Yorùbá', 'Pound, press, stir and fry, and what people learned in the kitchen'], ['yoruba/eating/', 'Food in Yorùbá: eat and drink', 'One meal, from the invitation to the last bite'], ['yoruba/feelings/', 'Feelings in Yorùbá', 'Why hunger does something to you']] },
   ],
   parts: [
     // ------------------------------------------------------------ making it
@@ -45,7 +45,7 @@ export default {
         { h: 'The word rises before the food', p: ['Look at the words again. By itself it is [tẹ̀|press], [rò|stir] and [pò|mix], with the low mark. Before the name of a food the mark is gone: [tẹ ẹ̀bà|press ẹ̀bà], [ro àmàlà|stir àmàlà], [po ògì|mix pap].', 'Only low words do this. [gún|pound], which is high, stays as it is. You know it already from [rà|buy] and [Mo fẹ́ ra àgbàdo|I want to buy maize]. It happens in the whole language, and a kitchen is a good place to hear it.'] },
         { h: 'One piece of meat, two words', p: 'When you do two things to the same food, you name the food once. It stands between the two words, and they come in the order in which things happen.', lines: ['x:37ee880a', ['x:39a404fd', 'We used waterleaf to make soup.', { note: '[fi|use] comes first, then what you use, then what you make with it.' }]] },
         { h: 'Play', play: [['space-kitchen', 'Help in a kitchen. Listen, pick up the right thing, and take it where it goes.', {}], ['baby', 'Teach a chick the words for a pot, a knife, a spoon and a plate.', { words: ['ikoko_pot', 'obe_knife', 'sibi_spoon', 'awo_plate', 'omi_water', 'ina_fire'] }]] },
-        { h: 'At home', home: 1, p: 'The next time somebody cooks, say the word each time the hands change: [bẹ|peel], [gé|cut], [fọ̀|wash].', see: ['mortar', 'many'] },
+        { h: 'At home', home: 1, p: 'The next time somebody cooks, say the word each time the hands change: [bẹ|peel], [gé|cut], [fọ̀|wash].', read: [['yoruba/cooking/', 'Cooking in Yorùbá', 'A lesson in which you do the work yourself']], see: ['mortar', 'many'] },
       ] },
     { id: 'fire', name: 'On the fire', line: 'In water, in oil, over the heat, in the flames', pic: 'threestones', lead: ['Yorùbá has different words for cooking in water, in oil, over dry heat and in the fire itself.', 'The word for cooking, [dáná|to cook], has [iná|fire] in it. So has the kitchen, [ilé ìdáná|the house where the fire is made].'], from: [S.verbs, S.uga, S.yemi, S.prov],
       blocks: [
