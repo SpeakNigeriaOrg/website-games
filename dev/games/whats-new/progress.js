@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-01T06:29', page: 'yoruba/greetings/', also: ['yoruba/brother-sister/', 'yoruba/thank-you-2/', 'yoruba/body/', 'yoruba/feelings/', 'yoruba/heads-together/', 'yoruba/after-the-verb/', 'yoruba/asking/', 'yoruba/at-home/', 'yoruba/counting/', 'yoruba/creatures/', 'yoruba/days/', 'yoruba/describing/', 'yoruba/doing/', 'yoruba/eating/', 'yoruba/family-words/', 'yoruba/first/', 'yoruba/in-colour/'], title: 'Lesson pages open cleanly', text: 'While a lesson page was loading, many of its sentences lay on top of each other near the top. Now every sentence stands in its own place from the start.' },
   { at: '2027-01-01T06:26', page: 'speaker-check/', title: 'Is this how you say it? A new first question', text: 'The first question now asks whether people say Fọwọ́ sórí orí for the head.' },
   { at: '2027-01-01T06:25', page: 'slides/', title: 'Fọwọ́ sórí: two words run together', text: 'The classes now say Fọwọ́ sórí, as people do. In class 5 the children see how fi and ọwọ́, and sí and orí, run together.' },
   { at: '2026-12-31T21:22', page: 'speaker-check/', title: 'Is this how you say it? Put your hand on your book', text: 'A correction is in: Fọwọ́ sórí ìwé rẹ. A new question asks whether the parts of the body should change too.' },

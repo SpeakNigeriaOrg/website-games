@@ -34,6 +34,6 @@ canvas { display: block; width: 100%; }
 .first .line span { display: block; margin-left: 18px; }
 .first button:focus-visible { outline: 3px dashed #211c1b; }
 html:not(.painted) .first { visibility: hidden; }
-/* until the wall is painted, the answer itself stands on it */
+/* until the wall is painted, the answer itself stands on it. Only the one answer right after the heading: a page with many answers would pile them all up in one place */
 .js:not(.painted) body { position: relative; }
-.js:not(.painted) .answer p:first-child { position: absolute; z-index: 1; top: 5.6rem; left: 0; right: 0; padding: 0 16px; max-width: 37rem; }
+.js:not(.painted) h1 + .answer:not(.top) > p:first-child { position: absolute; z-index: 1; top: 5.6rem; left: 0; right: 0; padding: 0 16px; max-width: 37rem; }
