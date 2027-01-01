@@ -1,6 +1,6 @@
 {
  "about": "What is in the media bucket: path -> fingerprint. Written by tools/kit/publish.mjs, read by tools/assemble_site.mjs. Do not edit; commit it.",
- "version": "c61571e221a4",
+ "version": "a33b6f4ad333",
  "list": {
   "agbara-tones/thumb.jpg": "cdc9f1ad",
   "art/basket.png": "f9b0eca0",
@@ -3467,6 +3467,10 @@
   "together/pot.png": "6bc3fe8a",
   "tonelesson/thumb.jpg": "f12eee15",
   "tonerun/thumb.jpg": "4fb5c5ac",
+  "topics/art/callin.webp": "030d3dd4",
+  "topics/art/onebowl.webp": "579366ed",
+  "topics/art/press.webp": "acaf8851",
+  "topics/art/trays.webp": "19ab0031",
   "verbtone/thumb.jpg": "596de5b7",
   "whois/thumb.jpg": "a5f03df0",
   "window/thumb.png": "54acdebb",
@@ -3540,6 +3544,7 @@
   "yoruba/colours/tile.jpg": "8921d9f2",
   "yoruba/cooking/thumb.jpg": "c93e06e9",
   "yoruba/counting/thumb.jpg": "dc047ea6",
+  "yoruba/creatures/duiker.jpg": "7c0d0221",
   "yoruba/creatures/thumb.jpg": "883ca700",
   "yoruba/days/thumb.jpg": "a69ed67c",
   "yoruba/describing/thumb.jpg": "8fd27502",
@@ -3564,7 +3569,7 @@
   "yoruba/home/shots/start-932x430.jpg": "7bcb91d8",
   "yoruba/home/thumb.jpg": "909c3190",
   "yoruba/how-are-you/thumb.jpg": "0a3c9fee",
-  "yoruba/in-colour/thumb.jpg": "f13e94c6",
+  "yoruba/in-colour/thumb.jpg": "1352c3ec",
   "yoruba/joining/thumb.jpg": "08afded9",
   "yoruba/joins-lab/thumb.jpg": "711d44bb",
   "yoruba/mother-father/thumb.jpg": "c3bea633",
@@ -3572,6 +3577,7 @@
   "yoruba/numbers/thumb.jpg": "a2406331",
   "yoruba/numbers/tile.jpg": "ea6a3aef",
   "yoruba/thank-you-2/thumb.jpg": "f842ada5",
-  "yoruba/thank-you/thumb.jpg": "e38e3866"
+  "yoruba/thank-you/thumb.jpg": "e38e3866",
+  "yoruba/when/thumb.jpg": "748d92e8"
  }
 }
