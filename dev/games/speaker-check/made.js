@@ -5,10 +5,10 @@ export const MADE = [
   "note": "The answer to each one changes many classes.",
   "rows": [
    {
-    "yo": "Fọwọ́ sórí ìwé rẹ!\nFi ọwọ́ sí imú!",
-    "en": "Put your hand on your book! Put your hand on your nose!",
-    "at": "5/5",
-    "ask": "For a book we now write Fọwọ́ sórí. In the classes about the body we write Fi ọwọ́ sí imú, Fi ọwọ́ sí orí, Fi ọwọ́ sí orúnkún. Should those also begin with Fọwọ́? And is it sí or sórí for a part of the body?"
+    "yo": "Fọwọ́ sórí orí!",
+    "en": "Put your hand on your head!",
+    "at": "5/6",
+    "ask": "Sórí already has orí in it. Do people say orí again for the head, or something else?"
    },
    {
     "yo": "Níbo lo ti wá?\nKí lo fẹ́?\nṢíbí mélòó lo ní?",
