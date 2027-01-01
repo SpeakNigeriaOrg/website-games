@@ -1,6 +1,6 @@
 {
  "about": "What is in the media bucket: path -> fingerprint. Written by tools/kit/publish.mjs, read by tools/assemble_site.mjs. Do not edit; commit it.",
- "version": "2bf307812d05",
+ "version": "ec1196ef59fb",
  "list": {
   "agbara-tones/thumb.jpg": "cdc9f1ad",
   "art/basket.png": "f9b0eca0",
@@ -2199,6 +2199,7 @@
   "films/words/thumbs/yara_hurry.jpg": "6a793500",
   "fireflies/thumb.jpg": "e4dee7e1",
   "hens/thumb.jpg": "e021f346",
+  "hide/thumb.jpg": "60a90c42",
   "home/audio/bed_f.mp3": "125dd37b",
   "home/audio/book_f.mp3": "20fd247a",
   "home/audio/breadbeans_f.mp3": "daf5ef73",
