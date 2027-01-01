@@ -26,7 +26,7 @@ const cap = (t) => t.replace(/^(\{?)(\p{Ll})/u, (_, b, c) => (b ? b + c : c.toUp
 export async function patterns(C, pages) {
   const U = await used(C, pages), all = spread91(U).filter((p) => p.at.length), by = new Map(all.map((p) => [p.f.id, p]));
   for (const p of all) if (p.f.from && !by.has(p.f.from)) throw new Error(`patterns.mjs: ${p.f.id} grows out of ${p.f.from}, which is never used`);
-  const inClass = (n) => { const u = U[n - 1], one = (p) => { const o = u.by.get(p.f.id), S = {}; for (const [k, l] of Object.entries(o.fill)) if (l.size) S[k] = [...l].slice(0, 9); return { id: p.f.id, name: p.f.name, a: alts(p.f.show).map(pieces), q: p.f.q && p.f.show !== ask(p.f) ? pieces(ask(p.f)) : null, en: p.f.en, first: p.at[0], next: p.at.find((x) => x > n) ?? null, fill: S, ...(p.f.from ? { from: { a: pieces(alts(by.get(p.f.from).f.show)[0]), n: by.get(p.f.from).at[0] } } : {}) }; };
+  const inClass = (n) => { const u = U[n - 1], one = (p) => { const o = u.by.get(p.f.id), S = {}; for (const [k, l] of Object.entries(o.fill)) if (l.size) S[k] = [...l].slice(0, 9).map((w) => (k === 'name' ? w[0].toUpperCase() + w.slice(1) : w)); return { id: p.f.id, name: p.f.name, a: alts(p.f.show).map(pieces), q: p.f.q && p.f.show !== ask(p.f) ? pieces(ask(p.f)) : null, en: p.f.en, first: p.at[0], next: p.at.find((x) => x > n) ?? null, fill: S, ...(p.f.from ? { from: { a: pieces(alts(by.get(p.f.from).f.show)[0]), n: by.get(p.f.from).at[0] } } : {}) }; };
     const here = all.filter((p) => p.at.includes(n)); return { fresh: here.filter((p) => p.at[0] === n).map(one), again: here.filter((p) => p.at[0] < n).map(one) }; };
   return { all, by, inClass, left: U.reduce((s, u) => s + u.left.length, 0) };
 }
