@@ -10,10 +10,11 @@
 // Listening test: the carriages look identical, so which one goes where is only in the audio.
 // From the learning path: the step's words, shortest first; level 1 is only Missing Carriage (4 turns), level 2 is
 // 2 Missing Carriage turns then the teaching turn and 2 to put in order, level 3 the full plan.
-import { loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, realTime, el, centre } from '../engine/engine.js';
+import { showWord, loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, realTime, el, centre } from '../engine/engine.js';
 import { fit, TWO, THREE, toneless, cleanSyl } from './fit.js';
 
 const READING = new URLSearchParams(location.search).has('read');
+const WRITES = !READING && new URLSearchParams(location.search).has('show'); // the letters come onto a carriage when it joins the train, so the word is written as it is built
 const $ = (id) => document.getElementById(id);
 const stage = $('stage'), trainEl = $('train'), looseEl = $('loose'), trackEl = $('track');
 
@@ -190,9 +191,9 @@ async function moveCar(c, toTrain, slot, { ms = 520, hop = 0.5 } = {}) {
 // ------------------------------------------------------------ turns
 
 function makeCar(syl, idx, colour) {
-  const b = el('button', 'car', CAR_SVG + (READING ? `<span class="label">${syl.text}</span>` : ''));
+  const b = el('button', 'car', CAR_SVG + (READING || WRITES ? `<span class="label">${syl.text}</span>` : ''));
   b.setAttribute('aria-label', 'carriage');
-  b.style.setProperty('--car', colour);
+  b.style.setProperty('--car', colour); b.classList.toggle('blank', WRITES);
   const c = { el: b, syl, idx };
   b.__tap = () => couple(c); // keyboard: a loose carriage (data-choice) couples next, as a tap does
   bindCar(c);
@@ -329,7 +330,7 @@ async function couple(c) {
   shell.lock();
   sfx.tap();
   turn.loose = turn.loose.filter((x) => x !== c);
-  turn.slots[slot] = c;
+  turn.slots[slot] = c; c.el.classList.remove('blank');
   const said = audio.play(c.syl.audio);
   await moveCar(c, true, slot);
   sfx.bump();
@@ -380,7 +381,7 @@ async function success() {
   await sleep(200);
   await sayWord();
   const counts = turn.level !== 'coupled' && queue.done();
-  if (turn.level !== 'coupled') queue.remember(turn.word.id);
+  if (turn.level !== 'coupled') queue.remember(turn.word.id); else showWord(turn.word.id);
   const c = centre(turn.cloud);
   if (!turn.misses) { sfx.cheer(); confetti(c.x, c.y); }
   if (counts) strip.add(`<img src="${turn.word.image}" alt="">`);
@@ -411,7 +412,7 @@ function nextTurn() {
     finale(`<div class="finale-train">${ENGINE_SVG}</div>`, startRound);
     return;
   }
-  buildTurn(item);
+  buildTurn(item); for (const c of turn.slots) c?.el.classList.remove('blank');
   startTurn();
 }
 

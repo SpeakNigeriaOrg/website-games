@@ -13,15 +13,15 @@ export const GAMES = { fireflies: ['Catch the Fireflies', 'One firefly sings the
 const W = (ear, play, home, o = {}) => ({ ear, play, home, ...o });
 export const WEEKS = [
   W(F, 'dundun', 'Ask everybody at home if they know a word in Yorùbá. If somebody does, learn to say it and bring it to your first class.'),
-  W(null, 'where&w', 'Play with somebody at home. When you say {jokoo}, they sit down. When you say {dide}, they stand up. Say them faster and faster. Then they say the words, and you sit and stand.'),
+  W(T, 'where&w', 'Play with somebody at home. When you say {jokoo}, they sit down. When you say {dide}, they stand up. Say them faster and faster. Then they say the words, and you sit and stand.'),
   W(D, 'space-play', 'Look at family photos with somebody. When you see a father, point and say {baba}. When you see a mother, say {iya}. When you see a child, say {omo}.'),
   W(S, 'giant&w', 'When you wash your face, say the name of each part as you wash it: {oju}, {imu}, {enu}, {eti}.'),
   W(F, 'forehead&deck=body', 'Stand in front of a mirror with somebody. They say {rerin}, {sunkun} or {korin}, and you do it. Then you say one, and they do it.', { two: 1 }),
   W(P, 'giant&level=2&w', 'Say {patewo} and clap a rhythm. The other person claps the same rhythm back. Then it is their turn to say it and clap first.'),
   W(S, 'where&w', 'Call out {rin}, {sare} or {fo|jump}, and everybody does it. When you clap your hands, everybody stands still. Whoever moves calls out the next word.'),
-  W(F, 'rush&shift=1', 'Before dinner, ask somebody at home: {q:q_ebi|Are you hungry?} Teach them to answer: {f_ebi|I am hungry}.'),
+  W(T, 'rush&shift=1', 'Before dinner, ask somebody at home: {q:q_ebi|Are you hungry?} Teach them to answer: {f_ebi|I am hungry}.'),
   W(D, 'ayo', 'At bedtime, tell somebody how you feel. Say {f_dun}, {f_baje} or {f_re}. Tell them what it means.', { two: 1 }),
-  W(T, 'room3d', 'Walk round your home with somebody. Touch each door and say {ilekun}, each window and say {ferese}, and each wall and say {ogiri}.'),
+  W(F, 'room3d', 'Walk round your home with somebody. Touch each door and say {ilekun}, each window and say {ferese}, and each wall and say {ogiri}.'),
   W(S, 'home&level=1', 'Help with a job at home, and say its word while you do it: {gba}, {fo_} or {ko_|pick up}.'),
   W(P, 'space-kitchen&w', 'Help to lay the table. Say the name of each thing as you put it down: {awo}, {sibi}, {ife}.'),
   W(R, 'forehead&deck=home', 'Hide a sock on, under or in something. Say {lori}, {labe} or {ninu} to tell the other person where to look. When they find it, they hide it and you look.', { two: 1 }),

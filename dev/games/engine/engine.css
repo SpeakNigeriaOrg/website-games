@@ -150,3 +150,11 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
   .finale-best .fb-ribbon { font-size: 24px; }
   .again-btn, .path-btn { width: 68px; height: 68px; font-size: 36px; }
 }
+
+/* ?show: the word and its meaning, once its turn is over, and all of them at the end */
+.word-card { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 40; translate: -50% 12px; max-width: calc(100vw - 170px); padding: .35em 1em .45em; border-radius: 16px; background: #fffaf0; color: #2b2118; box-shadow: 0 4px 0 rgba(0,0,0,.25); text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s, translate .2s; font-family: Andika, system-ui, sans-serif; }
+.word-card.on { opacity: 1; translate: -50% 0; }
+.word-card b { display: block; font-size: 28px; line-height: 1.35; } .word-card span { display: block; font-size: 17px; }
+.word-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px -8px; max-height: 46vh; overflow-y: auto; }
+.word-tile { width: 86px; padding: 6px 4px 8px; border: 2px solid #e6d5b4; border-radius: 14px; background: #fff; color: #2b2118; font-family: Andika, system-ui, sans-serif; cursor: pointer; }
+.word-tile img { display: block; width: 56px; height: 56px; object-fit: contain; margin: 0 auto 2px; } .word-tile b { display: block; font-size: 18px; line-height: 1.35; } .word-tile span { display: block; font-size: 14px; line-height: 1.2; }

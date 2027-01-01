@@ -5,18 +5,21 @@ const Q = new URLSearchParams(location.search), main = document.getElementById('
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } }, keep = (m) => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch { /* private window */ } };
 const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), D = await fetch('words.json').then((r) => r.json());
 const kits = (n) => (D.weeks[n - 1]?.words ?? []).filter((w) => w.kit && !w.cut), ids = (l) => [...new Set(l.map((w) => w.kit))].slice(0, 14).join(',');
+/** Games that are played by ear and write nothing down by themselves: here they show each word and its meaning once its turn is over */
+const WRITTEN = new Set(['train', 'drum', 'stretchy', 'fish', 'baby', 'rally', 'house', 'where']);
 /** Where a card leads: the game, what it should bring first, and the way back here */
 function address(n, slot, what) {
   const [game, ...more] = what.split('&'), q = new URLSearchParams({ path: `w${n}-${slot}`, week: n }); for (const m of more) { const [k, v] = m.split('='); if (v !== undefined) q.set(k, v); }
   if (slot === 'ear') { if (game === 'fireflies' || game === 'hens') q.set('words', n + 1); else { q.set('focus', D.ears[n].focus.join(',')); if (D.ears[n].review.length) q.set('review', D.ears[n].review.join(',')); } if (!q.has('level')) q.set('level', n < 12 ? 1 : 2); }
   else { if (more.includes('w')) { q.set('focus', ids(kits(n))); q.set('review', ids([n - 1, n - 2].flatMap((k) => kits(k).filter((w) => w.fresh)))); } if (!q.has('level')) q.set('level', n < 8 ? 1 : 2); }
+  if (WRITTEN.has(game)) q.set('show', 1);
   return `../${game}/?${q}`;
 }
 const words = (t) => { const means = (en) => (en ? ` <span class="en">(${esc(en)})</span>` : ''); return esc(t).replace(/\[([^|\]]+)\|([^\]]+)\]/g, (_, yo, en) => `<b class="say" lang="yo">${yo}</b>${means(en)}`).replace(/\{(q:)?(\w+)(?:\|([^}]*))?\}/g, (_, q, id, as) => { const w = D.say[id], yo = esc(w.yo) + (q ? '?' : ''), en = as ?? w.en; return (w.audio ? `<button type="button" class="say" lang="yo" data-a="${w.audio}">${yo}</button>` : `<b class="say" lang="yo">${yo}</b>`) + means(en); }); };
 let voice = null; const hear = (a) => { voice?.pause(); voice = new Audio(media(KIT + a)); voice.play().catch(() => {}); };
 
 /** What the listening game is this week: words to come, words already met, or both */
-const earKind = (n) => { const e = D.ears[n]; return !n ? 'Words for your first class' : !e.new ? 'Listen again: words you have met' : e.new < 3 ? 'New words and old ones' : 'Words for your next class'; };
+const earKind = (n) => { const e = D.ears[n]; return !n ? 'Words for your first class' : e.focus.length + e.review.length < 6 ? 'New words to listen to' : !e.new ? 'Listen again: words you have met' : e.new < 3 ? 'New words and old ones' : 'Words for your next class'; };
 /** ... and the other one. Only games that bring the words of the classes say so */
 const MET = /&w\b|^forehead|^fireflies|^say|^home|^rush|^space-kitchen/, playKind = (n, w) => (w.two ? 'For two or more' : n && MET.test(w.play) ? 'Words you have met' : 'Just for fun');
 

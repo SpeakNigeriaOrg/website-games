@@ -96,6 +96,7 @@ export async function loadContent({ voices = 'any', allow = [], props = [] } = {
   content.words = content.words.filter((w) => may(w, 'prompt', allow).ok);
   content.words = oneOfEachSameMeaning(content.words);
   content.byId = Object.fromEntries(content.words.map((w) => [w.id, w]));
+  if (SHOW) { kitNow = content.byId; classWords ??= fetch(BASE + 'weekly/words.json').then((r) => r.json()).then((d) => new Map(d.weeks.flatMap((w) => w.words).filter((x) => x.kit).reverse().map((x) => [x.kit, x]))).catch(() => new Map()); await classWords; }
   return content;
 }
 
@@ -598,7 +599,7 @@ export class Queue {
   get right() { return !this.missedThisTurn && !this.luckyThisTurn && !this.shownThisTurn; }
   /** Call when the turn ends; returns true if the item now counts. */
   done() { if (this.missedThisTurn || this.shownThisTurn) return false; this.owed.right(this.key(this.current)); this.clean++; return true; }
-  remember(id, how) { if (!this.luckyThisTurn && !this.shownThisTurn) memory.seen(id, !this.missedThisTurn, how); }
+  remember(id, how) { showWord(id); if (!this.luckyThisTurn && !this.shownThisTurn) memory.seen(id, !this.missedThisTurn, how); }
   /** Back two items later, past the next different word when there is one. */
   later(item) { const k = this.key(item), p = this.pending, next = p.findIndex((it) => this.key(it) !== k); p.splice(next < 0 ? p.length : Math.min(p.length, Math.max(2, next + 1)), 0, item); }
   get finished() { return this.clean >= this.cleanToWin || (!this.pending.length && !this.current); }
@@ -606,6 +607,20 @@ export class Queue {
 
 /** Per-player memory in the browser: when each word was last met, how often answered cleanly, and whether the last
  * turn was missed (the path puts those review words first). */
+/** ?show (the weekly games): many games here are played by ear alone and never write a word down. With it, the word and its meaning are written on the screen
+ * as soon as its turn is over, never before, and the end of the round lists them all, to touch and hear. Spelling and English are the classes' own. */
+const SHOW = params.has('show'), shownWords = new Map(); let kitNow = {}, classWords = null, cardEl = null, cardT = 0;
+export async function showWord(id) {
+  const w = SHOW && kitNow[id]; if (!w) return; const c = (await classWords)?.get(id), o = { yo: c?.yo ?? w.display, en: c?.en ?? (w.gloss ?? '').split(/[;(,.]/)[0].trim().replace(/^To /, 'to '), audio: w.audio, image: w.image };
+  shownWords.set(id, o); cardEl ??= document.body.appendChild(el('div', 'word-card')); cardEl.setAttribute('role', 'status'); cardEl.replaceChildren(Object.assign(el('b'), { lang: 'yo', textContent: o.yo }), Object.assign(el('span'), { textContent: o.en }));
+  cardEl.classList.add('on'); clearTimeout(cardT); cardT = setTimeout(() => cardEl.classList.remove('on'), 4200);
+}
+/** The words of the round, for its last card. */
+function shownList() {
+  if (!shownWords.size) return null; const d = el('div', 'word-list'); for (const o of shownWords.values()) { const b = el('button', 'word-tile'); b.type = 'button'; if (o.image) b.append(Object.assign(el('img'), { src: o.image, alt: '' })); b.append(Object.assign(el('b'), { lang: 'yo', textContent: o.yo }), Object.assign(el('span'), { textContent: o.en })); b.addEventListener('click', () => { audio.stop(); audio.play(o.audio); }); d.append(b); }
+  shownWords.clear(); cardEl?.classList.remove('on'); return d;
+}
+
 export const memory = {
   key: 'yo-games-memory-v1',
   read() { try { return JSON.parse(localStorage.getItem(this.key) || '{}'); } catch { return {}; } },
@@ -614,6 +629,7 @@ export const memory = {
    * not read), 'chosen' (picked it out of `choices`) or 'made' (built, drummed or drove it). A call that does not say is
    * read as a choice of two, the cautious reading. */
   seen(id, right, { kind = 'chosen', choices = kind === 'chosen' ? 2 : undefined } = {}) {
+    showWord(id);
     const m = this.read(), again = !!m[id]?.n && Object.entries(m).every(([k, e]) => k === id || !e.n || e.t <= m[id].t); // straight after itself: no other word was asked in between
     m[id] = after(m[id], { kind, choices, right, again, game: GAME }, Date.now(), params.get('job') || 'practice'); this.write(m); dispatchEvent(new CustomEvent('trail:met', { detail: { id, right: !!right, kind } }));
   },
@@ -718,6 +734,7 @@ export function finale(html, onAgain, opts = {}) {
     (run.isBest ? '<span class="fb-ribbon" aria-hidden="true">🎉</span>' : '') + '</div>';
   const back = path.active ? `<a class="path-btn" href="${path.back.href}${path.back.href.includes('?') ? '&' : '?'}done=${encodeURIComponent(path.step)}" aria-label="${path.back.name}">➜</a>` : '';
   const o = document.body.appendChild(el('div', 'finale', `<div class="finale-card">${html}${record}<div class="finale-btns"><button class="again-btn" aria-label="Play again">↻</button>${back}</div></div>`));
+  const list = shownList(); if (list) o.querySelector('.finale-btns').before(list);
   o.__at = performance.now();
   confetti(innerWidth / 2, innerHeight / 3, 60);
   if (run?.isBest) { sfx.best(); setTimeout(() => { if (o.isConnected) confetti(innerWidth / 2, innerHeight / 2, 40); }, 450); }
