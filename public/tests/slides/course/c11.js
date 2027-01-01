@@ -2,12 +2,12 @@
 import { SONG } from './feelings.js';
 const at = (x, y = 59) => ({ x, y });
 export default [
-  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Say: “Fi ọwọ́ sí èjìká!” Then the elbow and the head. “We have been from the head to the hand. Now we go down to the feet!”' },
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Say: “Fọwọ́ sórí èjìká!” Then the elbow and the head. “We have been from the head to the hand. Now we go down to the feet!”' },
   { kind: 'cards', words: ['aya_', 'ikun', 'idodo', 'ibadi'] },
   { kind: 'cards', words: ['itan', 'orunkun', 'ese', 'orunese', 'atelese', 'ikaese'] },
   { kind: 'body', fig: 'child', title: 'My body', parts: ['aya_', 'ikun', 'idodo', 'ibadi', 'itan', 'orunkun', 'ese'], turns: 10 },
   { kind: 'cards', lead: '“Now we have legs. What can we do with them?”', words: ['rin', 'sare', 'fo'] },
-  { kind: 'simon', cmds: [{ w: 'rin', yo: ['Ẹ', { w: 'rin' }, '!'], en: 'Walk, everybody!' }, { w: 'fo', yo: ['Ẹ', { w: 'fo' }, '!'], en: 'Jump, everybody!' }, { w: 'orunkun', yo: ['Fi', { n: 'ọwọ́' }, 'sí', { w: 'orunkun' }, '!'], en: 'Put your hand on your knee!', part: 'knee' }, { w: 'sare', yo: ['Ẹ', { w: 'sare' }, '!'], en: 'Run where you stand, everybody!' }] },
+  { kind: 'simon', cmds: [{ w: 'rin', yo: ['Ẹ', { w: 'rin' }, '!'], en: 'Walk, everybody!' }, { w: 'fo', yo: ['Ẹ', { w: 'fo' }, '!'], en: 'Jump, everybody!' }, { w: 'orunkun', yo: [{ v: 'Fọwọ́' }, 'sórí', { w: 'orunkun' }, '!'], en: 'Put your hand on your knee!', part: 'knee' }, { w: 'sare', yo: ['Ẹ', { w: 'sare' }, '!'], en: 'Run where you stand, everybody!' }] },
   { kind: 'film', title: 'She runs too fast', shots: [
     { items: [{ who: 'child', acts: [[0, 'run'], [2000, 'fall']], size: 74, key: [[0, at(92)], [2000, at(56)]] }], sounds: [[2050, 'boing']], end: 2700, en: 'She is running … and then?', say: ['Ó', 'ń', { v: 'sáré' }, '!'], sayEn: 'She is running!', tell: 'Ask: “What happened to her?”' },
     { items: [{ who: 'child', acts: [[0, 'sore']], size: 62, key: [[0, at(44, 57)]] }, { say: [{ n: 'Orúnkún' }, 'mi', 'ń', { v: 'dùn' }, 'mí', '!'], size: 8.5, key: [[0, { x: 50, y: 12, o: 0, s: .5 }], [300, { o: 0 }], [600, { o: 1, s: 1 }]] }], sounds: [[450, 'pop']], end: 900, en: 'My knee hurts!', say: [{ n: 'Orúnkún' }, 'mi', 'ń', { v: 'dùn' }, 'mí', '!'], sayEn: 'My knee hurts!', tell: 'Hold your knee and say it. Everybody holds their knee and says it.' },

@@ -1,7 +1,7 @@
 // Class 23, standard: the bathroom. New: Kí ni o fẹ́? Mo fẹ́ …, what do you want; and … mi dà? where is mine.
 import { A } from './home.js';
 export default [
-  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Say: “Fi ọwọ́ sí eyín! Fi ọwọ́ sí irun!” Then: “We ate in the kitchen. Now our teeth and our hands are dirty! Where do we go?”' },
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Say: “Fọwọ́ sórí eyín! Fọwọ́ sórí irun!” Then: “We ate in the kitchen. Now our teeth and our hands are dirty! Where do we go?”' },
   { kind: 'cards', words: ['foyin', 'pako', { w: 'pakooyinbo', s: [{ w: 'pakooyinbo' }, 'mi', 'dà?'], se: 'Where is my toothbrush?' }, { w: 'osefoyin', s: [{ w: 'osefoyin' }, 'rẹ', 'rèé.'], se: 'Here is your toothpaste.' }] },
   { kind: 'build', title: 'Wash your teeth! How do we say it?', parts: [['fọ̀', 'wash', 'v'], ['eyín', 'teeth']], whole: 'fọyín', w: 'foyin', en: 'to brush your teeth: to wash teeth', why: 'You washed clothes with fọ̀. Now you wash your teeth!', then: [{ title: 'A soap for teeth. What is it?', parts: [['ọṣẹ', 'soap'], ['ì', 'for…'], ['fọ̀', 'washing', 'v'], ['eyín', 'teeth']], whole: 'ọṣẹ ìfọyín', w: 'osefoyin', en: 'toothpaste: soap for washing teeth' }] },
   { kind: 'cards', lead: '“The teeth are clean. And the rest of you?” Rub your arms and your head.', words: ['we', 'ose', { w: 'osewe', s: [{ w: 'osewe' }, 'mi', 'ti', 'tán.'], se: 'My bathing soap is finished.' }, { w: 'kainkain', s: ['Ó', { v: 'dára' }, 'láti', { w: 'we' }, 'pẹ̀lú', { w: 'kainkain' }, 'àti', { w: 'ose' }, '.'], se: 'It is good to bathe with a sponge and soap.' }] },

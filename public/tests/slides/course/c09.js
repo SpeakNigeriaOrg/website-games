@@ -1,6 +1,6 @@
 // Class 9, standard: my arms and hands. Curriculum slides 7, 13, 15, 19, 26. Added: clap, lift, write, in the sentence of class 7; the wrist is the neck of the hand.
 export default [
-  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Say: “Fi ọwọ́ sí àgbọ̀n!”, then the neck and the ear. Then hold up your own hand: “Which hand did you use? What is a hand?”' },
+  { kind: 'hello', yo: ['Ẹ', 'káàbọ̀!'], en: 'Welcome back!', tell: 'Say: “Fọwọ́ sórí àgbọ̀n!”, then the neck and the ear. Then hold up your own hand: “Which hand did you use? What is a hand?”' },
   { kind: 'cards', words: ['ejika', 'apa', 'igunpa', 'abiya'] },
   { kind: 'body', fig: 'child', title: 'My arm', parts: ['ejika', 'apa', 'igunpa', 'owo'], turns: 10 },
   { kind: 'cards', lead: '“Follow the arm down to the end. What is there? You have said it many times: ọwọ́!”', words: ['owo', 'ika', 'eekanna', 'orunowo'] },

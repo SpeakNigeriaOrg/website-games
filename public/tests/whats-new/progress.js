@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-01T06:25', page: 'slides/', title: 'Fọwọ́ sórí: two words run together', text: 'The classes now say Fọwọ́ sórí, as people do. In class 5 the children see how fi and ọwọ́, and sí and orí, run together.' },
   { at: '2026-12-31T21:22', page: 'speaker-check/', title: 'Is this how you say it? Put your hand on your book', text: 'A correction is in: Fọwọ́ sórí ìwé rẹ. A new question asks whether the parts of the body should change too.' },
   { at: '2026-12-31T21:18', page: 'slides/', title: 'Respect for parents in four classes', text: 'A Yorùbá speaker told us that ó is wrong for a father. Classes 18, 20, 47 and 48 now say Father or Mother, or show a child.' },
   { at: '2026-12-31T16:44', page: 'speaker-check/', title: 'Is this how you say it? Who says what', text: 'Each new card now tells what is happening and which child speaks, one short turn at a time.' },

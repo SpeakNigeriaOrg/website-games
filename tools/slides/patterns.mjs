@@ -11,7 +11,7 @@ export const FRAMES = [
   { id: 'when', a: ['Bí mo bá {first}, mo máa ń {then}'], q: ['Bí o bá {first}, kí ni o máa ń ṣe', 'Bí o bá {first}, kí ni o máa ń mu'], en: 'When I …, I ….', from: 'habit' },
   { id: 'name', q: ['Kí ni orúkọ rẹ', 'Kí ni orúkọ àwọn òbí rẹ'], a: ['Orúkọ mi ni {name}', 'Orúkọ àwọn òbí mi ni {name}', 'Orúkọ mi ni', 'Orúkọ àwọn òbí mi ni'], show: 'Orúkọ mi ni {name}.', en: 'My name is ….' },
   { id: 'from', q: ['Níbo ni o ti wá'], a: ['Mo wá láti ìpínlẹ̀ {state}', 'Mo wá láti ìpínlẹ̀'], show: 'Mo wá láti ìpínlẹ̀ {state}.', en: 'I come from … State.' },
-  { id: 'puthand', a: ['Fi ọwọ́ sí {part of the body}', 'Ẹ fi ọwọ́ sí {part of the body}'], mark: '!', en: 'Put your hand on your …!', from: 'order' },
+  { id: 'puthand', a: ['Fọwọ́ sórí {part of the body}', 'Ẹ fọwọ́ sórí {part of the body}'], mark: '!', en: 'Put your hand on your …!', from: 'order' },
   { id: 'hurts', a: ['{part of the body} mi ń dùn mí', '{part of the body} ń dùn mí'], show: '{part of the body} mi ń dùn mí.', en: 'My … hurts.', from: 'ing' },
   { id: 'matter', q: ['Kí ló ń ṣe ẹ́', 'Kí ló dé', 'Kí ló dé, ọ̀rẹ́ mi'], show: 'Kí ló ń ṣe ẹ́? Kí ló dé?', fixed: true, en: 'What is the matter? What happened?' },
   { id: 'feel', a: ['{feeling} ń {does what} mí', '{feeling} ń {does what} mi', '{feeling} pa mí', '{feeling} {does what}'], q: ['Ṣé {feeling} ń {does what} ẹ́', 'Ṣé {feeling} ń {does what} ẹ'], show: '{feeling} ń {does what} mí.', en: 'I am …. (hunger, cold, fear … does something to me)', from: 'hurts' },
