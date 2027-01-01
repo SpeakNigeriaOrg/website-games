@@ -45,6 +45,7 @@ export const TOPICS = {
       1: {
         words: DOING_FEEL, can: 'By the end, your child can hear what somebody does when they are happy, hungry, thirsty or sleepy, and show you: laugh, clap, eat, drink, sleep.',
         path: [
+          ['copyme', 'Start here. Tickle the girl and she laughs, hold a finger on her and she sleeps.', { words: DOING_FEEL }],
           ['parrot', 'The parrot shows a picture and says a word, and sometimes it is wrong. Your child says so.', { words: DOING_FEEL }],
           ['where', 'The boy wants to eat, drink or sleep. Take him to the right place.', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink'] }],
           ['windows', 'Now somebody is doing it: find the animal that is eating, drinking or sleeping.', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink'] }],
@@ -64,6 +65,7 @@ export const TOPICS = {
         can: 'By the end, you can read how somebody feels, say how you feel, and put the sentence together yourself.',
         path: [
           ['race', 'First, know which feeling is which. Read the road sign and catch the lorry with that picture.', { set: 'it-comes-to-me,inside-me' }, { does: 'A road sign says how somebody feels. Ride up behind the lorry with that picture on its side.', teaches: 'To read nine short sentences about feelings.', tests: 'Knowing what the whole sentence means.', not: 'How it sounds, until the sentences are recorded.', sit: 'Take turns: one rides, and the other reads the sign aloud.' }],
+          ['whois', 'Three visitors tell you how they feel. Give each of them the right thing.', { case: 1, one: 1 }, { does: 'Three people say how they feel. Give one the food, one the water and one the bed.', teaches: 'To do something about what you have read.', sit: 'Let one person be the three visitors and read their sentences aloud, with the face that goes with each.' }],
           ['signs', 'Now build one yourself. There is yam in the gate, and you can only eat your way out if you are hungry.', { yard: 5, one: 1 }, { teaches: 'The order of the words in Ebi ń pa mí: hunger comes first, and “me” comes last.', sit: 'Read the signs aloud in the order in which they stand, and ask whether that is a sentence.' }],
         ],
         together: {
@@ -98,6 +100,7 @@ export const TOPICS = {
       1: {
         words: DOING, can: 'By the end, your child can hear a word such as “run”, “sleep” or “eat” and do it, or find who is doing it.',
         path: [
+          ['copyme', 'Start here: your child makes the girl jump, run, sit and dance, and hears each word.', {}],
           ['parrot', 'Does the word belong to the picture, or is the parrot being silly?', { words: DOING }],
           ['where', 'Take the boy to where he can do what he wants.', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink', 'jokoo_sit', 'we_to_bathe'] }],
           ['theatre', 'Two words at once: who is on the stage, and what are they doing?', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink', 'sare_run', 'rin_to_walk'] }],
