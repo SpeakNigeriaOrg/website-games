@@ -5,6 +5,12 @@ export const MADE = [
   "note": "The answer to each one changes many classes.",
   "rows": [
    {
+    "yo": "Fọwọ́ sórí ìwé rẹ!\nFi ọwọ́ sí imú!",
+    "en": "Put your hand on your book! Put your hand on your nose!",
+    "at": "5/5",
+    "ask": "For a book we now write Fọwọ́ sórí. In the classes about the body we write Fi ọwọ́ sí imú, Fi ọwọ́ sí orí, Fi ọwọ́ sí orúnkún. Should those also begin with Fọwọ́? And is it sí or sórí for a part of the body?"
+   },
+   {
     "yo": "Níbo lo ti wá?\nKí lo fẹ́?\nṢíbí mélòó lo ní?",
     "en": "Where have you come from? What do you want? How many spoons do you have?",
     "at": "3/2",
@@ -169,12 +175,12 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Fi ọwọ́ sí ìwé rẹ!",
+    "yo": "Fọwọ́ sórí ìwé rẹ!",
     "scene": "Everybody has their school things in front of them.",
     "said": [
      [
       "C",
-      "Fi ọwọ́ sí ìwé rẹ!",
+      "Fọwọ́ sórí ìwé rẹ!",
       "Put your hand on your book!"
      ]
     ],
@@ -286,17 +292,18 @@ export const MADE = [
     "plan": true
    },
    {
-    "yo": "Fi ọwọ́ sí nǹkan pupa!",
+    "yo": "Fọwọ́ sórí nǹkan pupa!",
     "scene": "Everybody looks for something red in their own room.",
     "said": [
      [
       "C",
-      "Fi ọwọ́ sí nǹkan pupa!",
+      "Fọwọ́ sórí nǹkan pupa!",
       "Put your hand on something red!"
      ]
     ],
     "at": "36/2",
-    "plan": true
+    "plan": true,
+    "ask": "Is this right for any red thing, such as a shirt or a wall? Or is it Fọwọ́ kan nǹkan pupa?"
    },
    {
     "yo": "Níbo ni bàtà pupa wà?\nÓ wà lábẹ́ àga.",
