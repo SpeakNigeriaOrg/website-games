@@ -1,0 +1,1190 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "ibudoko": {
+   "yo": "ibùdókọ̀",
+   "en": "bus stop, bus station",
+   "of": [
+    {
+     "yo": "ibùdó",
+     "en": "station"
+    },
+    {
+     "yo": "ọkọ̀",
+     "en": "vehicle"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "marks": {},
+   "how": "The first vowel of {ọkọ̀} drops out, and the “ó” of {ibùdó} keeps its high tone."
+  }
+ },
+ "say": {
+  "slr:03034_00293147965": {
+   "yo": "Ìrìn àjò láti Èkó sí Ìbàdàn tó wákàtí méjì ààbọ̀.",
+   "en": "The journey from Lagos to Ìbàdàn takes two and a half hours.",
+   "audio": "spoken/03034_00293147965.mp3"
+  },
+  "slr:07508_00210712895": {
+   "yo": "Ibo ni ọkọ̀ yí ń lọ?",
+   "en": "Where is this bus going?",
+   "audio": "spoken/07508_00210712895.mp3"
+  },
+  "slr:08784_00184067496": {
+   "yo": "Ẹ ṣe kíákíá kí a má bàa pẹ́ dé.",
+   "en": "Hurry, so that we do not get there late.",
+   "audio": "spoken/08784_00184067496.mp3"
+  },
+  "slr:08784_00832364943": {
+   "yo": "A máa ṣe tán kí oṣù tó parí.",
+   "en": "We will be finished before the month ends.",
+   "audio": "spoken/08784_00832364943.mp3"
+  },
+  "slr:07505_00093022612": {
+   "yo": "Mo máa wà ní àgbègbè Tinúbú ní agogo mẹ́wa ọ̀la.",
+   "en": "I will be in the Tinúbú area at ten o’clock tomorrow.",
+   "audio": "spoken/07505_00093022612.mp3"
+  },
+  "ex:9dcaf2b0": {
+   "yo": "Ṣé ó wà nílé? Rárá, kò sí nílé.",
+   "en": "Is he/she at home? No, he/she isn't at home.",
+   "audio": "audio/ex-9dcaf2b0-66ef-43e7-b11b-69788e24a477.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.6,
+    0.83,
+    1.37,
+    2.16,
+    2.29,
+    2.51
+   ],
+   "end": 3.37
+  },
+  "slr:03034_01401678267": {
+   "yo": "Ẹ̀gbọ́n mi ò sí nílé o, ẹ padà wá nírọ̀lẹ́.",
+   "en": "My older brother is not at home, come back in the evening.",
+   "audio": "spoken/03034_01401678267.mp3"
+  },
+  "slr:03397_01872041694": {
+   "yo": "Kí ló dé tò ń pè mí lánàá?",
+   "en": "Why were you calling me yesterday?",
+   "audio": "spoken/03397_01872041694.mp3"
+  },
+  "slr:00295_00444601186": {
+   "yo": "Iná ti tán lórí ẹ̀rọ ìbánisọ̀rọ̀ mi.",
+   "en": "My phone is out of charge.",
+   "audio": "spoken/00295_00444601186.mp3"
+  },
+  "slr:09334_01949099296": {
+   "yo": "Ẹ̀gbọ́n mi ti ṣe ìgbéyàwó ní ọ̀sẹ̀ tó lọ.",
+   "en": "My older sister got married last week.",
+   "audio": "spoken/09334_01949099296.mp3"
+  },
+  "slr:01523_02042697707": {
+   "yo": "Sùúrùlérè ni ibi tí a ó ti ṣe ìpàdé ọ̀sẹ̀ tó ń bọ̀.",
+   "en": "Sùúrùlérè is where we will hold next week’s meeting.",
+   "audio": "spoken/01523_02042697707.mp3"
+  },
+  "slr:08784_00500830446": {
+   "yo": "Mi ò lè dé mọ́ lónìí, torí àwọn ọ̀rẹ́ méjì yìí ti bá mi jà.",
+   "en": "I can’t come today after all, because these two friends have quarrelled with me.",
+   "audio": "spoken/08784_00500830446.mp3"
+  },
+  "slr:06136_01392507828": {
+   "yo": "Wákàtí kan ni mo fún ẹ láti dé ibí.",
+   "en": "I give you one hour to get here.",
+   "audio": "spoken/06136_01392507828.mp3"
+  },
+  "slr:07508_00903578071": {
+   "yo": "Ọjọ́ mẹ́wa ni ó kù kí a kásẹ̀ gbogbo ètò nílẹ̀.",
+   "en": "Ten days are left for us to finish all the arrangements.",
+   "audio": "spoken/07508_00903578071.mp3"
+  },
+  "slr:04310_00972463444": {
+   "yo": "Ọ̀la ni ìsimi ọlọ́jọ́ gbọọrọ máa bẹ̀rẹ̀.",
+   "en": "The long holiday begins tomorrow.",
+   "audio": "spoken/04310_00972463444.mp3"
+  },
+  "slr:09697_00729852212": {
+   "yo": "Ọkọ̀ akérò ni mo wọ̀.",
+   "en": "I took a passenger bus.",
+   "audio": "spoken/09697_00729852212.mp3"
+  },
+  "ex:ba92e610": {
+   "yo": "Àwọn akérò ń dúró ní ibùdó ọkọ̀.",
+   "en": "The passengers are waiting at the bus stop.",
+   "audio": "audio/ex-ba92e610-eaa1-483b-ba73-c4fa69e9a5b1.mp3",
+   "at": [
+    0.03,
+    0.53,
+    0.94,
+    1.09,
+    1.41,
+    1.67,
+    2.29
+   ],
+   "end": 2.81
+  },
+  "slr:02121_00334458563": {
+   "yo": "Mò ń jáde lọ sí ibi iṣẹ́ láti lọ gba owó oṣù.",
+   "en": "I am going out to work to collect my salary.",
+   "audio": "spoken/02121_00334458563.mp3"
+  },
+  "slr:09697_01082644369": {
+   "yo": "Màá máa dúró dè ẹ́ ní ẹ̀bá ọ̀nà.",
+   "en": "I will be waiting for you by the road.",
+   "audio": "spoken/09697_01082644369.mp3"
+  },
+  "slr:03034_00063417513": {
+   "yo": "Bàbá yín ò ní pẹ́ dé o.",
+   "en": "Your father will not be long.",
+   "audio": "spoken/03034_00063417513.mp3"
+  },
+  "slr:03034_00023157117": {
+   "yo": "Ti fèrèsé náà kí ẹ̀fọn má bàa wọlé.",
+   "en": "Shut the window so that mosquitoes do not come in.",
+   "audio": "spoken/03034_00023157117.mp3"
+  },
+  "ex:ab91a955": {
+   "yo": "Kúulé, ẹ ṣé fún bí ẹ ṣe dúró dè mí.",
+   "en": "Greetings, thank you for waiting for me.",
+   "audio": "audio/ex-ab91a955-c12a-4d20-a023-8862f45018a7.mp3",
+   "at": [
+    0.18,
+    1.48,
+    1.73,
+    2.09,
+    2.43,
+    2.49,
+    2.69,
+    2.9,
+    3.27,
+    3.45
+   ],
+   "end": 3.65
+  },
+  "slr:07508_01766218068": {
+   "yo": "Ẹ ò ká aṣọ wọlé kí òjò tó bẹ̀rẹ̀.",
+   "en": "You did not bring the clothes in before the rain began.",
+   "audio": "spoken/07508_01766218068.mp3"
+  },
+  "slr:07049_01031676807": {
+   "yo": "Ẹ fún mi ní àsìkò díẹ̀ sí i.",
+   "en": "Give me a little more time.",
+   "audio": "spoken/07049_01031676807.mp3"
+  },
+  "slr:07505_00414690798": {
+   "yo": "Àwọn Àbẹ̀gbé yóò tó dé láti Ísírẹ́lì ní ọ̀sẹ̀ méjì sí òní.",
+   "en": "The Àbẹ̀gbés will be back from Israel two weeks from today.",
+   "audio": "spoken/07505_00414690798.mp3"
+  }
+ },
+ "digits": [
+  "oókan",
+  "eéjì",
+  "ẹẹ́ta",
+  "ẹẹ́rin",
+  "aárùn-ún",
+  "ẹẹ́fà",
+  "eéje",
+  "ẹẹ́jọ",
+  "ẹẹ́sàn-án"
+ ],
+ "numbers": [
+  "273",
+  "2738744",
+  "6951834"
+ ],
+ "talk": [
+  {
+   "pic": "two",
+   "heard": "Ṣé wàá wá kí mi ní òpin ọ̀sẹ̀?",
+   "ask": "Ṣadé calls you. Say yes, and ask when to come.",
+   "en": false,
+   "of": [
+    {
+     "t": "Ó dára. Aago mélòó ni kí n wá?",
+     "say": "All right. What time should I come?",
+     "ok": true
+    },
+    {
+     "t": "Mi ò lè dé mọ́ lónìí.",
+     "say": "I can’t come today after all.",
+     "ok": false
+    },
+    {
+     "t": "Ó ti jáde.",
+     "say": "She has gone out.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "pic": "clock",
+   "heard": "Ní aago márùn-ún ààbọ̀ ìrọ̀lẹ́. Màá máa retí rẹ o.",
+   "ask": "When does she expect you?",
+   "en": true,
+   "of": [
+    {
+     "t": "5:30 in the morning",
+     "say": "For the morning she would say àárọ̀.",
+     "ok": false
+    },
+    {
+     "t": "5:30 in the evening",
+     "say": "At half past five in the evening. I will be expecting you.",
+     "ok": true
+    },
+    {
+     "t": "in five and a half hours",
+     "say": "For a length of time she would say wákàtí.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "pic": "where",
+   "ask": "It is the weekend. You are at the bus stop, and a bus comes. Find out whether it is the right one.",
+   "en": false,
+   "of": [
+    {
+     "t": "Ṣé Ṣadé wà nílé?",
+     "say": "Is Ṣadé at home?",
+     "ok": false
+    },
+    {
+     "t": "Kí ni ó kù?",
+     "say": "What is left?",
+     "ok": false
+    },
+    {
+     "t": "Ibo ni ọkọ̀ yìí ń lọ?",
+     "say": "Where is this bus going?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "pic": "wait",
+   "ask": "The bus took a long time to fill, and now it is already twenty past five. Call Ṣadé, and ask her to wait.",
+   "en": false,
+   "of": [
+    {
+     "t": "Màá máa dúró dè ẹ́.",
+     "say": "I will be waiting for you.",
+     "ok": false
+    },
+    {
+     "t": "Jọ̀wọ́ dúró dè mí.",
+     "say": "Please wait for me.",
+     "ok": true
+    },
+    {
+     "t": "Má bínú.",
+     "say": "Don’t be angry.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "pic": "sorry",
+   "ask": "You arrive at six. What do you say first?",
+   "en": false,
+   "of": [
+    {
+     "t": "Má bínú pé mo dá ẹ dúró.",
+     "say": "Sorry I kept you waiting.",
+     "ok": true
+    },
+    {
+     "t": "Wákàtí mélòó?",
+     "say": "How many hours?",
+     "ok": false
+    },
+    {
+     "t": "Mo máa pè ẹ́ láìpẹ́.",
+     "say": "I will call you soon.",
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "moments": {
+  "plan": [
+   {
+    "t": "",
+    "pic": "plan",
+    "act": "Pull the sun up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I will be in the Tinúbú area",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "máa",
+       "en": "will"
+      },
+      {
+       "yo": "wà",
+       "en": "be"
+      },
+      {
+       "yo": "ní",
+       "en": "in"
+      },
+      {
+       "yo": "àgbègbè",
+       "en": "area"
+      },
+      {
+       "yo": "Tinúbú",
+       "en": "Tinúbú"
+      }
+     ]
+    },
+    "then": {
+     "en": "at ten o’clock tomorrow.",
+     "words": [
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "agogo",
+       "en": "clock"
+      },
+      {
+       "yo": "mẹ́wa",
+       "en": "ten"
+      },
+      {
+       "yo": "ọ̀la",
+       "en": "of tomorrow"
+      }
+     ]
+    }
+   }
+  ],
+  "ask": [
+   {
+    "t": "",
+    "pic": "ask",
+    "act": "Pick up the phone",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Please may I speak to Ṣadé?",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "jọ̀wọ́",
+       "en": "please"
+      },
+      {
+       "yo": "ṣé",
+       "en": "is it that"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "lè",
+       "en": "can"
+      },
+      {
+       "yo": "bá",
+       "en": "with"
+      },
+      {
+       "yo": "Ṣadé",
+       "en": "Ṣadé"
+      },
+      {
+       "yo": "sọ̀rọ̀",
+       "en": "speak"
+      }
+     ]
+    }
+   }
+  ],
+  "gone": [
+   {
+    "t": "Ṣadé is out",
+    "pic": "goneher",
+    "act": "Let Ṣadé go out",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "She has gone out.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "she"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "jáde",
+       "en": "gone out"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Father is out",
+    "pic": "gonehim",
+    "act": "Let Father go out",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "My father is not at home.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "sí",
+       "en": "is"
+      },
+      {
+       "yo": "nílé",
+       "en": "at home"
+      }
+     ]
+    }
+   }
+  ],
+  "dying": [
+   {
+    "t": "",
+    "pic": "dying",
+    "act": "Pull the battery down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "My phone is about to die.",
+     "words": [
+      {
+       "yo": "Fóònù",
+       "en": "phone"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "kú",
+       "en": "die"
+      },
+      {
+       "yo": "nísìnyí",
+       "en": "now"
+      }
+     ]
+    },
+    "then": {
+     "en": "I will call you back.",
+     "words": [
+      {
+       "yo": "Màá",
+       "en": "I will"
+      },
+      {
+       "yo": "pè",
+       "en": "call"
+      },
+      {
+       "yo": "yín",
+       "en": "you"
+      },
+      {
+       "yo": "padà",
+       "en": "back"
+      },
+      {
+       "yo": "o",
+       "en": ""
+      }
+     ]
+    }
+   }
+  ],
+  "eight": [
+   {
+    "t": "You read it out",
+    "pic": "dial8",
+    "act": "Press the key",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "eight, as a digit",
+     "words": [
+      {
+       "yo": "ẹẹ́jọ",
+       "en": "eight"
+      }
+     ]
+    }
+   },
+   {
+    "t": "It says how many",
+    "pic": "price8",
+    "act": "Lay down the money",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "eight naira",
+     "words": [
+      {
+       "yo": "náírà",
+       "en": "naira"
+      },
+      {
+       "yo": "mẹ́jọ",
+       "en": "eight"
+      }
+     ]
+    }
+   },
+   {
+    "t": "It says which one",
+    "pic": "house8",
+    "act": "Walk him to the eighth house",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "house number eight",
+     "words": [
+      {
+       "yo": "ojúlé",
+       "en": "house"
+      },
+      {
+       "yo": "kẹjọ",
+       "en": "eighth"
+      }
+     ]
+    }
+   }
+  ],
+  "when": [
+   {
+    "t": "At the weekend",
+    "pic": "weekend",
+    "act": "Pull the ring to the weekend",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Will you come and visit me at the weekend?",
+     "words": [
+      {
+       "yo": "Ṣé",
+       "en": "is it that"
+      },
+      {
+       "yo": "wàá",
+       "en": "you will"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
+      },
+      {
+       "yo": "kí",
+       "en": "greet"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "òpin",
+       "en": "end"
+      },
+      {
+       "yo": "ọ̀sẹ̀",
+       "en": "week"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Next week",
+    "pic": "nextweek",
+    "act": "Pull the ring down one week",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I will come and see you next week.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "máa",
+       "en": "will"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
+      },
+      {
+       "yo": "wò",
+       "en": "look at"
+      },
+      {
+       "yo": "ẹ́",
+       "en": "you"
+      },
+      {
+       "yo": "ní",
+       "en": "in"
+      },
+      {
+       "yo": "ọ̀sẹ̀",
+       "en": "week"
+      },
+      {
+       "yo": "tó",
+       "en": "that"
+      },
+      {
+       "yo": "ń",
+       "en": "is"
+      },
+      {
+       "yo": "bọ̀",
+       "en": "coming"
+      }
+     ]
+    }
+   }
+  ],
+  "hour": [
+   {
+    "t": "",
+    "pic": "two",
+    "act": "Send your question",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "What time should I come?",
+     "words": [
+      {
+       "yo": "Aago",
+       "en": "clock"
+      },
+      {
+       "yo": "mélòó",
+       "en": "how many"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "kí",
+       "en": "that"
+      },
+      {
+       "yo": "n",
+       "en": "I"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
+      }
+     ]
+    },
+    "then": {
+     "en": "I will be expecting you.",
+     "words": [
+      {
+       "yo": "Màá",
+       "en": "I will"
+      },
+      {
+       "yo": "máa",
+       "en": "be"
+      },
+      {
+       "yo": "retí",
+       "en": "expecting"
+      },
+      {
+       "yo": "rẹ",
+       "en": "you"
+      },
+      {
+       "yo": "o",
+       "en": ""
+      }
+     ]
+    }
+   }
+  ],
+  "cancel": [
+   {
+    "t": "",
+    "pic": "cancel",
+    "act": "Cross it out",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The meeting can’t take place tomorrow after all.",
+     "words": [
+      {
+       "yo": "Ìpàdé",
+       "en": "meeting"
+      },
+      {
+       "yo": "kò",
+       "en": "not"
+      },
+      {
+       "yo": "ní",
+       "en": "will"
+      },
+      {
+       "yo": "lè",
+       "en": "can"
+      },
+      {
+       "yo": "wáyé",
+       "en": "happen"
+      },
+      {
+       "yo": "mọ́",
+       "en": "any more"
+      },
+      {
+       "yo": "lọ́la",
+       "en": "tomorrow"
+      }
+     ]
+    }
+   }
+  ],
+  "road": [
+   {
+    "t": "",
+    "pic": "road",
+    "act": "Pull the bus to Ìbàdàn",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The journey from Lagos to Ìbàdàn takes two and a half hours.",
+     "words": [
+      {
+       "yo": "Ìrìn àjò",
+       "en": "the journey"
+      },
+      {
+       "yo": "láti Èkó sí Ìbàdàn",
+       "en": "from Lagos to Ìbàdàn"
+      },
+      {
+       "yo": "tó",
+       "en": "reaches"
+      },
+      {
+       "yo": "wákàtí",
+       "en": "hour"
+      },
+      {
+       "yo": "méjì",
+       "en": "two"
+      },
+      {
+       "yo": "ààbọ̀",
+       "en": "half"
+      }
+     ],
+     "say": "slr:03034_00293147965"
+    }
+   }
+  ],
+  "left": [
+   {
+    "t": "",
+    "pic": "left",
+    "act": "Cross off the days that are over",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Ten days are left.",
+     "words": [
+      {
+       "yo": "Ọjọ́",
+       "en": "day"
+      },
+      {
+       "yo": "mẹ́wàá",
+       "en": "ten"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "ó",
+       "en": "it"
+      },
+      {
+       "yo": "kù",
+       "en": "remains"
+      }
+     ]
+    }
+   }
+  ],
+  "where": [
+   {
+    "t": "",
+    "pic": "where",
+    "act": "Pull the bus to the stop",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Where is this bus going?",
+     "words": [
+      {
+       "yo": "Ibo",
+       "en": "where"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "ọkọ̀",
+       "en": "vehicle"
+      },
+      {
+       "yo": "yìí",
+       "en": "this"
+      },
+      {
+       "yo": "ń",
+       "en": "is"
+      },
+      {
+       "yo": "lọ",
+       "en": "going"
+      }
+     ],
+     "say": "slr:07508_00210712895"
+    }
+   }
+  ],
+  "fill": [
+   {
+    "t": "",
+    "pic": "fill",
+    "act": "Bring the passengers",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It was half past eight before our bus was full.",
+     "words": [
+      {
+       "yo": "Ó tó",
+       "en": "it reached"
+      },
+      {
+       "yo": "agogo",
+       "en": "clock"
+      },
+      {
+       "yo": "mẹ́jọ ààbọ̀",
+       "en": "half past eight"
+      },
+      {
+       "yo": "kí",
+       "en": "that"
+      },
+      {
+       "yo": "ọkọ̀ wa",
+       "en": "our vehicle"
+      },
+      {
+       "yo": "tó",
+       "en": "first"
+      },
+      {
+       "yo": "kún",
+       "en": "filled"
+      }
+     ]
+    }
+   }
+  ],
+  "shop": [
+   {
+    "t": "",
+    "pic": "shop",
+    "act": "Push the shutter up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "What time will the chemist’s open tomorrow?",
+     "words": [
+      {
+       "yo": "Aago",
+       "en": "clock"
+      },
+      {
+       "yo": "wo",
+       "en": "which"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "ilé",
+       "en": "house"
+      },
+      {
+       "yo": "ìtajà",
+       "en": "of selling"
+      },
+      {
+       "yo": "oògùn",
+       "en": "medicine"
+      },
+      {
+       "yo": "máa",
+       "en": "will"
+      },
+      {
+       "yo": "ṣí",
+       "en": "open"
+      },
+      {
+       "yo": "lọ́la",
+       "en": "tomorrow"
+      }
+     ]
+    }
+   }
+  ],
+  "late": [
+   {
+    "t": "Wait for me",
+    "pic": "wait",
+    "act": "Call Ṣadé",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Please wait for me.",
+     "words": [
+      {
+       "yo": "Jọ̀wọ́",
+       "en": "please"
+      },
+      {
+       "yo": "dúró",
+       "en": "stand"
+      },
+      {
+       "yo": "dè",
+       "en": "for"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Hurry",
+    "pic": "hurry",
+    "act": "Pull them along",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Hurry, so that we do not get there late.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "ṣe",
+       "en": "do"
+      },
+      {
+       "yo": "kíákíá",
+       "en": "quickly"
+      },
+      {
+       "yo": "kí",
+       "en": "that"
+      },
+      {
+       "yo": "a",
+       "en": "we"
+      },
+      {
+       "yo": "má",
+       "en": "not"
+      },
+      {
+       "yo": "bàa",
+       "en": "happen to"
+      },
+      {
+       "yo": "pẹ́",
+       "en": "be late"
+      },
+      {
+       "yo": "dé",
+       "en": "arrive"
+      }
+     ],
+     "say": "slr:08784_00184067496"
+    }
+   }
+  ],
+  "sorry": [
+   {
+    "t": "",
+    "pic": "sorry",
+    "act": "Bring him to Ṣadé",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Sorry I kept you waiting.",
+     "words": [
+      {
+       "yo": "Má",
+       "en": "do not"
+      },
+      {
+       "yo": "bínú",
+       "en": "be angry"
+      },
+      {
+       "yo": "pé",
+       "en": "that"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "dá",
+       "en": "made"
+      },
+      {
+       "yo": "ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "dúró",
+       "en": "stand"
+      }
+     ]
+    }
+   }
+  ],
+  "tailor": [
+   {
+    "t": "",
+    "pic": "tailor",
+    "act": "Pull the days along",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "We will be finished before the month ends.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "máa",
+       "en": "will"
+      },
+      {
+       "yo": "ṣe",
+       "en": "do"
+      },
+      {
+       "yo": "tán",
+       "en": "finish"
+      },
+      {
+       "yo": "kí",
+       "en": "that"
+      },
+      {
+       "yo": "oṣù",
+       "en": "month"
+      },
+      {
+       "yo": "tó",
+       "en": "first"
+      },
+      {
+       "yo": "parí",
+       "en": "ends"
+      }
+     ],
+     "say": "slr:08784_00832364943"
+    }
+   }
+  ],
+  "fortnight": [
+   {
+    "t": "",
+    "pic": "fortnight",
+    "act": "Pull the ring down two weeks",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "two weeks from today",
+     "words": [
+      {
+       "yo": "ọ̀sẹ̀",
+       "en": "week"
+      },
+      {
+       "yo": "méjì",
+       "en": "two"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "òní",
+       "en": "today"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

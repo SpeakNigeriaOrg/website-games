@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-02T09:31', page: 'yoruba/plans/', title: 'A new lesson: Making plans', text: 'Ask somebody to come, agree on a place, a day and an hour, leave a message, say how long the journey takes, and say sorry when you are late.' },
   { at: '2027-01-02T09:13', page: 'yoruba/shopping/', title: 'A new lesson: Shopping', text: 'Say what you want in which colour, try it on, bargain over a cap, pay, get your change, and take back what is broken.' },
   { at: '2027-01-02T09:13', page: 'yoruba/describing/', title: 'Describing things: when something is lost', text: 'You can now ask where your shoes are and whose cap this is, and call for help when a child is lost in a crowd. In the practice you find the bag or the child that somebody describes.', look: [['Something is lost', 'lost']] },
   { at: '2027-01-02T09:11', page: 'topics/', title: 'Topics lead to the new lesson parts', text: 'The animal, body and house topics now link to the new parts of the lessons: bites and stings, a sick animal, where it hurts, the doctor, the toilet, a power cut, broken things, lending and asking for somebody.' },
@@ -254,6 +255,7 @@ export const CHANGES = [
 // The lesson pages in the order I am working through them. state: done (rebuilt; still being improved), now, or small (the first short version).
 export const STATES = { now: 'Being built now', done: 'Rebuilt', small: 'First short version' };
 export const PAGES = [
+  { href: 'yoruba/plans/', name: 'Making plans', state: 'done', text: 'Phone somebody, agree on a day and an hour, take the bus, and say that you are late.' },
   { href: 'yoruba/shopping/', name: 'Shopping', state: 'done', text: 'Ask for a colour and a size, bargain, pay, and take back what is broken.' },
   { href: 'yoruba/meeting-people/', name: 'Meeting people', state: 'done', text: 'Say that you did not understand, find out who everybody is, answer questions about yourself and say goodbye.' },
   { href: 'yoruba/unwell/', name: 'Ill or hurt', state: 'done', text: 'Call for help, say where it hurts, and understand what you hear at the doctor’s and the pharmacy.' },
