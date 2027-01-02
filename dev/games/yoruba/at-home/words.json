@@ -301,58 +301,79 @@
    "marks": {},
    "how": "{yọ} is “to take off” and {ẹ̀wù} is “clothes”, so the bedroom is named after undressing."
   },
-  "eyele": {
-   "yo": "ẹyẹlé",
-   "en": "pigeon",
+  "muna": {
+   "yo": "múná",
+   "en": "take the light",
    "of": [
     {
-     "yo": "ẹyẹ",
-     "en": "bird",
-     "say": "kit:eye_bird"
+     "yo": "mú",
+     "en": "take",
+     "say": "kit:mu_take"
+    },
+    {
+     "yo": "iná",
+     "en": "light",
+     "say": "kit:ina_fire"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "{mú} is “to take”, and {iná} is fire, light and electricity. The “i” of {iná} drops out."
+  },
+  "foso": {
+   "yo": "fọṣọ",
+   "en": "wash clothes",
+   "of": [
+    {
+     "yo": "fọ̀",
+     "en": "wash",
+     "say": "kit:fo_wash"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "clothes",
+     "say": "kit:aso_cloth"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "The “a” of {aṣọ} drops out, and {fọ̀} loses its low tone."
+  },
+  "tenant": {
+   "yo": "ayálégbé",
+   "en": "tenant",
+   "of": [
+    {
+     "yo": "a",
+     "en": "one who"
+    },
+    {
+     "yo": "yá",
+     "en": "borrow"
     },
     {
      "yo": "ilé",
      "en": "house"
+    },
+    {
+     "yo": "gbé",
+     "en": "live"
     }
    ],
    "keep": [
     0,
     1,
     2,
-    4,
-    5
-   ],
-   "marks": {},
-   "how": "The “i” of {ilé} drops out."
-  },
-  "hatfall": {
-   "yo": "àwòṣífìlà",
-   "en": "look up and lose your hat",
-   "of": [
-    {
-     "yo": "à",
-     "en": ""
-    },
-    {
-     "yo": "wò",
-     "en": "look",
-     "say": "kit:wo_to_look"
-    },
-    {
-     "yo": "ṣí",
-     "en": "fall off"
-    },
-    {
-     "yo": "fìlà",
-     "en": "hat",
-     "say": "kit:fila_hat"
-    }
-   ],
-   "keep": [
-    0,
-    1,
-    2,
-    3,
     4,
     5,
     6,
@@ -360,7 +381,7 @@
     8
    ],
    "marks": {},
-   "how": "{wò} is “to look”, {ṣí} is “to fall off”, and {fìlà} is a hat. Every letter stays, so you can still see all the pieces."
+   "how": "The tenant is “one who borrows a house and lives in it”. The “i” of {ilé} drops out."
   }
  },
  "say": {
@@ -473,17 +494,9 @@
     1.23
    ]
   },
-  "kit:eye_bird": {
-   "yo": "ẹyẹ",
-   "audio": "audio/d3987d7a-29c3-42c0-97b6-605e9ca00d32.mp3"
-  },
   "kit:ile-iwe_school": {
    "yo": "ilé-ìwé",
    "audio": "audio/63e23ec9-70f5-451c-b447-7e3398ba1201.mp3"
-  },
-  "kit:oba_king": {
-   "yo": "ọba",
-   "audio": "audio/e5fb0d10-45c1-4632-9b8a-e503d8a86784.mp3"
   },
   "kit:idana_cooking": {
    "yo": "ìdáná",
@@ -496,6 +509,30 @@
   "kit:ounje_food": {
    "yo": "oúnjẹ",
    "audio": "audio/5cc6d501-e84e-4256-bfaf-6387bd9787cc.mp3"
+  },
+  "kit:oba_king": {
+   "yo": "ọba",
+   "audio": "audio/e5fb0d10-45c1-4632-9b8a-e503d8a86784.mp3"
+  },
+  "slr:01523_01747338017": {
+   "yo": "Ilẹ̀kùn ilé náà ti bàjẹ́.",
+   "en": "The door of the house is broken.",
+   "audio": "spoken/01523_01747338017.mp3"
+  },
+  "slr:02121_01867778534": {
+   "yo": "Ẹ̀rọ amúlétutù náà ti bàjẹ́.",
+   "en": "The air conditioner is broken.",
+   "audio": "spoken/02121_01867778534.mp3"
+  },
+  "slr:00610_01008803339": {
+   "yo": "Kọ́bọ́ọ̀dù rẹ̀ ti bàjẹ́.",
+   "en": "His cupboard is broken.",
+   "audio": "spoken/00610_01008803339.mp3"
+  },
+  "slr:07049_01210522679": {
+   "yo": "Ẹsẹ̀ àga náà ti kán.",
+   "en": "The leg of the chair has snapped.",
+   "audio": "spoken/07049_01210522679.mp3"
   },
   "ex:7671e05a": {
    "yo": "Mo jókòó sórí àga.",
@@ -575,6 +612,51 @@
    ],
    "end": 2.88
   },
+  "slr:00295_01014319083": {
+   "yo": "Wọ́n ti múná lọ.",
+   "en": "They have taken the light.",
+   "audio": "spoken/00295_01014319083.mp3"
+  },
+  "slr:09697_01341240274": {
+   "yo": "Wọ́n ti múná dé.",
+   "en": "They have brought the light back.",
+   "audio": "spoken/09697_01341240274.mp3"
+  },
+  "slr:00295_00444601186": {
+   "yo": "Iná ti tán lórí ẹ̀rọ ìbánisọ̀rọ̀ mi.",
+   "en": "My phone is out of charge.",
+   "audio": "spoken/00295_00444601186.mp3"
+  },
+  "slr:00295_02142100233": {
+   "yo": "Lọ fi aṣọ bo omi mímu yẹn.",
+   "en": "Go and cover that drinking water with a cloth.",
+   "audio": "spoken/00295_02142100233.mp3"
+  },
+  "slr:03034_00023157117": {
+   "yo": "Ti fèrèsé náà kí ẹ̀fọn má bàa wọlé.",
+   "en": "Shut the window so that mosquitoes do not come in.",
+   "audio": "spoken/03034_00023157117.mp3"
+  },
+  "slr:07049_01528856074": {
+   "yo": "Àwọn bíríkìlà ń tún ilé náà ṣe.",
+   "en": "The bricklayers are repairing the house.",
+   "audio": "spoken/07049_01528856074.mp3"
+  },
+  "slr:01208_01740136044": {
+   "yo": "Kẹ́ẹ tún ilé ṣe kí a tó dé.",
+   "en": "Tidy the house before we get back.",
+   "audio": "spoken/01208_01740136044.mp3"
+  },
+  "slr:06136_00295644528": {
+   "yo": "Gàní ti mú kọ́kọ́rọ́ lọ.",
+   "en": "Gàní has gone off with the key.",
+   "audio": "spoken/06136_00295644528.mp3"
+  },
+  "slr:08784_00685000259": {
+   "yo": "Ariwo yín ti pọ̀ jù.",
+   "en": "You are making too much noise.",
+   "audio": "spoken/08784_00685000259.mp3"
+  },
   "ex:b48a75a4": {
    "yo": "Ìyá mi ń fi ọwọ̀ gbá ilé.",
    "en": "My mother is using a broom to sweep the house.",
@@ -618,13 +700,79 @@
    "yo": "sùn",
    "audio": "audio/549d88ca-3d3c-4e6f-950b-7812f0476e5e.mp3"
   },
-  "kit:wo_to_look": {
-   "yo": "wò",
-   "audio": "audio/2ef217ce-9324-4165-b9c7-536650615199.mp3"
+  "kit:mu_take": {
+   "yo": "mú",
+   "audio": "audio/184f1328-812f-4468-94ee-11b991d1040a.mp3"
   },
-  "kit:fila_hat": {
-   "yo": "fìlà",
-   "audio": "audio/c8041709-66ce-4fc5-94bb-3002794078de.mp3"
+  "kit:ina_fire": {
+   "yo": "iná",
+   "audio": "audio/f9742a3e-233a-4587-8174-2d03342bbd36.mp3"
+  },
+  "kit:fo_wash": {
+   "yo": "fọ̀",
+   "audio": "audio/9238a30e-bd66-4edb-af57-792564ac5e39.mp3"
+  },
+  "kit:aso_cloth": {
+   "yo": "aṣọ",
+   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
+  },
+  "slr:07505_00535928257": {
+   "yo": "Wọ́n wà nílé ìgbọ̀nsẹ̀.",
+   "en": "They are in the toilet.",
+   "audio": "spoken/07505_00535928257.mp3"
+  },
+  "ex:0005b2fd": {
+   "yo": "Mo lọ sí ilé ìwòsàn láti gba oògùn.",
+   "en": "I went to the hospital to get medicine.",
+   "audio": "audio/ex-0005b2fd-8a9e-4054-a6ce-a185506ee9f4.mp3",
+   "at": [
+    0.01,
+    0.27,
+    0.37,
+    1.02,
+    1.29,
+    1.9,
+    2.29,
+    2.51
+   ],
+   "end": 2.68
+  },
+  "slr:05223_01972194135": {
+   "yo": "A máa lọ gba ilé sí Àkóbọ̀.",
+   "en": "We are going to rent a house in Àkóbọ̀.",
+   "audio": "spoken/05223_01972194135.mp3"
+  },
+  "slr:01208_01487943501": {
+   "yo": "A ti sanwó tí wọ́n ní ká san.",
+   "en": "We have paid the money that they told us to pay.",
+   "audio": "spoken/01208_01487943501.mp3"
+  },
+  "ex:c7257e12": {
+   "yo": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "en": "Please, help me.",
+   "audio": "audio/ex-c7257e12-a95a-4c52-a6fa-3769e68f3022.mp3",
+   "at": [
+    0.01,
+    0.84,
+    1.11,
+    1.31
+   ],
+   "end": 1.79
+  },
+  "ex:3cf38c14": {
+   "yo": "Jọ̀wọ́, tètè wá.",
+   "en": "Please, come quickly.",
+   "audio": "audio/ex-3cf38c14-a48d-4da1-aa85-3ce854d634e1.mp3",
+   "at": [
+    0.01,
+    0.75,
+    1.18
+   ],
+   "end": 1.85
+  },
+  "kit:panapana_firefighter": {
+   "yo": "panápaná",
+   "audio": "audio/348e3d13-e205-4ee8-8f28-8258d16b8a08.mp3"
   },
   "kit:yara_room": {
    "yo": "yàrá",
@@ -637,6 +785,10 @@
   "kit:ferese_window": {
    "yo": "fèrèsé",
    "audio": "audio/c0292846-b42d-4f2b-93cf-64044e2e5449.mp3"
+  },
+  "kit:baluwe_bathroom": {
+   "yo": "balùwẹ̀",
+   "audio": "audio/317b946d-6311-4b36-9a0c-871142082b51.mp3"
   },
   "kit:irori_pillow": {
    "yo": "ìrọ̀rí",
@@ -697,6 +849,145 @@
     1.26
    ],
    "end": 1.54
+  },
+  "slr:07049_01266389373": {
+   "yo": "Wọ́n ti mú iná lọ kí n tó jí.",
+   "en": "They had taken the light before I woke up.",
+   "audio": "spoken/07049_01266389373.mp3"
+  },
+  "slr:05223_01182310093": {
+   "yo": "Kò sí iná lórí ẹ̀rọ ìbánisọ̀rọ̀ mi.",
+   "en": "There is no charge on my phone.",
+   "audio": "spoken/05223_01182310093.mp3"
+  },
+  "ex:cc0a18a6": {
+   "yo": "Bàbá ń sọ̀rọ̀ lórí fóònù.",
+   "en": "Father is talking on the phone.",
+   "audio": "audio/ex-cc0a18a6-a200-48bb-b264-6efe70dc165a.mp3",
+   "at": [
+    0.08,
+    0.45,
+    0.61,
+    1.05,
+    1.37
+   ],
+   "end": 1.8
+  },
+  "ex:af7b623a": {
+   "yo": "Jọ̀wọ́, pa ìkòkò náà dé.",
+   "en": "Please, cover the pot.",
+   "audio": "audio/ex-af7b623a-9952-4f04-817b-038c24f0101b.mp3",
+   "at": [
+    0.01,
+    0.97,
+    1.71,
+    2.4,
+    2.79
+   ],
+   "end": 3.07
+  },
+  "slr:08784_00184067496": {
+   "yo": "Ẹ ṣe kíákíá kí a má bàa pẹ́ dé.",
+   "en": "Hurry, so that we do not get there late.",
+   "audio": "spoken/08784_00184067496.mp3"
+  },
+  "ex:7ea40986": {
+   "yo": "Àwọn ọmọ ń fọ aṣọ wọn.",
+   "en": "The children are washing their clothes.",
+   "audio": "audio/ex-7ea40986-071c-4e9e-a996-8af8043413dc.mp3",
+   "at": [
+    0.13,
+    0.41,
+    0.72,
+    0.89,
+    1.61,
+    2.11
+   ],
+   "end": 2.4
+  },
+  "slr:00295_01261514292": {
+   "yo": "Ẹ jẹ́ ká lọ fọṣọ wa kó bàa lè mọ́.",
+   "en": "Let us go and wash our clothes, so that they will be clean.",
+   "audio": "spoken/00295_01261514292.mp3"
+  },
+  "slr:00295_00024634140": {
+   "yo": "Iṣu náà ti bàjẹ́.",
+   "en": "The yam has gone bad.",
+   "audio": "spoken/00295_00024634140.mp3"
+  },
+  "slr:01208_01876513226": {
+   "yo": "Ìjọba ìbílẹ̀ ti ń tún àwọn ọ̀nà àdúgbò wa ṣe.",
+   "en": "The local council is mending the roads in our neighbourhood.",
+   "audio": "spoken/01208_01876513226.mp3"
+  },
+  "slr:02121_01849608506": {
+   "yo": "Lọ gba kọ́kọ́rọ́ wá.",
+   "en": "Go and get the key.",
+   "audio": "spoken/02121_01849608506.mp3"
+  },
+  "ex:09b8d3c4": {
+   "yo": "Kọ́kọ́rọ́ ilé mi wà lórí tábìlì.",
+   "en": "My house key is on the table.",
+   "audio": "audio/ex-09b8d3c4-d518-444e-ac10-acb8cce5bec3.mp3",
+   "at": [
+    0.08,
+    0.63,
+    0.85,
+    0.99,
+    1.18,
+    1.46
+   ],
+   "end": 1.9
+  },
+  "slr:00295_01863644465": {
+   "yo": "Ẹ̀rọ ìbánisọ̀rọ̀ mi ti sọnù.",
+   "en": "My phone is lost.",
+   "audio": "spoken/00295_01863644465.mp3"
+  },
+  "slr:03034_01446696064": {
+   "yo": "Ìdọ̀tí ti pọ̀ jù l’Ékòó.",
+   "en": "There is too much rubbish in Lagos.",
+   "audio": "spoken/03034_01446696064.mp3"
+  },
+  "slr:06136_01576530439": {
+   "yo": "Àdúgbò náà máa ń dákẹ́ rọ́rọ́.",
+   "en": "The neighbourhood is always very quiet.",
+   "audio": "spoken/06136_01576530439.mp3"
+  },
+  "ex:89b73c05": {
+   "yo": "Ọkọ̀ panápaná náà tètè dé kíákíá láti wá pa iná.",
+   "en": "The firetruck  arrived quickly to put out the fire.",
+   "audio": "audio/ex-89b73c05-0d99-4578-be07-dd143a952f51.mp3",
+   "at": [
+    0.03,
+    0.49,
+    1.08,
+    1.34,
+    1.74,
+    1.87,
+    2.71,
+    3.06,
+    3.28,
+    3.49
+   ],
+   "end": 3.74
+  },
+  "slr:03034_00397823787": {
+   "yo": "Àwọn olè ja ilé ìfowópamọ́ náà.",
+   "en": "Thieves robbed the bank.",
+   "audio": "spoken/03034_00397823787.mp3"
+  },
+  "ex:c75741e1": {
+   "yo": "A mú olè náà",
+   "en": "we caught the thief",
+   "audio": "audio/ex-c75741e1-c813-4ed3-a042-f202d80c186e.mp3",
+   "at": [
+    0.09,
+    0.35,
+    0.66,
+    0.96
+   ],
+   "end": 1.23
   }
  },
  "places": {
@@ -1168,41 +1459,6 @@
   }
  },
  "whose": {
-  "bird": {
-   "en": "a bird’s nest",
-   "row": {
-    "en": "a bird’s nest",
-    "words": [
-     {
-      "yo": "ilé",
-      "en": "house",
-      "say": "kit:ile_home"
-     },
-     {
-      "yo": "ẹyẹ",
-      "en": "bird",
-      "say": "kit:eye_bird"
-     }
-    ]
-   }
-  },
-  "bees": {
-   "en": "a beehive",
-   "row": {
-    "en": "a beehive",
-    "words": [
-     {
-      "yo": "ilé",
-      "en": "house",
-      "say": "kit:ile_home"
-     },
-     {
-      "yo": "oyin",
-      "en": "bees"
-     }
-    ]
-   }
-  },
   "books": {
    "en": "a school",
    "row": {
@@ -1221,10 +1477,10 @@
     "say": "kit:ile-iwe_school"
    }
   },
-  "king": {
-   "en": "a palace",
+  "heal": {
+   "en": "a hospital",
    "row": {
-    "en": "a palace",
+    "en": "a hospital",
     "words": [
      {
       "yo": "ilé",
@@ -1232,9 +1488,25 @@
       "say": "kit:ile_home"
      },
      {
-      "yo": "ọba",
-      "en": "king or queen",
-      "say": "kit:oba_king"
+      "yo": "ìwòsàn",
+      "en": "healing"
+     }
+    ]
+   }
+  },
+  "bank": {
+   "en": "a bank",
+   "row": {
+    "en": "a bank",
+    "words": [
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     },
+     {
+      "yo": "ìfowópamọ́",
+      "en": "putting money away"
      }
     ]
    }
@@ -1275,6 +1547,126 @@
      }
     ]
    }
+  },
+  "king": {
+   "en": "a palace",
+   "row": {
+    "en": "a palace",
+    "words": [
+     {
+      "yo": "ilé",
+      "en": "house",
+      "say": "kit:ile_home"
+     },
+     {
+      "yo": "ọba",
+      "en": "king or queen",
+      "say": "kit:oba_king"
+     }
+    ]
+   }
+  }
+ },
+ "broken": {
+  "door": {
+   "en": "The door of the house is broken.",
+   "words": [
+    {
+     "yo": "Ilẹ̀kùn",
+     "en": "door"
+    },
+    {
+     "yo": "ilé",
+     "en": "house"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "bàjẹ́",
+     "en": "is broken"
+    }
+   ],
+   "say": "slr:01523_01747338017"
+  },
+  "cool": {
+   "en": "The air conditioner is broken.",
+   "words": [
+    {
+     "yo": "Ẹ̀rọ",
+     "en": "machine"
+    },
+    {
+     "yo": "amúlétutù",
+     "en": "cools house"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "bàjẹ́",
+     "en": "is broken"
+    }
+   ],
+   "say": "slr:02121_01867778534"
+  },
+  "cupboard": {
+   "en": "His cupboard is broken.",
+   "words": [
+    {
+     "yo": "Kọ́bọ́ọ̀dù",
+     "en": "cupboard"
+    },
+    {
+     "yo": "rẹ̀",
+     "en": "his or her"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "bàjẹ́",
+     "en": "is broken"
+    }
+   ],
+   "say": "slr:00610_01008803339"
+  },
+  "chair": {
+   "en": "The leg of the chair has snapped.",
+   "words": [
+    {
+     "yo": "Ẹsẹ̀",
+     "en": "leg"
+    },
+    {
+     "yo": "àga",
+     "en": "chair"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "kán",
+     "en": "snapped"
+    }
+   ],
+   "say": "slr:07049_01210522679"
   }
  },
  "moments": {
@@ -1496,6 +1888,343 @@
     }
    }
   ],
+  "light": [
+   {
+    "t": "The light goes",
+    "pic": "lightgo",
+    "act": "Pull the light out of the house",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "They have taken the light.",
+     "words": [
+      {
+       "yo": "Wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "múná",
+       "en": "take light"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      }
+     ],
+     "say": "slr:00295_01014319083"
+    }
+   },
+   {
+    "t": "The light comes back",
+    "pic": "lightcome",
+    "act": "Pull the light into the house",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "They have brought the light back.",
+     "words": [
+      {
+       "yo": "Wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "múná",
+       "en": "take light"
+      },
+      {
+       "yo": "dé",
+       "en": "arrive"
+      }
+     ],
+     "say": "slr:09697_01341240274"
+    }
+   }
+  ],
+  "phone": [
+   {
+    "pic": "phone",
+    "act": "Use up the battery",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "My phone is out of charge.",
+     "words": [
+      {
+       "yo": "Iná",
+       "en": "light"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "tán",
+       "en": "is finished"
+      },
+      {
+       "yo": "lórí",
+       "en": "on"
+      },
+      {
+       "yo": "ẹ̀rọ",
+       "en": "machine"
+      },
+      {
+       "yo": "ìbánisọ̀rọ̀",
+       "en": "for talking"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      }
+     ],
+     "say": "slr:00295_00444601186"
+    }
+   }
+  ],
+  "cover": [
+   {
+    "pic": "cover",
+    "act": "Put the cloth over the water",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Go and cover that drinking water with a cloth.",
+     "words": [
+      {
+       "yo": "Lọ",
+       "en": "go"
+      },
+      {
+       "yo": "fi",
+       "en": "use"
+      },
+      {
+       "yo": "aṣọ",
+       "en": "cloth"
+      },
+      {
+       "yo": "bo",
+       "en": "cover"
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "mímu",
+       "en": "for drinking"
+      },
+      {
+       "yo": "yẹn",
+       "en": "that"
+      }
+     ],
+     "say": "slr:00295_02142100233"
+    }
+   }
+  ],
+  "shut": [
+   {
+    "pic": "shut",
+    "act": "Shut the window",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Shut the window so that mosquitoes do not come in.",
+     "words": [
+      {
+       "yo": "Ti",
+       "en": "shut"
+      },
+      {
+       "yo": "fèrèsé",
+       "en": "window"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "kí",
+       "en": "so that"
+      },
+      {
+       "yo": "ẹ̀fọn",
+       "en": "mosquito"
+      },
+      {
+       "yo": "má",
+       "en": "not"
+      },
+      {
+       "yo": "bàa",
+       "en": ""
+      },
+      {
+       "yo": "wọlé",
+       "en": "come in"
+      }
+     ],
+     "say": "slr:03034_00023157117"
+    }
+   }
+  ],
+  "mend": [
+   {
+    "t": "The wall has a hole",
+    "pic": "mend",
+    "act": "Put the block into the wall",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The bricklayers are repairing the house.",
+     "words": [
+      {
+       "yo": "Àwọn",
+       "en": "several"
+      },
+      {
+       "yo": "bíríkìlà",
+       "en": "bricklayer"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "tún",
+       "en": "again"
+      },
+      {
+       "yo": "ilé",
+       "en": "house"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ṣe",
+       "en": "make"
+      }
+     ],
+     "say": "slr:07049_01528856074"
+    }
+   },
+   {
+    "t": "The room is untidy",
+    "pic": "tidy",
+    "act": "Put the things away",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Tidy the house before we get back.",
+     "words": [
+      {
+       "yo": "Kẹ́ẹ",
+       "en": "you should"
+      },
+      {
+       "yo": "tún",
+       "en": "again"
+      },
+      {
+       "yo": "ilé",
+       "en": "house"
+      },
+      {
+       "yo": "ṣe",
+       "en": "make"
+      },
+      {
+       "yo": "kí",
+       "en": "before"
+      },
+      {
+       "yo": "a",
+       "en": "we"
+      },
+      {
+       "yo": "tó",
+       "en": ""
+      },
+      {
+       "yo": "dé",
+       "en": "arrive"
+      }
+     ],
+     "say": "slr:01208_01740136044"
+    }
+   }
+  ],
+  "key": [
+   {
+    "pic": "key",
+    "act": "Let Gàní go",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Gàní has gone off with the key.",
+     "words": [
+      {
+       "yo": "Gàní",
+       "en": "Gàní"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "mú",
+       "en": "take"
+      },
+      {
+       "yo": "kọ́kọ́rọ́",
+       "en": "key"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      }
+     ],
+     "say": "slr:06136_00295644528"
+    }
+   }
+  ],
+  "noise": [
+   {
+    "pic": "noise",
+    "act": "Turn the music up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "You are making too much noise.",
+     "words": [
+      {
+       "yo": "Ariwo",
+       "en": "noise"
+      },
+      {
+       "yo": "yín",
+       "en": "your"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "pọ̀",
+       "en": "is much"
+      },
+      {
+       "yo": "jù",
+       "en": "too"
+      }
+     ],
+     "say": "slr:08784_00685000259"
+    }
+   }
+  ],
   "goat": [
    {
     "pic": "goat",
@@ -1664,100 +2393,6 @@
        "en": "there"
       }
      ]
-    }
-   }
-  ],
-  "hat": [
-   {
-    "pic": "hat",
-    "act": "Look up to the top",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "a skyscraper",
-     "words": [
-      {
-       "yo": "ilé",
-       "en": "building"
-      },
-      {
-       "yo": "àwòṣífìlà",
-       "en": "look up and lose your hat"
-      }
-     ]
-    }
-   }
-  ],
-  "gecko": [
-   {
-    "pic": "gecko",
-    "act": "Move the picture",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "",
-     "words": [
-      {
-       "yo": "ọmọ",
-       "en": "child"
-      },
-      {
-       "yo": "ní",
-       "en": "at",
-       "say": "kit:ni_at"
-      },
-      {
-       "yo": "ilé",
-       "en": "home",
-       "say": "kit:ile_home"
-      }
-     ],
-     "made": "ọmọnílé",
-     "is": "wall gecko"
-    }
-   }
-  ],
-  "build": [
-   {
-    "t": "The builder",
-    "pic": "brick",
-    "act": "Lift the block onto the wall",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "",
-     "words": [
-      {
-       "yo": "kọ́",
-       "en": "build"
-      },
-      {
-       "yo": "ilé",
-       "en": "house",
-       "say": "kit:ile_home"
-      }
-     ],
-     "made": "kọ́lékọ́lé",
-     "is": "builder"
-    }
-   },
-   {
-    "t": "The other one",
-    "pic": "thief",
-    "act": "Go with him",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "",
-     "words": [
-      {
-       "yo": "kó",
-       "en": "pack up"
-      },
-      {
-       "yo": "ilé",
-       "en": "house",
-       "say": "kit:ile_home"
-      }
-     ],
-     "made": "kólékólé",
-     "is": "burglar"
     }
    }
   ]

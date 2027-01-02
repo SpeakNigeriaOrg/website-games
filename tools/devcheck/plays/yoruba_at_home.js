@@ -1,35 +1,42 @@
-// The page about house and home (yoruba/at-home/): the book that is carried about and the letter that turns round, eight things to find or put away, six houses, Father's way home, the
-// pictures and the cloths. Whatever is touched plays exactly the recordings the page says it plays, one at a time; a word with no recording is silent.
+// The page about house and home (yoruba/at-home/): the book that is carried about and the letter that turns round, eight things to find or put away, six houses, four broken things,
+// Father's way home, the pictures and the words that grow. Whatever is touched plays exactly the recordings the page says it plays, one at a time; a word with no recording is silent.
 //   node tools/devcheck/check.mjs yoruba/at-home tools/devcheck/plays/yoruba_at_home.js
 // @realtime
 // @run yoruba/at-home --query=check=top
 // @run yoruba/at-home --query=check=seek
 // @run yoruba/at-home --query=check=doors
+// @run yoruba/at-home --query=check=broken
 // @run yoruba/at-home --query=check=do1
 // @run yoruba/at-home --query=check=do2
+// @run yoruba/at-home --query=check=do3
 // @run yoruba/at-home --query=check=rest
 // @run yoruba/at-home --query=check=top SIZE=360x640
 // @run yoruba/at-home --query=check=seek SIZE=360x640
 // @run yoruba/at-home --query=check=doors SIZE=360x640
+// @run yoruba/at-home --query=check=broken SIZE=360x640
 // @run yoruba/at-home --query=check=do1 SIZE=360x640
 // @run yoruba/at-home --query=check=do2 SIZE=360x640
+// @run yoruba/at-home --query=check=do3 SIZE=360x640
 // @run yoruba/at-home --query=check=rest SIZE=360x640
 // @run yoruba/at-home --query=check=top SIZE=1280x760
 // @run yoruba/at-home --query=check=seek SIZE=1280x760
 // @run yoruba/at-home --query=check=doors SIZE=1280x760
+// @run yoruba/at-home --query=check=broken SIZE=1280x760
 // @run yoruba/at-home --query=check=do1 SIZE=1280x760
 // @run yoruba/at-home --query=check=do2 SIZE=1280x760
+// @run yoruba/at-home --query=check=do3 SIZE=1280x760
 // @run yoruba/at-home --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { sit: 'do1', pillow: 'do1', door: 'do1', goat: 'do1', sweep: 'do2', water: 'do2', hat: 'do2', gecko: 'do2', build: 'do2' }; // six parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { sit: 'do1', pillow: 'do1', door: 'do1', goat: 'do1', light: 'do2', phone: 'do2', sweep: 'do2', water: 'do2', cover: 'do3', shut: 'do3', mend: 'do3', key: 'do3', noise: 'do3' }; // eight parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.HOME?.ready, 'painted'); HOME.demo.off = true; // the pictures no longer move by themselves
  const { DATA: D, scenes } = HOME, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
-const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop()), name = (s) => s.split('/').pop();
+const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, spoken = (await (await fetch('../../content/spoken.json')).json()).sentences, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop()), name = (s) => s.split('/').pop();
 // ---- every sound is a released recording and not a joined one
 const real = new Set();
 for (const w of kit) if (w.audio && w.inclusion.path !== 'excluded') for (const a of [w.audio, ...w.syllables.map((s) => s.audio)]) if (a) real.add(name(a));
 for (const e of ex) if (e.releaseOk && !e.captureFault && !e.checks.length) real.add(name(e.audio));
+for (const e of spoken) real.add(name(e.audio)); // sentences that volunteers recorded
 for (const [k, s] of Object.entries(D.say)) { must(real.has(name(s.audio)), k + ' is not a recording that may be played'); must(!stand.includes(name(s.audio)), k + ' is a joined stand-in'); }
 // ---- listen
 const heard = [], on = new Set(), start = HTMLMediaElement.prototype.play;
@@ -72,10 +79,19 @@ if (does('seek')) {
     await until(() => s.right && s.row === P.at && !s.more.hidden, `${P.en} is taken`, 5000); must(s.right && !s.more.hidden && s.row === P.at, `${P.en} is not taken`); await wait(300); await shot(`seek-${i}`); hushed(); s.more.click(); await wait(100); slim(P.en); n++; } must(s.i === 0, 'it does not begin again'); hushed();
 }
 if (does('doors')) {
-  const s = kind('whose')[0]; await see(s); must(s.at === 'bird', 'the bird is at home first');
+  const s = kind('whose')[0]; await see(s); must(s.at === 'books', 'the library is open first');
   for (const [key, w] of Object.entries(D.whose)) { reach(s, 'h-' + key); await order(row(w.row), () => b(s, 'h-' + key).click(), w.en); await wait(500); must(s.at === key && s.val(key) > .98 && s.keys.filter((k) => s.val(k) > .1).length === 1, `${w.en}: one door open`); must(s.tells.find((d) => d.classList.contains('on')).dataset.k === key, `the words under ${w.en}`); await shot('whose-' + key); hushed(); slim(w.en); n++; }
   const r = kind('road')[0]; await see(r); for (const key of ['come', 'at', 'go']) { await order(row(D.road[key]), () => b(r, 's-' + key).click(), 'Father, ' + key); await until(() => r.at === key, 'Father gets there: ' + key, 5000); must(r.at === key && r.row === D.road[key], 'Father is not there: ' + key); must(r.tells.find((d) => d.classList.contains('on')).dataset.k === key, 'the words under the road: ' + key); await shot('road-' + key); hushed(); n++; }
   await wait(300); hushed(); heard.length = 0; await drag(b(r, 'dad'), (r.X(.97) - r.X(.22)) * r.k, 0); await until(() => r.at === 'at' && r.val('u') > .99, 'Father, pulled into the house', 4000); if (row(D.road.at).length) await until(() => heard.length, 'what is said when he is in', 4000); hushed(); n++;
+}
+if (does('broken')) { // each thing breaks when it is touched, and only that one
+  const s = kind('broken')[0]; await see(s); must(s.at === 'door', 'the door is broken first'); await shot('broken-start');
+  for (const key of ['cool', 'cupboard', 'chair', 'door']) { const w = D.broken[key]; reach(s, 't-' + key); hushed(); await order(row(w), () => b(s, 't-' + key).click(), w.en); await until(() => s.val(key) > .98, w.en, 4000); must(s.row === w && s.keys.filter((k) => s.val(k) > .1).length === 1, w.en + ': one thing broken'); must(s.tells.find((d) => d.classList.contains('on')).dataset.k === key, 'the words under ' + w.en); await wait(300); await shot('broken-' + key); await wait(900); /* a slow computer needs the time to take the picture */ hushed(); slim(w.en); n++; }
+}
+if (does('broken')) { // the addresses that other lessons use, and no letter of our own notation left in the text
+  for (const id of ['part-1', 'part-2', 'part-3', 'part-4', 'part-5', 'light', 'broken', 'help', 'family', 'gecko', 'build', 'comein', 'sweep']) must(document.getElementById(id), 'no place called ' + id);
+  for (const a of $$('a[href^="#"]')) must(a.hash === '#' || document.getElementById(decodeURIComponent(a.hash.slice(1))), 'a link to nowhere: ' + a.hash);
+  must(!/[{}]|\[\[|\]\]/.test(document.querySelector('main').innerText), 'notation left in the text'); n++;
 }
 // ---- the reader does a thing, and then the words are said
 /** pulls the thing the way its arrow points, or rubs the night off */
