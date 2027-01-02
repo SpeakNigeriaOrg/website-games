@@ -9,7 +9,7 @@ export const nfc = (t) => t.normalize('NFC'), low = (t) => nfc(t).toLowerCase().
 const at = (f) => new URL(f, import.meta.url), read = (f) => JSON.parse(fs.readFileSync(at('../../content/' + f), 'utf8'));
 export function kit(sources) {
   const words = new Map(read('content.json').words.map((w) => [w.id, w])), ex = read('examples.json').examples, times = read('timings.json').sentences, held = read('sentence-links.json').sentences, SOURCE = low(fs.readFileSync(at('../../../../plan/prototypes/' + sources), 'utf8')), has = (yo) => new RegExp(`(?<![\\p{L}\\p{M}])${low(yo)}(?![\\p{L}\\p{M}])`, 'u').test(SOURCE);
-  const SAY = {}, put = (k, v) => { SAY[k] = v; return k; }, known = new Set(), learn = (yo) => { for (const x of low(yo).split(/\s+/)) known.add(x); return nfc(yo); };
+  const spoken = new Map(read('spoken.json').sentences.map((x) => [x.id, x])), SAY = {}, put = (k, v) => { SAY[k] = v; return k; }, known = new Set(), learn = (yo) => { for (const x of low(yo).split(/\s+/)) known.add(x); return nfc(yo); };
   const sentence = (id) => { const e = ex.find((x) => x.id.startsWith(id)); assert(e?.releaseOk && !e.captureFault && !e.checks.length && !held[e.id]?.hold, id + ' is held back or not released'); return e; };
   /** the sound of a word in the kit, and of a recorded sentence */
   const K = (id) => { const w = words.get(id); assert(usable(w), id + ' has no usable recording'); return put('kit:' + id, { yo: nfc(w.display), audio: w.audio }); };
@@ -20,12 +20,15 @@ export function kit(sources) {
   const k = (id, en, yo) => { const w = words.get(id); assert(w, id); if (yo) assert.equal(low(yo), low(w.display)); return { yo: learn(yo ?? w.display), en, ...(usable(w) ? { say: K(id) } : {}) }; };
   const s = (yo, en, o = {}) => { assert(has(yo), `${yo} is not in ${sources}`); return { yo: learn(yo), en, ...o }; };
   const sent = (id, en, gloss) => { const e = sentence(id), t = nfc(e.display).replace(/[.,!?]/g, ' ').trim().split(/\s+/); assert.equal(t.length, gloss.length, e.display); return { en, words: t.map((yo, i) => ({ yo: learn(yo), en: gloss[i] })), say: X(id) }; };
+  /** a sentence out of content/spoken.json (tools/spoken), read by a volunteer: whole, without the time of each word */
+  const V = (id) => { const e = spoken.get(id); assert(e, id + ' is not in tools/spoken/src.mjs'); learn(e.yo); return put('slr:' + id, { yo: e.yo, en: e.en, audio: e.audio }); };
+  const slr = (id, gloss) => { const say = V(id), e = spoken.get(id), t = e.yo.replace(/[.,!?]/g, ' ').trim().split(/\s+/); assert.equal(t.length, gloss.length, e.yo); return { en: e.en, words: t.map((yo, i) => ({ yo, en: gloss[i] })), say }; };
   /** boards of a sentence that stands in the sources: "words | English | English ..." */
   const line = (yo, en, ...gloss) => { assert(has(yo), `${yo} is not in ${sources}`); const t = nfc(yo).split(' '); assert.equal(t.length, gloss.length, yo); return { en, words: t.map((w, i) => (typeof gloss[i] === 'string' ? { yo: learn(w), en: gloss[i] } : (assert.equal(low(w), low(gloss[i].yo)), { ...gloss[i], yo: w }))) }; };
   const row = (en, ...w) => ({ en, words: w }), made = (r, form, is) => ({ ...r, made: s(form, '').yo, is });
   const J = (whole, of, seam, o = {}) => { if (!o.loses) align(parse(whole.yo).flatMap((x) => x.letters), of.flatMap((p) => parse(p.yo).flatMap((x) => x.letters)), o.lost); return { ...whole, ...(o.lost ? { lost: true } : {}), kind: 'seam', of, seam }; };
   // ---- prose: {a form} that was looked up, [[words|sound]] that say themselves
-  const yo = (t) => `<span lang="yo">${t}</span>`, link = (t, key) => { if (key.startsWith('kit:') && !SAY[key]) K(key.slice(4)); if (key.startsWith('ex:') && !SAY[key]) X(key.slice(3)); assert.equal(low(t), low(SAY[key].yo)); return `<a lang="yo" data-say="${key}" href="../../content/${SAY[key].audio}">${nfc(t)}</a>`; };
+  const yo = (t) => `<span lang="yo">${t}</span>`, link = (t, key) => { if (key.startsWith('kit:') && !SAY[key]) K(key.slice(4)); if (key.startsWith('ex:') && !SAY[key]) X(key.slice(3)); if (key.startsWith('slr:') && !SAY[key]) V(key.slice(4)); assert.equal(low(t), low(SAY[key].yo)); return `<a lang="yo" data-say="${key}" href="../../content/${SAY[key].audio}">${nfc(t)}</a>`; };
   const prose = (t) => nfc(t).replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, a, key) => link(a, key)).replace(/\{(.+?)\}/g, (_, a) => { for (const x of low(a).split(' ')) assert(known.has(x) || has(x), `${a}: ${x} was never looked up`); return yo(a); });
   const ps = (l) => (l ?? []).map((t) => `<p>${prose(t)}</p>`).join('\n'), quiet = (t) => (t ? `<p class="quiet">${prose(t)}</p>` : '');
   // a whole sentence and its English are two sentences; a phrase and its English are joined by a colon; a phrase alone stands alone
@@ -51,7 +54,7 @@ ${ps(d.p)}</div>` : `<div class="block" id="${d.id}">
 ${d.verse ? `<p class="verse"><span lang="yo">${nfc(d.verse[0])}</span> ${prose(d.verse[1])}</p>\n` : ''}${(d.at ?? []).join('\n')}
 <div class="answer">${ps(d.after)}</div>${(d.more ?? []).join('\n')}${d.q ? `<div class="answer">${quiet(d.q)}</div>` : ''}
 </div>`;
-  return { SAY, K, X, cut, k, s, sent, line, row, made, J, has, learn, known, yo, prose, ps, quiet, said, tells, tabs, moments, cloths, grown, joined, grows, plain, block };
+  return { SAY, K, X, cut, k, s, sent, slr, line, row, made, J, has, learn, known, yo, prose, ps, quiet, said, tells, tabs, moments, cloths, grown, joined, grows, plain, block };
 }
 /** writes the files, or with --check only compares them */
 export function write(base, files, how) { for (const [f, t] of Object.entries(files)) { const u = new URL(f, base); if (process.argv.includes('--check')) assert.equal(fs.existsSync(u) ? fs.readFileSync(u, 'utf8') : '', t, `${f} is out of date: node ${how}`); else fs.writeFileSync(u, t); } }

@@ -5,16 +5,19 @@
 // @run yoruba/cooking --query=check=do1
 // @run yoruba/cooking --query=check=do2
 // @run yoruba/cooking --query=check=do3
+// @run yoruba/cooking --query=check=do4
 // @run yoruba/cooking --query=check=rest
 // @run yoruba/cooking --query=check=do1 SIZE=360x640
 // @run yoruba/cooking --query=check=do2 SIZE=360x640
 // @run yoruba/cooking --query=check=do3 SIZE=360x640
+// @run yoruba/cooking --query=check=do4 SIZE=360x640
 // @run yoruba/cooking --query=check=rest SIZE=360x640
 // @run yoruba/cooking --query=check=do1 SIZE=1280x760
 // @run yoruba/cooking --query=check=do2 SIZE=1280x760
 // @run yoruba/cooking --query=check=do3 SIZE=1280x760
+// @run yoruba/cooking --query=check=do4 SIZE=1280x760
 // @run yoruba/cooking --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { pound: 'do1', make: 'do1', rise: 'do1', why: 'do2', fire: 'do2', taste: 'do3', fix: 'do3', life: 'do3' }; // four parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { pound: 'do1', make: 'do1', rise: 'do1', why: 'do2', fire: 'do2', taste: 'do3', fix: 'do3', life: 'do3', careful: 'do4', spoil: 'do4' }; // five parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.COOK?.ready, 'painted'); COOK.demo.off = true; // the pictures no longer move by themselves
@@ -24,6 +27,9 @@ const kit = (await (await fetch('../../content/content.json')).json()).words, ex
 const real = new Set();
 for (const w of kit) if (w.audio && w.inclusion.path !== 'excluded') for (const a of [w.audio, ...w.syllables.map((s) => s.audio)]) if (a) real.add(name(a));
 for (const e of ex) if (e.releaseOk && !e.captureFault && !e.checks.length) real.add(name(e.audio));
+for (const e of (await (await fetch('../../content/spoken.json')).json()).sentences) real.add(name(e.audio));
+// ---- and every one of them is really there, at the address that the page uses
+for (const [k, s] of Object.entries(D.say)) { const r = await fetch('../../content/' + s.audio); must(r.ok && (await r.arrayBuffer()).byteLength > 1000, `${k} does not load: ${s.audio}`); } for (const a of document.querySelectorAll('a[data-say]')) must((await fetch(a.href)).ok, 'a link to a recording that does not load: ' + a.href);
 for (const [k, s] of Object.entries(D.say)) { must(real.has(name(s.audio)), k + ' is not a recording that may be played'); must(!stand.includes(name(s.audio)), k + ' is a joined stand-in'); }
 // ---- listen
 const heard = [], on = new Set(), start = HTMLMediaElement.prototype.play;

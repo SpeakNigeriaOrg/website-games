@@ -249,9 +249,45 @@
    ],
    "end": 2.69
   },
+  "slr:01208_00990579992": {
+   "yo": "Òróró gbígbóná ta bà mí nígbà tí à ń dín ẹran.",
+   "en": "Hot oil splashed on me while we were frying meat.",
+   "audio": "spoken/01208_00990579992.mp3"
+  },
+  "slr:08784_01248746700": {
+   "yo": "Kò sí epo nínú ẹ̀rọ ìdáná.",
+   "en": "There is no fuel in the stove.",
+   "audio": "spoken/08784_01248746700.mp3"
+  },
+  "slr:08784_01226295413": {
+   "yo": "Lọ wo ẹ̀wà tí mò ń sè nínú kíṣìnì.",
+   "en": "Go and check the beans that I am cooking in the kitchen.",
+   "audio": "spoken/08784_01226295413.mp3"
+  },
+  "slr:00295_00024634140": {
+   "yo": "Iṣu náà ti bàjẹ́.",
+   "en": "The yam has gone bad.",
+   "audio": "spoken/00295_00024634140.mp3"
+  },
+  "ex:db3ef95e": {
+   "yo": "sọ ọ́ nù",
+   "en": "throw it away",
+   "audio": "audio/ex-db3ef95e-ef22-4452-8198-4e39fbcdfced.mp3",
+   "at": [
+    0.07,
+    0.54,
+    0.65
+   ],
+   "end": 0.9
+  },
   "kit:ikoko_pot": {
    "yo": "ìkòkò",
    "audio": "audio/35da4f12-210c-4ba7-b7df-60dfc4d780b8.mp3"
+  },
+  "slr:09697_01757038540": {
+   "yo": "Oúnjẹ náà ti rà.",
+   "en": "The food has rotted.",
+   "audio": "spoken/09697_01757038540.mp3"
   },
   "kit:ge_cut": {
    "yo": "gé",
@@ -915,9 +951,278 @@
     }
    }
   ],
+  "careful": [
+   {
+    "t": "Hot oil",
+    "pic": "splash",
+    "act": "Put the meat in the oil",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Hot oil splashed on me while we were frying meat.",
+     "words": [
+      {
+       "yo": "Òróró",
+       "en": "oil"
+      },
+      {
+       "yo": "gbígbóná",
+       "en": "hot"
+      },
+      {
+       "yo": "ta",
+       "en": "splash"
+      },
+      {
+       "yo": "bà",
+       "en": "on"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "nígbà",
+       "en": "time"
+      },
+      {
+       "yo": "tí",
+       "en": "that"
+      },
+      {
+       "yo": "à",
+       "en": "we"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "dín",
+       "en": "fry"
+      },
+      {
+       "yo": "ẹran",
+       "en": "meat"
+      }
+     ],
+     "say": "slr:01208_00990579992"
+    }
+   },
+   {
+    "t": "An empty stove",
+    "pic": "fuel",
+    "act": "Bring the match to the stove",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "There is no fuel in the stove.",
+     "words": [
+      {
+       "yo": "Kò",
+       "en": "not"
+      },
+      {
+       "yo": "sí",
+       "en": "there is"
+      },
+      {
+       "yo": "epo",
+       "en": "fuel"
+      },
+      {
+       "yo": "nínú",
+       "en": "in"
+      },
+      {
+       "yo": "ẹ̀rọ",
+       "en": "machine"
+      },
+      {
+       "yo": "ìdáná",
+       "en": "for cooking"
+      }
+     ],
+     "say": "slr:08784_01248746700"
+    }
+   },
+   {
+    "t": "A pot on the fire",
+    "pic": "check",
+    "act": "Send him to the pot",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Go and check the beans that I am cooking in the kitchen.",
+     "words": [
+      {
+       "yo": "Lọ",
+       "en": "go"
+      },
+      {
+       "yo": "wo",
+       "en": "look"
+      },
+      {
+       "yo": "ẹ̀wà",
+       "en": "beans"
+      },
+      {
+       "yo": "tí",
+       "en": "that"
+      },
+      {
+       "yo": "mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "sè",
+       "en": "cook"
+      },
+      {
+       "yo": "nínú",
+       "en": "in"
+      },
+      {
+       "yo": "kíṣìnì",
+       "en": "kitchen"
+      }
+     ],
+     "say": "slr:08784_01226295413"
+    }
+   }
+  ],
+  "spoil": [
+   {
+    "t": "Yam",
+    "pic": "rotten",
+    "act": "Turn the yam over",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The yam has gone bad.",
+     "words": [
+      {
+       "yo": "Iṣu",
+       "en": "yam"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "bàjẹ́",
+       "en": "gone bad"
+      }
+     ],
+     "say": "slr:00295_00024634140"
+    }
+   },
+   {
+    "t": "Soup",
+    "pic": "sour",
+    "act": "Lift the lid",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The soup has gone sour.",
+     "words": [
+      {
+       "yo": "Ọbẹ̀",
+       "en": "soup"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "kan",
+       "en": "gone sour"
+      }
+     ]
+    }
+   },
+   {
+    "t": "In the fridge",
+    "pic": "fridge",
+    "act": "Open the fridge",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "How many days can pepper stew last in the fridge?",
+     "words": [
+      {
+       "yo": "Ọjọ́",
+       "en": "day"
+      },
+      {
+       "yo": "mélòó",
+       "en": "how many"
+      },
+      {
+       "yo": "ni",
+       "en": "is it"
+      },
+      {
+       "yo": "ọbẹ̀",
+       "en": "stew"
+      },
+      {
+       "yo": "ata",
+       "en": "pepper"
+      },
+      {
+       "yo": "lè",
+       "en": "can"
+      },
+      {
+       "yo": "lò",
+       "en": "last"
+      },
+      {
+       "yo": "nínú",
+       "en": "in"
+      },
+      {
+       "yo": "fírìjì?",
+       "en": "fridge"
+      }
+     ]
+    }
+   },
+   {
+    "t": "In the bin",
+    "pic": "throw",
+    "act": "Drop it in the bin",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Throw it away.",
+     "words": [
+      {
+       "yo": "sọ",
+       "en": "throw"
+      },
+      {
+       "yo": "ọ́",
+       "en": "it"
+      },
+      {
+       "yo": "nù",
+       "en": "away"
+      }
+     ],
+     "say": "ex:db3ef95e"
+    }
+   }
+  ],
   "life": [
    {
-    "t": "A secret",
     "pic": "secret",
     "act": "Take the yam to the mortar",
     "undo": "Touch it to do it again",
@@ -973,85 +1278,6 @@
       {
        "yo": "ta",
        "en": "breaks out"
-      }
-     ]
-    }
-   },
-   {
-    "t": "A wish",
-    "pic": "heat",
-    "act": "Put the pot on the fire",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "The pot that is going to eat pepper",
-     "words": [
-      {
-       "yo": "Ìkòkò",
-       "en": "pot"
-      },
-      {
-       "yo": "tí",
-       "en": "that"
-      },
-      {
-       "yo": "yó",
-       "en": "will"
-      },
-      {
-       "yo": "jẹ",
-       "en": "eat"
-      },
-      {
-       "yo": "ata",
-       "en": "pepper"
-      }
-     ]
-    },
-    "then": {
-     "en": "will have a hot bottom first.",
-     "words": [
-      {
-       "yo": "ìdí",
-       "en": "bottom"
-      },
-      {
-       "yo": "ẹ̀",
-       "en": "its"
-      },
-      {
-       "yo": "á",
-       "en": "will"
-      },
-      {
-       "yo": "gbóná",
-       "en": "be hot"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The right tool",
-    "pic": "needle",
-    "act": "Pound with the needle",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "You cannot pound yam with a needle.",
-     "words": [
-      {
-       "yo": "Abẹ́rẹ́",
-       "en": "needle"
-      },
-      {
-       "yo": "ò",
-       "en": "not"
-      },
-      {
-       "yo": "ṣéé",
-       "en": "can be used"
-      },
-      {
-       "yo": "gúnyán",
-       "en": "to pound yam"
       }
      ]
     }

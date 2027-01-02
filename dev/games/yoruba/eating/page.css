@@ -4,3 +4,8 @@
 #have-tells > div { white-space: normal; }
 .grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; }
 @media (min-width: 760px) { .grows { grid-template-columns: 1fr 1fr; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }
+.stall-go { text-align: center; padding-top: 6px; } .stall-go .next { margin: 0; } .stall-go .next:disabled { opacity: .45; }
+/* sentences for one situation, each with its English */
+.lines { list-style: none; margin: 4px 0 14px; padding: 0; } .lines li { padding: 9px 0; border-top: 1px solid #b8924a; } .lines li > :first-child { font-size: 1.3125rem; line-height: 1.3; } .lines li > span:last-child { display: block; line-height: 1.35; }
+/* eight parts in the bar: on a phone only the one where the reader is has its name */
+@media (max-width: 700px) { .where a { min-height: 48px; justify-content: center; } .where span { display: none; } .where a[aria-current] { flex: 0 0 auto; padding: 3px 8px; } .where a[aria-current] span { display: block; font-size: .8125rem; white-space: nowrap; } }

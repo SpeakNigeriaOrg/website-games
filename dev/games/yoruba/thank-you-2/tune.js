@@ -8,7 +8,7 @@ export function parse(form) {
     for (const c of text.normalize('NFD').toUpperCase()) { const l = letters[letters.length - 1]; if (c === '\u0323') l.dot = 1; else if (c === '\u0301') l.up = 'acute'; else if (c === '\u0300') l.up = 'grave'; else if (/[A-Z]/.test(c)) letters.push({ c }); else throw new Error(`${form}: what is ${c}?`); }
     const syls = [], isV = (l) => !!l && V.includes(l.c); let from = 0;
     for (let i = 0; i < letters.length; i++) {
-      const l = letters[i], nasal = /[NM]/.test(l.c) && l.up; if (!isV(l) && !nasal) continue; // a consonant waits for its vowel; n and m with a mark are a beat of their own
+      const l = letters[i], nasal = /[NM]/.test(l.c) && (l.up || letters.length === 1); if (!isV(l) && !nasal) continue; // a consonant waits for its vowel; n and m with a mark, or as a whole word (“kí n”, that I), are a beat of their own
       let to = i; if (isV(l) && letters[i + 1]?.c === 'N' && !letters[i + 1].up && !isV(letters[i + 2])) to = i + 1; // the n that only says the vowel is hummed
       syls.push({ tone: l.up === 'acute' ? 2 : l.up === 'grave' ? 0 : 1, from, to }); i = to; from = to + 1;
     }

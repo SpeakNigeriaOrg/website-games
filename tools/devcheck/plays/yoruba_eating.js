@@ -6,18 +6,24 @@
 // @run yoruba/eating --query=check=serve
 // @run yoruba/eating --query=check=do1
 // @run yoruba/eating --query=check=do2
+// @run yoruba/eating --query=check=do3
+// @run yoruba/eating --query=check=buy
 // @run yoruba/eating --query=check=rest
 // @run yoruba/eating --query=check=top SIZE=360x640
 // @run yoruba/eating --query=check=serve SIZE=360x640
 // @run yoruba/eating --query=check=do1 SIZE=360x640
 // @run yoruba/eating --query=check=do2 SIZE=360x640
+// @run yoruba/eating --query=check=do3 SIZE=360x640
+// @run yoruba/eating --query=check=buy SIZE=360x640
 // @run yoruba/eating --query=check=rest SIZE=360x640
 // @run yoruba/eating --query=check=top SIZE=1280x760
 // @run yoruba/eating --query=check=serve SIZE=1280x760
 // @run yoruba/eating --query=check=do1 SIZE=1280x760
 // @run yoruba/eating --query=check=do2 SIZE=1280x760
+// @run yoruba/eating --query=check=do3 SIZE=1280x760
+// @run yoruba/eating --query=check=buy SIZE=1280x760
 // @run yoruba/eating --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { eaten: 'do1', suck: 'do1', cook: 'do1', friend: 'do1', wash: 'do2', cut: 'do2', invite: 'do2', share: 'do2', whistle: 'do2', cake: 'do2' }; // five parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { eaten: 'do1', suck: 'do1', cook: 'do1', friend: 'do1', wash: 'do2', cut: 'do2', invite: 'do2', share: 'do2', whistle: 'do2', cake: 'do2', walk: 'do3', refuse: 'do3', child: 'do3', ill: 'do3' }; // seven parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.EAT?.ready, 'painted'); EAT.demo.off = true; // the pictures no longer move by themselves
@@ -27,6 +33,9 @@ const kit = (await (await fetch('../../content/content.json')).json()).words, ex
 const real = new Set();
 for (const w of kit) if (w.audio && w.inclusion.path !== 'excluded') for (const a of [w.audio, ...w.syllables.map((s) => s.audio)]) if (a) real.add(name(a));
 for (const e of ex) if (e.releaseOk && !e.captureFault && !e.checks.length) real.add(name(e.audio));
+for (const e of (await (await fetch('../../content/spoken.json')).json()).sentences) real.add(name(e.audio));
+// ---- and every one of them is really there, at the address that the page uses
+for (const [k, s] of Object.entries(D.say)) { const r = await fetch('../../content/' + s.audio); must(r.ok && (await r.arrayBuffer()).byteLength > 1000, `${k} does not load: ${s.audio}`); } for (const a of document.querySelectorAll('a[data-say]')) must((await fetch(a.href)).ok, 'a link to a recording that does not load: ' + a.href);
 for (const [k, s] of Object.entries(D.say)) { must(real.has(name(s.audio)), k + ' is not a recording that may be played'); must(!stand.includes(name(s.audio)), k + ' is a joined stand-in'); }
 // ---- listen
 const heard = [], on = new Set(), start = HTMLMediaElement.prototype.play;
@@ -61,6 +70,15 @@ if (does('top')) {
   }
   heard.length = 0; await carry(s, 'water'); await until(() => s.at === 'water' && heard[0] === file(D.have.water.row.say), 'water, carried by a finger', 5000); hushed(); n++;
   const el = b(s, 'h-rice'), r = el.getBoundingClientRect(); heard.length = 0; ptr(el, 'pointerdown', r.left + 30, r.top + 30); ptr(el, 'pointermove', r.left + 42, r.top + 30); ptr(el, 'pointerup', r.left + 42, r.top + 30); await wait(700); must(s.at !== 'rice' && !heard.length, 'rice that was dropped again is served');
+}
+// ---- the food stall: every choice of every turn, and the plate has on it what was asked for
+if (does('buy')) {
+  const s = kind('stall')[0], ids = () => $$('button', s.box).filter((x) => !x.hidden && x.dataset.t === 'pick').map((x) => x.dataset.id); await see(s);
+  for (let round = 0; round < 3; round++) { must(s.i === 0 && !Object.keys(s.got).length, 'the plate is not empty at the beginning');
+    for (let i = 0; i < s.turns.length; i++) { const t = s.turns[i], what = `stall, ${t.key}`; must(s.now === t && !s.done && s.next.disabled, what + ' does not begin at the beginning'); must(s.tells[i].classList.contains('on') && s.tells.filter((d) => d.classList.contains('on')).length === 1, what + ': the words under the picture'); if (!round) await shot('buy-' + t.key);
+      const keys = t.pick ? Object.keys(t.pick) : [t.key === 'food' ? 'her' : 'money']; await until(() => ids().join() === (t.pick ? keys.map((k) => 'o-' + k).join() : keys[0]), what + ': what can be touched', 3000); for (const id of ids()) reach(s, id);
+      if (t.pick) { for (const k of round ? [keys[round % keys.length]] : keys) { await order([], () => b(s, 'o-' + k).click(), `${what}: ${k}`); must(s.got[t.key] === k && s.said[1] === t.pick[k][2], `${what}: ${k} is not on the plate`); must(s.live.textContent.includes(t.pick[k][2].en), k + ' is not said'); n++; } } else { await order([], () => b(s, keys[0]).click(), what); must(s.said === t.then, what + ' has no answer'); n++; }
+      await until(() => s.val('p') === 1, what + ' arrives', 4000); await wait(120); for (const [r, row_] of [t.first[1], s.said[1]].entries()) for (const [q, w] of row_.words.entries()) { const el = b(s, `s${r}-${q}`); if (w.say) await order([w.say], () => el.click(), `${what}: ${w.yo}`); else must(!el || el.hidden, `${what}: ${w.yo} can be touched but says nothing`); } hushed(); if (!round) await shot(`buy-${t.key}-done`); slim(what); s.next.click(); await wait(80); } }
 }
 if (does('serve')) {
   const s = kind('table').find((x) => x.find); await see(s);

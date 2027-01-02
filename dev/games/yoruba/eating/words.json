@@ -140,89 +140,6 @@
    ],
    "marks": {},
    "how": "{ayé} is “life”, so to enjoy life is to eat it. Only the “j” of {jẹ} is left."
-  },
-  "majata": {
-   "yo": "májata",
-   "en": "a sore mouth",
-   "of": [
-    {
-     "yo": "má",
-     "en": "do not"
-    },
-    {
-     "yo": "jẹ",
-     "en": "eat"
-    },
-    {
-     "yo": "ata",
-     "en": "pepper"
-    }
-   ],
-   "keep": [
-    0,
-    1,
-    2,
-    4,
-    5,
-    6
-   ],
-   "marks": {},
-   "how": "The “ẹ” of {jẹ} drops out, because {ata} begins with a vowel."
-  },
-  "ifabela": {
-   "yo": "ìfábẹ̀lá",
-   "en": "for scooping and licking stew",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "fá",
-     "en": "scoop"
-    },
-    {
-     "yo": "ọbẹ̀",
-     "en": "stew"
-    },
-    {
-     "yo": "lá",
-     "en": "lick"
-    }
-   ],
-   "keep": [
-    0,
-    1,
-    2,
-    4,
-    5,
-    6,
-    7
-   ],
-   "marks": {},
-   "how": "{fá} is “to scoop”, {ọbẹ̀} is “stew” and {lá} is “to lick”. The {ì} in front turns all of this into a name. The “ọ” of {ọbẹ̀} drops out."
-  },
-  "jere": {
-   "yo": "jèrè",
-   "en": "earn",
-   "of": [
-    {
-     "yo": "jẹ",
-     "en": "eat"
-    },
-    {
-     "yo": "èrè",
-     "en": "reward"
-    }
-   ],
-   "keep": [
-    0,
-    2,
-    3,
-    4
-   ],
-   "marks": {},
-   "how": "{èrè} is a reward. When you earn something, you eat the reward for your work."
   }
  },
  "say": {
@@ -288,6 +205,29 @@
   "kit:ounje_food": {
    "yo": "oúnjẹ",
    "audio": "audio/5cc6d501-e84e-4256-bfaf-6387bd9787cc.mp3"
+  },
+  "ex:f8c9bf06": {
+   "yo": "Ìyá náà ń nù ún ní ògì.",
+   "en": "The mother is feeding the child pap.",
+   "audio": "audio/ex-f8c9bf06-6425-4061-90a2-f47e355cd384.mp3",
+   "at": [
+    0.03,
+    0.45,
+    0.74,
+    0.79,
+    0.9,
+    1.03,
+    1.27
+   ],
+   "end": 1.82
+  },
+  "kit:eran_meat": {
+   "yo": "ẹran",
+   "audio": "audio/daf65597-2785-4158-a71c-d4b4565ef5bc.mp3"
+  },
+  "kit:owo_money": {
+   "yo": "owó",
+   "audio": "audio/14828a88-5c8e-4cc7-8f94-f29d2f07d628.mp3"
   },
   "ex:6fa48926": {
    "yo": "Ṣé o ti jẹun? Bẹ́ẹ̀ni, mo ti jẹun.",
@@ -413,6 +353,47 @@
    "yo": "ebi",
    "audio": "audio/aa8ca8a5-1ebd-450b-8c70-b67745336cd1.mp3"
   },
+  "kit:rara_no": {
+   "yo": "rárá",
+   "audio": "audio/b61a43de-5682-4a94-8d64-07e7a829c469.mp3"
+  },
+  "ex:05cee2e2": {
+   "yo": "Kò fẹ́ jẹun.",
+   "en": "He/She does not want to eat.",
+   "audio": "audio/ex-05cee2e2-9d17-4eba-b3a9-81d8ec4db6c9.mp3",
+   "at": [
+    0.01,
+    0.35,
+    0.66
+   ],
+   "end": 1.48
+  },
+  "ex:9e40d28d": {
+   "yo": "Jẹ oúnjẹ rẹ.",
+   "en": "Eat your food.",
+   "audio": "audio/ex-9e40d28d-5ab3-4498-bed2-7b811d8668f7.mp3",
+   "at": [
+    0.01,
+    0.53,
+    1.43
+   ],
+   "end": 1.96
+  },
+  "slr:09334_01071921055": {
+   "yo": "Màmá mi, mo ti yó.",
+   "en": "Mum, I am full.",
+   "audio": "spoken/09334_01071921055.mp3"
+  },
+  "slr:07505_00853197788": {
+   "yo": "Ẹ fún un ní omi kó mu.",
+   "en": "Give her some water to drink.",
+   "audio": "spoken/07505_00853197788.mp3"
+  },
+  "slr:08784_00687048590": {
+   "yo": "Ṣé kí n gbé oúnjẹ rẹ lọ fún un?",
+   "en": "Shall I take your food to him?",
+   "audio": "spoken/08784_00687048590.mp3"
+  },
   "ex:c798d25d": {
    "yo": "Àkàrà òyìnbó yìí dùn gan-an.",
    "en": "This cake is very delicious.",
@@ -437,6 +418,26 @@
   "kit:ina_fire": {
    "yo": "iná",
    "audio": "audio/f9742a3e-233a-4587-8174-2d03342bbd36.mp3"
+  },
+  "slr:02436_00691876145": {
+   "yo": "Ṣé ẹ ní dòdò àti ẹran?",
+   "en": "Do you have fried plantain and meat?",
+   "audio": "spoken/02436_00691876145.mp3"
+  },
+  "slr:06136_00530300363": {
+   "yo": "Ẹ bá mi fi díẹ̀ sí oúnjẹ yìí.",
+   "en": "Please add a little to this food for me.",
+   "audio": "spoken/06136_00530300363.mp3"
+  },
+  "slr:02121_00595505462": {
+   "yo": "Mi ò ní tó iye owó yìí.",
+   "en": "I do not have that much money.",
+   "audio": "spoken/02121_00595505462.mp3"
+  },
+  "slr:07049_00547174360": {
+   "yo": "Bàtà tuntun náà wọ́n jojo.",
+   "en": "The new shoes are very expensive.",
+   "audio": "spoken/07049_00547174360.mp3"
   },
   "kit:isu_yam": {
    "yo": "iṣu",
@@ -516,6 +517,11 @@
     0.75
    ],
    "end": 0.93
+  },
+  "slr:03349_00104686266": {
+   "yo": "Bu omi ìṣanwọ́ wá fún mi, jọ̀ọ́.",
+   "en": "Please bring me some water to wash my hands.",
+   "audio": "spoken/03349_00104686266.mp3"
   }
  },
  "have": {
@@ -733,6 +739,605 @@
   "rice",
   "amala",
   "iyan"
+ ],
+ "stall": [
+  {
+   "key": "food",
+   "first": [
+    "you",
+    {
+     "en": "What kind of food do you have?",
+     "words": [
+      {
+       "yo": "Irú",
+       "en": "kind"
+      },
+      {
+       "yo": "oúnjẹ",
+       "en": "food",
+       "say": "kit:ounje_food"
+      },
+      {
+       "yo": "wo",
+       "en": "which"
+      },
+      {
+       "yo": "lẹ",
+       "en": "you"
+      },
+      {
+       "yo": "ní?",
+       "en": "have"
+      }
+     ]
+    }
+   ],
+   "act": "Touch the seller to ask her",
+   "gives": "menu",
+   "then": [
+    "she",
+    {
+     "en": "We have pounded yam, ẹ̀bà and àmàlà.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "ní",
+       "en": "have"
+      },
+      {
+       "yo": "iyán",
+       "en": "",
+       "say": "kit:iyan_pounded_yam"
+      },
+      {
+       "yo": "ẹ̀bà",
+       "en": ""
+      },
+      {
+       "yo": "àti",
+       "en": "and"
+      },
+      {
+       "yo": "àmàlà",
+       "en": "",
+       "say": "kit:amala_amala"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "plate",
+   "first": [
+    "she",
+    {
+     "en": "We have pounded yam, ẹ̀bà and àmàlà.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "ní",
+       "en": "have"
+      },
+      {
+       "yo": "iyán",
+       "en": "",
+       "say": "kit:iyan_pounded_yam"
+      },
+      {
+       "yo": "ẹ̀bà",
+       "en": ""
+      },
+      {
+       "yo": "àti",
+       "en": "and"
+      },
+      {
+       "yo": "àmàlà",
+       "en": "",
+       "say": "kit:amala_amala"
+      }
+     ]
+    }
+   ],
+   "act": "Touch the food that you want",
+   "pick": {
+    "iyan": [
+     "iyán",
+     "pounded yam",
+     {
+      "en": "Give me pounded yam.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "iyán",
+        "en": "pounded yam",
+        "say": "kit:iyan_pounded_yam"
+       }
+      ]
+     }
+    ],
+    "eba": [
+     "ẹ̀bà",
+     "made of cassava",
+     {
+      "en": "Give me ẹ̀bà.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "ẹ̀bà",
+        "en": "ẹ̀bà"
+       }
+      ]
+     }
+    ],
+    "amala": [
+     "àmàlà",
+     "made of yam flour",
+     {
+      "en": "Give me àmàlà.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "àmàlà",
+        "en": "àmàlà",
+        "say": "kit:amala_amala"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "soup",
+   "first": [
+    "she",
+    {
+     "en": "Which soup do you want?",
+     "words": [
+      {
+       "yo": "Irú",
+       "en": "kind"
+      },
+      {
+       "yo": "ọbẹ̀",
+       "en": "soup"
+      },
+      {
+       "yo": "wo",
+       "en": "which"
+      },
+      {
+       "yo": "lẹ",
+       "en": "you"
+      },
+      {
+       "yo": "fẹ́?",
+       "en": "want"
+      }
+     ]
+    }
+   ],
+   "act": "Touch the soup that you want",
+   "pick": {
+    "egusi": [
+     "ẹ̀gúsí",
+     "melon seed soup",
+     {
+      "en": "Give me ẹ̀gúsí.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "ẹ̀gúsí",
+        "en": "ẹ̀gúsí"
+       }
+      ]
+     }
+    ],
+    "ila": [
+     "ọbẹ̀ ilá",
+     "okra soup",
+     {
+      "en": "Give me okra soup.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "ọbẹ̀",
+        "en": "soup"
+       },
+       {
+        "yo": "ilá",
+        "en": "okra"
+       }
+      ]
+     }
+    ],
+    "efo": [
+     "ẹ̀fọ́ rírò",
+     "stirred greens",
+     {
+      "en": "Give me stirred greens.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "ẹ̀fọ́",
+        "en": "greens"
+       },
+       {
+        "yo": "rírò",
+        "en": "stirred"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "meat",
+   "first": [
+    "she",
+    {
+     "en": "What about meat?",
+     "words": [
+      {
+       "yo": "Ẹran",
+       "en": "meat",
+       "say": "kit:eran_meat"
+      },
+      {
+       "yo": "ńkọ́?",
+       "en": "what about"
+      }
+     ]
+    }
+   ],
+   "act": "Touch what you want with it",
+   "pick": {
+    "one": [
+     "ẹran kan",
+     "one piece",
+     {
+      "en": "Give me one piece of meat.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "ẹran",
+        "en": "meat",
+        "say": "kit:eran_meat"
+       },
+       {
+        "yo": "kan",
+        "en": "one"
+       }
+      ]
+     }
+    ],
+    "two": [
+     "ẹran méjì",
+     "two pieces",
+     {
+      "en": "Give me two pieces of meat.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "ẹran",
+        "en": "meat",
+        "say": "kit:eran_meat"
+       },
+       {
+        "yo": "méjì",
+        "en": "two"
+       }
+      ]
+     }
+    ],
+    "fish": [
+     "ẹja",
+     "fish",
+     {
+      "en": "Give me fish.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "ẹja",
+        "en": "fish"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "drink",
+   "first": [
+    "she",
+    {
+     "en": "Do you want water or a soft drink?",
+     "words": [
+      {
+       "yo": "Ṣé",
+       "en": "?"
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "lẹ",
+       "en": "you"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "tàbí",
+       "en": "or"
+      },
+      {
+       "yo": "mínírà?",
+       "en": "soft drink"
+      }
+     ]
+    }
+   ],
+   "act": "Touch the drink that you want",
+   "pick": {
+    "water": [
+     "omi",
+     "water",
+     {
+      "en": "Give me water.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "omi",
+        "en": "water"
+       }
+      ]
+     }
+    ],
+    "mineral": [
+     "mínírà",
+     "soft drink",
+     {
+      "en": "Give me a soft drink.",
+      "words": [
+       {
+        "yo": "Ẹ",
+        "en": "you"
+       },
+       {
+        "yo": "fún",
+        "en": "give"
+       },
+       {
+        "yo": "mi",
+        "en": "me"
+       },
+       {
+        "yo": "ní",
+        "en": ""
+       },
+       {
+        "yo": "mínírà",
+        "en": "soft drink"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "pay",
+   "first": [
+    "you",
+    {
+     "en": "How much do I owe?",
+     "words": [
+      {
+       "yo": "Eélòó",
+       "en": "how much"
+      },
+      {
+       "yo": "ni",
+       "en": "is it"
+      },
+      {
+       "yo": "owó",
+       "en": "money",
+       "say": "kit:owo_money"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "jẹ́?",
+       "en": "is"
+      }
+     ]
+    }
+   ],
+   "act": "Give her the money",
+   "gives": "money",
+   "then": [
+    "you",
+    {
+     "en": "Here is the money.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "gba",
+       "en": "take"
+      },
+      {
+       "yo": "owó",
+       "en": "money",
+       "say": "kit:owo_money"
+      }
+     ]
+    }
+   ]
+  }
  ],
  "moments": {
   "eaten": [
@@ -1268,23 +1873,331 @@
     }
    }
   ],
-  "lick": [
+  "walk": [
    {
-    "pic": "lick",
-    "act": "Let her taste the stew",
-    "undo": "Touch it to do it again",
+    "pic": "walk",
+    "act": "Walk away",
+    "undo": "Touch him to do it again",
     "row": {
-     "en": "forefinger",
+     "en": "No, I can’t sell it for that.",
      "words": [
       {
-       "yo": "ìka",
-       "en": "finger"
+       "yo": "Rárá",
+       "en": "no",
+       "say": "kit:rara_no"
       },
       {
-       "yo": "ìfábẹ̀lá",
-       "en": "for scooping and licking stew"
+       "yo": "kò",
+       "en": "it doesn’t"
+      },
+      {
+       "yo": "gbà",
+       "en": "accept"
       }
      ]
+    },
+    "then": {
+     "en": "All right. Come and take it.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "dára",
+       "en": "is good"
+      },
+      {
+       "yo": "o",
+       "en": ""
+      },
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
+      },
+      {
+       "yo": "mú",
+       "en": "take"
+      },
+      {
+       "yo": "u",
+       "en": "it"
+      }
+     ]
+    }
+   }
+  ],
+  "refuse": [
+   {
+    "t": "Never",
+    "pic": "never",
+    "act": "Offer him pap every day",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I never drink pap.",
+     "words": [
+      {
+       "yo": "N",
+       "en": "I"
+      },
+      {
+       "yo": "kì",
+       "en": "never"
+      },
+      {
+       "yo": "í",
+       "en": ""
+      },
+      {
+       "yo": "mu",
+       "en": "drink"
+      },
+      {
+       "yo": "ògì",
+       "en": "pap"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Not today",
+    "pic": "today",
+    "act": "Offer him pap today and tomorrow",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I don’t want to drink pap.",
+     "words": [
+      {
+       "yo": "Mi",
+       "en": "I"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "mu",
+       "en": "drink"
+      },
+      {
+       "yo": "ògì",
+       "en": "pap"
+      }
+     ]
+    }
+   }
+  ],
+  "child": [
+   {
+    "t": "Feeding",
+    "pic": "feed",
+    "act": "Bring the pap to the child",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The mother is feeding the child pap.",
+     "words": [
+      {
+       "yo": "Ìyá",
+       "en": "mother"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "nù",
+       "en": "feeds"
+      },
+      {
+       "yo": "ún",
+       "en": "the child"
+      },
+      {
+       "yo": "ní",
+       "en": "with"
+      },
+      {
+       "yo": "ògì",
+       "en": "pap"
+      }
+     ],
+     "say": "ex:f8c9bf06"
+    }
+   },
+   {
+    "t": "The child does not want to eat",
+    "pic": "wont",
+    "act": "Push the plate to her",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "She doesn’t want to eat.",
+     "words": [
+      {
+       "yo": "Kò",
+       "en": "not"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "jẹun",
+       "en": "eat"
+      }
+     ],
+     "say": "ex:05cee2e2"
+    },
+    "then": {
+     "en": "Eat your food.",
+     "words": [
+      {
+       "yo": "Jẹ",
+       "en": "eat"
+      },
+      {
+       "yo": "oúnjẹ",
+       "en": "food"
+      },
+      {
+       "yo": "rẹ",
+       "en": "your"
+      }
+     ],
+     "say": "ex:9e40d28d"
+    }
+   },
+   {
+    "t": "The child is full",
+    "pic": "full",
+    "act": "Give the plate back",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Mum, I am full.",
+     "words": [
+      {
+       "yo": "Màmá",
+       "en": "mum"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "ti",
+       "en": "have"
+      },
+      {
+       "yo": "yó",
+       "en": "full"
+      }
+     ],
+     "say": "slr:09334_01071921055"
+    }
+   }
+  ],
+  "ill": [
+   {
+    "t": "Something to drink",
+    "pic": "water",
+    "act": "Bring her the water",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Give her some water to drink.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "fún",
+       "en": "give"
+      },
+      {
+       "yo": "un",
+       "en": "her"
+      },
+      {
+       "yo": "ní",
+       "en": ""
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "kó",
+       "en": "so that she"
+      },
+      {
+       "yo": "mu",
+       "en": "drinks"
+      }
+     ],
+     "say": "slr:07505_00853197788"
+    }
+   },
+   {
+    "t": "Something to eat",
+    "pic": "carry",
+    "act": "Carry the food to him",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Shall I take your food to him?",
+     "words": [
+      {
+       "yo": "Ṣé",
+       "en": "is it so"
+      },
+      {
+       "yo": "kí",
+       "en": "that"
+      },
+      {
+       "yo": "n",
+       "en": "I"
+      },
+      {
+       "yo": "gbé",
+       "en": "carry"
+      },
+      {
+       "yo": "oúnjẹ",
+       "en": "food"
+      },
+      {
+       "yo": "rẹ",
+       "en": "your"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      },
+      {
+       "yo": "fún",
+       "en": "to"
+      },
+      {
+       "yo": "un",
+       "en": "him"
+      }
+     ],
+     "say": "slr:08784_00687048590"
     }
    }
   ],
