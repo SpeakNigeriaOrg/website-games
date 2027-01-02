@@ -1,4 +1,4 @@
-"""Twenty minutes after the class server should be up, and each hour of the day after that: is everything there that a class needs? If not, it is written into the Error Log and to the moderators."""
+"""On Saturday and Sunday, when the class server should be up, each hour from 8:20: is everything there that a class needs? If not, it is written into the Error Log and to the moderators."""
 import json, urllib.error, urllib.request
 
 import frappe

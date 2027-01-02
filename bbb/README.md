@@ -32,4 +32,8 @@ Groups that are recorded: the pass of the teacher says so (`rec`), the film is m
 
 ## When it runs
 
-While it is being developed: every day from 8:00 to midnight, Central. A Logic App starts the machine (8:00 and, in case that failed, 8:10) and Azure's own daily stop turns it off at midnight, whatever is going on. System updates are installed at 22:15 and 22:30 (`tune.sh`). For regular teaching the plan is Saturday and Sunday only; the updates must then move to a time when it is on.
+Saturday and Sunday, 8:00 to 20:00 Central (Saturday from 7:30, for system updates and the clean-up: `tune.sh`). The Logic App `start-class-server` starts the machine; Azure's own daily stop turns it off at 20:00, whatever is going on. A class outside these hours needs the schedule changed first.
+
+**During development anybody working on it may start it at any other time** (the owner, 2 January 2027): `az vm start -g bbb-trial -n bbb`. Stop it when done: `az vm deallocate -g bbb-trial -n bbb`. Started after 20:00, it would otherwise run until 20:00 the next day. Look first whether somebody is in a class.
+
+Recordings can be watched at any hour; they do not need this machine.

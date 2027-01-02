@@ -8,4 +8,4 @@ override_doctype_class = {"LMS Live Class": "speak_class.live.LiveClass"}
 override_doctype_dashboards = {"User": "speak_class.dashboard.user"}
 after_migrate = ["speak_class.setup.fields", "speak_class.consent.first_form"]
 doc_events = {"Email Queue": {"before_insert": "speak_class.mail.to_guardians"}}
-scheduler_events = {"cron": {"0 16 * * *": ["speak_class.letters.daily"], "30 3 * * *": ["speak_class.recordings.daily"], "20 8-22 * * *": ["speak_class.watch.look"]}}
+scheduler_events = {"cron": {"0 16 * * *": ["speak_class.letters.daily"], "30 3 * * *": ["speak_class.recordings.daily"], "20 8-19 * * 6,0": ["speak_class.watch.look"]}}
