@@ -192,5 +192,5 @@ class H(BaseHTTPRequestHandler):
         self.out(200, '<!doctype html><title>Class</title><body style="background:#102133"><script>try{sessionStorage.setItem("sn-way",location.pathname+location.search)}catch(e){}location.replace(' + json.dumps(to).replace('<', '\\u003c') + ')</script><noscript><a href="' + html.escape(to, True) + '">Go into the class</a></noscript>')
 if __name__ == '__main__':
     if LMS: os.makedirs(WAIT, mode=0o700, exist_ok=True); threading.Thread(target=deliver, daemon=True).start()
-    if film: threading.Thread(target=film.keeper, args=(lambda i: ask('publishRecordings', recordID=i, publish='false'), call if LMS else None), daemon=True).start()
+    if film: threading.Thread(target=film.keeper, args=(lambda i: ask('publishRecordings', recordID=i, publish='false'), call if LMS else None, lambda: {m.findtext('internalMeetingID') for m in ask('getMeetings').iter('meeting')}), daemon=True).start()
     ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', 8099))), H).serve_forever()

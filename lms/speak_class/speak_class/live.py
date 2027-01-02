@@ -69,13 +69,13 @@ def tell(live, what):
         frappe.sendmail(recipients=[m], subject=f"{live.title}: {'a new time' if what == 'moved' else 'cancelled'}", message=text + f'<p><a href="{frappe.utils.get_url("/live_class")}">See the next classes</a></p>')
 
 
-def next_class(batch):
-    """the next class of this batch, or the one that is on: {at, no, title}, or None. at: in seconds since 1970 (each person's own page turns it into their own time)"""
+def next_class(batch, grace=0):
+    """the next class of this batch, or the one that is on (until so many minutes after its end: grace): {at, end, no, title}, or None. at: in seconds since 1970 (each person's own page turns it into their own time)"""
     now, best = datetime.now(ZoneInfo("UTC")), None
     for c in frappe.get_all("LMS Live Class", {"batch_name": batch, "date": [">=", frappe.utils.add_days(frappe.utils.nowdate(), -1)]}, ["date", "time", "duration", "timezone", "class_no", "title"], order_by="date, time", limit=4, ignore_permissions=True):
         at = start(c)
-        if at + timedelta(minutes=c.duration or 30) > now and (not best or at < best[0]): best = (at, c)
-    return best and frappe._dict(at=int(best[0].timestamp()), no=best[1].class_no, title=best[1].title)
+        if at + timedelta(minutes=(c.duration or 30) + grace) > now and (not best or at < best[0]): best = (at, c)
+    return best and frappe._dict(at=int(best[0].timestamp()), end=int(best[0].timestamp()) + 60 * (best[1].duration or 30), no=best[1].class_no, title=best[1].title)
 
 
 def next_start(batch):

@@ -16,6 +16,7 @@ class B(http.server.BaseHTTPRequestHandler):
         s.send_response(code);s.end_headers();s.wfile.write(json.dumps({'message':m}).encode())
 b=http.server.ThreadingHTTPServer(('127.0.0.1',0),B);threading.Thread(target=b.serve_forever,daemon=True).start();u=f'http://127.0.0.1:{b.server_port}'
 os.environ.update(HOST='h',LEAD='lead',GUEST='guest',LMSKEY='k',LMSURL=u,RESULTS=T,SECRET='s',API=u+'/api')
+L=tempfile.mkdtemp();sys.path.insert(0,L);os.symlink(os.path.join(os.path.dirname(os.path.abspath(__file__)),'film.py'),f'{L}/classfilm.py') # it has this name on the server
 sp=importlib.util.spec_from_file_location('trial',sys.argv[1]);t=importlib.util.module_from_spec(sp);sp.loader.exec_module(t);meets=[t.meeting(t.code('lms c1'))]
 w=http.server.ThreadingHTTPServer(('127.0.0.1',0),t.H);threading.Thread(target=w.serve_forever,daemon=True).start();W=f'http://127.0.0.1:{w.server_port}'
 def ps(teacher=False,made=0,until=3600,**k):
@@ -74,4 +75,14 @@ def put(name,body,size,kind):
 t.film.put=put;told.clear();t.film.report(call);ok('storage away: film kept, nobody told',not told and os.path.exists(f'{F}/{I}.mp4'))
 down[0]=0;t.film.report(call);ok('stored, then told',puts==[I+'.json',I+'.mp4'] and told[0][1]['stored'] is True,told);t.film.report(call);ok('stored only once',len(puts)==2)
 os.utime(f'{F}/{I}.stored',(1,1));t.film.report(call);ok('the copy here goes after two weeks',not os.listdir(F),os.listdir(F))
+# a film that was left unfinished
+V=tempfile.mkdtemp();t.film.BBB=V;os.makedirs(f'{V}/recording/status/recorded');ran=[];t.film.subprocess=type('S',(),{'run':staticmethod(lambda a,**k:ran.append(a))});work=[False];t.film.ending=lambda i:None;t.film.busy=lambda:work[0]
+t.film.write(I,[[0,{'c':1,'i':0}]]);R=f'{V}/recording/status/recorded/{I}.done';none=lambda:set();m=lambda tried,idle=True,on=none:t.film.mend(on,tried,idle)
+m({});ok('the class has only just ended: wait',not os.path.exists(R));os.utime(f'{F}/{I}.ndjson',(1,1))
+work[0]=True;ok('BigBlueButton is at work: wait',m({}) is False and not os.path.exists(R));work[0]=False
+ok('idle for the first time: wait',m({},False) is True and not os.path.exists(R));m({},on=lambda:{I});ok('the class is still on: wait',not os.path.exists(R))
+y={};m(y);ok('not collected: as if it had just ended',os.path.exists(R));os.remove(R);m(y);ok('not again at once',not os.path.exists(R))
+os.makedirs(f'{V}/recording/raw/{I}');open(f'{V}/recording/raw/{I}/events.xml','w').close();y={};m(y);ok('collected: made again',ran==[['bbb-record','--rebuild',I]],ran)
+for _ in range(5):y[I]=(y[I][0],0);m(y)
+ok('three times at most',len(ran)==3,ran);open(f'{F}/{I}.json','w').close();m({});ok('a finished film is left alone',len(ran)==3)
 print('BAD' if bad else 'all good',bad or '')

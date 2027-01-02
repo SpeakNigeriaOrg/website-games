@@ -1,0 +1,11 @@
+/* Frappe's own sign-in pages (/login, choosing a password) in the look of ours (templates/look.html) */
+body[data-path="login"], body[data-path="update-password"] { background: #fff8ec; }
+[data-path="login"] .page-card, [data-path="update-password"] .page-card { background: #fff; border: 1px solid #e6d9bf; border-radius: 1em; padding: 1.5em; max-width: 26em; width: 100%; margin: 1em auto; }
+[data-path="login"] .app-logo, [data-path="update-password"] .app-logo { content: url(/live-class-192.png); width: 72px; height: 72px; max-width: none; max-height: none; }
+[data-path="login"] h4, [data-path="update-password"] h4 { font-size: 26px; color: #2b2118; }
+[data-path="login"] :is(label, p, a, .text-base), [data-path="update-password"] :is(label, p, a) { font-size: 18px; line-height: 1.45; color: #2b2118; }
+[data-path="login"] .field-error { color: #a3341f; }
+[data-path="login"] a { color: #28609f; text-decoration: underline; }
+[data-path="login"] .form-control, [data-path="update-password"] .form-control { font-size: 19px; height: 54px; border: 2px solid #b9a889; background: #fff; color: #2b2118; }
+[data-path="login"] .es-button, [data-path="update-password"] .es-button { font-size: 20px; font-weight: 700; height: 56px; background: #28609f; color: #fff; text-decoration: none; }
+[data-path="login"] .for-login .page-card::after { overflow-wrap: anywhere; content: "Did we send you a personal link? Open it in our message: you need no password then. If it does not work any more, write to membership@speaknigeria.org."; display: block; font-size: 18px; line-height: 1.45; color: #2b2118; background: #e8f1fb; border-radius: .8em; padding: .9em 1em; }
