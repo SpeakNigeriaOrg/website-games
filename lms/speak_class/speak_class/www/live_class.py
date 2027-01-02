@@ -39,3 +39,4 @@ def get_context(context):
         people = frappe.get_all("LMS Batch Enrollment", {"batch": e.row.name}, ["member", "member_name"], order_by="member_name", limit=0, ignore_permissions=True)
         state = consent.states([p.member for p in people])
         context.entries.append({"id": e.row.name, "title": e.row.title, "who": e.who, "next": n, "plan": plan_url(n and n.no), "people": [{"name": p.member_name, "ok": state[p.member].state in ("adult", "signed")} for p in people]})
+    context.entries.sort(key=lambda e: e["next"].at if e["next"] else float("inf"))  # the next one to teach stands first

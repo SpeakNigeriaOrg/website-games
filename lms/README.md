@@ -22,3 +22,4 @@ Its own small server (2 cores, 4 GB, of which it uses 1.2; Ubuntu 24.04, only po
 ## Behind Caddy: the live connection
 
 The LMS's own nginx must believe Caddy about https, or it refuses every live connection (`/socket.io`, 403): `TRUST_UPSTREAM_FORWARDED_PROTO=on` for the `frontend` service in `/root/lms-compose.yml`. With `off`, each open page tries again about once a second and leaves requests hanging, and a browser with few connections to spare then opens pages very slowly or not at all. Port 8080 stays closed to the outside, so only Caddy can say it.
+- `tools/seed.py`: five made-up groups on the test site (two returning, two new, one on Saturdays only), and the way to remove them all again. They must go before real families come: their accounts share one password.
