@@ -306,7 +306,7 @@ export const TOPICS = {
     group: 'Everybody stands. One child says a part of the body, and the others touch it. Whoever is last says the next one.',
   },
   house: {
-    name: 'In the house', pics: ['house', 'bed', 'chair', 'clock'], line: 'Rooms, beds, chairs and keys, and how to ask where something has gone.', classes: [17, 26], weeks: [9, 10, 11, 12, 13], inClass: 'the house has classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Then find the same thing in your own home.'],
+    name: 'In the house', world: 'Everything about the house', whole: 'Power cuts, water, repairs, visitors, every room, cleaning, errands and rent, in 20 parts', pics: ['house', 'bed', 'chair', 'clock'], line: 'What to say when the light goes or a door is broken, and the words for rooms, beds, chairs and keys.', classes: [17, 26], weeks: [9, 10, 11, 12, 13], inClass: 'the house has classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Then find the same thing in your own home.'],
     alone: 'Start on the right-hand level. Each passenger in Okada Dash says a different sentence with the same few words in it, so you get used to hearing them from many voices. The lesson goes through the rooms:',
     levels: {
       1: {
@@ -335,6 +335,7 @@ export const TOPICS = {
           ['race', 'First the words alone, fast. Get behind the lorry that is carrying it.', { words: ['ile_home', 'ikoko_pot', 'ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'] }],
           ['okada', 'A passenger says a whole sentence, for example “Gàní has taken the key away”. Find the word you know in it, and stop at the shop that sells that.', { words: ['ibusun_bed', 'kokoro_key', 'aago_clock', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'] }],
           ['breeze', 'Now without the rush: somebody calls a sentence across the yard, and the wind takes one word away. Catch it.', { words: ['ile_home', 'yara_room', 'ibusun_bed', 'aga_chair', 'tabili_table', 'kokoro_key', 'ose_soap', 'abo_plate'] }],
+          ['callers', 'People call over the wall for a house, a school and a kitchen. You build each one out of two words.', { day: 5 }],
           ['space-where', 'A bedroom to turn with a finger. A brother says where each thing belongs, and you put it there.', {}],
           ['space-kitchen', 'Father is cooking, and he asks for things. Pick up the right one, and take it where it goes.', {}],
           ['forehead', 'Put it to use with other people: point at a thing in the room, or pretend to use it, and guess.', { deck: 'home' }],
