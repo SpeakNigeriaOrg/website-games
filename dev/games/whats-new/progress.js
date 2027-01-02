@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-02T07:34', page: 'topics/', title: 'Animals: feeding, buying meat, and more for the vet', text: 'Two new parts: looking after an animal, with the ram that a family buys for Iléyá, and “Animal or meat?”, with what to say at the market and what some people do not eat. The part about a sick animal now has a broken leg, sore eyes, vaccination and rabies.' },
   { at: '2027-01-02T07:25', page: 'topics/', title: 'Animals: a whole topic in 22 parts', text: 'The goat in the yard, the lion at the zoo, what each of them does, how to ask about somebody’s dog, what to say at the vet’s, and what people say with the tortoise and the leopard. It has 217 words and sentences, and 148 of them can be heard. Each part links to the place in the lesson that tells more.' },
   { at: '2027-01-02T07:25', page: 'topics/', title: 'Okada Race: real loads in every topic, and a real throttle', text: 'The old picture boards are gone. Every lorry now carries the thing itself. While you hold the arrow you go faster and faster, a dial shows your speed, and you can overtake.' },
   { at: '2027-01-02T07:25', page: 'topics/', title: 'Fuller topics, and only words that belong', text: 'Every topic now has at least four games for each age, and the sentences that have a voice are played in them. A game opened from a topic fills up with words of the same kind, so there is no comb among the animals any more.' },
