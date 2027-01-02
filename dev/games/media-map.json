@@ -1,6 +1,6 @@
 {
  "about": "What is in the media bucket: path -> fingerprint. Written by tools/kit/publish.mjs, read by tools/assemble_site.mjs. Do not edit; commit it.",
- "version": "a33b6f4ad333",
+ "version": "e3fd3ed0a204",
  "list": {
   "agbara-tones/thumb.jpg": "cdc9f1ad",
   "art/basket.png": "f9b0eca0",
@@ -3507,7 +3507,7 @@
   "yoruba/after-the-verb/thumb.jpg": "189f32e1",
   "yoruba/animals/thumb.jpg": "5770b311",
   "yoruba/animals/tile.jpg": "7d06154a",
-  "yoruba/asking/thumb.jpg": "de51558e",
+  "yoruba/asking/thumb.jpg": "208e1cfc",
   "yoruba/at-home/thumb.jpg": "a34aff6a",
   "yoruba/body/shots/1-start-932x430.jpg": "feca23d1",
   "yoruba/body/thumb.jpg": "be97f063",
@@ -3548,7 +3548,7 @@
   "yoruba/creatures/thumb.jpg": "883ca700",
   "yoruba/days/thumb.jpg": "a69ed67c",
   "yoruba/describing/thumb.jpg": "8fd27502",
-  "yoruba/doing/thumb.jpg": "aecdc0cc",
+  "yoruba/doing/thumb.jpg": "26f789b7",
   "yoruba/eating/thumb.jpg": "f7959179",
   "yoruba/family-words/thumb.jpg": "b3755ea5",
   "yoruba/feelings/thumb.jpg": "79086f70",
@@ -3578,6 +3578,6 @@
   "yoruba/numbers/tile.jpg": "ea6a3aef",
   "yoruba/thank-you-2/thumb.jpg": "f842ada5",
   "yoruba/thank-you/thumb.jpg": "e38e3866",
-  "yoruba/when/thumb.jpg": "748d92e8"
+  "yoruba/when/thumb.jpg": "e53e3bab"
  }
 }
