@@ -38,7 +38,16 @@ html:not(.painted) .first { visibility: hidden; }
 .js:not(.painted) body { position: relative; }
 .js:not(.painted) h1 + .answer:not(.top) > p:first-child { position: absolute; z-index: 1; top: 5.6rem; left: 0; right: 0; padding: 0 16px; max-width: 37rem; }
 
-/* only what this page adds to ../brother-sister/page.css */
-.answer a[data-k=turkeys] { color: #1f4f86; }
-.answer a[data-k=eggs] { color: #23523a; }
-.wall [data-n] { touch-action: manipulation; }
+/* How the ten first pages (one picture, and the words under it) stand on a computer. Linked last by each of them; a phone sees nothing of it.
+   The text fills a frame as wide as that of the lessons, in two columns, and the words on the picture grow with the picture. */
+@media (min-width: 1000px) {
+  .painted .answer, .painted footer { max-width: min(1000px, 100vw - 64px); padding-left: 0; padding-right: 0; }
+  .painted .answer { columns: 2; column-gap: 50px; padding-top: 28px; font-size: 1.1875rem; }
+  .painted .answer p { break-inside: avoid; }
+  footer { padding-top: 16px; }
+}
+@media (min-width: 1280px) {
+  .first { gap: .2vw 1.6vw; } .first > * { font-size: 1.33vw; } .first b { font-size: 2.03vw; } .first .line span { margin-left: 1.4vw; }
+  .first button::before { border-width: .55vw 0 .55vw .86vw; margin-right: .55vw; }
+}
+@media (min-width: 1680px) and (min-height: 900px) { .painted .answer, .painted footer { max-width: 1200px; font-size: 1.425rem; } .painted .answer { column-gap: 60px; } }
