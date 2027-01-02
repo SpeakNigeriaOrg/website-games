@@ -162,5 +162,21 @@ export const SPOKEN = [
   ['07505_01439149460', 'Ìgbákọ tí mo fẹ́ lò dà?', 'Where is the serving spoon that I want to use?'],
   ['01208_00379915223', 'Ta ló wọ bàtà mi?', 'Who is wearing my shoes?'],
   ['07505_01960889329', 'Adébọ̀wálé sọ pé òun ò mọ̀ bí aṣọ òun ṣe sọnù.', 'Adébọ̀wálé says that he does not know how his clothes got lost.'],
-  ['02121_01436186058', 'Àwọn Túnjí ti pààrọ̀ ẹ̀rọ amóhùnmáwòrán wọn.', 'Túnjí’s family have changed their television.']
+  ['02121_01436186058', 'Àwọn Túnjí ti pààrọ̀ ẹ̀rọ amóhùnmáwòrán wọn.', 'Túnjí’s family have changed their television.'],
+  // plans
+  ['07505_00093022612', 'Mo máa wà ní àgbègbè Tinúbú ní agogo mẹ́wa ọ̀la.', 'I will be in the Tinúbú area at ten o’clock tomorrow.'],
+  ['03034_01401678267', 'Ẹ̀gbọ́n mi ò sí nílé o, ẹ padà wá nírọ̀lẹ́.', 'My older brother is not at home, come back in the evening.'],
+  ['03397_01872041694', 'Kí ló dé tò ń pè mí lánàá?', 'Why were you calling me yesterday?'],
+  ['01523_02042697707', 'Sùúrùlérè ni ibi tí a ó ti ṣe ìpàdé ọ̀sẹ̀ tó ń bọ̀.', 'Sùúrùlérè is where we will hold next week’s meeting.'],
+  ['03034_00293147965', 'Ìrìn àjò láti Èkó sí Ìbàdàn tó wákàtí méjì ààbọ̀.', 'The journey from Lagos to Ìbàdàn takes two and a half hours.'],
+  ['06136_01392507828', 'Wákàtí kan ni mo fún ẹ láti dé ibí.', 'I give you one hour to get here.'],
+  ['04310_00972463444', 'Ọ̀la ni ìsimi ọlọ́jọ́ gbọọrọ máa bẹ̀rẹ̀.', 'The long holiday begins tomorrow.'],
+  ['07508_00903578071', 'Ọjọ́ mẹ́wa ni ó kù kí a kásẹ̀ gbogbo ètò nílẹ̀.', 'Ten days are left for us to finish all the arrangements.'],
+  ['07508_00210712895', 'Ibo ni ọkọ̀ yí ń lọ?', 'Where is this bus going?'],
+  ['09697_00729852212', 'Ọkọ̀ akérò ni mo wọ̀.', 'I took a passenger bus.'],
+  ['02121_00334458563', 'Mò ń jáde lọ sí ibi iṣẹ́ láti lọ gba owó oṣù.', 'I am going out to work to collect my salary.'],
+  ['03034_00063417513', 'Bàbá yín ò ní pẹ́ dé o.', 'Your father will not be long.'],
+  ['08784_00832364943', 'A máa ṣe tán kí oṣù tó parí.', 'We will be finished before the month ends.'],
+  ['07508_01766218068', 'Ẹ ò ká aṣọ wọlé kí òjò tó bẹ̀rẹ̀.', 'You did not bring the clothes in before the rain began.'],
+  ['07505_00414690798', 'Àwọn Àbẹ̀gbé yóò tó dé láti Ísírẹ́lì ní ọ̀sẹ̀ méjì sí òní.', 'The Àbẹ̀gbés will be back from Israel two weeks from today.'],
 ];
