@@ -30,12 +30,12 @@ function find(ref, why) {
   if (!r.audio) r.audio = bankOf(r.yo)?.audio; if (en) r.en = en; if (!r.en) bad.push(`${why}: no English for ${r.yo}`); if (o.pic) r.pic = art(o.pic, why); else if (o.pic === null) delete r.pic; if (r.pic && !there(r.pic)) delete r.pic; if (o.note) r.note = o.note; r.yo = r.yo.normalize('NFC'); return Object.fromEntries(Object.entries(r).filter(([, v]) => v));
 }
 const check = process.argv.includes('--check');
-for (const id of ['food', 'animals']) {
+for (const id of ['food', 'animals', 'body']) {
   const T = (await import(`${G}topics/${id}.js`)).default, checks = [], all = new Map(), met = new Map(), ids = new Set(T.parts.map((p) => p.id));
   const use = (ref, why, part) => { const r = find(ref, why); if (r) { all.set(r.yo, r); if (part) (met.get(r.yo) ?? met.set(r.yo, []).get(r.yo)).push(part); } return r; };
   const reads = (l, why) => { for (const [h] of l ?? []) { const [p, a] = h.split('#'), f = p.replace(/\?.*/, '') + 'index.html'; if (!there(f)) bad.push(`${why}: no page ${h}`); else if (a && !fs.readFileSync(G + f, 'utf8').includes(`id="${a}"`)) bad.push(`${why}: no place ${h}`); } };
   // a body is a row of texts, { words } as cards, { lines } as rows, and { steps } as a numbered list
-  const body = (B, why, part) => B.map((b) => { if (typeof b === 'string' || b.steps) return b; const k = b.words ? 'words' : 'lines'; return { [k]: b[k].map((w) => use(w, why, part)) }; });
+  const body = (B, why, part) => B.map((b) => { if (typeof b === 'string' || b.steps) return b; const k = b.words ? 'words' : 'lines'; return { [k]: b[k].map((w) => use(w, why, part)).filter(Boolean) }; });
   const parts = T.parts.map((p) => { const before = new Set(all.keys()), own = new Set(); for (const [g, , s = {}] of p.play ?? []) { if (!GAMES[g]) bad.push(`${p.id}: nothing written about the game ${g}`); if (s.words) checks.push(fits(g, s.words, p.id)); } reads(p.read, p.id);
     const q = { ...p, pic: p.pic && art(p.pic, p.id), blocks: p.blocks.map((b) => ({ ...b, pic: b.pic && art(b.pic, p.id), body: body(b.body, `${p.id}, ${b.h ?? ''}`, p.id) })) }; for (const b of q.blocks) for (const x of b.body) for (const w of x.words ?? x.lines ?? []) own.add(w.yo); q.count = own.size; q.heard = [...own].filter((yo) => all.get(yo).audio).length; return q; });
   await Promise.all(checks); const start = T.start?.map((w) => use(w, 'start')), groups = T.groups.map((g) => { for (const p of g.parts) if (!ids.has(p)) bad.push(`${g.h}: no part ${p}`); return { ...g, teach: g.teach && { ...g.teach, body: body(g.teach.body, g.teach.h) } }; }); for (const p of ids) if (!T.groups.some((g) => g.parts.includes(p))) bad.push(`${p} is in no group`); for (const b of T.end ?? []) reads(b.read, b.h);
