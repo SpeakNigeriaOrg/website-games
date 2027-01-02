@@ -11,12 +11,12 @@ import { media } from '../engine/media.js';
 const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search), DEV = ['localhost', '127.0.0.1'].includes(location.hostname), KIT = new URL('../content/', import.meta.url).href;
 const SAVE = 'yo-climb-v1', kept = (() => { try { return JSON.parse(localStorage.getItem(SAVE)) ?? {}; } catch { return {}; } })(), keep = () => { try { localStorage.setItem(SAVE, JSON.stringify(kept)); } catch { /* private window */ } };
 if (Q.has('new')) for (const k of Object.keys(kept)) delete kept[k]; // ?new: somebody who has never been here. Their second climb is a second climb
-const yo = (t) => `<span lang="yo">${t}</span>`, marks = (t) => `<span class="mk" lang="yo"><span>${t}</span><span aria-hidden="true">${plain(t)}</span></span>`; // the marks in red
+let kit = []; const yo = (t) => `<span lang="yo">${t}</span>`, marks = (t) => `<span class="mk" lang="yo"><span>${t}</span><span aria-hidden="true">${plain(t)}</span></span>`; // the marks in red
 const rand = Q.has('seed') ? ((s) => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(+Q.get('seed')) : Math.random;
 const scene = makeScene($('c')); let pool = null, w = null, demo = null, at = 'start', heard = [], told = new Set(), tipFor = 0, lesson = false, hover = null, finger = null, stood = 0, nearFor = 0, shown = null;
 
 const ready = (async () => {
-  const get = (f) => fetch(KIT + f).then((r) => r.json()), [c, parts, inv] = await Promise.all([get('content.json'), get('parts.json'), get('syllables.json')]);
+  const get = (f) => fetch(KIT + f).then((r) => r.json()), [c, parts, inv] = await Promise.all([get('content.json'), get('parts.json'), get('syllables.json')]); kit = c.words;
   for (const q of c.words) { if (q.audio) q.audio = media(KIT + q.audio); if (q.image) q.image = media(KIT + q.image); for (const s of q.syllables) s.audio &&= media(KIT + s.audio); } for (const s of inv.syllables) s.canonical.audio = media(KIT + s.canonical.audio);
   pool = makePool(c, parts, inv);
 })();
@@ -108,7 +108,8 @@ function wave() { // where to touch, until the first two jumps have been made
 }
 function start() {
   demo = null; sound.hush(); $('card').className = ''; $('card').innerHTML = ''; held = null; nearOff(); telling = null; $('bloom').innerHTML = ''; heard = []; finger = null; shown = null; stood = 0; told = new Set(kept.told); lesson = !sharp && !(kept.best >= 25); at = document.body.dataset.at = 'play'; $('hud').hidden = false; $('word').hidden = true;
-  const plan = planner(pool, { rand, lesson, met: kept.met ?? {}, first: path.focus, ease: +(Q.get('ease') ?? 0), sharp }), from = +(Q.get('from') ?? (sharp || lesson || Q.has('ease') ? 0 : kept.best >= 600 ? 28 : kept.best >= 400 ? 18 : kept.best >= 200 ? 8 : kept.best >= 100 ? 3 : 0)), next = (n) => plan(n + from); next.missed = (q, n) => plan.missed(q, n); next.again = plan.again; next.done = plan.done;
+  const kin = new Set(path.topic ? path.kin(kit, []) : []), mine = { ...pool, words: pool.words.filter((q) => kin.has(q.id) || path.focus.includes(q.id)) }, plan = planner(mine.words.length >= 5 ? mine : pool, { // a topic is climbed with its own kind of word and no other
+     rand, lesson, met: kept.met ?? {}, first: path.focus, ease: +(Q.get('ease') ?? 0), sharp }), from = +(Q.get('from') ?? (sharp || lesson || Q.has('ease') ? 0 : kept.best >= 600 ? 28 : kept.best >= 400 ? 18 : kept.best >= 200 ? 8 : kept.best >= 100 ? 3 : 0)), next = (n) => plan(n + from); next.missed = (q, n) => plan.missed(q, n); next.again = plan.again; next.done = plan.done;
   w = new World({ next, on, rand, lesson, skill: kept.skill }); scene.reset(w); $('high').textContent = '0 m'; $('best').textContent = kept.best ? `highest ${kept.best} m` : ''; keyed = 0; tip(lesson ? firstTip() : '', 99); 
 }
 const tile = (q) => `<button class="tile" data-id="${q.id}"><img src="${q.image}" alt=""><b lang="yo">${q.display}</b><small>${q.gloss}</small></button>`;

@@ -459,7 +459,7 @@ function roundDone() {
 function startRound() {
   words = Object.entries(PER_ROUND).flatMap(([k, m]) => memory.order(WORDS[k].map((id) => content.byId[id]).filter(usable)).slice(0, m));
   if (path.active) { // the learning path: focus words first, then review words, then the game's own; shortest first
-    const pool = [...new Set([...fit.curated, ...path.focus, ...path.review])].map((id) => content.byId[id]).filter(usable);
+    const pool = [...new Set([...path.kin(content.words, fit.curated, usable), ...path.focus, ...path.review])].map((id) => content.byId[id]).filter(usable);
     words = path.choose(pool, ROUND, words).sort((a, b) => a.syllables.length - b.syllables.length);
   }
   collected = new Set();

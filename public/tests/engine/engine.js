@@ -143,6 +143,12 @@ export const path = {
   pairs: ids('pairs').map((p) => p.split('~')).filter((p) => p.length === 2),
   /** 1, 2 or 3; games without a path use their own full difficulty (3). */
   level: Math.min(3, Math.max(1, Number(params.get('level')) || (params.has('path') ? 1 : 3))),
+  /** Opened from a topic page (topics/): then only words of the topic's own kind may make up the number. */
+  topic: params.get('topic'),
+  /** What a game may add to the words of a topic: every word of the same kind as they are (the animals for some animals), and the game's own list only where there are fewer than four of them. Elsewhere the game's own list. ids in, ids out */
+  kin(words, own, usable = () => true) {
+    if (!this.topic || !this.focus.length) return own; const kinds = new Set(words.filter((w) => this.focus.includes(w.id)).map((w) => w.category)), l = words.filter((w) => kinds.has(w.category) && usable(w)).map((w) => w.id); return l.length >= 4 ? l : [...l, ...own];
+  },
   /** By level: a value from [level1, level2, level3]. */
   pickLevel(values) { return values[this.level - 1]; },
   /** Up to n words from candidates: focus first, then review (recently missed first), then the rest in the order given
@@ -155,7 +161,8 @@ export const path = {
     const m = memory.read();
     const review = shuffle(by(this.review)).sort((a, b) => (m[b.id]?.missed ? 1 : 0) - (m[a.id]?.missed ? 1 : 0));
     for (const w of review) if (out.length < n && !out.includes(w)) out.push(w);
-    for (const w of rest ?? candidates) if (out.length < n && !out.includes(w)) out.push(w);
+    const fill = rest ?? candidates, kin = this.topic ? new Set(out.map((w) => w.category)) : null; // a topic is made up with words of its own kind before any other
+    for (const w of kin ? [...fill.filter((w) => kin.has(w.category)), ...fill] : fill) if (out.length < n && !out.includes(w)) out.push(w);
     return out.slice(0, n);
   },
   /** Words of this step a game can actually use (for the path page's check and for tests). */

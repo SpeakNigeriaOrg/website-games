@@ -433,7 +433,7 @@ function startRound() {
   let items = PLAN.flatMap((p) => take(p.from, p.n).map((word) => ({ word, level: p.level })));
   if (path.active) {
     // the learning path: focus words first, then review words, then the game's own; shortest first
-    const pool = [...new Set([...fit.curated, ...path.focus, ...path.review])].map((id) => content.byId[id]).filter(usable);
+    const pool = [...new Set([...path.kin(content.words, fit.curated, usable), ...path.focus, ...path.review])].map((id) => content.byId[id]).filter(usable);
     const chosen = path.choose(pool, ROUND, items.map((it) => it.word)).sort((a, b) => a.syllables.length - b.syllables.length);
     const levels = PATH_PLAN.flatMap((p) => Array(p.n).fill(p.level));
     items = chosen.map((word, i) => ({ word, level: levels[i] ?? 'order' }));

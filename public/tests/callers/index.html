@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who Is Calling?</title>
+<link rel="icon" href="data:,">
+<script defer src="../media-map.15407fe2ba80.js"></script>
+<script>
+// The six days are played in The Yard (sandbox/days.js). This opens the first day that has not been played yet, or the day in ?day=.
+var q = new URLSearchParams(location.search), d = 1; try { var kept = JSON.parse(localStorage.getItem('yard-days-v1')) || {}; while (d < 6 && kept[d] !== undefined) d++; } catch (e) {}
+if (!q.get('day')) q.set('day', d); location.replace('../sandbox/?' + q);
+</script>
+</head>
+<body><p><a href="../sandbox/?day=1">Who Is Calling?</a></p></body>
+</html>

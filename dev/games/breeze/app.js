@@ -1,5 +1,6 @@
 // Words in the Wind. Somebody calls across the yard, and the wind takes one word of it. The sentence stands there with a hole; leaves blow past, each with a word on it. Catch the word that was called.
 // It can be played with every whole sentence that is recorded, whether it can be painted or not. The sentence is always heard complete: what is asked is which word was in it.
+//   ?set=a,b   the sentences of these practice sets (units/sets.js)
 //   ?path=…&focus=…   the sentences with these words in them (topics)      ?week=n   the sentences of that week's classes      ?level=1 two leaves, 2 three, 3 four
 import { createShell, audio, sfx, finale, path, setPace, Queue, progressStrip, confetti, centre, first, reducedMotion, sleep } from '../engine/engine.js';
 import { media } from '../engine/media.js';
@@ -59,7 +60,7 @@ function end() {
   turn = null; document.querySelectorAll('.leaf').forEach((e) => e.remove()); $('said').classList.add('off'); const f = finale(`<div class="said-list">${lines.map((l, i) => `<button type="button" data-i="${i}"><span lang="yo">${nice(l.yo)}</span><small>${nice(l.en)}</small></button>`).join('')}</div>`, start); f?.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { audio.stop(); audio.play(at(lines[+b.dataset.i].audio)); }; });
 }
 function start() {
-  const asked = [...path.focus, ...path.review].map((id) => Object.keys(ids).find((k) => ids[k] === id)).filter(Boolean); lines = round(data, { week: +Q.get('week') || 0, wish: asked, n: LONG, told }); queue = new Queue(lines, { cleanToWin: lines.length, key: (l) => l.id }); strip = progressStrip(shell, lines.length, '🍃'); next();
+  const asked = [...path.focus, ...path.review].map((id) => Object.keys(ids).find((k) => ids[k] === id)).filter(Boolean); lines = round(data, { week: +Q.get('week') || 0, sets: (Q.get('set') ?? '').split(',').filter((s) => data.sets[s]), wish: Q.get('set') ? [] : asked, n: LONG, told }); queue = new Queue(lines, { cleanToWin: lines.length, key: (l) => l.id }); strip = progressStrip(shell, lines.length, '🍃'); next();
 }
 const shell = createShell({ first: true, kit: false, answerable: true, onIdle: () => {}, replay: () => (turn && !turn.over ? call(turn.missed ? .85 : 1) : null), onStart: async () => {
   const [d, k, m] = await Promise.all(['breeze/data.json', 'content/content.json', 'content/more.json'].map((f) => fetch(ROOT + f).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }))); data = d; for (const w of [...m.words, ...k.words]) { const q = plain(w.display); if (data.words[q] && (!ids[q] || path.focus.includes(w.id))) ids[q] = w.id; } start(); } });
