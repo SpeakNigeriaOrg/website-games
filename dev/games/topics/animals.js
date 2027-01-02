@@ -116,7 +116,7 @@ export default {
       ],
       home: 'One of you is the hen, one the hawk, and the rest are chicks behind the hen. When the hawk comes near, the hen shouts *Àṣá!*, “Hawk!”, and all the chicks hide behind her.',
       alone: 'Somebody you know worries about you too much. Say the line about the chick and the hawk aloud, and decide whether it is true this time.',
-      read: [[L + '#part-5', 'The hen knows the hawk', 'The whole story, with the hen that fell into a hole']], from: [S.prov, S.feed, S.wikt] },
+      read: [[L + '#part-8', 'The hen knows the hawk', 'The whole story, with the hen that fell into a hole']], from: [S.prov, S.feed, S.wikt] },
     { id: 'forest', name: 'In the forest and on the farm', line: 'Squirrel, monkey, rabbit, and a bird that scares you', pic: 'squirrel', lead: ['On the way to a farm you hear most animals before you see them. Some sit still until you nearly step on them.'],
       blocks: [
         { body: [{ words: ['w:okere', 'w:obo', 'w:ehoro', ['ẹtu', 'duiker, a small antelope', { src: C }], ['àparò', 'partridge, bush fowl', { src: C }], ['k:igbo_forest', 'forest, bush', { pic: 'place-forest' }]] }] },
@@ -137,7 +137,7 @@ export default {
       home: 'One of you hides behind the sofa as the partridge. Another walks past slowly and says *Kò sí ewu lóko*, “There is no danger on the farm”. The partridge jumps up: *gìrì!*',
       alone: 'Look out of the window for two minutes. Say what you see with *Mo rí*, “I saw”. For an animal whose name you don’t know, say [ẹranko|animal] or [ẹyẹ|bird].',
       play: [['breeze', 'Somebody calls a sentence, and the wind takes the animal away. Which one was it?', { words: ['okere_squirrel', 'b_obo', 'ehoro_rabbit', 'ejo_snake', 'eye_bird'] }]],
-      read: [[L + '#part-2', 'The duiker always takes the same path', 'Its face, and the praise that describes it'], [L + '#part-4', 'The partridge shouts in the corn', 'What people hear in its call']], from: [S.prov] },
+      read: [[L + '#part-5', 'The duiker always takes the same path', 'Its face, and the praise that describes it'], [L + '#part-7', 'The partridge shouts in the corn', 'What people hear in its call']], from: [S.prov] },
     { id: 'zoo', name: 'The big ones', line: 'Elephant, lion, leopard: say what you saw at the zoo', pic: 'elephant', lead: ['Only a few elephants are left in the forests of southern Nigeria. So you are more likely to say these names at the zoo, *ọgbà ẹranko*. *Ọgbà* is a garden or a fenced place, and *ẹranko* is a wild animal.'],
       blocks: [
         { body: [{ words: ['w:erin', ['k:kiniun_lion', 'lion'], 'w:ekun', ['k:amotekun_cheetah', 'cheetah'], ['k:agunfon_giraffe', 'giraffe'], ['k:ketekete_abila_zebra', 'zebra', { note: 'A donkey with stripes' }], 'w:rakunmi', 'w:obo'] }] },
@@ -156,7 +156,7 @@ export default {
       home: 'Plan a zoo on paper. Each of you draws an animal in its own place. Then walk through with your finger and say *Mo rí erin kan ní ọgbà ẹranko*, “I saw an elephant at the zoo”, or whatever is there.',
       alone: 'Say that you saw each of the eight animals on this page at the zoo: *Mo rí*, the animal, *ní ọgbà ẹranko*. Try it once without looking at the names.',
       play: [['railway', 'Change one carriage of the train, and it was a lion and not an elephant.', { t: 'animals' }], ['race', 'The big animals, in the back of the lorries. Catch the one you hear.', { words: ['erin_elephant', 'kiniun_lion', 'ekun_leopard', 'agunfon_giraffe', 'ketekete_abila_zebra', 'b_obo', 'esin_horse'] }]],
-      read: [[L + '#part-3', 'You cannot half see an elephant', 'A riddle, and a forest that elephants planted']], from: [S.prov] },
+      read: [[L + '#part-6', 'You cannot half see an elephant', 'A riddle, and a forest that elephants planted']], from: [S.prov] },
     { id: 'birds', name: 'Birds', line: 'Dove, owl, cock, and a word for flying and jumping', pic: 'bird', lead: ['If you don’t know which bird it is, *ẹyẹ* is right for all of them.'],
       blocks: [
         { body: [{ words: ['w:eye', 'w:adaba', 'w:owiwi', 'w:akuko', 'w:pepeye', 'w:tolotolo', ['àṣá', 'hawk', { src: C }], ['ẹyẹlé', 'pigeon', { src: C }]] }] },
@@ -216,7 +216,7 @@ export default {
       home: 'Who can cross the room most slowly? Everybody is a snail and says *ẹ̀sọ̀ ẹ̀sọ̀*, “slowly, slowly”. The last one to arrive wins, but nobody may stop.',
       alone: 'Learn the line about the lizard, and use it once this week when you have done something well.',
       play: [['race', 'Snake, lizard, fly or butterfly? Catch the lorry that carries it.', { words: ['alangba_lizard', 'ejo_snake', 'esinsin_fly', 'b_labalaba', 'ijapa_tortoise', 'ehoro_rabbit'] }]],
-      read: [[L + '#part-6', 'The lizard praises itself', 'How it falls, and why it nods']], from: [S.prov, S.wikt] },
+      read: [[L + '#part-9', 'The lizard praises itself', 'How it falls, and why it nods']], from: [S.prov, S.wikt] },
     { id: 'move', name: 'Run, jump, sleep', line: 'Say what an animal is doing now', pic: 'horse', lead: ['The sentence has three pieces: the animal, *ń*, and what it is doing. *Ń* says that it is going on now.'],
       blocks: [
         { h: 'The same animal', body: [{ lines: [['Ewúrẹ́ ń sáré.', 'The goat is running.'], ['Ewúrẹ́ ń rìn.', 'The goat is walking.'], ['Ewúrẹ́ ń fò.', 'The goat is jumping.'], ['Ewúrẹ́ ń sùn.', 'The goat is sleeping.']] }] },
@@ -321,7 +321,7 @@ export default {
       ],
       home: 'If you have an animal, let a child feed it today and say what they are doing. If you have none, a toy will do. Ask *Ṣé ó ti jẹun?*, “Has it eaten?”',
       alone: 'Say what each animal eats while you imagine feeding it: *Koríko ni ewúrẹ́ máa ń jẹ*, “Grass is what goats eat”.',
-      read: [[L + '#part-5', 'The hen knows the hawk', 'What people see when they feed hens']] },
+      read: [[L + '#part-8', 'The hen knows the hawk', 'What people see when they feed hens']] },
     { id: 'ill', name: 'When your animal is ill', line: 'What you need at the vet’s, and before you touch somebody’s dog', pic: 'dogwhite', lead: ['Your dog can’t say where it hurts, so at the vet’s you have to speak for it. [dókítà|doctor] comes from the English word, and a vet is *dókítà ẹranko*, a doctor of animals. A dentist is made in the same way: *dókítà eyín*, a doctor of teeth.'],
       blocks: [
         { h: 'What is the matter?', body: [
@@ -338,7 +338,7 @@ export default {
       ],
       home: 'One of you is the vet, one has an animal that is ill, and one is the animal. The vet asks *Kí ló dé?*, “What is the matter?” The owner says *Kò fẹ́ jẹun*, “It does not want to eat”. The vet says *Pẹ̀lẹ́!* and finds out why.',
       alone: 'Say what you would tell a vet about an animal you know: its name, *Kò fẹ́ jẹun*, and that you want to buy medicine.',
-      read: [['yoruba/body/', 'The body in Yorùbá', 'The words for where it hurts']], from: [S.wikt] },
+      read: [['yoruba/creatures/#part-2', 'Your animal is ill', 'Tell a neighbour or the vet what is wrong'], ['yoruba/creatures/#part-1', 'When an animal bites, stings or butts', 'What to say when a dog or a bee has hurt somebody'], ['yoruba/body/', 'The body in Yorùbá', 'The words for where it hurts']], from: [S.wikt] },
     { id: 'meat', name: 'Animal or meat?', line: 'Buying meat and eggs, and what some people do not eat', pic: 'meat', lead: ['English has “cow” and “beef”. In Yorùbá you say *ẹran*, “meat”, and then the animal: *ẹran màlúù* is beef, and *ẹran adìyẹ* is chicken.'],
       blocks: [
         { h: 'At the market', pic: 'eggs', body: [
@@ -358,7 +358,7 @@ export default {
       ],
       home: 'Play food stall with pictures or toys. The buyer says *Fún mi ní ẹran*, “Give me meat”, or *Fún mi ní ẹja*, “Give me fish”, and the seller puts it on the plate.',
       alone: 'The next time you eat meat, say which animal it is: *ẹran màlúù*, “beef”, or *ẹran adìyẹ*, “chicken”.',
-      read: [['topics/?t=food&p=market', 'Food: at the market', 'How to ask for a price, and how to refuse one'], ['topics/?t=food&p=like', 'Food: what I like', 'How to say that you don’t eat something']], from: [S.wikt] },
+      read: [['yoruba/creatures/#part-3', 'Animal or meat?', 'Buying meat, and ordering it with your rice'], ['topics/?t=food&p=market', 'Food: at the market', 'How to ask for a price, and how to refuse one'], ['topics/?t=food&p=like', 'Food: what I like', 'How to say that you don’t eat something']], from: [S.wikt] },
     { id: 'like', name: 'Do you like dogs?', line: 'Yes, no, and “but”', pic: 'one-smile-child', lead: ['[fẹ́ràn|like, love] is the same for a dog, a dish or a person. In front of the animal it needs no “the” and no “-s”: *Mo fẹ́ràn ajá* is “I like dogs”.'],
       blocks: [
         { h: 'Ask', body: [{ lines: [['Ṣé o fẹ́ràn ajá?', 'Do you like dogs?'], ['Ṣé o fẹ́ràn ológbò?', 'Do you like cats?'], ['Ṣé o fẹ́ràn ejò?', 'Do you like snakes?'], ['Ṣé o fẹ́ràn ajá dúdú?', 'Do you like black dogs?']] }] },
@@ -419,7 +419,7 @@ export default {
       ],
       home: 'One of you is the mother animal and says what she is: *Èmi ni pẹ́pẹ́yẹ*, “I am the duck”. The children walk behind her and say whose they are: *ọmọ pẹ́pẹ́yẹ*.',
       alone: 'Name the young of five animals with *ọmọ*, and then say of each *Ó kéré gan-an*, “It is very small”.',
-      read: [[L + '#part-5', 'The hen knows the hawk', 'A mother and her chicks']], from: [S.prov] },
+      read: [[L + '#part-8', 'The hen knows the hawk', 'A mother and her chicks']], from: [S.prov] },
     { id: 'telling', name: 'Names that tell you what it does', line: 'One weaves string, one puts out the lamp, and one tells the truth', pic: 'parrot', lead: ['Most animal names are simply names. *Ajá* is a dog and does not say anything about it. But a few are little sentences.'],
       blocks: [
         { h: 'The spider', body: [{ lines: [['aláǹtakùn', 'spider', { src: C, note: 'The one who weaves string: [okùn|string, rope] is at the end.' }]] }] },
@@ -459,7 +459,7 @@ export default {
       home: 'Tell the story of Sàárẹ́, and stop before the okra. Ask whether his father should believe him. Then tell the rest.',
       alone: 'Say the four lines of the game, and make the goat’s answer yourself, *Mẹ́ẹ̀!*, louder each time.',
       play: [['breeze', 'The wind takes the animal out of the sentence. Catch the right one.', { words: ['ekun_leopard', 'aja_dog', 'b_ewure', 'erin_elephant', 'kiniun_lion'] }]],
-      read: [[L + '#part-1', 'The leopard catches the goat', 'The game, and why the dog goes quiet'], [L + '#saare', 'The boy and his leopard', 'The story, and how to say a proverb to your grandmother']], from: [S.primary, S.prov, S.ajibade] },
+      read: [[L + '#part-4', 'The leopard catches the goat', 'The game, and why the dog goes quiet'], [L + '#saare', 'The boy and his leopard', 'The story, and how to say a proverb to your grandmother']], from: [S.primary, S.prov, S.ajibade] },
     { id: 'tortoise', name: 'The tortoise', line: 'Small, slow, clever, and greedy', pic: 'tortoise', lead: ['When somebody tells a story in the evening, it is very often about *Ìjàpá*. There he lives like a person: he has a wife called *Yánníbo*, a stall at the market, and debts.'],
       blocks: [
         { body: [{ lines: [['Ìjàpá gbọ́n gan ni nínú àwọn ìtàn Yorùbá.', 'Tortoise is very clever in Yorùbá stories.'], ['Ìjàpá ní ìkarahun líle.', 'A tortoise has a hard shell.']] },
@@ -476,7 +476,7 @@ export default {
       ],
       home: 'Tell the story of the fight. One of you sings or says Ìjàpá’s lines, and the others answer *Jó ó mi jó* each time. At the end, ask: was he making peace, or was he fighting for his friend?',
       alone: 'Tell the story in English to somebody who does not know it, but keep *Ìjàpá*, *ọ̀kẹ́rẹ́* and *asín* in Yorùbá.',
-      read: [[L + '#part-7', 'The tortoise joins a fight', 'The whole story and its song']], from: [S.primary, S.prov] },
+      read: [[L + '#part-10', 'The tortoise joins a fight', 'The whole story and its song']], from: [S.primary, S.prov] },
     { id: 'sayings', name: 'Say it with an animal', line: 'Which saying fits which person', pic: 'snail', lead: ['Proverbs belong first of all to older people. If you use one in front of your grandparents, you can say *Tótó, ó ṣe bí òwe*, “Excuse me, it sounds like a proverb”. They may answer *O ó pa òmíràn*, “You will tell another”.'],
       blocks: [
         { h: 'For somebody who is in a hurry', pic: 'snail', body: [{ lines: [['Ẹ̀sọ̀ ẹ̀sọ̀ ni ìgbín fi ń gbà gun igi.', 'Slowly, slowly is how a snail climbs a tree.', { src: O }], ['Díẹ̀-díẹ̀ lẹyẹ ń mu ọsàn.', 'Bit by bit is how a bird eats an orange.', { src: O }]] }] },
