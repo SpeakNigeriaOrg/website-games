@@ -42,7 +42,7 @@ export const TOPICS = {
     group: 'Put one screen where everybody can see it. In Hide and Seek, everybody points before one child taps. In Sentence Train, give each child one carriage to call out.',
   },
   feelings: {
-    name: 'Feelings', pics: ['one-hungry-child', 'one-glad-child', 'one-yawn-child', 'one-scared-child'], line: 'Hungry, thirsty, sleepy, happy, scared.', classes: [13, 16], weeks: [7, 8], inClass: 'feelings are classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Then do it: laugh, clap, pretend to sleep.'],
+    name: 'Feelings', world: 'Everything about feelings', whole: 'Happy, sad, angry, worried, tired and bored, love and longing, comfort, apologies and condolence, in 19 parts', pics: ['one-hungry-child', 'one-glad-child', 'one-yawn-child', 'one-scared-child'], line: 'To ask what is wrong, to say how you feel, and to comfort somebody.', classes: [13, 16], weeks: [7, 8], inClass: 'feelings are classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Then do it: laugh, clap, pretend to sleep.'],
     alone: 'Choose the right-hand level and say each sentence aloud when you have read it. The lesson shows why hunger comes first in the sentence:',
     levels: {
       1: {
