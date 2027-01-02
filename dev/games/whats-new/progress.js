@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-02T02:52', page: 'yoruba/body/', title: 'All lessons: larger on a large screen', text: 'On a screen that is 1680 or more wide, the words and the pictures of every lesson are a fifth larger.' },
   { at: '2027-01-02T02:43', page: 'topics/', title: 'More games that fill a computer screen', text: 'Who Came to Visit? now stands in a whole street of houses on a computer. In the kitchen and in Where Is It?, the words hang right above the person who is speaking. What People Say, The Word Web and the lessons about sounds and tones have much larger words and pictures there, and all the word packs fit in three columns.' },
   { at: '2027-01-02T02:27', page: 'weekly/', title: 'The sentences of the classes, with a voice', text: 'After almost every week of classes, children can now hear the sentences they practised and find the missing word in each, in Words in the Wind. In eight weeks it is one of the three things to do; in most others it is there for whoever wants more. 461 of the 625 sentences that the classes teach can be heard.' },
   { at: '2027-01-02T02:27', page: 'topics/', title: 'Three new topics: family and people, school and books, outside', text: 'Child, father, water, tree, book and teacher had no voice in the games until now, although people say them in many recorded sentences. Now you can hear them alone and inside those sentences.' },
