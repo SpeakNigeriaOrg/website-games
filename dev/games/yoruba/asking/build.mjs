@@ -168,6 +168,7 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <link rel="stylesheet" href="../greetings/page.css">
 <link rel="stylesheet" href="../looks/opening.css">
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="../looks/wide.css">
 </head>
 <body>
 <main>

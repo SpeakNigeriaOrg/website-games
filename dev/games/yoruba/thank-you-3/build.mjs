@@ -141,7 +141,7 @@ const html = `<!doctype html>
 <link rel="preload" href="words.json" as="fetch" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-${['../brother-sister/page.css', '../thank-you-2/page.css', '../looks/looks.css', '../body/page.css', '../feelings/page.css', '../greetings/page.css', 'page.css'].map((f) => `<link rel="stylesheet" href="${f}">`).join('\n')}
+${['../brother-sister/page.css', '../thank-you-2/page.css', '../looks/looks.css', '../body/page.css', '../feelings/page.css', '../greetings/page.css', 'page.css', '../looks/wide.css'].map((f) => `<link rel="stylesheet" href="${f}">`).join('\n')}
 </head>
 <body>
 <main>

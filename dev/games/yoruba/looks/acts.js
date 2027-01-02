@@ -68,6 +68,9 @@ const held = (v) => ({ from: v, v, t0: 0, ms: 1 });
 /** one picture at a time, in which the reader does the thing that the words say. A finger does it by pulling, a touch or a key does it by itself */
 class Moments extends Joined {
   init() { const { key, i } = this.box.dataset; this.list = i === undefined ? D.moments[key] : [D.moments[key][+i]]; this.root = this.box.closest('.moments'); this.tabs = [...this.root.querySelectorAll('.tabs button')]; this.tells = [...this.root.querySelectorAll('.tells > div')]; this.tabs.forEach((b, i) => { b.onclick = () => { hush(); this.choose(i); }; }); this.fresh(0); }
+  /** on a phone a picture that is a little too tall for the screen together with its words is drawn smaller, so that both can be seen at once */
+  size() { super.size(); const cw = this.W * this.k; if (!cw || innerWidth > 620 || this.big || this.fixed || !this.root) return; if (this.fitFor !== cw) { this.fitFor = cw; this.fitRoom = innerHeight - (document.querySelector('.where')?.offsetHeight ?? 0) - 2; }
+    const h = this.H * this.k, other = this.root.offsetHeight - this.box.offsetHeight, fit = Math.min(1.16, h / Math.max(1, this.fitRoom - other)); if (fit <= 1) return; this.W = 360 * fit; this.k = cw / this.W; this.plan(); this.sized(Math.min(2, devicePixelRatio || 1) * this.k); }
   get cur() { return this.list[this.m]; } get pic() { return PIC[this.cur.pic]; }
   fresh(i) { this.m = i; this.row = this.cur.row; this.done = this.after = this.went = false; this.on = null; this.mine = {}; this.anim.u = held(0); this.anim.fade = held(0); this.anim.j = held(this.cur.whole ? 1 : 0); this.mist = this.marks = null; this.root.classList.toggle('shut', !!this.cur.shut); }
   blank(m) { return !this.done && (this.cur.shut || this.cur.blank === m && this.val('u') < .97 || this.cur.takes === m && this.val('u') > .4); }

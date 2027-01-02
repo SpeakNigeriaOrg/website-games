@@ -59,6 +59,7 @@ const OUT = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\
 fs.mkdirSync(path.dirname(path.join(OUT, game)), { recursive: true }); // a page may be a folder down (films/tones)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // SIZE=360x640 for another screen (a small, cheap phone)
+// EVERY=3 also takes a picture every three seconds while the script plays (<game>-at001.png ...), to look at the layout of a game in the middle of a round
 const [w, h] = process.env.SIZE ? process.env.SIZE.split('x').map(Number) : landscape ? [932, 430] : [430, 932];
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'devcheck-'));
@@ -234,6 +235,7 @@ try {
   await rest(process.env.PROBE ? 300 : 3000);
   if (scriptPath) {
     const watcher = setInterval(async () => { while (shots.length) await shot(shots.shift()); }, 200);
+    let nth = 0, busy = false; const often = process.env.EVERY ? setInterval(async () => { if (busy) return; busy = true; await shot(`at${String(++nth).padStart(3, '0')}`).catch(() => {}); busy = false; }, process.env.EVERY * 1000) : 0;
     let limit;
     const result = await Promise.race([ev(`(async () => { ${FAST ? '__fast.go(); try {' : ''} ${script}\n ${FAST ? '} finally { __fast.hold(); }' : ''} })()`), new Promise((_, no) => { limit = setTimeout(() => no(new Error(`the script had not ended after ${LIMIT} s`)), LIMIT * 1000); })]).finally(() => clearTimeout(limit));
     if (process.env.FEEL) {
@@ -259,7 +261,7 @@ try {
       console.log('  targetsjson ' + JSON.stringify({ game, size: `${w}x${h}`, pxPerMm: k, gapPx: t.gap, gapMm: t.gap === null ? null : +(t.gap / k).toFixed(1), kinds }));
       if (process.env.TARGETS_GATE) for (const q of kinds) { const least = q.role === 'shell' ? SIZES.shell : +process.env.TARGETS_GATE; if (q.role !== 'other' && q.mm < least) errors.push(`target size: .${q.kind} is ${q.mm} mm, under ${least}`); }
     }
-    clearInterval(watcher);
+    clearInterval(often); clearInterval(watcher);
     while (shots.length) await shot(shots.shift());
     await Promise.all(bursts); await Promise.all(taking);
     console.log('  script result: ' + JSON.stringify(result));

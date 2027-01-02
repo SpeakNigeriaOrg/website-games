@@ -9,3 +9,4 @@
 #guess-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; } #guess-choices button { margin: 0; min-width: 5.5rem; } #guess-choices button:disabled:not(.yes) { opacity: .45; }
 #guess-says { min-height: 3em; }
 .tones { border-collapse: collapse; width: 100%; margin: 12px 0; } .tones th, .tones td { border: 1px solid #a98d5b; padding: 8px 10px; text-align: left; vertical-align: top; font-weight: 400; } .tones td b { display: block; font-weight: 400; color: #8f241c; } .tones small { font-size: .9em; }
+@media (min-width: 1000px) { .block > .look[data-scene=pick], .part > .look[data-scene=pick] { margin-left: var(--in); } }
