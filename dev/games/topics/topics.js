@@ -101,7 +101,7 @@ export const TOPICS = {
     },
   },
   doing: {
-    name: 'Who is doing what?', pics: ['one-run-child', 'one-eat-child', 'one-dance-child', 'one-sleep-child'], line: 'Run, eat, sleep, dance, and who is doing it.', classes: [3, 20], weeks: [2, 7, 10], inClass: 'this kind of sentence begins in class 3 and comes back in most classes. See classes', meet: ['Meet the words', 'Touch each picture, say the word after the voice, and do it.'],
+    name: 'Every day: work and play', world: 'Everything for an ordinary day', whole: 'What you do, can and like, morning and night, work, hurrying and waiting, football, music and television, in 17 parts', pics: ['one-run-child', 'one-eat-child', 'one-dance-child', 'one-sleep-child'], line: 'To say what somebody is doing, to hurry them up, and to ask for help.', classes: [3, 20], weeks: [2, 7, 10], inClass: 'this kind of sentence begins in class 3 and comes back in most classes. See classes', meet: ['Meet the words', 'Touch each picture, say the word after the voice, and do it.'],
     alone: 'Choose the right-hand level. Say each sentence aloud, then say it again with another person in front: [Ọmọ ń sùn], [Ìyá ń sùn]. To see what the small word in the middle does:',
     levels: {
       1: {
