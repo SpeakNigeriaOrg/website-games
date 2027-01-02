@@ -82,7 +82,11 @@ function cloth(w, cx, top, z, cw, lift, { sewn = 1, pegs = true } = {}) {
 // ---- a scene: a canvas, what is painted on it, and the places a hand can touch
 export class Scene {
   constructor(box) { this.box = box; box.scene = this; this.cv = document.createElement('canvas'); this.cv.setAttribute('aria-hidden', 'true'); this.live = Object.assign(document.createElement('p'), { className: 'live' }); this.live.setAttribute('aria-live', 'polite'); box.append(this.cv, this.live); this.b = {}; this.anim = {}; scenes.push(this); this.init?.(); }
-  size() { const cw = this.box.clientWidth; this.W = this.fixed || cw < 620 ? 360 : 760; this.big = this.W > 360; this.k = cw / this.W; this.plan(); this.sized(Math.min(2, devicePixelRatio || 1) * this.k); }
+  size() { this.box.style.maxWidth = ''; const cw = this.box.clientWidth; this.W = this.fixed || cw < 620 ? 360 : 760; this.big = this.W > 360; this.k = cw / this.W; this.plan(); this.lower(cw); this.sized(Math.min(2, devicePixelRatio || 1) * this.k); }
+  /** on a computer with a low screen: a picture taller than the window is drawn smaller, and the pictures beside it as small as it is */
+  lower(cw) { if (innerWidth < 1000 || !cw) return; const room = innerHeight - (document.querySelector('.where')?.offsetHeight ?? 0) - 2, key = innerWidth + 'x' + innerHeight, row = this.box.closest('.several, .grows, .cards'), full = this.k; let k = Math.min(full, Math.max(room / this.H, this.big ? .7 : 1));
+    if (row) { if (row.low?.key !== key) row.low = { key, k: 9, on: new Set() }; const { low } = row; if (!this.big) { low.on.add(this); if (k < full && k < low.k - .001) { low.k = k; for (const s of low.on) if (s !== this && s.k > k + .001) requestAnimationFrame(() => s.k > low.k + .001 && s.size()); } k = Math.min(k, low.k); } }
+    if (k < full) { this.k = k; this.box.style.maxWidth = this.W * k + 'px'; } }
   sized(S) { this.SC = SC = S; this.cv.width = Math.round(this.W * SC); this.cv.height = Math.round(this.H * SC); this.box.style.height = this.H * this.k + 'px'; this.cv.style.height = '100%';
     this.bg = document.createElement('canvas'); this.bg.width = this.cv.width; this.bg.height = this.cv.height; use(this.bg.getContext('2d', { willReadFrequently: true })); g.setTransform(SC, 0, 0, SC, 0, 0); reseed(40 + scenes.indexOf(this) * 17); this.back(); rough(this.bg, SC, 1); this.paint(); }
   wall(col, y0 = 0, y1 = this.H) { paint(rect(0, y0, this.W, y1 - y0, 0), col, { dir: 86, bw: 20, coat: 1.4 }); }
@@ -153,6 +157,6 @@ function icons() { for (const c of document.querySelectorAll('[data-icon]')) { S
 
 /** puts a scene of the right kind into every box, one after another */
 export async function start(KIND, sel) { icons(); for (const b of document.querySelectorAll(sel)) { const s = new KIND[b.dataset.scene](b); s.size(); await new Promise((r) => setTimeout(r)); } for (const k in SAY) sound(k, SAY[k]).catch(() => { });
-  let iw = innerWidth, tm; addEventListener('resize', () => { if (innerWidth === iw) return; clearTimeout(tm); tm = setTimeout(() => { iw = innerWidth; store.clear(); for (const s of scenes) s.size(); }, 220); }); }
+  let iw = innerWidth, ih = innerHeight, tm; addEventListener('resize', () => { if (innerWidth === iw && (iw < 1000 || innerHeight === ih)) return; clearTimeout(tm); tm = setTimeout(() => { iw = innerWidth; ih = innerHeight; store.clear(); for (const s of scenes) s.size(); }, 220); }); }
 export { CREAM, INKY, NOTE, FADED, SKY, LINEN, clamp, ease, mixn, now, hush, speak, store, picture, letters, setOut, letter, mark, write, width, small, drum, board, plank, planks, cloth };
 export const sharp = () => SC;

@@ -13,7 +13,7 @@
   main:has(> .top + .talk) { grid-template-columns: minmax(0, 1fr) calc(var(--frame) * .46) calc(var(--frame) * .54) minmax(0, 1fr); grid-template-rows: auto 1fr; }
   :root main:has(> .top + .talk) > h1 { margin: 0; padding-top: 40px; } main:has(> .top + .talk) > .top:is(.top, .ask) { grid-column: 2; grid-row: 2; padding: 4px 0; } main > .top + .talk { grid-column: 3 !important; grid-row: 1 / 3; padding: 14px 0 0 var(--gap); }
 
-  :is(.first-wall, .eaten, #eaten) .answer:not(.several *) { max-width: var(--frame); padding-left: calc(var(--side) + var(--gap)); padding-right: 0; }
+  :is(.first-wall, .eaten, #eaten:not(.block)) .answer:not(.several *) { max-width: var(--frame); padding-left: calc(var(--side) + var(--gap)); padding-right: 0; }
 
   /* headings beside the text */
   :is(main, .part, .block) > .answer:not(.top, .ask) { max-width: var(--frame); padding: 0; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
@@ -44,6 +44,8 @@
   .several, .grows, .cards, .cards.three, .pairs, .field { max-width: var(--frame); column-gap: 32px; }
   .several, .grows, .cards { margin: 18px auto 26px; } .cards.three { column-gap: 20px; }
   :is(.grows, .cards, .several) .answer { padding-left: 0; padding-right: 0; }
+  /* on a low screen a picture is narrower than its place (lower() in looks.js): it still begins where its heading and its words begin */
+  :is(.several, .grows, .cards) :is(.moments, .talk, .grown, .one) > .look { margin-left: 0; }
   .names { max-width: var(--frame); padding: 0; }
   /* a family tree is nearly square: all of it is seen at once, also on a low screen */
   .js .look[data-scene=tree] { max-width: min(var(--frame), (100svh - 70px) * 1.22); margin-left: auto; margin-right: auto; justify-self: center; width: 100%; }
