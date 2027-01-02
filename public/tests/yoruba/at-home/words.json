@@ -25,7 +25,7 @@
    "marks": {
     "1": 1
    },
-   "how": "The “í” of {ní} drops out, but its high tone moves to the next vowel. The “n” turns into “l”."
+   "how": "{orí} is “head”, so “on” is really “at the head”. The “í” of {ní} drops out, but its high tone moves to the next vowel. The “n” turns into “l”."
   },
   "sori": {
    "yo": "sórí",
@@ -50,7 +50,7 @@
    "marks": {
     "1": 1
    },
-   "how": "The same happens with {sí}, but the “s” stays as it is."
+   "how": "The same happens with {sí}: its “í” drops out, and the high tone moves. But the “s” stays as it is."
   },
   "ninu": {
    "yo": "nínú",
@@ -73,7 +73,7 @@
     4
    ],
    "marks": {},
-   "how": "{inú} begins with an “i”. The two vowels become one, and the “n” stays."
+   "how": "{inú} is “inside”, and it also begins with an “i”. So the two vowels become one, and the “n” stays."
   },
   "nita": {
    "yo": "níta",
@@ -96,7 +96,7 @@
     4
    ],
    "marks": {},
-   "how": "The two vowels become one, which has the high tone of {ní}."
+   "how": "{ìta} is “outside”. The two vowels become one, which has the high tone of {ní}."
   },
   "sile": {
    "yo": "sílé",
@@ -118,7 +118,7 @@
     4
    ],
    "marks": {},
-   "how": "One “i” is enough, and it has the high tone of {sí}."
+   "how": "{ilé} begins with an “i” too. One “i” is enough, and it has the high tone of {sí}."
   },
   "soke": {
    "yo": "sókè",
@@ -164,7 +164,7 @@
     4
    ],
    "marks": {},
-   "how": "The “i” of {ilé} drops out, and {wọ̀} loses its low tone."
+   "how": "{wọ̀} is “to enter”, so to come in is to enter the house. The “i” of {ilé} drops out, and {wọ̀} loses its low tone."
   },
   "onile": {
    "yo": "onílé",
@@ -187,7 +187,7 @@
     5
    ],
    "marks": {},
-   "how": "The two vowels in the middle become one."
+   "how": "{oní} is “one who has”, so this is one who has a house. The two vowels in the middle become one."
   },
   "igbale": {
    "yo": "ìgbálẹ̀",
@@ -217,7 +217,7 @@
     6
    ],
    "marks": {},
-   "how": "A broom is for sweeping the ground."
+   "how": "{gbá} is “to sweep”, so a broom is a thing for sweeping the ground."
   },
   "dubule": {
    "yo": "dùbúlẹ̀",
@@ -242,7 +242,7 @@
     6
    ],
    "marks": {},
-   "how": "When you lie down, you lie across the ground."
+   "how": "{dùbú} is “to lie across”, so when you lie down, you lie across the ground."
   },
   "ibusun": {
    "yo": "ibùsùn",
@@ -272,7 +272,7 @@
     6
    ],
    "marks": {},
-   "how": "A bed is a place for sleeping. The vowel in the middle turns into “ù”, like the one after it."
+   "how": "{ibi} is “place” and {sùn} is “to sleep”, so a bed is a place for sleeping. The vowel in the middle turns into “ù”, like the one after it."
   },
   "iyewu": {
    "yo": "ìyẹ̀wù",
@@ -299,7 +299,7 @@
     5
    ],
    "marks": {},
-   "how": "The bedroom is where you take off your clothes."
+   "how": "{yọ} is “to take off” and {ẹ̀wù} is “clothes”, so the bedroom is named after undressing."
   },
   "eyele": {
    "yo": "ẹyẹlé",
@@ -360,7 +360,7 @@
     8
    ],
    "marks": {},
-   "how": "When you look up, your hat falls off. Every letter stays."
+   "how": "{wò} is “to look”, {ṣí} is “to fall off”, and {fìlà} is a hat. Every letter stays, so you can still see all the pieces."
   }
  },
  "say": {
@@ -626,22 +626,6 @@
    "yo": "fìlà",
    "audio": "audio/c8041709-66ce-4fc5-94bb-3002794078de.mp3"
   },
-  "kit:pade_shut": {
-   "yo": "padé",
-   "audio": "audio/98d4bca4-e89b-41c5-a395-6e1aa8dcc42d.mp3"
-  },
-  "ex:560582cc": {
-   "yo": "Ilẹ̀kùn náà tì pa",
-   "en": "The door is firmly shut.",
-   "audio": "audio/ex-560582cc-dc5d-4d43-a263-6d32b300c1ce.mp3",
-   "at": [
-    0.06,
-    0.56,
-    0.93,
-    1.26
-   ],
-   "end": 1.54
-  },
   "kit:yara_room": {
    "yo": "yàrá",
    "audio": "audio/8ddca4da-b4e7-4c72-8569-0e03f5a9e1f6.mp3"
@@ -682,6 +666,10 @@
    "yo": "ṣí",
    "audio": "audio/6e448bf5-7639-41d2-ac03-bc323086152b.mp3"
   },
+  "kit:pade_shut": {
+   "yo": "padé",
+   "audio": "audio/98d4bca4-e89b-41c5-a395-6e1aa8dcc42d.mp3"
+  },
   "kit:jokoo_sit": {
    "yo": "jókòó",
    "audio": "audio/5d60b586-de5c-4550-8e65-6a76e5f135f0.mp3"
@@ -697,6 +685,18 @@
     1.31
    ],
    "end": 1.76
+  },
+  "ex:560582cc": {
+   "yo": "Ilẹ̀kùn náà tì pa",
+   "en": "The door is firmly shut.",
+   "audio": "audio/ex-560582cc-dc5d-4d43-a263-6d32b300c1ce.mp3",
+   "at": [
+    0.06,
+    0.56,
+    0.93,
+    1.26
+   ],
+   "end": 1.54
   }
  },
  "places": {
