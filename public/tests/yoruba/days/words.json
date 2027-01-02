@@ -1,126 +1,23 @@
 {
  "note": "Made by build.mjs. Do not edit.",
- "history": {
-  "ana": {
-   "yo": "àná",
-   "en": "yesterday",
-   "say": "kit:ana_yesterday",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "à",
-     "en": ""
-    },
-    {
-     "yo": "ná",
-     "en": "to spend",
-     "say": "kit:na_spend"
-    }
-   ],
-   "seam": [
-    1
-   ]
-  },
-  "ojumo": {
-   "yo": "ojúmọ́",
-   "en": "day, daybreak",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ojú",
-     "en": "face",
-     "say": "kit:oju_eye"
-    },
-    {
-     "yo": "mọ́",
-     "en": "to be clean",
-     "say": "kit:mo_clean"
-    }
-   ],
-   "seam": [
-    3
-   ]
-  },
-  "idaji": {
-   "yo": "ìdájí",
-   "en": "before dawn",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "dá",
-     "en": "alone"
-    },
-    {
-     "yo": "jí",
-     "en": "to wake up"
-    }
-   ],
-   "seam": [
-    1,
-    3
-   ]
-  },
-  "lale": {
-   "yo": "lálẹ́",
-   "en": "at night",
-   "say": "kit:lale_at_night",
-   "of": [
-    {
-     "yo": "ní",
-     "en": "at"
-    },
-    {
-     "yo": "alẹ́",
-     "en": "night",
-     "say": "kit:ale_evening"
-    }
-   ],
-   "keep": [
-    0,
-    2,
-    3,
-    4
-   ],
-   "marks": {
-    "1": 1
-   },
-   "how": "The “í” of {ní} drops out, and its high tone moves to the “a”. The “n” turns into “l”."
-  },
-  "iseju": {
-   "yo": "ìṣẹ́jú",
-   "en": "minute",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "ṣẹ́jú",
-     "en": "to blink"
-    }
-   ],
-   "seam": [
-    1
-   ]
-  }
- },
+ "history": {},
  "say": {
-  "ex:fd574be3": {
-   "yo": "Òní ni mo dé.",
-   "en": "I arrived today.",
-   "audio": "audio/ex-fd574be3-b6ed-4c3e-af57-bd947137ff16.mp3",
+  "kit:ojo_day": {
+   "yo": "ọjọ́",
+   "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
+  },
+  "ex:2a12f378": {
+   "yo": "Kò lọ sí ilé-ẹ̀kọ́ lónìí.",
+   "en": "He/She did not go to school today.",
+   "audio": "audio/ex-2a12f378-d926-46fd-812a-6219afcc77a4.mp3",
    "at": [
+    0.01,
     0.25,
-    0.53,
-    0.82,
-    1.09
+    0.52,
+    0.94,
+    1.65
    ],
-   "end": 1.5
+   "end": 2.42
   },
   "ex:463df2e7": {
    "yo": "Màá lọ sí ọjà lọ́la.",
@@ -135,97 +32,90 @@
    ],
    "end": 3.74
   },
+  "ex:567b87e3": {
+   "yo": "Mo lọ kí àbúrò bàbá obìnrin mi lánàá.",
+   "en": "I went to greet my father's younger sister yesterday.",
+   "audio": "audio/ex-567b87e3-e0b4-4f8f-812a-db58927430a6.mp3",
+   "at": [
+    0.01,
+    0.25,
+    0.44,
+    0.65,
+    1.53,
+    2.05,
+    2.46,
+    2.7
+   ],
+   "end": 3.52
+  },
+  "kit:oni_today": {
+   "yo": "òní",
+   "audio": "audio/a40d71bd-0136-4f77-8f4d-1294762e816d.mp3"
+  },
+  "kit:ana_yesterday": {
+   "yo": "àná",
+   "audio": "audio/b8ead529-628b-4ef7-9a1b-ff7dab9b6288.mp3"
+  },
   "kit:aja_dog": {
    "yo": "ajá",
    "audio": "audio/5cb4e73e-7d34-459f-b782-c0b3b76a9a86.mp3"
   },
-  "ex:1d0cfb91": {
-   "yo": "Mo pàdé ọ̀rẹ́ mi ní àná.",
-   "en": "I met my friend yesterday.",
-   "audio": "audio/ex-1d0cfb91-18c2-4a1b-a82f-ecf76ea2f163.mp3",
+  "ex:ab91a955": {
+   "yo": "Kúulé, ẹ ṣé fún bí ẹ ṣe dúró dè mí.",
+   "en": "Greetings, thank you for waiting for me.",
+   "audio": "audio/ex-ab91a955-c12a-4d20-a023-8862f45018a7.mp3",
    "at": [
-    0.17,
-    0.5,
-    1.36,
+    0.18,
+    1.48,
     1.73,
-    1.9,
-    2.19
+    2.09,
+    2.43,
+    2.49,
+    2.69,
+    2.9,
+    3.27,
+    3.45
    ],
-   "end": 2.58
+   "end": 3.65
   },
-  "ex:7cc1c3b4": {
-   "yo": "Àgbẹ̀ náà lọ sí oko rẹ̀ ní òwúrọ̀.",
-   "en": "The farmer went to his farm in the morning.",
-   "audio": "audio/ex-7cc1c3b4-9f1f-42b2-b861-957145182ea8.mp3",
+  "ex:b4ee2e3c": {
+   "yo": "Ó dàbọ̀, màmá, màá rí yín lọ́la.",
+   "en": "Goodbye, mother, I will see you tomorrow.",
+   "audio": "audio/ex-b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca.mp3",
    "at": [
     0.01,
-    0.46,
+    0.39,
     0.79,
-    0.95,
-    1.34,
-    1.79,
+    1.55,
     1.93,
-    2.44
+    2.16,
+    2.41
    ],
-   "end": 3.44
+   "end": 3.25
   },
-  "ex:b2cc02bb": {
-   "yo": "Oòrùn máa ń gbóná ní ọ̀sán.",
-   "en": "The sun is usually hot in the afternoon.",
-   "audio": "audio/ex-b2cc02bb-496f-4c62-a68b-1e1cb3382a7d.mp3",
-   "at": [
-    0.01,
-    0.54,
-    0.67,
-    0.73,
-    1.21,
-    1.34
-   ],
-   "end": 1.98
-  },
-  "kit:ojo_day": {
-   "yo": "ọjọ́",
-   "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
-  },
-  "kit:ro_soft": {
-   "yo": "rọ̀",
-   "audio": "audio/d93c782c-ca7c-4280-805d-7e7be16aef3f.mp3"
-  },
-  "ex:e5e8300a": {
-   "yo": "Bàbá dé ilé ní alẹ́.",
-   "en": "Father arrived home at night.",
-   "audio": "audio/ex-e5e8300a-010d-45bf-9a84-bddf8129fb24.mp3",
-   "at": [
-    0.01,
-    0.58,
-    0.91,
-    1.23,
-    1.44
-   ],
-   "end": 1.96
-  },
-  "ex:a8d2c7a3": {
-   "yo": "Ajá náà máa ń gbó ní alẹ́.",
-   "en": "The dog is always barking at night.",
-   "audio": "audio/ex-a8d2c7a3-b09f-4962-915f-090c0186e49e.mp3",
+  "ex:c0c11331": {
+   "yo": "Mo lọ sí ìlú Ìbàdàn lọ́dún tó kọjá.",
+   "en": "I travelled to Ibadan last year.",
+   "audio": "audio/ex-c0c11331-16a4-40b6-8fa4-ce25375c3f7e.mp3",
    "at": [
     0.07,
-    0.5,
-    0.79,
-    1.11,
-    1.19,
-    1.42,
-    1.58
+    0.35,
+    0.49,
+    1.06,
+    1.37,
+    2.16,
+    2.71,
+    2.87
    ],
-   "end": 2.01
-  },
-  "kit:ni_to_be": {
-   "yo": "ni",
-   "audio": "audio/788e9071-df8c-4ad5-be5d-bfdbc086117e.mp3"
+   "end": 3.34
   },
   "kit:lodun_in_year": {
    "yo": "lọ́dún",
    "audio": "audio/bea30aba-359d-4aa5-ad67-42b6ff6bd45a.mp3"
+  },
+  "kit:odun_year": {
+   "yo": "ọdún",
+   "audio": "audio/ccedb473-8e37-40c5-85e1-58d95df4665f.mp3"
   },
   "ex:3c74ac1d": {
    "yo": "Ó yẹ kí o mu omi lójoojúmọ́.",
@@ -241,98 +131,6 @@
     1.23
    ],
    "end": 2.05
-  },
-  "ex:465d0445": {
-   "yo": "A gbọ́dọ̀ máa fọ eyín wa lẹ́ẹ̀mejì lójúmọ́.",
-   "en": "We need to brush our teeth twice daily.",
-   "audio": "audio/ex-465d0445-ca6a-49c3-953d-6fd8adecded2.mp3",
-   "at": [
-    0.08,
-    0.35,
-    0.69,
-    0.89,
-    1.34,
-    1.73,
-    1.94,
-    2.83
-   ],
-   "end": 3.52
-  },
-  "ex:88e8cd1e": {
-   "yo": "A rí òṣùmàrè ní òfuurufú lẹ́yìn òjò.",
-   "en": "We saw a rainbow in the sky after the rain.",
-   "audio": "audio/ex-88e8cd1e-8be1-47fa-ab91-aa8ee900d4a9.mp3",
-   "at": [
-    0.01,
-    0.27,
-    0.8,
-    1.79,
-    2.45,
-    3.67,
-    6.37
-   ],
-   "end": 6.64
-  },
-  "ex:3b869578": {
-   "yo": "Ó dìmọ́ra arábìnrin rẹ̀ kí ó tó lọ.",
-   "en": "He hugged his sister before leaving.",
-   "audio": "audio/ex-3b869578-35b5-4e87-9102-f4778ecc0cdb.mp3",
-   "at": [
-    0.01,
-    0.06,
-    0.78,
-    1.52,
-    1.78,
-    1.89,
-    2.12,
-    2.35
-   ],
-   "end": 2.54
-  },
-  "kit:ya_ready": {
-   "yo": "yá",
-   "audio": "audio/803b30b8-6db3-46da-86db-3a9a8c9700ac.mp3"
-  },
-  "ex:58abe23a": {
-   "yo": "Mo rántí ọjọ́ ìbí mi.",
-   "en": "I remember my birthday.",
-   "audio": "audio/ex-58abe23a-1518-4c36-b468-2bcef01b580c.mp3",
-   "at": [
-    0.01,
-    0.19,
-    0.7,
-    1.07,
-    1.35
-   ],
-   "end": 1.46
-  },
-  "kit:osupa_moon": {
-   "yo": "òṣùpá",
-   "audio": "audio/0d7eee1d-3526-4165-a56c-59631bb86eb6.mp3"
-  },
-  "kit:ana_yesterday": {
-   "yo": "àná",
-   "audio": "audio/b8ead529-628b-4ef7-9a1b-ff7dab9b6288.mp3"
-  },
-  "kit:na_spend": {
-   "yo": "ná",
-   "audio": "audio/213d2b85-d094-41ad-90ab-7902f97b6698.mp3"
-  },
-  "kit:oju_eye": {
-   "yo": "ojú",
-   "audio": "audio/a78c5d1d-04f9-40f0-ae11-401e98515da7.mp3"
-  },
-  "kit:mo_clean": {
-   "yo": "mọ́",
-   "audio": "audio/71109592-7727-4f5f-a339-746dfcbeebee.mp3"
-  },
-  "kit:lale_at_night": {
-   "yo": "lálẹ́",
-   "audio": "audio/00be6119-ac5f-4ee5-97af-af2a82d04db6.mp3"
-  },
-  "kit:ale_evening": {
-   "yo": "alẹ́",
-   "audio": "audio/5f71d316-816d-48e9-a487-cd2af995d52f.mp3"
   },
   "kit:seere_january": {
    "yo": "Ṣẹẹrẹ",
@@ -382,6 +180,50 @@
    "yo": "Ọ̀pẹ",
    "audio": "audio/9db2a30c-2587-495f-ba4e-8e326bda8914.mp3"
   },
+  "ex:9a166022": {
+   "yo": "Bàbá mi ra alùpùpù tuntun ní ọ̀sẹ̀ tó kọjá.",
+   "en": "My father bought a new motorcycle last week.",
+   "audio": "audio/ex-9a166022-b78e-47c6-a7fe-0b00a9ecd923.mp3",
+   "at": [
+    0.08,
+    0.63,
+    0.75,
+    1.14,
+    1.86,
+    2.58,
+    3.27,
+    3.7,
+    3.92
+   ],
+   "end": 4.28
+  },
+  "ex:58abe23a": {
+   "yo": "Mo rántí ọjọ́ ìbí mi.",
+   "en": "I remember my birthday.",
+   "audio": "audio/ex-58abe23a-1518-4c36-b468-2bcef01b580c.mp3",
+   "at": [
+    0.01,
+    0.19,
+    0.7,
+    1.07,
+    1.35
+   ],
+   "end": 1.46
+  },
+  "ex:e29574c8": {
+   "yo": "Gbogbo ọmọ ló ní orúkọ tirẹ̀.",
+   "en": "Every child has a name of his or her own.",
+   "audio": "audio/ex-e29574c8-fe80-4049-b592-118b3af87808.mp3",
+   "at": [
+    0.07,
+    0.53,
+    0.8,
+    0.96,
+    1.49,
+    2.08
+   ],
+   "end": 2.46
+  },
   "ex:d7a79b11": {
    "yo": "Àbúrò ìyá obìnrin mi wá sí ilé wa ní ọjọ́ Àìkú.",
    "en": "My mother's younger sister visited our house on Sunday.",
@@ -401,62 +243,48 @@
    ],
    "end": 4.89
   },
-  "ex:c0c11331": {
-   "yo": "Mo lọ sí ìlú Ìbàdàn lọ́dún tó kọjá.",
-   "en": "I travelled to Ibadan last year.",
-   "audio": "audio/ex-c0c11331-16a4-40b6-8fa4-ce25375c3f7e.mp3",
+  "ex:062106bc": {
+   "yo": "Ẹ jẹ́ ká pàdé níta ilé ẹ̀kọ́.",
+   "en": "Let us meet outside the school.",
+   "audio": "audio/ex-062106bc-2700-4a63-964a-e8870d9f1a12.mp3",
    "at": [
-    0.07,
-    0.35,
-    0.49,
-    1.06,
-    1.37,
-    2.16,
-    2.71,
-    2.87
+    0.01,
+    0.32,
+    0.52,
+    0.81,
+    1.21,
+    1.88,
+    2.25
    ],
-   "end": 3.34
-  },
-  "ex:9a166022": {
-   "yo": "Bàbá mi ra alùpùpù tuntun ní ọ̀sẹ̀ tó kọjá.",
-   "en": "My father bought a new motorcycle last week.",
-   "audio": "audio/ex-9a166022-b78e-47c6-a7fe-0b00a9ecd923.mp3",
-   "at": [
-    0.08,
-    0.63,
-    0.75,
-    1.14,
-    1.86,
-    2.58,
-    3.27,
-    3.7,
-    3.92
-   ],
-   "end": 4.28
+   "end": 3.14
   }
  },
- "path": [
+ "walk": [
   {
-   "en": "I arrived today.",
+   "en": "He did not go to school today.",
    "words": [
     {
-     "yo": "Òní",
+     "yo": "Kò",
+     "en": "did not"
+    },
+    {
+     "yo": "lọ",
+     "en": "go"
+    },
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "ilé-ẹ̀kọ́",
+     "en": "school"
+    },
+    {
+     "yo": "lónìí",
      "en": "today"
-    },
-    {
-     "yo": "ni",
-     "en": "it is that"
-    },
-    {
-     "yo": "mo",
-     "en": "I"
-    },
-    {
-     "yo": "dé",
-     "en": "arrived"
     }
    ],
-   "say": "ex:fd574be3"
+   "say": "ex:2a12f378"
   },
   {
    "en": "I will go to the market tomorrow.",
@@ -485,31 +313,83 @@
    "say": "ex:463df2e7"
   },
   {
-   "en": "I will go and see my friend the day after tomorrow.",
+   "en": "I will see you the day after tomorrow.",
    "words": [
     {
      "yo": "Màá",
      "en": "I will"
     },
     {
-     "yo": "lọ",
-     "en": "go"
-    },
-    {
      "yo": "rí",
      "en": "see"
     },
     {
-     "yo": "ọ̀rẹ́",
-     "en": "friend"
+     "yo": "yín",
+     "en": "you"
+    },
+    {
+     "yo": "lọ́túnla",
+     "en": "the day after tomorrow"
+    }
+   ]
+  },
+  {
+   "en": "I went to greet my father’s younger sister yesterday.",
+   "words": [
+    {
+     "yo": "Mo",
+     "en": "I"
+    },
+    {
+     "yo": "lọ",
+     "en": "went"
+    },
+    {
+     "yo": "kí",
+     "en": "greet"
+    },
+    {
+     "yo": "àbúrò",
+     "en": "younger one"
+    },
+    {
+     "yo": "bàbá",
+     "en": "father"
+    },
+    {
+     "yo": "obìnrin",
+     "en": "woman"
     },
     {
      "yo": "mi",
      "en": "my"
     },
     {
-     "yo": "lọ́túnla",
-     "en": "the day after tomorrow"
+     "yo": "lánàá",
+     "en": "yesterday"
+    }
+   ],
+   "say": "ex:567b87e3"
+  }
+ ],
+ "count": [
+  {
+   "en": "Today is one.",
+   "words": [
+    {
+     "yo": "òní",
+     "en": "today",
+     "say": "kit:oni_today"
+    }
+   ]
+  },
+  {
+   "en": "Yesterday is two.",
+   "words": [
+    {
+     "yo": "àná",
+     "en": "yesterday",
+     "say": "kit:ana_yesterday"
     }
    ]
   },
@@ -535,592 +415,215 @@
     },
     {
      "yo": "níjẹta",
-     "en": "the day before yesterday"
+     "en": "two days ago"
     }
    ]
   },
   {
-   "en": "I met my friend yesterday.",
+   "en": "I saw your dog three days ago.",
    "words": [
     {
      "yo": "Mo",
      "en": "I"
     },
     {
-     "yo": "pàdé",
-     "en": "met"
+     "yo": "rí",
+     "en": "saw"
     },
     {
-     "yo": "ọ̀rẹ́",
-     "en": "friend"
+     "yo": "ajá",
+     "en": "dog",
+     "say": "kit:aja_dog"
     },
     {
-     "yo": "mi",
-     "en": "my"
+     "yo": "rẹ",
+     "en": "your"
     },
     {
-     "yo": "ní",
-     "en": "on"
-    },
-    {
-     "yo": "àná",
-     "en": "yesterday"
-    }
-   ],
-   "say": "ex:1d0cfb91"
-  }
- ],
- "sky": [
-  {
-   "en": "The farmer went to his farm in the morning.",
-   "words": [
-    {
-     "yo": "Àgbẹ̀",
-     "en": "farmer"
-    },
-    {
-     "yo": "náà",
-     "en": "the"
-    },
-    {
-     "yo": "lọ",
-     "en": "went"
-    },
-    {
-     "yo": "sí",
-     "en": "to"
-    },
-    {
-     "yo": "oko",
-     "en": "farm"
-    },
-    {
-     "yo": "rẹ̀",
-     "en": "his"
-    },
-    {
-     "yo": "ní",
-     "en": "in"
-    },
-    {
-     "yo": "òwúrọ̀",
-     "en": "morning"
-    }
-   ],
-   "say": "ex:7cc1c3b4"
-  },
-  {
-   "en": "The sun is usually hot in the afternoon.",
-   "words": [
-    {
-     "yo": "Oòrùn",
-     "en": "sun"
-    },
-    {
-     "yo": "máa",
-     "en": "usually"
-    },
-    {
-     "yo": "ń",
-     "en": "is"
-    },
-    {
-     "yo": "gbóná",
-     "en": "hot"
-    },
-    {
-     "yo": "ní",
-     "en": "in"
-    },
-    {
-     "yo": "ọ̀sán",
-     "en": "afternoon"
-    }
-   ],
-   "say": "ex:b2cc02bb"
-  },
-  {
-   "en": "It is getting late.",
-   "words": [
-    {
-     "yo": "Ọjọ́",
-     "en": "day",
-     "say": "kit:ojo_day"
-    },
-    {
-     "yo": "ti",
-     "en": "has"
-    },
-    {
-     "yo": "rọ̀",
-     "en": "become soft",
-     "say": "kit:ro_soft"
-    }
-   ]
-  },
-  {
-   "en": "Father arrived home in the evening.",
-   "words": [
-    {
-     "yo": "Bàbá",
-     "en": "father"
-    },
-    {
-     "yo": "dé",
-     "en": "arrived"
-    },
-    {
-     "yo": "ilé",
-     "en": "home"
-    },
-    {
-     "yo": "ní",
-     "en": "in"
-    },
-    {
-     "yo": "alẹ́",
-     "en": "evening"
-    }
-   ],
-   "say": "ex:e5e8300a"
-  },
-  {
-   "en": "The dog is always barking at night.",
-   "words": [
-    {
-     "yo": "Ajá",
-     "en": "dog"
-    },
-    {
-     "yo": "náà",
-     "en": "the"
-    },
-    {
-     "yo": "máa",
-     "en": "usually"
-    },
-    {
-     "yo": "ń",
-     "en": "is"
-    },
-    {
-     "yo": "gbó",
-     "en": "barking"
-    },
-    {
-     "yo": "ní",
-     "en": "at"
-    },
-    {
-     "yo": "alẹ́",
-     "en": "night"
-    }
-   ],
-   "say": "ex:a8d2c7a3"
-  }
- ],
- "clock": [
-  {
-   "en": "It is three o’clock.",
-   "words": [
-    {
-     "yo": "Aago",
-     "en": "clock"
-    },
-    {
-     "yo": "mẹ́ta",
-     "en": "three"
-    },
-    {
-     "yo": "ni",
-     "en": "it is",
-     "say": "kit:ni_to_be"
-    }
-   ]
-  },
-  {
-   "en": "It is ten past three.",
-   "words": [
-    {
-     "yo": "Aago",
-     "en": "clock"
-    },
-    {
-     "yo": "mẹ́ta",
-     "en": "three"
-    },
-    {
-     "yo": "kọjá",
-     "en": "passes"
-    },
-    {
-     "yo": "ìṣẹ́jú",
-     "en": "minute"
-    },
-    {
-     "yo": "mẹ́wàá",
-     "en": "ten"
-    }
-   ]
-  },
-  {
-   "en": "It is half past three.",
-   "words": [
-    {
-     "yo": "Aago",
-     "en": "clock"
-    },
-    {
-     "yo": "mẹ́ta",
-     "en": "three"
-    },
-    {
-     "yo": "ààbọ̀",
-     "en": "half"
-    }
-   ]
-  },
-  {
-   "en": "It is ten to four.",
-   "words": [
-    {
-     "yo": "Aago",
-     "en": "clock"
-    },
-    {
-     "yo": "mẹ́rin",
-     "en": "four"
-    },
-    {
-     "yo": "ku",
-     "en": "is short of"
-    },
-    {
-     "yo": "ìṣẹ́jú",
-     "en": "minute"
-    },
-    {
-     "yo": "mẹ́wàá",
-     "en": "ten"
-    }
-   ]
-  },
-  {
-   "en": "It is four o’clock.",
-   "words": [
-    {
-     "yo": "Aago",
-     "en": "clock"
-    },
-    {
-     "yo": "mẹ́rin",
-     "en": "four"
-    },
-    {
-     "yo": "ni",
-     "en": "it is",
-     "say": "kit:ni_to_be"
+     "yo": "níjẹrin",
+     "en": "three days ago"
     }
    ]
   }
  ],
- "set": [
+ "notice": [
   {
-   "at": 210,
-   "row": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Aago",
-      "en": ""
-     },
-     {
-      "yo": "mẹ́ta",
-      "en": ""
-     },
-     {
-      "yo": "ààbọ̀",
-      "en": ""
-     }
-    ]
-   },
-   "en": "It is half past three."
+   "yo": "Ọjọ́rú, aago 9 òwúrọ̀",
+   "at": 2,
+   "en": "Wednesday, 9 in the morning"
   },
   {
-   "at": 230,
-   "row": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Aago",
-      "en": ""
-     },
-     {
-      "yo": "mẹ́rin",
-      "en": ""
-     },
-     {
-      "yo": "ku",
-      "en": ""
-     },
-     {
-      "yo": "ìṣẹ́jú",
-      "en": ""
-     },
-     {
-      "yo": "mẹ́wàá",
-      "en": ""
-     }
-    ]
-   },
-   "en": "It is ten to four."
+   "yo": "Ọjọ́ Ẹtì, aago 6 ìrọ̀lẹ́",
+   "at": 4,
+   "en": "Friday, 6 in the evening"
   },
   {
-   "at": 250,
-   "row": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Aago",
-      "en": ""
-     },
-     {
-      "yo": "mẹ́rin",
-      "en": ""
-     },
-     {
-      "yo": "kọjá",
-      "en": ""
-     },
-     {
-      "yo": "ìṣẹ́jú",
-      "en": ""
-     },
-     {
-      "yo": "mẹ́wàá",
-      "en": ""
-     }
-    ]
-   },
-   "en": "It is ten past four."
-  },
-  {
-   "at": 300,
-   "row": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Aago",
-      "en": ""
-     },
-     {
-      "yo": "márùn-ún",
-      "en": ""
-     },
-     {
-      "yo": "ni",
-      "en": "",
-      "say": "kit:ni_to_be"
-     }
-    ]
-   },
-   "en": "It is five o’clock."
-  },
-  {
-   "at": 330,
-   "row": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Aago",
-      "en": ""
-     },
-     {
-      "yo": "márùn-ún",
-      "en": ""
-     },
-     {
-      "yo": "ààbọ̀",
-      "en": ""
-     }
-    ]
-   },
-   "en": "It is half past five."
-  },
-  {
-   "at": 350,
-   "row": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Aago",
-      "en": ""
-     },
-     {
-      "yo": "mẹ́fà",
-      "en": ""
-     },
-     {
-      "yo": "ku",
-      "en": ""
-     },
-     {
-      "yo": "ìṣẹ́jú",
-      "en": ""
-     },
-     {
-      "yo": "mẹ́wàá",
-      "en": ""
-     }
-    ]
-   },
-   "en": "It is ten to six."
+   "yo": "Ọjọ́ Àìkú, aago 10 òwúrọ̀",
+   "at": 6,
+   "en": "Sunday, 10 in the morning"
   }
  ],
  "moments": {
-  "week": [
+  "see": [
    {
-    "t": "Monday",
-    "pic": "aje",
-    "act": "Pay for the yams",
+    "t": "Tomorrow",
+    "pic": "see1",
+    "act": "Walk to tomorrow",
     "undo": "Touch it to do it again",
     "row": {
-     "en": "Monday",
+     "en": "Goodbye, mother, I will see you tomorrow.",
      "words": [
       {
-       "yo": "Ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
+       "yo": "Ó",
+       "en": ""
       },
       {
-       "yo": "Ajé",
-       "en": "trade, wealth"
-      }
-     ]
-    }
-   },
-   {
-    "t": "Tuesday",
-    "pic": "isegun",
-    "act": "Help him pull",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "Tuesday",
-     "words": [
-      {
-       "yo": "Ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
+       "yo": "dàbọ̀",
+       "en": "goodbye"
       },
       {
-       "yo": "Ìṣẹ́gun",
-       "en": "victory"
-      }
-     ]
-    }
-   },
-   {
-    "t": "Wednesday",
-    "pic": "ru",
-    "act": "Pull the tablecloth away",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "",
-     "words": [
-      {
-       "yo": "ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
+       "yo": "màmá",
+       "en": "mother"
       },
       {
-       "yo": "rú",
-       "en": "to upset"
+       "yo": "màá",
+       "en": "I will"
+      },
+      {
+       "yo": "rí",
+       "en": "see"
+      },
+      {
+       "yo": "yín",
+       "en": "you"
+      },
+      {
+       "yo": "lọ́la",
+       "en": "tomorrow"
       }
      ],
-     "made": "Ọjọ́rú",
-     "is": "Wednesday"
+     "say": "ex:b4ee2e3c"
     }
    },
    {
-    "t": "Thursday",
-    "pic": "bo",
-    "act": "Bring her in",
+    "t": "On Friday",
+    "pic": "see3",
+    "act": "Walk to Friday",
     "undo": "Touch it to do it again",
     "row": {
-     "en": "",
+     "en": "I will see you on Friday.",
      "words": [
       {
-       "yo": "ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
+       "yo": "Màá",
+       "en": "I will"
       },
       {
-       "yo": "bọ̀",
-       "en": "to arrive"
-      }
-     ],
-     "made": "Ọjọ́bọ̀",
-     "is": "Thursday"
-    }
-   },
-   {
-    "t": "Friday",
-    "pic": "eti",
-    "act": "Pull the box open",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "Friday",
-     "words": [
+       "yo": "rí",
+       "en": "see"
+      },
       {
-       "yo": "Ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
+       "yo": "yín",
+       "en": "you"
+      },
+      {
+       "yo": "lọ́jọ́",
+       "en": "on the day"
       },
       {
        "yo": "Ẹtì",
-       "en": "it cannot be done"
+       "en": "Friday"
       }
      ]
     }
    },
    {
-    "t": "Saturday",
-    "pic": "abameta",
-    "act": "Bring the third one over",
+    "t": "Next week",
+    "pic": "see7",
+    "act": "Walk to next week",
     "undo": "Touch it to do it again",
     "row": {
-     "en": "Saturday",
+     "en": "I will see you next week.",
      "words": [
       {
-       "yo": "Ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
+       "yo": "Màá",
+       "en": "I will"
       },
       {
-       "yo": "Àbámẹ́ta",
-       "en": "three ideas"
+       "yo": "rí",
+       "en": "see"
+      },
+      {
+       "yo": "yín",
+       "en": "you"
+      },
+      {
+       "yo": "lọ́sẹ̀",
+       "en": "in the week"
+      },
+      {
+       "yo": "tó",
+       "en": "that"
+      },
+      {
+       "yo": "ń",
+       "en": "is"
+      },
+      {
+       "yo": "bọ̀",
+       "en": "coming"
       }
      ]
     }
-   },
+   }
+  ],
+  "beasts": [
    {
-    "t": "Sunday",
-    "pic": "aiku",
-    "act": "Pull the shoot up",
+    "t": "",
+    "pic": "beasts",
+    "act": "Bring her to the market",
     "undo": "Touch it to do it again",
     "row": {
-     "en": "Sunday",
+     "en": "every ninth day",
      "words": [
       {
-       "yo": "Ọjọ́",
-       "en": "day",
-       "say": "kit:ojo_day"
+       "yo": "lọ́jọ́",
+       "en": "on the day"
       },
       {
-       "yo": "Àìkú",
-       "en": "not dying"
+       "yo": "mẹ́sàn-án",
+       "en": "nine"
+      },
+      {
+       "yo": "mẹ́sàn-án",
+       "en": "nine"
       }
      ]
+    }
+   }
+  ],
+  "weeks": [
+   {
+    "t": "",
+    "pic": "weeks",
+    "act": "Let four weeks go by",
+    "undo": "Touch it to do it again",
+    "told": "Four weeks have passed. The market was held on seven days, and one of them was a Sunday.",
+    "row": {
+     "en": "",
+     "words": []
+    }
+   }
+  ],
+  "ife": [
+   {
+    "t": "",
+    "pic": "ife",
+    "act": "Carry the market to its next day",
+    "undo": "Touch it to do it again",
+    "told": "From Monday to the next Monday, counted from one to eight.",
+    "row": {
+     "en": "",
+     "words": []
     }
    }
   ],
@@ -1131,12 +634,31 @@
     "act": "Let the lorry go past him",
     "undo": "Touch it to do it again",
     "row": {
-     "en": "last year",
+     "en": "I travelled to Ibadan last year.",
      "words": [
       {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "lọ",
+       "en": "went"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "ìlú",
+       "en": "city"
+      },
+      {
+       "yo": "Ìbàdàn",
+       "en": "Ibadan"
+      },
+      {
        "yo": "lọ́dún",
-       "en": "in the year",
-       "say": "kit:lodun_in_year"
+       "en": "in the year"
       },
       {
        "yo": "tó",
@@ -1144,15 +666,16 @@
       },
       {
        "yo": "kọjá",
-       "en": "passes"
+       "en": "passed"
       }
-     ]
+     ],
+     "say": "ex:c0c11331"
     }
    },
    {
     "t": "Next year",
     "pic": "comes",
-    "act": "Let the other lorry come",
+    "act": "Let the lorry come back",
     "undo": "Touch it to do it again",
     "row": {
      "en": "next year",
@@ -1178,9 +701,123 @@
     }
    }
   ],
+  "round": [
+   {
+    "t": "Month",
+    "pic": "osu",
+    "act": "Turn the moon",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The new moon, and a month",
+     "words": [
+      {
+       "yo": "oṣù",
+       "en": "month"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Year",
+    "pic": "odun",
+    "act": "Turn the year",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "A festival, and a year",
+     "words": [
+      {
+       "yo": "ọdún",
+       "en": "year",
+       "say": "kit:odun_year"
+      }
+     ]
+    }
+   }
+  ],
+  "birth": [
+   {
+    "t": "Born",
+    "pic": "grows",
+    "act": "Let him grow up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I was born.",
+     "words": [
+      {
+       "yo": "Wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "bí",
+       "en": "bore"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      }
+     ]
+    }
+   },
+   {
+    "t": "How old?",
+    "pic": "cake",
+    "act": "Light the candles",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "How old are you?",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ọdún",
+       "en": "year"
+      },
+      {
+       "yo": "mélòó",
+       "en": "how many"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "ọ́",
+       "en": "you"
+      }
+     ]
+    },
+    "then": {
+     "en": "I am five years old.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ọdún",
+       "en": "year"
+      },
+      {
+       "yo": "márùn-ún",
+       "en": "five"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "mí",
+       "en": "I"
+      }
+     ]
+    }
+   }
+  ],
   "again": [
    {
-    "t": "Every day",
+    "t": "",
     "pic": "water",
     "act": "Pull the jug from day to day",
     "undo": "Touch it to do it again",
@@ -1218,408 +855,165 @@
      ],
      "say": "ex:3c74ac1d"
     }
-   },
-   {
-    "t": "Twice a day",
-    "pic": "teeth",
-    "act": "Let the sun go down",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "We need to brush our teeth twice daily.",
-     "words": [
-      {
-       "yo": "A",
-       "en": "we"
-      },
-      {
-       "yo": "gbọ́dọ̀",
-       "en": "must"
-      },
-      {
-       "yo": "máa",
-       "en": "always"
-      },
-      {
-       "yo": "fọ",
-       "en": "wash"
-      },
-      {
-       "yo": "eyín",
-       "en": "tooth"
-      },
-      {
-       "yo": "wa",
-       "en": "our"
-      },
-      {
-       "yo": "lẹ́ẹ̀mejì",
-       "en": "twice"
-      },
-      {
-       "yo": "lójúmọ́",
-       "en": "in a day"
-      }
-     ],
-     "say": "ex:465d0445"
-    }
    }
   ],
-  "order": [
+  "meet": [
    {
-    "t": "After",
-    "pic": "rainbow",
-    "act": "Pull the rain away",
+    "t": "The day after tomorrow",
+    "pic": "meet2",
+    "act": "Go and meet them",
     "undo": "Touch it to do it again",
     "row": {
-     "en": "We saw a rainbow in the sky after the rain.",
-     "words": [
-      {
-       "yo": "A",
-       "en": "we"
-      },
-      {
-       "yo": "rí",
-       "en": "saw"
-      },
-      {
-       "yo": "òṣùmàrè",
-       "en": "rainbow"
-      },
-      {
-       "yo": "ní",
-       "en": "in"
-      },
-      {
-       "yo": "òfuurufú",
-       "en": "sky"
-      },
-      {
-       "yo": "lẹ́yìn",
-       "en": "after"
-      },
-      {
-       "yo": "òjò",
-       "en": "rain"
-      }
-     ],
-     "say": "ex:88e8cd1e"
-    }
-   },
-   {
-    "t": "Before",
-    "pic": "hug",
-    "act": "Bring him to his sister",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "He hugged his sister before leaving.",
-     "words": [
-      {
-       "yo": "Ó",
-       "en": "he"
-      },
-      {
-       "yo": "dìmọ́ra",
-       "en": "hugged"
-      },
-      {
-       "yo": "arábìnrin",
-       "en": "sister"
-      },
-      {
-       "yo": "rẹ̀",
-       "en": "his"
-      },
-      {
-       "yo": "kí",
-       "en": "that"
-      },
-      {
-       "yo": "ó",
-       "en": "he"
-      },
-      {
-       "yo": "tó",
-       "en": "then"
-      },
-      {
-       "yo": "lọ",
-       "en": "left"
-      }
-     ],
-     "say": "ex:3b869578"
-    }
-   }
-  ],
-  "late": [
-   {
-    "t": "Too late",
-    "pic": "late",
-    "act": "Walk him to the market",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "It is too late.",
-     "words": [
-      {
-       "yo": "Ó",
-       "en": "it"
-      },
-      {
-       "yo": "ti",
-       "en": "has"
-      },
-      {
-       "yo": "pẹ́",
-       "en": "taken long"
-      },
-      {
-       "yo": "jù",
-       "en": "too"
-      }
-     ]
-    }
-   },
-   {
-    "t": "Too early",
-    "pic": "early",
-    "act": "Walk him to the market",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "It is too early.",
-     "words": [
-      {
-       "yo": "Ó",
-       "en": "it"
-      },
-      {
-       "yo": "ti",
-       "en": "has"
-      },
-      {
-       "yo": "yá",
-       "en": "been quick",
-       "say": "kit:ya_ready"
-      },
-      {
-       "yo": "jù",
-       "en": "too"
-      }
-     ]
-    }
-   }
-  ],
-  "birth": [
-   {
-    "t": "The birthday",
-    "pic": "cake",
-    "act": "Light the candles",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "I remember my birthday.",
-     "words": [
-      {
-       "yo": "Mo",
-       "en": "I"
-      },
-      {
-       "yo": "rántí",
-       "en": "remember"
-      },
-      {
-       "yo": "ọjọ́",
-       "en": "day"
-      },
-      {
-       "yo": "ìbí",
-       "en": "birth"
-      },
-      {
-       "yo": "mi",
-       "en": "my"
-      }
-     ],
-     "say": "ex:58abe23a"
-    },
-    "then": {
-     "en": "Happy birthday!",
+     "en": "Let us meet the day after tomorrow.",
      "words": [
       {
        "yo": "Ẹ",
        "en": "you"
       },
       {
-       "yo": "kú",
-       "en": "greetings"
+       "yo": "jẹ́",
+       "en": "let"
       },
       {
-       "yo": "ọjọ́",
-       "en": "day"
+       "yo": "ká",
+       "en": "us"
       },
       {
-       "yo": "ìbí",
-       "en": "birth"
-      }
-     ]
-    }
-   }
-  ],
-  "sayings": [
-   {
-    "t": "The bat",
-    "pic": "bat",
-    "act": "Pull the sun down",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "If night does not fall, the bat does not fly.",
-     "words": [
-      {
-       "yo": "Bí",
-       "en": "if"
+       "yo": "pàdé",
+       "en": "meet"
       },
       {
-       "yo": "alẹ́",
-       "en": "night"
-      },
-      {
-       "yo": "kò",
-       "en": "not"
-      },
-      {
-       "yo": "lẹ́",
-       "en": "falls"
-      },
-      {
-       "yo": "òòbẹ̀",
-       "en": "bat"
-      },
-      {
-       "yo": "kì",
-       "en": "not"
-      },
-      {
-       "yo": "í",
-       "en": "ever"
-      },
-      {
-       "yo": "fò",
-       "en": "flies"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The cock",
-    "pic": "cock",
-    "act": "Pull the sun up",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "The cock crows, and the lazy one hisses.",
-     "words": [
-      {
-       "yo": "Àkùkọ",
-       "en": "cock"
-      },
-      {
-       "yo": "ọ́",
-       "en": ""
-      },
-      {
-       "yo": "kọ",
-       "en": "crows"
-      },
-      {
-       "yo": "ọ̀lẹ",
-       "en": "lazy one"
-      },
-      {
-       "yo": "ẹ́",
-       "en": ""
-      },
-      {
-       "yo": "pòṣé",
-       "en": "hisses"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The crooked moon",
-    "pic": "moon",
-    "act": "Lift him up to the moon",
-    "undo": "Touch it to do it again",
-    "row": {
-     "en": "The moon comes out, and we say it is not straight.",
-     "words": [
-      {
-       "yo": "Òṣùpá",
-       "en": "moon",
-       "say": "kit:osupa_moon"
-      },
-      {
-       "yo": "lé",
-       "en": "appears"
-      },
-      {
-       "yo": "a",
-       "en": "we"
-      },
-      {
-       "yo": "ní",
-       "en": "say"
-      },
-      {
-       "yo": "kò",
-       "en": "not"
-      },
-      {
-       "yo": "gún",
-       "en": "straight"
+       "yo": "lọ́túnla",
+       "en": "day after tomorrow"
       }
      ]
     },
     "then": {
-     "en": "Whoever can reach it may put it right.",
+     "en": "Greetings, thank you for waiting for me.",
      "words": [
       {
-       "yo": "ẹni",
-       "en": "the person"
+       "yo": "Kúulé",
+       "en": "greetings"
       },
       {
-       "yo": "tọ́wọ́",
-       "en": "whose hand"
+       "yo": "ẹ",
+       "en": "you"
       },
       {
-       "yo": "ẹ̀",
-       "en": "his"
+       "yo": "ṣé",
+       "en": "thanks"
       },
       {
-       "yo": "ẹ́",
-       "en": ""
+       "yo": "fún",
+       "en": "for"
       },
       {
-       "yo": "bá",
-       "en": "if"
+       "yo": "bí",
+       "en": "how"
       },
       {
-       "yo": "to",
-       "en": "reaches"
-      },
-      {
-       "yo": "kó",
-       "en": "should"
-      },
-      {
-       "yo": "tún",
-       "en": "again"
-      },
-      {
-       "yo": "un",
-       "en": "it"
+       "yo": "ẹ",
+       "en": "you"
       },
       {
        "yo": "ṣe",
-       "en": "make"
+       "en": "did"
+      },
+      {
+       "yo": "dúró",
+       "en": "wait"
+      },
+      {
+       "yo": "dè",
+       "en": "for"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ],
+     "say": "ex:ab91a955"
+    }
+   },
+   {
+    "t": "On Friday",
+    "pic": "meet3",
+    "act": "Go and meet her",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Let us meet on Friday.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "jẹ́",
+       "en": "let"
+      },
+      {
+       "yo": "ká",
+       "en": "us"
+      },
+      {
+       "yo": "pàdé",
+       "en": "meet"
+      },
+      {
+       "yo": "lọ́jọ́",
+       "en": "on the day"
+      },
+      {
+       "yo": "Ẹtì",
+       "en": "Friday"
       }
      ]
+    },
+    "then": {
+     "en": "Greetings, thank you for waiting for me.",
+     "words": [
+      {
+       "yo": "Kúulé",
+       "en": "greetings"
+      },
+      {
+       "yo": "ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "ṣé",
+       "en": "thanks"
+      },
+      {
+       "yo": "fún",
+       "en": "for"
+      },
+      {
+       "yo": "bí",
+       "en": "how"
+      },
+      {
+       "yo": "ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "ṣe",
+       "en": "did"
+      },
+      {
+       "yo": "dúró",
+       "en": "wait"
+      },
+      {
+       "yo": "dè",
+       "en": "for"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ],
+     "say": "ex:ab91a955"
     }
    }
   ]

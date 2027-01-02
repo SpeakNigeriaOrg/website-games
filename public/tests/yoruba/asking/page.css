@@ -2,7 +2,7 @@
 :root { --pic: min(520px, max(400px, calc((100vh - 190px) * .72))); } /* the picture, the boards and the answers fit on one screen */
 .look[data-scene] { max-width: var(--pic); margin: 0 auto; }
 html:not(.js) .picks { display: none; }
-.talk .answer { max-width: var(--pic); padding-top: 0; padding-bottom: 0; } .talk .tabs { margin-top: 8px; }
+.talk .answer { max-width: var(--pic); padding-top: 0; padding-bottom: 0; }
 main .answer .picks { display: flex; gap: 10px; margin: 10px 0 6px; } main .answer .picks[hidden] { display: none; }
 main .answer .picks button { flex: 1 1 0; min-width: 0; white-space: normal; margin: 0; padding: 6px 8px; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.125rem/1.25 Andika; cursor: pointer; } main .answer .picks button[hidden] { display: none; }
 main .answer .picks button span { display: block; font-size: .9375rem; color: inherit; } main .answer .picks button span[lang] { white-space: normal; font-size: 1.1875rem; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
@@ -14,3 +14,4 @@ main .answer .picks button span { display: block; font-size: .9375rem; color: in
 .tell { border-collapse: collapse; width: 100%; } .tell th, .tell td { border-top: 1px solid #b8924a; padding: 8px 10px 8px 0; text-align: left; vertical-align: top; font-weight: 400; } .tell td > [lang] { font-size: 1.25rem; } .tell small { display: block; font-size: 1rem; color: #4c3a26; } .tell td:first-child { min-width: 5.2rem; }
 .grows { max-width: 500px; margin: 0 auto; } .grows .look { width: 100%; margin: 0; }
 main .answer .line a { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+.several .talk .answer { padding-top: 0; padding-bottom: 0; } .several .talk h4 { margin: 0 auto 8px; } .several .talk .look[data-scene] { margin-bottom: 0; }

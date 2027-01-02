@@ -390,7 +390,6 @@
   },
   "door": {
    "you": {
-    "tab": "You",
     "q": {
      "en": "Hello, is all well?",
      "words": [
@@ -433,13 +432,11 @@
        ],
        "say": "ex:2f0e13b9"
       },
-      "kind": "yes",
-      "says": "He thought that you were well. You only have to agree."
+      "kind": "yes"
      }
     ]
    },
    "father": {
-    "tab": "Your father",
     "q": {
      "en": "And your father?",
      "words": [
@@ -472,47 +469,7 @@
         }
        ]
       },
-      "kind": "yes",
-      "says": "Your father is well too."
-     }
-    ]
-   },
-   "mother": {
-    "tab": "Your mother",
-    "q": {
-     "en": "And your mother?",
-     "words": [
-      {
-       "yo": "Ìyá",
-       "en": "mother"
-      },
-      {
-       "yo": "ńkọ́",
-       "en": "how is?"
-      }
-     ]
-    },
-    "a": [
-     {
-      "row": {
-       "en": "They are fine.",
-       "words": [
-        {
-         "yo": "Wọ́n",
-         "en": "they"
-        },
-        {
-         "yo": "wà",
-         "en": "are"
-        },
-        {
-         "yo": "dáadáa",
-         "en": "well"
-        }
-       ]
-      },
-      "kind": "yes",
-      "says": "So is your mother."
+      "kind": "yes"
      }
     ]
    }
@@ -597,7 +554,6 @@
   },
   "mat": {
    "spoons": {
-    "tab": "Uncle",
     "q": {
      "en": "How many spoons have you got?",
      "words": [
@@ -642,13 +598,11 @@
         }
        ]
       },
-      "kind": "fit",
-      "says": "He knows that you have spoons. Only the number was missing."
+      "kind": "fit"
      }
     ]
    },
    "cup": {
-    "tab": "Ṣadé’s cup",
     "q": {
      "en": "Where is my cup?",
      "words": [
@@ -669,13 +623,11 @@
     "a": [
      {
       "t": "Show her: it is behind you",
-      "kind": "fit",
-      "says": "She knows that she had a cup a moment ago. Only its place was missing."
+      "kind": "fit"
      }
     ]
    },
    "worms": {
-    "tab": "Ṣadé and your plate",
     "q": {
      "en": "What is this you’re eating that looks like worms?",
      "words": [
@@ -720,15 +672,13 @@
     "a": [
      {
       "t": "Show her the packet",
-      "kind": "fit",
-      "says": "She can see that you are eating, and she thinks it looks like worms. Only its name was missing. It is noodles, from your bag."
+      "kind": "fit"
      }
     ]
    }
   },
   "pot": {
    "who": {
-    "tab": "Who?",
     "q": {
      "en": "Who broke it?",
      "words": [
@@ -765,13 +715,11 @@
         }
        ]
       },
-      "kind": "fit",
-      "says": "She knows that somebody broke it. The goat fits into the hole."
+      "kind": "fit"
      }
     ]
    },
    "you": {
-    "tab": "You?",
     "q": {
      "en": "Was it you who broke it?",
      "words": [
@@ -812,13 +760,11 @@
         }
        ]
       },
-      "kind": "no",
-      "says": "She only thought that it might be you. You say no, and the drawing is gone."
+      "kind": "no"
      }
     ]
    },
    "why": {
-    "tab": "Why?",
     "q": {
      "en": "Why did you break it?",
      "words": [
@@ -875,15 +821,13 @@
         }
        ]
       },
-      "kind": "miss",
-      "says": "She asked for your reason. You have none, because you did not do it. Then the goat comes out, and she looks at it, and then at you."
+      "kind": "miss"
      }
     ]
    }
   },
   "uncle": {
    "lamp": {
-    "tab": "By the lamp",
     "q": {
      "en": "There’s nothing wrong, is there?",
      "words": [
@@ -924,13 +868,11 @@
         }
        ]
       },
-      "kind": "yes",
-      "says": "He agrees with the good thing that she said. Look at his face."
+      "kind": "yes"
      }
     ]
    },
    "later": {
-    "tab": "Later, at the water jar",
     "q": {
      "en": "Father, is there really nothing?",
      "words": [
@@ -979,15 +921,13 @@
         }
        ]
       },
-      "kind": "no",
-      "says": "Now he tells her, and he takes her hand."
+      "kind": "no"
      }
     ]
    }
   },
   "trouble": {
    "knee": {
-    "tab": "Your knee",
     "q": {
      "en": "Why are you crying?",
      "words": [
@@ -1049,13 +989,11 @@
        ],
        "say": "ex:b4b933f9"
       },
-      "kind": "fit",
-      "says": "She can see that you are crying. Only the cause was missing."
+      "kind": "fit"
      }
     ]
    },
    "sad": {
-    "tab": "Ṣadé’s face",
     "q": {
      "en": "What has happened to you?",
      "words": [
@@ -1101,13 +1039,11 @@
        ],
        "say": "ex:b52f48dd"
       },
-      "kind": "fit",
-      "says": "Her face already said that something was wrong. Now you know what."
+      "kind": "fit"
      }
     ]
    },
    "bucket": {
-    "tab": "The bucket",
     "q": {
      "en": "How can I help you?",
      "words": [
@@ -1149,8 +1085,7 @@
     "a": [
      {
       "t": "Show her: take the other side",
-      "kind": "fit",
-      "says": "She has already decided to help. Only the way was missing."
+      "kind": "fit"
      }
     ]
    }
@@ -1452,112 +1387,34 @@
    "en": "It is the housefly!"
   }
  ],
- "hands": [
-  {
-   "ask": {
-    "en": "who",
-    "words": [
-     {
-      "yo": "ta",
-      "en": "who"
-     }
-    ]
-   },
-   "tell": {
-    "en": "the person who",
-    "words": [
-     {
-      "yo": "ẹni",
-      "en": "person"
-     },
-     {
-      "yo": "tí",
-      "en": "that"
-     }
-    ]
-   },
-   "pic": "person"
+ "hands": {
+  "ask": {
+   "en": "which time",
+   "words": [
+    {
+     "yo": "ìgbà",
+     "en": "time"
+    },
+    {
+     "yo": "wo",
+     "en": "which"
+    }
+   ]
   },
-  {
-   "ask": {
-    "en": "what",
-    "words": [
-     {
-      "yo": "kí",
-      "en": "what"
-     }
-    ]
-   },
-   "tell": {
-    "en": "the thing that",
-    "words": [
-     {
-      "yo": "ohun",
-      "en": "thing"
-     },
-     {
-      "yo": "tí",
-      "en": "that"
-     }
-    ]
-   },
-   "pic": "thing"
-  },
-  {
-   "ask": {
-    "en": "where",
-    "words": [
-     {
-      "yo": "níbo",
-      "en": "where"
-     }
-    ]
-   },
-   "tell": {
-    "en": "the place that",
-    "words": [
-     {
-      "yo": "ibi",
-      "en": "place"
-     },
-     {
-      "yo": "tí",
-      "en": "that"
-     }
-    ]
-   },
-   "pic": "place"
-  },
-  {
-   "ask": {
-    "en": "which time",
-    "words": [
-     {
-      "yo": "ìgbà",
-      "en": "time"
-     },
-     {
-      "yo": "wo",
-      "en": "which"
-     }
-    ]
-   },
-   "tell": {
-    "en": "the time that",
-    "words": [
-     {
-      "yo": "ìgbà",
-      "en": "time"
-     },
-     {
-      "yo": "tí",
-      "en": "that"
-     }
-    ]
-   },
-   "pic": "time"
+  "tell": {
+   "en": "the time that",
+   "words": [
+    {
+     "yo": "ìgbà",
+     "en": "time"
+    },
+    {
+     "yo": "tí",
+     "en": "that"
+    }
+   ]
   }
- ],
+ },
  "fit": [
   {
    "q": {

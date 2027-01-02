@@ -11,3 +11,9 @@
 .lab button[data-t=hinge], .look button[data-t=hinge] { touch-action: pan-y; cursor: grab; }
 /* the wide touch area of a link at the end of a line may reach past the edge of a narrow phone: it must not make the page wider */
 main { overflow-x: clip; }
+/* several examples of one thing: each has its name, its picture and its words, and a wide screen shows two beside each other */
+.several .answer h4 { margin: 0; font: 400 1.1875rem/1.35 Andika; color: #211c1b; } .several .moments + .moments { margin-top: 26px; }
+@media (min-width: 900px) { .several { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; max-width: 1000px; margin: 0 auto; } .several .moments { min-width: 0; } .several .moments + .moments { margin-top: 0; } .several .moments:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 14px); margin: 0 auto; } .several .answer { padding-left: 0; padding-right: 0; } }
+/* the texts under one picture: all of them can be read, and the one that is in the picture now has the red line */
+.js .tells:has(> div + div) { grid-template-columns: 1fr; gap: 10px 32px; } .js .tells:has(> div + div) > div { grid-area: auto; visibility: visible; white-space: normal; padding: 2px 0 2px 14px; border-left: 5px solid #211c1b22; } .js .tells:has(> div + div) > .on { border-color: #a3281f; } .js .tells:has(> div + div) .nojs { display: block; font-weight: 600; }
+@media (min-width: 760px) { .js .tells:has(> div + div) { grid-template-columns: 1fr 1fr; } }

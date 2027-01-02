@@ -109,7 +109,7 @@ class Load extends Joined {
 
 // ---- the sentence turned round. s: 0 it is on her, 1 she has it, 2 it is gone
 class Turn extends Joined {
-  init() { this.kind = 'fear'; this.s = 0; this.tabs = [...document.querySelectorAll('#turn-tabs button')]; this.tabs.forEach((b) => { b.onclick = () => { hush(); this.pick(b.dataset.k); }; }); this.row = this.of(0); }
+  init() { this.kind = this.box.dataset.key; this.s = 0; this.row = this.of(0); }
   of(s) { return DATA.turn[this.kind][s]; }
   plan() { super.plan(); this.y = 250; this.top = this.y + 78; this.H = this.top + 176; }
   back() { reseed(21); room(this.W, this.y); this.ground(); } ground() { Moments.prototype.ground.call(this); }
@@ -131,7 +131,6 @@ class Turn extends Joined {
     const off = (e) => { if (e.pointerId !== d?.id) return; const far = d.far; d = null; if (!far) return; this.pulled = now(); if (this.s) return this.next(); if (this.val('v') > .35) this.next(); else { this.to('v', 0, 260); } }; el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); }
   async next() { hush(); const me = this.mine = {}, wait = (ms) => new Promise((r) => setTimeout(r, still ? 10 : ms)); this.s = (this.s + 1) % 3; const row = this.of(this.s), told = () => { this.live.textContent = `${row.words.map((q) => q.yo).join(' ')}: ${row.en}`; this.bump('m', 500); };
     if (this.s === 1) { this.anim.v ??= held(0); this.anim.j ??= held(0); this.to('v', 1, 900); await wait(1150); if (this.mine !== me) return; this.to('j', 1, 520); await wait(560); if (this.mine !== me) return; told(); } else if (this.s === 2) { this.anim.v = held(1); this.anim.j = held(1); this.anim.t ??= held(0); this.to('t', 1, 800); await wait(840); if (this.mine !== me) return; told(); if (row.say) speak(row.say); } else { this.anim.t = held(0); this.anim.j = held(0); this.anim.v = held(1); this.to('v', 0, 700); told(); } this.go(); }
-  pick(k) { this.kind = k; this.s = 0; this.mine = {}; for (const a of ['v', 't', 'j']) this.anim[a] = held(0); this.tabs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)); this.live.textContent = this.of(0).en; this.bump('m', 500); this.go(); }
 }
 
 /** the word for the beloved ends high, right under the name of its last part: here the three lines lie a little lower */
@@ -180,5 +179,4 @@ Object.assign(PIC, {
 links(); await start({ mirror: Mirror, visit: Visit, load: Load, turn: Turn, moments: Moments, grow: Grow }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
 let tall; addEventListener('resize', () => { clearTimeout(tall); tall = setTimeout(() => { for (const s of scenes) if (Math.abs(s.box.clientWidth - s.k * s.W) > 1) s.size(); }, 300); }); // a window that only gets lower makes the pictures smaller too
 const step = async (s, ...l) => { for (const [ms, f] of l) { await new Promise((r) => setTimeout(r, still ? 10 : ms)); if (!s.quiet) return; f(); } }; // one thing after another by itself, until the reader takes over
-window.FEELINGS = { ready: true, DATA, scenes, demo: demo(scenes, { mirror: (s) => s.feel('hungry'), visit: (s) => s.give('hunger', 'me'), load: (s) => step(s, [0, () => s.put(1)], [1900, () => s.put(2)], [1900, () => s.put(3)]), turn: (s) => step(s, [600, () => s.next()], [4200, () => s.next()]) }) }; { const k = new URLSearchParams(location.search).get('turn'); if (Object.hasOwn(DATA.turn, k ?? '')) scenes.find((s) => s.box.dataset.scene === 'turn')?.pick(k); } // ?turn=anger: which feeling the turning sentence begins with
-if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+window.FEELINGS = { ready: true, DATA, scenes, demo: demo(scenes, { mirror: (s) => s.feel('hungry'), visit: (s) => s.give('hunger', 'me'), load: (s) => step(s, [0, () => s.put(1)], [1900, () => s.put(2)], [1900, () => s.put(3)]), turn: (s) => step(s, [600, () => s.next()], [4200, () => s.next()]) }) };

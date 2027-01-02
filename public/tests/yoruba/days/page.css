@@ -1,8 +1,15 @@
 /* what this page adds to ../greetings/page.css */
 .look button[data-t=pull] { cursor: grab; } .look button[data-t=pull]:active { cursor: grabbing; }
-#path-tells > div, #sky-tells > div, #clock-tells > div { white-space: normal; }
-#set-says { min-height: 1.6em; }
-main .answer .picks { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; } main .answer .picks button { flex: 1; margin: 0; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; }
-main .answer .picks.four button { flex: 1 1 40%; } .picks small { display: block; font-size: 1rem; }
-.pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { padding: .45rem .6rem .45rem 0; } .pairs td + td { font-size: 1.375rem; }
-@media (min-width: 700px) { main .answer .picks.four button { flex: 1; } }
+.look button[data-t=day] { cursor: pointer; }
+.look[data-scene=choose], .look[data-scene=notice], .look[data-scene=walk], .look[data-scene=count] { max-width: 760px; margin-left: auto; margin-right: auto; }
+.answer.said p { min-height: 4.2em; margin: 8px 0; }
+.quick p { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 6px 0 0; } .quick a { min-height: 44px; display: inline-flex; align-items: center; }
+.notice { max-width: 480px; margin: 8px auto 14px; padding: 12px 18px; background: #f6efdd; border: 2px solid #211c1b; box-shadow: 4px 5px 0 #0003; } .notice p { margin: 0; padding: 6px 8px; font-size: 1.25rem; border-left: 5px solid transparent; } .notice p.now { border-color: #a3281f; background: #f0cf7488; } .notice .en { display: block; font-size: 1rem; } .js .notice p:not(.got) .en { visibility: hidden; }
+.pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { padding: .45rem .6rem .45rem 0; } .pairs td + td { font-size: 1.375rem; } .names.pairs { columns: auto; display: block; max-width: 640px; }
+/* a story stands beside its picture where there is room */
+@media (min-width: 1000px) { #weeks, #ife { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; max-width: 1160px; margin: 0 auto 28px; align-items: start; } #weeks > *, #ife > * { max-width: none; margin-top: 0; } }
+.js.painted .top { display: none; }
+/* the seven names with their pictures */
+.weekdays { list-style: none; margin: 0 auto; padding: 0 16px; max-width: 1160px; display: grid; grid-template-columns: 1fr; gap: 18px 36px; }
+.weekdays li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 16px; align-items: start; } .weekdays .look { width: 100%; margin: 4px 0 0; } .weekdays h4, .weekdays p { margin: 0; } .weekdays p + p { margin-top: 4px; } .weekdays .name { font-size: 1.375rem; }
+@media (min-width: 900px) { .weekdays { grid-template-columns: 1fr 1fr; } .weekdays li { grid-template-columns: 220px minmax(0, 1fr); } }
