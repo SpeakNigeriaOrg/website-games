@@ -26,7 +26,7 @@
    "marks": {
     "1": 1
    },
-   "how": "The “í” of {ní} is lost. Its high tone moves to the “o”. The “n” turns into “l”."
+   "how": "The “í” of {ní} is lost, but its high tone is not. It moves to the “o”. The “n” turns into “l”."
   },
   "dana": {
    "yo": "dáná",
@@ -50,7 +50,7 @@
     4
    ],
    "marks": {},
-   "how": "Here the “i” of {iná} is lost. {dá} keeps its vowel and its high tone."
+   "how": "Here it is the other vowel that is lost, the “i” of {iná}. {dá} keeps its vowel and its high tone."
   },
   "ranti": {
    "yo": "rántí",
@@ -128,7 +128,7 @@
     5
    ],
    "marks": {},
-   "how": "Both vowels have a middle tone. So has the one that is left."
+   "how": "Both vowels have a middle tone, so the one that is left has a middle tone too."
   },
   "soro": {
    "yo": "sọ̀rọ̀",
@@ -198,7 +198,7 @@
     4
    ],
    "marks": {},
-   "how": "Both vowels are low. So is the one that is left."
+   "how": "Both vowels are low, so the one that is left is low too."
   },
   "jade": {
    "yo": "jáde",
@@ -273,7 +273,7 @@
    "marks": {
     "1": 1
    },
-   "how": "The last vowel of {ọ̀la} has a middle tone. Here the low tone is no longer written."
+   "how": "The last vowel of {ọ̀la} is not high, but has a middle tone. So the vowel does not become longer, and the low tone is no longer written."
   },
   "kekoo": {
    "yo": "kẹ́kọ̀ọ́",
@@ -299,7 +299,7 @@
     "1": 1,
     "3": 2
    },
-   "how": "The low tone of {ẹ̀kọ́} moves on to the last vowel, just as it does in {lónìí}."
+   "how": "“To study” is to “learn a lesson”. The low tone of {ẹ̀kọ́} moves on to the last vowel, just as it does in {lónìí}."
   },
   "pana": {
    "yo": "paná",
@@ -346,7 +346,7 @@
     4
    ],
    "marks": {},
-   "how": "Here the “i” stays. {ṣe} usually gives up its vowel."
+   "how": "This one is different: the “i” stays, because {ṣe} usually gives up its vowel."
   },
   "foso": {
    "yo": "fọṣọ",
@@ -419,7 +419,7 @@
    "marks": {
     "2": 2
    },
-   "how": "The noun begins with “i”, so only one “i” is lost."
+   "how": "{ilé} begins with “i”, so the “n” stays, and only one “i” is lost."
   },
   "olowo": {
    "yo": "olówó",
@@ -445,7 +445,7 @@
    "marks": {
     "2": 2
    },
-   "how": "The “í” is lost, so its high tone moves to the next vowel. In front of “o”, the “n” turns into “l”."
+   "how": "Somebody who has money is rich. The “í” is lost, so its high tone moves to the next vowel. In front of “o”, the “n” turns into “l”."
   },
   "eleja": {
    "yo": "ẹlẹ́ja",
@@ -470,7 +470,7 @@
    "marks": {
     "2": 2
    },
-   "how": "The “o” in front has turned into “ẹ”, like the first vowel of {ẹja}."
+   "how": "Here one more thing changes: the “o” in front has turned into “ẹ”, like the first vowel of {ẹja}."
   },
   "alaso": {
    "yo": "aláṣọ",
@@ -496,7 +496,7 @@
    "marks": {
     "2": 2
    },
-   "how": "The “o” in front has turned into “a”, like the first vowel of {aṣọ}."
+   "how": "The same happens with {aṣọ}: the “o” in front has turned into “a”, like the first vowel of the noun."
   },
   "olopaa": {
    "yo": "ọlọ́pàá",
@@ -523,7 +523,7 @@
     "2": 2,
     "4": 3
    },
-   "how": "“One who has a baton.” The low tone of {ọ̀pá} moves on, so the last vowel is written twice."
+   "how": "This is “one who has a baton”. The low tone of {ọ̀pá} moves on, so the last vowel is written twice."
   },
   "kaabo": {
    "yo": "káàbọ̀",
@@ -570,7 +570,7 @@
     4
    ],
    "marks": {},
-   "how": "In front of “i” it is the other way round: the “i” turns into “u”."
+   "how": "In front of “i” it is the other way round: {kú} keeps its “u”, and the “i” turns into “u”."
   },
   "ileese": {
    "yo": "iléeṣẹ́",
@@ -636,7 +636,7 @@
     11
    ],
    "marks": {},
-   "how": "“They did not use money to buy honour.” {fi} loses its “i”. {rà} loses its vowel together with its low tone."
+   "how": "This name says: “They did not use money to buy honour.” {fi} loses its “i”. {rà} loses its vowel together with its low tone."
   },
   "ogun": {
    "yo": "Ògúnbíyìí",
@@ -669,7 +669,7 @@
    "marks": {
     "7": 6
    },
-   "how": "“Ògún gave birth to this one.” Ògún is the god of iron. The low tone of {èyí} has moved on to the last vowel."
+   "how": "This name says: “Ògún gave birth to this one.” Ògún is the god of iron. The low tone of {èyí} has moved on to the last vowel, as in “today”."
   },
   "dupe": {
    "yo": "dúpẹ́",
@@ -693,7 +693,7 @@
    "marks": {
     "1": 1
    },
-   "how": "An “a” and an “ọ” meet, but the vowel that is left is “u”. Nobody we have read explains it. The high tone is where you expect it."
+   "how": "An “a” and an “ọ” meet, so you would expect one of them to stay. But the vowel that is left is “u”, and nobody we have read explains it. Only the high tone is where you expect it."
   },
   "ibusun": {
    "yo": "ibùsùn",
@@ -722,7 +722,7 @@
     6
    ],
    "marks": {},
-   "how": "A bed is a place to sleep. Where the two vowels “i” meet, the word now has one “u”, like the vowel in {sùn}."
+   "how": "A bed is a place to sleep. Two vowels “i” meet, so you would expect an “i”. But the word has a “u” there, like the vowel in {sùn}."
   },
   "ibeji": {
    "yo": "ìbejì",
@@ -749,7 +749,7 @@
     5
    ],
    "marks": {},
-   "how": "Two were born. {bí} is high, but its high tone is lost. It stood between two low tones."
+   "how": "This word says that two were born. {bí} is high, so the vowel that is left should be high. But the high tone is lost, because it stood between two low tones."
   },
   "ibose": {
    "yo": "ìbọ̀sẹ̀",
@@ -777,7 +777,7 @@
     5
    ],
    "marks": {},
-   "how": "A sock is something you put on your foot. {bọ̀} keeps its low tone here, although {wọ̀} lost it in {wọlé}."
+   "how": "A sock is something you put on your foot. {ẹsẹ̀} begins in the middle, so {bọ̀} should lose its low tone, as {wọ̀} did in {wọlé}. But here it keeps it."
   },
   "seto": {
    "yo": "ṣètò",

@@ -1,0 +1,6167 @@
+{
+"note": "Made by tools/bank/bank.py cut. Words and sentences cut out of longer recordings. grade tune: the tones are clear enough to teach the tune by; word: good for knowing the word, never for a tone game.",
+"credit": {
+"ours": "our own recordings",
+"bible": "BibleTTS (Open.Bible, Biblica), CC BY-SA 4.0, https://www.openslr.org/129/",
+"slr86": "OpenSLR 86 (Google), CC BY-SA 4.0, https://www.openslr.org/86/",
+"fleurs": "FLEURS (Google), CC BY 4.0, https://huggingface.co/datasets/google/fleurs"
+},
+"items": {
+"abẹ": {
+"yo": "abẹ",
+"audio": "content/bank/894082bfeaa3.mp3",
+"s": 0.6,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl7102088875500120007",
+"voice": "low"
+},
+"abẹ́rẹ́": {
+"yo": "abẹ́rẹ́",
+"audio": "content/bank/b5a03773a0f3.mp3",
+"s": 0.66,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_03034_00981265646",
+"voice": "high"
+},
+"adìẹ": {
+"yo": "adìẹ",
+"audio": "content/bank/a1b52d0a0c2b.mp3",
+"s": 0.72,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_07505_01266135425",
+"voice": "low"
+},
+"agbada": {
+"yo": "agbada",
+"audio": "content/bank/79698ec58cf2.mp3",
+"s": 0.66,
+"grade": "word",
+"src": "bible",
+"rec": "LEV_008_Verse_017",
+"voice": "low"
+},
+"ajá dúdú": {
+"yo": "ajá dúdú",
+"audio": "content/bank/ad759358905c.mp3",
+"s": 0.99,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_09334_01892073005",
+"voice": "low"
+},
+"akẹ́kọ̀ọ́": {
+"yo": "akẹ́kọ̀ọ́",
+"audio": "content/bank/3146b2979921.mp3",
+"s": 1.3,
+"grade": "word",
+"src": "bible",
+"rec": "1CH_025_Verse_003",
+"voice": "low"
+},
+"apá": {
+"yo": "apá",
+"audio": "content/bank/50e2845b066a.mp3",
+"s": 1.11,
+"grade": "tune",
+"src": "bible",
+"rec": "NEH_012_Verse_001",
+"voice": "low"
+},
+"ata": {
+"yo": "ata",
+"audio": "content/bank/96815de17156.mp3",
+"s": 0.83,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl9542577713755408084",
+"voice": "low"
+},
+"aya": {
+"yo": "Aya",
+"audio": "content/bank/fc2621e91605.mp3",
+"s": 0.64,
+"grade": "word",
+"src": "bible",
+"rec": "MRK_012_Verse_019",
+"voice": "low"
+},
+"ayẹyẹ": {
+"yo": "ayẹyẹ",
+"audio": "content/bank/02ff129e199f.mp3",
+"s": 0.65,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_07508_00466262251",
+"voice": "low"
+},
+"ayọ̀": {
+"yo": "ayọ̀",
+"audio": "content/bank/8f457da31b3d.mp3",
+"s": 0.84,
+"grade": "tune",
+"src": "slr86",
+"rec": "yom_02484_01938363849",
+"voice": "low"
+},
+"aṣọ funfun": {
+"yo": "aṣọ funfun",
+"audio": "content/bank/eadfd803b193.mp3",
+"s": 1.18,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_00295_00248436001",
+"voice": "high"
+},
+"bàbá": {
+"yo": "bàbá",
+"audio": "content/bank/624a6dd15d66.mp3",
+"s": 0.73,
+"grade": "word",
+"src": "ours",
+"rec": "dcf046f9-e115-4f1d-a6a3-e54ce7fd6238",
+"voice": "low"
+},
+"bàbá ni": {
+"yo": "Bàbá ni.",
+"audio": "content/bank/901cb5e085ac.mp3",
+"s": 0.71,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_03034_00650227009",
+"voice": "high"
+},
+"bàbá ń sọ̀rọ̀": {
+"yo": "Bàbá ń sọ̀rọ̀.",
+"audio": "content/bank/81da0d794467.mp3",
+"s": 1.11,
+"grade": "word",
+"src": "ours",
+"rec": "cc0a18a6-a200-48bb-b264-6efe70dc165a",
+"voice": "low"
+},
+"báwo ni": {
+"yo": "Báwo ni?",
+"audio": "content/bank/b87fa85a391c.mp3",
+"s": 1.3,
+"grade": "tune",
+"src": "bible",
+"rec": "DEU_007_Verse_013",
+"voice": "low"
+},
+"bù": {
+"yo": "bù",
+"audio": "content/bank/cbb0343a59a4.mp3",
+"s": 1.11,
+"grade": "word",
+"src": "bible",
+"rec": "1CO_010_Verse_010",
+"voice": "low"
+},
+"bẹ": {
+"yo": "bẹ",
+"audio": "content/bank/2904ebdc419d.mp3",
+"s": 1.05,
+"grade": "tune",
+"src": "bible",
+"rec": "JER_016_Verse_009",
+"voice": "low"
+},
+"dà": {
+"yo": "dà",
+"audio": "content/bank/4d3bc0a49687.mp3",
+"s": 0.67,
+"grade": "tune",
+"src": "bible",
+"rec": "PSA_106_Verse_005",
+"voice": "high"
+},
+"dín": {
+"yo": "dín",
+"audio": "content/bank/82afd1397e2e.mp3",
+"s": 0.7,
+"grade": "word",
+"src": "bible",
+"rec": "EZR_002_Verse_031",
+"voice": "low"
+},
+"dùn": {
+"yo": "dùn",
+"audio": "content/bank/563a41318b49.mp3",
+"s": 0.49,
+"grade": "tune",
+"src": "bible",
+"rec": "GEN_040_Verse_004",
+"voice": "low"
+},
+"dúdú": {
+"yo": "dúdú",
+"audio": "content/bank/45e288a1ad0f.mp3",
+"s": 0.59,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_04310_01000861379",
+"voice": "low"
+},
+"dúpẹ́": {
+"yo": "dúpẹ́",
+"audio": "content/bank/f3f92ab454d5.mp3",
+"s": 0.78,
+"grade": "word",
+"src": "bible",
+"rec": "EPH_005_Verse_002",
+"voice": "low"
+},
+"dọ̀bálẹ̀": {
+"yo": "dọ̀bálẹ̀",
+"audio": "content/bank/21b8f782cf09.mp3",
+"s": 1.31,
+"grade": "tune",
+"src": "bible",
+"rec": "ISA_051_Verse_002",
+"voice": "low"
+},
+"elégédé": {
+"yo": "elégédé",
+"audio": "content/bank/eb939cd69ca2.mp3",
+"s": 0.82,
+"grade": "word",
+"src": "ours",
+"rec": "6e643cd5-7f5b-4c94-b048-06c2be527a23",
+"voice": "low"
+},
+"ení": {
+"yo": "ení",
+"audio": "content/bank/92ded59bacb2.mp3",
+"s": 0.51,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_04310_01397844421",
+"voice": "low"
+},
+"ewúrẹ́": {
+"yo": "ewúrẹ́",
+"audio": "content/bank/8e14e4c712d2.mp3",
+"s": 1.04,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_03034_00893415284",
+"voice": "high"
+},
+"funfun": {
+"yo": "funfun",
+"audio": "content/bank/97d433b6b2bf.mp3",
+"s": 0.96,
+"grade": "word",
+"src": "bible",
+"rec": "2SA_022_Verse_004",
+"voice": "low"
+},
+"fáànù": {
+"yo": "fáànù",
+"audio": "content/bank/7cd596f0e32c.mp3",
+"s": 0.66,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_07505_01267402712",
+"voice": "high"
+},
+"fún mi ní ìwé": {
+"yo": "Fún mi ní ìwé!",
+"audio": "content/bank/f43109d6011b.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "bible",
+"rec": "REV_010_Verse_003",
+"voice": "low"
+},
+"fẹ́ràn": {
+"yo": "fẹ́ràn",
+"audio": "content/bank/e38dade62f67.mp3",
+"s": 1.0,
+"grade": "tune",
+"src": "bible",
+"rec": "PSA_119_Verse_000",
+"voice": "high"
+},
+"garawa": {
+"yo": "garawa",
+"audio": "content/bank/31063b8b69d6.mp3",
+"s": 0.53,
+"grade": "word",
+"src": "bible",
+"rec": "RUT_002_Verse_012",
+"voice": "low"
+},
+"gbóná": {
+"yo": "gbóná",
+"audio": "content/bank/786491cb081f.mp3",
+"s": 1.06,
+"grade": "word",
+"src": "bible",
+"rec": "ISA_047_Verse_003",
+"voice": "low"
+},
+"gbọ́": {
+"yo": "gbọ́",
+"audio": "content/bank/535ba984d83b.mp3",
+"s": 0.68,
+"grade": "tune",
+"src": "bible",
+"rec": "MIC_006_Verse_000",
+"voice": "low"
+},
+"gèlè": {
+"yo": "gèlè",
+"audio": "content/bank/41b4308e3c31.mp3",
+"s": 0.46,
+"grade": "word",
+"src": "bible",
+"rec": "1CO_011_Verse_017",
+"voice": "low"
+},
+"gùn": {
+"yo": "gùn",
+"audio": "content/bank/a6181d55cb82.mp3",
+"s": 0.93,
+"grade": "tune",
+"src": "bible",
+"rec": "GEN_031_Verse_006",
+"voice": "low"
+},
+"gún": {
+"yo": "gún",
+"audio": "content/bank/d7d2b0123cd0.mp3",
+"s": 1.52,
+"grade": "word",
+"src": "bible",
+"rec": "EZK_018_Verse_001",
+"voice": "low"
+},
+"igi": {
+"yo": "igi",
+"audio": "content/bank/b64b48356fb7.mp3",
+"s": 0.46,
+"grade": "tune",
+"src": "bible",
+"rec": "JAS_003_Verse_007",
+"voice": "low"
+},
+"ilé ìwé": {
+"yo": "ilé ìwé",
+"audio": "content/bank/73cef4f170b8.mp3",
+"s": 1.04,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_08784_00403277753",
+"voice": "low"
+},
+"ilẹ̀kùn": {
+"yo": "ilẹ̀kùn",
+"audio": "content/bank/3756715d72d9.mp3",
+"s": 0.74,
+"grade": "word",
+"src": "ours",
+"rec": "0697afee-d470-41a7-9a39-4f8c0294d57a",
+"voice": "low"
+},
+"inú": {
+"yo": "inú",
+"audio": "content/bank/ca9877b1067a.mp3",
+"s": 0.66,
+"grade": "tune",
+"src": "bible",
+"rec": "COL_003_Verse_003",
+"voice": "low"
+},
+"inú mi bàjẹ́": {
+"yo": "Inú mi bàjẹ́.",
+"audio": "content/bank/ea64be2158e8.mp3",
+"s": 0.87,
+"grade": "word",
+"src": "bible",
+"rec": "GEN_006_Verse_005",
+"voice": "low"
+},
+"inú mi dùn": {
+"yo": "Inú mi dùn.",
+"audio": "content/bank/385424e72998.mp3",
+"s": 1.45,
+"grade": "word",
+"src": "bible",
+"rec": "ACT_002_Verse_016",
+"voice": "low"
+},
+"irú": {
+"yo": "irú",
+"audio": "content/bank/e02ee1865d00.mp3",
+"s": 0.55,
+"grade": "tune",
+"src": "bible",
+"rec": "PRO_028_Verse_004",
+"voice": "low"
+},
+"iyọ̀": {
+"yo": "iyọ̀",
+"audio": "content/bank/ac93fdcdd300.mp3",
+"s": 0.58,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_07049_01341924253",
+"voice": "high"
+},
+"jagunjagun": {
+"yo": "jagunjagun",
+"audio": "content/bank/c466581cdf6c.mp3",
+"s": 1.24,
+"grade": "word",
+"src": "bible",
+"rec": "EZK_038_Verse_007",
+"voice": "low"
+},
+"jayé": {
+"yo": "jayé",
+"audio": "content/bank/0919764f62bb.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"rec": "EZK_016_Verse_026",
+"voice": "low"
+},
+"jèrè": {
+"yo": "jèrè",
+"audio": "content/bank/e5b48dba4b56.mp3",
+"s": 0.46,
+"grade": "word",
+"src": "bible",
+"rec": "PHP_003_Verse_008",
+"voice": "low"
+},
+"jìyà": {
+"yo": "jìyà",
+"audio": "content/bank/408e040b19e2.mp3",
+"s": 0.95,
+"grade": "tune",
+"src": "bible",
+"rec": "LUK_024_Verse_020",
+"voice": "low"
+},
+"jọ̀ọ́": {
+"yo": "Jọ̀ọ́",
+"audio": "content/bank/334feb864035.mp3",
+"s": 0.51,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_05223_01899691871",
+"voice": "low"
+},
+"kan": {
+"yo": "kan",
+"audio": "content/bank/d670a7a41d8f.mp3",
+"s": 1.01,
+"grade": "tune",
+"src": "bible",
+"rec": "NUM_007_Verse_393",
+"voice": "low"
+},
+"korò": {
+"yo": "korò",
+"audio": "content/bank/7fd93b77fa28.mp3",
+"s": 0.94,
+"grade": "word",
+"src": "bible",
+"rec": "EXO_015_Verse_006",
+"voice": "low"
+},
+"kàwé": {
+"yo": "kàwé",
+"audio": "content/bank/4e132cc7931f.mp3",
+"s": 0.45,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_07505_01297869791",
+"voice": "low"
+},
+"kéré": {
+"yo": "kéré",
+"audio": "content/bank/f686291db935.mp3",
+"s": 1.57,
+"grade": "word",
+"src": "bible",
+"rec": "MAT_017_Verse_001",
+"voice": "low"
+},
+"kí": {
+"yo": "kí",
+"audio": "content/bank/8092d25c9442.mp3",
+"s": 0.45,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_00610_00613091883",
+"voice": "high"
+},
+"kí lo fẹ́": {
+"yo": "Kí lo fẹ́?",
+"audio": "content/bank/7b46f1a9ee83.mp3",
+"s": 0.79,
+"grade": "tune",
+"src": "slr86",
+"rec": "yof_00295_01021234133",
+"voice": "high"
+},
+"kí lo ní": {
+"yo": "Kí lo ní?",
+"audio": "content/bank/a9cc84d6787c.mp3",
+"s": 0.99,
+"grade": "tune",
+"src": "bible",
+"rec": "1KI_017_Verse_001",
+"voice": "low"
+},
+"kí ló dé": {
+"yo": "Kí ló dé?",
+"audio": "content/bank/ab02deb53d4c.mp3",
+"s": 1.79,
+"grade": "tune",
+"src": "bible",
+"rec": "NUM_011_Verse_008",
+"voice": "low"
+},
+"kó": {
+"yo": "kó",
+"audio": "content/bank/1d44d59cefdc.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "ours",
+"rec": "32a898a6-89cc-40ab-b038-a9b8c208dda2",
+"voice": "low"
+},
+"kùrukùru": {
+"yo": "kùrukùru",
+"audio": "content/bank/ba3f9e89df10.mp3",
+"s": 0.8,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl17562741963684318524",
+"voice": "high"
+},
+"kúnlẹ̀": {
+"yo": "kúnlẹ̀",
+"audio": "content/bank/27f435178eba.mp3",
+"s": 0.9,
+"grade": "tune",
+"src": "bible",
+"rec": "EST_003_Verse_005",
+"voice": "low"
+},
+"labalábá": {
+"yo": "labalábá",
+"audio": "content/bank/4f26508fd3cb.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "ours",
+"rec": "b37c4cf6-03af-4812-a95a-e93ce9ce485f",
+"voice": "low"
+},
+"le": {
+"yo": "le",
+"audio": "content/bank/d80d54109389.mp3",
+"s": 1.32,
+"grade": "word",
+"src": "bible",
+"rec": "ISA_005_Verse_000",
+"voice": "low"
+},
+"láfún": {
+"yo": "láfún",
+"audio": "content/bank/05ac8888bc41.mp3",
+"s": 0.93,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_03034_00404748370",
+"voice": "low"
+},
+"láàárọ̀": {
+"yo": "láàárọ̀",
+"audio": "content/bank/811344324e90.mp3",
+"s": 0.74,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_02121_01620419686",
+"voice": "high"
+},
+"lé": {
+"yo": "lé",
+"audio": "content/bank/a80d393476c7.mp3",
+"s": 0.36,
+"grade": "word",
+"src": "bible",
+"rec": "PRO_022_Verse_000",
+"voice": "low"
+},
+"lóru": {
+"yo": "lóru",
+"audio": "content/bank/f3c543922db0.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"rec": "ACT_017_Verse_005",
+"voice": "low"
+},
+"lẹ́yìn": {
+"yo": "lẹ́yìn",
+"audio": "content/bank/621c5ffb49a9.mp3",
+"s": 0.62,
+"grade": "word",
+"src": "ours",
+"rec": "3f396f3c-b5c2-4c69-9191-871487e7ed2c",
+"voice": "low"
+},
+"mo fẹ́ ra àgbàdo": {
+"yo": "Mo fẹ́ ra àgbàdo.",
+"audio": "content/bank/0d4cbac9555c.mp3",
+"s": 1.41,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_07049_01241482870",
+"voice": "low"
+},
+"mo rí ọ̀pọ̀lọ́": {
+"yo": "Mo rí ọ̀pọ̀lọ́!",
+"audio": "content/bank/8347017cc1ea.mp3",
+"s": 1.42,
+"grade": "word",
+"src": "ours",
+"rec": "827179b4-8855-4fb3-9283-cff9992dd91b",
+"voice": "low"
+},
+"mo rí ọ̀run": {
+"yo": "Mo rí ọ̀run!",
+"audio": "content/bank/6070dd218f15.mp3",
+"s": 0.88,
+"grade": "word",
+"src": "bible",
+"rec": "ACT_007_Verse_023",
+"voice": "low"
+},
+"má bẹ̀rù": {
+"yo": "Má bẹ̀rù!",
+"audio": "content/bank/064b07674a2d.mp3",
+"s": 1.22,
+"grade": "word",
+"src": "bible",
+"rec": "LUK_008_Verse_025",
+"voice": "low"
+},
+"méje": {
+"yo": "méje",
+"audio": "content/bank/ea16196c9a0f.mp3",
+"s": 0.81,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_02121_01026302017",
+"voice": "low"
+},
+"méjì": {
+"yo": "méjì",
+"audio": "content/bank/9063f30ddf49.mp3",
+"s": 1.25,
+"grade": "tune",
+"src": "bible",
+"rec": "ACT_014_Verse_004",
+"voice": "low"
+},
+"méjìlá": {
+"yo": "méjìlá",
+"audio": "content/bank/70046efb8820.mp3",
+"s": 1.24,
+"grade": "word",
+"src": "bible",
+"rec": "EZR_006_Verse_004",
+"voice": "low"
+},
+"mẹ́jọ": {
+"yo": "mẹ́jọ",
+"audio": "content/bank/935940eaa088.mp3",
+"s": 0.82,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl6704335025705672297",
+"voice": "high"
+},
+"mẹ́rìndínlógún": {
+"yo": "mẹ́rìndínlógún",
+"audio": "content/bank/e945349cc17b.mp3",
+"s": 1.27,
+"grade": "word",
+"src": "bible",
+"rec": "1CH_024_Verse_000",
+"voice": "low"
+},
+"mẹ́ta": {
+"yo": "mẹ́ta",
+"audio": "content/bank/bad48ecfa17e.mp3",
+"s": 0.65,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_09334_00928642807",
+"voice": "low"
+},
+"mẹ́wàá": {
+"yo": "mẹ́wàá",
+"audio": "content/bank/7d79a912affd.mp3",
+"s": 1.02,
+"grade": "word",
+"src": "bible",
+"rec": "LEV_027_Verse_002",
+"voice": "low"
+},
+"níwájú": {
+"yo": "níwájú",
+"audio": "content/bank/7ea87f8a6952.mp3",
+"s": 1.23,
+"grade": "tune",
+"src": "bible",
+"rec": "2CH_020_Verse_009",
+"voice": "low"
+},
+"obì": {
+"yo": "obì",
+"audio": "content/bank/a62c5dca2df6.mp3",
+"s": 0.58,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_01208_00519809786",
+"voice": "low"
+},
+"obìnrin": {
+"yo": "obìnrin",
+"audio": "content/bank/46e3133b3c27.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "bible",
+"rec": "GEN_030_Verse_014",
+"voice": "low"
+},
+"odó": {
+"yo": "odó",
+"audio": "content/bank/255e0e462530.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"rec": "NUM_011_Verse_000",
+"voice": "low"
+},
+"ogójì": {
+"yo": "ogójì",
+"audio": "content/bank/4733b4a726ae.mp3",
+"s": 0.91,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl14393003887534652996",
+"voice": "low"
+},
+"oko": {
+"yo": "oko",
+"audio": "content/bank/46339274a1c1.mp3",
+"s": 0.89,
+"grade": "word",
+"src": "bible",
+"rec": "LUK_016_Verse_003",
+"voice": "low"
+},
+"ológbò": {
+"yo": "ológbò",
+"audio": "content/bank/06bd20af8d27.mp3",
+"s": 1.0,
+"grade": "word",
+"src": "ours",
+"rec": "8be711df-ce8e-41d8-b996-38789917e60e",
+"voice": "low"
+},
+"olùkọ́": {
+"yo": "olùkọ́",
+"audio": "content/bank/5f460c0d308e.mp3",
+"s": 1.18,
+"grade": "tune",
+"src": "bible",
+"rec": "1CH_025_Verse_003",
+"voice": "low"
+},
+"omi": {
+"yo": "omi",
+"audio": "content/bank/b507dd4e2b62.mp3",
+"s": 0.46,
+"grade": "tune",
+"src": "slr86",
+"rec": "yom_07508_01827557252",
+"voice": "low"
+},
+"ooru": {
+"yo": "ooru",
+"audio": "content/bank/748c71c6804c.mp3",
+"s": 0.49,
+"grade": "word",
+"src": "bible",
+"rec": "ISA_025_Verse_000",
+"voice": "low"
+},
+"oyin": {
+"yo": "oyin",
+"audio": "content/bank/154f715f4527.mp3",
+"s": 0.69,
+"grade": "word",
+"src": "bible",
+"rec": "PRO_024_Verse_002",
+"voice": "high"
+},
+"oòrùn": {
+"yo": "oòrùn",
+"audio": "content/bank/179e77478000.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "ours",
+"rec": "3b3d3208-bf9f-47e4-91c2-e85f5adf5707",
+"voice": "low"
+},
+"oúnjẹ ọ̀sán": {
+"yo": "oúnjẹ ọ̀sán",
+"audio": "content/bank/d1ad093a7d84.mp3",
+"s": 1.3,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_00295_00871016206",
+"voice": "high"
+},
+"oṣù": {
+"yo": "oṣù",
+"audio": "content/bank/b7f4116628f3.mp3",
+"s": 1.14,
+"grade": "word",
+"src": "bible",
+"rec": "1KI_012_Verse_003",
+"voice": "low"
+},
+"pupa": {
+"yo": "pupa",
+"audio": "content/bank/cf61a456f024.mp3",
+"s": 1.06,
+"grade": "word",
+"src": "bible",
+"rec": "EXO_013_Verse_008",
+"voice": "low"
+},
+"pín": {
+"yo": "pín",
+"audio": "content/bank/e52092abaf82.mp3",
+"s": 0.6,
+"grade": "tune",
+"src": "bible",
+"rec": "1CH_006_Verse_029",
+"voice": "low"
+},
+"pò": {
+"yo": "pò",
+"audio": "content/bank/072c00a9be30.mp3",
+"s": 0.94,
+"grade": "tune",
+"src": "bible",
+"rec": "NUM_029_Verse_026",
+"voice": "low"
+},
+"pẹ́pẹ́yẹ ń wẹ̀ nínú odò": {
+"yo": "Pẹ́pẹ́yẹ ń wẹ̀ nínú odò.",
+"audio": "content/bank/1130aed016a2.mp3",
+"s": 1.82,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_01208_00174769871",
+"voice": "low"
+},
+"pọ́n": {
+"yo": "pọ́n",
+"audio": "content/bank/f568b9690525.mp3",
+"s": 0.84,
+"grade": "tune",
+"src": "bible",
+"rec": "SNG_005_Verse_006",
+"voice": "high"
+},
+"ronú": {
+"yo": "ronú",
+"audio": "content/bank/d12d4cc5a033.mp3",
+"s": 0.72,
+"grade": "word",
+"src": "bible",
+"rec": "ISA_014_Verse_001",
+"voice": "low"
+},
+"rẹ": {
+"yo": "rẹ",
+"audio": "content/bank/b3e4f0fb8940.mp3",
+"s": 0.57,
+"grade": "word",
+"src": "bible",
+"rec": "DEU_006_Verse_004",
+"voice": "low"
+},
+"sè": {
+"yo": "sè",
+"audio": "content/bank/5f892ca465e3.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"rec": "1CO_010_Verse_008",
+"voice": "low"
+},
+"ta": {
+"yo": "ta",
+"audio": "content/bank/264885834075.mp3",
+"s": 0.31,
+"grade": "word",
+"src": "bible",
+"rec": "ECC_002_Verse_006",
+"voice": "high"
+},
+"ta ni ìwọ": {
+"yo": "Ta ni ìwọ?",
+"audio": "content/bank/2db74789badb.mp3",
+"s": 1.1,
+"grade": "tune",
+"src": "bible",
+"rec": "2SA_001_Verse_002",
+"voice": "high"
+},
+"tà": {
+"yo": "tà",
+"audio": "content/bank/ea359e645033.mp3",
+"s": 0.74,
+"grade": "word",
+"src": "bible",
+"rec": "LUK_017_Verse_002",
+"voice": "low"
+},
+"tèmi ni": {
+"yo": "Tèmi ni!",
+"audio": "content/bank/fd0fa2b4fde7.mp3",
+"s": 0.87,
+"grade": "word",
+"src": "bible",
+"rec": "GEN_025_Verse_014",
+"voice": "low"
+},
+"tíì": {
+"yo": "tíì",
+"audio": "content/bank/a2ebbcc9aa56.mp3",
+"s": 0.65,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_03034_01318895762",
+"voice": "low"
+},
+"tóbi": {
+"yo": "tóbi",
+"audio": "content/bank/5b0d5f1a374c.mp3",
+"s": 0.89,
+"grade": "tune",
+"src": "bible",
+"rec": "NEH_004_Verse_001",
+"voice": "low"
+},
+"tútù": {
+"yo": "tútù",
+"audio": "content/bank/fc67e50b1b17.mp3",
+"s": 0.55,
+"grade": "word",
+"src": "bible",
+"rec": "2CH_028_Verse_009",
+"voice": "low"
+},
+"wá jẹun": {
+"yo": "Wá jẹun.",
+"audio": "content/bank/b94d96dc37e7.mp3",
+"s": 0.86,
+"grade": "word",
+"src": "bible",
+"rec": "EXO_002_Verse_005",
+"voice": "low"
+},
+"wá sílé": {
+"yo": "Wá sílé!",
+"audio": "content/bank/8c8231f5a861.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_01208_01854833424",
+"voice": "low"
+},
+"wúrà": {
+"yo": "wúrà",
+"audio": "content/bank/f66e15a91f8a.mp3",
+"s": 1.33,
+"grade": "tune",
+"src": "bible",
+"rec": "NUM_031_Verse_015",
+"voice": "low"
+},
+"yẹtí": {
+"yo": "yẹtí",
+"audio": "content/bank/ec85c6222d73.mp3",
+"s": 1.0,
+"grade": "word",
+"src": "bible",
+"rec": "GEN_035_Verse_002",
+"voice": "low"
+},
+"àbúrò ọkùnrin": {
+"yo": "àbúrò ọkùnrin",
+"audio": "content/bank/6cc5429e4983.mp3",
+"s": 2.55,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl10304746089040331863",
+"voice": "low"
+},
+"àdàbà": {
+"yo": "àdàbà",
+"audio": "content/bank/d3411686f69e.mp3",
+"s": 1.04,
+"grade": "word",
+"src": "bible",
+"rec": "JHN_002_Verse_013",
+"voice": "low"
+},
+"àdá": {
+"yo": "àdá",
+"audio": "content/bank/ad2b5e9726d6.mp3",
+"s": 0.96,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_07505_00715199030",
+"voice": "high"
+},
+"àgbàlagbà": {
+"yo": "àgbàlagbà",
+"audio": "content/bank/a635bc607beb.mp3",
+"s": 1.61,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl7165288127686256281",
+"voice": "low"
+},
+"àgbẹ̀": {
+"yo": "àgbẹ̀",
+"audio": "content/bank/e80d1a60bfe9.mp3",
+"s": 0.86,
+"grade": "word",
+"src": "bible",
+"rec": "JAS_005_Verse_004",
+"voice": "low"
+},
+"àkàrà": {
+"yo": "àkàrà",
+"audio": "content/bank/55d4e32127c7.mp3",
+"s": 0.84,
+"grade": "word",
+"src": "bible",
+"rec": "1CO_010_Verse_010",
+"voice": "low"
+},
+"àkísà": {
+"yo": "àkísà",
+"audio": "content/bank/3dd65db53070.mp3",
+"s": 0.63,
+"grade": "word",
+"src": "bible",
+"rec": "PRO_023_Verse_009",
+"voice": "low"
+},
+"àkùkọ": {
+"yo": "àkùkọ",
+"audio": "content/bank/b24941cbf71c.mp3",
+"s": 1.23,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl10028437669231386141",
+"voice": "high"
+},
+"àna": {
+"yo": "àna",
+"audio": "content/bank/640c3588ba11.mp3",
+"s": 0.86,
+"grade": "word",
+"src": "bible",
+"rec": "NEH_013_Verse_016",
+"voice": "low"
+},
+"àpèjẹ": {
+"yo": "àpèjẹ",
+"audio": "content/bank/300ae2a91fa8.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"rec": "ISA_025_Verse_003",
+"voice": "low"
+},
+"àpótí": {
+"yo": "àpótí",
+"audio": "content/bank/9fbdb195ad47.mp3",
+"s": 0.82,
+"grade": "word",
+"src": "bible",
+"rec": "1CH_013_Verse_000",
+"voice": "low"
+},
+"àsáró": {
+"yo": "àsáró",
+"audio": "content/bank/2f424692a832.mp3",
+"s": 0.86,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_07049_00528110335",
+"voice": "high"
+},
+"àsè": {
+"yo": "àsè",
+"audio": "content/bank/5c7b14a32a30.mp3",
+"s": 0.52,
+"grade": "word",
+"src": "bible",
+"rec": "ECC_010_Verse_003",
+"voice": "high"
+},
+"àtẹ́lẹsẹ̀": {
+"yo": "àtẹ́lẹsẹ̀",
+"audio": "content/bank/7f7119bcd9fe.mp3",
+"s": 0.99,
+"grade": "word",
+"src": "bible",
+"rec": "DAN_002_Verse_002",
+"voice": "low"
+},
+"ààrò": {
+"yo": "ààrò",
+"audio": "content/bank/faaacbd5b1d6.mp3",
+"s": 0.76,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_05223_01568584354",
+"voice": "high"
+},
+"àádọ́rin": {
+"yo": "àádọ́rin",
+"audio": "content/bank/f5b4f1c991f1.mp3",
+"s": 0.78,
+"grade": "word",
+"src": "bible",
+"rec": "EXO_038_Verse_004",
+"voice": "low"
+},
+"àádọ́ta": {
+"yo": "àádọ́ta",
+"audio": "content/bank/5847a5361288.mp3",
+"s": 1.22,
+"grade": "word",
+"src": "bible",
+"rec": "2KI_002_Verse_000",
+"voice": "low"
+},
+"àárọ̀": {
+"yo": "àárọ̀",
+"audio": "content/bank/81d7d82aec16.mp3",
+"s": 1.21,
+"grade": "tune",
+"src": "bible",
+"rec": "1CH_016_Verse_006",
+"voice": "low"
+},
+"àṣẹ": {
+"yo": "Àṣẹ.",
+"audio": "content/bank/6d96beac8ee3.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "bible",
+"rec": "EZR_004_Verse_005",
+"voice": "low"
+},
+"ápù": {
+"yo": "ápù",
+"audio": "content/bank/9aec5e84cd32.mp3",
+"s": 0.78,
+"grade": "word",
+"src": "bible",
+"rec": "SNG_002_Verse_004",
+"voice": "high"
+},
+"ìbejì": {
+"yo": "ìbejì",
+"audio": "content/bank/f9fddc7af1f8.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "bible",
+"rec": "GEN_025_Verse_011",
+"voice": "low"
+},
+"ìdájí": {
+"yo": "ìdájí",
+"audio": "content/bank/5d3e3e4ac149.mp3",
+"s": 1.3,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl8049741418227713235",
+"voice": "high"
+},
+"ìgbà ẹ̀ẹ̀rùn": {
+"yo": "ìgbà ẹ̀ẹ̀rùn",
+"audio": "content/bank/937099297e7e.mp3",
+"s": 0.74,
+"grade": "word",
+"src": "bible",
+"rec": "MAT_024_Verse_010",
+"voice": "low"
+},
+"ìgbálẹ̀": {
+"yo": "ìgbálẹ̀",
+"audio": "content/bank/1214222d4522.mp3",
+"s": 0.65,
+"grade": "word",
+"src": "ours",
+"rec": "0697afee-d470-41a7-9a39-4f8c0294d57a",
+"voice": "low"
+},
+"ìgbéyàwó": {
+"yo": "ìgbéyàwó",
+"audio": "content/bank/7eabd30a86af.mp3",
+"s": 1.76,
+"grade": "word",
+"src": "bible",
+"rec": "PSA_045_Verse_002",
+"voice": "high"
+},
+"ìgbín": {
+"yo": "ìgbín",
+"audio": "content/bank/dfefef1ffdb1.mp3",
+"s": 0.77,
+"grade": "word",
+"src": "ours",
+"rec": "6dc40df1-bd8e-43cc-8575-45a18d395f29",
+"voice": "low"
+},
+"ìgò": {
+"yo": "ìgò",
+"audio": "content/bank/16ade4f96886.mp3",
+"s": 0.98,
+"grade": "word",
+"src": "bible",
+"rec": "JER_013_Verse_009",
+"voice": "low"
+},
+"ìlù": {
+"yo": "ìlù",
+"audio": "content/bank/01e72a793418.mp3",
+"s": 1.04,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_08784_01322726195",
+"voice": "low"
+},
+"ìrèké": {
+"yo": "ìrèké",
+"audio": "content/bank/e1cc8f945e9d.mp3",
+"s": 0.69,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_02436_01255834249",
+"voice": "high"
+},
+"ìwé": {
+"yo": "ìwé",
+"audio": "content/bank/529a9a7d5f4c.mp3",
+"s": 0.71,
+"grade": "tune",
+"src": "bible",
+"rec": "EZR_006_Verse_000",
+"voice": "low"
+},
+"ìyàwó": {
+"yo": "ìyàwó",
+"audio": "content/bank/149c2c0ca008.mp3",
+"s": 0.62,
+"grade": "word",
+"src": "ours",
+"rec": "68995b7e-aff0-402d-be57-f2135921c963",
+"voice": "low"
+},
+"ìyálẹ̀ta": {
+"yo": "ìyálẹ̀ta",
+"audio": "content/bank/85b99f61547c.mp3",
+"s": 0.86,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_00295_00564596981",
+"voice": "high"
+},
+"ògiri": {
+"yo": "ògiri",
+"audio": "content/bank/95193cafd0e5.mp3",
+"s": 1.07,
+"grade": "word",
+"src": "bible",
+"rec": "EZR_005_Verse_004",
+"voice": "low"
+},
+"òjò": {
+"yo": "òjò",
+"audio": "content/bank/8d4b2ee92420.mp3",
+"s": 0.52,
+"grade": "tune",
+"src": "bible",
+"rec": "1KI_018_Verse_009",
+"voice": "low"
+},
+"òru": {
+"yo": "òru",
+"audio": "content/bank/c9affe8d9da6.mp3",
+"s": 1.11,
+"grade": "word",
+"src": "bible",
+"rec": "ISA_016_Verse_002",
+"voice": "low"
+},
+"òtútù": {
+"yo": "òtútù",
+"audio": "content/bank/6835a5c2b118.mp3",
+"s": 0.68,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl6126303809129188315",
+"voice": "low"
+},
+"òwìwí": {
+"yo": "òwìwí",
+"audio": "content/bank/0f074472cd4b.mp3",
+"s": 1.2,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl8305148948000256275",
+"voice": "low"
+},
+"ẹ dìde": {
+"yo": "Ẹ dìde!",
+"audio": "content/bank/d082bec61416.mp3",
+"s": 1.0,
+"grade": "word",
+"src": "bible",
+"rec": "ISA_032_Verse_005",
+"voice": "low"
+},
+"ẹ káàárọ̀": {
+"yo": "Ẹ káàárọ̀",
+"audio": "content/bank/261bb91a75eb.mp3",
+"s": 1.65,
+"grade": "word",
+"src": "ours",
+"rec": "04063ede-0956-4301-b221-c49b4cabc225",
+"voice": "low"
+},
+"ẹbí": {
+"yo": "ẹbí",
+"audio": "content/bank/904be5bcb4e6.mp3",
+"s": 0.64,
+"grade": "word",
+"src": "bible",
+"rec": "JER_049_Verse_027",
+"voice": "low"
+},
+"ẹja": {
+"yo": "ẹja",
+"audio": "content/bank/454224e29d49.mp3",
+"s": 1.3,
+"grade": "word",
+"src": "bible",
+"rec": "GEN_009_Verse_001",
+"voice": "low"
+},
+"ẹyin": {
+"yo": "ẹyin",
+"audio": "content/bank/4f814990439f.mp3",
+"s": 0.6,
+"grade": "tune",
+"src": "slr86",
+"rec": "yom_04310_01743306004",
+"voice": "high"
+},
+"ẹ̀fọ́": {
+"yo": "ẹ̀fọ́",
+"audio": "content/bank/0cceb02a4165.mp3",
+"s": 0.72,
+"grade": "tune",
+"src": "fleurs",
+"rec": "fl9749017323732910335",
+"voice": "high"
+},
+"ẹ̀kọ": {
+"yo": "ẹ̀kọ",
+"audio": "content/bank/5d3bd970d266.mp3",
+"s": 0.86,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl15388705119140070086",
+"voice": "low"
+},
+"ẹ̀pà": {
+"yo": "ẹ̀pà",
+"audio": "content/bank/f268d87b9932.mp3",
+"s": 1.06,
+"grade": "word",
+"src": "fleurs",
+"rec": "fl18170620146384860935",
+"voice": "low"
+},
+"ẹ̀rọ ìbánisọ̀rọ̀": {
+"yo": "ẹ̀rọ ìbánisọ̀rọ̀",
+"audio": "content/bank/3a815246d8ce.mp3",
+"s": 1.57,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_04310_00022287278",
+"voice": "low"
+},
+"ẹ̀wà": {
+"yo": "ẹ̀wà",
+"audio": "content/bank/7d4ac453a67f.mp3",
+"s": 0.55,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_01208_01349848651",
+"voice": "low"
+},
+"ọbẹ̀": {
+"yo": "ọbẹ̀",
+"audio": "content/bank/e596980d1e71.mp3",
+"s": 0.47,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_02121_00443892123",
+"voice": "high"
+},
+"ọgọ́rin": {
+"yo": "ọgọ́rin",
+"audio": "content/bank/f08f9080ca78.mp3",
+"s": 1.13,
+"grade": "word",
+"src": "bible",
+"rec": "2CH_026_Verse_000",
+"voice": "low"
+},
+"ọgọ́ta": {
+"yo": "ọgọ́ta",
+"audio": "content/bank/22a714aa33b2.mp3",
+"s": 0.79,
+"grade": "tune",
+"src": "bible",
+"rec": "SNG_006_Verse_009",
+"voice": "high"
+},
+"ọjọ́ ìbí": {
+"yo": "ọjọ́ ìbí",
+"audio": "content/bank/bccf7bbb0416.mp3",
+"s": 0.85,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_07505_01679855606",
+"voice": "high"
+},
+"ọkọ̀ tuntun": {
+"yo": "ọkọ̀ tuntun",
+"audio": "content/bank/8db17681edaa.mp3",
+"s": 0.83,
+"grade": "word",
+"src": "slr86",
+"rec": "yof_02436_01200814924",
+"voice": "high"
+},
+"ọlọ": {
+"yo": "ọlọ",
+"audio": "content/bank/c01adf277a2f.mp3",
+"s": 0.46,
+"grade": "word",
+"src": "bible",
+"rec": "JDG_009_Verse_009",
+"voice": "low"
+},
+"ọmọ": {
+"yo": "ọmọ",
+"audio": "content/bank/7350205749ee.mp3",
+"s": 1.39,
+"grade": "tune",
+"src": "bible",
+"rec": "MRK_002_Verse_013",
+"voice": "low"
+},
+"ọmọ bíbí": {
+"yo": "ọmọ bíbí",
+"audio": "content/bank/cae8cf312406.mp3",
+"s": 0.67,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_03034_01115540083",
+"voice": "low"
+},
+"ọmọbìnrin": {
+"yo": "ọmọbìnrin",
+"audio": "content/bank/813ade046823.mp3",
+"s": 1.18,
+"grade": "tune",
+"src": "bible",
+"rec": "EST_009_Verse_008",
+"voice": "low"
+},
+"ọmọdé": {
+"yo": "ọmọdé",
+"audio": "content/bank/768f3682ffc1.mp3",
+"s": 1.39,
+"grade": "word",
+"src": "bible",
+"rec": "JER_051_Verse_020",
+"voice": "low"
+},
+"ọmọkùnrin": {
+"yo": "ọmọkùnrin",
+"audio": "content/bank/108af11504c0.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "bible",
+"rec": "JER_020_Verse_003",
+"voice": "low"
+},
+"ọtí": {
+"yo": "ọtí",
+"audio": "content/bank/46407178cc6a.mp3",
+"s": 0.69,
+"grade": "word",
+"src": "bible",
+"rec": "2CH_032_Verse_005",
+"voice": "low"
+},
+"ọ̀bọ": {
+"yo": "ọ̀bọ",
+"audio": "content/bank/2c1a36c758c3.mp3",
+"s": 0.64,
+"grade": "word",
+"src": "slr86",
+"rec": "yom_07505_00046942163",
+"voice": "low"
+},
+"ọ̀gbẹ́ni": {
+"yo": "Ọ̀gbẹ́ni",
+"audio": "content/bank/427f6083cecf.mp3",
+"s": 1.18,
+"grade": "tune",
+"src": "slr86",
+"rec": "yom_08421_01180764639",
+"voice": "high"
+},
+"ọ̀rẹ́": {
+"yo": "ọ̀rẹ́",
+"audio": "content/bank/7e68c499d24f.mp3",
+"s": 1.26,
+"grade": "tune",
+"src": "bible",
+"rec": "SNG_001_Verse_003",
+"voice": "high"
+},
+"ọ̀sán": {
+"yo": "ọ̀sán",
+"audio": "content/bank/ec0a30542e8e.mp3",
+"s": 0.62,
+"grade": "word",
+"src": "bible",
+"rec": "1KI_019_Verse_004",
+"voice": "low"
+},
+"adé jókòó": {
+"yo": "Adé, jókòó!",
+"audio": "content/bank/j220c053b36ce.mp3",
+"s": 1.34,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"adé kí lò ń ṣe": {
+"yo": "Adé, kí lò ń ṣe?",
+"audio": "content/bank/jf105d618323f.mp3",
+"s": 1.64,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"adé wá": {
+"yo": "Adé, wá!",
+"audio": "content/bank/j97e51d56b5d4.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ajá funfun": {
+"yo": "ajá funfun",
+"audio": "content/bank/j365f9c06b041.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ajá kékeré": {
+"yo": "Ajá kékeré!",
+"audio": "content/bank/j67f8a985328e.mp3",
+"s": 1.02,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ajá mi dà": {
+"yo": "Ajá mi dà?",
+"audio": "content/bank/j62ef137c2a5a.mp3",
+"s": 0.78,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá mi nìyí inú ajá mi dùn": {
+"yo": "Ajá mi nìyí. Inú ajá mi dùn!",
+"audio": "content/bank/j07b89a2ecd0d.mp3",
+"s": 2.51,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá pupa": {
+"yo": "ajá pupa",
+"audio": "content/bank/j90baf739ab3b.mp3",
+"s": 0.67,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá wo lo fẹ́": {
+"yo": "Ajá wo lo fẹ́?",
+"audio": "content/bank/j4541b7116de8.mp3",
+"s": 1.21,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá wà lábẹ́ igi": {
+"yo": "Ajá wà lábẹ́ igi.",
+"audio": "content/bank/je93c913f1752.mp3",
+"s": 1.11,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá wà lábẹ́ tábìlì": {
+"yo": "Ajá wà lábẹ́ tábìlì.",
+"audio": "content/bank/j1dd6cb0cf702.mp3",
+"s": 1.43,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá wà lórí igi": {
+"yo": "Ajá wà lórí igi.",
+"audio": "content/bank/j4a7a023e7539.mp3",
+"s": 1.93,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá wà lórí tábìlì": {
+"yo": "Ajá wà lórí tábìlì.",
+"audio": "content/bank/j6a5658074d2a.mp3",
+"s": 1.63,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ajá ń fò": {
+"yo": "Ajá ń fò.",
+"audio": "content/bank/j7ce641d254aa.mp3",
+"s": 0.8,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá ń jẹun": {
+"yo": "Ajá ń jẹun.",
+"audio": "content/bank/jc5f49929af34.mp3",
+"s": 0.84,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá ń mu omi": {
+"yo": "Ajá ń mu omi.",
+"audio": "content/bank/jef75c22b4de0.mp3",
+"s": 0.96,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá ń rìn": {
+"yo": "Ajá ń rìn.",
+"audio": "content/bank/j9aea8cb64928.mp3",
+"s": 1.07,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá ń sáré": {
+"yo": "Ajá ń sáré.",
+"audio": "content/bank/j98abcd83a20f.mp3",
+"s": 0.82,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá ń sùn": {
+"yo": "Ajá ń sùn.",
+"audio": "content/bank/j0f7d889d87e9.mp3",
+"s": 0.76,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ajá ńlá": {
+"yo": "Ajá ńlá!",
+"audio": "content/bank/jd83a1341dcc7.mp3",
+"s": 0.91,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"akẹ́kọ̀ọ́ ni": {
+"yo": "Akẹ́kọ̀ọ́ ni.",
+"audio": "content/bank/jd38badfff141.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ayọ̀ kọ iṣẹ́ sínú ìwé": {
+"yo": "Ayọ̀ kọ iṣẹ́ sínú ìwé.",
+"audio": "content/bank/jab8d9a123a0f.mp3",
+"s": 1.89,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"aṣọ dúdú": {
+"yo": "aṣọ dúdú",
+"audio": "content/bank/j2cd5e7bf0892.mp3",
+"s": 0.9,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"aṣọ mi rẹwà púpọ̀": {
+"yo": "Aṣọ mi rẹwà púpọ̀.",
+"audio": "content/bank/jfb7a21718dbd.mp3",
+"s": 1.78,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"aṣọ náà mọ́": {
+"yo": "Aṣọ náà mọ́!",
+"audio": "content/bank/jbdd974c3791c.mp3",
+"s": 1.12,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"aṣọ pupa": {
+"yo": "aṣọ pupa",
+"audio": "content/bank/ja8092ecc76f5.mp3",
+"s": 0.71,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"aṣọ tuntun": {
+"yo": "aṣọ tuntun",
+"audio": "content/bank/j951dde2c49c8.mp3",
+"s": 0.67,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"aṣọ wo lo fẹ́": {
+"yo": "Aṣọ wo lo fẹ́?",
+"audio": "content/bank/ja914efd05286.mp3",
+"s": 1.4,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá": {
+"yo": "bàbá bàbá",
+"audio": "content/bank/ja8ce02b1709a.mp3",
+"s": 0.93,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá mi ń jó": {
+"yo": "Bàbá bàbá mi ń jó.",
+"audio": "content/bank/j49af819ed795.mp3",
+"s": 1.46,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń fò": {
+"yo": "Bàbá bàbá ń fò.",
+"audio": "content/bank/j96dfb1eaf4e2.mp3",
+"s": 1.43,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń fọ aṣọ": {
+"yo": "Bàbá bàbá ń fọ aṣọ.",
+"audio": "content/bank/j4e7faab6895f.mp3",
+"s": 2.42,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń gbá ilé": {
+"yo": "Bàbá bàbá ń gbá ilé.",
+"audio": "content/bank/j427c07cde3a0.mp3",
+"s": 1.67,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń jókòó": {
+"yo": "Bàbá bàbá ń jókòó.",
+"audio": "content/bank/j9e7aa1d12a4e.mp3",
+"s": 1.5,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń ka ìwé": {
+"yo": "Bàbá bàbá ń ka ìwé.",
+"audio": "content/bank/j0fca07f454ec.mp3",
+"s": 1.81,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń kọ": {
+"yo": "Bàbá bàbá ń kọ.",
+"audio": "content/bank/jaea7e76e9434.mp3",
+"s": 1.38,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń kọrin": {
+"yo": "Bàbá bàbá ń kọrin.",
+"audio": "content/bank/j94fee8fa257e.mp3",
+"s": 1.63,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń sùn": {
+"yo": "Bàbá bàbá ń sùn.",
+"audio": "content/bank/j53aab053436b.mp3",
+"s": 1.47,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń sọ̀rọ̀": {
+"yo": "Bàbá bàbá ń sọ̀rọ̀.",
+"audio": "content/bank/j6d19a1b60f1a.mp3",
+"s": 1.64,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá bàbá ń ṣeré": {
+"yo": "Bàbá bàbá ń ṣeré.",
+"audio": "content/bank/j9c8099380b06.mp3",
+"s": 1.59,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá mi ni": {
+"yo": "Bàbá mi ni.",
+"audio": "content/bank/j169c967d21d2.mp3",
+"s": 0.85,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń fò": {
+"yo": "Bàbá ń fò.",
+"audio": "content/bank/jf322c603a214.mp3",
+"s": 0.86,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń fọ aṣọ": {
+"yo": "Bàbá ń fọ aṣọ.",
+"audio": "content/bank/ja681c5073087.mp3",
+"s": 1.85,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń gbá ilé": {
+"yo": "Bàbá ń gbá ilé.",
+"audio": "content/bank/jf3d638618d74.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń gbá ilẹ̀": {
+"yo": "Bàbá ń gbá ilẹ̀.",
+"audio": "content/bank/j34c070a9d1d6.mp3",
+"s": 1.23,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń jó": {
+"yo": "Bàbá ń jó.",
+"audio": "content/bank/j30aebea3843e.mp3",
+"s": 0.8,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń jókòó": {
+"yo": "Bàbá ń jókòó.",
+"audio": "content/bank/j5467fc80bba9.mp3",
+"s": 1.18,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń ka ìwé": {
+"yo": "Bàbá ń ka ìwé.",
+"audio": "content/bank/j22d48f026c2a.mp3",
+"s": 1.24,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń kọ": {
+"yo": "Bàbá ń kọ.",
+"audio": "content/bank/jcb0a978b6fcb.mp3",
+"s": 0.81,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń mu omi": {
+"yo": "Bàbá ń mu omi.",
+"audio": "content/bank/j083749fce688.mp3",
+"s": 1.08,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń pàtẹ́wọ́": {
+"yo": "Bàbá ń pàtẹ́wọ́.",
+"audio": "content/bank/jbdf6e20f8ac3.mp3",
+"s": 1.48,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń sùn": {
+"yo": "Bàbá ń sùn.",
+"audio": "content/bank/jd3f5b9c395f5.mp3",
+"s": 0.98,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàbá ń ṣeré": {
+"yo": "Bàbá ń ṣeré.",
+"audio": "content/bank/j0e6a5858ae41.mp3",
+"s": 1.11,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàtà dúdú": {
+"yo": "bàtà dúdú",
+"audio": "content/bank/j9dfede653a36.mp3",
+"s": 0.88,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàtà dúdú mi dà": {
+"yo": "Bàtà dúdú mi dà?",
+"audio": "content/bank/jfa91d1e1df6a.mp3",
+"s": 1.12,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"bàtà funfun": {
+"yo": "bàtà funfun",
+"audio": "content/bank/j8be5aea75551.mp3",
+"s": 0.91,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàtà náà mọ́": {
+"yo": "Bàtà náà mọ́!",
+"audio": "content/bank/j389ab6ff3f25.mp3",
+"s": 1.2,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bàtà pupa": {
+"yo": "bàtà pupa",
+"audio": "content/bank/j81a74e1844f7.mp3",
+"s": 0.75,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"bí mo bá jí mo máa ń wẹ̀": {
+"yo": "Bí mo bá jí, mo máa ń wẹ̀.",
+"audio": "content/bank/j2a976a68d978.mp3",
+"s": 2.02,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"bí mo bá jẹun mo máa ń mu omi": {
+"yo": "Bí mo bá jẹun, mo máa ń mu omi.",
+"audio": "content/bank/j352c93f108d4.mp3",
+"s": 2.47,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"bí o bá jí kí lo máa ń ṣe": {
+"yo": "Bí o bá jí, kí lo máa ń ṣe?",
+"audio": "content/bank/j160ddb036999.mp3",
+"s": 2.39,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"bí o bá jẹun kí lo máa ń mu": {
+"yo": "Bí o bá jẹun, kí lo máa ń mu?",
+"audio": "content/bank/jbd5162372635.mp3",
+"s": 2.38,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni ebi ń pa mí": {
+"yo": "Bẹ́ẹ̀ni, ebi ń pa mí.",
+"audio": "content/bank/j1c9fc1138c9e.mp3",
+"s": 2.52,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni inú mi dùn": {
+"yo": "Bẹ́ẹ̀ni, inú mi dùn.",
+"audio": "content/bank/j98a0c3c914a4.mp3",
+"s": 2.55,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni jọ̀ọ́": {
+"yo": "Bẹ́ẹ̀ni, jọ̀ọ́!",
+"audio": "content/bank/j34fc6d447695.mp3",
+"s": 2.4,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni mo fẹ́ràn ológbò": {
+"yo": "Bẹ́ẹ̀ni, mo fẹ́ràn ológbò.",
+"audio": "content/bank/jbc8ef1057abf.mp3",
+"s": 3.13,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni mo lè jó": {
+"yo": "Bẹ́ẹ̀ni, mo lè jó!",
+"audio": "content/bank/jb098f5658aa3.mp3",
+"s": 2.4,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni mo ní ajá": {
+"yo": "Bẹ́ẹ̀ni, mo ní ajá.",
+"audio": "content/bank/j87efb2cb23d7.mp3",
+"s": 2.54,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni mo ní ìwé": {
+"yo": "Bẹ́ẹ̀ni, mo ní ìwé.",
+"audio": "content/bank/j113e55ee01b7.mp3",
+"s": 2.46,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni mo ní ṣòkòtò": {
+"yo": "Bẹ́ẹ̀ni, mo ní ṣòkòtò.",
+"audio": "content/bank/j6d56b830bdfc.mp3",
+"s": 2.67,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni mo ní ẹ̀gbọ́n ọkùnrin": {
+"yo": "Bẹ́ẹ̀ni, mo ní ẹ̀gbọ́n ọkùnrin.",
+"audio": "content/bank/j11668c0f460e.mp3",
+"s": 3.28,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni ó dùn": {
+"yo": "Bẹ́ẹ̀ni, ó dùn!",
+"audio": "content/bank/j659215a61da2.mp3",
+"s": 2.17,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni ó gbóná": {
+"yo": "Bẹ́ẹ̀ni, ó gbóná!",
+"audio": "content/bank/jf90f4ed04b7e.mp3",
+"s": 2.22,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni ó lè fò": {
+"yo": "Bẹ́ẹ̀ni, ó lè fò.",
+"audio": "content/bank/j3bbaf2576872.mp3",
+"s": 2.33,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"bẹ́ẹ̀ni ó tóbi": {
+"yo": "Bẹ́ẹ̀ni, ó tóbi.",
+"audio": "content/bank/j3ab60b03c32f.mp3",
+"s": 2.25,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"dáadáa ni": {
+"yo": "Dáadáa ni!",
+"audio": "content/bank/j5eff1a39d8cb.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ehoro ń jẹun": {
+"yo": "Ehoro ń jẹun.",
+"audio": "content/bank/j7cd368e80cb1.mp3",
+"s": 1.06,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ehoro ń mu omi": {
+"yo": "Ehoro ń mu omi.",
+"audio": "content/bank/jec8fd98d2c22.mp3",
+"s": 1.58,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ehoro ń sùn": {
+"yo": "Ehoro ń sùn.",
+"audio": "content/bank/j422b6a311e1b.mp3",
+"s": 1.22,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ejò ni": {
+"yo": "Ejò ni.",
+"audio": "content/bank/jb8e7be8dbfe0.mp3",
+"s": 0.62,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ejò ń sùn": {
+"yo": "Ejò ń sùn.",
+"audio": "content/bank/j923613179a90.mp3",
+"s": 1.13,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"epo pupa": {
+"yo": "epo pupa",
+"audio": "content/bank/jc9608d03bed7.mp3",
+"s": 0.85,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"erin kéré": {
+"yo": "Erin kéré.",
+"audio": "content/bank/j0ced3e15fa1f.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"erin tóbi": {
+"yo": "Erin tóbi.",
+"audio": "content/bank/j1d54d3b1f093.mp3",
+"s": 0.91,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"erin ń fò": {
+"yo": "Erin ń fò.",
+"audio": "content/bank/jdcd77c867c6a.mp3",
+"s": 1.0,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"erin ń jẹun": {
+"yo": "Erin ń jẹun.",
+"audio": "content/bank/j292366030d21.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"erin ń mu omi": {
+"yo": "Erin ń mu omi.",
+"audio": "content/bank/j902c2fe474ae.mp3",
+"s": 1.16,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"erin ń sáré": {
+"yo": "Erin ń sáré.",
+"audio": "content/bank/jaa0cd07d9f96.mp3",
+"s": 1.56,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"erin ń sùn": {
+"yo": "Erin ń sùn.",
+"audio": "content/bank/j98aa645416b7.mp3",
+"s": 0.96,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ wà lábẹ́ igi": {
+"yo": "Ewúrẹ́ wà lábẹ́ igi.",
+"audio": "content/bank/jdee1f037464e.mp3",
+"s": 1.54,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ wà lábẹ́ tábìlì": {
+"yo": "Ewúrẹ́ wà lábẹ́ tábìlì.",
+"audio": "content/bank/j5004c6d8375c.mp3",
+"s": 1.75,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ wà lórí igi": {
+"yo": "Ewúrẹ́ wà lórí igi.",
+"audio": "content/bank/j9a961e4b6aad.mp3",
+"s": 2.25,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ wà lórí tábìlì": {
+"yo": "Ewúrẹ́ wà lórí tábìlì.",
+"audio": "content/bank/j4f808fa1a465.mp3",
+"s": 1.44,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ ń fò": {
+"yo": "Ewúrẹ́ ń fò.",
+"audio": "content/bank/j5b9d66bf00f8.mp3",
+"s": 1.23,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ ń jẹun": {
+"yo": "Ewúrẹ́ ń jẹun.",
+"audio": "content/bank/j3f1c3c0214cf.mp3",
+"s": 1.8,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ ń mu omi": {
+"yo": "Ewúrẹ́ ń mu omi.",
+"audio": "content/bank/j988e84fe6f87.mp3",
+"s": 1.39,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ ń rìn": {
+"yo": "Ewúrẹ́ ń rìn.",
+"audio": "content/bank/jfcb5d84e0c9d.mp3",
+"s": 1.43,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ ń sáré": {
+"yo": "Ewúrẹ́ ń sáré.",
+"audio": "content/bank/jf064a1cace1f.mp3",
+"s": 1.14,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ewúrẹ́ ń sùn": {
+"yo": "Ewúrẹ́ ń sùn.",
+"audio": "content/bank/j9f35df74b2fa.mp3",
+"s": 1.08,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fi iyọ̀ sí i": {
+"yo": "Fi iyọ̀ sí i.",
+"audio": "content/bank/j96d5ffb409b7.mp3",
+"s": 1.07,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fìlà dúdú": {
+"yo": "fìlà dúdú",
+"audio": "content/bank/j8b856b4273e3.mp3",
+"s": 0.88,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"fìlà funfun": {
+"yo": "fìlà funfun",
+"audio": "content/bank/ja5df126db76b.mp3",
+"s": 0.96,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fìlà pupa": {
+"yo": "fìlà pupa",
+"audio": "content/bank/j90ef80e9637c.mp3",
+"s": 0.75,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fìlà ta ni èyí": {
+"yo": "Fìlà ta ni èyí?",
+"audio": "content/bank/j59699dc2a2d0.mp3",
+"s": 1.17,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fún mi ní sálúbàtà": {
+"yo": "Fún mi ní sálúbàtà!",
+"audio": "content/bank/j0b52532e14c0.mp3",
+"s": 1.22,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ kan aṣọ pupa": {
+"yo": "Fọwọ́ kan aṣọ pupa!",
+"audio": "content/bank/j92950b0bdeb2.mp3",
+"s": 1.31,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ kan aṣọ rẹ": {
+"yo": "Fọwọ́ kan aṣọ rẹ!",
+"audio": "content/bank/jf174d017bc21.mp3",
+"s": 1.25,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ kan nǹkan pupa": {
+"yo": "Fọwọ́ kan nǹkan pupa!",
+"audio": "content/bank/j612211162502.mp3",
+"s": 1.28,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ sórí etí": {
+"yo": "Fọwọ́ sórí etí!",
+"audio": "content/bank/j1fe1906bd601.mp3",
+"s": 1.3,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ sórí imú": {
+"yo": "Fọwọ́ sórí imú!",
+"audio": "content/bank/j4a7d869c0d6c.mp3",
+"s": 1.28,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ sórí orí": {
+"yo": "Fọwọ́ sórí orí!",
+"audio": "content/bank/j15d1e651d0d5.mp3",
+"s": 1.39,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ sórí orúnkún": {
+"yo": "Fọwọ́ sórí orúnkún!",
+"audio": "content/bank/j245cb57f394f.mp3",
+"s": 1.84,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ sórí èjìká": {
+"yo": "Fọwọ́ sórí èjìká!",
+"audio": "content/bank/jc2ccbe68023a.mp3",
+"s": 1.41,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"fọwọ́ sórí ìwé rẹ": {
+"yo": "Fọwọ́ sórí ìwé rẹ!",
+"audio": "content/bank/je1caee36bb47.mp3",
+"s": 1.98,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"gbé àpótí yẹn fún mi": {
+"yo": "Gbé àpótí yẹn fún mi.",
+"audio": "content/bank/j6b1368c5f091.mp3",
+"s": 1.39,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"gbé ìkòkò sórí iná": {
+"yo": "Gbé ìkòkò sórí iná.",
+"audio": "content/bank/j6aeec9c2659c.mp3",
+"s": 1.74,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ha ebi ń pa mí": {
+"yo": "Ha, ebi ń pa mí!",
+"audio": "content/bank/jdaf2b97e5746.mp3",
+"s": 1.43,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ife mi dà": {
+"yo": "Ife mi dà?",
+"audio": "content/bank/je3d21ba35e6b.mp3",
+"s": 0.96,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ihò imú": {
+"yo": "ihò imú",
+"audio": "content/bank/jf48eb6012e2d.mp3",
+"s": 0.88,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ilé náà mọ́": {
+"yo": "Ilé náà mọ́!",
+"audio": "content/bank/jb074b5750b5d.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ilẹ̀ àti ọ̀run": {
+"yo": "ilẹ̀ àti ọ̀run",
+"audio": "content/bank/jc1710d18e3db.mp3",
+"s": 1.57,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"imú ni": {
+"yo": "Imú ni.",
+"audio": "content/bank/j1f65e30dda4d.mp3",
+"s": 0.97,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"inú mi bàjẹ́ nítorí pé mo ṣubú": {
+"yo": "Inú mi bàjẹ́, nítorí pé mo ṣubú.",
+"audio": "content/bank/j2049c5fac060.mp3",
+"s": 2.98,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"inú mi dùn nítorí pé ìyá fún mi ní kẹ̀kẹ́": {
+"yo": "Inú mi dùn, nítorí pé ìyá fún mi ní kẹ̀kẹ́!",
+"audio": "content/bank/j46475f18faa0.mp3",
+"s": 2.96,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"inú ń bí mi": {
+"yo": "Inú ń bí mi.",
+"audio": "content/bank/jd1e2111ae2c6.mp3",
+"s": 0.82,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"jẹ gbèsè": {
+"yo": "jẹ gbèsè",
+"audio": "content/bank/j2cd560f27e4f.mp3",
+"s": 0.91,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"jẹ́ kí omi hó": {
+"yo": "Jẹ́ kí omi hó.",
+"audio": "content/bank/j95ca1013da9a.mp3",
+"s": 1.5,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"jọ̀ọ́ fún mi ní omi": {
+"yo": "Jọ̀ọ́, fún mi ní omi.",
+"audio": "content/bank/j96441c0725f6.mp3",
+"s": 3.06,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"jọ̀ọ́ mo fẹ́ omi": {
+"yo": "Jọ̀ọ́, mo fẹ́ omi.",
+"audio": "content/bank/j8a73f82a118e.mp3",
+"s": 2.03,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"káàárọ̀ ọ̀rẹ́ mi": {
+"yo": "Káàárọ̀, ọ̀rẹ́ mi!",
+"audio": "content/bank/j076b77a7f134.mp3",
+"s": 2.49,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"kí lo fẹ́ mu": {
+"yo": "Kí lo fẹ́ mu?",
+"audio": "content/bank/jafe077099160.mp3",
+"s": 1.21,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lo fẹ́ rà": {
+"yo": "Kí lo fẹ́ rà?",
+"audio": "content/bank/j0747d95684b2.mp3",
+"s": 1.01,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lo fẹ́ wọ̀": {
+"yo": "Kí lo fẹ́ wọ̀?",
+"audio": "content/bank/jdffd0c29d3c6.mp3",
+"s": 1.2,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lo fẹ́ràn": {
+"yo": "Kí lo fẹ́ràn?",
+"audio": "content/bank/jcb3e2804d8a1.mp3",
+"s": 0.99,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lo fẹ́ràn láti máa ṣe": {
+"yo": "Kí lo fẹ́ràn láti máa ṣe?",
+"audio": "content/bank/je2c6cf906d34.mp3",
+"s": 1.87,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lo jẹ lánàá": {
+"yo": "Kí lo jẹ lánàá?",
+"audio": "content/bank/ja24781fe1046.mp3",
+"s": 1.76,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"kí lo lè ṣe": {
+"yo": "Kí lo lè ṣe?",
+"audio": "content/bank/j3e74f50795bd.mp3",
+"s": 0.92,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lo rí": {
+"yo": "Kí lo rí?",
+"audio": "content/bank/j2e2bdb9cc36c.mp3",
+"s": 0.89,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lo wọ̀": {
+"yo": "Kí lo wọ̀?",
+"audio": "content/bank/ja80674e48c97.mp3",
+"s": 0.99,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lo ṣe lánàá": {
+"yo": "Kí lo ṣe lánàá?",
+"audio": "content/bank/j5719a8c06a2a.mp3",
+"s": 1.71,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí lò ń ṣe": {
+"yo": "Kí lò ń ṣe?",
+"audio": "content/bank/j007087f113bb.mp3",
+"s": 1.04,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ló wà nínú àpò ìwé": {
+"yo": "Kí ló wà nínú àpò ìwé?",
+"audio": "content/bank/j725e6ebb939f.mp3",
+"s": 2.07,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ló ń ṣe ẹ́": {
+"yo": "Kí ló ń ṣe ẹ́?",
+"audio": "content/bank/j7d16afdaac35.mp3",
+"s": 1.0,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni ajá ń lé": {
+"yo": "Kí ni ajá ń lé?",
+"audio": "content/bank/jffb50a5de2a1.mp3",
+"s": 1.17,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni bàbá rà": {
+"yo": "Kí ni bàbá rà?",
+"audio": "content/bank/j613440edd12d.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"kí ni orúkọ ajá rẹ": {
+"yo": "Kí ni orúkọ ajá rẹ?",
+"audio": "content/bank/jff54d7a3c16b.mp3",
+"s": 1.43,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni orúkọ rẹ": {
+"yo": "Kí ni orúkọ rẹ?",
+"audio": "content/bank/je3ac074434c8.mp3",
+"s": 1.44,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni orúkọ àwọn òbí rẹ": {
+"yo": "Kí ni orúkọ àwọn òbí rẹ?",
+"audio": "content/bank/j06ff98be7f33.mp3",
+"s": 1.55,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni wọ́n ń ṣe": {
+"yo": "Kí ni wọ́n ń ṣe?",
+"audio": "content/bank/jed7566fada2b.mp3",
+"s": 1.15,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni yẹn": {
+"yo": "Kí ni yẹn?",
+"audio": "content/bank/jca99464a0c6c.mp3",
+"s": 0.75,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni èyí": {
+"yo": "Kí ni èyí?",
+"audio": "content/bank/j4fdc911baab1.mp3",
+"s": 1.0,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni ìyá fún ẹ": {
+"yo": "Kí ni ìyá fún ẹ?",
+"audio": "content/bank/j7c6bd3c65908.mp3",
+"s": 2.05,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kí ni ẹranko rẹ ń ṣe": {
+"yo": "Kí ni ẹranko rẹ ń ṣe?",
+"audio": "content/bank/j13f7efee72a6.mp3",
+"s": 1.62,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"kò yé mi": {
+"yo": "Kò yé mi",
+"audio": "content/bank/j7a706e7372fa.mp3",
+"s": 1.19,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"lánàá ebi pa mí": {
+"yo": "Lánàá, ebi pa mí.",
+"audio": "content/bank/jc95d56c057b7.mp3",
+"s": 1.92,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"lánàá mo jó": {
+"yo": "Lánàá, mo jó.",
+"audio": "content/bank/j65313178918f.mp3",
+"s": 1.6,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"lánàá mo jẹ ìrẹsì": {
+"yo": "Lánàá, mo jẹ ìrẹsì.",
+"audio": "content/bank/jeb32e42cba1b.mp3",
+"s": 2.77,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"lánàá ìyá ń fọ aṣọ": {
+"yo": "Lánàá, ìyá ń fọ aṣọ.",
+"audio": "content/bank/j546875f0f301.mp3",
+"s": 2.97,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"lánàá òjò rọ̀": {
+"yo": "Lánàá, òjò rọ̀.",
+"audio": "content/bank/j0fe1d2cf3335.mp3",
+"s": 1.81,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mi ò fẹ́ràn dòdò": {
+"yo": "Mi ò fẹ́ràn dòdò.",
+"audio": "content/bank/j07c56467661c.mp3",
+"s": 2.0,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mi ò fẹ́ràn kẹ̀kẹ́": {
+"yo": "Mi ò fẹ́ràn kẹ̀kẹ́.",
+"audio": "content/bank/j0fede5b17a19.mp3",
+"s": 1.54,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mi ò fẹ́ràn wàrà": {
+"yo": "Mi ò fẹ́ràn wàrà.",
+"audio": "content/bank/je8c948d2340e.mp3",
+"s": 1.29,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mi ò mọ̀": {
+"yo": "Mi ò mọ̀",
+"audio": "content/bank/j8a531878fba0.mp3",
+"s": 0.8,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mi ò ní àbúrò": {
+"yo": "Mi ò ní àbúrò.",
+"audio": "content/bank/j7141486fc19a.mp3",
+"s": 1.28,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo bu omi sínú ife": {
+"yo": "Mo bu omi sínú ife.",
+"audio": "content/bank/j0b288108aeae.mp3",
+"s": 1.49,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo bá yín ní ire": {
+"yo": "Mo bá yín ní ire.",
+"audio": "content/bank/j10732093f910.mp3",
+"s": 1.23,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ ajá kan": {
+"yo": "Mo fẹ́ ajá kan.",
+"audio": "content/bank/j5dcdd74a0777.mp3",
+"s": 1.32,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ ajá pupa": {
+"yo": "Mo fẹ́ ajá pupa.",
+"audio": "content/bank/j7d26dafc6d3b.mp3",
+"s": 1.08,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ aṣọ pupa": {
+"yo": "Mo fẹ́ aṣọ pupa.",
+"audio": "content/bank/j4f3bb8bc5c22.mp3",
+"s": 1.07,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ bàtà mi": {
+"yo": "Mo fẹ́ bàtà mi.",
+"audio": "content/bank/j29a5e83cba1a.mp3",
+"s": 1.01,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ méjì": {
+"yo": "Mo fẹ́ méjì.",
+"audio": "content/bank/jf3eafada54d7.mp3",
+"s": 0.94,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ ra aṣọ pupa": {
+"yo": "Mo fẹ́ ra aṣọ pupa.",
+"audio": "content/bank/j659792d9e28d.mp3",
+"s": 1.25,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ ra bàtà dúdú àti fìlà dúdú": {
+"yo": "Mo fẹ́ ra bàtà dúdú àti fìlà dúdú.",
+"audio": "content/bank/j58fe809d583a.mp3",
+"s": 2.58,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ ra ọ̀gẹ̀dẹ̀": {
+"yo": "Mo fẹ́ ra ọ̀gẹ̀dẹ̀.",
+"audio": "content/bank/jdb05f78e88ba.mp3",
+"s": 1.15,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ ra ọṣẹ": {
+"yo": "Mo fẹ́ ra ọṣẹ.",
+"audio": "content/bank/jc52f5be06042.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ ọṣẹ": {
+"yo": "Mo fẹ́ ọṣẹ.",
+"audio": "content/bank/j7787fba1a9aa.mp3",
+"s": 0.71,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn ajá": {
+"yo": "Mo fẹ́ràn ajá.",
+"audio": "content/bank/j04b5b3065885.mp3",
+"s": 1.21,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn ajá ṣùgbọ́n mi ò fẹ́ràn ejò": {
+"yo": "Mo fẹ́ràn ajá, ṣùgbọ́n mi ò fẹ́ràn ejò.",
+"audio": "content/bank/ja85aa21f9d90.mp3",
+"s": 2.87,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn aṣọ pupa": {
+"yo": "Mo fẹ́ràn aṣọ pupa.",
+"audio": "content/bank/jded07b188cf4.mp3",
+"s": 1.65,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn aṣọ tuntun": {
+"yo": "Mo fẹ́ràn aṣọ tuntun.",
+"audio": "content/bank/j1a9d85dfe11e.mp3",
+"s": 1.17,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn kẹ̀kẹ́": {
+"yo": "Mo fẹ́ràn kẹ̀kẹ́.",
+"audio": "content/bank/jf34ff3e75a1f.mp3",
+"s": 0.98,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn láti máa jẹun": {
+"yo": "Mo fẹ́ràn láti máa jẹun.",
+"audio": "content/bank/jef88731430e8.mp3",
+"s": 1.57,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn láti máa ṣeré": {
+"yo": "Mo fẹ́ràn láti máa ṣeré.",
+"audio": "content/bank/j1cdabeac308e.mp3",
+"s": 1.83,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn ìrẹsì": {
+"yo": "Mo fẹ́ràn ìrẹsì.",
+"audio": "content/bank/jdf07adf5cad5.mp3",
+"s": 1.45,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn ìyá mi mo lè ka ìwé": {
+"yo": "Mo fẹ́ràn ìyá mi. Mo lè ka ìwé.",
+"audio": "content/bank/j5190adf085c9.mp3",
+"s": 2.46,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn ìyá mi ìyá mi ń dáná": {
+"yo": "Mo fẹ́ràn ìyá mi. Ìyá mi ń dáná.",
+"audio": "content/bank/jfbe304b73700.mp3",
+"s": 2.58,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo fẹ́ràn ìyá ìyá mi": {
+"yo": "Mo fẹ́ràn ìyá ìyá mi.",
+"audio": "content/bank/je4a0725c1a73.mp3",
+"s": 1.76,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo jó": {
+"yo": "Mo jó.",
+"audio": "content/bank/j6deafda2fcb5.mp3",
+"s": 0.47,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo ní ajá méjì": {
+"yo": "Mo ní ajá méjì.",
+"audio": "content/bank/je79b0da0c8bf.mp3",
+"s": 1.43,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo ní imú kan": {
+"yo": "Mo ní imú kan.",
+"audio": "content/bank/j4269e195b49e.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo ní ojú kan": {
+"yo": "Mo ní ojú kan.",
+"audio": "content/bank/j20f22a05f1db.mp3",
+"s": 1.14,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo ní ojú méjì": {
+"yo": "Mo ní ojú méjì.",
+"audio": "content/bank/j138085fb07f4.mp3",
+"s": 1.48,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo ní àbúrò kan": {
+"yo": "Mo ní àbúrò kan.",
+"audio": "content/bank/ja780008d67c2.mp3",
+"s": 1.66,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo ní àbúrò méjì": {
+"yo": "Mo ní àbúrò méjì.",
+"audio": "content/bank/j799d0f88997d.mp3",
+"s": 1.86,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo ní ìwé kan": {
+"yo": "Mo ní ìwé kan.",
+"audio": "content/bank/ja3aab7b7354c.mp3",
+"s": 0.76,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo ní ìwé ẹ jẹ́ ká jó": {
+"yo": "Mo ní ìwé. Ẹ jẹ́ ká jó!",
+"audio": "content/bank/j04e728525dd3.mp3",
+"s": 2.05,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo ní ṣíbí méjì": {
+"yo": "Mo ní ṣíbí méjì.",
+"audio": "content/bank/je91c2f693906.mp3",
+"s": 1.37,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo rí ajá": {
+"yo": "Mo rí ajá.",
+"audio": "content/bank/j33ae7c04db6f.mp3",
+"s": 0.99,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo rí aṣọ pupa": {
+"yo": "Mo rí aṣọ pupa.",
+"audio": "content/bank/j814cac2e088a.mp3",
+"s": 0.94,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo rí ejò": {
+"yo": "Mo rí ejò!",
+"audio": "content/bank/jd0b5f537a3c6.mp3",
+"s": 1.11,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo rí òjò níbo ló wà": {
+"yo": "Mo rí òjò. Níbo ló wà?",
+"audio": "content/bank/jbd6dc17745bd.mp3",
+"s": 1.88,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo rí òwìwí": {
+"yo": "Mo rí òwìwí.",
+"audio": "content/bank/j03fe96b5d1a7.mp3",
+"s": 1.64,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo rí ọrùn": {
+"yo": "Mo rí ọrùn!",
+"audio": "content/bank/j479915a5bc1a.mp3",
+"s": 0.9,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo wọ aṣọ pupa": {
+"yo": "Mo wọ aṣọ pupa.",
+"audio": "content/bank/j3e467e94b6df.mp3",
+"s": 1.19,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo wọ ṣòkòtò": {
+"yo": "Mo wọ ṣòkòtò.",
+"audio": "content/bank/jac8069568320.mp3",
+"s": 1.49,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mo wọ ṣòkòtò àti bàtà": {
+"yo": "Mo wọ ṣòkòtò àti bàtà.",
+"audio": "content/bank/j540b8462bfdf.mp3",
+"s": 1.6,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mo ṣubú orúnkún mi ń dùn mí": {
+"yo": "Mo ṣubú. Orúnkún mi ń dùn mí.",
+"audio": "content/bank/jc5c658f948a4.mp3",
+"s": 2.76,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"màmá fẹ́ràn dòdò": {
+"yo": "Màmá fẹ́ràn dòdò.",
+"audio": "content/bank/j9e9c8abc5bd8.mp3",
+"s": 1.81,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"màá ṣeré lọ́la": {
+"yo": "Màá ṣeré lọ́la.",
+"audio": "content/bank/j7cee99f1a03c.mp3",
+"s": 1.74,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"má bínú": {
+"yo": "Má bínú!",
+"audio": "content/bank/jceb96046e543.mp3",
+"s": 0.57,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mélòó ni": {
+"yo": "Mélòó ni?",
+"audio": "content/bank/jf5d4e25f0920.mp3",
+"s": 0.68,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń bọ̀ láti ilé ìdáná": {
+"yo": "Mò ń bọ̀ láti ilé ìdáná.",
+"audio": "content/bank/j57e4f22b1692.mp3",
+"s": 2.21,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń bọ̀ láti ilé ìwé": {
+"yo": "Mò ń bọ̀ láti ilé ìwé.",
+"audio": "content/bank/j6864e6d87661.mp3",
+"s": 1.77,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń bọ̀ láti ọjà": {
+"yo": "Mò ń bọ̀ láti ọjà.",
+"audio": "content/bank/j952a7b623df4.mp3",
+"s": 1.33,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń jó": {
+"yo": "Mò ń jó.",
+"audio": "content/bank/j0d06b4678388.mp3",
+"s": 0.59,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mò ń jó òjìji mi náà ń jó": {
+"yo": "Mò ń jó, òjìji mi náà ń jó.",
+"audio": "content/bank/j532b81bdc45f.mp3",
+"s": 2.15,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń jẹ ìrẹsì": {
+"yo": "Mò ń jẹ ìrẹsì.",
+"audio": "content/bank/j15db5e1c9be9.mp3",
+"s": 1.64,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mò ń jẹun": {
+"yo": "Mò ń jẹun.",
+"audio": "content/bank/jb670506ecf08.mp3",
+"s": 0.73,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń jẹun nítorí pé ebi ń pa mí": {
+"yo": "Mò ń jẹun, nítorí pé ebi ń pa mí.",
+"audio": "content/bank/j3c3c44cac6cc.mp3",
+"s": 2.51,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń ka owó": {
+"yo": "Mò ń ka owó.",
+"audio": "content/bank/j252e6c0bf401.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń ka ìwé": {
+"yo": "Mò ń ka ìwé.",
+"audio": "content/bank/j9d089a0d817b.mp3",
+"s": 0.8,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń kọrin": {
+"yo": "Mò ń kọrin!",
+"audio": "content/bank/jd3b82eaf07d7.mp3",
+"s": 0.75,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń lọ sí ilé ìwé": {
+"yo": "Mò ń lọ sí ilé ìwé.",
+"audio": "content/bank/j97f707a6fa94.mp3",
+"s": 1.61,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mò ń lọ sí ọjà": {
+"yo": "Mò ń lọ sí ọjà.",
+"audio": "content/bank/j60815f93b6f4.mp3",
+"s": 1.16,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mò ń lọ sí ọjà ó dàbọ̀": {
+"yo": "Mò ń lọ sí ọjà. Ó dàbọ̀!",
+"audio": "content/bank/j86b727de358e.mp3",
+"s": 2.23,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mò ń mu omi": {
+"yo": "Mò ń mu omi.",
+"audio": "content/bank/j7a57011f84d5.mp3",
+"s": 0.89,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń mu wàrà": {
+"yo": "Mò ń mu wàrà.",
+"audio": "content/bank/je525ab7d5c5c.mp3",
+"s": 0.81,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mò ń ronú": {
+"yo": "Mò ń ronú",
+"audio": "content/bank/jfebf2ce5b4b7.mp3",
+"s": 0.84,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mú ife wá": {
+"yo": "Mú ife wá!",
+"audio": "content/bank/j0e397683ad77.mp3",
+"s": 0.97,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"mú nǹkan pupa wá": {
+"yo": "Mú nǹkan pupa wá!",
+"audio": "content/bank/jb78f001f05db.mp3",
+"s": 1.18,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mú àwo wá": {
+"yo": "Mú àwo wá!",
+"audio": "content/bank/j70e1a22ac1f7.mp3",
+"s": 0.87,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"mú ìwé wá": {
+"yo": "Mú ìwé wá!",
+"audio": "content/bank/j12383b44309c.mp3",
+"s": 0.69,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ní ìrọ̀lẹ́": {
+"yo": "ní ìrọ̀lẹ́",
+"audio": "content/bank/j8fdb4d3eb2e8.mp3",
+"s": 0.75,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"níbo lo ti wá": {
+"yo": "Níbo lo ti wá?",
+"audio": "content/bank/j21226682716c.mp3",
+"s": 1.37,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"níbo lo ti ń bọ̀": {
+"yo": "Níbo lo ti ń bọ̀?",
+"audio": "content/bank/je4321680d034.mp3",
+"s": 1.31,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"níbo lò ń lọ": {
+"yo": "Níbo lò ń lọ?",
+"audio": "content/bank/jec3dbc15aba7.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"níbo ni bàtà pupa wà": {
+"yo": "Níbo ni bàtà pupa wà?",
+"audio": "content/bank/j8365f99e6dca.mp3",
+"s": 1.44,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"níbo ni ìwé wà": {
+"yo": "Níbo ni ìwé wà?",
+"audio": "content/bank/j41bee0c5ef03.mp3",
+"s": 1.14,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ojú mélòó lo ní": {
+"yo": "Ojú mélòó lo ní?",
+"audio": "content/bank/j4eefd2634e52.mp3",
+"s": 1.14,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ológbò wà lábẹ́ igi": {
+"yo": "Ológbò wà lábẹ́ igi.",
+"audio": "content/bank/j9ac695c01790.mp3",
+"s": 2.0,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ológbò wà lábẹ́ tábìlì": {
+"yo": "Ológbò wà lábẹ́ tábìlì.",
+"audio": "content/bank/j3ee9a58015a3.mp3",
+"s": 2.44,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ológbò wà lórí igi": {
+"yo": "Ológbò wà lórí igi.",
+"audio": "content/bank/jc58cf0592f2b.mp3",
+"s": 1.98,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ológbò wà lórí tábìlì": {
+"yo": "Ológbò wà lórí tábìlì.",
+"audio": "content/bank/jbdd40bf1f2b1.mp3",
+"s": 1.92,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ológbò ń fò": {
+"yo": "Ológbò ń fò.",
+"audio": "content/bank/jb067bc4fd4dc.mp3",
+"s": 0.94,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ológbò ń jẹun": {
+"yo": "Ológbò ń jẹun.",
+"audio": "content/bank/ja691b25a0cbe.mp3",
+"s": 1.96,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ológbò ń mu omi": {
+"yo": "Ológbò ń mu omi.",
+"audio": "content/bank/j7c4e772a03cf.mp3",
+"s": 1.71,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ológbò ń sùn": {
+"yo": "Ológbò ń sùn.",
+"audio": "content/bank/jafbbf28c780a.mp3",
+"s": 1.35,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"olùkọ́ fi ara ti ògiri": {
+"yo": "Olùkọ́ fi ara ti ògiri.",
+"audio": "content/bank/jb11f05ca52ef.mp3",
+"s": 2.12,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"olùkọ́ fún mi ní ìwé": {
+"yo": "Olùkọ́ fún mi ní ìwé.",
+"audio": "content/bank/j01e31f6e9d52.mp3",
+"s": 1.94,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"olùkọ́ fún un ní bàtà": {
+"yo": "Olùkọ́ fún un ní bàtà.",
+"audio": "content/bank/jb6f071373204.mp3",
+"s": 1.66,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"olùkọ́ fún wa ní bàtà": {
+"yo": "Olùkọ́ fún wa ní bàtà.",
+"audio": "content/bank/jecd1e308ba9f.mp3",
+"s": 1.76,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"olùkọ́ fún ẹ ní aṣọ": {
+"yo": "Olùkọ́ fún ẹ ní aṣọ.",
+"audio": "content/bank/j2e007498229f.mp3",
+"s": 2.59,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"olùkọ́ fún ẹ ní bàtà": {
+"yo": "Olùkọ́ fún ẹ ní bàtà.",
+"audio": "content/bank/j1a9197858f9d.mp3",
+"s": 2.68,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"olùkọ́ ni": {
+"yo": "Olùkọ́ ni.",
+"audio": "content/bank/j0dd9529ea6d7.mp3",
+"s": 0.92,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"omi wà nínú garawa": {
+"yo": "Omi wà nínú garawa.",
+"audio": "content/bank/j6f0eef0811a0.mp3",
+"s": 1.3,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ooru máa ń mú": {
+"yo": "Ooru máa ń mú.",
+"audio": "content/bank/j7f261eba493f.mp3",
+"s": 1.02,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ooru ń mú mi": {
+"yo": "Ooru ń mú mi.",
+"audio": "content/bank/je10f03c48d4a.mp3",
+"s": 1.06,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ooru ń mú mi nítorí pé oòrùn ń ràn": {
+"yo": "Ooru ń mú mi, nítorí pé oòrùn ń ràn.",
+"audio": "content/bank/je4ef4e36a560.mp3",
+"s": 2.79,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oorun ń kùn mí": {
+"yo": "Oorun ń kùn mí.",
+"audio": "content/bank/j69beae64119d.mp3",
+"s": 0.81,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"orúkọ mi ni adé": {
+"yo": "Orúkọ mi ni Adé.",
+"audio": "content/bank/j21aec9b84387.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oyè jíjẹ": {
+"yo": "oyè jíjẹ",
+"audio": "content/bank/j55d189a151b0.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oòrùn máa ń ràn": {
+"yo": "Oòrùn máa ń ràn.",
+"audio": "content/bank/j95e0b1dbd00f.mp3",
+"s": 0.98,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oúnjẹ alẹ́": {
+"yo": "oúnjẹ alẹ́",
+"audio": "content/bank/j325e136aed1b.mp3",
+"s": 0.52,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oúnjẹ mi wà nínú abọ́": {
+"yo": "Oúnjẹ mi wà nínú abọ́.",
+"audio": "content/bank/j3ad86ddf6152.mp3",
+"s": 2.42,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oúnjẹ àárọ̀": {
+"yo": "oúnjẹ àárọ̀",
+"audio": "content/bank/j31496f1bc9d0.mp3",
+"s": 1.6,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oṣù méjìlá wà nínú ọdún kan": {
+"yo": "Oṣù méjìlá wà nínú ọdún kan.",
+"audio": "content/bank/j6ce8f24e9963.mp3",
+"s": 2.36,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oṣù wo ni wọ́n bí ọ": {
+"yo": "Oṣù wo ni wọ́n bí ọ?",
+"audio": "content/bank/jbec7b116283a.mp3",
+"s": 1.62,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"oṣù ọ̀pẹ ni": {
+"yo": "Oṣù Ọ̀pẹ ni.",
+"audio": "content/bank/ja0322ddddbbb.mp3",
+"s": 1.13,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"pẹ̀lẹ́ mi ò ní omi": {
+"yo": "Pẹ̀lẹ́, mi ò ní omi.",
+"audio": "content/bank/jc57fb2f04397.mp3",
+"s": 2.02,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá ebi ń pa mí": {
+"yo": "Rárá, ebi ń pa mí!",
+"audio": "content/bank/jf2397895d8c4.mp3",
+"s": 1.84,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá inú mi bàjẹ́": {
+"yo": "Rárá, inú mi bàjẹ́.",
+"audio": "content/bank/j5a15bb8f4f06.mp3",
+"s": 1.81,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá inú ń bí mi": {
+"yo": "Rárá, inú ń bí mi.",
+"audio": "content/bank/j6ded3dc72799.mp3",
+"s": 1.77,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá kò dùn": {
+"yo": "Rárá, kò dùn!",
+"audio": "content/bank/j1cb78296bef9.mp3",
+"s": 1.42,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá kò gbà": {
+"yo": "Rárá, kò gbà.",
+"audio": "content/bank/j4e5b93c60fcb.mp3",
+"s": 1.45,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá kò lè fò": {
+"yo": "Rárá, kò lè fò.",
+"audio": "content/bank/jba3c3db5a7a1.mp3",
+"s": 1.58,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá mi ò fẹ́ràn ológbò": {
+"yo": "Rárá, mi ò fẹ́ràn ológbò.",
+"audio": "content/bank/j3626b4e8b03e.mp3",
+"s": 2.86,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"rárá mi ò ní ṣòkòtò": {
+"yo": "Rárá, mi ò ní ṣòkòtò.",
+"audio": "content/bank/j230380f69cb4.mp3",
+"s": 2.01,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá mi ò ní ẹ̀gbọ́n ọkùnrin": {
+"yo": "Rárá, mi ò ní ẹ̀gbọ́n ọkùnrin.",
+"audio": "content/bank/jed020d58658c.mp3",
+"s": 2.52,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá mo fẹ́ ajá": {
+"yo": "Rárá, mo fẹ́ ajá!",
+"audio": "content/bank/j85b43bb6c504.mp3",
+"s": 2.07,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá o ṣe é": {
+"yo": "Rárá, o ṣe é.",
+"audio": "content/bank/j0c7e9c453224.mp3",
+"s": 1.49,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá oòrùn ń ràn": {
+"yo": "Rárá, oòrùn ń ràn.",
+"audio": "content/bank/j3f2e265ba875.mp3",
+"s": 1.83,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá ó kéré": {
+"yo": "Rárá, ó kéré.",
+"audio": "content/bank/j6aa56324c43e.mp3",
+"s": 1.72,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá ó rẹ̀ mí": {
+"yo": "Rárá, ó rẹ̀ mí.",
+"audio": "content/bank/j1bfd5802c416.mp3",
+"s": 1.63,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"rárá ó tutù": {
+"yo": "Rárá, ó tutù.",
+"audio": "content/bank/j8536bde04483.mp3",
+"s": 1.67,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ta lo fẹ́ràn": {
+"yo": "Ta lo fẹ́ràn?",
+"audio": "content/bank/jcd7a57558453.mp3",
+"s": 1.12,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ta ni yẹn": {
+"yo": "Ta ni yẹn?",
+"audio": "content/bank/jecb7c65d0219.mp3",
+"s": 1.12,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"tìrẹ ni": {
+"yo": "Tìrẹ ni!",
+"audio": "content/bank/jca5fc2855624.mp3",
+"s": 0.68,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"tí ó bá le jù fi omi díẹ̀ sí i": {
+"yo": "Tí ó bá le jù, fi omi díẹ̀ sí i.",
+"audio": "content/bank/j8400cc0bd0db.mp3",
+"s": 2.59,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"wàrà ni": {
+"yo": "Wàrà ni.",
+"audio": "content/bank/j083fa44521d8.mp3",
+"s": 0.62,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"wàrà ò sí lónìí wàrà wà lọ́la": {
+"yo": "Wàrà ò sí lónìí, wàrà wà lọ́la.",
+"audio": "content/bank/j4041882a7792.mp3",
+"s": 3.17,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"wọ́n wà lábẹ́ àga": {
+"yo": "Wọ́n wà lábẹ́ àga.",
+"audio": "content/bank/j86256f3b8a38.mp3",
+"s": 1.22,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"wọ́n ń jó": {
+"yo": "Wọ́n ń jó.",
+"audio": "content/bank/jd3ce286ac0ef.mp3",
+"s": 0.81,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"wọ́n ń jẹun": {
+"yo": "Wọ́n ń jẹun.",
+"audio": "content/bank/j6eff09bf3424.mp3",
+"s": 0.76,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"à ń jó": {
+"yo": "À ń jó.",
+"audio": "content/bank/j10d3464c16cc.mp3",
+"s": 0.47,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"àbúrò mi ń ṣeré": {
+"yo": "Àbúrò mi ń ṣeré.",
+"audio": "content/bank/j38cac00b5605.mp3",
+"s": 1.35,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"àbúrò mélòó lo ní": {
+"yo": "Àbúrò mélòó lo ní?",
+"audio": "content/bank/j528485319a5a.mp3",
+"s": 1.27,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"àbúrò obìnrin": {
+"yo": "àbúrò obìnrin",
+"audio": "content/bank/j7d9beb309333.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"àdàbà lè fò": {
+"yo": "Àdàbà lè fò.",
+"audio": "content/bank/j54958158894e.mp3",
+"s": 0.93,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"àdàbà ń fò": {
+"yo": "Àdàbà ń fò.",
+"audio": "content/bank/jbf5b82dd0ddb.mp3",
+"s": 0.94,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"àdán ń fò": {
+"yo": "Àdán ń fò.",
+"audio": "content/bank/jdc46705b67a8.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"àgbàrá òjò": {
+"yo": "àgbàrá òjò",
+"audio": "content/bank/jb00d6532b35d.mp3",
+"s": 0.89,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"àpò ìwé": {
+"yo": "àpò ìwé",
+"audio": "content/bank/jb04fed00fe94.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"àwọn àna mi nìyí": {
+"yo": "Àwọn àna mi nìyí.",
+"audio": "content/bank/j7c1e9aba8a4a.mp3",
+"s": 1.69,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"àwọn òbí mi nìyí": {
+"yo": "Àwọn òbí mi nìyí.",
+"audio": "content/bank/j8f99d403a8dd.mp3",
+"s": 1.84,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"èjìká mi ń dùn mí": {
+"yo": "Èjìká mi ń dùn mí.",
+"audio": "content/bank/jaccc9a73ea20.mp3",
+"s": 1.45,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"èwo lo fẹ́ràn": {
+"yo": "Èwo lo fẹ́ràn?",
+"audio": "content/bank/j8715fcb52cb3.mp3",
+"s": 1.27,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìgbà òjò": {
+"yo": "ìgbà òjò",
+"audio": "content/bank/j1d34664a0ed8.mp3",
+"s": 0.65,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìjàpá ń fò": {
+"yo": "Ìjàpá ń fò.",
+"audio": "content/bank/j06feb023a9c5.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìjàpá ń mu omi": {
+"yo": "Ìjàpá ń mu omi.",
+"audio": "content/bank/j24e383cc7370.mp3",
+"s": 1.19,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìjàpá ń sùn": {
+"yo": "Ìjàpá ń sùn.",
+"audio": "content/bank/j45f85d7d819b.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìka ẹsẹ̀": {
+"yo": "ìka ẹsẹ̀",
+"audio": "content/bank/je7006245104a.mp3",
+"s": 0.77,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìrẹsì ta ni": {
+"yo": "Ìrẹsì ta ni?",
+"audio": "content/bank/jdba2751ca3fd.mp3",
+"s": 1.07,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìwé mi dà": {
+"yo": "Ìwé mi dà?",
+"audio": "content/bank/j7a56c7fa6676.mp3",
+"s": 0.85,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìwé mélòó lo ní": {
+"yo": "Ìwé mélòó lo ní?",
+"audio": "content/bank/jcd69fc69366c.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìwé rẹ rèé": {
+"yo": "Ìwé rẹ rèé!",
+"audio": "content/bank/j53a5b8d162fc.mp3",
+"s": 1.23,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìwé ta ni": {
+"yo": "Ìwé ta ni?",
+"audio": "content/bank/jcdfc57246e4f.mp3",
+"s": 0.83,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìwé ta ni èyí": {
+"yo": "Ìwé ta ni èyí?",
+"audio": "content/bank/je1388a70156d.mp3",
+"s": 1.77,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìwé wà lórí tábìlì": {
+"yo": "Ìwé wà lórí tábìlì.",
+"audio": "content/bank/j57d9c350dcd1.mp3",
+"s": 1.46,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìwé wà nínú àpò ìwé": {
+"yo": "Ìwé wà nínú àpò ìwé.",
+"audio": "content/bank/jc98db20efedf.mp3",
+"s": 1.79,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìwé ìyá": {
+"yo": "Ìwé ìyá!",
+"audio": "content/bank/j3a08c94d90a8.mp3",
+"s": 0.87,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìwé ìyá ni": {
+"yo": "Ìwé ìyá ni.",
+"audio": "content/bank/jdcda2c05dd02.mp3",
+"s": 1.07,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìyàwó ń dáná": {
+"yo": "Ìyàwó ń dáná.",
+"audio": "content/bank/jb4b81884f612.mp3",
+"s": 1.04,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyàwó ẹ̀gbọ́n mi nìyí": {
+"yo": "Ìyàwó ẹ̀gbọ́n mi nìyí.",
+"audio": "content/bank/jc258ffbb26d3.mp3",
+"s": 1.84,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá fún mi ní aṣọ": {
+"yo": "Ìyá fún mi ní aṣọ.",
+"audio": "content/bank/j2121f5e146a6.mp3",
+"s": 1.39,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá fún mi ní àkàrà": {
+"yo": "Ìyá fún mi ní àkàrà.",
+"audio": "content/bank/j69df7d57be03.mp3",
+"s": 1.54,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá fún mi ní ìwé": {
+"yo": "Ìyá fún mi ní ìwé.",
+"audio": "content/bank/j8a711b9cd9d4.mp3",
+"s": 1.68,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìyá mi ń dáná": {
+"yo": "Ìyá mi ń dáná.",
+"audio": "content/bank/je0581229cb01.mp3",
+"s": 1.17,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ra àpò ìwé tuntun fún mi": {
+"yo": "Ìyá ra àpò ìwé tuntun fún mi.",
+"audio": "content/bank/jbf20394bd362.mp3",
+"s": 2.22,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìyá ra ìgbálẹ̀": {
+"yo": "Ìyá ra ìgbálẹ̀.",
+"audio": "content/bank/j7eafc9b06a54.mp3",
+"s": 1.63,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá": {
+"yo": "ìyá ìyá",
+"audio": "content/bank/j3c0c9398cb5e.mp3",
+"s": 0.71,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń dáná": {
+"yo": "Ìyá ìyá ń dáná.",
+"audio": "content/bank/j07e665885d0d.mp3",
+"s": 1.17,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń fò": {
+"yo": "Ìyá ìyá ń fò.",
+"audio": "content/bank/j803d7ef6a3ca.mp3",
+"s": 1.18,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń fọ aṣọ": {
+"yo": "Ìyá ìyá ń fọ aṣọ.",
+"audio": "content/bank/j27b2342c1825.mp3",
+"s": 1.35,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń gbá ilé": {
+"yo": "Ìyá ìyá ń gbá ilé.",
+"audio": "content/bank/j2747834e6a39.mp3",
+"s": 1.38,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń jẹun": {
+"yo": "Ìyá ìyá ń jẹun.",
+"audio": "content/bank/j47899962f8ff.mp3",
+"s": 1.26,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń ka ìwé": {
+"yo": "Ìyá ìyá ń ka ìwé.",
+"audio": "content/bank/j8383512581f8.mp3",
+"s": 1.27,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń kọ": {
+"yo": "Ìyá ìyá ń kọ.",
+"audio": "content/bank/jd8a8c859ba15.mp3",
+"s": 0.94,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń kọrin": {
+"yo": "Ìyá ìyá ń kọrin.",
+"audio": "content/bank/j97f575f3074f.mp3",
+"s": 1.23,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń mu omi": {
+"yo": "Ìyá ìyá ń mu omi.",
+"audio": "content/bank/j8c84be7aef00.mp3",
+"s": 1.34,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń pàtẹ́wọ́": {
+"yo": "Ìyá ìyá ń pàtẹ́wọ́.",
+"audio": "content/bank/j4821d2baac09.mp3",
+"s": 1.62,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń rìn": {
+"yo": "Ìyá ìyá ń rìn.",
+"audio": "content/bank/j3b0bf8e877ef.mp3",
+"s": 1.38,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń sáré": {
+"yo": "Ìyá ìyá ń sáré.",
+"audio": "content/bank/j69737def65d3.mp3",
+"s": 1.09,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń sùn": {
+"yo": "Ìyá ìyá ń sùn.",
+"audio": "content/bank/j9a865ab14ffa.mp3",
+"s": 1.14,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ìyá ń sọ̀rọ̀": {
+"yo": "Ìyá ìyá ń sọ̀rọ̀.",
+"audio": "content/bank/j801077197ce6.mp3",
+"s": 1.06,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń dáná": {
+"yo": "Ìyá ń dáná.",
+"audio": "content/bank/j6cffd85857e1.mp3",
+"s": 0.83,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń fò": {
+"yo": "Ìyá ń fò.",
+"audio": "content/bank/j87567a07c596.mp3",
+"s": 0.83,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń fọ aṣọ": {
+"yo": "Ìyá ń fọ aṣọ.",
+"audio": "content/bank/j8576cf148503.mp3",
+"s": 1.85,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń fọ garawa": {
+"yo": "Ìyá ń fọ garawa.",
+"audio": "content/bank/jfe16723c0ac3.mp3",
+"s": 0.94,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń gbá ilé": {
+"yo": "Ìyá ń gbá ilé.",
+"audio": "content/bank/j3238271f6a32.mp3",
+"s": 1.06,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń jó": {
+"yo": "Ìyá ń jó.",
+"audio": "content/bank/j5b375aab973f.mp3",
+"s": 1.26,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń jókòó": {
+"yo": "Ìyá ń jókòó.",
+"audio": "content/bank/jd4b1709833e2.mp3",
+"s": 0.9,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń jẹun": {
+"yo": "Ìyá ń jẹun.",
+"audio": "content/bank/j59cc176fdde1.mp3",
+"s": 1.48,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń ka ìwé": {
+"yo": "Ìyá ń ka ìwé.",
+"audio": "content/bank/jef21a2287a59.mp3",
+"s": 0.92,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń kọ": {
+"yo": "Ìyá ń kọ.",
+"audio": "content/bank/jdb4e12d96036.mp3",
+"s": 0.6,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń kọrin": {
+"yo": "Ìyá ń kọrin.",
+"audio": "content/bank/jadb34889e137.mp3",
+"s": 0.89,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń mu omi": {
+"yo": "Ìyá ń mu omi.",
+"audio": "content/bank/j2ef494693ecc.mp3",
+"s": 0.99,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń pàtẹ́wọ́": {
+"yo": "Ìyá ń pàtẹ́wọ́.",
+"audio": "content/bank/jc0f85f64f613.mp3",
+"s": 1.28,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń rìn": {
+"yo": "Ìyá ń rìn.",
+"audio": "content/bank/j3fe40f7cb230.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń sáré": {
+"yo": "Ìyá ń sáré.",
+"audio": "content/bank/j4319eda75a32.mp3",
+"s": 0.85,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń sùn": {
+"yo": "Ìyá ń sùn.",
+"audio": "content/bank/j42351ae226a6.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń sọ̀rọ̀": {
+"yo": "Ìyá ń sọ̀rọ̀.",
+"audio": "content/bank/j8c86185c0544.mp3",
+"s": 0.88,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń ṣeré": {
+"yo": "Ìyá ń ṣeré.",
+"audio": "content/bank/j2eb49580a664.mp3",
+"s": 1.02,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ìyá ń ṣí fèrèsé": {
+"yo": "Ìyá ń ṣí fèrèsé.",
+"audio": "content/bank/jfa756e336c5b.mp3",
+"s": 1.17,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ò ń jẹun": {
+"yo": "Ò ń jẹun.",
+"audio": "content/bank/jd39317e8c47b.mp3",
+"s": 0.72,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ò ń wò mí ni": {
+"yo": "Ò ń wò mí ni?",
+"audio": "content/bank/jb698756b89b1.mp3",
+"s": 1.06,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"òjò ń rọ̀": {
+"yo": "Òjò ń rọ̀.",
+"audio": "content/bank/j39ec19aed4ce.mp3",
+"s": 0.92,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"òtútù ń mú mi": {
+"yo": "Òtútù ń mú mi.",
+"audio": "content/bank/j4e06fd42539a.mp3",
+"s": 1.57,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"òtútù ń mú mi mo fẹ́ wọ ṣòkòtò": {
+"yo": "Òtútù ń mú mi. Mo fẹ́ wọ ṣòkòtò.",
+"audio": "content/bank/j9fab7d5ff926.mp3",
+"s": 2.98,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"òtútù ń mú mi nítorí pé òjò ń rọ̀": {
+"yo": "Òtútù ń mú mi, nítorí pé òjò ń rọ̀.",
+"audio": "content/bank/jed4543809b62.mp3",
+"s": 3.3,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"òwìwí ń sùn": {
+"yo": "Òwìwí ń sùn.",
+"audio": "content/bank/j097f88722ea6.mp3",
+"s": 1.31,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"òǹgbẹ ń gbẹ mí": {
+"yo": "Òǹgbẹ ń gbẹ mí.",
+"audio": "content/bank/j03339468c0ce.mp3",
+"s": 0.89,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ó ní ẹsẹ̀ méjì": {
+"yo": "Ó ní ẹsẹ̀ méjì.",
+"audio": "content/bank/j28f8b68f4710.mp3",
+"s": 1.21,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ó ní ẹsẹ̀ mẹ́rin": {
+"yo": "Ó ní ẹsẹ̀ mẹ́rin.",
+"audio": "content/bank/je607f30c6d95.mp3",
+"s": 1.91,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ó rẹ̀ mí": {
+"yo": "Ó rẹ̀ mí.",
+"audio": "content/bank/j850cddf1ad6f.mp3",
+"s": 0.68,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ó tóbi ó ní ẹsẹ̀ mẹ́rin": {
+"yo": "Ó tóbi. Ó ní ẹsẹ̀ mẹ́rin.",
+"audio": "content/bank/j97153f933690.mp3",
+"s": 3.05,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ó wà lábẹ́ àga": {
+"yo": "Ó wà lábẹ́ àga.",
+"audio": "content/bank/j855161c68601.mp3",
+"s": 1.18,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ó yé mi": {
+"yo": "Ó yé mi",
+"audio": "content/bank/j0b7b2565a463.mp3",
+"s": 0.63,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ó ń lé ológbò": {
+"yo": "Ó ń lé ológbò.",
+"audio": "content/bank/j7d874b602389.mp3",
+"s": 1.39,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ó ń sáré": {
+"yo": "Ó ń sáré!",
+"audio": "content/bank/jefc7b2262e34.mp3",
+"s": 0.7,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé ebi ń pa ẹ́": {
+"yo": "Ṣé ebi ń pa ẹ́?",
+"audio": "content/bank/j231192c9ab2c.mp3",
+"s": 1.6,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé erin tóbi": {
+"yo": "Ṣé erin tóbi?",
+"audio": "content/bank/j3f7c3c6f8a8d.mp3",
+"s": 1.28,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé inú rẹ dùn": {
+"yo": "Ṣé inú rẹ dùn?",
+"audio": "content/bank/j0870b8dc4bb6.mp3",
+"s": 1.04,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ mu omi": {
+"yo": "Ṣé o fẹ́ mu omi?",
+"audio": "content/bank/j7e17a9a1fb63.mp3",
+"s": 1.68,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ ṣeré": {
+"yo": "Ṣé o fẹ́ ṣeré?",
+"audio": "content/bank/jec87218b7391.mp3",
+"s": 1.64,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn ajá": {
+"yo": "Ṣé o fẹ́ràn ajá?",
+"audio": "content/bank/jf498cdb69538.mp3",
+"s": 1.24,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn ajá dúdú": {
+"yo": "Ṣé o fẹ́ràn ajá dúdú?",
+"audio": "content/bank/j080ecdea524e.mp3",
+"s": 2.23,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn aṣọ pupa": {
+"yo": "Ṣé o fẹ́ràn aṣọ pupa?",
+"audio": "content/bank/jcd5b46e2ac28.mp3",
+"s": 1.58,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn ejò": {
+"yo": "Ṣé o fẹ́ràn ejò?",
+"audio": "content/bank/je303e8a590ba.mp3",
+"s": 1.37,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn láti máa kọrin": {
+"yo": "Ṣé o fẹ́ràn láti máa kọrin?",
+"audio": "content/bank/jb24629f0cd91.mp3",
+"s": 1.73,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn láti máa sáré": {
+"yo": "Ṣé o fẹ́ràn láti máa sáré?",
+"audio": "content/bank/jf4f1fee4bd6e.mp3",
+"s": 1.7,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn láti máa ṣeré": {
+"yo": "Ṣé o fẹ́ràn láti máa ṣeré?",
+"audio": "content/bank/jf86b07074989.mp3",
+"s": 2.43,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn ológbò": {
+"yo": "Ṣé o fẹ́ràn ológbò?",
+"audio": "content/bank/j998bee09cbb6.mp3",
+"s": 2.2,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé o fẹ́ràn ìrẹsì": {
+"yo": "Ṣé o fẹ́ràn ìrẹsì?",
+"audio": "content/bank/jea90945ba72e.mp3",
+"s": 2.08,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé o lè jó": {
+"yo": "Ṣé o lè jó?",
+"audio": "content/bank/j1be73cd690b6.mp3",
+"s": 0.86,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o ní ajá": {
+"yo": "Ṣé o ní ajá?",
+"audio": "content/bank/j1831b79aa8b0.mp3",
+"s": 1.74,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé o ní ìwé": {
+"yo": "Ṣé o ní ìwé?",
+"audio": "content/bank/j7e821155bc33.mp3",
+"s": 0.93,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o ní ṣòkòtò": {
+"yo": "Ṣé o ní ṣòkòtò?",
+"audio": "content/bank/j77061ad7f0b6.mp3",
+"s": 1.13,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o ní ẹ̀gbọ́n ọkùnrin": {
+"yo": "Ṣé o ní ẹ̀gbọ́n ọkùnrin?",
+"audio": "content/bank/jd69ae00b380c.mp3",
+"s": 1.63,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé o ti jẹun": {
+"yo": "Ṣé o ti jẹun?",
+"audio": "content/bank/j3f3f16fb7f11.mp3",
+"s": 2.07,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣé àbúrò rẹ lè rìn": {
+"yo": "Ṣé àbúrò rẹ lè rìn?",
+"audio": "content/bank/jb210d54bb680.mp3",
+"s": 1.4,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé òjò ń rọ̀": {
+"yo": "Ṣé òjò ń rọ̀?",
+"audio": "content/bank/jacb174d01f05.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé òǹgbẹ ń gbẹ ẹ́": {
+"yo": "Ṣé òǹgbẹ ń gbẹ ẹ́?",
+"audio": "content/bank/jf059a413ee07.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé ó tóbi": {
+"yo": "Ṣé ó tóbi?",
+"audio": "content/bank/j98e419675ebf.mp3",
+"s": 1.19,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣé ẹ̀rù ń bà ẹ́": {
+"yo": "Ṣé ẹ̀rù ń bà ẹ́?",
+"audio": "content/bank/jd922d359b3fa.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣí fèrèsé": {
+"yo": "Ṣí fèrèsé!",
+"audio": "content/bank/j1b4c949f18bf.mp3",
+"s": 1.05,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ṣí fèrèsé yẹn": {
+"yo": "Ṣí fèrèsé yẹn.",
+"audio": "content/bank/ja0e1661fe493.mp3",
+"s": 1.42,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣí àwọn fèrèsé yẹn": {
+"yo": "Ṣí àwọn fèrèsé yẹn.",
+"audio": "content/bank/jd63b32b32aba.mp3",
+"s": 1.28,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣíbí mélòó lo ní": {
+"yo": "Ṣíbí mélòó lo ní?",
+"audio": "content/bank/j5bf188b773fd.mp3",
+"s": 1.29,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣíbí wà lábẹ́ tábìlì": {
+"yo": "Ṣíbí wà lábẹ́ tábìlì.",
+"audio": "content/bank/j008fb0ad8a36.mp3",
+"s": 1.7,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣíbí wà lórí tábìlì": {
+"yo": "Ṣíbí wà lórí tábìlì.",
+"audio": "content/bank/j827b4f1eb508.mp3",
+"s": 1.39,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣíbí wà lọ́wọ́ mi": {
+"yo": "Ṣíbí wà lọ́wọ́ mi.",
+"audio": "content/bank/j0fea45c37257.mp3",
+"s": 1.41,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ṣòkòtò mi dà": {
+"yo": "Ṣòkòtò mi dà?",
+"audio": "content/bank/jf2250eeb56b1.mp3",
+"s": 0.87,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ bá mi re": {
+"yo": "Ẹ bá mi re.",
+"audio": "content/bank/j88eff6702ca3.mp3",
+"s": 0.92,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ fọ bàtà": {
+"yo": "Ẹ fọ bàtà!",
+"audio": "content/bank/jaf45c23aefd2.mp3",
+"s": 0.88,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ gbá": {
+"yo": "Ẹ gbá!",
+"audio": "content/bank/ja5a8aca69e65.mp3",
+"s": 0.43,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ gbá ilé": {
+"yo": "Ẹ gbá ilé!",
+"audio": "content/bank/ja1d382638a31.mp3",
+"s": 0.89,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ jó bí ìyá": {
+"yo": "Ẹ jó bí ìyá!",
+"audio": "content/bank/j11742840070d.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ jẹ́ ká jó": {
+"yo": "Ẹ jẹ́ ká jó!",
+"audio": "content/bank/j76f1809a5bd7.mp3",
+"s": 0.96,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ jẹ́ ká ra àgbàdo": {
+"yo": "Ẹ jẹ́ ká ra àgbàdo!",
+"audio": "content/bank/jfb472bf20391.mp3",
+"s": 2.08,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ jẹ́ ká ṣeré": {
+"yo": "Ẹ jẹ́ ká ṣeré!",
+"audio": "content/bank/ja399c5e9ef7c.mp3",
+"s": 1.16,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ jọ̀ọ́ mo fẹ́ sọ̀rọ̀": {
+"yo": "Ẹ jọ̀ọ́, mo fẹ́ sọ̀rọ̀.",
+"audio": "content/bank/j63fa78a0eeb1.mp3",
+"s": 2.38,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ jọ̀ọ́ ẹ fún mi ní omi": {
+"yo": "Ẹ jọ̀ọ́, ẹ fún mi ní omi.",
+"audio": "content/bank/j95c5fa0279ec.mp3",
+"s": 3.68,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ káàbọ̀": {
+"yo": "Ẹ káàbọ̀",
+"audio": "content/bank/jed17c5c93fe2.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ káàárọ̀ ìyá": {
+"yo": "Ẹ káàárọ̀, ìyá!",
+"audio": "content/bank/jd5d7185a80f5.mp3",
+"s": 2.26,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ kí olùkọ́": {
+"yo": "Ẹ kí olùkọ́!",
+"audio": "content/bank/j585bb01105cd.mp3",
+"s": 1.07,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ kú ayẹyẹ": {
+"yo": "Ẹ kú ayẹyẹ!",
+"audio": "content/bank/ja1c6f9db00fc.mp3",
+"s": 0.89,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ kú ayẹyẹ ìgbéyàwó": {
+"yo": "Ẹ kú ayẹyẹ ìgbéyàwó!",
+"audio": "content/bank/jc35efc3323f5.mp3",
+"s": 1.7,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ kú ewu ọmọ": {
+"yo": "Ẹ kú ewu ọmọ!",
+"audio": "content/bank/j06b88a512867.mp3",
+"s": 1.25,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ kú ooru": {
+"yo": "Ẹ kú ooru!",
+"audio": "content/bank/j8fe554dd9ebd.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ kú ìjẹun": {
+"yo": "Ẹ kú ìjẹun.",
+"audio": "content/bank/j486f8a6d52d7.mp3",
+"s": 1.07,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ kú ìnáwó àná": {
+"yo": "Ẹ kú ìnáwó àná.",
+"audio": "content/bank/j5eaa1fb3de34.mp3",
+"s": 2.09,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ kú ọjà o": {
+"yo": "Ẹ kú ọjà o!",
+"audio": "content/bank/j14ab43c4d9ab.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ kúulé": {
+"yo": "Ẹ kúulé",
+"audio": "content/bank/j6ea345e1ad3c.mp3",
+"s": 1.71,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ má bínú": {
+"yo": "Ẹ má bínú",
+"audio": "content/bank/jd5c11296e1ac.mp3",
+"s": 0.68,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ pẹ̀lẹ́": {
+"yo": "Ẹ pẹ̀lẹ́",
+"audio": "content/bank/jdae41684a9ec.mp3",
+"s": 0.48,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ sáré bí ajá": {
+"yo": "Ẹ sáré bí ajá!",
+"audio": "content/bank/jcd233660f329.mp3",
+"s": 2.5,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ sùn bí ọmọ": {
+"yo": "Ẹ sùn bí ọmọ!",
+"audio": "content/bank/j61fd51131806.mp3",
+"s": 1.18,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ sọ̀rọ̀": {
+"yo": "Ẹ sọ̀rọ̀!",
+"audio": "content/bank/jd8626f14060e.mp3",
+"s": 0.76,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ wá jẹun": {
+"yo": "Ẹ wá jẹun.",
+"audio": "content/bank/j9363298ca9be.mp3",
+"s": 0.88,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ ṣe é": {
+"yo": "Ẹ ṣe é",
+"audio": "content/bank/j8130bc4ce4fc.mp3",
+"s": 0.65,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ ṣé a ti yó": {
+"yo": "Ẹ ṣé, a ti yó.",
+"audio": "content/bank/j06353f636328.mp3",
+"s": 1.28,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ ṣé àná": {
+"yo": "Ẹ ṣé àná.",
+"audio": "content/bank/jb0668906be18.mp3",
+"s": 1.29,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹbí mi nìyí": {
+"yo": "Ẹbí mi nìyí.",
+"audio": "content/bank/j60db267a00ca.mp3",
+"s": 1.44,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹja ni": {
+"yo": "Ẹja ni.",
+"audio": "content/bank/j28def556307a.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹkùn ń sáré": {
+"yo": "Ẹkùn ń sáré.",
+"audio": "content/bank/j992aa1089f5a.mp3",
+"s": 0.97,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹni tó rí jẹ kó fún ọ̀rẹ́ ẹ̀ jẹ": {
+"yo": "Ẹni tó rí jẹ, kó fún ọ̀rẹ́ ẹ̀ jẹ.",
+"audio": "content/bank/jc4d0781750ef.mp3",
+"s": 2.76,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀ ń ka ìwé": {
+"yo": "Ẹ̀ ń ka ìwé.",
+"audio": "content/bank/j8e279310b30d.mp3",
+"s": 0.8,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀ ń sáré": {
+"yo": "Ẹ̀ ń sáré.",
+"audio": "content/bank/j35eaf4753996.mp3",
+"s": 0.64,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀gbọ́n bàbá mi ni": {
+"yo": "Ẹ̀gbọ́n bàbá mi ni.",
+"audio": "content/bank/j69587ac60cb2.mp3",
+"s": 1.39,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀gbọ́n mi ń ka ìwé": {
+"yo": "Ẹ̀gbọ́n mi ń ka ìwé.",
+"audio": "content/bank/j52762b745087.mp3",
+"s": 1.45,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀gbọ́n obìnrin": {
+"yo": "ẹ̀gbọ́n obìnrin",
+"audio": "content/bank/jee04a9e538e8.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀gbọ́n ìyá mi ni": {
+"yo": "Ẹ̀gbọ́n ìyá mi ni.",
+"audio": "content/bank/j56d8bad0edf2.mp3",
+"s": 1.6,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀gbọ́n ọkùnrin": {
+"yo": "ẹ̀gbọ́n ọkùnrin",
+"audio": "content/bank/j4e1a83f94fc7.mp3",
+"s": 0.93,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀rù ń bà mí": {
+"yo": "Ẹ̀rù ń bà mí.",
+"audio": "content/bank/j3022c1590c2c.mp3",
+"s": 0.79,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀rẹ̀kẹ́ ni": {
+"yo": "Ẹ̀rẹ̀kẹ́ ni.",
+"audio": "content/bank/j24bad58822d4.mp3",
+"s": 0.67,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ẹ̀rọ ìdáná": {
+"yo": "ẹ̀rọ ìdáná",
+"audio": "content/bank/j63e9416bfc9e.mp3",
+"s": 1.0,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọbẹ̀ ẹ̀gúsí": {
+"yo": "ọbẹ̀ ẹ̀gúsí",
+"audio": "content/bank/j372e5911aaaf.mp3",
+"s": 0.94,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọkùnrin ga": {
+"yo": "Ọkùnrin ga.",
+"audio": "content/bank/j8d54bde50d78.mp3",
+"s": 0.88,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọkùnrin kúrú": {
+"yo": "Ọkùnrin kúrú.",
+"audio": "content/bank/jb9f6df569a70.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọkùnrin ń rìn": {
+"yo": "Ọkùnrin ń rìn.",
+"audio": "content/bank/j7def42d37e48.mp3",
+"s": 0.78,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọkọ ẹ̀gbọ́n mi nìyí": {
+"yo": "Ọkọ ẹ̀gbọ́n mi nìyí.",
+"audio": "content/bank/j222ff0283cae.mp3",
+"s": 1.8,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ wà lẹ́yìn bàbá": {
+"yo": "Ọmọ wà lẹ́yìn bàbá.",
+"audio": "content/bank/j5ae5ecab6998.mp3",
+"s": 1.49,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọmọ wà níwájú bàbá": {
+"yo": "Ọmọ wà níwájú bàbá.",
+"audio": "content/bank/jce0b832e0acc.mp3",
+"s": 1.69,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń dáná": {
+"yo": "Ọmọ ń dáná.",
+"audio": "content/bank/j6e8fe0515243.mp3",
+"s": 0.78,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń fò": {
+"yo": "Ọmọ ń fò.",
+"audio": "content/bank/j91d02c826114.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń fọ aṣọ": {
+"yo": "Ọmọ ń fọ aṣọ.",
+"audio": "content/bank/j3f488080af26.mp3",
+"s": 1.85,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń gbá ilé": {
+"yo": "Ọmọ ń gbá ilé.",
+"audio": "content/bank/j0270ae64c317.mp3",
+"s": 1.13,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń jó": {
+"yo": "Ọmọ ń jó.",
+"audio": "content/bank/j6b847f6961ea.mp3",
+"s": 0.66,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń jókòó": {
+"yo": "Ọmọ ń jókòó.",
+"audio": "content/bank/j6d7341477323.mp3",
+"s": 1.04,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń jẹun": {
+"yo": "Ọmọ ń jẹun.",
+"audio": "content/bank/j7af6d1e82c6c.mp3",
+"s": 0.99,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń ka ìwé": {
+"yo": "Ọmọ ń ka ìwé.",
+"audio": "content/bank/jab4be2c859a2.mp3",
+"s": 1.15,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń kọ": {
+"yo": "Ọmọ ń kọ.",
+"audio": "content/bank/jc69ab90ebae4.mp3",
+"s": 0.83,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń kọrin": {
+"yo": "Ọmọ ń kọrin.",
+"audio": "content/bank/j7c44ce28272d.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń mu omi": {
+"yo": "Ọmọ ń mu omi.",
+"audio": "content/bank/jb1cca5213954.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń pàtẹ́wọ́": {
+"yo": "Ọmọ ń pàtẹ́wọ́.",
+"audio": "content/bank/j07ad7bc8542a.mp3",
+"s": 1.23,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń rìn": {
+"yo": "Ọmọ ń rìn.",
+"audio": "content/bank/j174959354a49.mp3",
+"s": 1.15,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń sáré": {
+"yo": "Ọmọ ń sáré.",
+"audio": "content/bank/jdc4f03e10c6b.mp3",
+"s": 0.81,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń sùn": {
+"yo": "Ọmọ ń sùn.",
+"audio": "content/bank/jb06c1f911523.mp3",
+"s": 0.8,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń sọ̀rọ̀": {
+"yo": "Ọmọ ń sọ̀rọ̀.",
+"audio": "content/bank/ja15bbe77677e.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń wò": {
+"yo": "Ọmọ ń wò.",
+"audio": "content/bank/j23234e406f94.mp3",
+"s": 0.73,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń wọ aṣọ": {
+"yo": "Ọmọ ń wọ aṣọ.",
+"audio": "content/bank/jc387b1bc1722.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń ṣeré": {
+"yo": "Ọmọ ń ṣeré.",
+"audio": "content/bank/ja83adc835192.mp3",
+"s": 1.02,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ń ṣubú": {
+"yo": "Ọmọ ń ṣubú.",
+"audio": "content/bank/j850986810f9c.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ọdún mélòó ni ọ́": {
+"yo": "Ọmọ ọdún mélòó ni ọ́?",
+"audio": "content/bank/j225ba9c8fc66.mp3",
+"s": 1.29,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ọdún mẹ́fà ni mí": {
+"yo": "Ọmọ ọdún mẹ́fà ni mí.",
+"audio": "content/bank/jf66d703e17a3.mp3",
+"s": 2.08,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọ ọdún mọ́kànlá ni mí": {
+"yo": "Ọmọ ọdún mọ́kànlá ni mí.",
+"audio": "content/bank/j6fb2d017141e.mp3",
+"s": 1.58,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọbìnrin ń jẹun": {
+"yo": "Ọmọbìnrin ń jẹun.",
+"audio": "content/bank/j6fba500db23b.mp3",
+"s": 1.1,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọbìnrin ń kúnlẹ̀": {
+"yo": "Ọmọbìnrin ń kúnlẹ̀.",
+"audio": "content/bank/jff1d616098f8.mp3",
+"s": 1.01,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọbìnrin ń pàtẹ́wọ́": {
+"yo": "Ọmọbìnrin ń pàtẹ́wọ́.",
+"audio": "content/bank/j0f585fc87397.mp3",
+"s": 1.46,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọdé ń mu omi": {
+"yo": "Ọmọdé ń mu omi.",
+"audio": "content/bank/j14b1f97ebc4c.mp3",
+"s": 1.03,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọkùnrin ń dọ̀bálẹ̀": {
+"yo": "Ọmọkùnrin ń dọ̀bálẹ̀.",
+"audio": "content/bank/j70e42278f3a7.mp3",
+"s": 2.06,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọmọkùnrin ń kí ìyá": {
+"yo": "Ọmọkùnrin ń kí ìyá.",
+"audio": "content/bank/j06f5ee1e2ae9.mp3",
+"s": 1.56,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọrùn ẹsẹ̀": {
+"yo": "ọrùn ẹsẹ̀",
+"audio": "content/bank/j4b8c712e973a.mp3",
+"s": 0.87,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọrùn ọwọ́": {
+"yo": "ọrùn ọwọ́",
+"audio": "content/bank/j68aadae78f55.mp3",
+"s": 1.16,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọwọ́ òsì": {
+"yo": "ọwọ́ òsì",
+"audio": "content/bank/jaaa0a712d178.mp3",
+"s": 0.95,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọwọ́ ọ̀tún": {
+"yo": "ọwọ́ ọ̀tún",
+"audio": "content/bank/j1a235b5bdddc.mp3",
+"s": 1.37,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọ̀bọ wà lábẹ́ igi": {
+"yo": "Ọ̀bọ wà lábẹ́ igi.",
+"audio": "content/bank/j2bb1af5e1657.mp3",
+"s": 1.62,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀bọ wà lábẹ́ tábìlì": {
+"yo": "Ọ̀bọ wà lábẹ́ tábìlì.",
+"audio": "content/bank/j0db9c3df9ceb.mp3",
+"s": 2.07,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀bọ wà lórí igi": {
+"yo": "Ọ̀bọ wà lórí igi.",
+"audio": "content/bank/j99a1ba2352db.mp3",
+"s": 1.61,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀bọ wà lórí tábìlì": {
+"yo": "Ọ̀bọ wà lórí tábìlì.",
+"audio": "content/bank/j76905a4af2fe.mp3",
+"s": 1.55,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀bọ ń fò": {
+"yo": "Ọ̀bọ ń fò.",
+"audio": "content/bank/j39cd8544a841.mp3",
+"s": 0.98,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀bọ ń mu omi": {
+"yo": "Ọ̀bọ ń mu omi.",
+"audio": "content/bank/jf85043cac545.mp3",
+"s": 1.12,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀bọ ń rìn": {
+"yo": "Ọ̀bọ ń rìn.",
+"audio": "content/bank/j78b794b77664.mp3",
+"s": 0.91,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀bọ ń sùn": {
+"yo": "Ọ̀bọ ń sùn.",
+"audio": "content/bank/j318ad00fb747.mp3",
+"s": 0.98,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀kẹ́rẹ́ ń mu omi": {
+"yo": "Ọ̀kẹ́rẹ́ ń mu omi.",
+"audio": "content/bank/jd012840da457.mp3",
+"s": 1.4,
+"grade": "word",
+"src": "ours",
+"joined": true,
+"voice": "low"
+},
+"ọ̀pẹ ga": {
+"yo": "Ọ̀pẹ ga.",
+"audio": "content/bank/j29f72d50c44b.mp3",
+"s": 1.14,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọ̀pọ̀lọ́ ń fò": {
+"yo": "Ọ̀pọ̀lọ́ ń fò.",
+"audio": "content/bank/j78bfe30f8e90.mp3",
+"s": 0.96,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọ̀rẹ́ mi kí ló dé": {
+"yo": "Ọ̀rẹ́ mi, kí ló dé?",
+"audio": "content/bank/j8debcc0684ee.mp3",
+"s": 1.48,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+},
+"ọṣẹ ìwẹ̀": {
+"yo": "ọṣẹ ìwẹ̀",
+"audio": "content/bank/j214a7e6d7242.mp3",
+"s": 1.28,
+"grade": "word",
+"src": "bible",
+"joined": true,
+"voice": "low"
+}
+}
+}

@@ -22,7 +22,7 @@
     5
    ],
    "marks": {},
-   "how": "The first two letters of {ohun} drop out, and only “un” is left of it."
+   "how": "{ohun} is “thing”. Its first two letters drop out, so only “un” is left of it."
   },
   "ounje": {
    "yo": "oúnjẹ",
@@ -48,7 +48,7 @@
    "marks": {
     "1": 5
    },
-   "how": "The “h” drops out of {ohun}. {jíjẹ} loses its first two letters, but the high tone stays and moves to the “u”."
+   "how": "Food is a thing that is eaten, so it is made of the same two pieces the other way round. The “h” drops out of {ohun}. {jíjẹ} loses its first two letters, but the high tone stays and moves to the “u”."
   },
   "mumi": {
    "yo": "mumi",
@@ -71,7 +71,7 @@
     4
    ],
    "marks": {},
-   "how": "The “o” of {omi} drops out."
+   "how": "{mu} can be joined to what you drink in the same way. Here that is {omi}, “water”, and its “o” drops out."
   },
   "dana": {
    "yo": "dáná",
@@ -95,7 +95,7 @@
     4
    ],
    "marks": {},
-   "how": "The “i” of {iná} drops out. Both high tones stay."
+   "how": "{dá} is “to make”, so to cook is to make a fire. The “i” of {iná} drops out, and both high tones stay."
   },
   "jiya": {
    "yo": "jìyà",
@@ -117,7 +117,7 @@
     4
    ],
    "marks": {},
-   "how": "Only the “j” of {jẹ} is left."
+   "how": "{ìyà} is “suffering”. If you suffer, you have to eat it."
   },
   "jaye": {
    "yo": "jayé",
@@ -139,7 +139,7 @@
     4
    ],
    "marks": {},
-   "how": "To enjoy life is to eat it."
+   "how": "{ayé} is “life”, so to enjoy life is to eat it. Only the “j” of {jẹ} is left."
   },
   "majata": {
    "yo": "májata",
@@ -200,7 +200,7 @@
     7
    ],
    "marks": {},
-   "how": "The “ọ” of {ọbẹ̀} drops out. The {ì} in front turns everything that you do with this finger into a name."
+   "how": "{fá} is “to scoop”, {ọbẹ̀} is “stew” and {lá} is “to lick”. The {ì} in front turns all of this into a name. The “ọ” of {ọbẹ̀} drops out."
   },
   "jere": {
    "yo": "jèrè",
@@ -222,7 +222,7 @@
     4
    ],
    "marks": {},
-   "how": "When you earn something, you eat the reward."
+   "how": "{èrè} is a reward. When you earn something, you eat the reward for your work."
   }
  },
  "say": {

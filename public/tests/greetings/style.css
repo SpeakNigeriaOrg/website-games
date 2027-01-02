@@ -269,3 +269,5 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   .pp .p-all, .pp .p-up, .pp .p-arm, .pp .p-head, .pp .p-stand, .letters .gap, .tune .td { transition: none; }
 }
 .greet[hidden], .cap[hidden] { display: none; }
+/* a computer: the words and the buttons are as large as their side allows */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 640px) { .view .mach, .view .gcard, .view .balloons, .view .who-btn { zoom: min(1.45, calc(100vh / 620px)); } .view .panel { justify-content: center; } }

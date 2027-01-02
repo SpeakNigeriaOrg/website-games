@@ -52,7 +52,7 @@ def link(e):
     if not e.open: raise frappe.PermissionError
     from speak_class.live import next_class
     who = {"class": e.row.name, "title": e.row.title, "name": e.name, "teacher": e.teacher, "id": e.who, "made": int(time.time()), "until": int(time.time()) + HOURS * 3600}
-    if e.teacher: who.update(rec=bool(frappe.db.get_value("LMS Batch", e.row.name, "class_record")), plan=(next_class(e.row.name) or {}).get("no") or 0)  # whether it is recorded, and which class the slides open
+    if e.teacher: who.update(rec=bool(frappe.db.get_value("LMS Batch", e.row.name, "class_record")), plan=(next_class(e.row.name, 60) or {}).get("no") or 0)  # whether it is recorded, and which class the slides open
     d = base64.urlsafe_b64encode(json.dumps(who, ensure_ascii=False).encode()).decode().rstrip("=")
     return f"{frappe.conf.class_server_url}/trial/lms?d={d}&s={signed(d)}"
 

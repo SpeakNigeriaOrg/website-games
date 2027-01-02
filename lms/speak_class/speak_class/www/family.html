@@ -1,37 +1,32 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{{ "Consent form" if child else "My children" }}</title><link rel="icon" href="/live-class-192.png">
-<style>body{font:18px/1.5 system-ui;max-width:36em;margin:4vh auto;padding:0 1em 4em;color:#2b2118;background:#fff8ec}h1{font-size:1.6rem;margin:.4em 0}h2{font-size:1.15rem;margin:1.4em 0 .3em}a{color:#28609f}.card{margin:1em 0;padding:1em 1.1em;border-radius:.7em;background:#fff;border:1px solid #e6d9bf}.card h2{margin:0}.ok{color:#1d6b38}.no{color:#a3341f;font-weight:600}.go,button{display:inline-block;padding:.7em 1.1em;border:0;border-radius:.6em;background:#28609f;color:#fff;text-decoration:none;font:600 1em system-ui;cursor:pointer;margin:.5em .5em 0 0}button.plain{background:none;color:#28609f;text-decoration:underline;font-weight:400;padding:.6em 0}button.red{background:#a3341f}button:disabled{opacity:.5}input,select{font:inherit;width:100%;box-sizing:border-box;padding:.6em;border:2px solid #b9a889;border-radius:.5em;background:#fff}label{display:block;margin:1em 0;font-weight:600}label.tick{display:flex;gap:.7em;align-items:flex-start;font-weight:400}label.tick input{width:1.5em;height:1.5em;flex:none;margin:.1em 0 0}.draft{padding:.7em 1em;border-radius:.6em;background:#ffe3c2;border:2px solid #c2410c;font-weight:600}.words{background:#fff;border:1px solid #e6d9bf;border-radius:.7em;padding:.2em 1.2em 1em}canvas{display:block;width:100%;box-sizing:border-box;height:170px;background:#fff;border:2px solid #b9a889;border-radius:.5em;touch-action:none;cursor:crosshair}#say{color:#a3341f;font-weight:600;min-height:1.5em}small{color:#6b5d4d}dialog{border:0;border-radius:.8em;max-width:26em;padding:1.4em;font:inherit}dialog::backdrop{background:#0007}</style></head>
-<body>
-{% if is_child %}<h1>This page is for parents</h1><p>Please ask your parent or guardian to sign in here.</p><p><a href="/live_class">Live class</a></p>
-{% elif child and child.state != "signed" %}
-<p><a href="/family">My children</a></p><h1>Consent form for {{ child.name | e }}</h1>
-{% if not form %}<p>The form is not ready yet. Please come back later.</p>{% else %}
-{% if form.draft %}<p class="draft">This form is a DRAFT for testing. It is not in use yet.</p>{% endif %}
-{% if child.state == "again" %}<p>The form has changed since you signed it. Please read the new one and sign it, so that {{ child.name | e }} can go on coming to class.</p>{% endif %}
-<div class="words">{{ wording }}</div><p><small>Version {{ form.version }}</small></p>
+<!doctype html><html lang="en"><head>{% include "speak_class/templates/look.html" %}<title>{{ "Consent form" if child else "My class page" }}</title><style>.words{background:#fff;border:1px solid var(--line);border-radius:.8em;padding:.2em 1.2em 1em}canvas{display:block;width:100%;height:170px;background:#fff;border:2px solid #b9a889;border-radius:.5em;touch-action:none;cursor:crosshair}</style></head><body><header><b>Speak Nigeria</b><button id="out">Sign out</button></header><main>
+{% if child and child.state != "signed" %}<p><a href="/family">‹ Back</a></p><h1>Consent form for {{ child.name | e }}</h1>
+{% if not form %}<p>The form is not ready yet. Please come back later.</p>{% else %}{% if form.draft %}<p class="note">This form is a DRAFT for testing. It is not in use yet.</p>{% endif %}
+{% if child.state == "again" %}<p>The form has changed since you signed it. Please read the new one and sign it, so that {{ child.first | e }} can go on coming to class.</p>{% endif %}
+<p>Read the form, then sign at the bottom of this page.</p><div class="words">{{ wording }}</div><p><small>Version {{ form.version }}</small></p>
 <form id="f" novalidate>
 <label>You are<select name="relation" required><option value="">Please choose</option>{% for r in relations %}<option>{{ r }}</option>{% endfor %}</select></label>
 <label>Your full name<input name="signed_name" autocomplete="name" maxlength="80" required></label>
 <div><b id="sl">Your signature</b><br><small>Draw it in the box with your finger or the mouse.</small><canvas id="pad" role="img" aria-labelledby="sl"></canvas><button type="button" class="plain" id="wipe">Clear the box</button></div>
-<label class="tick"><input type="checkbox" name="agree"><span>I have read this form and I agree to it for {{ child.name | e }}.</span></label>
-<p id="say" role="alert"></p><button id="send">Sign the form</button>
+<label class="t"><input type="checkbox" name="agree"><span>I have read this form and I agree to it for {{ child.name | e }}.</span></label>
+<p id="say" role="alert"></p><button id="send" class="big go">Sign the form</button>
 <p><small>If you cannot sign here, print this page, sign it on paper and send it to us.</small></p></form>
 {% endif %}
-{% else %}
-<h1>My children</h1>
-{% if student and not children %}<p>This account belongs to a student. Parents need an account of their own.</p>{% else %}
-{% for c in children %}<div class="card"><h2>{{ c.name | e }}</h2>
-{% if c.state == "signed" %}<p class="ok">✓ Consent form signed on {{ c.at.strftime("%-d %B %Y") }}</p>
-{% for k in c.classes %}<a class="go" href="/live_class?go={{ k.id | urlencode }}&amp;who={{ k.who }}">Join {{ k.title | e }}</a>{% if k.at %}<p class="at" data-at="{{ k.at }}"></p>{% endif %}{% else %}<p>Not in a class yet. We will tell you when {{ c.name | e }} has a place.</p>{% endfor %}
-{% if c.games %}<p><a href="{{ c.games.url | e }}">This week’s games for {{ c.name | e }}</a> <span role="img" aria-label="{{ c.games.stars | length }} of 3 done">{{ "★" * (c.games.stars | length) }}{{ "☆" * (3 - (c.games.stars | length)) }}</span></p>
-{% endif %}{% for k in c.classes %}{% if k.films %}<details><summary>Recordings of {{ k.title | e }}</summary><ul>{% for f in k.films %}<li><a href="/recording?id={{ f.name | urlencode }}">{{ "Class " ~ f.classes if f.classes else "Class" }}, {{ f.held_at.strftime("%-d %B") }}</a></li>{% endfor %}</ul></details>{% endif %}{% endfor %}
-<p><a href="/child_progress?student={{ c.id | urlencode }}">How {{ c.name | e }} is getting on</a></p>
-<p><a href="/consent_copy?id={{ c.consent | urlencode }}">See or print the signed form</a><br><button class="plain" data-withdraw="{{ c.id | e }}" data-name="{{ c.name | e }}">Withdraw my consent</button></p>
-{% else %}<p class="no">{{ {"again": "The consent form has changed. Please sign the new one.", "withdrawn": "You withdrew your consent."}.get(c.state, "The consent form is not signed yet.") }}</p><p>{{ c.name | e }} can join the live classes once it is signed.</p><a class="go" href="/family?child={{ c.id | urlencode }}">Read and sign the form</a>{% endif %}</div>{% endfor %}
-<h2>{{ "Add another child" if children else "Add your child" }}</h2><form id="add"><label>First and last name of the child<input name="name" maxlength="80" autocomplete="off" required></label><p id="say" role="alert"></p><button>Add</button></form>
-{% endif %}<p><a href="/live_class">Live class</a></p>
-<dialog id="sure"><p><b>Withdraw your consent for <span id="wn"></span>?</b></p><p>Your child can then no longer join the live classes, and we stop keeping their answers. You can sign the form again later.</p><button class="red" id="yes">Withdraw</button><button id="nay">Keep it</button></dialog>
-{% endif %}
+{% else %}<h1>{{ "Hello, " ~ (first | e) ~ "!" if first else "Hello!" }}</h1>
+{% for c in cards %}<section class="card"><h2>{{ "My class" if c.me else c.name | e }}</h2>
+{% if not c.open %}{% if c.me %}<p>A parent or guardian has to sign the consent form before you can join.</p>{% else %}<p>{{ {"again": "The consent form has changed.", "withdrawn": "You withdrew your consent."}.get(c.state, "One thing is left to do before " ~ (c.first | e) ~ " can join.") }}</p><a class="big do" href="/family?child={{ c.id | urlencode }}">Sign the consent form</a>{% endif %}{% endif %}
+{% for k in c.classes %}{% if c.classes | length > 1 %}<h3>{{ k.title | e }}</h3>{% endif %}{% set way = "/live_class?go=" ~ (k.id | urlencode) ~ "&who=" ~ k.who %}
+{% if k.next %}<div data-start="{{ k.next.at }}" data-end="{{ k.next.end }}"><p class="when"></p><div class="now" hidden>{% if c.open %}<a class="big go" href="{{ way | e }}">Join the class</a>{% endif %}</div><div class="later">{% if c.open %}<p class="grey">A green button to join appears here 15 minutes before class.</p><details><summary>Is your class on now?</summary><p>If your teacher moved the class, you can go in here.</p><a class="big soft" href="{{ way | e }}">Join now</a></details>{% endif %}</div></div>
+{% elif c.open %}<p>No class is planned at the moment.</p><a class="big soft" href="{{ way | e }}">Join now</a>{% endif %}
+{% else %}{% if c.open %}<p>{{ "You are" if c.me else (c.first | e) ~ " is" }} not in a class yet. We will tell you as soon as there is a place.</p>{% endif %}{% endfor %}
+{% if c.open %}{% if c.games %}<a class="tile" href="{{ c.games.url | e }}"><i aria-hidden="true">🎲</i><span>Games for this week<small>{% if c.games.stars %}<span class="stars" role="img" aria-label="{{ c.games.stars | length }} of 3 done">{{ "★" * (c.games.stars | length) }}{{ "☆" * (3 - (c.games.stars | length)) }}</span>{% else %}About ten minutes, on any day{% endif %}</small></span></a>{% endif %}
+{% for k in c.classes %}{% if k.films %}<details><summary>🎬 Watch a class again</summary>{% for f in k.films %}<a class="tile" href="/recording?id={{ f.name | urlencode }}"><span>{{ "Class " ~ f.classes if f.classes else "Class" }}<small>{{ f.held_at.strftime("%-d %B %Y") }}</small></span></a>{% endfor %}</details>{% endif %}{% endfor %}
+{% if not c.me %}<a class="tile" href="/child_progress?student={{ c.id | urlencode }}"><i aria-hidden="true">🌱</i><span>What {{ c.first | e }} has learned</span></a>
+<details><summary>Consent form</summary><p class="ok">✓ Signed on {{ c.at.strftime("%-d %B %Y") if c.at }}</p><p><a href="/consent_copy?id={{ c.consent | urlencode }}">See or print the form</a></p><button class="plain" data-withdraw="{{ c.id | e }}" data-name="{{ c.name | e }}">Withdraw my consent</button></details>{% endif %}{% endif %}</section>{% endfor %}
+{% if cards and ready %}<a class="card tile" href="{{ ready | e }}"><i aria-hidden="true">📷</i><span>Try your camera and sound<small>Good to do once before the first class</small></span></a>{% endif %}
+{% if teaches %}<p><a href="/live_class">The classes I teach</a></p>{% endif %}
+{% if may_add and not teaches %}{% if cards %}<details><summary>Add another child</summary>{% else %}<h2>Add your child</h2>{% endif %}<form id="add"><label>First and last name of the child<input name="name" maxlength="80" autocomplete="off" required></label><p id="say" class="say" role="alert"></p><button class="big">Add</button></form>{% if cards %}</details>{% endif %}{% endif %}
+<dialog id="sure"><p><b>Withdraw your consent for <span id="wn"></span>?</b></p><p>Your child can then no longer join the live classes, and we stop keeping their answers. You can sign the form again later.</p><button class="red" id="yes">Withdraw</button><button id="nay">Keep it</button></dialog>{% endif %}
+{% include "speak_class/templates/foot.html" %}
 <script>
 const $ = (s) => document.querySelector(s), say = (t) => { $('#say').textContent = t; $('#say').scrollIntoView({ block: 'center' }) };
 async function send(what, data, to) { // the server's own words if it says no
@@ -39,7 +34,6 @@ async function send(what, data, to) { // the server's own words if it says no
   if (r?.ok) { location.href = to; return true }
   let t = r ? 'That did not work. Please open this page again.' : 'No connection. Please try again.'; try { t = JSON.parse(JSON.parse((await r.json())._server_messages)[0]).message } catch {} (document.querySelector('#say') ? say : alert)(t.replace(/<[^>]*>/g, '')); return false
 }
-for (const p of document.querySelectorAll('.at')) { const d = new Date(p.dataset.at * 1000); p.textContent = (d < Date.now() ? 'It has started: ' : 'Next class: ') + d.toLocaleString([], { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }) }
 $('#add')?.addEventListener('submit', async (e) => { e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; if (!await send('add_child', { name: e.target.elements.name.value }, '/family')) b.disabled = false });
 for (const b of document.querySelectorAll('[data-withdraw]')) b.onclick = () => { $('#wn').textContent = b.dataset.name; $('#yes').onclick = () => { $('#sure').close(); send('withdraw', { child: b.dataset.withdraw }, '/family') }; $('#nay').onclick = () => $('#sure').close(); $('#sure').showModal() };
 const pad = $('#pad'); if (pad) {
@@ -53,4 +47,4 @@ const pad = $('#pad'); if (pad) {
     if (!f.relation.value) return say('Please choose who you are to the child.'); if (!f.signed_name.value.trim()) return say('Please write your full name.'); if (!lines.some((l) => l.length > 4)) return say('Please sign in the box with your finger or the mouse.'); if (!f.agree.checked) return say('Please tick that you have read the form and agree.');
     $('#send').disabled = true; if (!await send('sign', { child: {{ (child.id if child else "") | tojson }}, version: {{ form.version if form else 0 }}, relation: f.relation.value, signed_name: f.signed_name.value, agree: 1, signature: pad.toDataURL('image/png') }, '/family')) $('#send').disabled = false };
 }
-</script><script>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u);if(/FBA[NV]|FB_IAB|Instagram|WhatsApp|Messenger|Snapchat|TikTok|musical_ly|MicroMessenger| Line\/|Telegram|GSA\/|; wv\)/.test(u)||(ios&&!/Safari\//.test(u))){const b=document.createElement('div'),to=ios?'Safari':'Chrome';b.id='inapp';b.innerHTML='<b>Open this page in '+to+'</b><br>You opened it inside another app. There the camera and the microphone often do not work.<br><a>Open in '+to+'</a> <button type=button>Copy the link</button>';b.style.cssText='margin:0 0 1em;padding:.8em 1em;border:3px solid #c2410c;border-radius:.6em;background:#ffe3c2';b.querySelector('a').href=ios?location.href.replace(/^https/,'x-safari-https'):'intent://'+location.href.replace(/^https:..|#.*/g,'')+'#Intent;scheme=https;package=com.android.chrome;end';b.querySelector('button').onclick=e=>navigator.clipboard.writeText(location.href).then(()=>{e.target.textContent='Copied. Paste it in '+to});document.body.prepend(b)}}</script></body></html>
+</script></body></html>

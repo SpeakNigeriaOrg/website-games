@@ -7,6 +7,7 @@
 // Where a recording is missing, the word stands on a road sign over the lorries instead (a whole round is heard, or a whole round is read).
 //   ?set=…     a practice set (units/sets.js), words or whole sentences     ?class=22   what is known by then     ?read=1   read, though it could be heard
 //   ?focus=…   the words (topics/, weekly/)      ?level=1..3   how much time there is      ?first=1   show me first (engine.js)
+import { loadLines, askFor, showLine } from '../engine/lines.js';
 import { loadContent, createShell, audio, sfx, Queue, memory, progressStrip, confetti, finale, shuffle, pick, path, setPace, first, reducedMotion } from '../engine/engine.js';
 import { canUse, foils } from './fit.js';
 import { makeScene } from './scene.js';
@@ -22,7 +23,7 @@ const time = () => (read ? 1.2 : 0) + [7, 6, 5.2][path.level - 1] - [.1, .32, .3
 
 // ---- the motor: low, and all but silent while anybody speaks, so that it never bends a word's tune
 const motor = { start() { const c = audio.ctx; this.o = c.createOscillator(); this.f = c.createBiquadFilter(); this.g = c.createGain(); this.o.type = 'sawtooth'; this.f.type = 'lowpass'; this.f.frequency.value = 300; this.g.gain.value = 0; this.o.connect(this.f).connect(this.g).connect(audio.bus.sfx); this.o.start(); }, set(v, quiet) { if (!this.o) return; const t = audio.ctx.currentTime; this.o.frequency.setTargetAtTime(46 + v * .09, t, .1); this.g.gain.setTargetAtTime(phase !== 'ride' ? 0 : quiet ? .005 : .05, t, .07); } };
-let talking = 0; const speak = async (w) => { if (read) return; talking++; try { await audio.play(w.audio); } finally { talking--; } }, horn = () => { sfx._tone(392, .12, 'square', .05); setTimeout(() => sfx._tone(392, .2, 'square', .05), 150); };
+let talking = 0; const speak = async (w, ask = null) => { if (read) return; talking++; try { await audio.play(ask?.url ?? w.audio); } finally { talking--; } }, horn = () => { sfx._tone(392, .12, 'square', .05); setTimeout(() => sfx._tone(392, .2, 'square', .05), 150); };
 
 // ---- one word
 async function next() {
@@ -31,8 +32,9 @@ async function next() {
   const many = !showing && right >= 4 ? 3 : 2, others = shuffle(foils(w, pool)).slice(0, many - 1), n = Math.floor(rnd() * 5), was = turn;
   let lanes; do lanes = shuffle([0, 1, 2]).slice(0, many); while (was && !was.moved && lanes[0] === lane); // staying put is never right twice running
   const spots = shuffle([0, .5, 1]).slice(0, many); // where in the crowd each drives: no two level
-  shell.question(); const t = (turn = { w, t: 0, T: time() + (showing ? .8 : 0), moved: false, driver: !!was?.moved, over: false, said: 0, G: null, settle: 0, lorries: [] }); S.lorries = t.lorries = [w, ...others].map((q, i) => ({ w: q, real, img: pic(q), lane: lanes[i], n: n + i, x: scene.L.W + 30, spot: Math.max(0, Math.min(1, spots[i] + (rnd() - .5) * .36)), sway: [.5 + rnd() * .5, .7 + rnd() * .8, rnd() * 6.3], late: rnd() * .35, zip: .8 + rnd() * .5 })); t.answer = shell.decision({ options: many, by: 'meaning', targets: () => t.lorries.map(scene.board) });
-  S.to = speed(); shell.unlock(); if (turns === 1) tip(matchMedia('(pointer: fine)').matches ? 'Get behind the right lorry. ↑ ↓ change lanes, → faster, ← slower.' : 'Touch a lane to ride there. Get behind the right lorry.'); await speak(w); t.said = 1; t.heardAt = t.t;
+  const ask = set || read ? null : askFor(w, others); if (ask?.sentence) audio.preload([ask.url]); // a sentence takes longer to hear than a word, so the road is longer
+  shell.question(); const t = (turn = { w, ask, t: 0, T: time() + (showing ? .8 : 0) + (ask?.sentence ? Math.max(0, ask.s - .7) : 0), moved: false, driver: !!was?.moved, over: false, said: 0, G: null, settle: 0, lorries: [] }); S.lorries = t.lorries = [w, ...others].map((q, i) => ({ w: q, real, img: pic(q), lane: lanes[i], n: n + i, x: scene.L.W + 30, spot: Math.max(0, Math.min(1, spots[i] + (rnd() - .5) * .36)), sway: [.5 + rnd() * .5, .7 + rnd() * .8, rnd() * 6.3], late: rnd() * .35, zip: .8 + rnd() * .5 })); t.answer = shell.decision({ options: many, by: 'meaning', targets: () => t.lorries.map(scene.board) });
+  S.to = speed(); shell.unlock(); if (turns === 1) tip(matchMedia('(pointer: fine)').matches ? 'Get behind the right lorry. ↑ ↓ change lanes, → faster, ← slower.' : 'Touch a lane to ride there. Get behind the right lorry.'); await speak(w, ask); t.said = 1; t.heardAt = t.t;
 }
 /** A hand on the controls: from now on this rider is driving, and what the okada comes up behind counts. */
 function touch() { const t = turn; if (!t || t.over || phase !== 'ride') return false; t.moved = true; if (t.held) { t.held = false; tip(''); } return true; }
@@ -43,8 +45,8 @@ function pedal(q) { if (q === gas) return; gas = q; if (q && phase === 'ride') {
 async function arrive(t) {
   t.over = true; tip(''); sign(null); const got = t.lorries.find((o) => o.lane === lane), ok = got?.w === t.w, L = scene.L; t.answer(ok); first.end(ok); shell.lock(); audio.stop();
   if (ok) {
-    right++; streak++; best = Math.max(best, streak); sfx.step(streak); horn(); const b = scene.board(got); confetti(b.x + b.w / 2, b.y + b.h / 2, 16); S.to = speed() * 1.5; S.bike.hopV = 260; name(t.w); got.cheer = 1; for (const o of t.lorries) o.go = (o === got ? 620 : -520) * o.zip;
-    const clean = queue.done(); queue.remember(t.w.id, { kind: 'chosen', choices: t.lorries.length }); if (clean) strip.add(`<img src="${face(t.w)}" alt="">`); await speak(t.w); await wait(read ? 1300 : 260);
+    right++; streak++; best = Math.max(best, streak); sfx.step(streak); horn(); const b = scene.board(got); confetti(b.x + b.w / 2, b.y + b.h / 2, 16); S.to = speed() * 1.5; S.bike.hopV = 260; if (!t.ask?.sentence) name(t.w); got.cheer = 1; for (const o of t.lorries) o.go = (o === got ? 620 : -520) * o.zip;
+    const clean = queue.done(); queue.remember(t.w.id, { kind: 'chosen', choices: t.lorries.length }); if (clean) strip.add(`<img src="${face(t.w)}" alt="">`); showLine(t.ask, 3200); await speak(t.w); await wait(read ? 1300 : t.ask?.sentence ? 1300 : 260);
   } else { // behind the wrong one
     streak = 0; queue.miss(); queue.done(); queue.remember(t.w.id, { kind: 'chosen', choices: t.lorries.length }); S.to = 110; S.v *= .4; sfx.bump(); scene.puff(L.bx + 20, L.y(lane) - 10, 14, ['#8b7b70', '#b9a79a']); const good = t.lorries.find((o) => o.w === t.w);
     for (const o of t.lorries) if (o !== good) o.fade = 1; good.up = 1; good.hop = true; if (got) { name(got.w, true); await speak(got.w); await wait(read ? 1500 : 180); } name(t.w); await speak(t.w); await wait(read ? 1700 : 420); for (const o of t.lorries) o.go = 620 * o.zip;
@@ -83,7 +85,7 @@ function start() {
 function end() {
   phase = 'end'; turn = null; pedal(0); document.body.classList.remove('riding'); S.lorries = []; S.to = 60; unname(); sign(null); tip(''); const f = finale(`<p class="race-score">Longest run: <b>${best}</b> in a row</p><div class="tiles">${words.map((w, i) => `<button type="button" data-i="${i}"><img src="${face(w)}" alt=""><span lang="yo">${w.display}</span><small>${en(w)}</small></button>`).join('')}</div>`, start, { score: best }); f.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { audio.stop(); const a = words[+b.dataset.i].audio; if (a) audio.play(a); }; });
 }
-let content = null, set = null; const shell = createShell({ first: true, onStart: async () => { document.querySelector('.how-card')?.remove(); motor.start(); set = await cards(); if (!set) content = await loadContent({ voices: 'any' }); start(); }, replay: async () => { if (turn && !turn.over) await speak(turn.w); }, answerable: true, onIdle: () => {} });
+let content = null, set = null; const shell = createShell({ first: true, onStart: async () => { document.querySelector('.how-card')?.remove(); motor.start(); set = await cards(); if (!set) { content = await loadContent({ voices: 'any' }); await loadLines(); } start(); }, replay: async () => { if (turn && !turn.over) await speak(turn.w, turn.ask); }, answerable: true, onIdle: () => {} });
 document.body.append(Object.assign(document.createElement('div'), { className: 'how-card', innerHTML: `<h1>Okada Race</h1><p>${setName ? 'Read the road sign, or listen. Then catch the lorry with that on it.' : 'A voice says a word. Catch the lorry that is carrying it.'}</p>` }));
 // ---- the hand
 let finger = null; const laneAt = (e) => { const L = scene.L; return e.clientY > L.top - L.lane * .4 && e.clientY < L.low + 6 ? Math.max(0, Math.min(2, Math.floor((e.clientY - L.top) / L.lane))) : null; };

@@ -1,0 +1,64 @@
+{
+ "doctype": "DocType",
+ "name": "Class Door",
+ "module": "Speak Class",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "until",
+  "left",
+  "door_print"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "For",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "until",
+   "fieldtype": "Datetime",
+   "label": "Good until",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "left",
+   "fieldtype": "Int",
+   "label": "Times left",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "door_print",
+   "fieldtype": "Data",
+   "label": "Fingerprint",
+   "unique": 1,
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "delete": 1
+  },
+  {
+   "role": "Moderator",
+   "read": 1,
+   "delete": 1
+  }
+ ],
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "index_web_pages_for_search": 0,
+ "modified": "2027-01-02 01:30:00",
+ "creation": "2027-01-02 01:30:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

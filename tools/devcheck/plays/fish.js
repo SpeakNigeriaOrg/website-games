@@ -16,7 +16,7 @@ await wait(2600); await flick(false); await until(() => g.phase === 'fly'); awai
 let n = 0, quiet = false, early = false, missed = null, again = 0, met = 0;
 while (g.phase !== 'done') {
   await until(() => g.phase === 'fish' || g.phase === 'done', 15000); if (g.phase === 'done') break;
-  const before = g.caught, full = g.filled, word = g.target, voiced = g.voiced, id = Object.keys(mem()).length;
+  const before = g.caught, full = g.filled, word = g.target, voiced = g.voiced, id = Object.keys(mem()).length, known = Object.values(mem()).reduce((n, e) => n + (e.n || 0), 0);
   if (!voiced && !quiet) { quiet = true; await wait(300); voices = 0; await wait(1300); if (voices) fail('she spoke on a word already met'); ev('pointerdown', innerWidth / 2, 200); ev('pointerup', innerWidth / 2, 200); await wait(500); if (voices) fail('touching her made her say it'); window.__shot('silent'); }
   if (!voiced && !early) { early = true; await flick(true); await until(() => g.caught > before, 6000); await done(); if (g.filled !== full + 1) fail('the right fish, sent up unheard, filled no place'); if (Object.keys(mem()).length !== id) fail('and it was remembered as known'); log.push('unheard: a place, and nothing remembered'); continue; }
   if (!voiced && early && !missed) { missed = word; await hear(false); await flick(false); await until(() => g.phase === 'fly'); await until(() => g.phase === 'fish'); }
@@ -24,7 +24,7 @@ while (g.phase !== 'done') {
   const how = ['flick', 'twice', 'carry'][n++ % 3]; await wait(300); await hear(true);
   if (how === 'flick') await flick(true); else if (how === 'twice') { if (find(true).state === 'up') await touch(true); else { await touch(true); await wait(500); await touch(true); } } else { const f = find(true); ev('pointerdown', f.x, f.y); const [tx, ty] = g.top; for (let i = 1; i <= 10; i++) { await wait(30); ev('pointermove', f.x + (tx - f.x) * i / 10, f.y + (ty - f.y) * i / 10); } ev('pointerup', tx, ty); }
   await until(() => g.caught > before, 6000); if (n === 1) { await wait(200); window.__shot('catch'); } await done(); await wait(60);
-  if (voiced) { met++; if (g.filled !== full) fail('a word she said herself filled a place'); if (Object.values(mem()).some((e) => e.n)) fail('a turn won by its sound was remembered as an answer'); }
+  if (voiced) { met++; if (g.filled !== full) fail('a word she said herself filled a place'); if (Object.values(mem()).reduce((n, e) => n + (e.n || 0), 0) !== known) fail('a turn won by its sound was remembered as an answer'); }
   if (word === missed && again === 0 && g.filled !== full) fail('counted in the turn it was missed'); if (word === missed && again === 1 && g.filled !== full + 1) fail('right again after a miss, and no place filled');
   log.push(`${how}${voiced ? ' (met)' : ''} ${g.filled}/${g.slots}`);
 }

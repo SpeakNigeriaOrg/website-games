@@ -5,10 +5,10 @@
 <style>
   body { font: 15px system-ui, sans-serif; margin: 16px; background: #fffaf0; color: #3b2a1a; }
   p { max-width: 62em; }
-  table { border-collapse: collapse; }
+  table { border-collapse: collapse; width: 100%; max-width: 1700px; table-layout: fixed; } th:first-child { width: 72px; }
   th { text-align: left; padding: 4px 8px; }
   td { padding: 4px; vertical-align: top; }
-  video { width: 300px; border-radius: 8px; border: 1px solid #ead9bb; background: #fff; display: block; }
+  video { width: 100%; box-sizing: border-box; border-radius: 8px; border: 1px solid #ead9bb; background: #fff; display: block; }
   .name { font-size: 13px; color: #6b4a2b; }
 </style>
 <h1>Who-does-what clips</h1>
@@ -18,7 +18,7 @@
 <p><b>Mode:</b> <label><input type="radio" name="m" value="orig" checked> the clips as generated</label>
   <label><input type="radio" name="m" value="loop"> loop versions for Windows (cut between two near-identical frames, so the loop has no jump back; 2.5 to 4.7 s)</label></p>
 <table id="t"></table>
-<script defer src="../media-map.2a1d3ccc6ae1.js"></script>
+<script defer src="../media-map.04b2a386dc28.js"></script>
 <script type="module">
   import { media } from '../engine/media.js';
   const animals = ['dog', 'chicken', 'cow', 'rabbit'], actions = ['sleep', 'eat', 'run', 'walk', 'drink'];

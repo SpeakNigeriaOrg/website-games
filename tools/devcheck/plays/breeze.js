@@ -1,0 +1,11 @@
+// Words in the Wind: one wrong leaf, then right ones to the end. The wrong leaf blows away, the sentence comes again, and it returns later; the sentence is whole at the end.
+const g = window.__game, pause = (ms) => new Promise((r) => setTimeout(r, ms)), until = async (c, ms = 40000) => { const t = Date.now(); while (!c()) { if (Date.now() - t > ms) throw new Error('timeout: ' + c); await pause(60); } };
+const fail = (t) => { throw new Error(t); }; let turns = 0, missed = null, back = 0; await until(() => g.turn?.came); await pause(900); window.__shot('leaves');
+while (!g.finished) {
+  await until(() => g.finished || !g.locked); if (g.finished) break; const t = g.turn, n = g.clean; turns++; if (turns > 40) fail('no end');
+  const on = t.leaves.map((x) => x.b.getBoundingClientRect()); for (const r of on) if (r.left < -8 || r.right > innerWidth + 8 || r.bottom > innerHeight + 8) { await pause(900); const q = t.leaves.map((x) => x.b.getBoundingClientRect()).find((r) => r.left < -8 || r.right > innerWidth + 8 || r.bottom > innerHeight + 8); if (q) fail(`a leaf is off the page: ${JSON.stringify(q)}`); }
+  const s = document.getElementById('said').getBoundingClientRect(); if (t.leaves.some((x) => x.b.getBoundingClientRect().top < s.bottom - 14 && x.b.getBoundingClientRect().right > s.left && !x.b.classList.contains('later'))) { await pause(800); if (t.leaves.some((x) => x.b.getBoundingClientRect().top < s.bottom - 14 && x.b.getBoundingClientRect().right > s.left)) fail('a leaf lies over the sentence'); }
+  if (!missed) { missed = t.l.id; g.choose(false); await pause(350); window.__shot('wrong'); await until(() => !g.locked); if (!document.querySelector('.leaf.away')) fail('the wrong leaf stayed'); g.choose(true); await until(() => g.turn !== t || g.finished); if (g.clean !== n) fail('a missed sentence counted'); continue; }
+  if (t.l.id === missed) back++; g.choose(true); await pause(900); if (turns === 2) window.__shot('whole'); if (document.getElementById('line').textContent !== t.l.yo) fail(`not the whole sentence: ${document.getElementById('line').textContent}`); await until(() => g.turn !== t || g.finished);
+}
+if (!back) fail('the missed sentence did not come back'); await pause(600); window.__shot('finale'); return `${g.lines.length} sentences, ${turns} turns | ${g.lines.map((l) => `${l.yo} [${l.gap}]`).join(' | ')}`;
