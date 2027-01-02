@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-02T01:54', page: 'topics/', title: 'Games that fill a computer screen', text: 'Fishing with Grandma, Frog Pond, the river and Do It! had empty sides on a computer, and now the picture reaches both edges. In The Actor, Word Bricks, Greetings and Lift! the words and buttons are much larger there. The topics on the front page of the games stand three in a row, all the same size.' },
   { at: '2027-01-02T01:39', page: 'yoruba/body/', also: ['yoruba/thank-you-3/', 'yoruba/greetings/', 'yoruba/first/', 'yoruba/asking/', 'yoruba/when/'], title: 'All lessons: made for a computer screen too', text: 'On a computer every lesson used to be a narrow column with its pictures far from their words. Now the headings stand on the left, the text and the pictures line up beside them, and the explanation is next to the picture that it is about.' },
   { at: '2027-01-02T01:39', page: 'yoruba/doing/', title: 'Bring, take and give: every step explained', text: 'Each errand now leads to the next one, and you learn at each step which verb you need, why it stands where it does, and who it is for.' },
   { at: '2027-01-02T01:39', page: 'yoruba/in-colour/', title: 'Colours: every step explained', text: 'The lesson now says how each part follows from the last: from three words for every colour to ripe plantains, red eyes, white cloth, the dye pot and family cloth.' },

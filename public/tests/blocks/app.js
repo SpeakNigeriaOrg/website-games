@@ -83,10 +83,11 @@ function renderWord(w, { hollow = false } = {}) {
   });
   fit(w); return segs;
 }
-function fit(w) { const n = w.letters.length + w.letters.filter((l) => l.gap).length * 0.5 + w.parts.length * 0.9, avail = $('bench').clientWidth - 8; wordEl.style.fontSize = Math.max(17, Math.min(innerHeight * 0.075, 60, avail / (n * 0.62))) + 'px'; }
+const roomy = () => innerWidth >= 1000 && innerHeight >= 640 && innerWidth > innerHeight; // a computer: everything larger
+function fit(w) { const n = w.letters.length + w.letters.filter((l) => l.gap).length * 0.5 + w.parts.length * 0.9, avail = $('bench').clientWidth - 8; wordEl.style.fontSize = Math.max(17, Math.min(innerHeight * (roomy() ? .11 : .075), roomy() ? 104 : 60, avail / (n * 0.62))) + 'px'; }
 function pieceCard(p, k, { hidden = false, adult = false } = {}) {
   const c = el('button', `piece c${k % 5}${p.bound ? ' bound' : ''}`); c.dataset.k = k; c.dataset.id = p.id; c.setAttribute('aria-label', p.display);
-  const brick = el('span', 'brick', p.letters.map(letterHtml).join('')), tile = parseFloat(trayEl.style.getPropertyValue('--tile')) || 96; brick.style.fontSize = Math.max(13, Math.min(40, tile * 0.3, (tile * 1.5) / Math.max(1, p.letters.length))) + 'px'; c.append(brick);
+  const brick = el('span', 'brick', p.letters.map(letterHtml).join('')), tile = parseFloat(trayEl.style.getPropertyValue('--tile')) || 96; brick.style.fontSize = Math.max(13, Math.min(roomy() ? 52 : 40, tile * 0.3, (tile * 1.5) / Math.max(1, p.letters.length))) + 'px'; c.append(brick);
   const m = hidden ? el('span', 'mean face-down', '<b>?</b>') : meaning(p); c.append(m);
   if (trail) { const n = el('span', 'note en', `${esc(trail.en(p.id) || p.en || '')}${unheard(p) ? SILENT : ''}`); n.lang = 'en'; c.append(n); }
   else if (adult) c.append(el('span', 'note', `${p.gloss ? esc(p.gloss.slice(0, 46)) : ''}${p.bound ? ' · never said alone' : p.fault ? ` · <em>${p.fault === 'no recording' ? 'recording needed' : 'new take needed'}</em>` : ''}`));
@@ -100,7 +101,7 @@ function showWhole(w, { hidden = false } = {}) {
   topEl.append(card); return card;
 }
 const fly = (node, from, ms = 320) => { const to = node.getBoundingClientRect(); return animate(node, [{ transform: `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${Math.min(1.6, Math.max(0.5, from.height / Math.max(1, to.height)))})` }, { transform: 'translate(0,0) scale(1.08)', offset: 0.8 }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.9,.3,1.2)', fill: 'none' }); };
-const traySize = (n) => { trayEl.style.setProperty('--tile', Math.floor(Math.max(54, Math.min(innerHeight > innerWidth * 1.6 ? 148 : 112, (trayEl.clientWidth - 10 * (n - 1) - 8) / n, trayEl.clientHeight - 64))) + 'px'); };
+const traySize = (n) => { trayEl.style.setProperty('--tile', Math.floor(Math.max(54, Math.min(innerHeight > innerWidth * 1.6 ? 148 : roomy() ? 184 : 112, (trayEl.clientWidth - 10 * (n - 1) - 8) / n, trayEl.clientHeight - 64))) + 'px'); };
 const karaoke = (w, segs) => (t) => { wave.now = t; drawWave(); for (const s of segs) { const p = w.parts[s.k]; s.el.classList.toggle('on', t !== null && t >= p.span[0] && t < p.span[1]); } };
 
 // ---------------------------------------------------------------- the pieces going back together

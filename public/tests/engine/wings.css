@@ -1,0 +1,7 @@
+/* A game whose picture is a portrait column has empty sides on a computer. Here the same picture goes on at both sides, mirrored, so that the country reaches the edge of the window.
+   The page sets --wing to its picture on .stage. The column is 832 : 1216, as high as the window */
+.stage::before, .stage::after { content: ''; position: absolute; top: 0; height: 100%; aspect-ratio: 832 / 1216; background: var(--wing) center / 100% 100% no-repeat; transform: scaleX(-1); pointer-events: none; }
+.stage::before { right: calc(50% + 50vh * 832 / 1216 - 1px); }
+.stage::after { left: calc(50% + 50vh * 832 / 1216 - 1px); }
+.stage > .column { z-index: 1; }
+@media (max-aspect-ratio: 832/1216) { .stage::before, .stage::after { display: none; } }

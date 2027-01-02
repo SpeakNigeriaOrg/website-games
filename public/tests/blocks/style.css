@@ -146,6 +146,8 @@ body.free .progress-strip { display: none; }
   .tray { padding-top: 6px; } .note { display: none; }
   .join-btn { left: auto; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: 100px; margin: 0; width: 72px; height: 72px; }
 }
+/* a computer: larger, and in the middle of the wall */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 640px) { .scene { padding-top: 104px; } .bench { gap: 18px; } .wave { height: 44px; width: min(100%, 640px); } .tray { padding-top: 40px; gap: 18px; } .brick { font-size: 52px; } }
 @media (prefers-reduced-motion: reduce) { .danfo, .sy g[class^="sy-"], .join-btn, .word.whole-again { animation: none !important; } .sy-pop { opacity: 1; } .seg, .mean { transition: none; } }
 
 /* opened from a word trail: English under each brick, a line about the word, and a sentence asked for in English */
