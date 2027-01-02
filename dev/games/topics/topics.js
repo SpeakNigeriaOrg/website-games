@@ -219,7 +219,7 @@ export const TOPICS = {
     },
   },
   where: {
-    name: 'Where is it?', pics: ['pos-on', 'pos-under', 'pos-in', 'pos-behind'], line: 'On, under, in and behind.', classes: [21, 30], weeks: [11, 12, 13, 15], inClass: 'this comes in classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Then put your hand on the table, under it and in a cup.'],
+    name: 'Places and getting around', world: 'Everything about places and getting around', whole: 'On, under and behind, the town, asking the way, left and right, buses, traffic, towns and journeys, in 17 parts', pics: ['pos-on', 'school', 'oneroad', 'newcar'], line: 'To find your shoes, the right bus, and the way to a friend’s house.', classes: [21, 30], weeks: [11, 12, 13, 15], inClass: 'this comes in classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Then put your hand on the table, under it and in a cup.'],
     alone: 'Choose the right-hand level, and say each sentence aloud before you move anything. The lesson shows why there are two words for “on”:',
     levels: {
       1: {
@@ -263,7 +263,7 @@ export const TOPICS = {
         },
       },
     },
-    look: [['yoruba/at-home/', 'House and home in Yorùbá', 'Carry a book around a house, and see how the word for “on” changes when it arrives.']],
+    look: [['yoruba/plans/', 'Making plans', 'Agree on a place, take the bus, and say sorry when you are late.'], ['yoruba/at-home/', 'House and home in Yorùbá', 'Carry a book around a house, and see how the word for “on” changes when it arrives.']],
     group: 'Hide something while one child looks away. The others say where it is, in a whole sentence, and the child goes straight there.',
   },
   body: {
@@ -343,7 +343,7 @@ export const TOPICS = {
         home: 'Hide one thing from this page. The other person asks [Níbo lo kó wọn sí?|Where did you put them?] and you help with [lórí|on], [lábẹ́|under] and [nínú|in]. Good things to hide: {sibi_spoon}, {kokoro_key}, {ose_soap}.',
       },
     },
-    look: [['yoruba/at-home/', 'At home in Yorùbá', 'The rooms, and what is on, under and in.'], ['topics/?t=where', 'Where is it?', 'The topic about on, under and in.']],
+    look: [['yoruba/at-home/', 'At home in Yorùbá', 'The rooms, and what is on, under and in.'], ['topics/?t=where', 'Places and getting around', 'On, under and in, then the town, the bus and the road.']],
     group: 'Send one child out. The others hide something from the room. When the child comes back, they may ask about one place at a time.',
   },
   market: {
@@ -460,7 +460,7 @@ export const TOPICS = {
         home: 'Hide a book. The other person asks [Níbo ni ìwé wà?|Where is the book?] and looks until they find it. Then they hide it, and you ask.',
       },
     },
-    look: [['yoruba/at-home/', 'House and home in Yorùbá', 'Carry a book around a house, and say what it is on, under and in.'], ['topics/?t=where', 'Where is it?', 'The topic about on, under and in.']],
+    look: [['yoruba/at-home/', 'House and home in Yorùbá', 'Carry a book around a house, and say what it is on, under and in.'], ['topics/?t=where', 'Places and getting around', 'On, under and in, then the town, the bus and the road.']],
     group: 'Put six things from the classroom on a table. Everybody shuts their eyes while one child takes something away. The others say what is missing.',
   },
   outside: {
