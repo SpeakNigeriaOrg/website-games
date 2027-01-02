@@ -158,28 +158,20 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
 .top .aloud { margin: .2em 0; font-size: 1.25rem; } .top .aloud b { color: #a3281f; }
 
 /* what this page adds to ../greetings/page.css */
-:root { --pic: min(520px, max(400px, calc((100vh - 190px) * .72))); } /* the picture, the boards and the answers fit on one screen */
-.look[data-scene] { max-width: var(--pic); margin: 0 auto; }
-html:not(.js) .picks { display: none; }
-.talk .answer { max-width: var(--pic); padding-top: 0; padding-bottom: 0; }
-main .answer .picks { display: flex; gap: 10px; margin: 10px 0 6px; } main .answer .picks[hidden] { display: none; }
-main .answer .picks button { flex: 1 1 0; min-width: 0; white-space: normal; margin: 0; padding: 6px 8px; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.125rem/1.25 Andika; cursor: pointer; } main .answer .picks button[hidden] { display: none; }
-main .answer .picks button span { display: block; font-size: .9375rem; color: inherit; } main .answer .picks button span[lang] { white-space: normal; font-size: 1.1875rem; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
-.talk .says { min-height: 4.4em; margin: 6px 0 10px; line-height: 1.45; }
-.line { margin: .5em 0; font-size: 1.1875rem; line-height: 1.4; } .line span:not([lang]) { display: block; font-size: 1rem; color: #4c3a26; } .line a { display: inline-block; padding: 6px 0; }
-.talk .riddle { min-height: 7.6em; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6px; } .riddle p { margin: .3em 0; }
-.card { background: #f7ecd0; border: 2px solid #211c1b; padding: 4px 14px; } .card ol { list-style: decimal; padding-left: 1.3em; } .card li { display: list-item; min-height: 0; padding: 5px 0; font-size: 1.125rem; line-height: 1.5; }
-.ask { margin: 0; } .ask > div { border-top: 1px solid #b8924a; padding: 8px 0; } .ask dt [lang] { font-size: 1.375rem; } .ask dt span:not([lang]) { color: #4c3a26; } .ask dd { margin: 0 0 0 14px; } .ask .line { margin: .2em 0; }
-.tell { border-collapse: collapse; width: 100%; } .tell th, .tell td { border-top: 1px solid #b8924a; padding: 8px 10px 8px 0; text-align: left; vertical-align: top; font-weight: 400; } .tell td > [lang] { font-size: 1.25rem; } .tell small { display: block; font-size: 1rem; color: #4c3a26; } .tell td:first-child { min-width: 5.2rem; }
-.grows { max-width: 500px; margin: 0 auto; } .grows .look { width: 100%; margin: 0; }
-main .answer .line a { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
-.several .talk .answer { padding-top: 0; padding-bottom: 0; } .several .talk h4 { margin: 0 auto 8px; } .several .talk .look[data-scene] { margin-bottom: 0; }
+.look button[data-t=pull] { cursor: grab; } .look button[data-t=pull]:active { cursor: grabbing; }
+#set-says { min-height: 1.6em; }
+.answer.said p { min-height: 4.2em; margin: 8px 0; }
+.quick p { margin: 6px 0 0; } .quick a { min-height: 44px; display: inline-flex; align-items: center; }
+.ask { padding-bottom: 0; } .ask .aloud { font-size: 1.375rem; margin: .1em 0; color: #a3281f; } .ask p, .ask p + p { display: inline-block; margin: 0 14px 0 0; }
+.pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { padding: .45rem .6rem .45rem 0; vertical-align: top; } .pairs td { font-size: 1.25rem; } .pairs small { display: block; font-size: 1rem; } .names.pairs { columns: auto; display: block; max-width: 640px; }
+.grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; }
+@media (min-width: 760px) { .grows { grid-template-columns: 1fr 1fr; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }
 
 /* How a lesson stands on a computer. Linked last by every lesson; a phone and a small tablet see nothing of it.
    One frame, 1000 wide. Headings are in its left column and the text beside them, so every line of text begins at the same place.
    A picture that stands alone has its words beside it. Two examples share the frame. Large pictures fill it. */
 @media (min-width: 1000px) {
-  :root { --frame: min(1000px, 100vw - 64px); --side: 270px; --gap: 50px; --in: calc((100% - var(--frame)) / 2 + var(--side) + var(--gap)); --col: calc(var(--frame) - var(--side) - var(--gap)); }
+  :root { --frame: min(1000px, 100vw - 64px); --side: 270px; --gap: 50px; --pic: 500px; --act: 560px; --in: calc((100% - var(--frame)) / 2 + var(--side) + var(--gap)); --col: calc(var(--frame) - var(--side) - var(--gap)); }
 
   /* the top of the page: the title, and the first sentences beside it, over the first picture */
   main:has(> :is(.top, .ask)) { display: grid; grid-template-columns: minmax(0, 1fr) var(--side) var(--col) minmax(0, 1fr); align-items: start; align-content: start; }
@@ -208,7 +200,7 @@ main .answer .line a { margin-left: 0; margin-right: 0; padding-left: 0; padding
   .opening:has(> h2:only-child) + .block:has(> .answer:first-child > p:first-child) { margin-top: 0; } .opening:has(> h2:only-child) + .block > .answer:first-child:has(> p:first-child) { min-height: 132px; }
 
   /* one example: the picture, and its words beside it, in the middle of its height */
-  :is(.block, .part) > :is(.moments, .talk):not(.choose), .several > :is(.moments, .talk):last-child:nth-child(odd), .grows:not(#made *) > :last-child:nth-child(odd), :is(.cards:not(.three) > .one:last-child:nth-child(odd) > .moments, .cards:not(.three) > .moments:last-child:nth-child(odd)) { display: grid; grid-template-columns: 500px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: var(--gap); width: 100%; max-width: var(--frame); margin: 18px auto 26px; grid-column: 1 / -1; }
+  :is(.block, .part) > :is(.moments, .talk):not(.choose), .several > :is(.moments, .talk):last-child:nth-child(odd), .grows:not(#made *) > :last-child:nth-child(odd), :is(.cards:not(.three) > .one:last-child:nth-child(odd) > .moments, .cards:not(.three) > .moments:last-child:nth-child(odd)) { display: grid; grid-template-columns: var(--pic) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: var(--gap); width: 100%; max-width: var(--frame); margin: 18px auto 26px; grid-column: 1 / -1; }
   :is(.block, .part) > :is(.moments, .talk):not(.choose) > *, .several > :is(.moments, .talk):last-child:nth-child(odd) > *, :is(.grows:not(#made *) > :last-child:nth-child(odd), :is(.cards:not(.three) > .one:last-child:nth-child(odd) > .moments, .cards:not(.three) > .moments:last-child:nth-child(odd))) > * { grid-column: 2; grid-row: 3; min-width: 0; max-width: none; padding: 0; margin: 0; width: 100%; }
   :is(.block, .part) > :is(.moments, .talk):not(.choose) > .look, .several > :is(.moments, .talk):last-child:nth-child(odd) > .look, :is(.grows:not(#made *) > :last-child:nth-child(odd), :is(.cards:not(.three) > .one:last-child:nth-child(odd) > .moments, .cards:not(.three) > .moments:last-child:nth-child(odd))) > .look { grid-column: 1; grid-row: 1 / -1; }
   .several > :is(.moments, .talk):last-child:nth-child(odd) > .answer:has(> h4) { grid-row: 2; margin-bottom: 10px; }
@@ -226,13 +218,13 @@ main .answer .line a { margin-left: 0; margin-right: 0; padding-left: 0; padding
   .js .look[data-scene=tree] { max-width: min(var(--frame), (100svh - 70px) * 1.22); margin-left: auto; margin-right: auto; justify-self: center; width: 100%; }
   /* what belongs to the text begins where the text begins */
   main :is(.verse, .names.pairs, .exact, .photo) { max-width: var(--col); margin-left: var(--in); margin-right: 0; padding-left: 0; padding-right: 0; }
-  main :is(.block, .part) > .look:is([data-scene=guess], [data-scene=hinge], [data-scene=grow], [data-scene=beats], [data-scene=drill]) { max-width: 560px; margin-left: var(--in); }
+  main :is(.block, .part) > .look:is([data-scene=guess], [data-scene=hinge], [data-scene=grow], [data-scene=beats], [data-scene=drill]) { max-width: var(--act); margin-left: var(--in); } main :is(.block, .part) > .look[data-scene=open][data-scene=open] { margin-left: var(--in); }
   #came > .opening { height: 24px; overflow: visible; box-sizing: border-box; } main #came > .look { margin-left: var(--in); }
   /* the other lessons, at the end */
   footer { max-width: var(--frame); padding-left: calc(var(--side) + var(--gap)); padding-right: 0; }
   /* a picture that has no words of its own: the next piece of text stands beside it */
-  .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))):has(+ .answer) { display: block; float: left; clear: left; width: 500px; margin: 18px 0 26px calc((100% - var(--frame)) / 2); }
-  .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))) + .answer { display: block; max-width: none; width: auto; margin: 0 calc((100% - var(--frame)) / 2) 0 calc((100% - var(--frame)) / 2 + 500px + var(--gap)); padding-top: 90px; font-size: 1.1875rem; }
+  .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))):has(+ .answer) { display: block; float: left; clear: left; width: var(--pic); margin: 18px 0 26px calc((100% - var(--frame)) / 2); }
+  .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))) + .answer { display: block; max-width: none; width: auto; margin: 0 calc((100% - var(--frame)) / 2) 0 calc((100% - var(--frame)) / 2 + var(--pic) + var(--gap)); padding-top: 90px; font-size: 1.1875rem; }
   .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))) + .answer ~ *, .block:has(> .moments) + .block { clear: both; }
   .block::after { content: ""; display: block; clear: both; }
   /* a heading right above a picture */
@@ -254,7 +246,7 @@ main .answer .line a { margin-left: 0; margin-right: 0; padding-left: 0; padding
   /* two lists fill the frame, and do not leave room for a third */
   .names:not(.pairs):not(:has(> :nth-child(3))) { columns: 2; }
   /* a picture that one can play with, and its words below it, begin where the text begins */
-  main :is(.block, .part) > .act:has(> .answer > .picks) { max-width: 560px; margin-left: var(--in); margin-right: 0; } .act:not(.first-wall *) > .answer { padding-left: 0; padding-right: 0; }
+  main :is(.block, .part) > .act:has(> .answer > .picks) { max-width: var(--act); margin-left: var(--in); margin-right: 0; } .act:not(.first-wall *) > .answer { padding-left: 0; padding-right: 0; }
   main #place-tells { max-width: var(--col); margin-left: var(--in); margin-right: 0; grid-template-columns: 1fr 1fr; column-gap: 28px; } main #place-tells#place-tells > * { grid-column: auto; } main #place-tells#place-tells > :first-child { grid-column: 1 / -1; }
   /* room between a list and the paragraph after it */
   .answer:has(> .tells) + .answer:not(:empty), .names + .answer { padding-top: 18px !important; }
@@ -273,4 +265,12 @@ main .answer .line a { margin-left: 0; margin-right: 0; padding-left: 0; padding
   main .block > .answer.split.split { grid-template-columns: 2fr 3fr; column-gap: 28px; max-width: var(--col); margin-left: var(--in); margin-right: 0; } main .block > .answer.split.split > * { grid-column: auto; }
   .numbers { max-width: var(--frame); padding: 0; } .numbers .other th { width: 5em; }
   .answer.split + .answer { padding-top: 18px; } .numbers + .answer > p:has(> a:only-child) { text-align: left; }
+}
+/* a large screen: the same page, a fifth larger, words and pictures together */
+@media (min-width: 1680px) and (min-height: 900px) {
+  :root { --frame: 1200px; --side: 324px; --gap: 60px; --pic: 600px; --act: 672px; font-size: 120%; }
+  main .look:is([data-scene=chart], [data-scene=birds], [data-scene=land], [data-scene=hurt], [data-scene=shoes], [data-scene=find], [data-scene=elder], [data-scene=both], [data-scene=yard]), main #names details { max-width: var(--frame); }
+  main .look { max-width: var(--frame); } main .act:has(> .answer > .picks) > .look:not([data-scene=yard]) { max-width: none; }
+  .js main .look:is([data-scene=bowl], [data-scene=ajo]) { max-width: 1010px; } main :is(.block, .part) > .look[data-scene=pick] { max-width: var(--act); } main .look:is([data-scene=choose], [data-scene=notice], [data-scene=walk], [data-scene=count]) { max-width: 912px; }
+  main .photo { max-width: var(--col); }
 }

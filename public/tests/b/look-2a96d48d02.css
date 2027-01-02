@@ -136,6 +136,14 @@ main { overflow-x: clip; }
 .look button[data-t=pic], .look button[data-t=bird], .look button[data-t=shoes] { cursor: grab; } .look button[data-t=pic]:active, .look button[data-t=bird]:active, .look button[data-t=shoes]:active { cursor: grabbing; }
 .find { min-height: 7.5em; } .find button { min-height: 48px; padding: 4px 16px; border: 0; background: #234434; color: #f3ead6; font: 400 1.0625rem/1.2 Andika; cursor: pointer; } .find button[hidden] { display: none; } .find button:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
 
+/* what this page adds to ../body/page.css */
+.names.says li { display: block; padding: 7px 0 9px; } .names.says .en { display: block; font-size: 1rem; color: #4c3a26; } .names.says a { display: inline-flex; min-height: 44px; } .names.says li > a { min-height: 36px; } .names.says i { font-size: 1rem; } .names.says i a { min-height: 0; padding: 4px 0; font-size: 1.125rem; display: inline; } .names.says i span[lang] { color: #211c1b; }
+.names.says .short li { display: grid; padding: 0; }
+.answer ol { margin-top: .4em; }
+/* the girl by the wall: the whole of her is on the screen when the page opens, on a phone and on a computer */
+.js .look.mirror { max-width: none; width: 100%; align-self: center; margin: 8px auto 0; } @media (min-width: 760px) { .js .look.mirror.first-wall { width: min(100%, max(620px, (100svh - 90px) * 1.4)); } .look[data-scene=visit], .look[data-scene=load], .look[data-scene=turn] { max-width: min(1000px, max(620px, (100svh - 130px) * 1.5)); } }
+.pairs.three td, .pairs.three th { width: 33%; padding-right: .5rem; } .pairs.three td [lang=yo] { font-size: 1.1875rem; }
+
 /* what this page adds to ../body/page.css and ../feelings/page.css */
 .look.first-wall { max-width: none; margin-top: 0; } .js .look.first-wall { align-self: stretch; width: 100%; }
 .look button[data-t=sun], .look button[data-t=thing] { cursor: grab; } .look button[data-t=sun]:active, .look button[data-t=thing]:active { cursor: grabbing; }
@@ -150,40 +158,24 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
 .top .aloud { margin: .2em 0; font-size: 1.25rem; } .top .aloud b { color: #a3281f; }
 
 /* what this page adds to ../greetings/page.css */
-.look button[data-t=thing], .look button[data-t=pull] { cursor: grab; } .look button[data-t=thing]:active { cursor: grabbing; }
-/* a picture, its sentence and the words about it, together on one screen; side by side when there is room */
-.cards, .grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .cards > *, .grows > * { min-width: 0; } .cards .look, .grows .look { width: 100%; margin: 0; }
-@media (min-width: 760px) { .cards, .grows { grid-template-columns: 1fr 1fr; } .cards.three { grid-template-columns: 1fr 1fr 1fr; max-width: 1200px; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }
-/* the question that he asks stands over the picture in which she answers */
-.asks { margin: 0; padding: 10px 16px 8px; background: #20305e; color: #f3ead6; } .asks span { display: block; font-size: 1.375rem; line-height: 1.3; }
-.names.pairs { display: block; columns: auto; box-sizing: border-box; max-width: 37rem; margin: 0 auto; padding: 0 16px; } .pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { width: 50%; padding: .45rem .8rem .45rem 0; vertical-align: top; } .pairs td a { display: inline; padding: 0; } .pairs td [lang=yo] { font-size: 1.25rem; }
-/* the list at the end */
-.field { box-sizing: border-box; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
-.field section { padding: 10px 0 14px; border-top: 1px solid #b8924a; transition: background .4s; } .field section.lit { background: #f3cf6b; }
-.field h4 { margin: 0 0 6px; font: 400 1.0625rem/1.3 Andika; color: #4c3a26; } .field h4 span { font-size: 1.375rem; color: #211c1b; }
-.wordlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 6px; }
-.card { min-height: 52px; padding: 5px 12px 7px; border: 0; background: #20305e; color: #f3ead6; font: 400 1.25rem/1.2 Andika; text-align: left; cursor: pointer; } .card i { display: block; font-style: normal; font-size: .9375rem; } .card i + i { color: #e4d6b4; font-size: .875rem; } .card[aria-expanded=true] { background: #a3281f; } .card:focus-visible, .piece:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
-.wordlist { grid-auto-flow: dense; } .opened { grid-column: 1 / -1; margin: 0 0 4px; padding: 10px 14px; background: #f3ead6; line-height: 1.45; } .opened p { margin: 0; } .opened p + p { margin-top: 6px; } .opened span[lang] { font-size: 1.1875rem; }
-.piece { font: 400 1.0625rem/1.3 Andika; color: #211c1b; } button.piece { min-height: 44px; padding: 4px 8px; border: 0; border-bottom: 3px solid #a3281f; background: none; cursor: pointer; }
-.nofield { columns: 14rem; padding: 0; list-style: none; }
-/* on a computer a picture is never taller than the window: the first one stands under the title and its question, whole */
-@media (min-width: 760px) { .js .look.first-wall { width: min(100%, max(620px, (100svh - 190px) * 1.75)); align-self: center; margin: 0 auto; } .look[data-scene=doing], .look[data-scene=cold] { max-width: min(1000px, max(620px, (100svh - 70px) * 1.7)); } .cards .one { width: 100%; max-width: max(300px, (100svh - 190px) * .74); margin: 0 auto; } }
-/* the twelve verbs are as wide as the screen of a phone */
-.js .look[data-scene=doing] { width: 100%; align-self: center; }
-
-/* what this page adds to ../body/page.css */
-.names.says li { display: block; padding: 7px 0 9px; } .names.says .en { display: block; font-size: 1rem; color: #4c3a26; } .names.says a { display: inline-flex; min-height: 44px; } .names.says li > a { min-height: 36px; } .names.says i { font-size: 1rem; } .names.says i a { min-height: 0; padding: 4px 0; font-size: 1.125rem; display: inline; } .names.says i span[lang] { color: #211c1b; }
-.names.says .short li { display: grid; padding: 0; }
-.answer ol { margin-top: .4em; }
-/* the girl by the wall: the whole of her is on the screen when the page opens, on a phone and on a computer */
-.js .look.mirror { max-width: none; width: 100%; align-self: center; margin: 8px auto 0; } @media (min-width: 760px) { .js .look.mirror.first-wall { width: min(100%, max(620px, (100svh - 90px) * 1.4)); } .look[data-scene=visit], .look[data-scene=load], .look[data-scene=turn] { max-width: min(1000px, max(620px, (100svh - 130px) * 1.5)); } }
-.pairs.three td, .pairs.three th { width: 33%; padding-right: .5rem; } .pairs.three td [lang=yo] { font-size: 1.1875rem; }
+.top p { margin-bottom: .6em; } #pot .look { margin-top: 0; }
+.nikan { padding-left: 1rem; } .nikan b[lang] { display: inline-block; min-width: 1.8em; margin: 0 .5em 0 0; padding: 0 .35em; background: #f0b93a; color: #211c1b; font-weight: 400; font-size: 1.25rem; text-align: center; } .top em, #idea em { font-style: italic; }
+.answer li { padding: 5px 0; } .verse span { font-size: 1.375rem; }
+/* I, you, she: three columns on a phone, and a sentence under every row */
+.long { max-width: 37rem; } .long details { border-top: 1px solid #b8924a; } .long details:last-child { border-bottom: 1px solid #b8924a; } .long summary, .long .cols { display: grid; grid-template-columns: 3.6rem 4.4rem 1fr; gap: 0 .6rem; align-items: baseline; } .long summary { min-height: 48px; padding: .35rem 1.6rem .35rem 0; box-sizing: border-box; cursor: pointer; position: relative; list-style: none; } .long summary::-webkit-details-marker { display: none; } .long summary i { grid-column: 1 / -1; font-style: normal; color: #4c3a26; } .long summary span { font-size: 1.25rem; } .long summary span span { font-size: inherit; } .long .cols { margin: 0 0 .3rem; color: #4c3a26; }
+.long summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; border: solid #8f241c; border-width: 0 2.5px 2.5px 0; transform: translateY(-70%) rotate(45deg); } .long details[open] summary::after { transform: translateY(-30%) rotate(225deg); } .long summary:focus-visible { outline: 3px dashed #211c1b; } .long details p { margin: .2rem 0 .8rem; }
+.grows { display: grid; grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; } @media (min-width: 900px) { .grows { max-width: 1000px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 24px; } .grows > :only-child { max-width: 500px; margin: 0 auto; } }
+.look button[data-t=pull] { cursor: grab; } .look button[data-t=pull]:active { cursor: grabbing; }
+#gate-says { min-height: 1.6em; } #turn-says:empty { display: none; }
+main .answer .picks { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; } main .answer .picks button { flex: 1; margin: 0; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; }
+/* twelve places in the bar: on a phone only the one where the reader is has its name */
+@media (max-width: 700px) { .where a { min-height: 48px; justify-content: center; } .where span { display: none; } .where a[aria-current] { flex: 0 0 auto; padding: 3px 8px; } .where a[aria-current] span { display: block; font-size: .8125rem; white-space: nowrap; } }
 
 /* How a lesson stands on a computer. Linked last by every lesson; a phone and a small tablet see nothing of it.
    One frame, 1000 wide. Headings are in its left column and the text beside them, so every line of text begins at the same place.
    A picture that stands alone has its words beside it. Two examples share the frame. Large pictures fill it. */
 @media (min-width: 1000px) {
-  :root { --frame: min(1000px, 100vw - 64px); --side: 270px; --gap: 50px; --in: calc((100% - var(--frame)) / 2 + var(--side) + var(--gap)); --col: calc(var(--frame) - var(--side) - var(--gap)); }
+  :root { --frame: min(1000px, 100vw - 64px); --side: 270px; --gap: 50px; --pic: 500px; --act: 560px; --in: calc((100% - var(--frame)) / 2 + var(--side) + var(--gap)); --col: calc(var(--frame) - var(--side) - var(--gap)); }
 
   /* the top of the page: the title, and the first sentences beside it, over the first picture */
   main:has(> :is(.top, .ask)) { display: grid; grid-template-columns: minmax(0, 1fr) var(--side) var(--col) minmax(0, 1fr); align-items: start; align-content: start; }
@@ -212,7 +204,7 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
   .opening:has(> h2:only-child) + .block:has(> .answer:first-child > p:first-child) { margin-top: 0; } .opening:has(> h2:only-child) + .block > .answer:first-child:has(> p:first-child) { min-height: 132px; }
 
   /* one example: the picture, and its words beside it, in the middle of its height */
-  :is(.block, .part) > :is(.moments, .talk):not(.choose), .several > :is(.moments, .talk):last-child:nth-child(odd), .grows:not(#made *) > :last-child:nth-child(odd), :is(.cards:not(.three) > .one:last-child:nth-child(odd) > .moments, .cards:not(.three) > .moments:last-child:nth-child(odd)) { display: grid; grid-template-columns: 500px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: var(--gap); width: 100%; max-width: var(--frame); margin: 18px auto 26px; grid-column: 1 / -1; }
+  :is(.block, .part) > :is(.moments, .talk):not(.choose), .several > :is(.moments, .talk):last-child:nth-child(odd), .grows:not(#made *) > :last-child:nth-child(odd), :is(.cards:not(.three) > .one:last-child:nth-child(odd) > .moments, .cards:not(.three) > .moments:last-child:nth-child(odd)) { display: grid; grid-template-columns: var(--pic) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: var(--gap); width: 100%; max-width: var(--frame); margin: 18px auto 26px; grid-column: 1 / -1; }
   :is(.block, .part) > :is(.moments, .talk):not(.choose) > *, .several > :is(.moments, .talk):last-child:nth-child(odd) > *, :is(.grows:not(#made *) > :last-child:nth-child(odd), :is(.cards:not(.three) > .one:last-child:nth-child(odd) > .moments, .cards:not(.three) > .moments:last-child:nth-child(odd))) > * { grid-column: 2; grid-row: 3; min-width: 0; max-width: none; padding: 0; margin: 0; width: 100%; }
   :is(.block, .part) > :is(.moments, .talk):not(.choose) > .look, .several > :is(.moments, .talk):last-child:nth-child(odd) > .look, :is(.grows:not(#made *) > :last-child:nth-child(odd), :is(.cards:not(.three) > .one:last-child:nth-child(odd) > .moments, .cards:not(.three) > .moments:last-child:nth-child(odd))) > .look { grid-column: 1; grid-row: 1 / -1; }
   .several > :is(.moments, .talk):last-child:nth-child(odd) > .answer:has(> h4) { grid-row: 2; margin-bottom: 10px; }
@@ -230,13 +222,13 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
   .js .look[data-scene=tree] { max-width: min(var(--frame), (100svh - 70px) * 1.22); margin-left: auto; margin-right: auto; justify-self: center; width: 100%; }
   /* what belongs to the text begins where the text begins */
   main :is(.verse, .names.pairs, .exact, .photo) { max-width: var(--col); margin-left: var(--in); margin-right: 0; padding-left: 0; padding-right: 0; }
-  main :is(.block, .part) > .look:is([data-scene=guess], [data-scene=hinge], [data-scene=grow], [data-scene=beats], [data-scene=drill]) { max-width: 560px; margin-left: var(--in); }
+  main :is(.block, .part) > .look:is([data-scene=guess], [data-scene=hinge], [data-scene=grow], [data-scene=beats], [data-scene=drill]) { max-width: var(--act); margin-left: var(--in); } main :is(.block, .part) > .look[data-scene=open][data-scene=open] { margin-left: var(--in); }
   #came > .opening { height: 24px; overflow: visible; box-sizing: border-box; } main #came > .look { margin-left: var(--in); }
   /* the other lessons, at the end */
   footer { max-width: var(--frame); padding-left: calc(var(--side) + var(--gap)); padding-right: 0; }
   /* a picture that has no words of its own: the next piece of text stands beside it */
-  .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))):has(+ .answer) { display: block; float: left; clear: left; width: 500px; margin: 18px 0 26px calc((100% - var(--frame)) / 2); }
-  .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))) + .answer { display: block; max-width: none; width: auto; margin: 0 calc((100% - var(--frame)) / 2) 0 calc((100% - var(--frame)) / 2 + 500px + var(--gap)); padding-top: 90px; font-size: 1.1875rem; }
+  .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))):has(+ .answer) { display: block; float: left; clear: left; width: var(--pic); margin: 18px 0 26px calc((100% - var(--frame)) / 2); }
+  .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))) + .answer { display: block; max-width: none; width: auto; margin: 0 calc((100% - var(--frame)) / 2) 0 calc((100% - var(--frame)) / 2 + var(--pic) + var(--gap)); padding-top: 90px; font-size: 1.1875rem; }
   .js :is(.block, .part) > :is(.moments, .talk):not(.choose):not(:has(> .answer :is(p:not(.nojs, .says), button))) + .answer ~ *, .block:has(> .moments) + .block { clear: both; }
   .block::after { content: ""; display: block; clear: both; }
   /* a heading right above a picture */
@@ -258,7 +250,7 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
   /* two lists fill the frame, and do not leave room for a third */
   .names:not(.pairs):not(:has(> :nth-child(3))) { columns: 2; }
   /* a picture that one can play with, and its words below it, begin where the text begins */
-  main :is(.block, .part) > .act:has(> .answer > .picks) { max-width: 560px; margin-left: var(--in); margin-right: 0; } .act:not(.first-wall *) > .answer { padding-left: 0; padding-right: 0; }
+  main :is(.block, .part) > .act:has(> .answer > .picks) { max-width: var(--act); margin-left: var(--in); margin-right: 0; } .act:not(.first-wall *) > .answer { padding-left: 0; padding-right: 0; }
   main #place-tells { max-width: var(--col); margin-left: var(--in); margin-right: 0; grid-template-columns: 1fr 1fr; column-gap: 28px; } main #place-tells#place-tells > * { grid-column: auto; } main #place-tells#place-tells > :first-child { grid-column: 1 / -1; }
   /* room between a list and the paragraph after it */
   .answer:has(> .tells) + .answer:not(:empty), .names + .answer { padding-top: 18px !important; }
@@ -277,4 +269,12 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
   main .block > .answer.split.split { grid-template-columns: 2fr 3fr; column-gap: 28px; max-width: var(--col); margin-left: var(--in); margin-right: 0; } main .block > .answer.split.split > * { grid-column: auto; }
   .numbers { max-width: var(--frame); padding: 0; } .numbers .other th { width: 5em; }
   .answer.split + .answer { padding-top: 18px; } .numbers + .answer > p:has(> a:only-child) { text-align: left; }
+}
+/* a large screen: the same page, a fifth larger, words and pictures together */
+@media (min-width: 1680px) and (min-height: 900px) {
+  :root { --frame: 1200px; --side: 324px; --gap: 60px; --pic: 600px; --act: 672px; font-size: 120%; }
+  main .look:is([data-scene=chart], [data-scene=birds], [data-scene=land], [data-scene=hurt], [data-scene=shoes], [data-scene=find], [data-scene=elder], [data-scene=both], [data-scene=yard]), main #names details { max-width: var(--frame); }
+  main .look { max-width: var(--frame); } main .act:has(> .answer > .picks) > .look:not([data-scene=yard]) { max-width: none; }
+  .js main .look:is([data-scene=bowl], [data-scene=ajo]) { max-width: 1010px; } main :is(.block, .part) > .look[data-scene=pick] { max-width: var(--act); } main .look:is([data-scene=choose], [data-scene=notice], [data-scene=walk], [data-scene=count]) { max-width: 912px; }
+  main .photo { max-width: var(--col); }
 }
