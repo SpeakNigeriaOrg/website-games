@@ -347,7 +347,7 @@ export const TOPICS = {
     group: 'Send one child out. The others hide something from the room. When the child comes back, they may ask about one place at a time.',
   },
   market: {
-    name: 'Clothes and the market', pics: ['market', 'clothes', 'cap', 'shoes'], line: 'Shoes, trousers, caps and money, and sending somebody to buy something.', classes: [19, 36], weeks: [10, 17, 18], inClass: 'clothes are classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Which of these are you wearing now?'],
+    name: 'Clothes and the market', world: 'Everything about the market, clothes and money', whole: 'Stalls and sellers, prices, bargaining, paying, trying on, festive clothes, lending and sending money, in 17 parts', pics: ['market', 'clothes', 'cap', 'shoes'], line: 'To say what you want, to bargain and to pay, and the words for clothes and money.', classes: [19, 36], weeks: [10, 17, 18], inClass: 'clothes are classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Which of these are you wearing now?'],
     alone: 'Start on the right-hand level. “Market”, “shoes” and “clothes” come in more recorded sentences than almost any other words we have, so you will hear a new one nearly every time. To see what Yorùbá does with colours and clothes:',
     levels: {
       1: {
@@ -383,7 +383,7 @@ export const TOPICS = {
         home: 'Send somebody to the market in your own kitchen: [Lọ ra|Go and buy], and then what you want, for example [Lọ ra bàtà|Go and buy shoes] or {buredi_bread}. They bring it, or say what it costs.',
       },
     },
-    look: [['yoruba/in-colour/', 'Colours in Yorùbá', 'Red, black and white clothes, and how to say what colour something is.'], ['topics/?t=food&p=market', 'Food from the market', 'The market part of the topic about food.']],
+    look: [['yoruba/shopping/', 'Shopping in Yorùbá', 'Say what you want, bargain over a cap, and pay.'], ['yoruba/in-colour/', 'Colours in Yorùbá', 'Red, black and white clothes, and how to say what colour something is.'], ['topics/?t=food&p=market', 'Food from the market', 'The market part of the topic about food.']],
     group: 'Lay out clothes and pictures of food as market stalls. One child sends another to buy something, and the seller names a price.',
   },
   family: {
