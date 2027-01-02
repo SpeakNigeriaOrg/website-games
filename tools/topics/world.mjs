@@ -13,7 +13,7 @@ import { W } from '../../dev/games/slides/words.js';
 import { bankOf } from '../bank/lookup.mjs';
 const G = new URL('../../dev/games/', import.meta.url).pathname, read = (f) => JSON.parse(fs.readFileSync(G + f, 'utf8')), kit = new Map(read('content/content.json').words.map((w) => [w.id, w])), plan = read('teachers/course/plan.json'), bad = [], there = (f) => fs.existsSync(G + f);
 // the words the games can say: the kit, and what the bank of recordings adds to it. What a lorry of Okada Race can carry: a load in the road's brush or a cut-out painting
-const play = new Map(kit); for (const w of read('content/more.json').words) if (!play.get(w.id)?.audio) play.set(w.id, w); const playO = Object.fromEntries(play), road = vm.createContext({}); for (const [, f] of fs.readFileSync(G + 'race/index.html', 'utf8').matchAll(/<script src="([^"]+)"/g)) vm.runInContext(fs.readFileSync(`${G}race/${f}`, 'utf8'), road, { filename: f });
+const play = new Map(kit); for (const w of read('content/more.json').words) if (!play.get(w.id)?.audio || play.get(w.id).inclusion?.path === 'excluded') play.set(w.id, w); const playO = Object.fromEntries(play), road = vm.createContext({}); for (const [, f] of fs.readFileSync(G + 'race/index.html', 'utf8').matchAll(/<script src="([^"]+)"/g)) vm.runInContext(fs.readFileSync(`${G}race/${f}`, 'utf8'), road, { filename: f });
 const fits = async (g, words, why) => { const F = fs.existsSync(`${G}${g}/fit.js`) ? await import(`${G}${g}/fit.js`) : {}; for (const w of words) { if (!play.get(w)?.audio) bad.push(`${why}: ${g} gets ${w}, which has no recording`); else if (F.fit?.canUse && !F.fit.canUse(play.get(w), playO)) bad.push(`${why}: ${g} cannot use ${w}`); else if (g === 'race' && !road.ROADBRUSH.has(w) && !CUTS[w]) bad.push(`${why}: a lorry has nothing to carry for ${w}`); } };
 const plain = (t) => t.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\s-]/gu, ' ').replace(/\s+/g, ' ').trim(), short = (t) => t.split(/[,;(]/)[0].replace(/^An? /, '').trim();
 const ex = read('content/examples.json').examples.filter((e) => e.releaseOk), fine = (e) => !e.captureFault && !e.checks?.length, heard = new Map(), stands = new Set(); for (const e of ex) { stands.add(plain(e.display)); if (fine(e) && !heard.has(plain(e.display))) heard.set(plain(e.display), e); }
@@ -31,7 +31,7 @@ function find(ref, why) {
   if (!r.audio) r.audio = bankOf(r.yo)?.audio; if (en) r.en = en; if (!r.en) bad.push(`${why}: no English for ${r.yo}`); if (o.pic) r.pic = art(o.pic, why); else if (o.pic === null) delete r.pic; if (r.pic && !there(r.pic)) delete r.pic; if (o.note) r.note = o.note; r.yo = r.yo.normalize('NFC'); return Object.fromEntries(Object.entries(r).filter(([, v]) => v));
 }
 const check = process.argv.includes('--check');
-for (const id of ['food', 'animals', 'body', 'house', 'feelings', 'market']) {
+for (const id of ['food', 'animals', 'body', 'house', 'feelings', 'market', 'family']) {
   const T = (await import(`${G}topics/${id}.js`)).default, checks = [], all = new Map(), met = new Map(), ids = new Set(T.parts.map((p) => p.id));
   const use = (ref, why, part) => { const r = find(ref, why); if (r) { all.set(r.yo, r); if (part) (met.get(r.yo) ?? met.set(r.yo, []).get(r.yo)).push(part); } return r; };
   const reads = (l, why) => { for (const [h] of l ?? []) { const [p, a] = h.split('#'), f = p.replace(/\?.*/, '') + 'index.html'; if (!there(f)) bad.push(`${why}: no page ${h}`); else if (a && !fs.readFileSync(G + f, 'utf8').includes(`id="${a}"`)) bad.push(`${why}: no place ${h}`); } };
