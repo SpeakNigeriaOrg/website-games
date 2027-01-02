@@ -9,7 +9,7 @@ const S = {
   uga: ['Yoruba Online, University of Georgia, unit 13'],
   inj: ['Injongo, requests written by Yorùbá speakers', 'https://huggingface.co/datasets/masakhane/InjongoIntent'],
   men: ['MENYO-20k, translations by Yorùbá speakers', 'https://github.com/uds-lsv/menyo-20k_MT'],
-  slr: ['OpenSLR 86, sentences read aloud by Yorùbá speakers. The English is ours', 'https://www.openslr.org/86/'],
+  slr: ['OpenSLR 86, sentences read aloud by Yorùbá speakers (CC BY-SA 4.0). The English is ours', 'https://www.openslr.org/86/'],
 };
 const H = 'yoruba/at-home/', D = 'yoruba/doing/';
 export default {
@@ -51,7 +51,7 @@ export default {
           { lines: [['x:8e219a63', 'Father put out the lamp.'], ['Òpó iná náà ti wó lulẹ̀.', 'The electricity pole has fallen down.', { note: 'Stay away from it and tell a grown-up.' }]] },
         ] },
         { h: 'The phone and the fan', pic: 'phone', body: [
-          { lines: [['Iná ti tán lórí ẹ̀rọ ìbánisọ̀rọ̀ mi.', 'The battery of my phone is flat.', { note: 'The light in it is finished.' }], ['Yọ ẹ̀rọ ìbánisọ̀rọ̀ kúrò nínú iná.', 'Unplug the phone.'], ['Ẹ yí fáànù náà sókè.', 'Turn up the fan.', { note: 'To an older person, or to several people.' }]] },
+          { lines: [['Iná ti tán lórí ẹ̀rọ ìbánisọ̀rọ̀ mi.', 'The battery of my phone is flat.', { note: 'The light in it is finished.' }], ['Kò sí iná lórí ẹ̀rọ ìbánisọ̀rọ̀ mi.', 'There is no charge on my phone.'], ['Yọ ẹ̀rọ ìbánisọ̀rọ̀ kúrò nínú iná.', 'Unplug the phone.'], ['Ẹ yí fáànù náà sókè.', 'Turn up the fan.', { note: 'To an older person, or to several people.' }]] },
         ] },
       ],
       home: 'Whoever switches a light off this evening calls *Wọ́n ti múná lọ!*, “They have taken the light!” Whoever switches one on calls *Wọ́n ti múná dé!*, “They have brought the light back!”',
@@ -79,7 +79,7 @@ export default {
         { h: 'What is broken', body: [
           { lines: [['Ilẹ̀kùn ilé náà ti bàjẹ́.', 'The door of the house is broken.'], ['Ilẹ̀kùn yàrá Tádé ti bàjẹ́.', 'The door of Tádé’s room is broken.'], ['Ẹ̀rọ amúlétutù náà ti bàjẹ́.', 'The air conditioner is broken.'], ['Kọ́bọ́ọ̀dù rẹ̀ ti bàjẹ́.', 'Her cupboard is broken.']] },
           'When something has snapped or gone to pieces, people say so:',
-          { lines: [['Ẹsẹ̀ àga náà ti kán.', 'The leg of the chair has snapped.'], ['Dígí tí a gbé sí balùwẹ̀ ti fọ́ ní àná.', 'The mirror that we put in the bathroom broke yesterday.'], ['x:ceade3a9', 'The plate broke into pieces.'], ['Àrá ló ya ògiri yí lulẹ̀.', 'It was lightning that broke this wall.']] },
+          { lines: [['Ẹsẹ̀ àga náà ti kán.', 'The leg of the chair has snapped.'], ['Dígí tí a gbé sí balùwẹ̀ ti fọ́ ní àná.', 'The mirror that we put in the bathroom broke yesterday.'], ['x:ceade3a9', 'The plate broke into pieces.'], ['Ẹyin àtùpà náà ti fọ́.', 'The bulb of the lamp is broken.'], ['Àrá ló ya ògiri yí lulẹ̀.', 'It was lightning that broke this wall.']] },
         ] },
         { h: 'Somebody mends it', body: [
           { lines: [['Àwọn bíríkìlà ń tún ilé náà ṣe.', 'The bricklayers are repairing the house.'], ['x:49e3656e', 'The clock is working properly.']] },
@@ -97,7 +97,7 @@ export default {
     { id: 'help', name: 'Thieves, fire and a call for help', line: 'What to shout, and who comes', pic: 'firefighter', lead: ['The firefighter is called after the work: *panápaná* is somebody who puts out fires. These words are on one short page, so that you can find them quickly.'],
       blocks: [
         { h: 'Call somebody', body: [
-          { lines: [['x:c7257e12', 'Please help me.'], ['x:3cf38c14', 'Please, come quickly.'], ['Ẹ gbà mí o!', 'Help! Save me!', { src: K, note: 'For real danger.' }]] },
+          { lines: [['x:c7257e12', 'Please help me.'], ['x:3cf38c14', 'Please, come quickly.'], ['Ẹ gbà mí o!', 'Help! Save me!', { src: K, note: 'For real danger.' }], ['Gbàjarè! Wọ́n ń wá ọmọbìrin kékeré kan o.', 'Help! They are looking for a little girl.', { note: '*Gbàjarè* calls the whole street.' }]] },
           { words: [['olè', 'thief', { src: K }], ['ọlọ́pàá', 'police, police officer', { src: K }], 'w:panapana', ['èéfín', 'smoke', { src: K }]] },
         ] },
         { h: 'Afterwards', pic: 'fireengine', body: [
@@ -211,7 +211,7 @@ export default {
     { id: 'find', name: 'Where is it?', line: 'On, under, in and behind', pic: 'one-puzzled-child', lead: ['There is a very short way to ask for something that has gone: the thing, and then *dà*. *Ife mi dà?* is “Where is my cup?”'],
       blocks: [
         { h: 'Ask', body: [
-          { lines: [['Ife mi dà?', 'Where is my cup?'], ['Bàtà mi dà? Níbo lo kó wọn sí?', 'Where are my shoes? Where did you put them?'], ['Ẹ̀rọ ìbánisọ̀rọ̀ mi ti sọnù.', 'My phone is lost.']] },
+          { lines: [['Ife mi dà?', 'Where is my cup?'], ['Bàtà mi dà? Níbo lo kó wọn sí?', 'Where are my shoes? Where did you put them?'], ['Ìgbákọ tí mo fẹ́ lò dà?', 'Where is the serving spoon that I want to use?'], ['Ẹ̀rọ ìbánisọ̀rọ̀ mi ti sọnù.', 'My phone is lost.']] },
         ] },
         { h: 'On and under', pic: 'pos-on', body: [
           { lines: [['Ṣíbí wà lórí tábìlì.', 'The spoon is on the table.'], ['Ṣíbí wà lábẹ́ tábìlì.', 'The spoon is under the table.'], ['x:48164e64', 'The ball is under the chair.']] },
@@ -281,10 +281,13 @@ export default {
       home: 'In the evening your child may give the order: *Ti fèrèsé!*, “Close the window!” Ask why, and let them say *ẹ̀fọn*, “mosquito”.',
       alone: 'Learn *ẹ̀fọn*, “mosquito”, first. You will need it on your first evening in Nigeria.',
       read: [['topics/?t=animals', 'Animals', 'The topic about all the others']], from: [S.slr, S.wikt] },
-    { id: 'errand', name: 'Going on an errand', line: 'Phone credit, fried fish and a star apple', pic: 'one-run-child', lead: ['In a Yorùbá family children are sent for things all day long. To be sent is *rán*, and the errand is *iṣẹ́*, which is also the word for work.'],
+    { id: 'errand', name: 'Going on an errand', line: 'Phone credit, fried fish and a star apple', pic: 'one-run-child', lead: ['In a Yorùbá family children are sent for things all day long. To send somebody is *rán*, and the errand is *iṣẹ́*, which is also the word for work.'],
       blocks: [
         { h: 'Somebody is sent', body: [
           { lines: [['Mo fẹ́ rán ọmọ méjì níṣẹ́.', 'I want to send two children on an errand.'], ['Lọ bá mi ra owó sí orí ẹ̀rọ ìbánisọ̀rọ̀ mi.', 'Go and buy credit for my phone.', { src: R }], ['Màmá rán mi kí n lọ ra ẹja díndín wá ní ìsọdá.', 'Mother sent me to buy fried fish across the road.', { src: R }], ['Ra àgbálùmọ̀ fún mi tí o bá ń bọ̀.', 'Buy me a star apple on your way here.', { note: 'The star apple, *àgbálùmọ̀*, is a sweet and sour orange fruit.' }], ['Ṣé kí n wá gba kiní yẹn ni?', 'Shall I come and collect that thing?']] },
+        ] },
+        { h: 'I can’t, or I need more time', body: [
+          { lines: [['Ó ti tóbi jù, mi ò lè gbé e.', 'It is too big, I can’t lift it.'], ['Mi ò lè bá ẹ ṣé, má bínú.', 'I can’t do it for you, don’t be angry.', { note: 'To a friend, or to somebody younger.' }], ['Ẹ fún mi ní àsìkò díẹ̀ sí i.', 'Give me a little more time.'], ['Ẹ ṣe kíákíá kí a má bàa pẹ́ dé.', 'Hurry, so that we don’t get there late.'], ['Màá máa dúró dè ẹ́ ní ẹ̀bá ọ̀nà.', 'I will be waiting for you by the road.']] },
         ] },
         { h: 'On the way and back', body: [
           { lines: [['Ọṣẹ ni mo lọ rà.', 'Soap is what I went to buy.'], ['Mi ò bá wọn ńlé.', 'I didn’t meet her at home.'], ['x:e5e8300a', 'Father arrived home at night.']] },
@@ -301,7 +304,7 @@ export default {
           'With *yá mi*, “lend me”, it comes to you. With *ọ̀dọ̀ Ṣẹ̀fíù*, “from Ṣẹ̀fíù”, you say whose it was.',
         ] },
         { h: 'Give it back', body: [
-          { lines: [['A fẹ́ lọ dá aṣọ náà padà sí ilé aránṣọ.', 'We want to take the cloth back to the tailor’s.']] },
+          { lines: [['A fẹ́ lọ dá aṣọ náà padà sí ilé aránṣọ.', 'We want to take the cloth back to the tailor’s.'], ['Dá ṣúgà náà padà sí ibi tó o ti gbé e.', 'Put the sugar back where you got it.'], ['Túndé jẹ mí ní ẹgbẹ̀rún mẹ́wàá náírà.', 'Túndé owes me ten thousand naira.', { note: '*Jẹ*, “eat”, is also “owe”.' }]] },
           '[dá … padà|return] goes round the thing, just as *tún … ṣe*, “mend”, does.',
           { words: [['gbèsè', 'debt', { src: K }]] },
         ] },
