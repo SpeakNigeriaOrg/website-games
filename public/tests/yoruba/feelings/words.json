@@ -123,110 +123,25 @@
    ],
    "marks": {}
   },
-  "ayanfe": {
-   "yo": "àyànfẹ́",
-   "en": "beloved",
+  "bale": {
+   "yo": "balẹ̀",
+   "en": "to reach the ground",
    "of": [
     {
-     "yo": "à",
-     "en": ""
+     "yo": "bà",
+     "en": "touch, land"
     },
     {
-     "yo": "yàn",
-     "en": "choose"
-    },
-    {
-     "yo": "fẹ́",
-     "en": "love",
-     "say": "kit:fe_want"
+     "yo": "ilẹ̀",
+     "en": "ground",
+     "say": "kit:ile_land"
     }
    ],
    "keep": [
     0,
     1,
-    2,
     3,
-    4,
-    5
-   ],
-   "marks": {}
-  },
-  "aridunnu": {
-   "yo": "àrídùnnú",
-   "en": "a joy to see",
-   "of": [
-    {
-     "yo": "à",
-     "en": ""
-    },
-    {
-     "yo": "rí",
-     "en": "see",
-     "say": "kit:ri_see"
-    },
-    {
-     "yo": "dùnnú",
-     "en": "be happy"
-    }
-   ],
-   "keep": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
-   ],
-   "marks": {}
-  },
-  "onisuuru": {
-   "yo": "onísùúrù",
-   "en": "a patient person",
-   "of": [
-    {
-     "yo": "oní",
-     "en": "one who has"
-    },
-    {
-     "yo": "sùúrù",
-     "en": "patience"
-    }
-   ],
-   "keep": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
-   ],
-   "marks": {}
-  },
-  "alaaanu": {
-   "yo": "aláàánú",
-   "en": "a kind person",
-   "of": [
-    {
-     "yo": "oní",
-     "en": "one who has"
-    },
-    {
-     "yo": "àánú",
-     "en": "pity, mercy"
-    }
-   ],
-   "keep": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
+    4
    ],
    "marks": {}
   }
@@ -299,9 +214,24 @@
    "yo": "mú",
    "audio": "audio/184f1328-812f-4468-94ee-11b991d1040a.mp3"
   },
+  "slr:01208_01598808957": {
+   "yo": "Àárò Wọnúọlá sọ mí.",
+   "en": "I miss Wọnúọlá.",
+   "audio": "spoken/01208_01598808957.mp3"
+  },
+  "slr:07505_00565274272": {
+   "yo": "Ilé ti sú mi, ibo ni a lè lọ?",
+   "en": "I am tired of being at home. Where can we go?",
+   "audio": "spoken/07505_00565274272.mp3"
+  },
   "kit:aya_chest": {
    "yo": "àyà",
    "audio": "audio/7de1ab59-1aa4-40b0-84ee-77820b0b13ed.mp3"
+  },
+  "slr:09697_00598800757": {
+   "yo": "Mi ò fẹ́ kí ọ̀rọ̀ mí máa dàmú ẹ.",
+   "en": "I don’t want my affairs to worry you.",
+   "audio": "spoken/09697_00598800757.mp3"
   },
   "ex:c34969d1": {
    "yo": "Ẹ̀rín ọmọ náà dùn mọ́ mi.",
@@ -360,6 +290,28 @@
    "yo": "pẹ̀lẹ́",
    "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
   },
+  "slr:02436_00111533593": {
+   "yo": "Moyọ̀ àti Bíbí ń bínú sí ara wọn.",
+   "en": "Moyọ̀ and Bíbí are angry with each other.",
+   "audio": "spoken/02436_00111533593.mp3"
+  },
+  "slr:02484_00764772991": {
+   "yo": "Ṣé o ti tọrọ àforíjì?",
+   "en": "Have you apologised?",
+   "audio": "spoken/02484_00764772991.mp3"
+  },
+  "ex:aed40422": {
+   "yo": "A kò jà mọ́",
+   "en": "we are no longer fighting",
+   "audio": "audio/ex-aed40422-a95a-40b1-a9cc-b2fd585db86e.mp3",
+   "at": [
+    0.08,
+    0.35,
+    0.62,
+    0.86
+   ],
+   "end": 1.15
+  },
   "ex:51c1fa00": {
    "yo": "Mo nífẹ̀ẹ́ àwọn àbúrò mi gan-an.",
    "en": "I love my younger sibling very much.",
@@ -395,17 +347,43 @@
    "yo": "ẹnu",
    "audio": "audio/5ebbde5e-c303-4ce6-b42b-bd42fd758b3c.mp3"
   },
-  "kit:fe_want": {
-   "yo": "fẹ́",
-   "audio": "audio/c06423d3-f7d5-4407-a354-11c2af34f697.mp3"
-  },
-  "kit:ri_see": {
-   "yo": "rí",
-   "audio": "audio/daef2462-ee29-4aa8-bf6e-25ea01137894.mp3"
+  "kit:ile_land": {
+   "yo": "ilẹ̀",
+   "audio": "audio/c1886f86-13c4-47d9-868c-b6d6be0781e7.mp3"
   },
   "kit:ife_love": {
    "yo": "ìfẹ́",
    "audio": "audio/5f067ffb-5ef5-436c-bb1d-59303ca7deda.mp3"
+  },
+  "slr:03397_00584387189": {
+   "yo": "Ó máa ń ṣe mí bíi kí a jọ máa wà ní gbogbo ìgbà.",
+   "en": "I often feel as if we should be together all the time.",
+   "audio": "spoken/03397_00584387189.mp3"
+  },
+  "slr:04310_00556815597": {
+   "yo": "Àyà mí máa ń já nítorí a ò mọ bí ọ̀la ṣe máa rí.",
+   "en": "I keep feeling anxious, because we don’t know what tomorrow will be like.",
+   "audio": "spoken/04310_00556815597.mp3"
+  },
+  "slr:02436_01711966747": {
+   "yo": "Farabalẹ̀ kí o gbóhùn wọn.",
+   "en": "Calm down, so that you can hear their voices.",
+   "audio": "spoken/02436_01711966747.mp3"
+  },
+  "slr:08784_01792196659": {
+   "yo": "Ó sọ pé kí n má bínú.",
+   "en": "He asked me not to be angry.",
+   "audio": "spoken/08784_01792196659.mp3"
+  },
+  "slr:09334_00045442417": {
+   "yo": "Mo tọrọ àforíjì pé mi ò lè dé ibi tí wọ́n wà lónìí.",
+   "en": "I apologise that I can’t get to where they are today.",
+   "audio": "spoken/09334_00045442417.mp3"
+  },
+  "slr:08784_00500830446": {
+   "yo": "Mi ò lè dé mọ́ lónìí, torí àwọn ọ̀rẹ́ méjì yìí ti bá mi jà.",
+   "en": "I can’t come today after all, because these two friends have quarrelled with me.",
+   "audio": "spoken/08784_00500830446.mp3"
   },
   "ex:eeb8687d": {
    "yo": "Mo fẹ́ràn ọbẹ̀ ewúro.",
@@ -933,6 +911,121 @@
    }
   ]
  },
+ "far": [
+  {
+   "who": "a friend",
+   "row": {
+    "en": "I miss Wọnúọlá.",
+    "words": [
+     {
+      "yo": "Àárò",
+      "en": "longing for"
+     },
+     {
+      "yo": "Wọnúọlá",
+      "en": "Wọnúọlá"
+     },
+     {
+      "yo": "sọ",
+      "en": "comes over"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ],
+    "say": "slr:01208_01598808957"
+   }
+  },
+  {
+   "who": "home",
+   "row": {
+    "en": "I miss home.",
+    "words": [
+     {
+      "yo": "Àárò",
+      "en": "longing for"
+     },
+     {
+      "yo": "ilé",
+      "en": "home"
+     },
+     {
+      "yo": "ń",
+      "en": "-ing"
+     },
+     {
+      "yo": "sọ",
+      "en": "comes over"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ]
+   }
+  },
+  {
+   "who": "Mum",
+   "row": {
+    "en": "I miss my mother.",
+    "words": [
+     {
+      "yo": "Àárò",
+      "en": "longing for"
+     },
+     {
+      "yo": "ìyá",
+      "en": "mother"
+     },
+     {
+      "yo": "mi",
+      "en": "my"
+     },
+     {
+      "yo": "ń",
+      "en": "-ing"
+     },
+     {
+      "yo": "sọ",
+      "en": "comes over"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ]
+   }
+  },
+  {
+   "who": "you",
+   "row": {
+    "en": "I miss you.",
+    "words": [
+     {
+      "yo": "Àárò",
+      "en": "longing for"
+     },
+     {
+      "yo": "rẹ",
+      "en": "you"
+     },
+     {
+      "yo": "ń",
+      "en": "-ing"
+     },
+     {
+      "yo": "sọ",
+      "en": "comes over"
+     },
+     {
+      "yo": "mí",
+      "en": "me"
+     }
+    ]
+   }
+  }
+ ],
  "moments": {
   "inside-0": [
    {
@@ -986,9 +1079,141 @@
     }
    }
   ],
+  "ask-0": [
+   {
+    "t": "You want to know what has happened",
+    "pic": "goover",
+    "act": "Go over to him",
+    "undo": "Touch her to do it again",
+    "row": {
+     "en": "What is it?",
+     "words": [
+      {
+       "yo": "Kí",
+       "en": "what"
+      },
+      {
+       "yo": "ló",
+       "en": "is it"
+      },
+      {
+       "yo": "dé",
+       "en": "has come"
+      }
+     ]
+    }
+   }
+  ],
+  "ask-1": [
+   {
+    "t": "You want to know what is the matter with him",
+    "pic": "matter",
+    "act": "Ask him",
+    "undo": "Touch it to ask again",
+    "row": {
+     "en": "What is the matter with you?",
+     "words": [
+      {
+       "yo": "Kí",
+       "en": "what"
+      },
+      {
+       "yo": "ló",
+       "en": "is it that"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "ṣe",
+       "en": "do"
+      },
+      {
+       "yo": "ẹ́",
+       "en": "you"
+      }
+     ]
+    },
+    "then": {
+     "en": "I am hungry.",
+     "words": [
+      {
+       "yo": "ebi",
+       "en": "hunger",
+       "say": "kit:ebi_hunger"
+      },
+      {
+       "yo": "ń",
+       "en": "now",
+       "say": "kit:n_is"
+      },
+      {
+       "yo": "pa",
+       "en": "kills",
+       "say": "kit:pa_kill"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ],
+     "say": "ex:b52f48dd"
+    }
+   }
+  ],
+  "bored-0": [
+   {
+    "pic": "bored",
+    "act": "Open the door",
+    "undo": "Touch the door to open it again",
+    "row": {
+     "en": "I am tired of being at home. Where can we go?",
+     "words": [
+      {
+       "yo": "Ilé",
+       "en": "home"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "sú",
+       "en": "tires"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ibo",
+       "en": "where"
+      },
+      {
+       "yo": "ni",
+       "en": "is it"
+      },
+      {
+       "yo": "a",
+       "en": "we"
+      },
+      {
+       "yo": "lè",
+       "en": "can"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      }
+     ],
+     "say": "slr:07505_00565274272"
+    }
+   }
+  ],
   "chest-0": [
    {
-    "t": "Snapped",
+    "t": "A fright",
     "pic": "snap",
     "act": "Pull until it snaps",
     "undo": "Touch it to do it again",
@@ -1015,7 +1240,111 @@
   ],
   "chest-1": [
    {
-    "t": "Landed",
+    "t": "A worry",
+    "pic": "jump",
+    "act": "Pull at the string again and again",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I keep feeling anxious.",
+     "words": [
+      {
+       "yo": "Àyà",
+       "en": "chest",
+       "say": "kit:aya_chest"
+      },
+      {
+       "yo": "mí",
+       "en": "my"
+      },
+      {
+       "yo": "máa",
+       "en": "keeps"
+      },
+      {
+       "yo": "ń",
+       "en": ""
+      },
+      {
+       "yo": "já",
+       "en": "snapping"
+      }
+     ]
+    }
+   }
+  ],
+  "hide-0": [
+   {
+    "pic": "hide",
+    "act": "Hide the cloud behind her",
+    "undo": "Touch the cloud to do it again",
+    "row": {
+     "en": "I don’t want my affairs to worry you.",
+     "words": [
+      {
+       "yo": "Mi",
+       "en": "I"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "kí",
+       "en": "that"
+      },
+      {
+       "yo": "ọ̀rọ̀",
+       "en": "matter"
+      },
+      {
+       "yo": "mí",
+       "en": "my"
+      },
+      {
+       "yo": "máa",
+       "en": ""
+      },
+      {
+       "yo": "dàmú",
+       "en": "trouble"
+      },
+      {
+       "yo": "ẹ",
+       "en": "you"
+      }
+     ],
+     "say": "slr:09697_00598800757"
+    }
+   }
+  ],
+  "calm-0": [
+   {
+    "t": "You calm somebody down",
+    "pic": "settle",
+    "act": "Bring him down to the ground",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Calm down.",
+     "words": [
+      {
+       "yo": "Fara",
+       "en": "with the body"
+      },
+      {
+       "yo": "balẹ̀",
+       "en": "reach the ground"
+      }
+     ]
+    }
+   }
+  ],
+  "calm-1": [
+   {
+    "t": "You are calm again",
     "pic": "land",
     "act": "Bring her heart down to the ground",
     "undo": "Touch it to do it again",
@@ -1181,38 +1510,6 @@
     }
    }
   ],
-  "stone-0": [
-   {
-    "pic": "stone",
-    "act": "Let him throw it",
-    "undo": "Touch the stone to throw it again",
-    "row": {
-     "en": "A stone thrown in anger does not kill a bird.",
-     "words": [
-      {
-       "yo": "Òkò",
-       "en": "thrown stone"
-      },
-      {
-       "yo": "àbínújù",
-       "en": "of too much anger"
-      },
-      {
-       "yo": "kì",
-       "en": "does"
-      },
-      {
-       "yo": "í",
-       "en": "not"
-      },
-      {
-       "yo": "pẹyẹ",
-       "en": "kill a bird"
-      }
-     ]
-    }
-   }
-  ],
   "say-0": [
    {
     "t": "He is crying",
@@ -1314,6 +1611,151 @@
        "say": "kit:pele_sorry"
       }
      ]
+    }
+   }
+  ],
+  "quarrel-0": [
+   {
+    "t": "They quarrel",
+    "pic": "grab",
+    "act": "Pull the orange away from Bíbí",
+    "undo": "Touch the orange to do it again",
+    "row": {
+     "en": "Moyọ̀ and Bíbí are angry with each other.",
+     "words": [
+      {
+       "yo": "Moyọ̀",
+       "en": "Moyọ̀"
+      },
+      {
+       "yo": "àti",
+       "en": "and"
+      },
+      {
+       "yo": "Bíbí",
+       "en": "Bíbí"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "bínú",
+       "en": "be angry"
+      },
+      {
+       "yo": "sí",
+       "en": "at"
+      },
+      {
+       "yo": "ara",
+       "en": "body"
+      },
+      {
+       "yo": "wọn",
+       "en": "their"
+      }
+     ],
+     "say": "slr:02436_00111533593"
+    }
+   }
+  ],
+  "quarrel-1": [
+   {
+    "t": "Mum asks Moyọ̀",
+    "pic": "asked",
+    "act": "Bring Mum to Moyọ̀",
+    "undo": "Touch Mum to do it again",
+    "row": {
+     "en": "Have you apologised?",
+     "words": [
+      {
+       "yo": "Ṣé",
+       "en": "is it so"
+      },
+      {
+       "yo": "o",
+       "en": "you"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "tọrọ",
+       "en": "beg for"
+      },
+      {
+       "yo": "àforíjì",
+       "en": "forgiveness"
+      }
+     ],
+     "say": "slr:02484_00764772991"
+    }
+   }
+  ],
+  "quarrel-2": [
+   {
+    "t": "Moyọ̀ says sorry",
+    "pic": "forgive",
+    "act": "Bring Moyọ̀ to Bíbí",
+    "undo": "Touch Moyọ̀ to do it again",
+    "row": {
+     "en": "I’m sorry.",
+     "words": [
+      {
+       "yo": "má",
+       "en": "don’t",
+       "say": "kit:ma_not"
+      },
+      {
+       "yo": "bínú",
+       "en": "be angry"
+      }
+     ]
+    },
+    "then": {
+     "en": "Forgive me.",
+     "words": [
+      {
+       "yo": "dárí jì",
+       "en": "forgive"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ]
+    }
+   }
+  ],
+  "quarrel-3": [
+   {
+    "t": "The quarrel is over",
+    "pic": "share",
+    "act": "Share the orange",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "We are no longer fighting.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "kò",
+       "en": "not"
+      },
+      {
+       "yo": "jà",
+       "en": "fight"
+      },
+      {
+       "yo": "mọ́",
+       "en": "any more"
+      }
+     ],
+     "say": "ex:aed40422"
     }
    }
   ],

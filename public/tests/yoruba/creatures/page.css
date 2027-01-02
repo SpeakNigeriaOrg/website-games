@@ -15,3 +15,9 @@ details summary { cursor: pointer; min-height: 48px; } details summary h3 { disp
 .where.beasts canvas { width: 44px; max-width: 100%; height: 38px; object-fit: contain; } .where.beasts span { display: none; } @media (min-width: 620px) { .where.beasts span { display: block; font-size: .9rem; } .js .where.beasts { padding: 0 max(4px, calc(50% - 24rem)); } }
 .verse span:not(:first-child) { display: inline; color: inherit; font-size: inherit; line-height: inherit; } /* a Yorùbá word inside the English line */
 @media (min-width: 620px) { main .answer .picks button[data-k=w-okere] { margin-right: 30%; } } /* who on one line, and what it does below */
+.picks .brk { flex-basis: 100%; height: 0; } .act .cap small { font-size: .9375rem; color: #4c3a26; }
+#a-bite .picks, #a-verbs .picks { gap: 6px; } main #a-bite .answer .picks button { padding: 6px 8px; } main .answer .picks button[data-k^=v-] { font-size: 1.1875rem; }
+#a-meat .cap, #a-meat .picks, #a-parts .cap, #a-parts .picks { display: none; }
+.go { margin: 0 0 1em; padding: 0; list-style: none; } .go li { border-top: 1px solid #b8924a; } .go a { display: flex; align-items: center; min-height: 48px; }
+.names.verbs, .names.cuts { columns: 1; margin-bottom: 12px; } .names.verbs > div { max-width: 560px; } @media (min-width: 560px) { .names.cuts { columns: 2; max-width: 640px; margin-left: 0; } }
+@media (min-width: 1000px) { main .names.verbs, main .names.cuts { max-width: var(--col); margin-left: var(--in); margin-right: 0; padding: 0; } main #which-verb .names.verbs { columns: 1; } main .names.verbs > div { max-width: none; } }

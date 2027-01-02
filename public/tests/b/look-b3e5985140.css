@@ -158,22 +158,14 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
 .top .aloud { margin: .2em 0; font-size: 1.25rem; } .top .aloud b { color: #a3281f; }
 
 /* what this page adds to ../greetings/page.css */
-.look button[data-t=beast] { cursor: pointer; } .look[data-scene=places] button[data-t=beast], .look button[data-t=pit], .look button[data-t=liz], .look button[data-t=shade] { cursor: grab; } .look[data-scene=places] button[data-t=beast]:active, .look button[data-t=pit]:active, .look button[data-t=shade]:active { cursor: grabbing; }
-#place-tells h4 { margin: 0; font: 400 1.1875rem/1.4 Andika; color: #211c1b; } #place-tells h4 span { color: #a3281f; } @media (min-width: 900px) { #place-tells { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; max-width: 1000px; } #place-tells > :first-child { grid-column: 1 / -1; } }
-.names li { grid-template-columns: minmax(8.6rem, max-content) 1fr; column-gap: .6rem; }
-.act > .look { max-width: 560px; } .act > .look[data-scene=yard] { max-width: 1000px; margin-top: 0; }
-.act .answer { padding-top: 0; } html:not(.js) .picks, html:not(.js) .cap { display: none; }
-.act .cap { margin: 0 0 8px; min-height: 3.1em; line-height: 1.45; } #a-yard .cap { min-height: 1.6em; } .act .cap [lang=yo] { display: block; color: #a3281f; font-size: 1.375rem; line-height: 1.4; } #a-yard .cap [lang=yo] { display: inline; margin-right: .5em; }
-.picks { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; margin: 8px 0 10px; } .picks:empty { min-height: 48px; } #a-yard .picks { display: none; }
-main .answer .picks button { font: 400 1.0625rem/1.2 Andika; color: #211c1b; background: #f7ecd0; border: 2px solid #211c1b; border-radius: 6px; padding: 6px 12px; min-height: 48px; margin: 0; text-decoration: none; white-space: normal; text-align: left; cursor: pointer; } main .answer .picks button[aria-pressed=true] { background: #1f3170; color: #fff; } .picks button:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
+.look button[data-t=pic] { cursor: grab; } .look button[data-t=pic]:active { cursor: grabbing; } .look button[data-t=sore], .look button[data-t=thing] { cursor: pointer; }
+.says-list { list-style: none; margin: 0 0 1em; padding: 0; border-bottom: 1px solid #b8924a; } .says-list li { padding: 9px 0; border-top: 1px solid #b8924a; line-height: 1.4; } .says-list li > [lang=yo] { font-size: 1.25rem; } .says-list li > span:not([lang]) { display: block; color: #4c3a26; } .says-list i { display: block; font-style: normal; font-size: 1rem; color: #6a5238; }
+.names li { grid-template-columns: minmax(8.4rem, max-content) 1fr; column-gap: .6rem; }
 .grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; }
 @media (min-width: 760px) { .grows { grid-template-columns: 1fr 1fr; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }
-.photo { box-sizing: border-box; max-width: 592px; margin: 4px auto 14px; padding: 0 16px; } .photo img { display: block; width: 100%; height: auto; } .photo figcaption { font-size: .9375rem; line-height: 1.5; color: #4c3a26; padding-top: 6px; } .photo a { color: #8f241c; }
-details summary { cursor: pointer; min-height: 48px; } details summary h3 { display: inline; } details[open] summary { margin-bottom: .6em; }
-.answer li { min-height: 0; }
-.where.beasts canvas { width: 44px; max-width: 100%; height: 38px; object-fit: contain; } .where.beasts span { display: none; } @media (min-width: 620px) { .where.beasts span { display: block; font-size: .9rem; } .js .where.beasts { padding: 0 max(4px, calc(50% - 24rem)); } }
-.verse span:not(:first-child) { display: inline; color: inherit; font-size: inherit; line-height: inherit; } /* a Yorùbá word inside the English line */
-@media (min-width: 620px) { main .answer .picks button[data-k=w-okere] { margin-right: 30%; } } /* who on one line, and what it does below */
+#sore-tells > div { white-space: normal; }
+#find-yo { font-size: 1.5rem; line-height: 1.35; min-height: 2.7em; margin: 0 0 .2em; } #find .goes { margin: 0 0 8px; } #find-says { min-height: 3em; }
+html:not(.js) #find .goes, html:not(.js) #find-yo { display: none; }
 
 /* How a lesson stands on a computer. Linked last by every lesson; a phone and a small tablet see nothing of it.
    One frame, 1000 wide. Headings are in its left column and the text beside them, so every line of text begins at the same place.

@@ -8,6 +8,7 @@ import '../looks/onescreen.js';
 import { demo } from '../looks/demo.js';
 import * as ONE from './scenes1.js';
 import * as TWO from './scenes2.js';
+import * as THREE from './scenes3.js';
 import { duiker, leopard, lizard, partridge } from './beasts.js';
 const DATA = await read(); load({ ...DATA, words: DATA.history }); await document.fonts.load('20px Andika', 'ẹọṣàáèéìíòóùúń');
 const wait = (ms) => new Promise((r) => setTimeout(r, still ? 10 : ms)), yo = (t) => Object.assign(document.createElement('span'), { lang: 'yo', textContent: t });
@@ -72,8 +73,8 @@ Cold.tiles = {
 const parts = (c) => c.of.flatMap((p, i) => [i ? ' and ' : '', yo(p.yo), `, “${p.en}”`]);
 Cold.wrong = (c, w) => [`No, that is the ${c.en.replace(/^the /, '')}. Look for these two together: `, ...w.of.flatMap((p, i) => [i ? ' and ' : '', `“${p.en}”`]), '.']; Cold.yes = (c, all) => ['Yes. ', ...parts(c), `.${c.more ? ' ' + c.more : ''}${all ? ' That was the last one.' : ''}`];
 // ---- the strip at the foot of the window: a small painted animal for each part
-const TINY = { dog: () => dog(20, 34, .34, 0), leopard: () => leopard(25, 34, .36), duiker: () => duiker(25, 34, .4), elephant: () => elephant(27, 34, .3), partridge: () => partridge(21, 34, .54), hen: () => hen(20, 34, .44), lizard: () => lizard(25, 30, .34), tortoise: () => tortoise(19, 34, .34), yours: () => { dab(22, 17, 18, 13, T.black); dab(22, 17, 16.4, 11.4, CREAM); paint([[14, 24, 1], [22, 27, 1], [11, 36, 1]], CREAM, { coat: 0 }); for (const k of [-7, 0, 7]) dab(22 + k, 17, 2, 2, T.black); } };
+const TINY = { ...THREE.TINY3, dog: () => dog(20, 34, .34, 0), leopard: () => leopard(25, 34, .36), duiker: () => duiker(25, 34, .4), elephant: () => elephant(27, 34, .3), partridge: () => partridge(21, 34, .54), hen: () => hen(20, 34, .44), lizard: () => lizard(25, 30, .34), tortoise: () => tortoise(19, 34, .34), yours: () => { dab(22, 17, 18, 13, T.black); dab(22, 17, 16.4, 11.4, CREAM); paint([[14, 24, 1], [22, 27, 1], [11, 36, 1]], CREAM, { coat: 0 }); for (const k of [-7, 0, 7]) dab(22 + k, 17, 2, 2, T.black); } };
 for (const c of document.querySelectorAll('[data-beast]')) { c.width = 132; c.height = 114; use(c.getContext('2d')); g.setTransform(3, 0, 0, 3, 0, 0); reseed(4); TINY[c.dataset.beast](); }
-const KIND = { yard: ONE.Yard, blood: ONE.Blood, saare: ONE.Saare, excuse: ONE.Excuse, praise: ONE.Praise, pit: ONE.Pit, tree: ONE.Tree, ring: TWO.Ring, paw: TWO.Paw, glimpse: TWO.Glimpse, plant: TWO.Plant, signs: TWO.Signs, giri: TWO.Giri, shout: TWO.Shout, bow: TWO.Bow, hens: TWO.Hens, hawk: TWO.Hawk, shell: TWO.Shell, market: TWO.Market, maan: TWO.Maan, call: TWO.Call, places: Places, moments: Moments, grow: Grow, cold: Cold };
+const KIND = { bite: THREE.Bite, rules: THREE.Rules, nose: THREE.Nose, verbs: THREE.Verbs, ill: THREE.Ill, meat: THREE.Meat, parts: THREE.Parts, yard: ONE.Yard, saare: ONE.Saare, excuse: ONE.Excuse, praise: ONE.Praise, pit: ONE.Pit, tree: ONE.Tree, ring: TWO.Ring, paw: TWO.Paw, glimpse: TWO.Glimpse, signs: TWO.Signs, giri: TWO.Giri, shout: TWO.Shout, hens: TWO.Hens, hawk: TWO.Hawk, shell: TWO.Shell, market: TWO.Market, maan: TWO.Maan, call: TWO.Call, places: Places, moments: Moments, grow: Grow, cold: Cold };
 links(); await start(KIND, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
 window.CREATURES = { ready: true, DATA, scenes, demo: location.search.includes('nodemo') ? null : demo(scenes, { places: () => { }, cold: () => { } }) }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
