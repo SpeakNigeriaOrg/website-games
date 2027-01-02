@@ -1,7 +1,7 @@
 // What there is to hear for each week of the 91 classes: node tools/weekly/build.mjs   -> dev/games/weekly/words.json   (--check: is it up to date?)
 // Two classes make a week. For every word of a week: the recording of the word alone, or the word as it stands in a recorded sentence (only where the timing is sure),
 // and the whole sentences it is in. Nothing is joined together here and nothing is typed: words come from the classes, recordings from the kit. Run it again when recordings arrive.
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { bankOf } from '../bank/lookup.mjs';
 const G = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dev/games') + '/', read = (f) => JSON.parse(fs.readFileSync(G + 'content/' + f, 'utf8'));
 const { W } = await import(G + 'slides/words.js'), { CLASSES } = await import(G + 'slides/course/index.js'), { usable } = await import(G + 'engine/recording.js');
 const kit = read('content.json').words, ex = read('examples.json').examples, tm = read('timings.json');
@@ -27,14 +27,15 @@ for (let n = 1; n <= Math.ceil(CLASSES.length / 2); n++) {
     if (row) { o.kit = row.id; o.who = row.person; o.audio = row.audio; o.s = row.durationS; if (!w.cast && !VAGUE.has(id) && same(w.en, row.gloss) && row.image && !row.imageCheck) o.image = 'content/' + row.image; }
     if (!VAGUE.has(id)) o.image = pictured(w) ?? o.image;
     const at = good.map((e) => [e, stands(e, form)]).filter(([, t]) => t), sure = at.filter(([, t]) => t[2] >= .7 && t[1] - t[0] >= .3).sort((a, b) => a[0].durationS - b[0].durationS);
-    if (!row && sure[0] && !FAINT.has(id)) { const [e, t] = sure[0]; o.cut = true; o.who = e.person; o.audio = e.audio; o.from = t[0]; o.to = t[1]; o.s = +(t[1] - t[0]).toFixed(2); }
+    const b = !row && bankOf(w.yo); if (b) { o.who = b.src; o.audio = b.audio.replace(/^content\//, ''); o.s = b.s; o.bank = true; }
+    if (!row && !b && sure[0] && !FAINT.has(id)) { const [e, t] = sure[0]; o.cut = true; o.who = e.person; o.audio = e.audio; o.from = t[0]; o.to = t[1]; o.s = +(t[1] - t[0]).toFixed(2); }
     if (sure.length) o.lines = sure.filter(([e]) => e.durationS < 3.2 && e.display.split(/\s+/).length > 2).slice(0, 4).map(([e, t]) => ({ yo: e.display, en: e.gloss[0].toUpperCase() + e.gloss.slice(1), audio: e.audio, s: e.durationS, from: t[0], to: t[1] }));
     if (o.audio) words.push(o); else if (o.fresh) none.push(`${n} ${w.yo}`); }
   words.sort((a, b) => b.fresh - a.fresh || !!a.cut - !!b.cut); weeks.push({ n, titles: two.map((k) => k.title), words });
 }
 // the Yorùbá in the things to do away from the screen: spelled as in class, with its recording where there is one; and a picture for every game
 const { WEEKS, GAMES } = await import(G + 'weekly/weeks.js'), say = {}, all = new Map(weeks.flatMap((w) => w.words).reverse().map((o) => [plain(o.yo), o]));
-for (const id of new Set(WEEKS.flatMap((w) => [...w.home.matchAll(/\{(?:q:)?(\w+)(?:\|[^}]*)?\}/g)].map((m) => m[1])))) { if (!W[id]?.yo) throw new Error(`weekly/weeks.js: no word "${id}" in slides/words.js`); const o = all.get(plain(W[id].yo)); say[id] = { yo: W[id].yo, en: W[id].en, ...(o && !o.cut ? { audio: o.audio } : {}) }; }
+for (const id of new Set(WEEKS.flatMap((w) => [...w.home.matchAll(/\{(?:q:)?(\w+)(?:\|[^}]*)?\}/g)].map((m) => m[1])))) { if (!W[id]?.yo) throw new Error(`weekly/weeks.js: no word "${id}" in slides/words.js`); const o = all.get(plain(W[id].yo)); say[id] = { yo: W[id].yo, en: W[id].en, ...(o && !o.cut ? { audio: o.audio } : bankOf(W[id].yo) ? { audio: bankOf(W[id].yo).audio.replace(/^content\//, '') } : {}) }; }
 const thumbs = Object.fromEntries(Object.keys(GAMES).map((g) => { const f = [`${g}/thumb.jpg`, `${g}/thumb.png`, `art/game_${g}.png`, `art/proto_${g}.png`].find((q) => fs.existsSync(G + q)); if (!f) throw new Error('no picture for ' + g); return [g, f]; }));
 for (const [n, w] of WEEKS.entries()) for (const x of [w.ear, w.play]) if (x && !GAMES[x.split('&')[0]]) throw new Error(`week ${n}: no game ${x}`);
 const SETS = JSON.parse(fs.readFileSync(G + 'units/sets.json', 'utf8')); for (const [n, w] of WEEKS.entries()) for (const x of [w.ear, w.play]) { const id = x?.match(/&set=([\w-]+)/)?.[1]; if (!id) continue; const s = (SETS.sets ?? SETS)[id]; if (!s) throw new Error(`week ${n}: no set ${id}`); if (s.from > 2 * n) throw new Error(`week ${n}: the set ${id} is for class ${s.from} and later`); }

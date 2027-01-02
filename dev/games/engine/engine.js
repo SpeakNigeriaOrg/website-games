@@ -70,11 +70,17 @@ const kitText = () => fetch(BASE + 'content/content.json').then((r) => { if (!r.
 export async function loadContent({ voices = 'any', allow = [], props = [] } = {}) {
   const warm = warmKit; warmKit = null;
   const content = JSON.parse(await (warm ? warm.catch(kitText) : kitText()));
+  // words the kit itself cannot say, from the bank of recordings (content/more.json, tools/bank/): only those the address asks for, and never where one speaker's tune is compared
+  const extra = [...path.focus, ...path.review], lacks = (id) => { const w = content.words.find((x) => x.id === id); return !w?.audio || w.inclusion?.path === 'excluded'; };
+  if (voices !== 'single' && extra.some(lacks)) {
+    const more = (await fetch(BASE + 'content/more.json').then((r) => (r.ok ? r.json() : { words: [] })).catch(() => ({ words: [] }))).words.filter((w) => extra.includes(w.id) && lacks(w.id)), ids = new Set(more.map((w) => w.id));
+    content.words = [...content.words.filter((w) => !ids.has(w.id)), ...more];
+  }
   content.props = Object.fromEntries(content.words.filter((w) => props.includes(w.id)).map((w) => [w.id, w]));
   for (const w of content.words) {
     w.audio = w.audio && media(BASE + 'content/' + w.audio);
     w.slow = w.slow && media(BASE + 'content/' + w.slow);
-    w.image = w.image && media(BASE + 'content/' + w.image);
+    w.image = w.image && media(new URL(w.image, BASE + 'content/').href);
     for (const s of w.syllables) s.audio = media(BASE + 'content/' + s.audio);
   }
   // ?gates (or ?gates=<profile>) keeps only recordings the inclusion gates include for that profile
