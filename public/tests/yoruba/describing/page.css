@@ -11,3 +11,4 @@ main .answer .picks.four button { min-width: 0; font-size: 1.125rem; } .picks sm
 @media (min-width: 760px) { .js .look.first-wall { width: min(100%, max(620px, (100svh - 190px) * 1.65)); align-self: center; margin: 0 auto; } .look[data-scene=pass], .look[data-scene=which], .look[data-scene=gate] { max-width: min(1000px, max(620px, (100svh - 190px) * 1.6)); } .look[data-scene=verbs] { max-width: min(1000px, max(620px, (100svh - 70px) * 1.5)); } .cards .look { max-width: max(320px, (100svh - 170px) * .74); margin: 0 auto; } }
 /* the picture of verbs is as wide as the screen of a phone */
 .js .look[data-scene=verbs] { width: 100%; align-self: center; }
+#find-says { min-height: 1.6em; }
