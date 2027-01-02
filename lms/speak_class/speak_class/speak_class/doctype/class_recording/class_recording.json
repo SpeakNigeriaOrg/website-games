@@ -15,6 +15,7 @@
   "classes",
   "seconds",
   "film",
+  "stored",
   "remove"
  ],
  "fields": [
@@ -56,11 +57,17 @@
    "read_only": 1
   },
   {
+   "fieldname": "stored",
+   "fieldtype": "Check",
+   "label": "In the storage",
+   "read_only": 1
+  },
+  {
    "fieldname": "remove",
    "fieldtype": "Check",
    "label": "Delete this recording",
    "in_list_view": 1,
-   "description": "Nobody can open it any more at once; the class server deletes the film within the hour that it is on."
+   "description": "Nobody can open it any more at once; the film itself is deleted in the following night."
   }
  ],
  "permissions": [
@@ -78,7 +85,7 @@
   }
  ],
  "index_web_pages_for_search": 0,
- "modified": "2027-01-01 23:00:00",
+ "modified": "2027-01-02 01:00:00",
  "creation": "2027-01-01 23:00:00",
  "owner": "Administrator",
  "modified_by": "Administrator"
