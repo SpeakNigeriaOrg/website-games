@@ -130,7 +130,7 @@ export default {
       home: 'When your child comes to you with a bump or a scratch, ask *Kí ló ń ṣe ẹ́?*, “What is the matter?”, and wait until they have named the part.',
       alone: 'Touch five places on your body, one after the other, and say that each of them hurts.',
       play: [['breeze', 'Somebody calls across the yard, such as “My ear keeps itching”, and the wind takes one word away. Which part of the body was it?', { words: ['ori_head', 'eti_ear', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }]],
-      read: [[H + '#part-2', 'One sentence for every part', 'Touch a child in the picture, and he says what hurts']], from: [S.wis, S.yym, S.row, S.slr] },
+      read: [['yoruba/unwell/#where', 'Where does it hurt?', 'Name the part first, and then the pain'], [H + '#part-2', 'One sentence for every part', 'Touch a child in the picture, and he says what hurts']], from: [S.wis, S.yym, S.row, S.slr] },
     { id: 'ill', name: 'Fever, cold and cough', line: 'What is the matter, and what people answer', pic: 'one-shiver-child', lead: ['Somebody who sees that you are not well asks *Kí ló ń ṣe ẹ́?*, “What is the matter with you?” Word for word it is “What is doing you?” That is why a fever or a cough can be the answer.'],
       blocks: [
         { h: 'Not well', body: [
@@ -150,7 +150,7 @@ export default {
       home: 'Let your child’s doll or bear be ill. Ask it *Kí ló ń ṣe ẹ́?* Your child answers for it, and both of you say *Pẹ̀lẹ́!*',
       alone: 'Think of the last time you were ill, and say what you had in one sentence.',
       play: [['whois', 'Three visitors tell you how they feel. Give each of them the right thing.', { case: 1, one: 1 }]],
-      read: [[H + '#part-2', 'What is the matter?', 'Questions and answers with the cough and the fever'], ['topics/?t=animals&p=ill', 'When your animal is ill', 'The same questions at the vet’s']], from: [S.wis, S.uga, S.slr] },
+      read: [['yoruba/unwell/#part-2', 'What is the matter?', 'A child stays in bed, and her mother asks'], [H + '#part-2', 'What is the matter?', 'Questions and answers with the cough and the fever'], ['topics/?t=animals&p=ill', 'When your animal is ill', 'The same questions at the vet’s']], from: [S.wis, S.uga, S.slr] },
     { id: 'since', name: 'Since when?', line: 'Since this morning, since February, all night', pic: 'clock', lead: ['A doctor always wants to know how long you have had it. You answer with *láti*, “since”, and the time.'],
       blocks: [
         { h: 'láti and the time', body: [
@@ -186,7 +186,7 @@ export default {
       ],
       home: 'When somebody falls or bumps into a table, say *Pẹ̀lẹ́!*, “Sorry!”, at once, even if it was the table’s fault.',
       alone: 'Do you have a scar? Say where it is: *Àpá kan wà*, “There is a scar”, and then the place.',
-      read: [[H + '#part-4', 'The face of the road', 'Why the child fell “on the face of the road”']], from: [S.wikt, S.slr] },
+      read: [['yoruba/unwell/#part-3', 'A cut, a burn, a fall', 'Say what happened'], ['yoruba/creatures/#part-1', 'When an animal bites, stings or butts', 'A dog, a bee and a ram'], [H + '#part-4', 'The face of the road', 'Why the child fell “on the face of the road”']], from: [S.wikt, S.slr] },
     { id: 'help', name: 'Help!', line: 'What to call out, and how to offer help', pic: 'fireengine', lead: ['In Nigeria the emergency number is 112. But the people near you can often come sooner, so learn first how to call them.'],
       blocks: [
         { h: 'You need help', body: [
@@ -203,7 +203,7 @@ export default {
       ],
       home: 'Practise once with your child: who do they call when you have fallen and can’t get up? Let them call out *Ẹ gbà mí o!* as loudly as they can.',
       alone: 'Say *Ẹ gbà mí o!* until it comes without thinking. Then say the same to one friend, politely: *Jọ̀wọ́, ràn mí lọ́wọ́*.',
-      read: [['yoruba/asking/', 'Asking in Yorùbá', 'How to ask politely']], from: [S.wikt, S.slr] },
+      read: [['yoruba/unwell/#part-1', 'Help, now', 'What to shout when you are in danger'], ['yoruba/asking/', 'Asking in Yorùbá', 'How to ask politely']], from: [S.wikt, S.slr] },
     { id: 'doctor', name: 'At the doctor’s', line: 'The hospital, the test room and the injection', pic: 'nurse', lead: ['The hospital is *ilé ìwòsàn*, “house of healing”. Two of the people who work there have a name that you already know: *dókítà* comes from “doctor”, and *nọ́ọ̀sì* from “nurse”.'],
       blocks: [
         { h: 'Who is there', body: [
@@ -225,7 +225,7 @@ export default {
       ],
       home: 'Before your child’s next visit to a doctor, play it at home. The doctor says *Dókítà ní kí o wá*, “The doctor says you should come”, and asks *Kí ló ń ṣe ẹ́?*',
       alone: 'Tell in two sentences what happened at your last visit: who you saw, and whether you got an injection.',
-      read: [[H + '#part-2', 'My knee is hurting me', 'The sentence you need at the doctor’s']], from: [S.wikt, S.yym, S.slr] },
+      read: [['yoruba/unwell/#part-4', 'At the doctor’s', 'A mother takes her daughter to the clinic'], [H + '#part-2', 'My knee is hurting me', 'The sentence you need at the doctor’s']], from: [S.wikt, S.yym, S.slr] },
     { id: 'medicine', name: 'Medicine', line: 'Buying it, and what the doctor prescribed', pic: 'content/img/oogun_medicine.webp', lead: ['In a Nigerian town you will find a chemist’s on nearly every big street. Say what you want first, and then what hurts.'],
       blocks: [
         { h: 'In the shop', body: [
@@ -245,7 +245,7 @@ export default {
       home: 'Put empty boxes on a table and be the pharmacist. Your child comes to the counter and says *Mo fẹ́ ra oògùn*, and then what hurts. Use only empty boxes, so that nobody thinks medicine is a toy.',
       alone: 'Say both sentences you need in the shop, one after the other: that you want to buy medicine, and what hurts.',
       play: [['okada', 'One passenger wants to buy medicine, another needs something else. Hear the word, and stop at the right shop.', { words: ['oogun_medicine', 'ose_soap', 'buredi_bread', 'osan_orange', 'ibepe_papaya', 'aago_clock', 'kokoro_key'] }]],
-      read: [['topics/?t=food&p=market', 'Food: at the market', 'How to ask for the price']], from: [S.wikt, S.slr] },
+      read: [['yoruba/unwell/#part-5', 'Medicine', 'From the doctor to the pharmacy'], ['topics/?t=food&p=market', 'Food: at the market', 'How to ask for the price']], from: [S.wikt, S.slr] },
     { id: 'wash', name: 'Washing', line: 'Bath, teeth, hands and feet', pic: 'one-bathe-child', lead: ['For the whole body you say [wẹ̀|bathe]. For one part of it, and also for clothes and pots, you say [fọ̀|wash].'],
       blocks: [
         { h: 'The whole body', body: [
@@ -278,7 +278,7 @@ export default {
       ],
       home: 'Let your child ask for the toilet in Yorùbá for a whole day, at home first. Then they can do it at Grandma’s.',
       alone: 'Learn *Níbo ni ilé ìgbọ̀nsẹ̀ wà?* by heart. If you change the middle, you can ask for the bathroom or the hospital: *Níbo ni balùwẹ̀ wà?*',
-      read: [['yoruba/at-home/', 'House and home in Yorùbá', 'The rooms, and where things are']], from: [S.slr, ['Wikivoyage, Yoruba phrasebook']] },
+      read: [['yoruba/unwell/#part-6', 'Toilet and washing', 'At the clinic, or as a guest'], ['yoruba/at-home/', 'House and home in Yorùbá', 'The rooms, and where things are']], from: [S.slr, ['Wikivoyage, Yoruba phrasebook']] },
     { id: 'hair', name: 'Hair', line: 'Combing, plaiting, cutting, and beards', pic: 'one-near-hair', lead: ['Plaited hair takes hours, and somebody always sits between somebody else’s knees. So this is a good place for talking.'],
       blocks: [
         { h: 'Looking after it', body: [
@@ -314,7 +314,7 @@ export default {
       ],
       home: 'Tell your child about the day they were born. Use three words in Yorùbá: *ọmọ tuntun*, *ọwọ́* and *ẹnu*.',
       alone: 'Somebody you know has a baby? Say *Ẹ kú ewu ọmọ!* before you ask its name.',
-      read: [['yoruba/greetings/', 'Greetings in Yorùbá', 'More greetings that begin with Ẹ kú'], ['yoruba/family-words/', 'Family in Yorùbá', 'What the baby will call everybody']], from: [S.wikt, S.slr, ['R. G. Armstrong and R. Awujọọla, 1969, for the greeting']] },
+      read: [['yoruba/unwell/#part-7', 'Pregnant, and a new baby', 'The midwife, and what you say to the mother'], ['yoruba/greetings/', 'Greetings in Yorùbá', 'More greetings that begin with Ẹ kú'], ['yoruba/family-words/', 'Family in Yorùbá', 'What the baby will call everybody']], from: [S.wikt, S.slr, ['R. G. Armstrong and R. Awujọọla, 1969, for the greeting']] },
     { id: 'eyes', name: 'Seeing and hearing', line: 'Glasses, noises, and a stick to walk with', pic: 'one-look-child', lead: ['You need these words when Grandpa is looking for his glasses, and when somebody did not hear what you said.'],
       blocks: [
         { h: 'Eyes', body: [
@@ -332,7 +332,7 @@ export default {
       ],
       home: 'Shut your eyes and let your child lead you through a room by voice only, with *ọwọ́ ọ̀tún*, “right”, and *ọwọ́ òsì*, “left”.',
       alone: 'Sit still for a minute, then say three things that you heard: *Mo gbọ́ ìró*, “I heard the sound of”, and the thing.',
-      read: [[H + '#part-8', 'What the ear gives you', 'To remember and to remind']], from: [S.wikt, S.slr] },
+      read: [['yoruba/unwell/#part-8', 'Seeing, hearing and moving', 'Things that help people every day'], [H + '#part-8', 'What the ear gives you', 'To remember and to remind']], from: [S.wikt, S.slr] },
     { id: 'looks', name: 'What somebody looks like', line: 'Tall, short, a beard, a gap between the teeth', pic: 'face-tall', lead: ['You describe somebody so that another person can find them in a crowd, or because you like the way they look.'],
       blocks: [
         { h: 'Find them', body: [

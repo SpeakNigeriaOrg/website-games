@@ -57,7 +57,7 @@ export default {
       home: 'Whoever switches a light off this evening calls *Wọ́n ti múná lọ!*, “They have taken the light!” Whoever switches one on calls *Wọ́n ti múná dé!*, “They have brought the light back!”',
       alone: 'The next time your phone is flat, say *Iná ti tán*, “The light is finished”.',
       play: [['callers', 'People call over the wall for a fire, or want one put out. Listen, and make what they ask for.', { day: 1 }]],
-      read: [[H + '#part-3', 'Father put out the lamp', 'How “kill” and “fire” make one word']], from: [S.slr, S.wikt] },
+      read: [['yoruba/at-home/#light', 'The light has gone', 'What you say when the lamp goes out'], [H + '#part-3', 'Father put out the lamp', 'How “kill” and “fire” make one word']], from: [S.slr, S.wikt] },
     { id: 'water', name: 'Water', line: 'Fetched, spilled and covered', pic: 'bucket', lead: ['In many houses the water comes from a well or in a bucket, and somebody has carried it home. So people notice when it is gone.'],
       blocks: [
         { h: 'Fetched water', body: [
@@ -93,7 +93,7 @@ export default {
       home: 'Walk through the house together and look for three things that are broken. Say each one with *ti bàjẹ́*, “is broken”. Then decide which one you will mend.',
       alone: 'Say the sentence with five things that you can see: *Àga náà ti bàjẹ́*, “The chair is broken”. They don’t have to be broken.',
       play: [['okada', 'Passengers say whole sentences about beds, keys, clocks and mirrors. Catch the word, and stop at the right shop.', { words: ['ibusun_bed', 'kokoro_key', 'aago_clock', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'] }]],
-      from: [S.slr, S.wikt] },
+      read: [['yoruba/at-home/#broken', 'Something is broken', 'Tell the landlord or a workman']], from: [S.slr, S.wikt] },
     { id: 'help', name: 'Thieves, fire and a call for help', line: 'What to shout, and who comes', pic: 'firefighter', lead: ['The firefighter is called after the work: *panápaná* is somebody who puts out fires. These words are on one short page, so that you can find them quickly.'],
       blocks: [
         { h: 'Call somebody', body: [
@@ -107,7 +107,7 @@ export default {
       home: 'Agree with your child on two people near you whom they can call. Then practise *Jọ̀wọ́, tètè wá*, “Please, come quickly”.',
       alone: 'Say *Jọ̀wọ́, ràn mí lọ́wọ́*, “Please help me”, three times aloud. It is the sentence that you can’t look up when you need it.',
       play: [['callers', 'Build a fire engine, and use it when fires break out all over the yard.', { day: 2 }]],
-      read: [['topics/?t=body&p=help', 'Help!', 'What to call when somebody is hurt']], from: [S.slr, S.wikt] },
+      read: [['yoruba/at-home/#help', 'Calling for help', 'When people have to come at once'], ['topics/?t=body&p=help', 'Help!', 'What to call when somebody is hurt']], from: [S.slr, S.wikt] },
     { id: 'door', name: 'Doors, windows and keys', line: 'Open, shut, knock, and where the key is', pic: 'door', lead: ['To open is *ṣí*. For shutting there are two ways to say it: you can *tì*, “shut”, a door or a window, and you can *pa … dé*, “close” or “cover”, a window or a pot.'],
       blocks: [
         { h: 'Open and shut', body: [
@@ -141,7 +141,7 @@ export default {
       ],
       home: 'The next time somebody in the family comes home, they have to call *Ẹ kúulé!* before anybody lets them in.',
       alone: 'Learn to say who is in: *Bàbá mi wà ní ilé*, “My father is at home”. Then change the person.',
-      read: [[H + '#part-1', 'Somebody is at the door', 'What people say from the door to the chair']], from: [S.slr] },
+      read: [['yoruba/meeting-people/#part-5', 'Asking for somebody', 'What you say when somebody else opens the door'], [H + '#part-1', 'Somebody is at the door', 'What people say from the door to the chair']], from: [S.slr] },
     { id: 'rooms', name: 'The rooms', line: 'Big, clean, upstairs, and who is in them', pic: 'house', lead: ['*Yàrá* is a room, and *ilé* is a house. Some rooms are called a house in Yorùbá: the kitchen is *ilé ìdáná*, the house for making fire.'],
       blocks: [
         { h: 'Their names', body: [
@@ -296,7 +296,7 @@ export default {
       home: 'Send your child to another room for one thing, and say it only once. When they come back, they tell you what they brought.',
       alone: 'Before you go to the shop, say what you are going for: *Mo fẹ́ ra ọṣẹ*, “I want to buy soap”.',
       play: [['okada', 'You are the one on the road. A passenger names a thing, and you stop where it is sold.', { words: ['ose_soap', 'buredi_bread', 'osan_orange', 'ibepe_papaya', 'bata_shoe', 'fila_hat', 'kokoro_key'] }]],
-      read: [[D + '#part-3', 'The verb in the middle', 'Go and buy, go and pick, go and collect']], from: [S.slr] },
+      read: [['yoruba/doing/#part-8', 'I can’t, and I’m late', 'How to say no kindly, and what to call when you are late'], [D + '#part-3', 'The verb in the middle', 'Go and buy, go and pick, go and collect']], from: [S.slr] },
     { id: 'lend', name: 'Lend it and give it back', line: 'A pen, a phone, and money until the end of the month', pic: 'one-give-friend', lead: ['*Yá* is “lend”, and it is also “borrow”. The rest of the sentence tells you which way the thing goes.'],
       blocks: [
         { h: 'Borrow', body: [
@@ -311,7 +311,7 @@ export default {
       ],
       home: 'Borrow something from your child: *Yá mi ní gègé ìkọ̀wé rẹ*, “Lend me your pen”. Forget to give it back, and see whether they ask for it.',
       alone: 'Think of something that you have borrowed, and say from whom: *Ọ̀dọ̀* and the name.',
-      from: [S.slr, S.wikt] },
+      read: [['yoruba/doing/#part-7', 'Lend it, and give it back', 'You have a form to fill in, and no pen']], from: [S.slr, S.wikt] },
     { id: 'rent', name: 'Renting a house', line: 'The landlord, the rent, and what to ask', pic: 'movehouse', lead: ['The landlord is *onílé*, the one who has the house. Before you take a room, ask about light and water.'],
       blocks: [
         { h: 'Before you take it', body: [
