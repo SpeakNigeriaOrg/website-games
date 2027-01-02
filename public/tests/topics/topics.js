@@ -267,7 +267,7 @@ export const TOPICS = {
     group: 'Hide something while one child looks away. The others say where it is, in a whole sentence, and the child goes straight there.',
   },
   body: {
-    name: 'The body', pics: ['near-head', 'near-ear', 'near-nose', 'near-knee'], line: 'Head, ears, hands, feet, and how to say that something hurts.', classes: [5, 12], weeks: [3, 4, 5, 6], inClass: 'the body has classes', meet: ['Meet the words', 'Touch each picture, say the word after the voice, and put your hand on that part of yourself.'],
+    name: 'The body', world: 'Everything about the body', whole: 'Pain and illness, accidents, the doctor, medicine, babies and sayings, in 19 parts', pics: ['near-head', 'near-ear', 'near-nose', 'near-knee'], line: 'Head, ears, hands and feet, and what to say when something hurts, at the doctor’s and in the pharmacy.', classes: [5, 12], weeks: [3, 4, 5, 6], inClass: 'the body has classes', meet: ['Meet the words', 'Touch each picture, say the word after the voice, and put your hand on that part of yourself.'],
     alone: 'Start on the right-hand level. Listen for the one word you know in each sentence, then read the whole sentence when it appears. The lesson goes through the body from the head down:',
     levels: {
       1: {
@@ -296,6 +296,7 @@ export const TOPICS = {
           ['race', 'First the words alone, fast. Get behind the lorry with that picture.', { words: ['ori_head', 'eti_ear', 'ete_lip', 'eyin_tooth', 'owo_hand', 'ese_leg'] }],
           ['rally', 'Now somebody says a whole sentence, such as “My ear keeps itching”. Drive through the gate with that part of the body.', { mode: 'pictures', only: 1, say: 'sentences', words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }, { does: 'A voice says a sentence with a part of the body in it. Steer through the gate that shows that part.', teaches: 'To find a word you know inside a sentence you may not understand yet.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you are through the gate.' }],
           ['breeze', 'Somebody calls across the yard, and the wind takes a word away. Which word was it?', { words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }],
+          ['climb', 'Now see how the names are written: hear one, and take the goat up the path that spells it.', { words: ['ori_head', 'irun_hair', 'eti_ear', 'eyin_tooth', 'orunkun_knee', 'itan_thigh', 'ese_leg'] }],
           ['forehead', 'Put it to use with other people: point, act, and guess.', { deck: 'body' }],
         ],
         home: 'In Yorùbá, the part that hurts comes first, and it does something to you: [Orí ń fọ́ mi|My head is breaking me], which is how you say “I have a headache”. The next time somebody at home says that something hurts, ask them to say which part: {ori_head}, {eti_ear}, {eyin_tooth} or {ese_leg}.',
@@ -471,6 +472,7 @@ export const TOPICS = {
           ['fish', 'Start here. Grandma asks for something, and it swims past among other things.', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'osupa_moon'] }],
           ['parrot', 'Is that really the moon, or is the parrot being silly?', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'ina_fire', 'osupa_moon', 'b_oorun', 'b_ojo'] }],
           ['baby', 'The child becomes the teacher. This shows you best what they remember.', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'osupa_moon', 'b_oorun', 'b_ojo'] }],
+          ['callers', 'People call over the wall for a fire, a fire engine or the moon. Bring what they ask for, and the yard fills up.', {}],
           ['sandbox', 'Last, nothing to win. Bring in a word, and the thing appears. Put two words together, and something happens.', {}],
         ],
         together: {
@@ -489,6 +491,7 @@ export const TOPICS = {
         path: [
           ['breeze', 'Start here, without any hurry. Somebody calls a sentence across the yard, and the wind takes one word away. Catch it.', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'igbo_forest', 'b_oorun', 'b_ojo'] }],
           ['race', 'Now on the road: hear a whole sentence, and get behind the lorry with something from it.', { say: 'sentences', words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'b_oorun', 'b_ojo', 'osupa_moon'] }, { does: 'A voice says a whole sentence. Ride up behind the lorry that shows something in it.', teaches: 'To find a word you know inside a sentence, quickly.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you have caught the lorry.' }],
+          ['callers', 'Somebody calls over the wall for one thing. Make it out of the words you have, and stop the fires when they break out.', {}],
           ['sandbox', 'Nothing to win here. Bring in a word, and the thing appears. Put two words together, and something happens.', {}],
           ['forehead', 'Put it to use with other people: act a word from the street or the sky, and guess.', { deck: 'out' }],
         ],
