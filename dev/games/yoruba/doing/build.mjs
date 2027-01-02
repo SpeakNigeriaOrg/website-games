@@ -53,7 +53,7 @@ const errand = (v, t) => { const r = row(`${SEND[v]} ${t === 'eni' && v === 'gbe
 const ERRANDS = Object.fromEntries([['ja', 'ewe'], ['ra', 'ewe'], ['gba', 'ewe'], ['ja', 'eyin'], ['ra', 'eyin'], ['gba', 'eyin'], ['ja', 'koko'], ['ra', 'koko'], ['gba', 'koko'], ['gbe', 'eni'], ['ja', 'eni'], ['ra', 'eni'], ['gba', 'eni']].map(([v, t]) => [v + '-' + t, errand(v, t)]));
 const ENDING = {
   'ja-ewe': 'He picks the leaves in the garden.', 'ra-ewe': 'He buys a bunch at the market, and some of the money is gone.', 'gba-ewe': 'The neighbour gives him a bunch of hers.',
-  'ja-eyin': 'He looks up into the tree for a long time. Only the bird looks back.', 'ra-eyin': 'He brings six eggs, and some of the money is gone.', 'gba-eyin': 'The neighbour’s hen has laid, and she gives him two eggs.',
+  'ja-eyin': 'He looks up into the tree for a long time, but eggs do not grow on a tree, so he comes back with nothing.', 'ra-eyin': 'He brings six eggs, and some of the money is gone.', 'gba-eyin': 'The neighbour’s hen has laid, and she gives him two eggs.',
   'ja-koko': 'He shakes the tree, but no key falls down.', 'ra-koko': 'Nobody at the market sells the key to your garden. He brings the money back.', 'gba-koko': 'The neighbour was keeping the key. She puts it in his hand.'
 };
 const VERBS = [{ key: 'ja', b: 'já', en: 'pick' }, { key: 'ra', b: 'ra', en: 'buy' }, { key: 'gba', b: 'gba', en: 'receive' }], THINGS = [{ key: 'ewe', b: 'ewé', en: 'leaves' }, { key: 'eyin', b: 'ẹyin', en: 'eggs' }, { key: 'koko', b: 'kọ́kọ́rọ́', en: 'the key' }];
@@ -77,7 +77,7 @@ const WHOFOR = { mi: [k('fun_give', 'to', 'fún'), k('mi_my', 'me', 'mi')], mama
 
 // ---- pictures in which the reader pulls something
 const M = {
-  carry: [{ pic: 'rise', act: 'Lift the water onto his head', undo: again, row: line('Ọmọ náà gbé omi rù', 'The child carried water on his head.', 'child', 'the', GBE, WATER, k('ru_carry', 'on head', 'rù')), p: ['{gbé} gets the water off the ground, as it did with the chair. {rù} says where it travels: on his head. His mother did the same with the baby, only that she carries it on her back. So the second verb is a different one: {gbé ọmọ pọ̀n}.'] }],
+  carry: [{ pic: 'rise', act: 'Lift the water onto his head', undo: again, row: line('Ọmọ náà gbé omi rù', 'The child carried water on his head.', 'child', 'the', GBE, WATER, k('ru_carry', 'on head', 'rù')), p: ['{gbé} gets the water off the ground, as it did with the chair. {rù} says where it travels: on his head. His mother also lifted the baby first, but she carries it on her back and not on her head. So the second verb is a different one: {gbé ọmọ pọ̀n}.'] }],
   gone: [{ pic: 'gone', act: 'Open the door', undo: again, row: sent('625663d8', 'I did not find her at home.', ['I', 'not', 'meet', 'her', 'at home']), p: ['{bá} is to meet somebody, so he says that he did not meet her. {wọn} is usually “them”. He uses it for <a href="../family-words/#part-3">one woman here because she is older than he is</a>.'] }],
   drink: [{ pic: 'drink', act: 'Give him the cup', undo: again, row: line('Fún mi ní omi mu', 'Give me some water to drink.', k('fun_give', 'give', 'Fún'), k('mi_my', 'me', 'mi'), '', 'water', k('mu_to_drink', 'drink', 'mu')), p: ['You heard {fún} behind other verbs. Here it is the first verb, “give”, and the last one is {mu}, “drink”. His mother gives, but he drinks. The sentence does not say that there are two people, but you can tell, because he is the one who gets the water. <a href="../after-the-verb/#second">The water has {ní} in front of it because the person comes first.</a>'] }]
 };
@@ -88,9 +88,9 @@ const HISTORY = {
 const PAGE = [
   { part: 1, h: 'The first verb is for the hands', p: ['You only wanted a cup of water, but Mother is making soup and needs the big pot. It is still outside, and she has the baby on her back. So she calls Múyìíwá. First he has to clear the way for it.', 'Every order here ends with {wá}, because he brings the things to you. What changes is the first verb. It tells him what to do with his hands.'] },
   { id: 'hands', at: [act('hands', HANDS, 'The boy, a pair of shoes, a chair and some books', { pick: 'What he should bring' })] },
-  { id: 'head', h: 'On the head, on the back', before: ['Now the way is clear, so he can get the water. The pot is too heavy to carry in front of him. Where it goes instead, a second verb tells you:'], at: [moments('carry', M.carry)], q: 'Which verb goes with which load is from E. C. Rowlands’ textbook and from Wiktionary.' },
+  { id: 'head', h: 'On the head, on the back', before: ['Now the way is clear, so he can get the water. The pot is too heavy to carry in front of him, so he carries it on his head. A second verb says this:'], at: [moments('carry', M.carry)], q: 'Which verb goes with which load is from E. C. Rowlands’ textbook and from Wiktionary.' },
 
-  { part: 2, h: 'What happens first is said first', p: ['At the door he stumbles: [[Ọmọ náà ta omi sí ilẹ̀.|ex:85967268]] “The child spilled water on the floor.” His mother tells him to wipe it up. There is a cloth, but whether he uses it depends on how you say it, and on when.'] },
+  { part: 2, h: 'What happens first is said first', p: ['At the door he stumbles: [[Ọmọ náà ta omi sí ilẹ̀.|ex:85967268]] “The child spilled water on the floor.” His mother wants him to wipe it up with a cloth. Look at where the cloth comes in her sentence.'] },
   { id: 'use', at: [each('wipe', WIPE, 'Water on the floor, the boy, and a cloth')] },
   { id: 'order', before: ['In English, “with a cloth” comes at the end, because the order of the steps does not matter there. In Yorùbá the cloth has to come first, because he needs it in his hand before he can wipe.', 'This is the rule for every row of verbs: you say the steps in the order in which they happen. You may leave one out, but you never say a later step before an earlier one. To bring something, he first takes it and then comes: {mú … wá}. To take it away, he first takes it and then goes: {mú … lọ}.', 'So if you change the order, you ask for something else. In {Wá gbé àpò yìí sí yàrá ìyá ẹ}, {wá} stands at the beginning. Then he comes to you first, with empty hands. After that he lifts the bag and carries it to his mother’s room.'], after: ['The cloth came in with {fi}, and you can use {fi} for every tool: [[Mo fi òòyà ya irun mi.|ex:9e5a34da]] “I combed my hair with a comb.”', 'When the floor is dry, he tells his mother: {Mo ti nù ú}, “I have wiped it up”. <a href="../when/#done">She was waiting for that, so he says {ti}.</a>', 'You will find the same order in the kitchen. <a href="../cooking/#part-4">When you make soup with leaves, you say the leaves first and the cooking second.</a>'], q: 'The bag is from Wiktionary. That it is the order of events which decides is from the grammars. What we say about the hand is our own explanation.' },
 
@@ -161,7 +161,7 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <h1>${title}</h1>
 <section class="answer top">
 <p class="aloud">${prose('[[Mú omi wá fún mi.|ex:c5bd4df9]]')} <span>Bring me some water.</span></p>
-<p>Múyìíwá does exactly what you say. Change the end of the sentence and watch him.</p>
+<p>You are asking Múyìíwá, the boy in the picture. He does exactly what the sentence says, so if its end is different, he does something different. Change the end of the sentence and watch him.</p>
 </section>
 <div class="first-wall">${act('cup', CUP, 'The boy, a cup of water and your hand', { pick: 'The end of the sentence' })}</div>
 <section class="part" id="why">

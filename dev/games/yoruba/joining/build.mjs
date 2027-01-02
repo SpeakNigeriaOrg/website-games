@@ -144,7 +144,7 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <div class="first-wall" id="phone">${moments('phone', M.phone)}</div>
 <section class="part" id="idea">
 <div class="answer opening"><h2>Two vowels meet</h2>
-<p>${prose('Say {ní} and {orí} quickly, one after the other. Two vowels meet in the middle, but only one of them is left in {lórí}. This happens in almost every conversation, because most Yorùbá verbs end in a vowel and most nouns begin with one. <a href="../body/#part-6">The head is hidden in the words for “because” and “good luck” too.</a>')}</p>
+<p>${prose('Say {ní} and {orí} quickly, one after the other. Two vowels meet in the middle, but only one of them is left in {lórí}. This happens in almost every conversation, because most Yorùbá verbs end in a vowel and most nouns begin with one. <a href="../body/#part-6">The words for “because” and “good luck” are also made with {orí}.</a>')}</p>
 <p>${prose('So it helps to know what gets lost. Then you can hear words that you already know inside a longer one. When you meet a new word, you can take it apart and look up its pieces.')}</p>
 </div>
 </section>

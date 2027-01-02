@@ -176,7 +176,7 @@ ${first}
 <div class="answer"><p>${prose('The word for the thing stays the same, whether there is one or ten, because the number already says how many. There are two sets of numbers. Use the first one behind a thing. Use the second, {ení}, {èjì}, {ẹ̀ta}, when there is no thing and you only count aloud, as children do on their fingers.')}</p>
 <p><a href="#names">Look up a bigger number</a></p></div>
 <div class="answer"><h2>A number that two people share</h2>
-<p>You nearly always need a number because of somebody else. A buyer and a seller have to agree on the same sum. Friends who save together have to know what each of them pays. Two brothers could even send each other a message with six shells, because both of them heard the same thing in the word for six. But there is also a number that you do not ask for: how many children somebody has. So in this lesson you learn the numbers together with what people do with them.</p></div>
+<p>You nearly always need a number because of somebody else. A buyer and a seller have to agree on the same sum. Friends who save together have to know what each of them pays. A number can even be a message: a prince once sent his brother six shells to say “come closer”, because the word for six sounds like the word for “pull”. But there is also a number that you should not ask an older person for, and that is how many children they have. So in this lesson you learn the numbers together with what people do with them.</p></div>
 </section>
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>

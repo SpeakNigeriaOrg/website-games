@@ -26,7 +26,7 @@ const T = {
     { act: 'Put “èmi” there', ms: 1100, row: F('It was me.', 'Èmi', 'ni') },
     { act: 'Let him finish', ms: 1500, row: F('I am the one who broke it.', 'Èmi', 'ni', 'mo fọ́ ọ') }] },
   garden: { undo: again, beats: [
-    { act: 'Touch the man', ms: 1000, row: only('He points to the woman.') },
+    { act: 'Touch the man', ms: 1000, row: only('The man points to the woman.') },
     { act: 'Touch the woman', ms: 1500, row: F('It was the snake that tricked me.', 'Ejò', 'ni', 'ó tàn mí jẹ') }] },
   hair: { undo: again, beats: [
     { act: 'Touch Ọmọlará', ms: 900, row: only('“When will my hair be finished?”') },
