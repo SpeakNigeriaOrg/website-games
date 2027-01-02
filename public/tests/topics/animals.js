@@ -1,8 +1,8 @@
-// Animals: twenty-two parts in six groups, one activity for a class in each group, and a list of all the words. node tools/topics/world.mjs checks this file and turns it into animals.json, which world.js shows.
+// Animals: twenty-four parts in six groups, one activity for a class in each group, and a list of all the words. node tools/topics/world.mjs checks this file and turns it into animals.json, which world.js shows.
 // The order: the animals somebody meets, from the yard outwards; what they do; what you can say about them; how their names are made; and what Yorùbá people say with them.
 // In the texts [Yorùbá|English] shows both, and *Yorùbá* stands alone because its English is beside it. Each form stands in the classes or the recordings, or its source is named.
 // The lesson yoruba/creatures/ tells the stories behind the sayings in full. Here each saying is short and leads there.
-const C = 'the lesson Animals in Yorùbá', D = 'Yorùbá dictionary', O = 'Owomoyela, Yoruba Proverbs', K = 'Wiktionary', P = 'Primary 1 lesson, classnotes.ng', J = 'Ajíbádé 2005, Animals in the traditional worldview of the Yorùbá', A = 'Adegbodu 2023, riddles', T = 'Ọlátéjú 2005, animal metaphors', M = 'put together from recorded sentences', V = 'WordHippo; made like dókítà eyín, “tooth doctor”, in Wiktionary';
+const C = 'the lesson Animals in Yorùbá', D = 'Yorùbá dictionary', O = 'Owomoyela, Yoruba Proverbs', K = 'Wiktionary', P = 'Primary 1 lesson, classnotes.ng', J = 'Ajíbádé 2005, Animals in the traditional worldview of the Yorùbá', A = 'Adegbodu 2023, riddles', T = 'Ọlátéjú 2005, animal metaphors', M = 'put together from recorded sentences', V = 'JW300 corpus, line 192766; WordHippo', R = 'OpenSLR 86, recorded sentence', B = 'JW300 corpus';
 const S = {
   prov: ['Oyekan Owomoyela, Yoruba Proverbs', 'https://yoruba.unl.edu'],
   wikt: ['Wiktionary', 'https://en.wiktionary.org/wiki/Category:yo:Animals'],
@@ -31,7 +31,7 @@ export default {
     { h: 'What is it doing?', p: 'With a few words for what animals do, a picture becomes a sentence. Put *ń* before the word, and it is happening now: [Ajá ń sùn|The dog is sleeping].', parts: ['move', 'eat', 'where', 'voice'], teach: { h: 'Who is it, and what is it doing?', p: 'About 15 minutes, with some space to move.', body: [
       { steps: ['Practise four words with movements: *sáré*, “run”, *fò*, “jump”, *sùn*, “sleep”, and *rìn*, “walk”.', 'Say a whole sentence: *Ajá ń sáré*, “The dog is running”. Everybody is a dog and runs on the spot. Then *Ọ̀pọ̀lọ́ ń fò*, “The frog is jumping”, and *Ológbò ń sùn*, “The cat is sleeping”.', 'One child acts an animal doing something, without a sound.', 'The others say the sentence: the animal, *ń*, and what it does. If they say only the animal, ask for the rest.', 'Whoever said it first acts next.'] },
     ] } },
-    { h: 'Saying something about an animal', p: 'People who meet somebody’s dog ask its name, and say whether they like dogs. Children in class do the same, so these are questions you will really use.', parts: ['mine', 'ill', 'like', 'looks'], teach: { h: 'Who likes snakes?', p: 'About 15 minutes. Each child needs paper and a pencil.', body: [
+    { h: 'Saying something about an animal', p: 'People who meet somebody’s dog ask its name, and say whether they like dogs. Children in class do the same, so these are questions you will really use.', parts: ['mine', 'keep', 'ill', 'meat', 'like', 'looks'], teach: { h: 'Who likes snakes?', p: 'About 15 minutes. Each child needs paper and a pencil.', body: [
       { steps: ['Ask the class *Ṣé o fẹ́ràn ajá?*, “Do you like dogs?” They answer *Bẹ́ẹ̀ni, mo fẹ́ràn ajá*, “Yes, I like dogs”, or *Rárá, mi ò fẹ́ràn ajá*, “No, I don’t like dogs”.', 'Each child draws three animals at the top of the paper. One of them should be an animal that some people don’t like.', 'They go round and ask five others *Ṣé o fẹ́ràn* and the name of each animal, and make a mark for every yes.', 'Back in the circle, each child says which animal won.'] },
     ] } },
     { h: 'How the names are made', p: 'Some long names are made of short words that you may know already. Then the name tells you where the animal lives, whose child it is, or what it does.', parts: ['places', 'young', 'telling'], teach: { h: 'Build an animal', p: 'About 15 minutes. Write these words on cards: *ajá*, “dog”; *erin*, “elephant”; *ẹyẹ*, “bird”; *oko*, “farm, wild land”; *omi*, “water”; *ilé*, “house”; *ọmọ*, “child”.', body: [
@@ -75,6 +75,10 @@ export default {
     { id: 'yard', name: 'In the yard', line: 'Goat, cow, pig, duck, and which of them is the male', pic: 'goat', lead: ['These animals belong to somebody. Even a goat that walks down the road by itself has an owner, and usually it goes home in the evening.'],
       blocks: [
         { body: [{ words: ['w:ewure', ['àgùntàn', 'sheep', { src: C }], 'w:maluu', ['k:elede_pig', 'pig'], 'w:esin', ['k:ketekete_donkey', 'donkey'], ['k:adiye_chicken', 'chicken, hen', { note: 'People say *adìẹ* too.' }], 'w:pepeye', 'w:tolotolo'] }] },
+        { h: 'Reared, or from the bush', body: [
+          'Yorùbá asks who feeds the animal. *Ẹran ọ̀sìn* are the animals that people keep, and *ẹran ìgbẹ́* are the ones that hunters bring from the bush.',
+          { lines: [['Ẹran ọ̀sìn ni àgùntàn, ewúrẹ́, òbúkọ, ẹlẹ́dẹ̀ àti màálù.', 'Sheep, goats, he-goats, pigs and cows are animals that people keep.', { src: R, note: '*màálù* and *màlúù* are the same word.' }], ['Ẹran ìgbẹ́ ni ìgalà àti àgbọ̀nrín.', 'Two kinds of antelope, ìgalà and àgbọ̀nrín, are animals of the bush.', { src: R }]] },
+        ] },
         { h: 'Say what you saw on the farm', body: [
           { lines: [['x:86431366', 'We saw a cow on the farm.', { note: '*abo* is “female”, so this is certainly not a bull.' }], ['x:622c9c98', 'I saw two turkeys on the farm.'], ['x:69a3d85e', 'The donkey is standing beside a tree.'], ['x:248ca177', 'The child rode a pony.', { note: 'A small horse: *ẹṣin kékeré*.' }]] },
           'In *tòlótòló méjì* the number comes after the animal, and the animal itself does not change. Yorùbá needs no ending like the “s” in “turkeys”.',
@@ -192,9 +196,9 @@ export default {
       read: [[L + '#where', 'House, farm or water', 'Carry an animal to the river, and see its name change'], ['topics/?t=food&p=soup', 'The soup', 'Where the fish goes next']] },
     { id: 'small', name: 'Small and creeping', line: 'Lizard, snake, snail, butterfly, mosquito', pic: 'lizard', lead: ['In the south of Nigeria there is a lizard on almost every sunny wall. It runs, stops, and nods its head.'],
       blocks: [
-        { body: [{ words: [['k:alangba_lizard', 'lizard'], 'w:ejo', ['b:ìgbín', 'snail', { pic: 'snail' }], 'w:labalaba', 'w:esinsin', ['ẹfọn', 'mosquito', { src: 'class sentence' }], ['b:oyin', 'bee; honey', { src: K }], ['aláǹtakùn', 'spider', { src: C }]] }] },
+        { body: [{ words: [['k:alangba_lizard', 'lizard'], 'w:ejo', ['b:ìgbín', 'snail', { pic: 'snail' }], 'w:labalaba', 'w:esinsin', ['ẹ̀fọn', 'mosquito', { src: B }], ['b:oyin', 'bee; honey', { src: K }], ['aláǹtakùn', 'spider', { src: C }]] }] },
         { h: 'Look!', body: [
-          { lines: [['Mo rí ejò!', 'I saw a snake!'], ['x:6dc40df1', 'The children saw a snail beside the tree.'], ['x:b37c4cf6', 'Butterflies have different colours.'], ['Ti fèrèsé náà kí ẹfọn má baà wọlé.', 'Close the window, so that mosquitoes don’t come in.']] },
+          { lines: [['Mo rí ejò!', 'I saw a snake!'], ['x:6dc40df1', 'The children saw a snail beside the tree.'], ['x:b37c4cf6', 'Butterflies have different colours.'], ['ẹ̀fọn máa ń jẹ wá', 'mosquitoes bite us', { src: B, note: 'Word for word: they “eat” us.' }]] },
         ] },
         { h: 'The lizard praises itself', pic: 'lizard', body: [
           { lines: [['Aláǹgbá tó já látorí ìrókò tí kò fẹsẹ̀ ṣẹ́, ó ní bẹ́nìkan ò yìn un òun ó yinra òun.', 'The lizard that fell from the top of an ìrókò tree and did not break a leg says that if nobody praises it, it will praise itself.', { src: O }]] },
@@ -303,14 +307,29 @@ export default {
       alone: 'Introduce an animal you know in three sentences: that you have it or saw it, what colour it is, and its name.',
       play: [['whois', 'Four people take an animal home. They say which dogs they like, and which they don’t.', { case: 3, one: 1 }]],
       read: [[L + '#pets', 'Call your dog, and let the neighbours hear', 'More names, and who they were for'], ['yoruba/colours/', 'Colours in Yorùbá', 'What dúdú, funfun and pupa cover']], from: [S.olateju] },
+    { id: 'keep', name: 'Feeding and looking after', line: 'Who feeds the hens, and who walks the dog', pic: 'hen', lead: ['In many families feeding the animals is a child’s job. [bọ́|feed] is the word for it.'],
+      blocks: [
+        { body: [{ lines: [['Àwọn ọmọ ń bọ́ adìẹ ní ẹ̀yìn ilé.', 'The children are feeding the chickens behind the house.'], ['Koríko ni ewúrẹ́ máa ń jẹ.', 'Grass is what goats eat.'], ['Ó nífẹ̀ẹ́ láti máa mú ajá rẹ̀ kiri.', 'He or she likes to walk the dog.', { note: '*mú … kiri* is “take around”.' }]] }] },
+        { h: 'New ones', pic: 'eggs', body: [
+          'For an egg the word is [yé|lay]. For young that are born it is [bí|give birth to], as for people.',
+          { lines: [['Adìẹ ti yé ẹyin sílẹ̀.', 'The hen has laid eggs.', { src: R }], ['Ọmọ mẹ́rin ni ẹran náà bí.', 'The animal had four young.', { src: R }]] },
+        ] },
+        { h: 'A ram for the festival', body: [
+          'For *Iléyá*, the big Muslim festival, many families buy a ram or a sheep weeks before and feed it at home. Buyers compare how fat the animals are, and where they come from.',
+          { lines: [['Bàbá mi ra àgùntàn méjì ní ọjà.', 'My father bought two sheep at the market.'], ['Àgùntàn Bísí sanra ju ti Bọ́lá lọ.', 'Bísí’s sheep is fatter than Bọ́lá’s.', { src: R }], ['Òṣogbo ni wọ́n ti gbé àgbò náà bọ̀.', 'It is from Òṣogbo that they brought the ram.', { src: R }], ['Wọ́n ní kí a wá gba ẹran ọdún.', 'They said that we should come and collect the festival meat.', { src: R, note: 'The family shares the meat with neighbours.' }]] },
+        ] },
+      ],
+      home: 'If you have an animal, let a child feed it today and say what they are doing. If you have none, a toy will do. Ask *Ṣé ó ti jẹun?*, “Has it eaten?”',
+      alone: 'Say what each animal eats while you imagine feeding it: *Koríko ni ewúrẹ́ máa ń jẹ*, “Grass is what goats eat”.',
+      read: [[L + '#part-5', 'The hen knows the hawk', 'What people see when they feed hens']] },
     { id: 'ill', name: 'When your animal is ill', line: 'What you need at the vet’s, and before you touch somebody’s dog', pic: 'dogwhite', lead: ['Your dog can’t say where it hurts, so at the vet’s you have to speak for it. [dókítà|doctor] comes from the English word, and a vet is *dókítà ẹranko*, a doctor of animals. A dentist is made in the same way: *dókítà eyín*, a doctor of teeth.'],
       blocks: [
         { h: 'What is the matter?', body: [
-          { lines: [['Kí ló dé?', 'What is the matter?'], ['Kò fẹ́ jẹun.', 'He or she does not want to eat.', { note: 'For an animal too: “It does not want to eat”.' }], ['Pẹ̀lẹ́!', 'Sorry! (You say it to anybody who is in pain.)']] },
+          { lines: [['Kí ló dé?', 'What is the matter?'], ['Kò fẹ́ jẹun.', 'He or she does not want to eat.', { note: 'For an animal too: “It does not want to eat”.' }], ['Ẹsẹ̀ ẹran náà ti kán.', 'The animal’s leg is broken.', { src: R }], ['Ipin máa ń wà lójú ajá náà ní gbogbo ìgbà.', 'There is always discharge in the dog’s eyes.', { src: R }], ['Pẹ̀lẹ́!', 'Sorry! (You say it to anybody who is in pain.)']] },
           'You can say the name of the animal first and then the question: *Erin, kí ló dé?*, “Elephant, what is the matter?”',
         ] },
         { h: 'The doctor and the medicine', body: [
-          { lines: [['dókítà ẹranko', 'vet, animal doctor', { src: V }], ['Dókítà ní kí o wá sínú yàrá ìṣàyẹ̀wò.', 'The doctor says you should come into the examination room.'], ['Mo fẹ́ ra oògùn.', 'I want to buy medicine.'], ['Mo lọ sí ilé ìwòsàn láti gba oògùn.', 'I went to the hospital to get medicine.', { note: '*ilé ìwòsàn* is “house of healing”.' }]] },
+          { lines: [['dókítà ẹranko', 'vet, animal doctor', { src: V }], ['abẹ́rẹ́ àjẹsára', 'vaccination', { src: B, note: '[abẹ́rẹ́|needle] is also an injection.' }], ['dìgbòlugi', 'rabies', { src: B, note: 'A vaccination protects a dog from it.' }], ['Dókítà ní kí o wá sínú yàrá ìṣàyẹ̀wò.', 'The doctor says you should come into the examination room.'], ['Mo fẹ́ ra oògùn.', 'I want to buy medicine.'], ['Mo lọ sí ilé ìwòsàn láti gba oògùn.', 'I went to the hospital to get medicine.', { note: '*ilé ìwòsàn* is “house of healing”.' }]] },
         ] },
         { h: 'Before you touch a dog', pic: 'dogblack', body: [
           'Ask the owner first. Many people in Nigeria keep a dog to guard the house, and not to play with.',
@@ -320,6 +339,26 @@ export default {
       home: 'One of you is the vet, one has an animal that is ill, and one is the animal. The vet asks *Kí ló dé?*, “What is the matter?” The owner says *Kò fẹ́ jẹun*, “It does not want to eat”. The vet says *Pẹ̀lẹ́!* and finds out why.',
       alone: 'Say what you would tell a vet about an animal you know: its name, *Kò fẹ́ jẹun*, and that you want to buy medicine.',
       read: [['yoruba/body/', 'The body in Yorùbá', 'The words for where it hurts']], from: [S.wikt] },
+    { id: 'meat', name: 'Animal or meat?', line: 'Buying meat and eggs, and what some people do not eat', pic: 'meat', lead: ['English has “cow” and “beef”. In Yorùbá you say *ẹran*, “meat”, and then the animal: *ẹran màlúù* is beef, and *ẹran adìyẹ* is chicken.'],
+      blocks: [
+        { h: 'At the market', pic: 'eggs', body: [
+          { lines: [['x:35310747', 'My mother bought meat at the market.'], ['Ṣé ẹ ní dòdò àti ẹran?', 'Do you have fried plantain and meat?', { note: '*Ẹ* is polite: you say it to the seller.' }], ['Mo fẹ́ ra ẹyin bíbọ̀.', 'I want to buy boiled eggs.', { src: R }], ['Mo ra ẹyin mẹ́fà ní ọjà.', 'I bought six eggs at the market.']] },
+          'The butcher is *alápatà*.',
+        ] },
+        { h: 'On your plate', body: [
+          { lines: [['Ẹ fi ṣàkì mẹ́ta sórí ìrẹsì àkọ́kọ́.', 'Put three pieces of tripe on the first rice.', { src: R }], ['Fún mi ní ẹran àti ẹja jẹ.', 'Give me meat and fish to eat.']] },
+          'In a food stall you point and name the piece you want:',
+          { words: [['ṣàkì', 'tripe', { src: K }], ['pọ̀nmọ́', 'cow skin', { src: K }], ['ẹ̀dọ̀', 'liver', { src: K }], ['iwe', 'gizzard', { src: K }], ['bọ̀kọ́tọ̀', 'cow foot', { src: K }], ['eegun', 'bone', { src: K }]] },
+        ] },
+        { h: 'Not everybody eats everything', body: [
+          'Muslims do not eat pork or dog. Some other families have an animal that they never eat, and everybody there knows it. That is their [èèwọ̀|what somebody must not do or eat].',
+          { lines: [['Ẹ̀sìn mùsùlùmí ò fàyè sílẹ̀ fún ajá jíjẹ.', 'Islam does not allow eating dog.', { src: R }]] },
+          'So before you cook for a guest, ask what they don’t eat.',
+        ] },
+      ],
+      home: 'Play food stall with pictures or toys. The buyer says *Fún mi ní ẹran*, “Give me meat”, or *Fún mi ní ẹja*, “Give me fish”, and the seller puts it on the plate.',
+      alone: 'The next time you eat meat, say which animal it is: *ẹran màlúù*, “beef”, or *ẹran adìyẹ*, “chicken”.',
+      read: [['topics/?t=food&p=market', 'Food: at the market', 'How to ask for a price, and how to refuse one'], ['topics/?t=food&p=like', 'Food: what I like', 'How to say that you don’t eat something']], from: [S.wikt] },
     { id: 'like', name: 'Do you like dogs?', line: 'Yes, no, and “but”', pic: 'one-smile-child', lead: ['[fẹ́ràn|like, love] is the same for a dog, a dish or a person. In front of the animal it needs no “the” and no “-s”: *Mo fẹ́ràn ajá* is “I like dogs”.'],
       blocks: [
         { h: 'Ask', body: [{ lines: [['Ṣé o fẹ́ràn ajá?', 'Do you like dogs?'], ['Ṣé o fẹ́ràn ológbò?', 'Do you like cats?'], ['Ṣé o fẹ́ràn ejò?', 'Do you like snakes?'], ['Ṣé o fẹ́ràn ajá dúdú?', 'Do you like black dogs?']] }] },
@@ -461,5 +500,5 @@ export default {
       read: [[L + '#proverbs', 'Before you say a proverb to your grandmother', 'How to excuse it'], [L, 'Animals in Yorùbá', 'Where the sayings come from']], from: [S.prov, S.wikt] },
   ],
   // M: one word of a recorded sentence changed for another of the same kind
-  sources: { 'dókítà eyín': K, 'Erin, kí ló dé?': 'class', 'Bẹ́ẹ̀ni, mo fẹ́ràn ajá': M, 'Rárá, mi ò fẹ́ràn ajá': M, 'Ológbò ń lé eku': M, 'Mo ní ewúrẹ́ méjì': M, 'Mo rí ẹyẹ kan': M, 'Ta ló wà nínú omi?': M, 'jẹ koríko': M, 'ológbò mi': M, 'Ó ní etí ńlá': M, 'Èmi ni pẹ́pẹ́yẹ': M, 'ọmọ pẹ́pẹ́yẹ': M, 'Ó kéré gan-an': M, 'okùn': C, 'kọ̀': K, 'òótọ́': K, 'Ahun': C, 'ahun': C, 'Tótó, ó ṣe bí òwe': C, 'O ó pa òmíràn': C, 'Yánníbo': C, 'ìrókò': C, 'asín': C, 'Àwòdì': C, 'Àjànàkú': C, 'gìrì!': C, 'Ààlọ́ o!': C, 'Ààlọ̀!': C, 'Kí ní ń lẹ́jẹ̀?': C, 'Adú': T, 'ramúramù': K, 'mẹ́ran': C },
+  sources: { 'ẹran màlúù': B, 'ẹran adìyẹ': B, 'Ṣé ó ti jẹun?': M, 'Iléyá': R, 'alápatà': R, 'èèwọ̀': D, 'mú … kiri': 'class', 'Fún mi ní ẹja': M, 'Ẹran ìgbẹ́': R, 'dókítà eyín': K, 'Erin, kí ló dé?': 'class', 'Bẹ́ẹ̀ni, mo fẹ́ràn ajá': M, 'Rárá, mi ò fẹ́ràn ajá': M, 'Ológbò ń lé eku': M, 'Mo ní ewúrẹ́ méjì': M, 'Mo rí ẹyẹ kan': M, 'Ta ló wà nínú omi?': M, 'jẹ koríko': M, 'ológbò mi': M, 'Ó ní etí ńlá': M, 'Èmi ni pẹ́pẹ́yẹ': M, 'ọmọ pẹ́pẹ́yẹ': M, 'Ó kéré gan-an': M, 'okùn': C, 'kọ̀': K, 'òótọ́': K, 'Ahun': C, 'ahun': C, 'Tótó, ó ṣe bí òwe': C, 'O ó pa òmíràn': C, 'Yánníbo': C, 'ìrókò': C, 'asín': C, 'Àwòdì': C, 'Àjànàkú': C, 'gìrì!': C, 'Ààlọ́ o!': C, 'Ààlọ̀!': C, 'Kí ní ń lẹ́jẹ̀?': C, 'Adú': T, 'ramúramù': K, 'mẹ́ran': C },
 };
