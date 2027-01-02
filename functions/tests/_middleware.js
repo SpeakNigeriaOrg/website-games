@@ -14,6 +14,17 @@ const guest = (request, url) => {
   return PARTS.test(url.pathname) && (request.headers.get('Cookie') || '').split(/;\s*/).includes(PASS + '=1') ? 'part' : null;
 };
 
+// The learning site (lms/, homework.py) sends families to the weekly games and teachers to the lesson plans with a pass (?p=) signed with GAMES_KEY, the secret the two sites share
+// (Settings > Variables and Secrets; without it no pass is good). A family's pass opens the games, not the pages for teachers and for ourselves. A cookie carries it on to the other files.
+const HOME = 'home-pass', STAFF = /^\/tests\/(?:(?:teachers|speaker-check|recording-list|whats-new|curriculum|lab|artlab)(?:\/|$)|(?:index\.html)?$)/;
+async function sent(p, secret) {
+  const [d, s] = (p || '').split('.');
+  if (!secret || !/^[\w-]+$/.test(d || '') || !/^[0-9a-f]{64}$/.test(s || '')) return null;
+  const text = new TextEncoder(), k = await crypto.subtle.importKey('raw', text.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  if (!(await crypto.subtle.verify('HMAC', k, Uint8Array.from(s.match(/../g), (x) => parseInt(x, 16)), text.encode(d)))) return null;
+  try { const w = JSON.parse(atob(d.replace(/-/g, '+').replace(/_/g, '/'))); return w.until * 1000 > Date.now() ? w : null; } catch { return null; }
+}
+
 export async function onRequest({ request, env, next }) {
   const want = env.TESTS_PASSWORD || FALLBACK;
   const given = request.headers.get('Authorization') || '';
@@ -21,7 +32,9 @@ export async function onRequest({ request, env, next }) {
   if (given.startsWith('Basic ')) {
     try { const text = atob(given.slice(6)); ok = text.slice(text.indexOf(':') + 1) === want; } catch { ok = false; }
   }
-  const by = ok ? null : guest(request, new URL(request.url));
+  const here = new URL(request.url), asked = here.searchParams.get('p'), cookie = /(?:^|;\s*)home-pass=([^;]+)/.exec(request.headers.get('Cookie') || '')?.[1];
+  let way = null; for (const p of ok ? [] : [asked, cookie]) { const w = p && await sent(p, env.GAMES_KEY); if (w && (w.t || !STAFF.test(here.pathname))) { way = { p, w }; break; } }
+  const by = ok ? null : way ? 'home' : guest(request, here);
   if (!ok && !by) {
     return new Response('These are trial games. Ask Speak Nigeria for the password.', {
       status: 401,
@@ -32,6 +45,7 @@ export async function onRequest({ request, env, next }) {
   const out = new Response(page.body, page);
   out.headers.set('X-Robots-Tag', STAY_OUT);
   if (by === 'link') out.headers.append('Set-Cookie', `${PASS}=1; Path=/tests/; Max-Age=86400; Secure; HttpOnly; SameSite=Lax`);
+  if (way && way.p === asked && asked !== cookie) out.headers.append('Set-Cookie', `${HOME}=${asked}; Path=/tests/; Max-Age=${Math.floor(way.w.until - Date.now() / 1000)}; Secure; HttpOnly; SameSite=Lax`);
   // Trial pages change many times a day. Without this a phone keeps a script for four hours and runs yesterday's code
   // under today's page. no-cache still lets the browser keep the file, but it must ask whether it has changed.
   // Only the built live classes (bbb/build.mjs) have files whose names change with what is in them: those are kept for a year.

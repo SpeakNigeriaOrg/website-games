@@ -3,10 +3,15 @@ from urllib.parse import quote
 import frappe
 from speak_class import consent
 from speak_class.handoff import entries, link
-from speak_class.live import next_start
-from speak_class.results import games
+from speak_class.homework import games, plan_url
+from speak_class.live import next_class
 
 no_cache = 1
+
+
+def next_(e):
+    n = next_class(e.row.name) or frappe._dict()
+    return {"at": n.at, "next": n.title, "plan": plan_url(n.no) if e.teacher else None}
 
 
 def get_context(context):
@@ -26,7 +31,8 @@ def get_context(context):
             frappe.local.flags.redirect_location = "/family?child=" + quote(found[0].student)
             raise frappe.Redirect(302)
     context.title = "Live class"
-    context.entries = [{"id": e.row.name, "title": e.row.title, "teacher": e.teacher, "child": e.child and e.name, "student": e.student, "who": e.who, "open": e.open, "state": e.state, "at": next_start(e.row.name)} for e in all_]
+    context.entries = [{"id": e.row.name, "title": e.row.title, "teacher": e.teacher, "child": e.child and e.name, "student": e.student, "who": e.who, "open": e.open, "state": e.state, **next_(e)} for e in all_]
+    context.office = "Moderator" in frappe.get_roles(user)
     context.teaches = any(e.teacher for e in all_)
     context.parent = bool(consent.children(user))
     context.games = games(user)

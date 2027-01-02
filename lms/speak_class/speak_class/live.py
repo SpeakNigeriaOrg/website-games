@@ -26,7 +26,11 @@ class LiveClass(LMSLiveClass):
         if self.ours and self.get_doc_before_save() and (self.has_value_changed("date") or self.has_value_changed("time")): tell(self, "moved")
 
     def on_trash(self):
-        if self.ours and str(self.date) >= frappe.utils.nowdate(): tell(self, "cancelled")
+        if self.ours and str(self.date) >= frappe.utils.nowdate():
+            tell(self, "cancelled")
+            if self.class_no: close_up(self)
+
+    def send_same_day_reminders(self): pass  # letters.py writes the day before, and tell() when a class moves
 
     def after_insert(self):
         # the LMS would insist on a Google Calendar here; ours needs none
@@ -39,20 +43,41 @@ def zone(name):
     except (ZoneInfoNotFoundError, ValueError): return None
 
 
+def close_up(live):
+    """a class that is cancelled is not lost: the next date takes its number, and so on. The course then ends one class later (office.more)"""
+    from speak_class.office import title
+    for c in frappe.get_all("LMS Live Class", {"batch_name": live.batch_name, "class_no": [">", live.class_no], "date": [">=", live.date]}, ["name", "class_no"], limit=0, ignore_permissions=True):
+        frappe.db.set_value("LMS Live Class", c.name, {"class_no": c.class_no - 1, "title": title(c.class_no - 1)})
+
+
+def start(c):
+    """when a planned class begins"""
+    return (datetime.combine(c.date, datetime.min.time()) + c.time).replace(tzinfo=zone(c.timezone or "") or ZoneInfo(frappe.utils.get_system_timezone()))
+
+
+def when(c):
+    z = (c.timezone or frappe.utils.get_system_timezone()).split("/")[-1].replace("_", " ")
+    return f"{frappe.utils.formatdate(c.date, 'EEEE, d MMMM')}, {frappe.utils.format_time(c.time, 'HH:mm')} ({z} time)"
+
+
 def tell(live, what):
     """a class that was moved or cancelled: a letter to every student, for a child to the parent (mail.py). As long as the site has no address to write from, nobody is written to"""
     if not frappe.db.exists("Email Account", {"default_outgoing": 1, "enable_outgoing": 1}): return
-    title, z = frappe.utils.escape_html(live.title), live.timezone.split("/")[-1].replace("_", " ")
-    when = f"{frappe.utils.formatdate(live.date, 'EEEE, d MMMM')}, {frappe.utils.format_time(live.time, 'HH:mm')} ({z} time)"
-    text = f"<p>The class “{title}” is now on {when}.</p>" if what == "moved" else f"<p>The class “{title}” on {when} is cancelled.</p>"
+    title = frappe.utils.escape_html(live.title)
+    text = f"<p>The class “{title}” is now on {when(live)}.</p>" if what == "moved" else f"<p>The class “{title}” on {when(live)} is cancelled.</p>"
     for m in frappe.get_all("LMS Batch Enrollment", {"batch": live.batch_name}, pluck="member", ignore_permissions=True):
         frappe.sendmail(recipients=[m], subject=f"{live.title}: {'a new time' if what == 'moved' else 'cancelled'}", message=text + f'<p><a href="{frappe.utils.get_url("/live_class")}">See the next classes</a></p>')
 
 
-def next_start(batch):
-    """when the next class of this batch starts, in seconds since 1970 (each person's own page turns it into their own time), or None"""
+def next_class(batch):
+    """the next class of this batch, or the one that is on: {at, no, title}, or None. at: in seconds since 1970 (each person's own page turns it into their own time)"""
     now, best = datetime.now(ZoneInfo("UTC")), None
-    for c in frappe.get_all("LMS Live Class", {"batch_name": batch, "date": [">=", frappe.utils.add_days(frappe.utils.nowdate(), -1)]}, ["date", "time", "duration", "timezone"], order_by="date, time", limit=4, ignore_permissions=True):
-        start = (datetime.combine(c.date, datetime.min.time()) + c.time).replace(tzinfo=zone(c.timezone or "") or ZoneInfo(frappe.utils.get_system_timezone()))
-        if start + timedelta(minutes=c.duration or 30) > now: best = min(best or start, start)
-    return best and int(best.timestamp())
+    for c in frappe.get_all("LMS Live Class", {"batch_name": batch, "date": [">=", frappe.utils.add_days(frappe.utils.nowdate(), -1)]}, ["date", "time", "duration", "timezone", "class_no", "title"], order_by="date, time", limit=4, ignore_permissions=True):
+        at = start(c)
+        if at + timedelta(minutes=c.duration or 30) > now and (not best or at < best[0]): best = (at, c)
+    return best and frappe._dict(at=int(best[0].timestamp()), no=best[1].class_no, title=best[1].title)
+
+
+def next_start(batch):
+    n = next_class(batch)
+    return n and n.at

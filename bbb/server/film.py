@@ -1,7 +1,8 @@
 # Recorded classes (used by trial.py). BigBlueButton records cameras and voices; the page of the leading teacher tells what the slides showed (dev/games/slides/film.js); here the two are put side by side.
 #   FILMS/<id>.ndjson   the slides: one line for each change, {"at": milliseconds since 1970 by this machine's clock, "s": {c, i, z, n, run, s}}
 #   FILMS/<id>.mp4 .json   the cameras and voices, and when each recorded piece began and ended
-# Only a class whose name is in RECORD is recorded, and everybody in it sees that it is. Until the parents have agreed that is a class for trying it out, with grown-ups.
+#   FILMS/<id>.for.json    for a class that came from the learning site: which group it belongs to. The site is told when the film is ready (.told), and says which films are to go
+# Recorded are the groups of the learning site that say so (handoff.py, class_record), and a class whose name is in RECORD, for trying it out. Everybody in it sees that it is recorded.
 # What BigBlueButton itself would show to anybody who knows the address is taken off its page as soon as the film is here.
 import json, os, re, shutil, subprocess, time
 import xml.etree.ElementTree as X
@@ -14,6 +15,29 @@ def folder(): # nobody but this program, and nginx to send the films
     os.makedirs(FILMS, mode=0o750)
     try: shutil.chown(FILMS, group='www-data')
     except (LookupError, PermissionError): pass
+def belongs(i, batch): # when the class is opened
+    folder(); f = path(i, '.for.json')
+    if os.path.exists(f): return
+    with open(f + '.new', 'w', encoding='utf-8') as o: json.dump({'class': batch}, o)
+    os.replace(f + '.new', f)
+def about(i): # for the learning site, once the film is there
+    m = json.load(open(path(i, '.json'), encoding='utf-8')); seen = [json.loads(l)['s'].get('c') for l in open(path(i, '.ndjson'), encoding='utf-8') if l.endswith('}\n')]
+    return {'class': json.load(open(path(i, '.for.json'), encoding='utf-8'))['class'], 'film': i, 'at': int(i[-13:]), 'seconds': round(m['seconds']), 'classes': sorted({c for c in seen if c})}
+def report(call): # tells the learning site what is new, and deletes what was marked there. Nothing goes unless the site names it
+    have = []
+    for f in sorted(os.listdir(FILMS)) if os.path.isdir(FILMS) else []:
+        i = f[:-9]
+        if not f.endswith('.for.json') or not re.fullmatch(ID, i): continue
+        try:
+            if os.path.exists(path(i, '.told')): have.append(i)
+            elif os.path.exists(path(i, '.json')) and call('recordings.take', json.dumps(about(i))) is True: open(path(i, '.told'), 'w').close(); have.append(i)
+        except Exception as e: print('film', i, 'the learning site did not take it:', type(e).__name__, flush=True)
+    if have:
+        for i in call('recordings.gone', json.dumps({'films': have})) or []:
+            if i in have:
+                for end in ('.mp4', '.json', '.ndjson', '.told', '.for.json'):
+                    if os.path.exists(path(i, end)): os.remove(path(i, end))
+                print('film', i, 'deleted, as the learning site asked', flush=True)
 def write(i, rows, now=None): # rows: [[how long ago in ms, state]]
     now = int((now or time.time()) * 1000); folder()
     with open(path(i, '.ndjson'), 'a', encoding='utf-8') as f:
@@ -34,14 +58,18 @@ def make(i, unpublish): # once BigBlueButton has made its part, a few minutes af
     name = next((m.get('name') or m.get('meetingName') for m in X.parse(ev).getroot().iter('metadata')), None) or X.parse(ev).getroot().get('meeting_name') or ''
     with open(path(i, '.json.new'), 'w', encoding='utf-8') as f: json.dump({'title': name, 'pieces': pieces(ev), 'seconds': long}, f, ensure_ascii=False)
     os.replace(new, path(i, '.mp4')); os.replace(path(i, '.json.new'), path(i, '.json')); unpublish(i); return True
-def keeper(unpublish):
-    failed = {}
+def keeper(unpublish, call=None):
+    failed, asked = {}, 0
     while True:
         for f in sorted(os.listdir(FILMS)) if os.path.isdir(FILMS) else []:
             i = f[:-7]
             if not f.endswith('.ndjson') or os.path.exists(path(i, '.json')) or failed.get(i, 0) > 3: continue
             try: make(i, unpublish)
             except Exception as e: failed[i] = failed.get(i, 0) + 1; print('film', i, type(e).__name__, e, flush=True)
+        if call and time.time() > asked + 300:
+            asked = time.time()
+            try: report(call)
+            except Exception as e: print('films: the learning site is away,', type(e).__name__, flush=True)
         time.sleep(30)
 def films(): # [{id, title, at, seconds or None while it is being made}]
     out = []

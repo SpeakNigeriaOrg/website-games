@@ -1,0 +1,85 @@
+{
+ "doctype": "DocType",
+ "name": "Class Recording",
+ "module": "Speak Class",
+ "custom": 0,
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "track_changes": 1,
+ "sort_field": "held_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "batch",
+  "held_at",
+  "classes",
+  "seconds",
+  "film",
+  "remove"
+ ],
+ "fields": [
+  {
+   "fieldname": "batch",
+   "fieldtype": "Link",
+   "label": "Class",
+   "options": "LMS Batch",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "held_at",
+   "fieldtype": "Datetime",
+   "label": "Held",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "classes",
+   "fieldtype": "Data",
+   "label": "Class number",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "seconds",
+   "fieldtype": "Int",
+   "label": "Seconds",
+   "read_only": 1
+  },
+  {
+   "fieldname": "film",
+   "fieldtype": "Data",
+   "label": "Film",
+   "unique": 1,
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "remove",
+   "fieldtype": "Check",
+   "label": "Delete this recording",
+   "in_list_view": 1,
+   "description": "Nobody can open it any more at once; the class server deletes the film within the hour that it is on."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "write": 1
+  },
+  {
+   "role": "Moderator",
+   "read": 1,
+   "report": 1,
+   "write": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "modified": "2027-01-01 23:00:00",
+ "creation": "2027-01-01 23:00:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}
