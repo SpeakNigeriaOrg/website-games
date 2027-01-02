@@ -1,5 +1,5 @@
 """What the students answered in the live classes. The class server sends it (bbb/server/trial.py, deliver), signed with the shared key; it is kept as Class Answer, one for each question and student.
-Kept only for the batches in class_results_batches of site_config.json: a class is added there once its families have agreed."""
+Kept only for batches with "Keep the answers" ticked (or named in class_results_batches of site_config.json)."""
 import hashlib, hmac, json
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -16,7 +16,7 @@ def take(d, s):
     good = hmac.new(frappe.conf.class_server_key.encode(), d.encode(), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(good.encode(), str(s).encode()): raise frappe.PermissionError
     told = json.loads(d); batch = told["class"]
-    if batch not in (frappe.conf.class_results_batches or []): return {"kept": 0}
+    if not kept_for(batch): return {"kept": 0}
     people = {number(u): u for u in frappe.get_all("LMS Batch Enrollment", {"batch": batch}, pluck="member")}
     may = consent.states(people.values()); people = {n: u for n, u in people.items() if may[u].state in ("adult", "signed")}  # no form, or withdrawn: nothing is kept
     zone, kept = ZoneInfo(frappe.utils.get_system_timezone()), 0
@@ -102,11 +102,5 @@ def progress(student):
     return {"classes": came, "held": max(len(held), len(came)), "knows": knows[::-1], "again": again[::-1]}
 
 
-def games(student):
-    """the address of this week's games for a student, or None: the week of the latest class that any of their classes has had (two classes make a week).
-    class_games_url in site_config.json is where the games are; without it nothing is shown"""
-    url = frappe.conf.class_games_url
-    mine = frappe.get_all("LMS Batch Enrollment", {"member": student}, pluck="batch", ignore_permissions=True) if url else []
-    if not mine: return None
-    last = next(iter(frappe.get_all("Class Answer", {"batch": ["in", mine]}, pluck="class_no", order_by="class_no desc", limit=1, ignore_permissions=True)), 0)
-    return f"{url}?w={(last + 1) // 2}" if last else url
+def kept_for(batch):
+    return batch in (frappe.conf.class_results_batches or []) or bool(frappe.db.get_value("LMS Batch", batch, "class_keep_answers"))

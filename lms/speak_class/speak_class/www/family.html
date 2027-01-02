@@ -23,8 +23,9 @@
 {% for c in children %}<div class="card"><h2>{{ c.name | e }}</h2>
 {% if c.state == "signed" %}<p class="ok">✓ Consent form signed on {{ c.at.strftime("%-d %B %Y") }}</p>
 {% for k in c.classes %}<a class="go" href="/live_class?go={{ k.id | urlencode }}&amp;who={{ k.who }}">Join {{ k.title | e }}</a>{% if k.at %}<p class="at" data-at="{{ k.at }}"></p>{% endif %}{% else %}<p>Not in a class yet. We will tell you when {{ c.name | e }} has a place.</p>{% endfor %}
-{% if c.games %}<p><a href="{{ c.games | e }}">This week’s games for {{ c.name | e }}</a></p>
-{% endif %}<p><a href="/child_progress?student={{ c.id | urlencode }}">How {{ c.name | e }} is getting on</a></p>
+{% if c.games %}<p><a href="{{ c.games.url | e }}">This week’s games for {{ c.name | e }}</a> <span role="img" aria-label="{{ c.games.stars | length }} of 3 done">{{ "★" * (c.games.stars | length) }}{{ "☆" * (3 - (c.games.stars | length)) }}</span></p>
+{% endif %}{% for k in c.classes %}{% if k.films %}<details><summary>Recordings of {{ k.title | e }}</summary><ul>{% for f in k.films %}<li><a href="/recording?id={{ f.name | urlencode }}">{{ "Class " ~ f.classes if f.classes else "Class" }}, {{ f.held_at.strftime("%-d %B") }}</a></li>{% endfor %}</ul></details>{% endif %}{% endfor %}
+<p><a href="/child_progress?student={{ c.id | urlencode }}">How {{ c.name | e }} is getting on</a></p>
 <p><a href="/consent_copy?id={{ c.consent | urlencode }}">See or print the signed form</a><br><button class="plain" data-withdraw="{{ c.id | e }}" data-name="{{ c.name | e }}">Withdraw my consent</button></p>
 {% else %}<p class="no">{{ {"again": "The consent form has changed. Please sign the new one.", "withdrawn": "You withdrew your consent."}.get(c.state, "The consent form is not signed yet.") }}</p><p>{{ c.name | e }} can join the live classes once it is signed.</p><a class="go" href="/family?child={{ c.id | urlencode }}">Read and sign the form</a>{% endif %}</div>{% endfor %}
 <h2>{{ "Add another child" if children else "Add your child" }}</h2><form id="add"><label>First and last name of the child<input name="name" maxlength="80" autocomplete="off" required></label><p id="say" role="alert"></p><button>Add</button></form>

@@ -76,6 +76,10 @@ def add_child(name):
     mine = children(user)
     if len(mine) >= MOST: frappe.throw("Please write to us to add more children.")
     if name.casefold() in [str(frappe.db.get_value("User", c, "full_name")).casefold() for c in mine]: frappe.throw("This child is already here.")
+    return make_child(user, name)
+
+
+def make_child(user, name):
     first, _, rest = name.partition(" ")
     child = frappe.get_doc({"doctype": "User", "email": f"child-{frappe.generate_hash(length=16)}@children.example.com", "first_name": first, "last_name": rest, "user_type": "Website User", "send_welcome_email": 0})
     child.flags.no_welcome_mail = True

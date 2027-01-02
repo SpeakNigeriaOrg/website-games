@@ -28,6 +28,8 @@ On the server the built folder is `/var/www/class-slides`, served at `/class-sli
 
 In a class entered from the LMS the leading teacher's page posts the students' answers to `/trial/results` with its own signed pass. `trial.py` puts them in `/var/lib/class-results` and hands them on to the LMS (`LMSURL` beside `LMSKEY` in `trial.service.d/lms.conf`); while the LMS is away they wait there, and what it refuses stays as `*.refused`. Students are numbers there, never names. See `lms/README.md`.
 
+Groups that are recorded: the pass of the teacher says so (`rec`), the film is made a few minutes after the class, and `/trial/watch` shows it to whoever the learning site sends. `film.py` is `/opt/classfilm.py` on the server.
+
 ## When it runs
 
 While it is being developed: every day from 8:00 to midnight, Central. A Logic App starts the machine (8:00 and, in case that failed, 8:10) and Azure's own daily stop turns it off at midnight, whatever is going on. System updates are installed at 22:15 and 22:30 (`tune.sh`). For regular teaching the plan is Saturday and Sunday only; the updates must then move to a time when it is on.

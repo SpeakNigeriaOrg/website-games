@@ -47,3 +47,22 @@ lms['code']=lambda d:500 if '"a"' in d['d'] else 200;t.deliver(True);ok('one bad
 lms['code']=417;t.deliver(True);ok('not put aside at once',os.listdir(T)==['a.json']);os.utime(f'{T}/a.json',(1,1));t.deliver(True);ok('put aside after three days',os.listdir(T)==['a.refused']);ok('health tells',get('/trial/health')[0]==503)
 open(f'{T}/c.json','w').write('{}');lms['raw']=b'garbage\r\n';t.deliver(True);ok('garbled answer does not stop it','c.json' in os.listdir(T));lms['raw']=None;lms['code']=200;t.deliver(True);ok('and it is delivered later','c.json' not in os.listdir(T))
 print('BAD' if bad else 'all good',bad or '')
+# recorded groups of the learning site
+bad0=bad
+F=tempfile.mkdtemp();t.film.FILMS=F;I='a'*40+'-1700000000000';made=[]
+old=t.ask
+def ask(call,**q):
+    if call=='create':made.append(q);return t.X.fromstring(f'<r><returncode>SUCCESS</returncode><internalMeetingID>{I}</internalMeetingID></r>')
+    return old(call,**q)
+t.ask=ask
+get('/trial/lms?'+ps(True));ok('a group that is not recorded',made[-1]['record']=='false' and not os.listdir(F),os.listdir(F))
+get('/trial/lms?'+ps(False,rec=True));ok('a student cannot start a recording',len(made)==1)
+get('/trial/lms?'+ps(True,rec=True));ok('a recorded group',made[-1]['record']=='true' and json.load(open(f'{F}/{I}.for.json'))=={'class':'c1'})
+t.film.write(I,[[0,{'c':12,'i':0}]]);json.dump({'title':'C','pieces':[[0,9e15]],'seconds':61.4},open(f'{F}/{I}.json','w'));open(f'{F}/{I}.mp4','w').write('x')
+told=[];go=[[]]
+def call(what,d):told.append((what,json.loads(d)));return True if what.endswith('take') else go[0]
+t.film.report(call);ok('the learning site is told',told[0]==('recordings.take',{'class':'c1','film':I,'at':1700000000000,'seconds':61,'classes':[12]}),told);n=len(told);t.film.report(call);ok('only once',[w for w,_ in told[n:]]==['recordings.gone'])
+W2=ps(film=I);s,h,c=get('/trial/watch?'+W2);ok('a family opens the film',s==200 and '/trial/watch/video?' in h and 'FILM/' not in h and c,h[:80]);ok('its slides',json.loads(get('/trial/watch/slides?'+W2,c)[1])['slides'][0][1]['c']==12)
+ok('no film without a good pass',get('/trial/watch?'+W2+'0')[0]==403);ok('a pass for the class opens no film',get('/trial/watch?'+ps())[0]==403);ok('nor one that ran out',get('/trial/watch?'+ps(film=I,until=-5))[0]==403);ok('nor the other way round',get('/trial/lms?'+W2)[0]!=500)
+go[0]=['b'*40+'-1700000000000'];t.film.report(call);ok('nothing goes that was not named',os.path.exists(f'{F}/{I}.mp4'));go[0]=[I];t.film.report(call);ok('a marked film is deleted',not os.listdir(F),os.listdir(F))
+print('BAD' if bad else 'all good',bad or '')
