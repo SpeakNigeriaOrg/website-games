@@ -65,3 +65,5 @@ nav a { padding: 10px 0; }
   .away { margin-top: 4mm; } .away li { margin-bottom: .6mm; }
   .map { font-size: 11pt; } .map .strip { display: none; } .map > ol { columns: 2; column-gap: 8mm; margin-top: 4mm; } .map > ol > li { margin-bottom: 3mm; } .map h2 a { color: #000; text-decoration: none; padding: 0; } .map li p { font-size: 12pt; margin: 0; }
 }
+/* a computer: the thirty packs in three columns, read downwards */
+@media screen and (min-width: 1000px) { main:has(.map), main.map { max-width: 76rem; } .map > ol { columns: 3; column-gap: 44px; } .map > ol > li { break-inside: avoid; } }

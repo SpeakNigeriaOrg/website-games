@@ -79,3 +79,4 @@ body.plain #cards { padding-top: 70px; }
 #bar #next.ready { background: #dba02c; animation: more 1.3s ease-in-out infinite; } @keyframes more { 50% { scale: 1.04; } } #all[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { #bar #next.ready { animation: none; } }
 #say.waiting { opacity: 0; } #next.way img { display: none; } #bar #next.way { background: #b93d17; color: #fff; justify-content: center; } #bar #next.way span { position: static; background: none; border: 0; } #bar #next.way b { font-size: 20px; }
+@media (min-width: 1000px) and (min-height: 700px) { #mean { font-size: 24px; } #tells { font-size: 19px; line-height: 1.4; } #bar #next { font-size: 19px !important; } }

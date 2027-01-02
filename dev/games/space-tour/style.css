@@ -57,3 +57,8 @@ body::after { content: ''; position: fixed; z-index: 10; left: 0; right: 0; bott
   nav button { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); } #strip { left: 132px; right: 132px; height: 50px; } #strip button { flex-basis: 44px; height: 46px; } #strip canvas { width: 38px; height: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { #go i, .lit, .away #next { animation: none; } }
+/* a computer: the words stand between Back and Next, so the room gets the height */
+@media (min-width: 1000px) and (min-height: 640px) {
+  #panel { bottom: 62px; height: 152px; padding: 4px 140px; } body::after { height: 62px; }
+  #line { font-size: 21px; } nav button { bottom: 76px; }
+}

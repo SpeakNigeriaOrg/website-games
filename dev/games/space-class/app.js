@@ -67,7 +67,7 @@ function speech(state) {
 /** A question's balloon is kept off the room, where the answers are: on an upright screen above it, on a wide one in the column to the right of it. Its tail points at him and stops short. */
 function putBalloon() {
   tail.style.display = balloon.classList.contains('on') ? 'block' : 'none'; if (!balloon.classList.contains('on')) return; const p = room.dadHead(), [w, h] = size, task = !!turn, side = innerWidth * 1.1 >= innerHeight && task, clampX = (x) => Math.max(8, Math.min(innerWidth - w - 8, x));
-  const X = side ? clampX(Math.max(p.x + 36, innerWidth * .63)) : clampX(p.x - w * (task ? .5 : .4)), Y = side ? 66 : task ? (document.documentElement.classList.contains('on-trail') ? 94 : 74) : Math.max(70, p.y - h - 20); balloon.style.left = X + 'px'; balloon.style.top = Y + 'px';
+  const X = side ? clampX(Math.max(p.x + 36, innerWidth * .63)) : clampX(p.x - w * (task ? .5 : .4)), Y = side ? 66 : task ? (document.documentElement.classList.contains('on-trail') ? 94 : 74) : Math.max(70, p.y - h - 20); balloon.style.left = X + 'px'; balloon.style.top = Y + 'px'; if (side && innerWidth >= 1000 && X - p.x > 200) tail.style.display = 'none'; /* too far from him: the tail would point at somebody else */
   const from = side ? [X + 3, Math.max(Y + 26, Math.min(Y + h - 26, p.y + 10))] : [Math.max(X + 26, Math.min(X + w - 26, p.x)), Y + h - 3], to = side ? [p.x + 22, p.y + 14] : [p.x, p.y - 3], dx = to[0] - from[0], dy = to[1] - from[1], k = Math.min(1, 46 / (Math.hypot(dx, dy) || 1)), tip = `${from[0] + dx * k} ${from[1] + dy * k}`;
   tail.firstElementChild.setAttribute('d', side ? `M${from[0]} ${from[1] - 11}L${tip}L${from[0]} ${from[1] + 11}` : `M${from[0] - 10} ${from[1]}L${tip}L${from[0] + 10} ${from[1]}`);
 }
