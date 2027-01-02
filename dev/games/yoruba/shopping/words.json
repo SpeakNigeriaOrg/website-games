@@ -1,0 +1,1753 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "lara": {
+   "yo": "lára",
+   "en": "on the body",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "ara",
+     "en": "body",
+     "say": "kit:ara_body"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The “í” of {ní} drops out, and its high tone moves to the next vowel. The “n” turns into “l”."
+  },
+  "lese": {
+   "yo": "lẹ́sẹ̀",
+   "en": "on the foot",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "ẹsẹ̀",
+     "en": "foot, leg",
+     "say": "kit:ese_leg"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The same happens with {ẹsẹ̀}, “foot”. So if you know the name of a part of the body, you can say that something looks good there."
+  },
+  "sanwo": {
+   "yo": "sanwó",
+   "en": "to pay",
+   "of": [
+    {
+     "yo": "san",
+     "en": "to pay"
+    },
+    {
+     "yo": "owó",
+     "en": "money",
+     "say": "kit:owo_money"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "marks": {},
+   "how": "{san} needs the thing that you pay after it. Here it is {owó}, “money”, and its first vowel drops out."
+  }
+ },
+ "say": {
+  "kit:mo_fe_i_want": {
+   "yo": "mo fẹ́",
+   "audio": "audio/73cecd0a-5cec-45e5-97b5-8916822bb56e.mp3"
+  },
+  "kit:aso_cloth": {
+   "yo": "aṣọ",
+   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
+  },
+  "kit:bata_shoe": {
+   "yo": "bàtà",
+   "audio": "audio/435fb847-a9e9-4896-9198-b9010f5cbf61.mp3"
+  },
+  "kit:fila_hat": {
+   "yo": "fìlà",
+   "audio": "audio/c8041709-66ce-4fc5-94bb-3002794078de.mp3"
+  },
+  "kit:sokoto_pants": {
+   "yo": "ṣòkòtò",
+   "audio": "audio/e144afd0-07d5-4ad8-814f-779336c92d88.mp3"
+  },
+  "slr:03034_01026748314": {
+   "yo": "Ṣòkòtò náà dára lára rẹ̀.",
+   "en": "The trousers look good on him.",
+   "audio": "spoken/03034_01026748314.mp3"
+  },
+  "slr:01208_00617512044": {
+   "yo": "Bàtà náà rẹwà lẹ́sẹ̀ rẹ̀.",
+   "en": "The shoes look beautiful on his feet.",
+   "audio": "spoken/01208_00617512044.mp3"
+  },
+  "slr:06136_01956912474": {
+   "yo": "Fìlà náà dára lórí rẹ.",
+   "en": "The cap looks good on you.",
+   "audio": "spoken/06136_01956912474.mp3"
+  },
+  "kit:rara_no": {
+   "yo": "rárá",
+   "audio": "audio/b61a43de-5682-4a94-8d64-07e7a829c469.mp3"
+  },
+  "slr:04310_00353481540": {
+   "yo": "Ẹyin àtùpà náà ti fọ́.",
+   "en": "The bulb of the lamp is broken.",
+   "audio": "spoken/04310_00353481540.mp3"
+  },
+  "slr:04310_01797835069": {
+   "yo": "Bàtà ẹ ti já lẹ́yìn.",
+   "en": "Your shoe has come apart at the back.",
+   "audio": "spoken/04310_01797835069.mp3"
+  },
+  "slr:07508_00113880867": {
+   "yo": "Ọkọ̀ náà ti bàjẹ́.",
+   "en": "The car has broken down.",
+   "audio": "spoken/07508_00113880867.mp3"
+  },
+  "ex:8e31612c": {
+   "yo": "Mo fẹ́ èyí, kì í ṣe ìyẹn.",
+   "en": "I want this one, not that one.",
+   "audio": "audio/ex-8e31612c-c932-49bb-9cd7-60e7888d1fea.mp3",
+   "at": [
+    0.43,
+    0.73,
+    1.11,
+    1.85,
+    2.03,
+    2.19,
+    2.85
+   ],
+   "end": 3.49
+  },
+  "ex:69695a0a": {
+   "yo": "Mo ra fìlà fún bàbá mi.",
+   "en": "I bought a cap for my father.",
+   "audio": "audio/ex-69695a0a-c107-4ebf-ac25-3c4101e299b9.mp3",
+   "at": [
+    0.06,
+    0.34,
+    0.58,
+    0.97,
+    1.37,
+    1.79
+   ],
+   "end": 1.93
+  },
+  "ex:059365ae": {
+   "yo": "aṣọ tuntun náà wọ̀ mí",
+   "en": "the new cloth is fit on me/my actual size",
+   "audio": "audio/ex-059365ae-a52d-41ea-8863-f9821f07ede8.mp3",
+   "at": [
+    0.62,
+    1.03,
+    1.33,
+    1.73,
+    1.93
+   ],
+   "end": 2.08
+  },
+  "ex:58d6752c": {
+   "yo": "Bàtà náà ti fò ẹ́",
+   "en": "the shoe doesn't fit you anymore",
+   "audio": "audio/ex-58d6752c-cb74-4e26-be77-04feaa0b8752.mp3",
+   "at": [
+    0.09,
+    0.6,
+    0.9,
+    1.13,
+    1.32
+   ],
+   "end": 1.66
+  },
+  "slr:02484_01144784609": {
+   "yo": "Ṣòkòtò Ọlánipẹ̀kún ò balẹ̀.",
+   "en": "Ọlánipẹ̀kún’s trousers do not reach the ground.",
+   "audio": "spoken/02484_01144784609.mp3"
+  },
+  "ex:e0e85159": {
+   "yo": "Owó tí o fún mi ti tó.",
+   "en": "The money you gave me is enough.",
+   "audio": "audio/ex-e0e85159-0a0e-40c1-84c3-61408fdcc4ed.mp3",
+   "at": [
+    0.09,
+    0.56,
+    0.67,
+    0.93,
+    1.09,
+    1.33,
+    1.53
+   ],
+   "end": 1.71
+  },
+  "kit:owo_money": {
+   "yo": "owó",
+   "audio": "audio/14828a88-5c8e-4cc7-8f94-f29d2f07d628.mp3"
+  },
+  "slr:09334_01107654466": {
+   "yo": "A fẹ́ lọ dá aṣọ náà padà sí ilé aránṣọ.",
+   "en": "We want to take the cloth back to the tailor’s.",
+   "audio": "spoken/09334_01107654466.mp3"
+  },
+  "kit:ara_body": {
+   "yo": "ara",
+   "audio": "audio/89310098-56ed-469f-ace6-c94f13b9714e.mp3"
+  },
+  "kit:ese_leg": {
+   "yo": "ẹsẹ̀",
+   "audio": "audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3"
+  },
+  "ex:c22866b2": {
+   "yo": "Èwo ni o fẹ́?",
+   "en": "Which one do you want?",
+   "audio": "audio/ex-c22866b2-c582-4f7f-9cc4-1c05fa12fc77.mp3",
+   "at": [
+    0.01,
+    0.48,
+    1,
+    1.24
+   ],
+   "end": 1.98
+  },
+  "slr:07049_01352344402": {
+   "yo": "Mo ya ìwé náà sí méjì nítorí inú bí mi gidigidi.",
+   "en": "I tore the paper in two because I was very angry.",
+   "audio": "spoken/07049_01352344402.mp3"
+  },
+  "kit:aago_clock": {
+   "yo": "aago",
+   "audio": "audio/cfd94be1-6e85-42a2-b4e8-7f6201517f55.mp3"
+  },
+  "kit:na_spend": {
+   "yo": "ná",
+   "audio": "audio/213d2b85-d094-41ad-90ab-7902f97b6698.mp3"
+  },
+  "kit:ra_buy": {
+   "yo": "rà",
+   "audio": "audio/78948508-5ae9-4017-84b8-665a0771f374.mp3"
+  },
+  "kit:fe_want": {
+   "yo": "fẹ́",
+   "audio": "audio/c06423d3-f7d5-4407-a354-11c2af34f697.mp3"
+  },
+  "kit:wo_wear": {
+   "yo": "wọ̀",
+   "audio": "audio/8507a108-937f-43a5-889a-68cfb43371cf.mp3"
+  },
+  "kit:to_enough": {
+   "yo": "tó",
+   "audio": "audio/b8f32fbd-1457-47d2-9d7e-48c6b9a7c6d0.mp3"
+  },
+  "slr:00295_00613194089": {
+   "yo": "Mo ra bàtà mẹ́ta lọ́jà Akẹ̀sán.",
+   "en": "I bought three pairs of shoes at Akẹ̀sán market.",
+   "audio": "spoken/00295_00613194089.mp3"
+  },
+  "ex:f93c6f16": {
+   "yo": "Mo ra aṣọ tuntun fún ọmọ mi.",
+   "en": "I bought new clothes for my child.",
+   "audio": "audio/ex-f93c6f16-42cc-49ec-8649-1c9e692ca550.mp3",
+   "at": [
+    0.08,
+    0.38,
+    0.55,
+    0.84,
+    1.24,
+    1.47,
+    1.82
+   ],
+   "end": 2.06
+  },
+  "slr:01208_01727127192": {
+   "yo": "Èló ni wọ́n ń ta ìwé náà?",
+   "en": "How much are they selling the book for?",
+   "audio": "spoken/01208_01727127192.mp3"
+  },
+  "slr:06136_00566491540": {
+   "yo": "Owó tó san ti pé.",
+   "en": "The money that she paid is complete.",
+   "audio": "spoken/06136_00566491540.mp3"
+  },
+  "slr:02121_00595505462": {
+   "yo": "Mi ò ní tó iye owó yìí.",
+   "en": "I do not have that much money.",
+   "audio": "spoken/02121_00595505462.mp3"
+  },
+  "slr:01208_01487943501": {
+   "yo": "A ti sanwó tí wọ́n ní ká san.",
+   "en": "We have paid the money that they told us to pay.",
+   "audio": "spoken/01208_01487943501.mp3"
+  },
+  "slr:08784_00327138730": {
+   "yo": "Kò ní mú ọgbọ́n wá tí a ò bá dá owó tó kù padà.",
+   "en": "It would not be wise not to give back the money that is left.",
+   "audio": "spoken/08784_00327138730.mp3"
+  },
+  "slr:08784_00479110965": {
+   "yo": "Báǹkì wo lò ń lò ná?",
+   "en": "Which bank do you use?",
+   "audio": "spoken/08784_00479110965.mp3"
+  },
+  "slr:02121_01404748562": {
+   "yo": "Ṣé o ti gbọ́ nípa owó tí wọ́n ní ká fi ránṣẹ́?",
+   "en": "Have you heard about the money that they asked us to send?",
+   "audio": "spoken/02121_01404748562.mp3"
+  },
+  "slr:07049_01623034007": {
+   "yo": "Alhaji, èyí ò dára tó, ó kù díẹ̀ káà tó.",
+   "en": "Alhaji, this is not good enough. It falls a little short.",
+   "audio": "spoken/07049_01623034007.mp3"
+  },
+  "slr:02121_01436186058": {
+   "yo": "Àwọn Túnjí ti pààrọ̀ ẹ̀rọ amóhùnmáwòrán wọn.",
+   "en": "Túnjí’s family have changed their television.",
+   "audio": "spoken/02121_01436186058.mp3"
+  }
+ },
+ "shop": {
+  "bata": {
+   "en": "I want shoes.",
+   "words": [
+    {
+     "yo": "Mo fẹ́",
+     "en": "I want",
+     "say": "kit:mo_fe_i_want"
+    },
+    {
+     "yo": "bàtà",
+     "en": "shoes",
+     "say": "kit:bata_shoe"
+    }
+   ]
+  },
+  "aso": {
+   "en": "I want cloth.",
+   "words": [
+    {
+     "yo": "Mo fẹ́",
+     "en": "I want",
+     "say": "kit:mo_fe_i_want"
+    },
+    {
+     "yo": "aṣọ",
+     "en": "cloth",
+     "say": "kit:aso_cloth"
+    }
+   ]
+  },
+  "fila": {
+   "en": "I want a cap.",
+   "words": [
+    {
+     "yo": "Mo fẹ́",
+     "en": "I want",
+     "say": "kit:mo_fe_i_want"
+    },
+    {
+     "yo": "fìlà",
+     "en": "a cap",
+     "say": "kit:fila_hat"
+    }
+   ]
+  },
+  "sokoto": {
+   "en": "I want trousers.",
+   "words": [
+    {
+     "yo": "Mo fẹ́",
+     "en": "I want",
+     "say": "kit:mo_fe_i_want"
+    },
+    {
+     "yo": "ṣòkòtò",
+     "en": "trousers",
+     "say": "kit:sokoto_pants"
+    }
+   ]
+  }
+ },
+ "order": {
+  "start": "pupa-1",
+  "rows": {
+   "pupa-1": {
+    "en": "I want a red cap.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "pupa",
+      "en": "red"
+     }
+    ]
+   },
+   "pupa-2": {
+    "en": "I want two red caps.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "pupa",
+      "en": "red"
+     },
+     {
+      "yo": "méjì",
+      "en": "two"
+     }
+    ]
+   },
+   "pupa-3": {
+    "en": "I want three red caps.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "pupa",
+      "en": "red"
+     },
+     {
+      "yo": "mẹ́ta",
+      "en": "three"
+     }
+    ]
+   },
+   "dudu-1": {
+    "en": "I want a black cap.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "dúdú",
+      "en": "black"
+     }
+    ]
+   },
+   "dudu-2": {
+    "en": "I want two black caps.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "dúdú",
+      "en": "black"
+     },
+     {
+      "yo": "méjì",
+      "en": "two"
+     }
+    ]
+   },
+   "dudu-3": {
+    "en": "I want three black caps.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "dúdú",
+      "en": "black"
+     },
+     {
+      "yo": "mẹ́ta",
+      "en": "three"
+     }
+    ]
+   },
+   "funfun-1": {
+    "en": "I want a white cap.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "funfun",
+      "en": "white"
+     }
+    ]
+   },
+   "funfun-2": {
+    "en": "I want two white caps.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "funfun",
+      "en": "white"
+     },
+     {
+      "yo": "méjì",
+      "en": "two"
+     }
+    ]
+   },
+   "funfun-3": {
+    "en": "I want three white caps.",
+    "words": [
+     {
+      "yo": "Mo fẹ́",
+      "en": "I want",
+      "say": "kit:mo_fe_i_want"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap",
+      "say": "kit:fila_hat"
+     },
+     {
+      "yo": "funfun",
+      "en": "white"
+     },
+     {
+      "yo": "mẹ́ta",
+      "en": "three"
+     }
+    ]
+   }
+  }
+ },
+ "suit": {
+  "sokoto": {
+   "en": "The trousers look good on him.",
+   "words": [
+    {
+     "yo": "Ṣòkòtò",
+     "en": "trousers"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "dára",
+     "en": "is good"
+    },
+    {
+     "yo": "lára",
+     "en": "on the body"
+    },
+    {
+     "yo": "rẹ̀",
+     "en": "his"
+    }
+   ],
+   "say": "slr:03034_01026748314"
+  },
+  "bata": {
+   "en": "The shoes look beautiful on his feet.",
+   "words": [
+    {
+     "yo": "Bàtà",
+     "en": "shoes"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "rẹwà",
+     "en": "is beautiful"
+    },
+    {
+     "yo": "lẹ́sẹ̀",
+     "en": "on the foot"
+    },
+    {
+     "yo": "rẹ̀",
+     "en": "his"
+    }
+   ],
+   "say": "slr:01208_00617512044"
+  },
+  "fila": {
+   "en": "The cap looks good on you.",
+   "words": [
+    {
+     "yo": "Fìlà",
+     "en": "cap"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "dára",
+     "en": "is good"
+    },
+    {
+     "yo": "lórí",
+     "en": "on the head"
+    },
+    {
+     "yo": "rẹ",
+     "en": "your"
+    }
+   ],
+   "say": "slr:06136_01956912474"
+  }
+ },
+ "deal": {
+  "price": {
+   "who": "she",
+   "row": {
+    "en": "It is ten thousand naira.",
+    "words": [
+     {
+      "yo": "Ẹgbẹ̀rún",
+      "en": "thousand"
+     },
+     {
+      "yo": "mẹ́wàá",
+      "en": "ten"
+     },
+     {
+      "yo": "náírà",
+      "en": "naira"
+     },
+     {
+      "yo": "ni",
+      "en": "it is"
+     }
+    ]
+   },
+   "to": [
+    [
+     "dear",
+     "<span lang=\"yo\">Háà! Ó ti wọ́n jù.</span>",
+     "It is too expensive."
+    ],
+    [
+     "ten",
+     "<span lang=\"yo\">Ẹ gbà.</span>",
+     "Here is the money."
+    ]
+   ]
+  },
+  "dear": {
+   "who": "you",
+   "row": {
+    "en": "Ah! It is too expensive.",
+    "words": [
+     {
+      "yo": "Háà",
+      "en": "ah"
+     },
+     {
+      "yo": "Ó",
+      "en": "it"
+     },
+     {
+      "yo": "ti",
+      "en": "already"
+     },
+     {
+      "yo": "wọ́n",
+      "en": "is expensive"
+     },
+     {
+      "yo": "jù",
+      "en": "too"
+     }
+    ]
+   },
+   "to": [
+    [
+     "offer",
+     "Name a lower price",
+     ""
+    ]
+   ]
+  },
+  "offer": {
+   "who": "you",
+   "row": {
+    "en": "Let me pay five thousand naira.",
+    "words": [
+     {
+      "yo": "Ẹ",
+      "en": "you"
+     },
+     {
+      "yo": "jẹ́",
+      "en": "let"
+     },
+     {
+      "yo": "kí",
+      "en": "that"
+     },
+     {
+      "yo": "n",
+      "en": "I"
+     },
+     {
+      "yo": "san",
+      "en": "pay"
+     },
+     {
+      "yo": "ẹgbẹ̀rún",
+      "en": "thousand"
+     },
+     {
+      "yo": "márùn-ún",
+      "en": "five"
+     },
+     {
+      "yo": "náírà",
+      "en": "naira"
+     }
+    ]
+   },
+   "to": [
+    [
+     "no",
+     "Hear her answer",
+     ""
+    ]
+   ]
+  },
+  "no": {
+   "who": "she",
+   "row": {
+    "en": "No, that is not enough.",
+    "words": [
+     {
+      "yo": "Rárá",
+      "en": "no",
+      "say": "kit:rara_no"
+     },
+     {
+      "yo": "kò",
+      "en": "it does not"
+     },
+     {
+      "yo": "gbà",
+      "en": "accept"
+     }
+    ]
+   },
+   "to": [
+    [
+     "last",
+     "Hear her next price",
+     ""
+    ]
+   ]
+  },
+  "last": {
+   "who": "she",
+   "row": {
+    "en": "Seven thousand naira is the last price.",
+    "words": [
+     {
+      "yo": "Ẹgbẹ̀rún",
+      "en": "thousand"
+     },
+     {
+      "yo": "méje",
+      "en": "seven"
+     },
+     {
+      "yo": "náírà",
+      "en": "naira"
+     },
+     {
+      "yo": "ni",
+      "en": "it is"
+     },
+     {
+      "yo": "jálẹ̀",
+      "en": "finally"
+     }
+    ]
+   },
+   "to": [
+    [
+     "seven",
+     "<span lang=\"yo\">Ẹ gbà.</span>",
+     "Here is the money."
+    ],
+    [
+     "walk",
+     "Walk away",
+     ""
+    ]
+   ]
+  },
+  "walk": {
+   "who": "she",
+   "row": {
+    "en": "Come and take it for six thousand naira.",
+    "words": [
+     {
+      "yo": "Ẹ",
+      "en": "you"
+     },
+     {
+      "yo": "wá",
+      "en": "come"
+     },
+     {
+      "yo": "mú",
+      "en": "take"
+     },
+     {
+      "yo": "u",
+      "en": "it"
+     },
+     {
+      "yo": "ní",
+      "en": "for"
+     },
+     {
+      "yo": "ẹgbẹ̀rún",
+      "en": "thousand"
+     },
+     {
+      "yo": "mẹ́fà",
+      "en": "six"
+     },
+     {
+      "yo": "náírà",
+      "en": "naira"
+     }
+    ]
+   },
+   "to": [
+    [
+     "six",
+     "<span lang=\"yo\">Ẹ gbà.</span>",
+     "Here is the money."
+    ]
+   ]
+  },
+  "ten": {
+   "who": "you",
+   "pay": 10,
+   "row": {
+    "en": "Take it.",
+    "words": [
+     {
+      "yo": "Ẹ",
+      "en": "you"
+     },
+     {
+      "yo": "gbà",
+      "en": "take"
+     }
+    ]
+   },
+   "to": [
+    [
+     "price",
+     "Begin again",
+     ""
+    ]
+   ]
+  },
+  "seven": {
+   "who": "you",
+   "pay": 7,
+   "row": {
+    "en": "Take it.",
+    "words": [
+     {
+      "yo": "Ẹ",
+      "en": "you"
+     },
+     {
+      "yo": "gbà",
+      "en": "take"
+     }
+    ]
+   },
+   "to": [
+    [
+     "price",
+     "Begin again",
+     ""
+    ]
+   ]
+  },
+  "six": {
+   "who": "you",
+   "pay": 6,
+   "row": {
+    "en": "Take it.",
+    "words": [
+     {
+      "yo": "Ẹ",
+      "en": "you"
+     },
+     {
+      "yo": "gbà",
+      "en": "take"
+     }
+    ]
+   },
+   "to": [
+    [
+     "price",
+     "Begin again",
+     ""
+    ]
+   ]
+  }
+ },
+ "broken": {
+  "lamp": {
+   "en": "The bulb of the lamp is broken.",
+   "words": [
+    {
+     "yo": "Ẹyin",
+     "en": "egg"
+    },
+    {
+     "yo": "àtùpà",
+     "en": "lamp"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "fọ́",
+     "en": "is broken"
+    }
+   ],
+   "say": "slr:04310_00353481540"
+  },
+  "shoe": {
+   "en": "Your shoe has come apart at the back.",
+   "words": [
+    {
+     "yo": "Bàtà",
+     "en": "shoe"
+    },
+    {
+     "yo": "ẹ",
+     "en": "your"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "já",
+     "en": "came apart"
+    },
+    {
+     "yo": "lẹ́yìn",
+     "en": "at the back"
+    }
+   ],
+   "say": "slr:04310_01797835069"
+  },
+  "paper": {
+   "en": "I tore the paper in two.",
+   "words": [
+    {
+     "yo": "Mo",
+     "en": "I"
+    },
+    {
+     "yo": "ya",
+     "en": "tore"
+    },
+    {
+     "yo": "ìwé",
+     "en": "paper"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "sí",
+     "en": "into"
+    },
+    {
+     "yo": "méjì",
+     "en": "two"
+    }
+   ]
+  },
+  "car": {
+   "en": "The car has broken down.",
+   "words": [
+    {
+     "yo": "Ọkọ̀",
+     "en": "car"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "bàjẹ́",
+     "en": "is broken down"
+    }
+   ],
+   "say": "slr:07508_00113880867"
+  }
+ },
+ "quiz": [
+  {
+   "pic": "wish",
+   "wish": [
+    "aso",
+    "pupa",
+    1
+   ],
+   "ask": {
+    "en": "What do you want to buy today?",
+    "words": [
+     {
+      "yo": "Kí",
+      "en": "what"
+     },
+     {
+      "yo": "ni",
+      "en": "is it"
+     },
+     {
+      "yo": "ẹ",
+      "en": "you"
+     },
+     {
+      "yo": "fẹ́",
+      "en": "want"
+     },
+     {
+      "yo": "rà",
+      "en": "buy"
+     },
+     {
+      "yo": "lónìí",
+      "en": "today"
+     }
+    ]
+   },
+   "you": "You want the red cloth.",
+   "picks": [
+    {
+     "yo": "Mo fẹ́ aṣọ pupa",
+     "en": "I want red cloth."
+    },
+    {
+     "yo": "Mo fẹ́ aṣọ funfun",
+     "en": "I want white cloth."
+    },
+    {
+     "yo": "Mo fẹ́ bàtà pupa",
+     "en": "I want red shoes."
+    }
+   ],
+   "yes": "She takes the red cloth from the shelf."
+  },
+  {
+   "pic": "wish",
+   "wish": [
+    "fila",
+    "dudu",
+    3
+   ],
+   "ask": {
+    "en": "What kind do you want?",
+    "words": [
+     {
+      "yo": "Irú",
+      "en": "kind"
+     },
+     {
+      "yo": "wo",
+      "en": "which"
+     },
+     {
+      "yo": "lẹ",
+      "en": "is it you"
+     },
+     {
+      "yo": "fẹ́",
+      "en": "want"
+     }
+    ]
+   },
+   "you": "You want three black caps.",
+   "picks": [
+    {
+     "yo": "Mo fẹ́ fìlà dúdú mẹ́ta",
+     "en": "I want three black caps."
+    },
+    {
+     "yo": "Mo fẹ́ fìlà dúdú méjì",
+     "en": "I want two black caps."
+    },
+    {
+     "yo": "Mo fẹ́ fìlà pupa mẹ́ta",
+     "en": "I want three red caps."
+    }
+   ],
+   "yes": "She puts three black caps in front of you."
+  },
+  {
+   "pic": "big",
+   "ask": {
+    "en": "Is it big?",
+    "words": [
+     {
+      "yo": "Ṣé",
+      "en": "is it so"
+     },
+     {
+      "yo": "ó",
+      "en": "it"
+     },
+     {
+      "yo": "tóbi",
+      "en": "is big"
+     }
+    ]
+   },
+   "you": "You try one on. Look at the picture.",
+   "picks": [
+    {
+     "yo": "Ó tóbi jù",
+     "en": "It is too big."
+    },
+    {
+     "yo": "Ó kéré jù",
+     "en": "It is too small."
+    },
+    {
+     "yo": "Ó ti wọ́n jù",
+     "en": "It is too expensive."
+    }
+   ],
+   "yes": "She looks for a smaller one."
+  },
+  {
+   "pic": "suits",
+   "ask": {
+    "en": "The cap looks good ...",
+    "words": [
+     {
+      "yo": "Fìlà",
+      "en": "cap"
+     },
+     {
+      "yo": "náà",
+      "en": "the"
+     },
+     {
+      "yo": "dára",
+      "en": "is good"
+     }
+    ]
+   },
+   "you": "This one suits you. Finish what she says: where does the cap look good?",
+   "picks": [
+    {
+     "yo": "lórí",
+     "en": ""
+    },
+    {
+     "yo": "lára",
+     "en": ""
+    },
+    {
+     "yo": "lẹ́sẹ̀",
+     "en": ""
+    }
+   ],
+   "yes": "A cap sits on the head: <a lang=\"yo\" data-say=\"slr:06136_01956912474\" href=\"../../content/spoken/06136_01956912474.mp3\">Fìlà náà dára lórí rẹ.</a>"
+  },
+  {
+   "pic": "price",
+   "ask": {
+    "en": "It is ten thousand naira.",
+    "words": [
+     {
+      "yo": "Ẹgbẹ̀rún",
+      "en": "thousand"
+     },
+     {
+      "yo": "mẹ́wàá",
+      "en": "ten"
+     },
+     {
+      "yo": "náírà",
+      "en": "naira"
+     },
+     {
+      "yo": "ni",
+      "en": "it is"
+     }
+    ]
+   },
+   "you": "You want to pay less.",
+   "picks": [
+    {
+     "yo": "Ẹ jẹ́ kí n san ẹgbẹ̀rún márùn-ún náírà",
+     "en": "Let me pay five thousand naira."
+    },
+    {
+     "yo": "Ẹ gbà",
+     "en": "Take it."
+    },
+    {
+     "yo": "Ó kéré jù",
+     "en": "It is too small."
+    }
+   ],
+   "yes": "You have offered half, and now she can name a price in between."
+  },
+  {
+   "pic": "much",
+   "ask": {
+    "en": "Take it.",
+    "words": [
+     {
+      "yo": "Ẹ",
+      "en": "you"
+     },
+     {
+      "yo": "gbà",
+      "en": "take"
+     }
+    ]
+   },
+   "you": "You have paid with a large note. What do you still need from her?",
+   "picks": [
+    {
+     "yo": "Ẹ fún mi ní ṣéńjì",
+     "en": "Give me my change, please."
+    },
+    {
+     "yo": "Ẹ jẹ́ kí n san",
+     "en": "Let me pay."
+    },
+    {
+     "yo": "Mi ò fẹ́",
+     "en": "I do not want it."
+    }
+   ],
+   "yes": "She counts the money and gives you the rest."
+  },
+  {
+   "pic": "strap",
+   "ask": {
+    "en": "Your shoe has ...",
+    "words": [
+     {
+      "yo": "Bàtà",
+      "en": "shoe"
+     },
+     {
+      "yo": "ẹ",
+      "en": "your"
+     },
+     {
+      "yo": "ti",
+      "en": "already"
+     }
+    ]
+   },
+   "you": "On the way home a friend looks at your old shoe. Finish what the friend says.",
+   "picks": [
+    {
+     "yo": "já",
+     "en": ""
+    },
+    {
+     "yo": "fọ́",
+     "en": ""
+    },
+    {
+     "yo": "ya",
+     "en": ""
+    }
+   ],
+   "yes": "The sole was sewn on, and it has come off: <a lang=\"yo\" data-say=\"slr:04310_01797835069\" href=\"../../content/spoken/04310_01797835069.mp3\">Bàtà ẹ ti já lẹ́yìn.</a>"
+  }
+ ],
+ "moments": {
+  "this": [
+   {
+    "pic": "this",
+    "act": "Push the blue cloth away",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I want this one, not that one.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "èyí",
+       "en": "this one"
+      },
+      {
+       "yo": "kì",
+       "en": "not"
+      },
+      {
+       "yo": "í",
+       "en": ""
+      },
+      {
+       "yo": "ṣe",
+       "en": "is"
+      },
+      {
+       "yo": "ìyẹn",
+       "en": "that one"
+      }
+     ],
+     "say": "ex:8e31612c"
+    }
+   }
+  ],
+  "father": [
+   {
+    "pic": "father",
+    "act": "Put the cap on Father",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I bought a cap for my father.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "ra",
+       "en": "bought"
+      },
+      {
+       "yo": "fìlà",
+       "en": "cap"
+      },
+      {
+       "yo": "fún",
+       "en": "for"
+      },
+      {
+       "yo": "bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      }
+     ],
+     "say": "ex:69695a0a"
+    }
+   }
+  ],
+  "fits": [
+   {
+    "t": "The new shirt",
+    "pic": "shirt",
+    "act": "Pull the shirt on",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The new shirt fits me.",
+     "words": [
+      {
+       "yo": "aṣọ",
+       "en": "clothes"
+      },
+      {
+       "yo": "tuntun",
+       "en": "new"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "wọ̀",
+       "en": "fit"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ],
+     "say": "ex:059365ae"
+    }
+   },
+   {
+    "t": "The old shoe",
+    "pic": "shoe",
+    "act": "Push the foot into the shoe",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The shoe does not fit you any more.",
+     "words": [
+      {
+       "yo": "Bàtà",
+       "en": "shoe"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "fò",
+       "en": "is too small for"
+      },
+      {
+       "yo": "ẹ́",
+       "en": "you"
+      }
+     ],
+     "say": "ex:58d6752c"
+    }
+   },
+   {
+    "t": "The short trousers",
+    "pic": "short",
+    "act": "Pull the trousers down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Ọlánipẹ̀kún’s trousers do not reach the ground.",
+     "words": [
+      {
+       "yo": "Ṣòkòtò",
+       "en": "trousers"
+      },
+      {
+       "yo": "Ọlánipẹ̀kún",
+       "en": "Ọlánipẹ̀kún"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "balẹ̀",
+       "en": "reach ground"
+      }
+     ],
+     "say": "slr:02484_01144784609"
+    }
+   }
+  ],
+  "each": [
+   {
+    "pic": "each",
+    "act": "Pay for both bracelets",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "They are seven naira each.",
+     "words": [
+      {
+       "yo": "Náírà",
+       "en": "naira"
+      },
+      {
+       "yo": "méje",
+       "en": "seven"
+      },
+      {
+       "yo": "méje",
+       "en": "seven"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      }
+     ]
+    },
+    "then": {
+     "en": "Take it. Here are fourteen naira.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "gbà",
+       "en": "take"
+      },
+      {
+       "yo": "náírà",
+       "en": "naira"
+      },
+      {
+       "yo": "mẹ́rìnlá",
+       "en": "fourteen"
+      },
+      {
+       "yo": "nìyí",
+       "en": "here is"
+      }
+     ]
+    }
+   }
+  ],
+  "enough": [
+   {
+    "pic": "enough",
+    "act": "Give her the money",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The money that you gave me is enough.",
+     "words": [
+      {
+       "yo": "Owó",
+       "en": "money"
+      },
+      {
+       "yo": "tí",
+       "en": "that"
+      },
+      {
+       "yo": "o",
+       "en": "you"
+      },
+      {
+       "yo": "fún",
+       "en": "gave"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "tó",
+       "en": "is enough"
+      }
+     ],
+     "say": "ex:e0e85159"
+    }
+   }
+  ],
+  "change": [
+   {
+    "pic": "change",
+    "act": "Bring the change to you",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Give me my change, please.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "fún",
+       "en": "give"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ní",
+       "en": ""
+      },
+      {
+       "yo": "ṣéńjì",
+       "en": "change"
+      }
+     ]
+    }
+   }
+  ],
+  "phone": [
+   {
+    "pic": "phone",
+    "act": "Send the money",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I will send the money.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "máa",
+       "en": "will"
+      },
+      {
+       "yo": "fi",
+       "en": "take"
+      },
+      {
+       "yo": "owó",
+       "en": "money",
+       "say": "kit:owo_money"
+      },
+      {
+       "yo": "ránṣẹ́",
+       "en": "send"
+      }
+     ]
+    }
+   }
+  ],
+  "back": [
+   {
+    "pic": "back",
+    "act": "Take the cloth back",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "We want to take the cloth back to the tailor’s.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      },
+      {
+       "yo": "dá",
+       "en": "give"
+      },
+      {
+       "yo": "aṣọ",
+       "en": "clothes"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "padà",
+       "en": "back"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "ilé",
+       "en": "house"
+      },
+      {
+       "yo": "aránṣọ",
+       "en": "tailor"
+      }
+     ],
+     "say": "slr:09334_01107654466"
+    }
+   }
+  ]
+ }
+}

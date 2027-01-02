@@ -4,6 +4,8 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-02T09:13', page: 'yoruba/shopping/', title: 'A new lesson: Shopping', text: 'Say what you want in which colour, try it on, bargain over a cap, pay, get your change, and take back what is broken.' },
+  { at: '2027-01-02T09:13', page: 'yoruba/describing/', title: 'Describing things: when something is lost', text: 'You can now ask where your shoes are and whose cap this is, and call for help when a child is lost in a crowd. In the practice you find the bag or the child that somebody describes.', look: 'yoruba/describing/#lost' },
   { at: '2027-01-02T09:11', page: 'yoruba/creatures/', also: ['yoruba/when/'], title: 'Animals: bites and stings, a sick animal, and meat', text: 'You can now say which animal bit, stung or butted you and where, and what you should do next. You can also tell a vet what is wrong with your animal, and order the meat that you want.' },
   { at: '2027-01-02T09:11', page: 'yoruba/unwell/', also: ['yoruba/body/'], title: 'A new lesson: Ill or hurt', text: 'Call for help, say where it hurts and since when, understand what you are told at the doctor’s, and take a medicine as often as you should. At the end you hear what is wrong and touch the right place.' },
   { at: '2027-01-02T09:11', page: 'yoruba/feelings/', also: ['yoruba/asking/', 'yoruba/family-words/', 'yoruba/in-colour/'], title: 'Feelings: what is wrong, worry, missing somebody, and the end of a quarrel', text: 'You can now ask a friend what is wrong, say that you are worried or miss somebody, say sorry and forgive, and find the right words for a family when somebody has died.' },
@@ -251,6 +253,7 @@ export const CHANGES = [
 // The lesson pages in the order I am working through them. state: done (rebuilt; still being improved), now, or small (the first short version).
 export const STATES = { now: 'Being built now', done: 'Rebuilt', small: 'First short version' };
 export const PAGES = [
+  { href: 'yoruba/shopping/', name: 'Shopping', state: 'done', text: 'Ask for a colour and a size, bargain, pay, and take back what is broken.' },
   { href: 'yoruba/meeting-people/', name: 'Meeting people', state: 'done', text: 'Say that you did not understand, find out who everybody is, answer questions about yourself and say goodbye.' },
   { href: 'yoruba/unwell/', name: 'Ill or hurt', state: 'done', text: 'Call for help, say where it hurts, and understand what you hear at the doctor’s and the pharmacy.' },
   { href: 'yoruba/cooking/', name: 'Cooking', state: 'done', text: 'Pound it, press it, stir it or fry it. Then say whether it is still good.' },

@@ -13,6 +13,7 @@ const HERE = import.meta.dirname, G = [
     ['feelings', 'Feelings', 'Ask what is wrong, say that you are hungry, worried or sorry, and comfort somebody.', 1],
     ['eating', 'Food', 'Call a guest to the table, buy a meal, say what you don’t eat, and feed a child.', 1],
     ['cooking', 'Cooking', 'Pound it, press it, stir it or fry it. Then say whether it is still good.', 1],
+    ['shopping', 'Shopping', 'Ask for a colour and a size, bargain, pay, and take back what is broken.', 1],
     ['at-home', 'House and home', 'A visitor at the door, things in their places, no electricity, a broken door and noisy neighbours.', 1],
     ['days', 'Which day?', 'See you tomorrow, on Friday or next week, and why a baby is named on the eighth day.', 1],
     ['telling-time', 'What time is it?', 'Three in the afternoon or three at night. Read the clock, and arrange a call to Lagos.', 1]]],

@@ -8,6 +8,7 @@
 // @run yoruba/describing --query=check=do3
 // @run yoruba/describing --query=check=which
 // @run yoruba/describing --query=check=gate
+// @run yoruba/describing --query=check=find
 // @run yoruba/describing --query=check=rest
 // @run yoruba/describing --query=check=demo
 // @run yoruba/describing --query=check=demo SIZE=360x640
@@ -20,6 +21,7 @@
 // @run yoruba/describing --query=check=do3 SIZE=360x640
 // @run yoruba/describing --query=check=which SIZE=360x640
 // @run yoruba/describing --query=check=gate SIZE=360x640
+// @run yoruba/describing --query=check=find SIZE=360x640
 // @run yoruba/describing --query=check=rest SIZE=360x640
 // @run yoruba/describing --query=check=top SIZE=1280x760
 // @run yoruba/describing --query=check=do1 SIZE=1280x760
@@ -27,16 +29,18 @@
 // @run yoruba/describing --query=check=do3 SIZE=1280x760
 // @run yoruba/describing --query=check=which SIZE=1280x760
 // @run yoruba/describing --query=check=gate SIZE=1280x760
+// @run yoruba/describing --query=check=find SIZE=1280x760
 // @run yoruba/describing --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { like: 'do1', edge: 'do2', same: 'do3', sayings: 'do3' }; // seven parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { like: 'do1', lost: 'do2', child: 'do2', edge: 'do2', same: 'do3', sayings: 'do3' }; // seven parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.DESCRIBING?.ready, 'painted'); if (part !== 'demo') DESCRIBING.demo.off = true; const { DATA: D, scenes } = DESCRIBING, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
-const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop()), name = (s) => s.split('/').pop();
+const kit = (await (await fetch('../../content/content.json')).json()).words, ex = (await (await fetch('../../content/examples.json')).json()).examples, spoken = (await (await fetch('../../content/spoken.json')).json()).sentences, stand = (await (await fetch('../../content/standins.json')).json()).active.map((s) => s.file.split('/').pop()), name = (s) => s.split('/').pop();
 // ---- every sound is a released recording and not a joined one
 const real = new Set();
 for (const w of kit) if (w.audio && w.inclusion.path !== 'excluded') for (const a of [w.audio, ...w.syllables.map((s) => s.audio)]) if (a) real.add(name(a));
 for (const e of ex) if (e.releaseOk && !e.captureFault && !e.checks.length) real.add(name(e.audio));
+for (const e of spoken) real.add(name(e.audio)); // sentences that volunteers recorded
 for (const [k, s] of Object.entries(D.say)) { must(real.has(name(s.audio)), k + ' is not a recording that may be played'); must(!stand.includes(name(s.audio)), k + ' is a joined stand-in'); }
 // ---- listen
 const heard = [], on = new Set(), start = HTMLMediaElement.prototype.play;
@@ -47,7 +51,7 @@ const order = async (keys, act, what) => {
   await until(() => heard.length >= keys.length, `${what}: ${keys.length} sounds`, 12000); must(heard.join() === keys.map(file).join(), `${what}: the wrong sound, ${heard.map((h) => Object.values(D.say).find((s) => name(s.audio) === h)?.yo ?? h).join(' + ')} and not ${keys.join(' + ')}`);
   const n = [...on].filter((a) => !a.paused && !a.ended).length; must(n <= 1, `${what}: ${n} sounds at once`);
 };
-const row = (r) => (r.say ? [r.say] : r.words.map((w) => w.say).filter(Boolean)), see = async (s) => { s.box.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(120); }, b = (s, id) => s.box.querySelector(`[data-id="${id}"]`), kind = (k) => scenes.filter((s) => s.box.dataset.scene === k); let n = 0;
+const row = (r) => (r.say ? [r.say] : r.words.every((w) => w.say) ? r.words.map((w) => w.say) : []) /* a sentence with a word that is not recorded stays silent */, see = async (s) => { s.box.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(120); }, b = (s, id) => s.box.querySelector(`[data-id="${id}"]`), kind = (k) => scenes.filter((s) => s.box.dataset.scene === k); let n = 0;
 /** a sentence, then each of its boards */
 const boards = async (s, act, what, next = s.row) => {
   await order(row(next), act, what); must(s.row === next, what + ': another sentence is shown'); await wait(250); // the new boards are drawn
@@ -74,7 +78,7 @@ if (does('demo')) { // by themselves, silently; and on a phone the picture and i
   const room = innerHeight - document.querySelector('.where').offsetHeight;
   { const [s] = kind('size'); must(s.box.getBoundingClientRect().bottom + scrollY <= innerHeight, 'the first picture is cut off when the page opens'); } for (const s of scenes) must(s.box.offsetHeight <= (s.box.dataset.scene === 'verbs' ? innerHeight : room), `${s.box.dataset.key ?? s.box.dataset.scene}: a picture taller than the window`);
   for (const s of scenes) { const k = s.box.dataset.scene, id = s.box.dataset.key ?? s.box.dataset.word ?? k, card = s.box.closest('.moments, .grown') ?? s.box, parts = k === 'which' ? [s.box, document.getElementById('which-picks')] : [card], r = parts.map((x) => x.getBoundingClientRect()), h = Math.round(r.at(-1).bottom - r[0].top); if (innerWidth < 760) must(h <= (k === 'verbs' ? innerHeight : room), `${id}: ${h} high, and the screen has ${room}`); }
-  for (const s of scenes.filter((x) => !['gate', 'verbs'].includes(x.box.dataset.scene))) { const k = s.box.dataset.scene, id = s.box.dataset.key ?? s.box.dataset.word ?? k; heard.length = 0; await see(s);
+  for (const s of scenes.filter((x) => !['gate', 'verbs', 'find'].includes(x.box.dataset.scene))) { const k = s.box.dataset.scene, id = s.box.dataset.key ?? s.box.dataset.word ?? k; heard.length = 0; await see(s);
     await until(() => (k === 'which' ? s.has.length === 1 : s.stops ? s.moved === undefined && s.i === s.stops.length - 1 : k === 'grow' ? s.far === 1 : s.done), id + ' does nothing by itself', 20000); must(!heard.length, id + ' makes a sound by itself'); n++; }
 }
 if (does('which')) {
@@ -86,6 +90,14 @@ if (does('gate')) {
   for (let i = 0; i < L * 2; i++) { const { q, truth: t } = s; must(s.n === i && !s.right && s.more.hidden && s.row.words.every((w) => !w.en) && !s.row.en && s.blank(q.at), 'the wrong round, or English'); (seen[q.pic] ??= new Set()).add(t); const good = s.picks.find((p) => p.dataset.ok), bad = s.picks.find((p) => !p.dataset.ok); must(good.textContent === q.rows[t].words[q.at].yo && bad.textContent !== good.textContent, 'the wrong word is the right one'); must(good.getBoundingClientRect().height >= 44, 'too small an answer');
     await order([], () => bad.click(), 'the wrong word'); must(!s.right && s.says.textContent === q.hint, 'a wrong word is taken'); const say = q.rows[t].words.every((w) => w.say) ? row(q.rows[t]) : []; await order(say, () => good.click(), 'the word for ' + q.pic); must(s.right && s.says.textContent === q.en[t] && !s.more.hidden && s.row === q.rows[t], 'the right word is not hung up'); await wait(200); await shot(`gate-${i}`); slim('gate ' + i); hushed(); s.more.click(); await wait(200); n++; }
   must(s.n === 0 && Object.values(seen).every((x) => x.size === 2), 'a picture is always the same');
+}
+if (does('find')) { // six bags, then six children: only the one that is described is taken
+  const [s] = kind('find'); await see(s); const H0 = s.H;
+  for (let i = 0; i < D.seek.length; i++) { const q = D.seek[i], things = D.find[q.kind]; must(s.i === i && !s.right && s.more.hidden && s.H === H0 && !s.row.en && s.row.words.every((w) => !w.en), 'the wrong round, or English'); await shot(`find-${i}-before`);
+    for (const k of things.keys()) { reach(s, 'f-' + k); if (k === q.want) continue; await order([], () => b(s, 'f-' + k).click(), 'another one'); must(!s.right && s.says.textContent.startsWith('Not this one'), 'the wrong one is taken'); }
+    const say = q.row.words.every((w) => w.say) ? row(q.row) : []; await order(say, () => b(s, 'f-' + q.want).click(), q.row.en); must(s.right && !s.more.hidden && s.row === q.row && s.says.textContent === q.row.en, 'the right one is refused'); await wait(450); await shot(`find-${i}-after`); hushed(); slim('find ' + i); s.more.click(); await wait(150); n++; }
+  must(s.i === 0, 'it does not begin again'); for (const id of ['forms', 'which', 'gate', 'same', 'lost', 'missing', 'child', 'part-1', 'part-2', 'part-3', 'part-4', 'part-5', 'part-6', 'part-7']) must(document.getElementById(id), 'no place called ' + id);
+  for (const a of $$('a[href^="#"]')) must(document.getElementById(decodeURIComponent(a.hash.slice(1))), 'a link to nowhere: ' + a.hash); must(!/[{}]|\[\[|\]\]/.test(document.querySelector('main').innerText), 'notation left in the text');
 }
 // ---- the reader does a thing, and then the words are said
 /** pulls the thing the way its arrow points, or rubs the night off */

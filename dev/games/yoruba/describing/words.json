@@ -188,33 +188,6 @@
     "1": 1
    }
   },
-  "irori": {
-   "yo": "ìrọ̀rí",
-   "en": "a pillow",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "rọ̀",
-     "en": "to be soft"
-    },
-    {
-     "yo": "orí",
-     "en": "head",
-     "say": "kit:ori_head"
-    }
-   ],
-   "keep": [
-    0,
-    1,
-    2,
-    4,
-    5
-   ],
-   "marks": {}
-  },
   "ilera": {
    "yo": "ìlera",
    "en": "health",
@@ -226,29 +199,6 @@
     {
      "yo": "le",
      "en": "to be firm"
-    },
-    {
-     "yo": "ara",
-     "en": "body",
-     "say": "kit:ara_body"
-    }
-   ],
-   "keep": [
-    0,
-    1,
-    2,
-    4,
-    5
-   ],
-   "marks": {}
-  },
-  "gbera": {
-   "yo": "gbéra",
-   "en": "to carry the body",
-   "of": [
-    {
-     "yo": "gbé",
-     "en": "to carry"
     },
     {
      "yo": "ara",
@@ -410,6 +360,16 @@
    ],
    "end": 1.96
   },
+  "slr:01208_00476721027": {
+   "yo": "Bàtà mi dà? Níbo lo kó wọn sí?",
+   "en": "Where are my shoes? Where did you put them?",
+   "audio": "spoken/01208_00476721027.mp3"
+  },
+  "slr:00295_00099754894": {
+   "yo": "Gbàjarè! Wọ́n ń wá ọmọbìrin kékeré kan o.",
+   "en": "Help! They are looking for a little girl.",
+   "audio": "spoken/00295_00099754894.mp3"
+  },
   "kit:ori_head": {
    "yo": "orí",
    "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
@@ -462,6 +422,58 @@
   "kit:mi_my": {
    "yo": "mi",
    "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
+  },
+  "slr:07505_01439149460": {
+   "yo": "Ìgbákọ tí mo fẹ́ lò dà?",
+   "en": "Where is the serving spoon that I want to use?",
+   "audio": "spoken/07505_01439149460.mp3"
+  },
+  "slr:01208_00379915223": {
+   "yo": "Ta ló wọ bàtà mi?",
+   "en": "Who is wearing my shoes?",
+   "audio": "spoken/01208_00379915223.mp3"
+  },
+  "slr:00295_01863644465": {
+   "yo": "Ẹ̀rọ ìbánisọ̀rọ̀ mi ti sọnù.",
+   "en": "My phone is lost.",
+   "audio": "spoken/00295_01863644465.mp3"
+  },
+  "slr:01208_01239175573": {
+   "yo": "Oyíndà ti sọnù lọ́nà.",
+   "en": "Oyíndà has got lost on the way.",
+   "audio": "spoken/01208_01239175573.mp3"
+  },
+  "slr:08421_01858024247": {
+   "yo": "Ṣòkòtò funfun la wọ̀ lọ sí ilé ìjọsìn náà.",
+   "en": "We wore white trousers to the church.",
+   "audio": "spoken/08421_01858024247.mp3"
+  },
+  "ex:cedf6861": {
+   "yo": "Tí o bá rí i, pè mí.",
+   "en": "If you happen to see him/her, call me.",
+   "audio": "audio/ex-cedf6861-a53f-4a98-ba80-cfc2c0003725.mp3",
+   "at": [
+    0.34,
+    0.45,
+    0.75,
+    0.86,
+    1.11,
+    1.23,
+    1.46
+   ],
+   "end": 1.87
+  },
+  "ex:06a91ce9": {
+   "yo": "mo ti rí i",
+   "en": "i have seen it",
+   "audio": "audio/ex-06a91ce9-a568-4c49-9a15-6c4859d00995.mp3",
+   "at": [
+    0.09,
+    0.39,
+    0.61,
+    0.83
+   ],
+   "end": 1.02
   },
   "ex:100e892b": {
    "yo": "Ajá náà dùbúlẹ̀ lábẹ́ tábìlì.",
@@ -1285,6 +1297,278 @@
    "hint": "That is the verb, “is small” or “is big”. This sentence needs the form that goes next to a noun."
   }
  ],
+ "find": {
+  "bag": [
+   [
+    "kekere",
+    "pupa"
+   ],
+   [
+    "nla",
+    "dudu"
+   ],
+   [
+    "kekere",
+    "dudu"
+   ],
+   [
+    "nla",
+    "pupa"
+   ],
+   [
+    "kekere",
+    "funfun"
+   ],
+   [
+    "nla",
+    "funfun"
+   ]
+  ],
+  "child": [
+   [
+    "pupa"
+   ],
+   [
+    "funfun",
+    "pupa"
+   ],
+   [
+    "dudu"
+   ],
+   [
+    "pupa",
+    "funfun"
+   ],
+   [
+    "funfun"
+   ],
+   [
+    "blue"
+   ]
+  ]
+ },
+ "seek": [
+  {
+   "kind": "bag",
+   "want": 2,
+   "row": {
+    "en": "I am looking for a small black bag.",
+    "words": [
+     {
+      "yo": "Mo",
+      "en": "I"
+     },
+     {
+      "yo": "ń",
+      "en": "-ing"
+     },
+     {
+      "yo": "wá",
+      "en": "look for"
+     },
+     {
+      "yo": "àpò",
+      "en": "bag"
+     },
+     {
+      "yo": "kékeré",
+      "en": "small",
+      "say": "kit:kekere_small",
+      "name": "small"
+     },
+     {
+      "yo": "dúdú",
+      "en": "black",
+      "say": "cut:55280e75:4-4",
+      "name": "black"
+     },
+     {
+      "yo": "kan",
+      "en": "one"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "bag",
+   "want": 3,
+   "row": {
+    "en": "I am looking for a big red bag.",
+    "words": [
+     {
+      "yo": "Mo",
+      "en": "I"
+     },
+     {
+      "yo": "ń",
+      "en": "-ing"
+     },
+     {
+      "yo": "wá",
+      "en": "look for"
+     },
+     {
+      "yo": "àpò",
+      "en": "bag"
+     },
+     {
+      "yo": "ńlá",
+      "en": "big",
+      "say": "cut:1b3efc73:3-3",
+      "name": "big"
+     },
+     {
+      "yo": "pupa",
+      "en": "red",
+      "name": "red"
+     },
+     {
+      "yo": "kan",
+      "en": "one"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "bag",
+   "want": 5,
+   "row": {
+    "en": "I am looking for a big white bag.",
+    "words": [
+     {
+      "yo": "Mo",
+      "en": "I"
+     },
+     {
+      "yo": "ń",
+      "en": "-ing"
+     },
+     {
+      "yo": "wá",
+      "en": "look for"
+     },
+     {
+      "yo": "àpò",
+      "en": "bag"
+     },
+     {
+      "yo": "ńlá",
+      "en": "big",
+      "say": "cut:1b3efc73:3-3",
+      "name": "big"
+     },
+     {
+      "yo": "funfun",
+      "en": "white",
+      "name": "white"
+     },
+     {
+      "yo": "kan",
+      "en": "one"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "child",
+   "want": 2,
+   "row": {
+    "en": "The child is wearing black clothes.",
+    "words": [
+     {
+      "yo": "Ó",
+      "en": "he or she"
+     },
+     {
+      "yo": "wọ",
+      "en": "wears"
+     },
+     {
+      "yo": "aṣọ",
+      "en": "clothes"
+     },
+     {
+      "yo": "dúdú",
+      "en": "black"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "child",
+   "want": 3,
+   "row": {
+    "en": "The child is wearing red clothes and a white cap.",
+    "words": [
+     {
+      "yo": "Ó",
+      "en": "he or she"
+     },
+     {
+      "yo": "wọ",
+      "en": "wears"
+     },
+     {
+      "yo": "aṣọ",
+      "en": "clothes"
+     },
+     {
+      "yo": "pupa",
+      "en": "red"
+     },
+     {
+      "yo": "àti",
+      "en": "and"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap"
+     },
+     {
+      "yo": "funfun",
+      "en": "white"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "child",
+   "want": 1,
+   "row": {
+    "en": "The child is wearing white clothes and a red cap.",
+    "words": [
+     {
+      "yo": "Ó",
+      "en": "he or she"
+     },
+     {
+      "yo": "wọ",
+      "en": "wears"
+     },
+     {
+      "yo": "aṣọ",
+      "en": "clothes"
+     },
+     {
+      "yo": "funfun",
+      "en": "white"
+     },
+     {
+      "yo": "àti",
+      "en": "and"
+     },
+     {
+      "yo": "fìlà",
+      "en": "cap"
+     },
+     {
+      "yo": "pupa",
+      "en": "red"
+     }
+    ]
+   }
+  }
+ ],
  "moments": {
   "like-0": [
    {
@@ -1437,6 +1721,128 @@
       }
      ],
      "say": "ex:1da626ce"
+    }
+   }
+  ],
+  "lost-0": [
+   {
+    "t": "You miss something",
+    "pic": "where",
+    "act": "Lift the blanket",
+    "undo": "Touch the picture to hear it",
+    "row": {
+     "en": "Where are my shoes? Where did you put them?",
+     "words": [
+      {
+       "yo": "Bàtà",
+       "en": "shoes"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "dà",
+       "en": "where is"
+      },
+      {
+       "yo": "Níbo",
+       "en": "where"
+      },
+      {
+       "yo": "lo",
+       "en": "is it you"
+      },
+      {
+       "yo": "kó",
+       "en": "put"
+      },
+      {
+       "yo": "wọn",
+       "en": "them"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      }
+     ],
+     "say": "slr:01208_00476721027"
+    }
+   }
+  ],
+  "lost-1": [
+   {
+    "t": "You have found something",
+    "pic": "whose",
+    "act": "Pick the cap up",
+    "undo": "Touch the picture to see it again",
+    "row": {
+     "en": "Whose cap is this?",
+     "words": [
+      {
+       "yo": "Fìlà",
+       "en": "cap",
+       "say": "kit:fila_hat"
+      },
+      {
+       "yo": "ta",
+       "en": "who"
+      },
+      {
+       "yo": "ni",
+       "en": "is it"
+      },
+      {
+       "yo": "èyí",
+       "en": "this"
+      }
+     ]
+    }
+   }
+  ],
+  "child-0": [
+   {
+    "t": "",
+    "pic": "child",
+    "act": "Move the man aside",
+    "undo": "Touch the picture to hear it",
+    "row": {
+     "en": "Help! They are looking for a little girl.",
+     "words": [
+      {
+       "yo": "Gbàjarè",
+       "en": "help"
+      },
+      {
+       "yo": "Wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "wá",
+       "en": "look for"
+      },
+      {
+       "yo": "ọmọbìrin",
+       "en": "girl"
+      },
+      {
+       "yo": "kékeré",
+       "en": "small"
+      },
+      {
+       "yo": "kan",
+       "en": "one"
+      },
+      {
+       "yo": "o",
+       "en": "oh"
+      }
+     ],
+     "say": "slr:00295_00099754894"
     }
    }
   ],
