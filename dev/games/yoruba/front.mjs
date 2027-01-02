@@ -15,7 +15,7 @@ const HERE = import.meta.dirname, G = [
     ['days', 'Days and time', 'Yesterday and tomorrow, the days of the week and the clock.']]],
   ['The world around you', 'Name what you see, count it and say what it is like.', [
     ['creatures', 'Animals', 'Many of their names say where an animal lives or what it does.'],
-    ['in-colour', 'Colours', 'Three words that cover every colour, and how to be more exact.'],
+    ['in-colour', 'Colours', 'Say “my red cloth” and “a blue car”, dye white cloth until it is dúdú, and find out why a ripe plantain and a red cloth share a word.', 1],
     ['counting', 'Numbers', 'Counting up, counting back from twenty, prices and ages.'],
     ['describing', 'Describing things', 'Small, big, too big, taller than, and which one you mean.', 1]]],
   ['How sentences work', 'Each of these explains one pattern that you will hear every day.', [
