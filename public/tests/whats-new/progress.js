@@ -4,6 +4,7 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-02T09:59', page: 'topics/', title: 'Family and people: a whole topic in 18 parts', text: 'Say that you did not understand, tell your name, introduce your parents and in-laws, and find the right name for an aunt or a cousin. Then come weddings, babies, twins, friends, jobs, the king, the phone, and how to say goodbye. You can hear 217 of its 272 words and sentences.' },
   { at: '2027-01-02T09:48', page: 'topics/', title: 'The market, clothes and money: a whole topic in 17 parts', text: 'Say what you want in which colour, ask the price, bargain, pay, and find out whether it fits. Then come clothes for every day and for a wedding, and money: to spend it, to send it by phone, and to lend it. It has more than 200 words and sentences, and most of them can be heard.' },
   { at: '2027-01-02T09:42', page: 'topics/', title: 'Feelings is now a full topic', text: 'There are 19 parts with 200 words and sentences: how to ask somebody what is wrong, to say that you are worried, bored or homesick, to comfort a child, to apologise and make up, and what to say when somebody has died. You can hear 129 of them, and each group has an activity for a class.' },
   { at: '2027-01-02T09:31', page: 'yoruba/plans/', title: 'A new lesson: Making plans', text: 'Ask somebody to come, agree on a place, a day and an hour, leave a message, say how long the journey takes, and say sorry when you are late.' },

@@ -387,7 +387,7 @@ export const TOPICS = {
     group: 'Lay out clothes and pictures of food as market stalls. One child sends another to buy something, and the seller names a price.',
   },
   family: {
-    name: 'Family and people', pics: ['family', 'one-smile-dad', 'one-smile-grandma', 'student'], line: 'Mother, father, children, friends and guests, and what people say about them.', classes: [49, 56], weeks: [25, 26, 27, 28], inClass: 'the family has classes', meet: ['Meet the people', 'Touch each picture and say the word after the voice. Which of them live with you?'],
+    name: 'Family and people', world: 'Everything about family and people', whole: 'Names, introductions, parents, aunts and uncles, weddings, babies, friends, jobs, the phone and the goodbye, in 18 parts', pics: ['family', 'one-smile-dad', 'one-smile-grandma', 'student'], line: 'To say who you are and who your people are, from the first greeting to the goodbye.', classes: [49, 56], weeks: [25, 26, 27, 28], inClass: 'the family has classes', meet: ['Meet the people', 'Touch each picture and say the word after the voice. Which of them live with you?'],
     alone: 'Start on the right-hand level. “Child” comes in more of our recorded sentences than any other word with a picture, so you will keep meeting it among new words. The lesson goes on to aunts, uncles and grandparents:',
     levels: {
       1: {
@@ -421,7 +421,7 @@ export const TOPICS = {
         home: 'Look at photos together. One of you points and asks [Ta ni yẹn?|Who is that?], and the other answers [Bàbá mi ni|It is my father] or [Ìyá mi ni|It is my mother]. Then say what the person is doing: [Ẹ̀gbọ́n mi ń ka ìwé|My older brother is reading a book].',
       },
     },
-    look: [['yoruba/family-words/', 'Family in Yorùbá', 'Why older and younger matter more than brother and sister, and what to call everybody else.']],
+    look: [['yoruba/meeting-people/', 'Meeting people', 'A family party from the door to the goodbye: who is who, and what they will ask you.'], ['yoruba/family-words/', 'Family in Yorùbá', 'Why older and younger matter more than brother and sister, and what to call everybody else.']],
     group: 'Everybody draws one person from their family. Hold up a drawing and ask who it is. Whoever drew it answers, and the others say the word again.',
   },
   school: {
