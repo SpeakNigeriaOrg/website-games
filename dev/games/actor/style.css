@@ -83,3 +83,9 @@ body.scene #c { height: 100%; }
 body.capture .start-overlay, body.capture .home-btn, body.capture .replay-btn { display: none; }
 @media (orientation: landscape) { .title b { font-size: 11vh; } .title i { font-size: 4.4vh; } }
 @media (prefers-reduced-motion: reduce) { .cap.on, .tile.show::before, body.hint .act { animation: none; } .face, .act { transition: none; } }
+/* a computer: the same buttons, large enough to fill their side */
+@media (min-width: 1000px) and (min-height: 640px) and (orientation: landscape) {
+  .panel { gap: 20px; padding: 16px 22px; } .cast { gap: 16px; } .face { width: 78px; height: 78px; }
+  .acts { grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: min(100%, (100vh - 190px) * .8); } .act { font-size: min(46px, 5.4vh); border-radius: 20px; }
+  .act.done::after { width: 13px; height: 13px; right: 7px; top: 7px; } .cap b { font-size: 44px; }
+}

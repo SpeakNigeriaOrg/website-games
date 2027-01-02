@@ -30,3 +30,5 @@ body.game { background: #f3e6cb; color: #2b2118; }
 .things #stage { bottom: 0; } @media (orientation: landscape) { .things #card { padding-bottom: 14px; } }
 .hear { font: 400 15px/1.2 Andika, system-ui, sans-serif; color: #2b2118; min-height: 44px; border: 0; border-radius: 13px; background: #f7ead2; padding: 4px 14px; cursor: pointer; }
 .start-overlay:has(.about) { align-content: center; gap: 26px; } .about { background: #fff; color: #2b2118; border-radius: 20px; padding: 14px 22px 16px; max-width: min(86vw, 380px); text-align: center; font-size: 18px; line-height: 1.4; box-shadow: 0 6px 0 rgba(0, 0, 0, .14); } .about b { font-size: 27px; } .about p { margin: 2px 0 0; text-wrap: balance; }
+/* a computer: the words fill their side */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 640px) { .brick b { font-size: 44px; border-radius: 16px; padding: 0 16px; } .brick span { font-size: 20px; } #bricks { gap: 12px; } .whole { font-size: 58px; } #lit { font-size: 22px; } #means { font-size: 30px; } #tell { font-size: 21px; } #more { font-size: 19px; } .silent { font-size: 17px; } .line { font-size: 32px; } #ask { font-size: 21px; } }

@@ -52,3 +52,9 @@
 .thing:has(.binned) .halo { opacity: 0 !important; }
 /* landscape: a wider window onto the room (the picture is cropped from the top: wall and curtains) */
 @media (orientation: landscape) { .column { aspect-ratio: 1; } }
+/* on a computer the wall and the floor go on to the edge of the window: the last strip of the picture at each side, stretched. The picture is as wide as the column (100vh) and stands on the bottom */
+@media (min-aspect-ratio: 1/1) {
+  .stage::before, .stage::after { content: ''; position: absolute; top: 0; bottom: 0; width: calc((100vw - 100vh) / 2 + 1px); background: url(../art/bg_room_empty.png) no-repeat; --s: calc((100vw - 100vh) / 2 / .003); background-size: var(--s) calc(100vh * 1216 / 832); pointer-events: none; }
+  .stage::before { left: 0; background-position: left bottom; }
+  .stage::after { --s: calc((100vw - 100vh) / 2 / .016); right: 0; background-position: right bottom; }
+}
