@@ -285,7 +285,7 @@ export default {
         ] },
         { h: 'On the farm and on the road', pic: 'place-farm', body: [
           { lines: [['x:7cc1c3b4', 'The farmer went to his farm in the morning.'], ['Olóko ńlá ni bàbá àgbẹ̀ náà.', 'That farmer has a big farm.'], ['Iṣẹ́ alágbẹ̀dẹ ni bàbá mi yàn láàyò.', 'My father chose to be a blacksmith.'], ['x:87762c96', 'The driver is taking goods to the market.'], ['Àwọn alápatà jẹ́ àwọn ènìyàn tó máa ń pa ẹran fún títà.', 'Butchers are people who kill animals to sell the meat.']] },
-          { words: ['w:oluko', 'w:akekoo', ['dókítà', 'doctor', { src: R }], ['àgbẹ̀', 'farmer', { src: K }], ['awakọ̀', 'driver', { src: K }], ['agbẹjọ́rò', 'lawyer', { src: K }], ['ọlọ́pàá', 'police officer', { src: K }], ['alágbẹ̀dẹ', 'blacksmith', { src: K }], ['iṣẹ́', 'work', { src: K }]] },
+          { words: ['w:oluko', 'w:akekoo', ['dókítà', 'doctor', { src: R }], ['àgbẹ̀', 'farmer', { src: K }], ['awakọ̀', 'driver', { src: R }], ['agbẹjọ́rò', 'lawyer', { src: K }], ['ọlọ́pàá', 'police officer', { src: K }], ['alágbẹ̀dẹ', 'blacksmith', { src: K }], ['iṣẹ́', 'work', { src: K }]] },
         ] },
       ],
       home: 'Act a job until your child knows it, and say the word together. Then ask what they want to become: *Mo fẹ́ di dókítà*, “I want to become a doctor”.',

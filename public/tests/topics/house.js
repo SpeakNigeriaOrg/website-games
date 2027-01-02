@@ -223,7 +223,7 @@ export default {
       home: 'When somebody is looking for something, they get an answer only if they ask with *dà*: *Bàtà mi dà?*, “Where are my shoes?”',
       alone: 'Look for five things in the room, and say where each is: *lórí*, “on”, *lábẹ́*, “under”, or *nínú*, “in”.',
       play: [['where', 'Somebody says where a thing is. Look there, and nowhere else.', {}]],
-      read: [[H + '#part-5', 'Where is the book?', 'Hear from one letter whether it is there already'], ['topics/?t=where', 'Where is it?', 'The topic about on, under and in']], from: [S.slr] },
+      read: [[H + '#part-5', 'Where is the book?', 'Hear from one letter whether it is there already'], ['topics/?t=where', 'Places and getting around', 'On, under and behind, and then the way through the town']], from: [S.slr] },
     { id: 'bring', name: 'Bring it here, put it there', line: 'Small orders that everybody gives', pic: 'one-give-child', lead: ['An order to bring something ends with *wá*, “come”: the thing has to come to you.'],
       blocks: [
         { h: 'Bring it', body: [

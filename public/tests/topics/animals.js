@@ -266,7 +266,7 @@ export default {
       home: 'Put a toy animal somewhere while the others close their eyes. Ask *Ajá mi dà?*, “Where is my dog?” They look, and answer with *lórí*, “on”, or *lábẹ́*, “under”.',
       alone: 'Look round the room. Put an animal you would not like to find there into three sentences, for example *Ewúrẹ́ wà lórí tábìlì*, “The goat is on the table”.',
       play: [['whois', 'The animals got out. Three messages say where they are. Put each one in its place.', { case: 2, one: 1 }], ['hide', 'A puppy hides on things, under them and in them.', {}]],
-      read: [['topics/?t=where&l=1', 'Where is it?', 'The same words, in the house']] },
+      read: [['topics/?t=where&p=onunder', 'On and under', 'The same words, in the house']] },
     { id: 'voice', name: 'What does it say?', line: 'The dog barks, the cock crows, and the partridge talks too much', pic: 'rooster', lead: ['There is a word of its own for what a dog does and for what a cock does, as “bark” and “crow” are in English.'],
       blocks: [
         { body: [{ lines: [['x:a8d2c7a3', 'The dog always barks at night.', { note: '[gbó|bark]' }], ['Kìnnìún bú ramúramù.', 'The lion roared.', { src: K, note: '*ramúramù* is how it sounds.' }], ['Mẹ́ẹ̀!', 'What the goat says', { src: C }]] }] },
