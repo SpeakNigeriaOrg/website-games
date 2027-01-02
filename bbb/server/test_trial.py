@@ -61,8 +61,17 @@ get('/trial/lms?'+ps(True,rec=True));ok('a recorded group',made[-1]['record']=='
 t.film.write(I,[[0,{'c':12,'i':0}]]);json.dump({'title':'C','pieces':[[0,9e15]],'seconds':61.4},open(f'{F}/{I}.json','w'));open(f'{F}/{I}.mp4','w').write('x')
 told=[];go=[[]]
 def call(what,d):told.append((what,json.loads(d)));return True if what.endswith('take') else go[0]
-t.film.report(call);ok('the learning site is told',told[0]==('recordings.take',{'class':'c1','film':I,'at':1700000000000,'seconds':61,'classes':[12]}),told);n=len(told);t.film.report(call);ok('only once',[w for w,_ in told[n:]]==['recordings.gone'])
+t.film.report(call);ok('the learning site is told',told[0]==('recordings.take',{'class':'c1','film':I,'at':1700000000000,'seconds':61,'classes':[12],'stored':False}),told);n=len(told);t.film.report(call);ok('only once',[w for w,_ in told[n:]]==['recordings.gone'])
 W2=ps(film=I);s,h,c=get('/trial/watch?'+W2);ok('a family opens the film',s==200 and '/trial/watch/video?' in h and 'FILM/' not in h and c,h[:80]);ok('its slides',json.loads(get('/trial/watch/slides?'+W2,c)[1])['slides'][0][1]['c']==12)
 ok('no film without a good pass',get('/trial/watch?'+W2+'0')[0]==403);ok('a pass for the class opens no film',get('/trial/watch?'+ps())[0]==403);ok('nor one that ran out',get('/trial/watch?'+ps(film=I,until=-5))[0]==403);ok('nor the other way round',get('/trial/lms?'+W2)[0]!=500)
 go[0]=['b'*40+'-1700000000000'];t.film.report(call);ok('nothing goes that was not named',os.path.exists(f'{F}/{I}.mp4'));go[0]=[I];t.film.report(call);ok('a marked film is deleted',not os.listdir(F),os.listdir(F))
+# into the storage
+t.film.belongs(I,'c1');t.film.write(I,[[0,{'c':12,'i':0}]]);json.dump({'title':'C','pieces':[[0,9e15]],'seconds':61.4},open(f'{F}/{I}.json','w'));open(f'{F}/{I}.mp4','w').write('x')
+puts=[];down=[1];t.film.STORE='https://s/c';go[0]=[]
+def put(name,body,size,kind):
+    if down[0]:raise OSError('away')
+    puts.append(name);body if isinstance(body,bytes) else body.read()
+t.film.put=put;told.clear();t.film.report(call);ok('storage away: film kept, nobody told',not told and os.path.exists(f'{F}/{I}.mp4'))
+down[0]=0;t.film.report(call);ok('stored, then told',puts==[I+'.json',I+'.mp4'] and told[0][1]['stored'] is True,told);t.film.report(call);ok('stored only once',len(puts)==2)
+os.utime(f'{F}/{I}.stored',(1,1));t.film.report(call);ok('the copy here goes after two weeks',not os.listdir(F),os.listdir(F))
 print('BAD' if bad else 'all good',bad or '')

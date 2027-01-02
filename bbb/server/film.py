@@ -2,9 +2,11 @@
 #   FILMS/<id>.ndjson   the slides: one line for each change, {"at": milliseconds since 1970 by this machine's clock, "s": {c, i, z, n, run, s}}
 #   FILMS/<id>.mp4 .json   the cameras and voices, and when each recorded piece began and ended
 #   FILMS/<id>.for.json    for a class that came from the learning site: which group it belongs to. The site is told when the film is ready (.told), and says which films are to go
+#   STORE          private Azure storage (a container's address): the film and its slides are put there as soon as they are ready (.stored), and families watch from there (lms/, recordings.py).
+#                  This machine shows who it is by its own identity; no key is kept. The copy here goes two weeks later
 # Recorded are the groups of the learning site that say so (handoff.py, class_record), and a class whose name is in RECORD, for trying it out. Everybody in it sees that it is recorded.
 # What BigBlueButton itself would show to anybody who knows the address is taken off its page as soon as the film is here.
-import json, os, re, shutil, subprocess, time
+import json, os, re, shutil, subprocess, time, urllib.request
 import xml.etree.ElementTree as X
 FILMS, BBB = os.environ.get('FILMS', '/var/lib/class-films'), os.environ.get('BBBVAR', '/var/bigbluebutton')
 RECORD = {n.strip().casefold() for n in os.environ.get('RECORD', 'Recording trial').split(',') if n.strip()}
@@ -23,21 +25,42 @@ def belongs(i, batch): # when the class is opened
 def about(i): # for the learning site, once the film is there
     m = json.load(open(path(i, '.json'), encoding='utf-8')); seen = [json.loads(l)['s'].get('c') for l in open(path(i, '.ndjson'), encoding='utf-8') if l.endswith('}\n')]
     return {'class': json.load(open(path(i, '.for.json'), encoding='utf-8'))['class'], 'film': i, 'at': int(i[-13:]), 'seconds': round(m['seconds']), 'classes': sorted({c for c in seen if c})}
+STORE, KEEP = os.environ.get('FILMSTORE', '').rstrip('/'), 14 * 86400
+def me(): # a pass for the storage, from Azure to this machine
+    r = urllib.request.Request('http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://storage.azure.com/', headers={'Metadata': 'true'})
+    with urllib.request.urlopen(r, timeout=20) as a: return json.load(a)['access_token']
+def put(name, body, size, kind):
+    r = urllib.request.Request(f'{STORE}/{name}', body, {'Authorization': 'Bearer ' + me(), 'x-ms-version': '2021-12-02', 'x-ms-blob-type': 'BlockBlob', 'Content-Type': kind, 'Content-Length': str(size)}, method='PUT')
+    with urllib.request.urlopen(r, timeout=1800) as a:
+        if a.status != 201: raise OSError(f'storage answers {a.status}')
+def store(i):
+    b = json.dumps(slides(i), ensure_ascii=False, separators=(',', ':')).encode(); put(i + '.json', b, len(b), 'application/json')
+    with open(path(i, '.mp4'), 'rb') as f: put(i + '.mp4', f, os.path.getsize(path(i, '.mp4')), 'video/mp4')
+    open(path(i, '.stored'), 'w').close()
+ENDS = ('.mp4', '.json', '.ndjson', '.told', '.stored', '.for.json')
+def drop(i):
+    for end in ENDS:
+        if os.path.exists(path(i, end)): os.remove(path(i, end))
 def report(call): # tells the learning site what is new, and deletes what was marked there. Nothing goes unless the site names it
     have = []
     for f in sorted(os.listdir(FILMS)) if os.path.isdir(FILMS) else []:
         i = f[:-9]
         if not f.endswith('.for.json') or not re.fullmatch(ID, i): continue
         try:
-            if os.path.exists(path(i, '.told')): have.append(i)
-            elif os.path.exists(path(i, '.json')) and call('recordings.take', json.dumps(about(i))) is True: open(path(i, '.told'), 'w').close(); have.append(i)
-        except Exception as e: print('film', i, 'the learning site did not take it:', type(e).__name__, flush=True)
+            if not os.path.exists(path(i, '.json')): continue
+            new = bool(STORE) and not os.path.exists(path(i, '.stored'))
+            if new: store(i)
+            if (new or not os.path.exists(path(i, '.told'))) and call('recordings.take', json.dumps({**about(i), 'stored': os.path.exists(path(i, '.stored'))})) is not True:
+                if new: os.remove(path(i, '.stored')) # the site has to know where it is: once more next time
+                continue
+            open(path(i, '.told'), 'w').close()
+            if os.path.exists(path(i, '.stored')) and time.time() - os.path.getmtime(path(i, '.stored')) > KEEP: drop(i); print('film', i, 'is in the storage; the copy here is gone', flush=True)
+            else: have.append(i)
+        except Exception as e: print('film', i, 'the learning site or the storage did not take it:', type(e).__name__, getattr(e, 'code', ''), flush=True)
     if have:
         for i in call('recordings.gone', json.dumps({'films': have})) or []:
             if i in have:
-                for end in ('.mp4', '.json', '.ndjson', '.told', '.for.json'):
-                    if os.path.exists(path(i, end)): os.remove(path(i, end))
-                print('film', i, 'deleted, as the learning site asked', flush=True)
+                drop(i); print('film', i, 'deleted, as the learning site asked', flush=True)
 def write(i, rows, now=None): # rows: [[how long ago in ms, state]]
     now = int((now or time.time()) * 1000); folder()
     with open(path(i, '.ndjson'), 'a', encoding='utf-8') as f:
