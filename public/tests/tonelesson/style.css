@@ -35,3 +35,9 @@ body[data-stage="start"] #title { display: block; } body[data-stage="end"] #less
 .finale { background: rgba(27, 18, 16, .2); } .finale-card { background: var(--cream); border: 4px solid var(--ink); border-radius: 6px 11px 5px 9px; box-shadow: 5px 6px 0 var(--ink); } .fin { font-size: 28px; line-height: 1.3; font-weight: 700; margin: 6px 10px 14px; } .again-btn { background: var(--again) center / contain no-repeat; box-shadow: none; font-size: 0; } .confetti { display: none; }
 @media (max-height: 700px) and (orientation: portrait) { #lesson { grid-template-rows: 76px minmax(0, 40fr) minmax(0, 60fr); } #lesson .piece { width: 78px; height: 78px; line-height: 68px; font-size: 44px; } }
 @media (orientation: landscape) { #lesson { max-width: none; padding: 62px 24px 34px; grid-template: 64px minmax(0, 1fr) / 46% minmax(0, 1fr); gap: 0 20px; } #line { grid-column: 1 / 3; } #top { grid-area: 2 / 1; } #board { grid-area: 2 / 2; } #title { grid-area: 1 / 1 / 2 / 3; } body[data-stage="which"] #lesson { padding-bottom: 34px; } body[data-stage="which"] .replay-btn { left: 47%; bottom: 2px; width: 74px; height: 74px; } }
+/* a computer: larger words and letters, and the speaker stands under the two pictures, on the wall and not on the strip of green */
+@media (min-width: 1000px) and (min-height: 640px) {
+  #lesson { max-width: 1320px; grid-template-rows: 84px minmax(0, 1fr); } #line { font-size: 30px; } #board .name { font-size: 20px; }
+  #lesson .piece { width: 120px; height: 120px; font-size: 66px; line-height: 108px; } #lesson .ln .piece { width: 112px; height: min(112px, calc(100% - 6px)); font-size: 58px; line-height: 1; } #lesson .ln { padding-left: 92px; }
+  body[data-stage="which"] .replay-btn { left: max(25%, calc(50% - 340px)); bottom: calc(8% + 24px); width: 104px; height: 104px; margin-left: -52px; }
+}

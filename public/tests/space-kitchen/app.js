@@ -64,10 +64,11 @@ async function tell(key, live, acted) {
 // ---- Father's balloon: always on him. talk: he is speaking; rest: touch to hear it again; fail: no sound came; text: what he said, once it is done
 let size = [0, 0], talking = false;
 function speech(state, html = '') { balloon.className = state ? 'on ' + state : ''; if (!state) return; words.innerHTML = { talk: BARS, rest: BARS + AGAIN, fail: '<span class="mute">🔇</span>' + AGAIN, text: html }[state]; size = [balloon.offsetWidth, balloon.offsetHeight]; putBalloon(); }
-/** Kept off the room, where the things are: on an upright screen above it, on a wide one in the column to the right of it. The tail points at him from there. */
+/** Kept off the room, where the things are: on an upright screen above it, on a low wide one in the column to the right of it. The tail points at him from there.
+ * A computer has room above the walls: there it hangs straight over his head, clear of the row of stars in the middle. */
 function putBalloon() {
-  if (!balloon.classList.contains('on')) return; const p = room.dadHead(), [w, h] = size, tall = innerHeight > innerWidth * 1.1, S = balloon.style;
-  const X = Math.max(8, Math.min(innerWidth - w - 8, tall ? p.x - w * .4 : Math.max(p.x + 36, innerWidth * .63))), Y = tall ? Math.max(66, Math.min(p.y - h - 18, innerHeight * .275 - h)) : Math.max(62, Math.min(p.y - h * .3, 178 - h));
+  if (!balloon.classList.contains('on')) return; const p = room.dadHead(), [w, h] = size, desk = innerWidth >= 1000 && innerHeight >= 640, tall = desk || innerHeight > innerWidth * 1.1, S = balloon.style;
+  const X = Math.max(8, Math.min(innerWidth - w - 8, tall ? p.x - w * .4 : Math.max(p.x + 36, innerWidth * .63))), Y = desk ? Math.max(Math.abs(X + w / 2 - innerWidth / 2) < w / 2 + 160 ? 66 : 12, innerHeight * .15 - h) : tall ? Math.max(66, Math.min(p.y - h - 18, innerHeight * .275 - h)) : Math.max(62, Math.min(p.y - h * .3, 178 - h));
   balloon.dataset.side = tall ? 'over' : 'right'; S.left = X + 'px'; S.top = Y + 'px'; S.setProperty('--tx', Math.max(20, Math.min(w - 20, p.x - X)) + 'px'); S.setProperty('--ty', Math.max(14, Math.min(h - 14, p.y + 12 - Y)) + 'px');
 }
 async function father(l, live, html = null) {

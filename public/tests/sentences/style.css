@@ -103,3 +103,15 @@ body.game { background: #d9cfb8; color: var(--k); }
 .finale { background: #d9cfb8; } .finale-card { background: var(--w); border: 5px solid var(--k); border-radius: 6px 9px 5px 8px; box-shadow: 6px 6px 0 var(--k); }
 .again-btn { background: url(https://gamemedia.speaknigeria.org/suite/7a0b2178/sentences/art/again.webp) center / contain no-repeat; box-shadow: none; color: transparent; width: 106px; height: 106px; border-radius: 0; }
 .won { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 290px; } .won img { width: 82px; height: 82px; object-fit: contain; background: #fff; border: 4px solid var(--k); border-radius: 4px; }
+
+/* a computer: the same page, drawn larger, so that one sentence fills the screen it has */
+@media (min-width: 1000px) and (min-height: 640px) {
+  .lead { font-size: 25px; } .name p { font-size: 22px; }
+  .grid, .shelf { max-width: 1120px; } .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 18px; }
+  #say { gap: 26px; } #say .stage-card { width: clamp(200px, 36vh, 420px); } #say.long .stage-card { width: clamp(180px, 31vh, 340px); }
+  #say .sentence, #speak .sentence, .told .sentence { font-size: 42px; max-width: 1120px; } #say .sw-pic, #speak .sw-pic { width: 76px; height: 76px; }
+  #say .gloss, #speak .gloss { font-size: 23px; padding: 8px 18px; }
+  .others { gap: 18px; } .others .card { width: clamp(96px, 14vh, 150px); }
+  .told-you { font-size: 24px; } .promise { font-size: 18px; max-width: 30em; }
+  .answers { --size: min(calc((100vw - 200px) / 4), calc(100dvh - 400px), 300px); grid-template-columns: repeat(4, var(--size)); gap: 24px; }
+}
