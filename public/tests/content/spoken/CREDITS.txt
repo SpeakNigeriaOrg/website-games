@@ -1,0 +1,2 @@
+These recordings are from OpenSLR 86, "Crowdsourced high-quality Yoruba speech data set" (Google), https://www.openslr.org/86/, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Silence at both ends was cut off, the loudness was made even, and the files were made into mp3. The English translations are ours.
