@@ -1,256 +1,139 @@
 {
  "note": "Made by build.mjs. Do not edit.",
  "history": {
-  "bawo": {
-   "yo": "báwo",
-   "en": "how",
-   "kind": "seam",
+  "lo": {
+   "yo": "lo",
+   "en": "is it you",
    "of": [
     {
-     "yo": "bá",
-     "en": "to happen to do"
+     "yo": "ni",
+     "en": "is it",
+     "say": "kit:ni_to_be"
     },
     {
-     "yo": "èwo",
-     "en": "which"
+     "yo": "o",
+     "en": "you"
     }
    ],
-   "seam": [
+   "keep": [
+    0,
     2
-   ]
-  },
-  "nibo": {
-   "yo": "níbo",
-   "en": "where",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ní",
-     "en": "at",
-     "say": "kit:ni_at"
-    },
-    {
-     "yo": "ibo",
-     "en": "where"
-    }
    ],
-   "seam": [
-    2
-   ]
-  },
-  "ibeere": {
-   "yo": "ìbéèrè",
-   "en": "a question",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "bí",
-     "en": "to ask"
-    },
-    {
-     "yo": "èèrè",
-     "en": "explanation"
-    }
-   ],
-   "seam": [
-    1,
-    2
-   ]
-  },
-  "idahun": {
-   "yo": "ìdáhùn",
-   "en": "an answer",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ì",
-     "en": ""
-    },
-    {
-     "yo": "dá",
-     "en": "to give"
-    },
-    {
-     "yo": "ohùn",
-     "en": "voice",
-     "say": "kit:ohun_voice"
-    }
-   ],
-   "seam": [
-    1,
-    3
-   ]
-  },
-  "enikeni": {
-   "yo": "ẹnikẹ́ni",
-   "en": "anyone",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ẹni",
-     "en": "person",
-     "say": "kit:eni_person"
-    },
-    {
-     "yo": "kí",
-     "en": "any"
-    },
-    {
-     "yo": "ẹni",
-     "en": "person",
-     "say": "kit:eni_person"
-    }
-   ],
-   "seam": [
-    3,
-    4
-   ]
-  },
-  "ohunkohun": {
-   "yo": "ohunkóhun",
-   "en": "anything",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ohun",
-     "en": "thing"
-    },
-    {
-     "yo": "kí",
-     "en": "any"
-    },
-    {
-     "yo": "ohun",
-     "en": "thing"
-    }
-   ],
-   "seam": [
-    4,
-    5
-   ]
-  },
-  "ibikibi": {
-   "yo": "ibikíbi",
-   "en": "anywhere",
-   "kind": "seam",
-   "of": [
-    {
-     "yo": "ibi",
-     "en": "place"
-    },
-    {
-     "yo": "kí",
-     "en": "any"
-    },
-    {
-     "yo": "ibi",
-     "en": "place"
-    }
-   ],
-   "seam": [
-    3,
-    4
-   ]
+   "marks": {},
+   "how": "{ni} gives up its “i”, and its “n” becomes an “l”. In {lò ń} the same has happened to {ò}, the “you” that stands in front of {ń}."
   }
  },
  "say": {
-  "cut:e29574c8:2-2": {
-   "yo": "ló",
-   "audio": "audio/ex-e29574c8-fe80-4049-b592-118b3af87808.mp3",
-   "clip": [
-    0.8,
-    0.96
-   ]
-  },
-  "kit:ni_to_be": {
-   "yo": "ni",
-   "audio": "audio/788e9071-df8c-4ad5-be5d-bfdbc086117e.mp3"
-  },
-  "kit:beeni_yes": {
-   "yo": "bẹ́ẹ̀ni",
-   "audio": "audio/84196d2b-ea8f-4a4b-8a17-13fde6089926.mp3"
-  },
-  "kit:mama_mother": {
-   "yo": "màmá",
-   "audio": "audio/1d7b0953-8b28-4d3a-a282-c15bc3203b5a.mp3"
-  },
-  "kit:aso_cloth": {
-   "yo": "aṣọ",
-   "audio": "audio/67e9208a-b28d-48ce-b32d-12a406c19082.mp3"
-  },
-  "kit:bata_shoe": {
-   "yo": "bàtà",
-   "audio": "audio/435fb847-a9e9-4896-9198-b9010f5cbf61.mp3"
-  },
-  "kit:isu_yam": {
-   "yo": "iṣu",
-   "audio": "audio/fa447583-1d7d-4f9c-a701-b9cee7974952.mp3"
-  },
-  "kit:oja_market": {
-   "yo": "ọjà",
-   "audio": "audio/7d32f3ee-bc77-4de6-9c57-97c5ecf970ee.mp3"
-  },
-  "cut:2c4d6718:1-1": {
-   "yo": "ra",
-   "audio": "audio/ex-2c4d6718-7254-461c-8e05-9fa0e52b1fc8.mp3",
-   "clip": [
-    0.51,
-    0.75
-   ]
-  },
-  "kit:ra_buy": {
-   "yo": "rà",
-   "audio": "audio/78948508-5ae9-4017-84b8-665a0771f374.mp3"
-  },
-  "kit:ni_at": {
-   "yo": "ní",
-   "audio": "audio/547f43ed-cd72-436b-a27b-bd472bd6b73d.mp3"
-  },
-  "kit:wa_come": {
-   "yo": "wá",
-   "audio": "audio/1d802d4e-4ff9-4cb8-8bcd-29697e2ee2cf.mp3"
-  },
-  "ex:6bd1161f": {
-   "yo": "Àlejò kan wá sí ilé wa.",
-   "en": "A visitor came to our house.",
-   "audio": "audio/ex-6bd1161f-aea2-4083-a9dc-6d20ccca132e.mp3",
+  "ex:6fa48926": {
+   "yo": "Ṣé o ti jẹun? Bẹ́ẹ̀ni, mo ti jẹun.",
+   "en": "Have you eaten? Yes, I have eaten.",
+   "audio": "audio/ex-6fa48926-e2a9-45b9-9fb6-cd65106e0567.mp3",
    "at": [
     0.01,
-    0.48,
-    0.64,
-    0.91,
-    1.15,
-    1.51
+    0.62,
+    0.9,
+    1.06,
+    1.98,
+    3.24,
+    3.62,
+    3.85
    ],
-   "end": 1.74
+   "end": 4.55
   },
-  "ex:a2921261": {
-   "yo": "Mo fẹ́ mu omi.",
-   "en": "I want to drink water.",
-   "audio": "audio/ex-a2921261-9a83-4eee-9e8e-8de75b6b558d.mp3",
+  "half:6fa48926:ask": {
+   "yo": "Ṣé o ti jẹun",
+   "audio": "audio/ex-6fa48926-e2a9-45b9-9fb6-cd65106e0567.mp3",
+   "clip": [
+    0,
+    2
+   ]
+  },
+  "half:6fa48926:yes": {
+   "yo": "Bẹ́ẹ̀ni, mo ti jẹun",
+   "audio": "audio/ex-6fa48926-e2a9-45b9-9fb6-cd65106e0567.mp3",
+   "clip": [
+    2.03,
+    4.57
+   ]
+  },
+  "ex:9dcaf2b0": {
+   "yo": "Ṣé ó wà nílé? Rárá, kò sí nílé.",
+   "en": "Is he/she at home? No, he/she isn't at home.",
+   "audio": "audio/ex-9dcaf2b0-66ef-43e7-b11b-69788e24a477.mp3",
    "at": [
-    0.34,
-    0.63,
-    0.87,
-    0.95
+    0.01,
+    0.33,
+    0.6,
+    0.83,
+    1.37,
+    2.16,
+    2.29,
+    2.51
+   ],
+   "end": 3.37
+  },
+  "half:9dcaf2b0:ask": {
+   "yo": "Ṣé ó wà nílé",
+   "audio": "audio/ex-9dcaf2b0-66ef-43e7-b11b-69788e24a477.mp3",
+   "clip": [
+    0,
+    1.4
+   ]
+  },
+  "half:9dcaf2b0:no": {
+   "yo": "Rárá, kò sí nílé",
+   "audio": "audio/ex-9dcaf2b0-66ef-43e7-b11b-69788e24a477.mp3",
+   "clip": [
+    1.4,
+    3.39
+   ]
+  },
+  "ex:b52f48dd": {
+   "yo": "Ebi ń pa mí.",
+   "en": "I am hungry.",
+   "audio": "audio/ex-b52f48dd-a8ea-49de-8e6d-312629993bbd.mp3",
+   "at": [
+    0.09,
+    0.45,
+    0.56,
+    0.75
+   ],
+   "end": 0.93
+  },
+  "ex:5c310a40": {
+   "yo": "Ǹlẹ́, ṣé àlàáfíà ni?",
+   "en": "Hi, is everything alright?",
+   "audio": "audio/ex-5c310a40-4fc6-46a1-9fd8-db5591c3b568.mp3",
+   "at": [
+    0.01,
+    0.97,
+    1.91,
+    2.93
+   ],
+   "end": 3.62
+  },
+  "ex:2f0e13b9": {
+   "yo": "Mo wà dáadáa.",
+   "en": "I am fine.",
+   "audio": "audio/ex-2f0e13b9-044d-403b-9210-4ec1f716d297.mp3",
+   "at": [
+    0.09,
+    0.41,
+    0.63
    ],
    "end": 1.32
   },
-  "ex:6128c040": {
-   "yo": "Èyí ni ìwé mi.",
-   "en": "This is my book.",
-   "audio": "audio/ex-6128c040-533a-4c4a-934b-8f069cb2a52d.mp3",
+  "ex:c22866b2": {
+   "yo": "Èwo ni o fẹ́?",
+   "en": "Which one do you want?",
+   "audio": "audio/ex-c22866b2-c582-4f7f-9cc4-1c05fa12fc77.mp3",
    "at": [
-    0.08,
-    0.47,
-    0.67,
-    0.95
+    0.01,
+    0.48,
+    1,
+    1.24
    ],
-   "end": 1.1
+   "end": 1.98
   },
   "ex:b4b933f9": {
    "yo": "Orúnkún mi ń dùn mí.",
@@ -265,682 +148,513 @@
    ],
    "end": 1.56
   },
-  "kit:gba_to_take": {
-   "yo": "gbà",
-   "audio": "audio/955289bd-82ac-46a6-bbc3-249b32bf6dfc.mp3"
-  },
-  "kit:esi_answer": {
-   "yo": "èsì",
-   "audio": "audio/7a3c1f93-011e-4364-9f5c-64c8ee0ec7b4.mp3"
-  },
-  "ex:c068018d": {
-   "yo": "Asọ̀rọ̀mágbèsì wà lórí tábìlì.",
-   "en": "The radio is on the table.",
-   "audio": "audio/ex-c068018d-c403-4fe6-b10c-30d40943433e.mp3",
+  "ex:5f1d993d": {
+   "yo": "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?",
+   "en": "How can I help you?",
+   "audio": "audio/ex-5f1d993d-62f8-4ea2-9188-31dac66a7216.mp3",
    "at": [
     0.01,
-    0.99,
-    1.19,
-    1.51
+    0.69,
+    0.82,
+    1.01,
+    1.24,
+    1.42,
+    1.59,
+    1.76
    ],
-   "end": 2
+   "end": 2.47
   },
-  "kit:ohun_voice": {
-   "yo": "ohùn",
-   "audio": "audio/c803e7ab-b536-4ea6-9f38-eefd35076753.mp3"
+  "kit:ni_to_be": {
+   "yo": "ni",
+   "audio": "audio/788e9071-df8c-4ad5-be5d-bfdbc086117e.mp3"
   },
-  "kit:eni_person": {
-   "yo": "ẹni",
-   "audio": "audio/2933a9a5-5f4c-4de7-9371-ecce996ccb7b.mp3"
-  },
-  "ex:3ae3aaca": {
-   "yo": "Ajá náà ń sùn",
-   "en": "The dog is sleeping",
-   "audio": "audio/ex-3ae3aaca-ef07-484d-883c-3296f6ac5d63.mp3",
+  "ex:2d1be7b3": {
+   "yo": "Ẹni tó bá ṣiṣẹ́ takuntakun yóò ṣàṣeyọrí.",
+   "en": "Whoever works hard will succeed.",
+   "audio": "audio/ex-2d1be7b3-bc1d-49c5-861d-db68a5fcf585.mp3",
    "at": [
-    0.08,
+    0.2,
     0.57,
-    0.88,
-    0.97
+    0.73,
+    0.93,
+    1.3,
+    2.01,
+    2.33
    ],
-   "end": 1.32
+   "end": 3.2
   },
-  "ex:8eeb00ae": {
-   "yo": "Ìwé mi wà lórí tábìlì.",
-   "en": "My book is on the table.",
-   "audio": "audio/ex-8eeb00ae-ec8b-47c0-870e-45105c728b82.mp3",
+  "ex:5b168451": {
+   "yo": "Má ṣe gba ohun tí kì í ṣe tìẹ.",
+   "en": "Do not take what does not belong to you.",
+   "audio": "audio/ex-5b168451-5d40-4ca8-a682-5df659209ca0.mp3",
    "at": [
     0.01,
     0.36,
-    0.51,
-    0.75,
-    1.05
+    0.61,
+    1.28,
+    1.64,
+    1.83,
+    2.03,
+    2.08,
+    2.35
    ],
-   "end": 1.54
+   "end": 2.75
   },
-  "ex:560582cc": {
-   "yo": "Ilẹ̀kùn náà tì pa",
-   "en": "The door is firmly shut.",
-   "audio": "audio/ex-560582cc-dc5d-4d43-a263-6d32b300c1ce.mp3",
+  "ex:8f385588": {
+   "yo": "Ó sun ẹkún nígbà tí ó gbọ́ ìròyìn náà.",
+   "en": "He/She cried when he/she heard the news.",
+   "audio": "audio/ex-8f385588-9cae-4ce6-b7b8-9dff127fd0bb.mp3",
    "at": [
-    0.06,
-    0.56,
-    0.93,
-    1.26
-   ],
-   "end": 1.54
-  },
-  "ex:32259ff9": {
-   "yo": "Ọmọ náà ń ṣeré.",
-   "en": "The child is playing.",
-   "audio": "audio/ex-32259ff9-ba6e-428f-9aec-9149f0214dd5.mp3",
-   "at": [
-    0.01,
+    0.15,
     0.35,
-    0.55,
-    0.63
+    0.61,
+    1.3,
+    1.75,
+    1.83,
+    2.09,
+    2.58,
+    3.09
    ],
-   "end": 1.07
+   "end": 3.46
   },
-  "ex:a57f0451": {
-   "yo": "Màmá wà ní ilé ìdáná.",
-   "en": "Mummy is in the kitchen.",
-   "audio": "audio/ex-a57f0451-1bc7-40bf-b2fc-0427a266a7ff.mp3",
+  "ex:38166aa1": {
+   "yo": "Báwo ni iṣẹ́ ṣe ń lọ?",
+   "en": "How is work going?",
+   "audio": "audio/ex-38166aa1-c6af-497d-8760-7dff771ae84e.mp3",
    "at": [
-    0.01,
-    0.26,
-    0.47,
-    0.9,
-    1.29
+    0.03,
+    0.59,
+    0.73,
+    1.23,
+    1.48,
+    1.63
    ],
-   "end": 1.78
+   "end": 1.97
   }
  },
- "wall": {
-  "who": [
-   {
-    "yo": "Màmá",
-    "en": "mother",
-    "say": "kit:mama_mother",
-    "name": "Mother"
-   },
-   {
-    "yo": "Bàbá",
-    "en": "father",
-    "name": "Father"
-   },
-   {
-    "yo": "Adé",
-    "en": "a boy’s name",
-    "name": "Ade"
-   }
-  ],
-  "what": [
-   {
-    "yo": "aṣọ",
-    "en": "cloth",
-    "say": "kit:aso_cloth",
-    "name": "cloth"
-   },
-   {
-    "yo": "bàtà",
-    "en": "shoes",
-    "say": "kit:bata_shoe",
-    "name": "shoes"
-   },
-   {
-    "yo": "iṣu",
-    "en": "yam",
-    "say": "kit:isu_yam",
-    "name": "yam"
-   }
-  ],
-  "where": [
-   {
-    "yo": "ọjà",
-    "en": "market",
-    "say": "kit:oja_market",
-    "name": "at the market"
-   },
-   {
-    "yo": "Ìbàdàn",
-    "en": "a city",
-    "name": "in Ibadan"
-   },
-   {
-    "yo": "Èkó",
-    "en": "Lagos",
-    "name": "in Lagos"
-   }
-  ],
-  "small": {
-   "bought": {
-    "yo": "ra",
-    "en": "bought",
-    "say": "cut:2c4d6718:1-1"
-   },
-   "gone": {
-    "yo": "rà",
-    "en": "bought",
-    "say": "kit:ra_buy"
-   },
-   "at": {
-    "yo": "ní",
-    "en": "at, in",
-    "say": "kit:ni_at"
-   },
-   "lo": {
-    "yo": "ló",
-    "en": "it is that",
-    "say": "cut:e29574c8:2-2"
-   },
-   "ni": {
-    "yo": "ni",
-    "en": "is it that",
-    "say": "kit:ni_to_be"
-   },
-   "from": {
-    "yo": "ti",
-    "en": "there"
-   },
-   "ta": {
-    "yo": "Ta",
-    "en": "who"
-   },
-   "ki": {
-    "yo": "Kí",
-    "en": "what"
-   },
-   "nibo": {
-    "yo": "Níbo",
-    "en": "where"
-   }
-  }
- },
- "came": {
-  "yes": {
-   "en": "He came.",
-   "words": [
-    {
-     "yo": "Olú",
-     "en": "a man’s name"
-    },
-    {
-     "yo": "wá",
-     "en": "came",
-     "say": "kit:wa_come"
-    }
-   ]
-  },
-  "sure": {
-   "en": "Yes, he came.",
-   "words": [
-    {
-     "yo": "Bẹ́ẹ̀ni",
-     "en": "yes",
-     "say": "kit:beeni_yes"
-    }
-   ]
-  },
-  "no": {
-   "en": "No.",
-   "words": [
-    {
-     "yo": "Rárá",
-     "en": "no"
-    }
-   ]
-  },
-  "ask": [
-   {
-    "en": "Did he come?",
-    "words": [
-     {
-      "yo": "Ṣé",
-      "en": "is it so?"
-     },
-     {
-      "yo": "Olú",
-      "en": "a man’s name"
-     },
-     {
-      "yo": "wá",
-      "en": "came",
-      "say": "kit:wa_come"
-     }
-    ]
-   },
-   {
-    "en": "Did he come?",
-    "words": [
-     {
-      "yo": "Olú",
-      "en": "a man’s name"
-     },
-     {
-      "yo": "wá",
-      "en": "came",
-      "say": "kit:wa_come"
-     },
-     {
-      "yo": "bí",
-      "en": "is it so?"
-     }
-    ]
-   },
-   {
-    "en": "Did he come?",
-    "words": [
-     {
-      "yo": "Ṣé",
-      "en": "is it so?"
-     },
-     {
-      "yo": "Olú",
-      "en": "a man’s name"
-     },
-     {
-      "yo": "wá",
-      "en": "came",
-      "say": "kit:wa_come"
-     },
-     {
-      "yo": "bí",
-      "en": "is it so?"
-     }
-    ]
-   }
-  ]
- },
- "gate": [
-  {
-   "pic": "dog",
-   "plain": {
-    "en": "The dog is sleeping.",
-    "words": [
-     {
-      "yo": "Ajá",
-      "en": "dog"
-     },
-     {
-      "yo": "náà",
-      "en": "the"
-     },
-     {
-      "yo": "ń",
-      "en": "-ing"
-     },
-     {
-      "yo": "sùn",
-      "en": "sleep"
-     }
-    ],
-    "say": "ex:3ae3aaca"
-   },
-   "ask": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Ṣé",
-      "en": ""
-     },
-     {
-      "yo": "ajá",
-      "en": ""
-     },
-     {
-      "yo": "náà",
-      "en": ""
-     },
-     {
-      "yo": "ń",
-      "en": ""
-     },
-     {
-      "yo": "sùn",
-      "en": ""
-     }
-    ]
-   },
-   "yes": "The dog is sleeping.",
-   "no": "The dog is awake."
-  },
-  {
-   "pic": "book",
-   "plain": {
-    "en": "My book is on the table.",
-    "words": [
-     {
-      "yo": "Ìwé",
-      "en": "book"
-     },
-     {
-      "yo": "mi",
-      "en": "my"
-     },
-     {
-      "yo": "wà",
-      "en": "is"
-     },
-     {
-      "yo": "lórí",
-      "en": "on top of"
-     },
-     {
-      "yo": "tábìlì",
-      "en": "table"
-     }
-    ],
-    "say": "ex:8eeb00ae"
-   },
-   "ask": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Ṣé",
-      "en": ""
-     },
-     {
-      "yo": "ìwé",
-      "en": ""
-     },
-     {
-      "yo": "mi",
-      "en": ""
-     },
-     {
-      "yo": "wà",
-      "en": ""
-     },
-     {
-      "yo": "lórí",
-      "en": ""
-     },
-     {
-      "yo": "tábìlì",
-      "en": ""
-     }
-    ]
-   },
-   "yes": "My book is on the table.",
-   "no": "The book is not on the table."
-  },
-  {
-   "pic": "door",
-   "plain": {
-    "en": "The door is shut.",
-    "words": [
-     {
-      "yo": "Ilẹ̀kùn",
-      "en": "door"
-     },
-     {
-      "yo": "náà",
-      "en": "the"
-     },
-     {
-      "yo": "tì",
-      "en": "shut"
-     },
-     {
-      "yo": "pa",
-      "en": "tight"
-     }
-    ],
-    "say": "ex:560582cc"
-   },
-   "ask": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Ṣé",
-      "en": ""
-     },
-     {
-      "yo": "ilẹ̀kùn",
-      "en": ""
-     },
-     {
-      "yo": "náà",
-      "en": ""
-     },
-     {
-      "yo": "tì",
-      "en": ""
-     },
-     {
-      "yo": "pa",
-      "en": ""
-     }
-    ]
-   },
-   "yes": "The door is shut.",
-   "no": "The door is open."
-  },
-  {
-   "pic": "child",
-   "plain": {
-    "en": "The child is playing.",
-    "words": [
-     {
-      "yo": "Ọmọ",
-      "en": "child"
-     },
-     {
-      "yo": "náà",
-      "en": "the"
-     },
-     {
-      "yo": "ń",
-      "en": "-ing"
-     },
-     {
-      "yo": "ṣeré",
-      "en": "play"
-     }
-    ],
-    "say": "ex:32259ff9"
-   },
-   "ask": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Ṣé",
-      "en": ""
-     },
-     {
-      "yo": "ọmọ",
-      "en": ""
-     },
-     {
-      "yo": "náà",
-      "en": ""
-     },
-     {
-      "yo": "ń",
-      "en": ""
-     },
-     {
-      "yo": "ṣeré",
-      "en": ""
-     }
-    ]
-   },
-   "yes": "The child is playing.",
-   "no": "The child is not playing."
-  },
-  {
-   "pic": "kitchen",
-   "plain": {
-    "en": "Mother is in the kitchen.",
-    "words": [
-     {
-      "yo": "Màmá",
-      "en": "mother"
-     },
-     {
-      "yo": "wà",
-      "en": "is"
-     },
-     {
-      "yo": "ní",
-      "en": "in"
-     },
-     {
-      "yo": "ilé",
-      "en": "house"
-     },
-     {
-      "yo": "ìdáná",
-      "en": "cooking"
-     }
-    ],
-    "say": "ex:a57f0451"
-   },
-   "ask": {
-    "en": "",
-    "words": [
-     {
-      "yo": "Ṣé",
-      "en": ""
-     },
-     {
-      "yo": "màmá",
-      "en": ""
-     },
-     {
-      "yo": "wà",
-      "en": ""
-     },
-     {
-      "yo": "ní",
-      "en": ""
-     },
-     {
-      "yo": "ilé",
-      "en": ""
-     },
-     {
-      "yo": "ìdáná",
-      "en": ""
-     }
-    ]
-   },
-   "yes": "Mother is in the kitchen.",
-   "no": "Nobody is in the kitchen."
-  }
- ],
- "moments": {
-  "who": [
-   {
-    "t": "The door",
-    "pic": "door",
-    "act": "Open the door",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "Who are you?",
+ "talk": {
+  "gate": {
+   "aunt": {
+    "q": {
+     "en": "Have you eaten?",
      "words": [
       {
-       "yo": "Ìwọ",
+       "yo": "Ṣé",
+       "en": "is it so?"
+      },
+      {
+       "yo": "o",
        "en": "you"
       },
       {
-       "yo": "ta",
-       "en": "who"
+       "yo": "ti",
+       "en": "already"
       },
       {
-       "yo": "ni",
-       "en": "is"
-      }
-     ]
-    },
-    "then": {
-     "en": "A visitor came to our house.",
-     "words": [
-      {
-       "yo": "Àlejò",
-       "en": "visitor"
-      },
-      {
-       "yo": "kan",
-       "en": "one"
-      },
-      {
-       "yo": "wá",
-       "en": "came"
-      },
-      {
-       "yo": "sí",
-       "en": "to"
-      },
-      {
-       "yo": "ilé",
-       "en": "house"
-      },
-      {
-       "yo": "wa",
-       "en": "our"
+       "yo": "jẹun",
+       "en": "eat a meal"
       }
      ],
-     "say": "ex:6bd1161f"
-    }
+     "say": "half:6fa48926:ask"
+    },
+    "a": [
+     {
+      "row": {
+       "en": "I haven’t eaten yet.",
+       "words": [
+        {
+         "yo": "Mi",
+         "en": "I"
+        },
+        {
+         "yo": "ò",
+         "en": "not"
+        },
+        {
+         "yo": "tíì",
+         "en": "yet"
+        },
+        {
+         "yo": "jẹun",
+         "en": "eat a meal"
+        }
+       ]
+      },
+      "kind": "no",
+      "says": "You say no to all of it. She rubs out her drawing and goes to find you some food."
+     },
+     {
+      "row": {
+       "en": "I am hungry.",
+       "words": [
+        {
+         "yo": "Ebi",
+         "en": "hunger"
+        },
+        {
+         "yo": "ń",
+         "en": "-ing"
+        },
+        {
+         "yo": "pa",
+         "en": "kills"
+        },
+        {
+         "yo": "mí",
+         "en": "me"
+        }
+       ],
+       "say": "ex:b52f48dd"
+      },
+      "kind": "no",
+      "says": "So you have not eaten. She rubs out her drawing and goes to find you some food."
+     }
+    ]
    },
-   {
-    "t": "The cup",
-    "pic": "cup",
-    "act": "Hold out the cup",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "What do you want?",
+   "man": {
+    "q": {
+     "en": "What food did you eat?",
      "words": [
       {
-       "yo": "Kí",
-       "en": "what"
+       "yo": "Oúnjẹ",
+       "en": "food"
+      },
+      {
+       "yo": "wo",
+       "en": "which"
       },
       {
        "yo": "lo",
-       "en": "is it that you"
+       "en": "is it you"
       },
       {
-       "yo": "fẹ́",
-       "en": "want"
+       "yo": "jẹ",
+       "en": "ate"
       }
      ]
     },
-    "then": {
-     "en": "I want to drink water.",
+    "a": [
+     {
+      "row": {
+       "en": "I haven’t eaten yet.",
+       "words": [
+        {
+         "yo": "Mi",
+         "en": "I"
+        },
+        {
+         "yo": "ò",
+         "en": "not"
+        },
+        {
+         "yo": "tíì",
+         "en": "yet"
+        },
+        {
+         "yo": "jẹun",
+         "en": "eat a meal"
+        }
+       ]
+      },
+      "kind": "miss",
+      "says": "He asked for a dish, and you have no dish to give him. What he thought was wrong."
+     },
+     {
+      "row": {
+       "en": "I am hungry.",
+       "words": [
+        {
+         "yo": "Ebi",
+         "en": "hunger"
+        },
+        {
+         "yo": "ń",
+         "en": "-ing"
+        },
+        {
+         "yo": "pa",
+         "en": "kills"
+        },
+        {
+         "yo": "mí",
+         "en": "me"
+        }
+       ],
+       "say": "ex:b52f48dd"
+      },
+      "kind": "miss",
+      "says": "This does not tell him what you ate. What he thought was wrong."
+     }
+    ]
+   }
+  },
+  "door": {
+   "you": {
+    "tab": "You",
+    "q": {
+     "en": "Hello, is all well?",
      "words": [
       {
-       "yo": "Mo",
-       "en": "I"
+       "yo": "Ǹlẹ́",
+       "en": "hello"
+      },
+      {
+       "yo": "ṣé",
+       "en": "is it so?"
+      },
+      {
+       "yo": "àlàáfíà",
+       "en": "peace"
+      },
+      {
+       "yo": "ni",
+       "en": "is it"
+      }
+     ],
+     "say": "ex:5c310a40"
+    },
+    "a": [
+     {
+      "row": {
+       "en": "I am fine.",
+       "words": [
+        {
+         "yo": "Mo",
+         "en": "I"
+        },
+        {
+         "yo": "wà",
+         "en": "am"
+        },
+        {
+         "yo": "dáadáa",
+         "en": "well"
+        }
+       ],
+       "say": "ex:2f0e13b9"
+      },
+      "kind": "yes",
+      "says": "He thought that you were well. You only have to agree."
+     }
+    ]
+   },
+   "father": {
+    "tab": "Your father",
+    "q": {
+     "en": "And your father?",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "ńkọ́",
+       "en": "how is?"
+      }
+     ]
+    },
+    "a": [
+     {
+      "row": {
+       "en": "They are fine.",
+       "words": [
+        {
+         "yo": "Wọ́n",
+         "en": "they"
+        },
+        {
+         "yo": "wà",
+         "en": "are"
+        },
+        {
+         "yo": "dáadáa",
+         "en": "well"
+        }
+       ]
+      },
+      "kind": "yes",
+      "says": "Your father is well too."
+     }
+    ]
+   },
+   "mother": {
+    "tab": "Your mother",
+    "q": {
+     "en": "And your mother?",
+     "words": [
+      {
+       "yo": "Ìyá",
+       "en": "mother"
+      },
+      {
+       "yo": "ńkọ́",
+       "en": "how is?"
+      }
+     ]
+    },
+    "a": [
+     {
+      "row": {
+       "en": "They are fine.",
+       "words": [
+        {
+         "yo": "Wọ́n",
+         "en": "they"
+        },
+        {
+         "yo": "wà",
+         "en": "are"
+        },
+        {
+         "yo": "dáadáa",
+         "en": "well"
+        }
+       ]
+      },
+      "kind": "yes",
+      "says": "So is your mother."
+     }
+    ]
+   }
+  },
+  "bowls": {
+   "which": {
+    "q": {
+     "en": "Which one do you want?",
+     "words": [
+      {
+       "yo": "Èwo",
+       "en": "which one"
+      },
+      {
+       "yo": "ni",
+       "en": "is it"
+      },
+      {
+       "yo": "o",
+       "en": "you"
       },
       {
        "yo": "fẹ́",
        "en": "want"
-      },
-      {
-       "yo": "mu",
-       "en": "drink"
-      },
-      {
-       "yo": "omi",
-       "en": "water"
       }
      ],
-     "say": "ex:a2921261"
-    }
-   },
-   {
-    "t": "The book",
-    "pic": "book",
-    "act": "Ask him to step aside",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "Where is my book?",
+     "say": "ex:c22866b2"
+    },
+    "a": [
+     {
+      "row": {
+       "en": "I want pounded yam.",
+       "words": [
+        {
+         "yo": "Iyán",
+         "en": "pounded yam"
+        },
+        {
+         "yo": "ni",
+         "en": "is it"
+        },
+        {
+         "yo": "mo",
+         "en": "I"
+        },
+        {
+         "yo": "fẹ́",
+         "en": "want"
+        }
+       ]
+      },
+      "kind": "fit",
+      "says": "The bowl of pounded yam goes into the hole."
+     },
+     {
+      "row": {
+       "en": "I want rice.",
+       "words": [
+        {
+         "yo": "Ìrẹsì",
+         "en": "rice"
+        },
+        {
+         "yo": "ni",
+         "en": "is it"
+        },
+        {
+         "yo": "mo",
+         "en": "I"
+        },
+        {
+         "yo": "fẹ́",
+         "en": "want"
+        }
+       ]
+      },
+      "kind": "fit",
+      "says": "The rice goes into the hole."
+     }
+    ]
+   }
+  },
+  "mat": {
+   "spoons": {
+    "tab": "Uncle",
+    "q": {
+     "en": "How many spoons have you got?",
      "words": [
       {
-       "yo": "Ìwé",
-       "en": "book"
+       "yo": "Ṣíbí",
+       "en": "spoon"
+      },
+      {
+       "yo": "mélòó",
+       "en": "how many"
+      },
+      {
+       "yo": "lo",
+       "en": "is it you"
+      },
+      {
+       "yo": "ní",
+       "en": "have"
+      }
+     ]
+    },
+    "a": [
+     {
+      "row": {
+       "en": "I have two spoons.",
+       "words": [
+        {
+         "yo": "Mo",
+         "en": "I"
+        },
+        {
+         "yo": "ní",
+         "en": "have"
+        },
+        {
+         "yo": "ṣíbí",
+         "en": "spoon"
+        },
+        {
+         "yo": "méjì",
+         "en": "two"
+        }
+       ]
+      },
+      "kind": "fit",
+      "says": "He knows that you have spoons. Only the number was missing."
+     }
+    ]
+   },
+   "cup": {
+    "tab": "Ṣadé’s cup",
+    "q": {
+     "en": "Where is my cup?",
+     "words": [
+      {
+       "yo": "Ife",
+       "en": "cup"
       },
       {
        "yo": "mi",
@@ -952,114 +666,50 @@
       }
      ]
     },
-    "then": {
-     "en": "This is my book.",
-     "words": [
-      {
-       "yo": "Èyí",
-       "en": "this"
-      },
-      {
-       "yo": "ni",
-       "en": "is"
-      },
-      {
-       "yo": "ìwé",
-       "en": "book"
-      },
-      {
-       "yo": "mi",
-       "en": "my"
-      }
-     ],
-     "say": "ex:6128c040"
-    }
-   }
-  ],
-  "count": [
-   {
-    "t": "The books",
-    "pic": "books",
-    "act": "Take the cloth away",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "How many books are on the table?",
-     "words": [
-      {
-       "yo": "Ìwé",
-       "en": "book"
-      },
-      {
-       "yo": "mélòó",
-       "en": "how many"
-      },
-      {
-       "yo": "ló",
-       "en": "is it that it"
-      },
-      {
-       "yo": "wà",
-       "en": "is"
-      },
-      {
-       "yo": "lóríi",
-       "en": "on top"
-      },
-      {
-       "yo": "tábìlì",
-       "en": "table"
-      }
-     ]
-    },
-    "then": {
-     "en": "There are three books on the table.",
-     "words": [
-      {
-       "yo": "Ìwé",
-       "en": "book"
-      },
-      {
-       "yo": "mẹ́ta",
-       "en": "three"
-      },
-      {
-       "yo": "ló",
-       "en": "it is that it"
-      },
-      {
-       "yo": "wà",
-       "en": "is"
-      },
-      {
-       "yo": "lóríi",
-       "en": "on top"
-      },
-      {
-       "yo": "tábìlì",
-       "en": "table"
-      }
-     ]
-    }
+    "a": [
+     {
+      "t": "Show her: it is behind you",
+      "kind": "fit",
+      "says": "She knows that she had a cup a moment ago. Only its place was missing."
+     }
+    ]
    },
-   {
-    "t": "The pepper",
-    "pic": "price",
-    "act": "Pay for the pepper",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "How much is this pepper?",
+   "worms": {
+    "tab": "Ṣadé and your plate",
+    "q": {
+     "en": "What is this you’re eating that looks like worms?",
      "words": [
       {
-       "yo": "Eélòó",
-       "en": "how much"
+       "yo": "Kí",
+       "en": "what"
       },
       {
-       "yo": "ni",
-       "en": "is"
+       "yo": "lò",
+       "en": "is it you"
       },
       {
-       "yo": "ata",
-       "en": "pepper"
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "jẹ",
+       "en": "eat"
+      },
+      {
+       "yo": "tó",
+       "en": "that"
+      },
+      {
+       "yo": "dà",
+       "en": "looks"
+      },
+      {
+       "yo": "bí",
+       "en": "like"
+      },
+      {
+       "yo": "aràn",
+       "en": "worm"
       },
       {
        "yo": "yìí",
@@ -1067,192 +717,278 @@
       }
      ]
     },
-    "then": {
-     "en": "It is twenty naira.",
-     "words": [
-      {
-       "yo": "Ogúnun",
-       "en": "twenty"
-      },
-      {
-       "yo": "náírà",
-       "en": "naira"
-      },
-      {
-       "yo": "ni",
-       "en": "it is"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The cloth",
-    "pic": "cloth",
-    "act": "Pull out the black one",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "Which cloth do you want to buy?",
-     "words": [
-      {
-       "yo": "Aṣọ",
-       "en": "cloth"
-      },
-      {
-       "yo": "wo",
-       "en": "which"
-      },
-      {
-       "yo": "lẹ",
-       "en": "is it that you"
-      },
-      {
-       "yo": "fẹ́",
-       "en": "want"
-      },
-      {
-       "yo": "rà",
-       "en": "buy"
-      }
-     ]
-    },
-    "then": {
-     "en": "I want the black one.",
-     "words": [
-      {
-       "yo": "Dúdú",
-       "en": "black"
-      },
-      {
-       "yo": "ni",
-       "en": "it is that"
-      },
-      {
-       "yo": "mo",
-       "en": "I"
-      },
-      {
-       "yo": "fẹ́",
-       "en": "want"
-      }
-     ]
-    }
+    "a": [
+     {
+      "t": "Show her the packet",
+      "kind": "fit",
+      "says": "She can see that you are eating, and she thinks it looks like worms. Only its name was missing. It is noodles, from your bag."
+     }
+    ]
    }
-  ],
-  "how": [
-   {
-    "t": "The day",
-    "pic": "day",
-    "act": "Pull the sky along to her birthday",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "When is your birthday?",
+  },
+  "pot": {
+   "who": {
+    "tab": "Who?",
+    "q": {
+     "en": "Who broke it?",
      "words": [
       {
-       "yo": "Ọjọ́",
-       "en": "day"
+       "yo": "Ta",
+       "en": "who"
       },
       {
-       "yo": "wo",
-       "en": "which"
+       "yo": "ló",
+       "en": "is it that"
       },
       {
-       "yo": "ni",
-       "en": "is"
+       "yo": "fọ́",
+       "en": "broke"
       },
       {
-       "yo": "ọjọ́-ìbí",
-       "en": "day of birth"
-      },
-      {
-       "yo": "rẹ",
-       "en": "your"
+       "yo": "ọ",
+       "en": "it"
       }
      ]
     },
-    "then": {
-     "en": "It is tomorrow.",
+    "a": [
+     {
+      "row": {
+       "en": "It was the goat!",
+       "words": [
+        {
+         "yo": "Ewúrẹ́",
+         "en": "goat"
+        },
+        {
+         "yo": "ni",
+         "en": "it is"
+        }
+       ]
+      },
+      "kind": "fit",
+      "says": "She knows that somebody broke it. The goat fits into the hole."
+     }
+    ]
+   },
+   "you": {
+    "tab": "You?",
+    "q": {
+     "en": "Was it you who broke it?",
      "words": [
       {
-       "yo": "Ọ̀la",
-       "en": "tomorrow"
+       "yo": "Ṣé",
+       "en": "is it so?"
       },
       {
-       "yo": "ni",
-       "en": "it is"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The bicycle",
-    "pic": "bike",
-    "act": "Pull the bicycle to the market",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "How will you get to the market?",
-     "words": [
-      {
-       "yo": "Báwo",
-       "en": "how"
+       "yo": "ìwọ",
+       "en": "you"
       },
       {
        "yo": "lo",
-       "en": "is it that you"
+       "en": "is it you"
       },
       {
-       "yo": "ṣe",
-       "en": "do it"
+       "yo": "fọ́",
+       "en": "broke"
       },
       {
-       "yo": "máa",
-       "en": "will"
-      },
-      {
-       "yo": "dé",
-       "en": "reach"
-      },
-      {
-       "yo": "ọjà",
-       "en": "market"
+       "yo": "ọ",
+       "en": "it"
       }
      ]
     },
-    "then": {
-     "en": "I will ride my bicycle.",
+    "a": [
+     {
+      "row": {
+       "en": "Not me!",
+       "words": [
+        {
+         "yo": "Èmi",
+         "en": "me"
+        },
+        {
+         "yo": "kọ́",
+         "en": "it is not"
+        }
+       ]
+      },
+      "kind": "no",
+      "says": "She only thought that it might be you. You say no, and the drawing is gone."
+     }
+    ]
+   },
+   "why": {
+    "tab": "Why?",
+    "q": {
+     "en": "Why did you break it?",
      "words": [
       {
-       "yo": "Mà",
-       "en": "I will"
+       "yo": "Kí",
+       "en": "what"
       },
       {
-       "yo": "á",
-       "en": ""
+       "yo": "ló",
+       "en": "is it that"
       },
       {
-       "yo": "gun",
-       "en": "ride"
+       "yo": "dé",
+       "en": "came"
       },
       {
-       "yo": "kẹ̀kẹ́ẹ̀",
-       "en": "bicycle"
+       "yo": "tí",
+       "en": "that"
       },
       {
-       "yo": "mi",
-       "en": "my"
+       "yo": "o",
+       "en": "you"
       },
       {
-       "yo": "ni",
-       "en": "it is"
+       "yo": "fọ́",
+       "en": "broke"
+      },
+      {
+       "yo": "ọ",
+       "en": "it"
       }
      ]
-    }
+    },
+    "a": [
+     {
+      "row": {
+       "en": "I didn’t break it!",
+       "words": [
+        {
+         "yo": "Mi",
+         "en": "I"
+        },
+        {
+         "yo": "ò",
+         "en": "not"
+        },
+        {
+         "yo": "fọ́",
+         "en": "broke"
+        },
+        {
+         "yo": "ọ",
+         "en": "it"
+        }
+       ]
+      },
+      "kind": "miss",
+      "says": "She asked for your reason. You have none, because you did not do it. Then the goat comes out, and she looks at it, and then at you."
+     }
+    ]
+   }
+  },
+  "uncle": {
+   "lamp": {
+    "tab": "By the lamp",
+    "q": {
+     "en": "There’s nothing wrong, is there?",
+     "words": [
+      {
+       "yo": "Ṣé",
+       "en": "is it so?"
+      },
+      {
+       "yo": "kò",
+       "en": "not"
+      },
+      {
+       "yo": "sí",
+       "en": "there’s"
+      },
+      {
+       "yo": "nǹkan",
+       "en": "thing"
+      }
+     ]
+    },
+    "a": [
+     {
+      "row": {
+       "en": "Nothing.",
+       "words": [
+        {
+         "yo": "Kò",
+         "en": "not"
+        },
+        {
+         "yo": "sí",
+         "en": "there’s"
+        },
+        {
+         "yo": "nǹkan",
+         "en": "thing"
+        }
+       ]
+      },
+      "kind": "yes",
+      "says": "He agrees with the good thing that she said. Look at his face."
+     }
+    ]
    },
-   {
-    "t": "The knee",
-    "pic": "knee",
-    "act": "Take the cloth off the knee",
-    "undo": "Touch it to ask again",
-    "row": {
+   "later": {
+    "tab": "Later, at the water jar",
+    "q": {
+     "en": "Father, is there really nothing?",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "ṣé",
+       "en": "is it so?"
+      },
+      {
+       "yo": "kò",
+       "en": "not"
+      },
+      {
+       "yo": "sí",
+       "en": "there’s"
+      },
+      {
+       "yo": "nǹkan",
+       "en": "thing"
+      }
+     ]
+    },
+    "a": [
+     {
+      "row": {
+       "en": "My younger brother is ill.",
+       "words": [
+        {
+         "yo": "Àbúrò",
+         "en": "younger brother"
+        },
+        {
+         "yo": "mi",
+         "en": "my"
+        },
+        {
+         "yo": "ń",
+         "en": "-ing"
+        },
+        {
+         "yo": "ṣàìsàn",
+         "en": "be ill"
+        }
+       ]
+      },
+      "kind": "no",
+      "says": "Now he tells her, and he takes her hand."
+     }
+    ]
+   }
+  },
+  "trouble": {
+   "knee": {
+    "tab": "Your knee",
+    "q": {
      "en": "Why are you crying?",
      "words": [
       {
@@ -1285,389 +1021,46 @@
       }
      ]
     },
-    "then": {
-     "en": "My knee hurts.",
-     "words": [
-      {
-       "yo": "Orúnkún",
-       "en": "knee"
+    "a": [
+     {
+      "row": {
+       "en": "My knee hurts.",
+       "words": [
+        {
+         "yo": "Orúnkún",
+         "en": "knee"
+        },
+        {
+         "yo": "mi",
+         "en": "my"
+        },
+        {
+         "yo": "ń",
+         "en": "-ing"
+        },
+        {
+         "yo": "dùn",
+         "en": "hurt"
+        },
+        {
+         "yo": "mí",
+         "en": "me"
+        }
+       ],
+       "say": "ex:b4b933f9"
       },
-      {
-       "yo": "mi",
-       "en": "my"
-      },
-      {
-       "yo": "ń",
-       "en": "-ing"
-      },
-      {
-       "yo": "dùn",
-       "en": "hurt"
-      },
-      {
-       "yo": "mí",
-       "en": "me"
-      }
-     ],
-     "say": "ex:b4b933f9"
-    }
-   }
-  ],
-  "yes": [
-   {
-    "t": "The house",
-    "pic": "home",
-    "act": "Open the door",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "Is she at home?",
-     "words": [
-      {
-       "yo": "Ṣé",
-       "en": "is it so?"
-      },
-      {
-       "yo": "Ṣadé",
-       "en": "a name"
-      },
-      {
-       "yo": "wà",
-       "en": "is"
-      },
-      {
-       "yo": "nílé",
-       "en": "at home"
-      }
-     ]
-    },
-    "then": {
-     "en": "No. She has gone out.",
-     "words": [
-      {
-       "yo": "Rárá",
-       "en": "no"
-      },
-      {
-       "yo": "o",
-       "en": ""
-      },
-      {
-       "yo": "ó",
-       "en": "she"
-      },
-      {
-       "yo": "ti",
-       "en": "already"
-      },
-      {
-       "yo": "jáde",
-       "en": "went out"
-      }
-     ]
-    }
+      "kind": "fit",
+      "says": "She can see that you are crying. Only the cause was missing."
+     }
+    ]
    },
-   {
-    "t": "The night",
-    "pic": "night",
-    "act": "Take the night away",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "Did you sleep well?",
-     "words": [
-      {
-       "yo": "Ṣé",
-       "en": "is it so?"
-      },
-      {
-       "yo": "ẹ",
-       "en": "you"
-      },
-      {
-       "yo": "sùn",
-       "en": "slept"
-      },
-      {
-       "yo": "dáadáa",
-       "en": "well"
-      }
-     ]
-    },
-    "then": {
-     "en": "Yes, ma’am.",
-     "words": [
-      {
-       "yo": "Bẹ́ẹ̀",
-       "en": "yes"
-      },
-      {
-       "yo": "ni",
-       "en": ""
-      },
-      {
-       "yo": "mà",
-       "en": "ma’am"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The brother",
-    "pic": "cross",
-    "act": "Take the tray away from his face",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "Isn’t he annoyed?",
-     "words": [
-      {
-       "yo": "Ṣé",
-       "en": "is it so?"
-      },
-      {
-       "yo": "kò",
-       "en": "he is not"
-      },
-      {
-       "yo": "bínú",
-       "en": "annoyed"
-      }
-     ]
-    },
-    "then": {
-     "en": "He is not annoyed.",
-     "words": [
-      {
-       "yo": "kò",
-       "en": "he is not"
-      },
-      {
-       "yo": "bínú",
-       "en": "annoyed"
-      }
-     ]
-    }
-   }
-  ],
-  "radio": [
-   {
-    "t": "The radio",
-    "pic": "radio",
-    "act": "Turn it on",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "",
-     "words": [
-      {
-       "yo": "a",
-       "en": "one that"
-      },
-      {
-       "yo": "sọ̀rọ̀",
-       "en": "talks"
-      },
-      {
-       "yo": "má",
-       "en": "does not"
-      },
-      {
-       "yo": "gbà",
-       "en": "take",
-       "say": "kit:gba_to_take"
-      },
-      {
-       "yo": "èsì",
-       "en": "answer",
-       "say": "kit:esi_answer"
-      }
-     ],
-     "made": "asọ̀rọ̀mágbèsì",
-     "is": "a radio"
-    },
-    "then": {
-     "en": "The radio is on the table.",
-     "words": [
-      {
-       "yo": "Asọ̀rọ̀mágbèsì",
-       "en": "radio"
-      },
-      {
-       "yo": "wà",
-       "en": "is"
-      },
-      {
-       "yo": "lórí",
-       "en": "on top of"
-      },
-      {
-       "yo": "tábìlì",
-       "en": "table"
-      }
-     ],
-     "say": "ex:c068018d"
-    }
-   }
-  ],
-  "sayings": [
-   {
-    "t": "The way",
-    "pic": "way",
-    "act": "Bring her along the road",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "One who asks does not get lost.",
-     "words": [
-      {
-       "yo": "Abèèrè",
-       "en": "one who asks"
-      },
-      {
-       "yo": "kì",
-       "en": "never"
-      },
-      {
-       "yo": "í",
-       "en": ""
-      },
-      {
-       "yo": "ṣìnà",
-       "en": "misses the way"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The water pot",
-    "pic": "stream",
-    "act": "Walk on past the neighbour",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "To the farm, or to the stream?",
-     "words": [
-      {
-       "yo": "Oko",
-       "en": "farm"
-      },
-      {
-       "yo": "lò",
-       "en": "is it that you"
-      },
-      {
-       "yo": "ń",
-       "en": "-ing"
-      },
-      {
-       "yo": "lọ",
-       "en": "go"
-      },
-      {
-       "yo": "tàbí",
-       "en": "or"
-      },
-      {
-       "yo": "odò",
-       "en": "stream"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The hairdresser",
-    "pic": "vulture",
-    "act": "Bring in the next customer",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "What brings a vulture to the hairdresser?",
+   "sad": {
+    "tab": "Ṣadé’s face",
+    "q": {
+     "en": "What has happened to you?",
      "words": [
       {
        "yo": "Kí",
-       "en": "what"
-      },
-      {
-       "yo": "ni",
-       "en": "is it that"
-      },
-      {
-       "yo": "ìbá",
-       "en": "would"
-      },
-      {
-       "yo": "mú",
-       "en": "take"
-      },
-      {
-       "yo": "igún",
-       "en": "vulture"
-      },
-      {
-       "yo": "dé",
-       "en": "arrive"
-      },
-      {
-       "yo": "ọ̀dọ̀",
-       "en": "place of"
-      },
-      {
-       "yo": "onídìrí",
-       "en": "hairdresser"
-      }
-     ]
-    }
-   }
-  ],
-  "riddles": [
-   {
-    "t": "The cup of the king",
-    "pic": "fly",
-    "act": "Lift the cup",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "What drinks with the king?",
-     "words": [
-      {
-       "yo": "Kín",
-       "en": "what"
-      },
-      {
-       "yo": "ni",
-       "en": "is it that"
-      },
-      {
-       "yo": "ń",
-       "en": "-ing"
-      },
-      {
-       "yo": "bá",
-       "en": "joins"
-      },
-      {
-       "yo": "ọba",
-       "en": "king"
-      },
-      {
-       "yo": "mutí",
-       "en": "drinks"
-      }
-     ]
-    },
-    "then": {
-     "en": "It is a fly.",
-     "words": [
-      {
-       "yo": "eṣinṣin",
-       "en": "fly"
-      }
-     ]
-    }
-   },
-   {
-    "t": "The palace",
-    "pic": "rain",
-    "act": "Pull the cloud over the palace",
-    "undo": "Touch it to ask again",
-    "row": {
-     "en": "What passes the king and does not greet him?",
-     "words": [
-      {
-       "yo": "Kín",
        "en": "what"
       },
       {
@@ -1675,57 +1068,720 @@
        "en": "is it that"
       },
       {
+       "yo": "ṣe",
+       "en": "did"
+      },
+      {
+       "yo": "ọ́",
+       "en": "you"
+      }
+     ]
+    },
+    "a": [
+     {
+      "row": {
+       "en": "I am hungry.",
+       "words": [
+        {
+         "yo": "Ebi",
+         "en": "hunger"
+        },
+        {
+         "yo": "ń",
+         "en": "-ing"
+        },
+        {
+         "yo": "pa",
+         "en": "kills"
+        },
+        {
+         "yo": "mí",
+         "en": "me"
+        }
+       ],
+       "say": "ex:b52f48dd"
+      },
+      "kind": "fit",
+      "says": "Her face already said that something was wrong. Now you know what."
+     }
+    ]
+   },
+   "bucket": {
+    "tab": "The bucket",
+    "q": {
+     "en": "How can I help you?",
+     "words": [
+      {
+       "yo": "Báwo",
+       "en": "how"
+      },
+      {
+       "yo": "ni",
+       "en": "is it"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "ṣe",
+       "en": "do it"
+      },
+      {
+       "yo": "lè",
+       "en": "can"
+      },
+      {
+       "yo": "ràn",
+       "en": "help"
+      },
+      {
+       "yo": "ọ́",
+       "en": "you"
+      },
+      {
+       "yo": "lọ́wọ́",
+       "en": "by hand"
+      }
+     ],
+     "say": "ex:5f1d993d"
+    },
+    "a": [
+     {
+      "t": "Show her: take the other side",
+      "kind": "fit",
+      "says": "She has already decided to help. Only the way was missing."
+     }
+    ]
+   }
+  },
+  "when": {
+   "man": {
+    "q": {
+     "en": "When are you going back to your town?",
+     "words": [
+      {
+       "yo": "Nígbà",
+       "en": "at time"
+      },
+      {
+       "yo": "wo",
+       "en": "which"
+      },
+      {
+       "yo": "lò",
+       "en": "is it you"
+      },
+      {
        "yo": "ń",
        "en": "-ing"
       },
       {
-       "yo": "kọjá",
-       "en": "passes"
+       "yo": "padà",
+       "en": "return"
       },
       {
-       "yo": "lójúde",
-       "en": "outside the home of"
+       "yo": "lọ",
+       "en": "go"
       },
       {
-       "yo": "ọba",
-       "en": "king"
+       "yo": "sí",
+       "en": "to"
       },
       {
-       "yo": "tí",
-       "en": "that"
+       "yo": "ìlú",
+       "en": "town"
       },
       {
-       "yo": "kò",
-       "en": "does not"
-      },
-      {
-       "yo": "kí",
-       "en": "greet"
-      },
-      {
-       "yo": "ọba",
-       "en": "king"
-      },
-      {
-       "yo": "o",
-       "en": ""
+       "yo": "yín",
+       "en": "your"
       }
      ]
     },
-    "then": {
-     "en": "It is rainwater.",
+    "a": [
+     {
+      "row": {
+       "en": "It is tomorrow.",
+       "words": [
+        {
+         "yo": "Ọ̀la",
+         "en": "tomorrow"
+        },
+        {
+         "yo": "ni",
+         "en": "it is"
+        }
+       ]
+      },
+      "kind": "fit",
+      "says": "He knew that you were leaving. Now he knows the day."
+     },
+     {
+      "row": {
+       "en": "I don’t know when I will come back.",
+       "words": [
+        {
+         "yo": "Mi",
+         "en": "I"
+        },
+        {
+         "yo": "ò",
+         "en": "not"
+        },
+        {
+         "yo": "mọ",
+         "en": "know"
+        },
+        {
+         "yo": "ìgbà",
+         "en": "time"
+        },
+        {
+         "yo": "tí",
+         "en": "that"
+        },
+        {
+         "yo": "mo",
+         "en": "I"
+        },
+        {
+         "yo": "máa",
+         "en": "will"
+        },
+        {
+         "yo": "padà",
+         "en": "return"
+        },
+        {
+         "yo": "wá",
+         "en": "come"
+        }
+       ]
+      },
+      "kind": "open",
+      "says": "This answers a different question. He asked when you are leaving."
+     }
+    ]
+   },
+   "sade": {
+    "q": {
+     "en": "When will you come back?",
      "words": [
       {
-       "yo": "Àgbàrá",
-       "en": "torrent"
+       "yo": "Nígbà",
+       "en": "at time"
       },
       {
-       "yo": "òjò",
-       "en": "rain"
+       "yo": "wo",
+       "en": "which"
+      },
+      {
+       "yo": "lo",
+       "en": "is it you"
+      },
+      {
+       "yo": "máa",
+       "en": "will"
+      },
+      {
+       "yo": "padà",
+       "en": "return"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
       }
      ]
-    }
+    },
+    "a": [
+     {
+      "row": {
+       "en": "I don’t know when I will come back.",
+       "words": [
+        {
+         "yo": "Mi",
+         "en": "I"
+        },
+        {
+         "yo": "ò",
+         "en": "not"
+        },
+        {
+         "yo": "mọ",
+         "en": "know"
+        },
+        {
+         "yo": "ìgbà",
+         "en": "time"
+        },
+        {
+         "yo": "tí",
+         "en": "that"
+        },
+        {
+         "yo": "mo",
+         "en": "I"
+        },
+        {
+         "yo": "máa",
+         "en": "will"
+        },
+        {
+         "yo": "padà",
+         "en": "return"
+        },
+        {
+         "yo": "wá",
+         "en": "come"
+        }
+       ]
+      },
+      "kind": "open",
+      "says": "The day is still missing, but you did not say that she was wrong. You are coming back."
+     }
+    ]
    }
-  ]
- }
+  }
+ },
+ "lift": {
+  "say": {
+   "en": "You have eaten.",
+   "words": [
+    {
+     "yo": "O",
+     "en": "you"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "jẹun",
+     "en": "eat a meal"
+    }
+   ]
+  },
+  "ask": {
+   "en": "Have you eaten?",
+   "words": [
+    {
+     "yo": "Ṣé",
+     "en": "is it so?"
+    },
+    {
+     "yo": "o",
+     "en": "you"
+    },
+    {
+     "yo": "ti",
+     "en": "already"
+    },
+    {
+     "yo": "jẹun",
+     "en": "eat a meal"
+    }
+   ],
+   "say": "half:6fa48926:ask"
+  }
+ },
+ "riddles": [
+  {
+   "at": "fly",
+   "q": "Kín ni ń bọ́ba mutí o?",
+   "en": "What is it that drinks with the king?",
+   "a": "Eṣinṣin ni o!",
+   "is": "It is the housefly!",
+   "says": "The fly sits on the rim of the king’s cup, and nobody stops it."
+  },
+  {
+   "at": "rain",
+   "q": "Kín ni ń kọjá lẹ́kùlé ọba tí kì í kọ́ba o?",
+   "en": "What passes behind the king’s house and never greets him?",
+   "a": "Àgbàrá òjò ni o!",
+   "is": "It is rain water!",
+   "says": "The rain water rushes past the palace wall. It does not stop to greet anybody."
+  },
+  {
+   "at": "snail",
+   "q": "Ìkòkò dúdú tìdí bọ̀gbẹ́, kín ni?",
+   "en": "A black pot goes into the bush backside first. What is it?",
+   "a": "Ìgbín ni o!",
+   "is": "It is the snail!",
+   "says": "The round black pot is its shell."
+  },
+  {
+   "at": "beans",
+   "q": "Òrúkú tindítindí, Òrúkú tindì tindì, Òrúkú bígba ọmọ, gbogbo wọn ló lé tiróò o. Kín ni o?",
+   "en": "Òrúkú has two hundred children, and every one of them wears eye-black. What is it?",
+   "a": "Erèé ni o!",
+   "is": "It is beans!",
+   "says": "The pod opens. Each bean has its small black eye."
+  }
+ ],
+ "wrong": {
+  "fly": "The fly is small and bold, and it has no children here.",
+  "rain": "Rain water runs past. It does not sit down with anybody, and it is not black.",
+  "snail": "The snail is round and black, and it is very slow.",
+  "beans": "There are many beans, and they stay in their pod.",
+  "goat": "The goat goes everywhere, but it is not one of these answers."
+ },
+ "giveup": [
+  {
+   "by": "aunt",
+   "yo": "Ẹ sọ pé kùn-ún-ùn!",
+   "en": "Say “kùn-ún-ùn”!"
+  },
+  {
+   "by": "you",
+   "yo": "Kùn-ún-ùn!",
+   "en": "You say it after her."
+  },
+  {
+   "by": "crow",
+   "yo": "",
+   "en": "She crows over you."
+  },
+  {
+   "by": "you",
+   "yo": "A fara mọ́ ọn!",
+   "en": "We accept it!"
+  },
+  {
+   "by": "aunt",
+   "yo": "Eṣinṣin ni o!",
+   "en": "It is the housefly!"
+  }
+ ],
+ "hands": [
+  {
+   "ask": {
+    "en": "who",
+    "words": [
+     {
+      "yo": "ta",
+      "en": "who"
+     }
+    ]
+   },
+   "tell": {
+    "en": "the person who",
+    "words": [
+     {
+      "yo": "ẹni",
+      "en": "person"
+     },
+     {
+      "yo": "tí",
+      "en": "that"
+     }
+    ]
+   },
+   "pic": "person"
+  },
+  {
+   "ask": {
+    "en": "what",
+    "words": [
+     {
+      "yo": "kí",
+      "en": "what"
+     }
+    ]
+   },
+   "tell": {
+    "en": "the thing that",
+    "words": [
+     {
+      "yo": "ohun",
+      "en": "thing"
+     },
+     {
+      "yo": "tí",
+      "en": "that"
+     }
+    ]
+   },
+   "pic": "thing"
+  },
+  {
+   "ask": {
+    "en": "where",
+    "words": [
+     {
+      "yo": "níbo",
+      "en": "where"
+     }
+    ]
+   },
+   "tell": {
+    "en": "the place that",
+    "words": [
+     {
+      "yo": "ibi",
+      "en": "place"
+     },
+     {
+      "yo": "tí",
+      "en": "that"
+     }
+    ]
+   },
+   "pic": "place"
+  },
+  {
+   "ask": {
+    "en": "which time",
+    "words": [
+     {
+      "yo": "ìgbà",
+      "en": "time"
+     },
+     {
+      "yo": "wo",
+      "en": "which"
+     }
+    ]
+   },
+   "tell": {
+    "en": "the time that",
+    "words": [
+     {
+      "yo": "ìgbà",
+      "en": "time"
+     },
+     {
+      "yo": "tí",
+      "en": "that"
+     }
+    ]
+   },
+   "pic": "time"
+  }
+ ],
+ "fit": [
+  {
+   "q": {
+    "en": "Who ate up all the food in the bowl?",
+    "words": [
+     {
+      "yo": "Ta",
+      "en": "who"
+     },
+     {
+      "yo": "ló",
+      "en": "is it that"
+     },
+     {
+      "yo": "jẹ",
+      "en": "ate"
+     },
+     {
+      "yo": "gbogbo",
+      "en": "all"
+     },
+     {
+      "yo": "oúnjẹ",
+      "en": "food"
+     },
+     {
+      "yo": "inú",
+      "en": "inside"
+     },
+     {
+      "yo": "abọ́",
+      "en": "bowl"
+     },
+     {
+      "yo": "tán",
+      "en": "to the end"
+     }
+    ]
+   },
+   "pics": [
+    "eatenup",
+    "fullbowl",
+    "alone"
+   ],
+   "yes": "The food is gone, and there are three people who could have eaten it.",
+   "no": {
+    "fullbowl": "Here nobody has eaten anything.",
+    "alone": "Here you can see who is eating, and there is still food in the bowl."
+   }
+  },
+  {
+   "q": {
+    "en": "Why are you crying?",
+    "words": [
+     {
+      "yo": "Kí",
+      "en": "what"
+     },
+     {
+      "yo": "ló",
+      "en": "is it that"
+     },
+     {
+      "yo": "dé",
+      "en": "came"
+     },
+     {
+      "yo": "tí",
+      "en": "that"
+     },
+     {
+      "yo": "ò",
+      "en": "you"
+     },
+     {
+      "yo": "ń",
+      "en": "-ing"
+     },
+     {
+      "yo": "sunkún",
+      "en": "cry"
+     }
+    ]
+   },
+   "pics": [
+    "cries",
+    "laughs",
+    "sleeps"
+   ],
+   "yes": "Everybody can see the tears. Only the cause is missing.",
+   "no": {
+    "laughs": "Nobody is crying here.",
+    "sleeps": "Nobody is crying here."
+   }
+  },
+  {
+   "q": {
+    "en": "There’s nothing wrong, is there?",
+    "words": [
+     {
+      "yo": "Ṣé",
+      "en": "is it so?"
+     },
+     {
+      "yo": "kò",
+      "en": "not"
+     },
+     {
+      "yo": "sí",
+      "en": "there’s"
+     },
+     {
+      "yo": "nǹkan",
+      "en": "thing"
+     }
+    ]
+   },
+   "pics": [
+    "worried",
+    "bandage",
+    "nobody"
+   ],
+   "yes": "He smiles, but his eyes are worried. You do not know yet whether something is wrong.",
+   "no": {
+    "bandage": "Here you can already see that something is wrong. Ask what happened.",
+    "nobody": "There is nobody here to ask."
+   }
+  },
+  {
+   "q": {
+    "en": "Which one do you want?",
+    "words": [
+     {
+      "yo": "Èwo",
+      "en": "which one"
+     },
+     {
+      "yo": "ni",
+      "en": "is it"
+     },
+     {
+      "yo": "o",
+      "en": "you"
+     },
+     {
+      "yo": "fẹ́",
+      "en": "want"
+     }
+    ],
+    "say": "ex:c22866b2"
+   },
+   "pics": [
+    "two",
+    "one",
+    "none"
+   ],
+   "yes": "There are two bowls, so there is something to choose.",
+   "no": {
+    "one": "With one bowl there is nothing to choose.",
+    "none": "The tray is empty."
+   }
+  },
+  {
+   "q": {
+    "en": "Where is my cup?",
+    "words": [
+     {
+      "yo": "Ife",
+      "en": "cup"
+     },
+     {
+      "yo": "mi",
+      "en": "my"
+     },
+     {
+      "yo": "dà",
+      "en": "where is it?"
+     }
+    ]
+   },
+   "pics": [
+    "seeks",
+    "drinks",
+    "shelf"
+   ],
+   "yes": "She has the jug in her hand, and the cup that she had is gone.",
+   "no": {
+    "drinks": "She has her cup in her hand.",
+    "shelf": "The cups are all there, and nobody is looking for one."
+   }
+  },
+  {
+   "q": {
+    "en": "Is she at home?",
+    "words": [
+     {
+      "yo": "Ṣé",
+      "en": "is it so?"
+     },
+     {
+      "yo": "ó",
+      "en": "she"
+     },
+     {
+      "yo": "wà",
+      "en": "is"
+     },
+     {
+      "yo": "nílé",
+      "en": "at home"
+     }
+    ],
+    "say": "half:9dcaf2b0:ask"
+   },
+   "pics": [
+    "visitor",
+    "hug",
+    "together"
+   ],
+   "yes": "The door is shut, and the visitor does not know who is inside.",
+   "no": {
+    "hug": "The visitor can see her already.",
+    "together": "They are already sitting together."
+   }
+  }
+ ]
 }

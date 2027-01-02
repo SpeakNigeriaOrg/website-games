@@ -152,11 +152,17 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
 .top .aloud { margin: .2em 0; font-size: 1.25rem; } .top .aloud b { color: #a3281f; }
 
 /* what this page adds to ../greetings/page.css */
-.look button[data-t=pull] { cursor: grab; } .look button[data-t=pull]:active { cursor: grabbing; }
-#lamp-tells > div { white-space: normal; }
-#gate-says { min-height: 1.6em; }
-main .answer .picks { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; } main .answer .picks button { flex: 1; margin: 0; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; }
-main .answer .picks.four button { flex: 1 1 40%; } .picks small { display: block; font-size: 1rem; }
-.pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { padding: .45rem .6rem .45rem 0; } .pairs td + td { font-size: 1.375rem; }
-@media (min-width: 700px) { main .answer .picks.four button { flex: 1; } }
-.top .aloud + .aloud { margin-bottom: .8em; }
+h1 span { display: block; font-size: .62em; line-height: 1.3; margin-top: .2em; }
+.top p [lang=yo] { font-size: 1.25rem; }
+.grows { display: grid; grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; }
+.look[data-scene=both] { max-width: 1000px; margin: 0 auto; }
+/* what do you think? Two answers side by side, close under the picture */
+.judge { padding-top: 6px; } .answer.judge .ask { min-height: 0; margin: 0 0 6px; } @media (max-width: 400px) { .answer.judge .ask { font-size: 1rem; line-height: 1.4; } } .judge .answers { display: flex; gap: 10px; margin-bottom: .6em; }
+main .judge button { flex: 1 1 0; margin: 0; box-sizing: border-box; white-space: normal; min-width: 0; min-height: 50px; padding: 4px 8px; border: 2px solid #234434; background: #f3ead6; color: #234434; font: 400 1.0625rem/1.2 Andika; text-decoration: none; cursor: pointer; }
+main .judge button[aria-pressed=true] { background: #234434; color: #f3ead6; } .judge button:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
+.judge.end { display: grid; grid-template-columns: max-content 1fr; column-gap: 12px; align-items: center; } .answer.judge.end .ask { margin: 0; } .judge.end .answers { margin: 5px 0; } main .judge.end button { min-height: 46px; font-size: 1rem; }
+html:not(.js) .judge button { display: none; }
+.small-words { width: 100%; border-collapse: collapse; } .small-words th { text-align: left; font-weight: 400; } .small-words td { width: 50%; vertical-align: top; padding: .2rem .7rem .9rem 0; } .small-words tbody th { border-top: 1px solid #b8924a; padding: .6rem 0 .2rem; } .small-words b { font-weight: 400; font-size: 1.25rem; margin-right: .5em; } main .small-words td a { margin: 0; padding: 6px 0; } .small-words thead th { padding-bottom: .4rem; color: #4c3a26; }
+#do-says { min-height: 1.6em; }
+.js .answer:has(> #t-morning), .js .answer:has(> #t-evening) { display: none; }
+@media (max-width: 520px) { .judge.end { grid-template-columns: 1fr; } .answer.judge.end .ask { margin: 6px 0 0; } }

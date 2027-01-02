@@ -152,8 +152,11 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
 .top .aloud { margin: .2em 0; font-size: 1.25rem; } .top .aloud b { color: #a3281f; }
 
 /* what this page adds to ../greetings/page.css */
-.look button[data-t=blind] { cursor: grab; } .look button[data-t=blind]:active { cursor: grabbing; }
-#wall-tells > div, #came-tells > div { white-space: normal; }
-.names li { grid-template-columns: minmax(5.6rem, max-content) 1fr; column-gap: .6rem; }
-#gate-says { min-height: 1.6em; }
-main .answer .picks { display: flex; gap: 12px; margin: 14px 0; } main .answer .picks button { flex: 1; margin: 0; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; background: #234434; }
+.js h1, .js.painted h1 { font-size: 1.35rem; padding-top: 12px; } .top { padding-top: 2px !important; } .top p { margin-bottom: .2em !important; } .top .aloud { margin: 0 !important; } .top .aloud span { font-size: 1.125rem; white-space: nowrap; }
+.act .look { margin-bottom: 0; } .act .answer { padding-top: 2px; } .answer .tabs.pick { margin: 0; gap: 0 18px; } .answer .tabs.pick button { white-space: nowrap; min-width: 44px; } .act .tells { margin-top: 6px; line-height: 1.45; } .act .says { min-height: 2.9em; margin-top: 6px; line-height: 1.45; } .act .goes { margin: 10px 0 0; } main .act .goes button.next { margin: 0 8px 4px 0; }
+html:not(.js) .goes, html:not(.js) .act .says { display: none; }
+.look button[data-t=bubble], .look button[data-t=place] { cursor: pointer; }
+ul.six { list-style: none; margin: 0 0 1em; padding: 0; } ul.six li { padding: 0; border-top: 1px solid #b8924a; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: center; min-height: 48px; line-height: 1.3; } ul.six [lang=yo] { font-size: 1.1875rem; } ul.six li > span:last-child { color: #4c3a26; }
+.grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; } @media (min-width: 760px) { .grows > :only-child { width: 500px; max-width: 100%; margin: 0 auto; } }
+#names details { max-width: 1000px; margin: 24px auto 0; } #names summary { max-width: 37rem; margin: 0 auto; padding: 14px 16px; font-size: 1.3rem; cursor: pointer; box-sizing: border-box; } #names summary:focus-visible { outline: 3px dashed #211c1b; }
+.names li { grid-template-columns: minmax(6.4rem, max-content) 1fr; column-gap: .6rem; }

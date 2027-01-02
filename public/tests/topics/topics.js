@@ -132,7 +132,7 @@ export const TOPICS = {
         },
       },
     },
-    look: [['yoruba/doing/#part-6', 'Bring, take and give', 'Part 6: one small word says whether it will happen, is happening or has happened.']],
+    look: [['yoruba/doing/#names', 'Bring, take and give', 'The long list of verbs at the end: touch one, and a boy does it.'], ['yoruba/when/#part-2', 'Have you eaten yet?', 'Part 2: the small word for something that is going on.']],
     group: 'One child acts, and the others say the whole sentence. Then the child who said it first may act.',
     teach: {
       goal: 'The children say who is doing what, for example [Ajá ń sùn|The dog is sleeping], with any person and any action they know.',

@@ -1,9 +1,13 @@
 /* what this page adds to ../greetings/page.css */
+.top p { margin-bottom: .6em; } #pot .look { margin-top: 0; }
+.nikan { padding-left: 1rem; } .nikan b[lang] { display: inline-block; min-width: 1.8em; margin: 0 .5em 0 0; padding: 0 .35em; background: #f0b93a; color: #211c1b; font-weight: 400; font-size: 1.25rem; text-align: center; } .top em, #idea em { font-style: italic; }
+.answer li { padding: 5px 0; } .verse span { font-size: 1.375rem; }
+/* I, you, she: three columns on a phone, and a sentence under every row */
+.long { max-width: 37rem; } .long details { border-top: 1px solid #b8924a; } .long details:last-child { border-bottom: 1px solid #b8924a; } .long summary, .long .cols { display: grid; grid-template-columns: 3.6rem 4.4rem 1fr; gap: 0 .6rem; align-items: baseline; } .long summary { min-height: 48px; padding: .35rem 1.6rem .35rem 0; box-sizing: border-box; cursor: pointer; position: relative; list-style: none; } .long summary::-webkit-details-marker { display: none; } .long summary i { grid-column: 1 / -1; font-style: normal; color: #4c3a26; } .long summary span { font-size: 1.25rem; } .long summary span span { font-size: inherit; } .long .cols { margin: 0 0 .3rem; color: #4c3a26; }
+.long summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; border: solid #8f241c; border-width: 0 2.5px 2.5px 0; transform: translateY(-70%) rotate(45deg); } .long details[open] summary::after { transform: translateY(-30%) rotate(225deg); } .long summary:focus-visible { outline: 3px dashed #211c1b; } .long details p { margin: .2rem 0 .8rem; }
+.grows { display: grid; grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; } @media (min-width: 900px) { .grows { max-width: 1000px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 24px; } .grows > :only-child { max-width: 500px; margin: 0 auto; } }
 .look button[data-t=pull] { cursor: grab; } .look button[data-t=pull]:active { cursor: grabbing; }
-#lamp-tells > div { white-space: normal; }
-#gate-says { min-height: 1.6em; }
+#gate-says { min-height: 1.6em; } #turn-says:empty { display: none; }
 main .answer .picks { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; } main .answer .picks button { flex: 1; margin: 0; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; }
-main .answer .picks.four button { flex: 1 1 40%; } .picks small { display: block; font-size: 1rem; }
-.pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { padding: .45rem .6rem .45rem 0; } .pairs td + td { font-size: 1.375rem; }
-@media (min-width: 700px) { main .answer .picks.four button { flex: 1; } }
-.top .aloud + .aloud { margin-bottom: .8em; }
+/* twelve places in the bar: on a phone only the one where the reader is has its name */
+@media (max-width: 700px) { .where a { min-height: 48px; justify-content: center; } .where span { display: none; } .where a[aria-current] { flex: 0 0 auto; padding: 3px 8px; } .where a[aria-current] span { display: block; font-size: .8125rem; white-space: nowrap; } }
