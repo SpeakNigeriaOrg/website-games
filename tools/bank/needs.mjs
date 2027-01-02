@@ -1,0 +1,20 @@
+// Every Yorùbá word and sentence that a game topic (a) or a game beside the live classes (b) shows, and whether it can be heard. The bank (bank.py, build.mjs) looks for what cannot.
+//   node tools/bank/needs.mjs [--out <file>] [--list]
+import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
+import { plain } from './plain.mjs';
+const G = fileURLToPath(new URL('../../dev/games/', import.meta.url)), read = (f) => JSON.parse(fs.readFileSync(G + f, 'utf8')), has = (f) => process.argv.includes(f), val = (f) => { const i = process.argv.indexOf(f); return i < 0 ? null : process.argv[i + 1]; };
+export const own = new Map(); for (const w of read('content/content.json').words) if (w.audio && w.inclusion?.path !== 'excluded') own.set(plain(w.display), { id: w.id, audio: 'content/' + w.audio, person: w.person }); for (const e of read('content/examples.json').examples) if (e.releaseOk && !own.has(plain(e.display))) own.set(plain(e.display), { id: e.id, audio: 'content/' + e.audio, person: e.person, sentence: true });
+const all = new Map(), need = (yo, en, side, where, extra = {}) => { const k = plain(yo ?? ''); if (!k || /[…]/.test(yo) || /^[a-z]$/i.test(k)) return; const o = all.get(k) ?? { key: k, yo: yo.normalize('NFC').replace(/<[^>]+>/g, ''), en, a: [], b: [], ...extra }; if (!o[side].includes(where)) o[side].push(where); o.en ||= en; all.set(k, o); };
+// ---- a: the topics
+const { TOPICS } = await import(G + 'topics/topics.js'), sets = read('units/sets.json'), kit = new Map(read('content/content.json').words.map((w) => [w.id, w]));
+for (const f of fs.readdirSync(G + 'topics').filter((f) => f.endsWith('.json') && f !== 'words.json')) { const T = read('topics/' + f), t = f.replace('.json', ''), walk = (x) => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if (typeof x.yo === 'string' && typeof x.en === 'string') need(x.yo, x.en, 'a', t); Object.values(x).forEach(walk); } }; if (T.parts) walk([T.parts, T.list, T.start]); if (T.say) for (const [k, v] of Object.entries(T.say)) if (typeof v === 'string') void k; }
+for (const [id, T] of Object.entries(TOPICS)) for (const L of Object.values(T.levels ?? {})) { for (const w of L.words ?? []) if (kit.get(w)) need(kit.get(w).display, kit.get(w).gloss, 'a', id); for (const [, , s = {}] of L.path ?? []) { for (const w of Array.isArray(s.words) ? s.words : []) if (kit.get(w)) need(kit.get(w).display, kit.get(w).gloss, 'a', id); for (const n of (s.set ?? '').split(',').filter(Boolean)) for (const l of [...sets[n].lines, ...sets[n].frames, ...sets[n].words]) need(l.yo, l.en, 'a', id); } }
+for (const [n, S] of Object.entries(sets)) for (const l of [...S.lines, ...S.frames, ...S.words]) need(l.yo, l.en, 'a', 'set ' + n);
+// ---- b: the classes, by the week whose games they belong to
+const plan = read('teachers/course/plan.json'); for (const c of plan.classes) { const w = 'week ' + Math.ceil(c.n / 2); for (const [yo, en] of c.fresh) need(yo, en, 'b', w); for (const [yo, en] of c.say) need(yo, en, 'b', w, { say: true }); }
+const weekly = read('weekly/words.json'); for (const w of Object.values(weekly.say)) need(w.yo, w.en, 'b', 'at home');
+const out = [...all.values()].map((o) => ({ ...o, n: o.key.split(' ').length, ...(own.has(o.key) ? { own: own.get(o.key).id } : {}) }));
+if (val('--out')) fs.writeFileSync(val('--out'), JSON.stringify(out, null, 1));
+const bank = fs.existsSync(G + 'content/bank.json') ? read('content/bank.json').items : {}, count = (l) => `${l.length}, recorded ourselves ${l.filter((o) => o.own).length}, in the bank ${l.filter((o) => !o.own && bank[o.key]).length}, silent ${l.filter((o) => !o.own && !bank[o.key]).length}`;
+for (const [s, name] of [['a', 'game topics'], ['b', 'games beside the classes']]) { const l = out.filter((o) => o[s].length); console.log(`${name}: words ${count(l.filter((o) => !/\s/.test(o.key)))}\n   two words or more: ${count(l.filter((o) => /\s/.test(o.key)))}`); }
+if (has('--list')) for (const o of out.filter((o) => !o.own && !bank[o.key])) console.log(`${o.a.length ? 'a' : ' '}${o.b.length ? 'b' : ' '} ${o.yo}\t${o.en}\t${[...o.a, ...o.b].slice(0, 3).join(', ')}`);

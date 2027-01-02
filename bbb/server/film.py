@@ -6,7 +6,7 @@
 #                  This machine shows who it is by its own identity; no key is kept. The copy here goes two weeks later
 # Recorded are the groups of the learning site that say so (handoff.py, class_record), and a class whose name is in RECORD, for trying it out. Everybody in it sees that it is recorded.
 # What BigBlueButton itself would show to anybody who knows the address is taken off its page as soon as the film is here.
-import json, os, re, shutil, subprocess, time, urllib.request
+import glob, json, os, re, shutil, subprocess, time, urllib.request
 import xml.etree.ElementTree as X
 FILMS, BBB = os.environ.get('FILMS', '/var/lib/class-films'), os.environ.get('BBBVAR', '/var/bigbluebutton')
 RECORD = {n.strip().casefold() for n in os.environ.get('RECORD', 'Recording trial').split(',') if n.strip()}
@@ -81,9 +81,44 @@ def make(i, unpublish): # once BigBlueButton has made its part, a few minutes af
     name = next((m.get('name') or m.get('meetingName') for m in X.parse(ev).getroot().iter('metadata')), None) or X.parse(ev).getroot().get('meeting_name') or ''
     with open(path(i, '.json.new'), 'w', encoding='utf-8') as f: json.dump({'title': name, 'pieces': pieces(ev), 'seconds': long}, f, ensure_ascii=False)
     os.replace(new, path(i, '.mp4')); os.replace(path(i, '.json.new'), path(i, '.json')); unpublish(i); return True
-def keeper(unpublish, call=None):
-    failed, asked = {}, 0
+def busy(): # is BigBlueButton at work on a recording, or has one waiting?
+    cli = lambda *a: subprocess.run(['redis-cli', *a], capture_output=True, text=True, check=True, timeout=20).stdout.split()
+    return any(not k.endswith(':started') and os.path.exists('/proc/' + k.split(':')[3]) for k in cli('--scan', '--pattern', 'resque:worker:*')) or any(int(cli('llen', 'resque:queue:rap:' + q)[0]) for q in ('archive', 'sanity', 'captions', 'process', 'publish'))
+def ending(i): # a class cut off in the middle has no end in BigBlueButton's notes, and the film would stop at whatever was noted last. The end is when its sound and pictures were last written
+    cli = lambda *a: subprocess.run(['redis-cli', *a], capture_output=True, text=True, check=True, timeout=20).stdout.splitlines()
+    ids = cli('lrange', f'meeting:{i}:recordings', '0', '-1')
+    if not ids: return
+    v = cli('hgetall', f'recording:{i}:{ids[-1]}'); last = dict(zip(v[::2], v[1::2]))
+    files = glob.glob(f'/var/freeswitch/meetings/{i}*') + glob.glob(f'/var/lib/bbb-webrtc-recorder/recordings/{i}/*')
+    end = int(max(map(os.path.getmtime, files), default=0) * 1000); more = end - int(last['timestampUTC'])
+    if last['eventName'] == 'EndAndKickAllEvent' or more <= 0: return
+    n = str(max(map(int, ids)) + 1)
+    cli('hset', f'recording:{i}:{n}', 'module', 'PARTICIPANT', 'eventName', 'EndAndKickAllEvent', 'meetingId', i, 'timestamp', str(int(last['timestamp']) + more), 'timestampUTC', str(end), 'date', time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(end / 1000)), 'reason', 'ENDED_AFTER_POWER_CUT')
+    cli('rpush', f'meeting:{i}:recordings', n)
+def mend(going, tried, idle): # the machine is switched off at 20:00, whatever it is doing, and BigBlueButton forgets a recording it was working on. It is begun again here. going(): the classes that are on now. Gives back whether BigBlueButton was idle
+    lost = [f[:-7] for f in os.listdir(FILMS) if f.endswith('.ndjson') and re.fullmatch(ID, f[:-7]) and not os.path.exists(path(f[:-7], '.json')) and time.time() - os.path.getmtime(path(f[:-7], '.ndjson')) > 180] if os.path.isdir(FILMS) else []
+    if not lost or busy(): return False
+    if not idle: return True # between two steps it is idle for a moment too: only the second time in a row counts
+    on = going()
+    for i in lost:
+        n, last = tried.get(i, (0, 0))
+        if i in on or n > 2 or time.time() - last < 1200: continue
+        tried[i] = (n + 1, time.time()); print('film', i, 'was left unfinished; once more', flush=True)
+        if os.path.exists(f'{BBB}/recording/raw/{i}/events.xml'): subprocess.run(['bbb-record', '--rebuild', i], check=True, capture_output=True, timeout=120)
+        else: # not even collected: as if the class had just ended
+            try: ending(i)
+            except Exception as e: print('film', i, 'its end is not known,', type(e).__name__, e, flush=True)
+            f = f'{BBB}/recording/status/recorded/{i}.done'; open(f + '.new', 'w').close()
+            try: shutil.chown(f + '.new', 'bigbluebutton', 'bigbluebutton')
+            except (LookupError, PermissionError): pass
+            os.replace(f + '.new', f)
+    return True
+def keeper(unpublish, call=None, going=None):
+    failed, asked, tried, idle = {}, 0, {}, False
     while True:
+        if going:
+            try: idle = mend(going, tried, idle)
+            except Exception as e: print('films: could not look for unfinished ones,', type(e).__name__, e, flush=True)
         for f in sorted(os.listdir(FILMS)) if os.path.isdir(FILMS) else []:
             i = f[:-7]
             if not f.endswith('.ndjson') or os.path.exists(path(i, '.json')) or failed.get(i, 0) > 3: continue

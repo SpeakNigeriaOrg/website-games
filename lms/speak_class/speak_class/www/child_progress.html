@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Progress</title><link rel="icon" href="/live-class-192.png">
-<style>body{font:18px/1.5 system-ui;max-width:42em;margin:4vh auto;padding:0 1em 3em;color:#2b2118;background:#fff8ec}h1{font-size:1.6rem;margin:.4em 0}h2{font-size:1.2rem;margin:1.8em 0 .3em}a{color:#28609f}ul.w{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5em}ul.w li{background:#fff;border:1px solid #e6d9bf;border-radius:.6em;padding:.35em .7em}ul.w b{display:block}ul.w small{color:#6b5d4d}.again li{border-color:#c2410c}.bars{list-style:none;padding:0}.bars li{margin:.7em 0}.bar{height:.8em;border-radius:.4em;background:#e6d9bf;overflow:hidden}.bar i{display:block;height:100%;background:#28609f;border-radius:.4em}small{color:#6b5d4d}</style></head>
-<body><p><a href="/live_class">Live class</a></p>
+<!doctype html><html lang="en"><head>{% include "speak_class/templates/look.html" %}<title>Progress</title><style>ul.w{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5em}ul.w li{background:#fff;border:1px solid #e6d9bf;border-radius:.6em;padding:.35em .7em}ul.w b{display:block}ul.w small{color:#6b5d4d}.again li{border-color:#c2410c}.bars{list-style:none;padding:0}.bars li{margin:.7em 0}.bar{height:.8em;border-radius:.4em;background:#e6d9bf;overflow:hidden}.bar i{display:block;height:100%;background:#28609f;border-radius:.4em}</style></head><body><header><b>Speak Nigeria</b></header><main><p><a href="/">‹ My class page</a></p>
 {% if not ok %}<h1>Progress</h1><p>You cannot see this page. Parents see their own children, and teachers the students of their classes.</p>
 {% else %}<h1>How {{ name | e }} is getting on</h1>
 {% if not p.classes %}<p>Nothing yet. This page fills up as {{ name | e }} comes to class.</p>{% else %}
@@ -9,4 +6,4 @@
 {% if p.again %}<h2>Good to say again together</h2><ul class="w again">{% for w in p.again[:12] %}<li><b lang="yo">{{ w.yo | e }}</b><small>{{ (w.en or "") | e }}</small></li>{% endfor %}</ul>{% endif %}
 {% if p.knows %}<h2>{{ name | e }} knows</h2><ul class="w">{% for w in p.knows[:60] %}<li><b lang="yo">{{ w.yo | e }}</b><small>{{ (w.en or "") | e }}</small></li>{% endfor %}</ul>{% endif %}
 <h2>Class by class</h2><ul class="bars">{% for c in p.classes | reverse %}<li>{{ c.day.strftime("%-d %b") }}: {{ c.title | e }}{% if c.of %}<div class="bar" role="img" aria-label="{{ c.right }} of {{ c.of }} right"><i style="width:{{ (100 * c.right / c.of) | round | int }}%"></i></div><small>{{ c.right }} of {{ c.of }} right</small>{% else %}<br><small>Took part. This class had no questions with one right answer.</small>{% endif %}</li>{% endfor %}</ul>
-{% endif %}{% endif %}</body></html>
+{% endif %}{% endif %}{% include "speak_class/templates/foot.html" %}</body></html>
