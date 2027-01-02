@@ -40,6 +40,7 @@ const html = `<!doctype html>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="stylesheet" href="../brother-sister/page.css">
+<link rel="stylesheet" href="../looks/first-pages-wide.css">
 </head>
 <body>
 <main>

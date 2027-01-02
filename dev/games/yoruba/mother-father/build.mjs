@@ -50,6 +50,7 @@ const html = `<!doctype html>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <link rel="stylesheet" href="../brother-sister/page.css">
 <style>.answer a[data-k=phone], .answer a[data-k=home], .answer a[data-k=cap], .answer a[data-k=baba] { color: #1f4f86; }</style>
+<link rel="stylesheet" href="../looks/first-pages-wide.css">
 </head>
 <body>
 <main>
