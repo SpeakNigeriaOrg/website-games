@@ -6,10 +6,11 @@ while (!document.querySelector('.finale')) {
   if (performance.now() - t0 > 170000) throw new Error('too long phase=' + g.phase + ' done=' + g.done); if (g.bumps > b0) hits += g.bumps - b0; b0 = g.bumps;
   if (g.phase === 'ride') {
     const h = g.shops.filter((q) => q.on && !q.state && q.s > S.s).sort((a, b) => a.s - b.s)[0], d = h ? h.s - S.s : 99; let want = 0; const yes = h && h.w === g.fare.w;
-    if (h && d < 34) { if (yes && !(g.done === 2 && (!skipped || (skipped === h && h.s === skipAt)))) want = h.side; else if (!yes && g.done === 1 && !wrong) { want = h.side; if (d < 4) wrong = true; } else { want = h.side === 1 ? (S.lane === 1 ? 0 : S.lane) : (S.lane === -1 ? 0 : S.lane); if (yes && !skipped) { skipped = h; skipAt = h.s; } } }
+    if (h && d < 34) { if (yes && !(g.done === 2 && (!skipped || (skipped === h && h.s === skipAt)))) want = h.side; else if (!yes && g.done === 1 && !wrong) want = h.side; else { want = h.side === 1 ? (S.lane === 1 ? 0 : S.lane) : (S.lane === -1 ? 0 : S.lane); if (yes && !skipped) { skipped = h; skipAt = h.s; } } }
     if (!(h && d < 34 && want === h.side)) { const bad = (l) => g.cars.some((q) => q.on && q.s > S.s - 3 && q.s - S.s < 24 && Math.abs(q.x - l * 2.7) < 1.8) || (h && d < 30 && l === h.side); if (bad(want)) want = [0, -1, 1].find((l) => !bad(l)) ?? want; }
     go(want); if (h && d < 26 && performance.now() - tS > 3000 && shots < 6) { tS = performance.now(); window.__shot('ride' + shots++); }
   }
+  if (g.shops.some((q) => q.on && q.state === 'no')) wrong = true;
   if (g.phase === 'stop' && performance.now() - tS > 1500 && shots < 8) { tS = performance.now(); await wait(300); window.__shot('stop' + shots++); }
   await wait(30);
 }

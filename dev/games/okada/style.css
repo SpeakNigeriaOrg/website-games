@@ -1,6 +1,19 @@
-body.game { background: #9fdcf5; }
+/* Painted like the road: cream board, black brushed edge, no shine. */
+body.game { background: #c4cdc4; }
 #c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
 .ear { display: none; }
-.start-overlay { background: rgba(30, 60, 90, .25); }
-.replay-btn { background: #fff3d6; width: 62px; height: 62px; z-index: 5; }
-@media (orientation: landscape) { .progress-strip { left: 14px; right: auto; transform: none; } }
+.start-overlay { background: #211c1b33; }
+.home-btn, .replay-btn, .progress-strip { background: #ece4d0; border: 4px solid #211c1b; box-shadow: none; opacity: 1; }
+.home-btn { border-radius: 14px 11px 15px 10px; color: #a33a2a; }
+.replay-btn { width: 62px; height: 62px; z-index: 5; border-radius: 14px 11px 15px 10px; }
+.replay-btn span { display: none; }
+.replay-btn::before { content: ''; display: block; width: 38px; height: 38px; margin: auto; background: center / contain no-repeat url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="%23211c1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h7l9-8v26l-9-8H5Z" fill="%23a33a2a"/><path d="M27 14q5 6 0 12M32 9q9 11 0 22"/></svg>'); }
+.progress-strip { border-radius: 12px 9px 13px 10px; }
+.progress-strip .slot { border-radius: 7px 6px 8px 6px; background: #aebbb6; }
+.progress-strip .slot.filled { background: none; }
+.start-btn { background: #dba02c; border: 6px solid #211c1b; box-shadow: none; border-radius: 30px 24px 32px 22px; }
+.bought { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 640px; margin: 0 auto; }
+.bought button { display: grid; justify-items: center; gap: 2px; padding: 6px 12px 8px; border: 4px solid #211c1b; border-radius: 14px 11px 15px 10px; background: #ece4d0; color: #211c1b; font: 700 20px/1.2 Andika, sans-serif; cursor: pointer; }
+.bought img { width: 84px; height: 84px; }
+.bought button:active { background: #dba02c; }
+@media (orientation: landscape) { .progress-strip { left: 84px; right: auto; transform: none; } .bought img { width: 62px; height: 62px; } }

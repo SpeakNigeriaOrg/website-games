@@ -1,6 +1,9 @@
-// Okada Race: a voice says a word, and lorries come up ahead, each with a picture on its side. Change lanes to catch the one the word means. It is the older children's
+// Okada Race: a voice says a word, and lorries come up ahead, each with something in the back. Change lanes to catch the one the word means.
+// The load is the thing itself (loads.js) when every word of the round has one; otherwise every lorry of the round is a closed one with a picture on its side, so that the two are never mixed. It is the older children's
 // Gate Rally: the same game, painted, with every picture from the same topic, two lorries and then three, and faster the longer a streak lasts.
-// Whoever does nothing loses nothing: the lorries wait, and the word is said again.
+// It is driven: → and ← (or the two pedals) go faster and slower, and coming up behind a lorry is the answer, whether or not the lane was changed for it.
+// Every lorry has its own place and its own pace, so they creep past one another; an okada in an empty lane keeps up with them and never passes.
+// Whoever does nothing loses nothing: a rider who has touched nothing for a whole turn is only held up behind the wrong lorry, and the word is said again.
 // Where a recording is missing, the word stands on a road sign over the lorries instead (a whole round is heard, or a whole round is read).
 //   ?set=…     a practice set (units/sets.js), words or whole sentences     ?class=22   what is known by then     ?read=1   read, though it could be heard
 //   ?focus=…   the words (topics/, weekly/)      ?level=1..3   how much time there is      ?first=1   show me first (engine.js)
@@ -10,7 +13,7 @@ import { makeScene } from './scene.js';
 import { cards, wayOf, setName } from '../units/load.js';
 setPace(1);
 const $ = (id) => document.getElementById(id), cv = $('c'), scene = makeScene(cv), calm = reducedMotion(), wait = (ms) => new Promise((r) => setTimeout(r, ms)), rnd = Math.random;
-const S = { road: 0, v: 0, to: 0, clock: 0, bike: { lane: 1, hop: 0, tilt: 0 }, lorries: [] }; let lane = 1, turn = null, queue = null, strip = null, words = [], pool = [], streak = 0, best = 0, turns = 0, right = 0, phase = 'start', last = 0, read = false; const pics = new Map();
+const S = { road: 0, v: 0, to: 0, clock: 0, bike: { lane: 1, hop: 0, tilt: 0, dx: 0 }, lorries: [] }; let lane = 1, gas = 0, turn = null, queue = null, strip = null, words = [], pool = [], streak = 0, best = 0, turns = 0, right = 0, phase = 'start', last = 0, read = false, real = false; const pics = new Map(), hasLoad = (w) => !!globalThis.ROADBRUSH?.has(w.id), face = (w) => (real ? scene.picture(w.id) : w.image);
 const pic = (w) => { if (!pics.has(w.id)) { const i = new Image(); i.src = w.image; pics.set(w.id, i); } return pics.get(w.id); }, tip = (t) => { $('tip').textContent = t; $('tip').classList.toggle('on', !!t); }, en = (w) => w.gloss.split(/[,;(]/)[0].replace(/ of any species/, '').replace(/^An? /, '').trim();
 const name = (w, no) => { const n = $('name'); n.replaceChildren(Object.assign(document.createElement('b'), { lang: 'yo', textContent: w.display }), Object.assign(document.createElement('span'), { textContent: en(w) })); n.className = 'on' + (no ? ' no' : ''); }, unname = () => { $('name').className = ''; };
 /** Seconds from when the lorries appear until the first could be caught. */
@@ -25,46 +28,72 @@ let talking = 0; const speak = async (w) => { if (read) return; talking++; try {
 async function next() {
   const w = queue.next(); if (!w || queue.finished) return end(); turns++; unname(); if (read) sign(w);
   const showing = first.ask(w.id, () => turn && !turn.over && turn.lorries.length ? scene.board(turn.lorries.find((o) => o.w === w)) : null); if (showing) queue.shown();
-  const many = !showing && right >= 4 ? 3 : 2, others = shuffle(foils(w, pool)).slice(0, many - 1), lanes = shuffle([0, 1, 2]).slice(0, many), n = Math.floor(rnd() * 5), L = scene.L, far = Math.min(L.W - L.long - 4, L.nose + (L.wide ? L.W * .55 : L.W));
-  shell.question(); const t = (turn = { w, t: 0, T: time() + (showing ? .8 : 0), picked: false, over: false, said: 0, from: Math.max(far, L.nose + 30), lorries: [] }); S.lorries = t.lorries = shuffle([w, ...others]).map((q, i) => ({ w: q, img: pic(q), lane: lanes[i], n: n + i, x: L.W + 30 })); t.answer = shell.decision({ options: many, by: 'meaning', targets: () => t.lorries.map(scene.board) });
-  S.to = speed(); shell.unlock(); if (turns === 1) tip(matchMedia('(pointer: fine)').matches ? 'Click the lorry you want to catch, or press ↑ and ↓.' : 'Touch the lorry you want to catch.'); await speak(w); t.said = 1;
+  const many = !showing && right >= 4 ? 3 : 2, others = shuffle(foils(w, pool)).slice(0, many - 1), n = Math.floor(rnd() * 5), was = turn;
+  let lanes; do lanes = shuffle([0, 1, 2]).slice(0, many); while (was && !was.moved && lanes[0] === lane); // staying put is never right twice running
+  const spots = shuffle([0, .5, 1]).slice(0, many); // where in the crowd each drives: no two level
+  shell.question(); const t = (turn = { w, t: 0, T: time() + (showing ? .8 : 0), moved: false, driver: !!was?.moved, over: false, said: 0, G: null, settle: 0, lorries: [] }); S.lorries = t.lorries = [w, ...others].map((q, i) => ({ w: q, real, img: pic(q), lane: lanes[i], n: n + i, x: scene.L.W + 30, spot: Math.max(0, Math.min(1, spots[i] + (rnd() - .5) * .36)), sway: [.5 + rnd() * .5, .7 + rnd() * .8, rnd() * 6.3], late: rnd() * .35, zip: .8 + rnd() * .5 })); t.answer = shell.decision({ options: many, by: 'meaning', targets: () => t.lorries.map(scene.board) });
+  S.to = speed(); shell.unlock(); if (turns === 1) tip(matchMedia('(pointer: fine)').matches ? 'Get behind the right lorry. ↑ ↓ change lanes, → faster, ← slower.' : 'Touch a lane to ride there. Get behind the right lorry.'); await speak(w); t.said = 1; t.heardAt = t.t;
 }
-function choose(i) { if (!turn || turn.over || phase !== 'ride') return; i = Math.max(0, Math.min(2, i)); if (!turn.picked && !read && !shell.heard()) queue.lucky(); turn.picked = true; turn.held = false; tip(''); if (i !== lane) { lane = i; sfx.tap(); scene.puff(scene.L.bx - 20, scene.L.y(S.bike.lane), 5, ['#d9b48c', '#f0d9b8']); } }
+/** A hand on the controls: from now on this rider is driving, and what the okada comes up behind counts. */
+function touch() { const t = turn; if (!t || t.over || phase !== 'ride') return false; t.moved = true; if (t.held) { t.held = false; tip(''); } return true; }
+function choose(i) { if (phase !== 'ride' || !turn) return; touch(); /* the okada can be ridden between two words too; it decides nothing then */ i = Math.max(0, Math.min(2, i)); if (!turn.over) tip(''); if (i !== lane) { lane = i; turn.settle = 0; sfx.tap(); scene.puff(scene.L.bx - 20, scene.L.y(S.bike.lane), 5, ['#d9b48c', '#f0d9b8']); } }
+/** 1 faster, -1 slower, 0 neither. */
+function pedal(q) { if (q === gas) return; gas = q; if (q && phase === 'ride') { touch(); const L = scene.L; scene.puff(L.bx - (q > 0 ? 26 : -8), L.y(S.bike.lane) - 4, 6, ['#d9b48c', '#f0d9b8']); } for (const [id, v] of [['slow', -1], ['fast', 1]]) $(id).classList.toggle('on', gas === v); }
 /** The okada has come up behind the lorries. */
 async function arrive(t) {
-  t.over = true; sign(null); const got = t.lorries.find((o) => o.lane === lane), ok = got?.w === t.w, L = scene.L; if (got) t.answer(ok); first.end(ok); shell.lock(); audio.stop();
+  t.over = true; tip(''); sign(null); const got = t.lorries.find((o) => o.lane === lane), ok = got?.w === t.w, L = scene.L; t.answer(ok); first.end(ok); shell.lock(); audio.stop();
   if (ok) {
-    right++; streak++; best = Math.max(best, streak); sfx.step(streak); horn(); const b = scene.board(got); confetti(b.x + b.w / 2, b.y + b.h / 2, 16); S.to = speed() * 1.5; S.bike.hopV = 260; name(t.w); for (const o of t.lorries) o.go = o === got ? 620 : -520;
-    const clean = queue.done(); queue.remember(t.w.id, { kind: 'chosen', choices: t.lorries.length }); if (clean) strip.add(`<img src="${t.w.image}" alt="">`); await speak(t.w); await wait(read ? 1300 : 260);
-  } else { // between the lorries, or behind the wrong one
+    right++; streak++; best = Math.max(best, streak); sfx.step(streak); horn(); const b = scene.board(got); confetti(b.x + b.w / 2, b.y + b.h / 2, 16); S.to = speed() * 1.5; S.bike.hopV = 260; name(t.w); got.cheer = 1; for (const o of t.lorries) o.go = (o === got ? 620 : -520) * o.zip;
+    const clean = queue.done(); queue.remember(t.w.id, { kind: 'chosen', choices: t.lorries.length }); if (clean) strip.add(`<img src="${face(t.w)}" alt="">`); await speak(t.w); await wait(read ? 1300 : 260);
+  } else { // behind the wrong one
     streak = 0; queue.miss(); queue.done(); queue.remember(t.w.id, { kind: 'chosen', choices: t.lorries.length }); S.to = 110; S.v *= .4; sfx.bump(); scene.puff(L.bx + 20, L.y(lane) - 10, 14, ['#8b7b70', '#b9a79a']); const good = t.lorries.find((o) => o.w === t.w);
-    for (const o of t.lorries) if (o !== good) o.fade = 1; good.up = 1; good.hop = true; if (got) { name(got.w, true); await speak(got.w); await wait(read ? 1500 : 180); } name(t.w); await speak(t.w); await wait(read ? 1700 : 420); for (const o of t.lorries) o.go = 620;
+    for (const o of t.lorries) if (o !== good) o.fade = 1; good.up = 1; good.hop = true; if (got) { name(got.w, true); await speak(got.w); await wait(read ? 1500 : 180); } name(t.w); await speak(t.w); await wait(read ? 1700 : 420); for (const o of t.lorries) o.go = 620 * o.zip;
   }
   await wait(ok ? 200 : 350); if (phase === 'ride') next();
 }
+/** The traffic while nothing is decided. A lorry is at nose + G + its own place: G is how far the okada is behind them all, and only the okada's speed changes it.
+ *  Gives back the lane the okada can be in now: it does not ride through a lorry, it drops back until there is room behind it. */
+function road(t, dt, now) {
+  const L = scene.L, B = S.bike, at = Math.round(B.lane), span = L.span, room = L.most - L.nose - span * 1.28; if (t.G === null) t.G = room; t.t += dt;
+  for (const o of t.lorries) o.s = span * (o.spot + .28 * (calm ? .4 : 1) * o.sway[0] * Math.sin(t.t * o.sway[1] + o.sway[2])) ; const gap = (o) => t.G + o.s, mine = t.lorries.find((o) => o.lane === lane), least = -Math.max(...t.lorries.map((o) => o.s));
+  const came = t.t > 1.05, pace = (room + span * .5) / (t.T - 1) * (t.moved ? 1.7 : 1), heard = t.said > 0;
+  const way = t.lorries.filter((o) => o.lane !== at && (o.lane - at) * (lane - at) > 0 && Math.abs(o.lane - at) <= Math.abs(lane - at)), shut = way.some((o) => gap(o) < 12); // a lorry is beside the okada, where it wants to go
+  let c = 0; if (came) { if (shut) c = -L.W * .9; else if (gas > 0) c = Math.min(460, L.W * .5); else if (gas < 0) c = -Math.min(330, L.W * .36); else if (mine && !t.held) c = pace; }
+  t.G = Math.min(room, t.G - c * dt); t.G = Math.max(t.G, least); const here = Math.abs(lane - B.lane) < .2; if (mine && here) t.G = Math.max(t.G, -mine.s);
+  for (const o of t.lorries) { const u = Math.max(0, Math.min(1, (t.t - o.late) / .7)); o.x = L.W + 30 + (L.nose + t.G + o.s - L.W - 30) * (1 - (1 - u) ** 3); }
+  t.settle = here ? t.settle + dt : 0; const close = mine && here && came && gap(mine) <= 3;
+  if (gas) t.moved = true;
+  if (close && t.settle > .22 && heard) { if (mine.w === t.w || t.moved || t.driver) { if (!t.moved && !t.driver || !read && t.t - t.heardAt < .3) queue.lucky(); /* there before the word could be understood */ arrive(t); } else if (!t.held) { t.held = true; t.again = 0; queue.lucky(); } }
+  else if (!mine && !t.moved && !t.held && t.t > t.T && heard) { t.held = true; t.again = 0; }
+  if (t.held) { t.again -= dt; if (t.again <= 0 && !talking) { t.again = 4.5; tip('Which lorry? Get behind it.'); speak(t.w); if (read) { $('sign').classList.remove('nod'); void $('sign').offsetWidth; $('sign').classList.add('nod'); } } }
+  else if (t.said === 1 && t.t > t.T * .6) { t.said = 2; if (!talking) speak(t.w); }
+  if (!t.over) S.to = speed() * (t.held || close ? .8 : 1); return shut ? B.lane + Math.sign(lane - B.lane) * .05 : lane;
+}
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; S.clock += dt * 1000; S.v += (S.to - S.v) * (1 - Math.exp(-dt / .4)); S.road += S.v * dt; const B = S.bike, L = scene.L, d = lane - B.lane; B.lane += d * (1 - Math.exp(-dt * 11)); B.tilt = calm ? 0 : d * .09; if (B.hopV || B.hop > 0) { B.hop += (B.hopV || 0) * dt; B.hopV = (B.hopV || 0) - 1100 * dt; if (B.hop <= 0) B.hop = B.hopV = 0; }
-  const t = turn; if (t) {
-    if (!t.over) { // they come into sight at once, keep a distance while the word is said, and are caught up when the time is over
-      if (!t.held) t.t += dt; const u = Math.min(1, t.t / t.T), come = 1 - (1 - Math.min(1, t.t / .7)) ** 3, near = u < .15 ? 0 : (u - .15) / .85; for (const o of t.lorries) o.x = L.W + 30 + (t.from - L.W - 30) * come + (L.nose - 4 - t.from) * near ** 1.5;
-      if (!t.picked && u > .82 && !t.held) { t.held = true; t.again = 0; } if (t.held) { t.again -= dt; S.to = 200; if (t.again <= 0 && !talking) { t.again = 4; tip('Which lorry? Touch it.'); speak(t.w); if (read) { $('sign').classList.remove('nod'); void $('sign').offsetWidth; $('sign').classList.add('nod'); } } } else if (t.picked) S.to = speed(); if (t.said && u > .5 && t.said < 2 && !t.picked && !t.held) { t.said = 2; speak(t.w); }
-      if (u >= 1 && t.picked && Math.abs(d) < .2) arrive(t);
-    } else for (const o of t.lorries) { if (o.go) o.x += (o.go += o.go * dt * .8) * dt; if (o.fade) o.alpha = Math.max(.3, (o.alpha ?? 1) - dt * 3); if (o.hop) o.up = calm ? 0 : Math.abs(Math.sin(now / 130)) * 9; } }
+  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; S.clock += dt * 1000; S.v += (Math.max(60, S.to + gas * (calm ? 50 : gas > 0 ? 210 : 170)) - S.v) * (1 - Math.exp(-dt / .28)); S.road += S.v * dt; const B = S.bike, L = scene.L, t = turn, aim = t && !t.over ? road(t, dt, now) : lane, d = aim - B.lane; B.lane += d * (1 - Math.exp(-dt * 11)); B.lean = (B.lean ?? 0) + (gas - (B.lean ?? 0)) * (1 - Math.exp(-dt * 7)); B.tilt = calm ? 0 : d * .09 - B.lean * .045; if (B.hopV || B.hop > 0) { B.hop += (B.hopV || 0) * dt; B.hopV = (B.hopV || 0) - 1100 * dt; if (B.hop <= 0) B.hop = B.hopV = 0; }
+  if (t?.over) for (const o of t.lorries) { if (o.cheer && !calm) o.glad = Math.abs(Math.sin(now / 95)) * L.board * .16; if (o.go) o.x += (o.go += o.go * dt * .8) * dt; if (o.fade) o.alpha = Math.max(.3, (o.alpha ?? 1) - dt * 3); if (o.hop) o.up = calm ? 0 : Math.abs(Math.sin(now / 130)) * 9; }
   motor.set(S.v, talking > 0); scene.draw(S, dt);
 }
 // ---- the round
 function start() {
   if (set) { words = memory.order(set.items).slice(0, 10); pool = set.items; } else {
-  const all = content.words.filter(canUse), asked = [...path.focus, ...path.review], mine = all.filter((w) => asked.includes(w.id)), kind = pick(['animal', 'food']), base = mine.length >= 3 ? mine : all.filter((w) => w.category === kind && w.imageSource === 'approved'); pool = base;
-  words = mine.length >= 3 ? path.choose(mine, 12, []) : memory.order(base).slice(0, 8); } read = wayOf(pool) === 'read'; document.body.classList.toggle('read', read); if (read && set) document.fonts.load('700 30px Andika', 'ẹ́'); for (const w of [...words, ...pool.slice(0, 30)]) pic(w); if (!read) audio.preload(words.map((w) => w.audio)); queue = new Queue(shuffle(words)); strip = progressStrip(shell, words.length, '⭐'); streak = best = turns = right = 0; lane = 1; phase = 'ride'; next();
+  const all = content.words.filter(canUse), asked = [...path.focus, ...path.review], mine = all.filter((w) => asked.includes(w.id)), kind = pick(['animal', 'food']), base = mine.length >= 3 ? mine : all.filter((w) => w.category === kind && w.imageSource === 'approved' && hasLoad(w)); pool = base;
+  words = mine.length >= 3 ? path.choose(mine, 12, []) : memory.order(base).slice(0, 8); } real = pool.every(hasLoad); read = wayOf(pool) === 'read'; document.body.classList.toggle('read', read); if (read && set) document.fonts.load('700 30px Andika', 'ẹ́'); for (const w of [...words, ...pool.slice(0, 30)]) pic(w); if (!read) audio.preload(words.map((w) => w.audio)); queue = new Queue(shuffle(words)); strip = progressStrip(shell, words.length, '⭐'); streak = best = turns = right = 0; lane = 1; phase = 'ride'; document.body.classList.add('riding'); next();
 }
 function end() {
-  phase = 'end'; turn = null; S.lorries = []; S.to = 60; unname(); sign(null); tip(''); const f = finale(`<p class="race-score">Longest run: <b>${best}</b> in a row</p><div class="tiles">${words.map((w, i) => `<button type="button" data-i="${i}"><img src="${w.image}" alt=""><span lang="yo">${w.display}</span><small>${en(w)}</small></button>`).join('')}</div>`, start, { score: best }); f.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { audio.stop(); const a = words[+b.dataset.i].audio; if (a) audio.play(a); }; });
+  phase = 'end'; turn = null; pedal(0); document.body.classList.remove('riding'); S.lorries = []; S.to = 60; unname(); sign(null); tip(''); const f = finale(`<p class="race-score">Longest run: <b>${best}</b> in a row</p><div class="tiles">${words.map((w, i) => `<button type="button" data-i="${i}"><img src="${face(w)}" alt=""><span lang="yo">${w.display}</span><small>${en(w)}</small></button>`).join('')}</div>`, start, { score: best }); f.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { audio.stop(); const a = words[+b.dataset.i].audio; if (a) audio.play(a); }; });
 }
 let content = null, set = null; const shell = createShell({ first: true, onStart: async () => { document.querySelector('.how-card')?.remove(); motor.start(); set = await cards(); if (!set) content = await loadContent({ voices: 'any' }); start(); }, replay: async () => { if (turn && !turn.over) await speak(turn.w); }, answerable: true, onIdle: () => {} });
-document.body.append(Object.assign(document.createElement('div'), { className: 'how-card', innerHTML: `<h1>Okada Race</h1><p>${setName ? 'Read the road sign, or listen. Then catch the lorry with that picture on its side.' : 'A voice says a word. Catch the lorry with that picture on its side.'}</p>` }));
+document.body.append(Object.assign(document.createElement('div'), { className: 'how-card', innerHTML: `<h1>Okada Race</h1><p>${setName ? 'Read the road sign, or listen. Then catch the lorry with that on it.' : 'A voice says a word. Catch the lorry that is carrying it.'}</p>` }));
 // ---- the hand
-cv.addEventListener('pointerdown', (e) => { e.preventDefault(); const L = scene.L; if (e.clientY > L.top - L.lane * .4) choose(Math.floor((e.clientY - L.top) / L.lane)); });
-addEventListener('keydown', (e) => { const d = { ArrowUp: -1, KeyW: -1, ArrowDown: 1, KeyS: 1 }[e.code]; if (d && phase === 'ride') { e.preventDefault(); choose(lane + d); } else if ((e.key === ' ' || e.key === 'Enter') && turn && phase === 'ride' && !e.target.closest?.('button')) choose(lane); });
+let finger = null; const laneAt = (e) => { const L = scene.L; return e.clientY > L.top - L.lane * .4 && e.clientY < L.low + 6 ? Math.max(0, Math.min(2, Math.floor((e.clientY - L.top) / L.lane))) : null; };
+cv.addEventListener('pointerdown', (e) => { e.preventDefault(); const i = laneAt(e); if (i === null) return; finger = e.pointerId; choose(i); });
+cv.addEventListener('pointermove', (e) => { if (e.pointerId !== finger) return; const i = laneAt(e); if (i !== null && i !== lane) choose(i); });
+for (const q of ['pointerup', 'pointercancel']) addEventListener(q, (e) => { if (e.pointerId === finger) finger = null; });
+for (const [id, v] of [['slow', -1], ['fast', 1]]) { const b = $(id), off = () => { if (gas === v) pedal(0); }; b.addEventListener('pointerdown', (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} pedal(v); }); for (const q of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) b.addEventListener(q, off); b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pedal(v); } }); b.addEventListener('keyup', off); }
+const GAS = { ArrowRight: 1, KeyD: 1, ArrowLeft: -1, KeyA: -1 }, LANE = { ArrowUp: -1, KeyW: -1, ArrowDown: 1, KeyS: 1 };
+addEventListener('keydown', (e) => { if (phase !== 'ride') return; if (GAS[e.code]) { e.preventDefault(); pedal(GAS[e.code]); } else if (LANE[e.code]) { e.preventDefault(); if (!e.repeat) choose(lane + LANE[e.code]); } });
+addEventListener('keyup', (e) => { if (GAS[e.code] === gas) pedal(0); }); addEventListener('blur', () => pedal(0));
 addEventListener('resize', () => scene.layout()); scene.layout(); S.to = 90; requestAnimationFrame(frame);
-window.__game = { get phase() { return phase; }, get turn() { return turn; }, get lane() { return lane; }, get words() { return words.map((w) => w.id); }, get clean() { return queue?.clean; }, get streak() { return streak; }, get read() { return read; }, choose, scene, S };
+window.__game = { get phase() { return phase; }, get turn() { return turn; }, get lane() { return lane; }, get words() { return words.map((w) => w.id); }, get clean() { return queue?.clean; }, get streak() { return streak; }, get read() { return read; }, choose, pedal, scene, S };

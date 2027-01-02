@@ -290,6 +290,12 @@ pointed to by a lit button.
 - **Help at Home**: whole requests acted out. Add one in `home/requests.js` (what makes it true) with a recording in `home/audio/`.
   `?ask=cover,bed` on localhost picks the requests. Each is shown once, then asked again in the other voice.
 - **Okada Dash**: `okada/sentences.json` holds sentences with one known word in each; `?fares=3` shortens a round.
+  It is built on the painted road kit, `road/` (read `road/README.md`), like every new game that drives through a town. What a shop
+  sells is painted in `okada/wares.js`: one drawing makes the sign on the roof and the goods on display. The low-poly street and its
+  picture boards are retired (1 January 2027): do not bring them back or copy them from the history.
+- **Okada Race** (`race/`, flat, not 3D) uses the same brushes. `race/loads.js` paints what each lorry carries. A round whose words
+  are not all painted there puts picture boards on every lorry, because one board among loads would give the answer away.
+  Coming up behind a lorry is the answer: never ask for a tap as well. Each lorry has its own place and pace (`road()` in `race/app.js`).
   There are no recordings of left, right, stop or straight on: with them the passenger could give directions.
 - **Syllable Kitchen**: `cook/tray.js` only offers mixes that are recorded in `content/syllables.json`. `?stage=0|1|2`.
 - **Teach the Baby**: what the chick was taught decides what it does; nothing says right or wrong until Grandma asks.
