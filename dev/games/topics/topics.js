@@ -7,13 +7,14 @@ import { SETS } from '../units/sets.js';
 const SMALL = SETS['animals-first'].kit, MORE = SETS['animals-more'].kit, FOOD = ['iresi_rice', 'buredi_bread', 'isu_yam', 'iyan_pounded_yam', 'osan_orange', 'ibepe_papaya'], DOING_FEEL = ['rerin-in_laugh', 'patewo_clap', 'jeun_eat', 'mu_to_drink', 'sun_to_sleep'], DOING = ['sare_run', 'rin_to_walk', 'jokoo_sit', 'sun_to_sleep', 'jeun_eat', 'mu_to_drink', 'rerin-in_laugh', 'soro_talk'];
 export const TOPICS = {
   animals: {
-    name: 'Animals', meet: ['Meet the animals', 'Touch each picture and say the word after the voice. A minute or two is enough.'], inClass: 'animals are classes', alone: 'Start on the right-hand level if you can read the marks, and say every sentence aloud before the voice does. To see how the names work:', pics: ['elephant', 'tortoise', 'hen', 'dog'], line: 'Dog, hen, elephant, tortoise: who they are and what they are doing.', classes: [27, 32], weeks: [14, 15, 16],
+    name: 'Animals', world: 'Everything about animals', whole: 'What they do, where they live, what their names mean and what people say about them, in 22 parts', meet: ['Meet the animals', 'Touch each picture and say the word after the voice. A minute or two is enough.'], inClass: 'animals are classes', alone: 'Start on the right-hand level if you can read the marks, and say every sentence aloud before the voice does. To see how the names work:', pics: ['elephant', 'tortoise', 'hen', 'dog'], line: 'The goat in the yard, the lion at the zoo, the tortoise in the stories, and how to talk about them.', classes: [27, 32], weeks: [14, 15, 16],
     levels: {
       1: {
-        words: SMALL, can: 'By the end, your child can hear the name of an animal and find it, and can follow a short sentence such as “the dog is sleeping”.',
+        words: [...SMALL, 'olongbo_cat', 'b_ewure'], can: 'By the end, your child can hear the name of an animal and find it, and can follow a short sentence such as “the dog is sleeping”.',
         path: [
           ['stretchy', 'Start here. Nothing can go wrong, and each name is heard slowly.', { words: ['aja_dog', 'erin_elephant', 'ehoro_rabbit', 'ijapa_tortoise', 'elede_pig'] }],
-          ['yard', 'Now the names mean something: hear one, and find that animal.', { words: SMALL }],
+          ['yard', 'Now the names mean something: hear one, and find that animal.', { words: [...SMALL, 'olongbo_cat'] }],
+          ['parrot', 'The parrot holds up a goat and says “cat”. Your child says whether it is right.', { words: ['b_ewure', 'olongbo_cat', 'aja_dog', 'maluu_cow', 'adiye_chicken', 'ijapa_tortoise'] }],
           ['rally', 'The same animals on the road: hear a name, and steer to that animal.', { mode: 'pictures', only: 1, words: SMALL }, { teaches: 'To know each name quickly.', tests: 'Knowing which animal the word means. Both gates show animals.' }],
           ['train', 'The same names, in pieces, to put together.', { words: ['aja_dog', 'erin_elephant', 'ijapa_tortoise'] }],
           ['baby', 'The child becomes the teacher. This shows you best what they remember.', { words: SMALL }],
@@ -22,12 +23,13 @@ export const TOPICS = {
         home: 'Choose an animal and move like it, without a sound. Whoever guesses says its name: {aja_dog}, {adiye_chicken}, {ehoro_rabbit} or {erin_elephant}. Then it is their turn.',
       },
       2: {
-        words: MORE,
+        words: [...MORE, 'b_ewure', 'b_akuko', 'tolotolo_turkey', 'b_obo', 'b_owiwi', 'b_adaba', 'b_eja', 'b_labalaba', 'esinsin_fly'],
         art: { okere_squirrel: 'squirrel', ekun_leopard: 'leopard', esin_horse: 'horse', pepeye_duck: 'duck', eye_bird: 'bird', ejo_snake: 'snake', alangba_lizard: 'lizard', aja_dog: 'dog', erin_elephant: 'elephant', kiniun_lion: 'lion', ijapa_tortoise: 'tortoise' },
         can: 'By the end, you can say which animal you saw and where you saw it, and read the sentence too.',
         path: [
-          ['race', 'First, know who is who. Hear a name, and catch the lorry with that animal on its side.', { words: ['okere_squirrel', 'ekun_leopard', 'esin_horse', 'pepeye_duck', 'eye_bird', 'ejo_snake', 'alangba_lizard', 'aja_dog', 'erin_elephant', 'kiniun_lion', 'ijapa_tortoise'] }, { teaches: 'The names of eleven animals.', sit: 'Take turns: one rides, and the other says the name again. Play a second round if some animals are still a guess.' }],
-          ['breeze', 'Now the same names inside whole sentences, such as “The squirrel ran up the tree”. The wind takes one word away. Catch it.', { words: ['okere_squirrel', 'ekun_leopard', 'pepeye_duck', 'eye_bird', 'ejo_snake', 'alangba_lizard', 'aja_dog', 'erin_elephant', 'kiniun_lion', 'ijapa_tortoise'] }],
+          ['race', 'First, know who is who. Hear a name, and catch the lorry that is carrying that animal.', { words: ['okere_squirrel', 'ekun_leopard', 'esin_horse', 'pepeye_duck', 'eye_bird', 'ejo_snake', 'alangba_lizard', 'aja_dog', 'erin_elephant', 'kiniun_lion', 'ijapa_tortoise', 'b_ewure', 'b_akuko', 'tolotolo_turkey', 'b_obo', 'b_owiwi', 'b_eja', 'b_labalaba'] }, { teaches: 'The names of eighteen animals.', sit: 'Take turns: one rides, and the other says the name again. Play a second round if some animals are still a guess.' }],
+          ['breeze', 'Now the same names inside whole sentences, such as “The squirrel ran up the tree”. The wind takes one word away. Catch it.', { words: ['okere_squirrel', 'ekun_leopard', 'pepeye_duck', 'eye_bird', 'ejo_snake', 'alangba_lizard', 'aja_dog', 'erin_elephant', 'kiniun_lion', 'ijapa_tortoise', 'b_ewure', 'b_obo', 'tolotolo_turkey', 'b_owiwi'] }],
+          ['whois', 'The animals got out. Read the messages, and put each animal where the message says.', { case: 2, one: 1 }, { does: 'Three messages say where three animals are. Put them there, and work out where the fourth one is.', teaches: '“On” and “under”, in whole sentences.' }],
           ['climb', 'Now see how the names are written: hear one, and climb it.', { words: ['aja_dog', 'erin_elephant', 'ekun_leopard', 'ehoro_rabbit', 'elede_pig', 'okere_squirrel', 'ijapa_tortoise'] }],
           ['railway', 'When you know the animals, put them in sentences: “I saw a leopard at the zoo.” Change one carriage, and it was a lion.', { t: 'animals' }],
           ['story', 'A story in thirteen sentences about a dog that barks at night.', { s: 'dog' }, { name: 'The Little Dog', img: 'story/thumb-dog.jpg', does: 'A dog barks at night, and a father comes to the door. Thirteen short sentences tell the story.' }],
@@ -50,6 +52,8 @@ export const TOPICS = {
           ['parrot', 'The parrot shows a picture and says a word, and sometimes it is wrong. Your child says so.', { words: DOING_FEEL }],
           ['where', 'The boy wants to eat, drink or sleep. Take him to the right place.', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink'] }],
           ['windows', 'Now somebody is doing it: find the animal that is eating, drinking or sleeping.', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink'] }],
+          ['theatre', 'Two words at once: who is on the stage, and are they eating, drinking or sleeping?', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink'] }],
+          ['magic', 'Last, nothing to get wrong. Your child gives an animal something to do, hears the sentence, and sees it happen.', { words: ['sun_to_sleep', 'jeun_eat'] }],
         ],
         together: {
           before: 'Have a cup, a plate and a pillow ready. Listen to these three yourself first: {jeun_eat}, {mu_to_drink} and {sun_to_sleep}.',
@@ -61,21 +65,23 @@ export const TOPICS = {
         },
       },
       2: {
-        words: [], sets: ['it-comes-to-me', 'inside-me'], voice: 'Most of these sentences are not recorded yet, so you read them in the games. That practises what they mean and the order of the words, not how they sound.',
-        meet: ['Meet the sentences', 'Read each one aloud, or ask somebody who speaks Yorùbá to read it to you. In the first five, the feeling comes first, and you come last.'],
-        can: 'By the end, you can read how somebody feels, say how you feel, and put the sentence together yourself.',
+        words: [], sets: ['it-comes-to-me', 'inside-me'], voice: 'The games say these sentences aloud. In the gate and the puzzle you also read them.',
+        meet: ['Meet the sentences', 'Touch one to hear it, and say it after the voice. In the first five, the feeling comes first, and you come last.'],
+        can: 'By the end, you can understand how somebody feels, say how you feel, and put the sentence together yourself.',
         path: [
-          ['race', 'First, know which feeling is which. Read the road sign and catch the lorry with that picture.', { set: 'it-comes-to-me,inside-me' }, { does: 'A road sign says how somebody feels. Ride up behind the lorry with that picture on its side.', teaches: 'To read nine short sentences about feelings.', tests: 'Knowing what the whole sentence means.', not: 'How it sounds, until the sentences are recorded.', sit: 'Take turns: one rides, and the other reads the sign aloud.' }],
-          ['whois', 'Three visitors tell you how they feel. Give each of them the right thing.', { case: 1, one: 1 }, { does: 'Three people say how they feel. Give one the food, one the water and one the bed.', teaches: 'To do something about what you have read.', sit: 'Let one person be the three visitors and read their sentences aloud, with the face that goes with each.' }],
+          ['race', 'First, know which feeling is which. A voice says it. Catch the lorry with that picture.', { set: 'it-comes-to-me,inside-me' }, { does: 'A voice says how somebody feels. Ride up behind the lorry with that picture on its side.', teaches: 'To understand nine short sentences about feelings.', tests: 'Knowing what the whole sentence means.', not: 'Saying it yourself.', sit: 'Take turns: one rides, and the other says the sentence after the voice.' }],
+          ['breeze', 'Somebody calls across the yard, and the wind takes one word of the sentence away. Was it hunger, thirst or cold?', { set: 'it-comes-to-me,inside-me' }],
+          ['whois', 'Three visitors tell you how they feel. Give each of them the right thing.', { case: 1, one: 1 }, { does: 'Three people say how they feel. Give one the food, one the water and one the bed.', teaches: 'To do something about what somebody tells you.', sit: 'Touch each visitor to hear them. Then let one person be the three visitors, with the face that goes with each.' }],
           ['signs', 'Now build one yourself. There is yam in the gate, and you can only eat your way out if you are hungry.', { yard: 5, one: 1 }, { teaches: 'The order of the words in Ebi ń pa mí: hunger comes first, and “me” comes last.', sit: 'Read the signs aloud in the order in which they stand, and ask whether that is a sentence.' }],
+          ['forehead', 'Put it to use with other people. One holds the phone to their forehead, and the others act.', { deck: 'act' }],
         ],
         together: {
           before: 'Write [Ebi ń pa mí|I am hungry] and [Oorun ń kùn mí|I am sleepy] on two pieces of paper.',
-          during: 'Before the lorries arrive, ask the player what the sign says. After a wrong lorry, act out the sentence on the sign together before you go on.',
+          during: 'Before the lorries arrive, ask the player what the voice said. After a wrong lorry, act out the sentence together before you go on.',
           stop: 'After one race and one yard. Keep the next one for another day.',
           later: 'Before dinner, hold up the right piece of paper and ask [Ṣé ebi ń pa ẹ́?|Are you hungry?]. The answer is [Bẹ́ẹ̀ni, ebi ń pa mí|Yes, I am hungry].',
           signs: 'They answer without looking at the picture, and later without the paper.',
-          none: 'You can still play all of it, because the meaning is shown each time. For the sound, listen to [Ebi ń pa mí|I am hungry] in the lesson about feelings, where it is recorded.',
+          none: 'You can still play all of it, because the meaning is shown each time. For the sound, touch the sentences at the top of this page and say them after the voice.',
         },
       },
     },
@@ -87,7 +93,7 @@ export const TOPICS = {
       main: 'Build the sentence',
       ways: [
         { name: 'One screen', link: ['../signs/?yard=5&one=1', 'Open the yard'], steps: ['Everybody sees the yard. Yam is in the gate, and the girl can only eat it when she is hungry. Ask what she has to say.', 'The class says the whole sentence aloud, [Ebi ń pa mí|I am hungry]. Nobody touches the screen before that.', 'Ask which word stands first. If somebody says [mí|me], put that sign first and let them see that nothing happens.', 'One child pushes the signs. The others say where to go. When the sentence is right, everybody says it again and holds their tummy.', 'Press Start over and let another child do it, this time without help.'] },
-        { name: 'A phone each', link: ['../race/?set=it-comes-to-me&first=1', 'Open the race'], steps: ['Paste the link for the children. Everybody rides for two minutes.', 'Say stop. Everybody puts the phone down.', 'Each child says one sentence from a road sign. The others act it.', 'Ride for two more minutes. Then ask who can say a sentence that nobody has said yet.'] },
+        { name: 'A phone each', link: ['../race/?set=it-comes-to-me&first=1', 'Open the race'], steps: ['Paste the link for the children. Everybody rides for two minutes.', 'Say stop. Everybody puts the phone down.', 'Each child says one sentence they heard. The others act it.', 'Ride for two more minutes. Then ask who can say a sentence that nobody has said yet.'] },
         { name: 'No screen', steps: ['Write these four words on four sheets of paper: [ebi|hunger], [ń|happening now], [pa|kill], [mí|me].', 'Give them to four children, mixed up. The class reads aloud what stands there and tells them how to move.', 'When it says [Ebi ń pa mí|I am hungry], the child with [mí|me] holds their tummy.', 'Give out [oorun|sleep] and [kùn|come over somebody] in place of [ebi|hunger] and [pa|kill]. The same child now has to yawn.', 'With a small class, lay the sheets on the floor and let one child put them in order.'] },
       ],
       check: ['Can each child do it?', '3 minutes', ['Ask each child [Kí ló ń ṣe ẹ́?|What is the matter?]. The child answers with a whole sentence and acts it. They may choose any feeling.', 'If a child only acts, say the sentence for them and let them repeat it.', 'To the child who is scared, everybody says [Má bẹ̀rù!|Don’t be afraid!].']],
@@ -105,6 +111,8 @@ export const TOPICS = {
           ['parrot', 'Does the word belong to the picture, or is the parrot being silly?', { words: DOING }],
           ['where', 'Take the boy to where he can do what he wants.', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink', 'jokoo_sit', 'we_to_bathe'] }],
           ['theatre', 'Two words at once: who is on the stage, and what are they doing?', { words: ['sun_to_sleep', 'jeun_eat', 'mu_to_drink', 'sare_run', 'rin_to_walk'] }],
+          ['windows', 'There is an animal in every window. Which one is doing what the voice says?', { words: ['sun_to_sleep', 'jeun_eat', 'sare_run'] }],
+          ['magic', 'Last, nothing to get wrong. Your child gives an animal something to do, hears the sentence, and sees it happen.', { words: ['sun_to_sleep', 'jeun_eat', 'sare_run', 'rin_to_walk'] }],
         ],
         together: {
           before: 'Make some room on the floor. Listen to {sare_run}, {sun_to_sleep} and {jokoo_sit} yourself first.',
@@ -116,12 +124,15 @@ export const TOPICS = {
         },
       },
       2: {
-        words: [], sets: ['what-is-he-doing'], voice: 'These sentences are not recorded yet, so you read them in the games. That practises what they mean and the order of the words, not how they sound.',
-        meet: ['Meet the sentences', 'Each one has three parts: who, the small word [ń|happening now], and what they are doing. Read six of them aloud today, and do what they say.'],
-        can: 'By the end, you can read who is doing what, and make the sentence yourself.',
+        words: [], sets: ['what-is-he-doing'], voice: 'Nearly all of these sentences have a voice. Where a card at the top has no speaker on it, read it aloud yourself.',
+        meet: ['Meet the sentences', 'Each one has three parts: who, the small word [ń|happening now], and what they are doing. Touch six of them today, say each one after the voice, and do what it says.'],
+        can: 'By the end, you can understand who is doing what, and make the sentence yourself.',
         path: [
-          ['race', 'Read the road sign, and catch the lorry where the child is doing that.', { set: 'what-is-he-doing' }, { does: 'A road sign says what a child is doing. Ride up behind the lorry with that picture on its side.', teaches: 'To read up to nineteen doing words inside a sentence.', tests: 'Knowing what the sentence means.', not: 'How it sounds, until the sentences are recorded.', sit: 'One rides, and the other reads the sign aloud and acts it.' }],
+          ['race', 'Start here. A voice says what the child is doing. Catch the lorry with that picture.', { set: 'what-is-he-doing' }, { does: 'A voice says what a child is doing. Ride up behind the lorry with that picture on its side.', teaches: 'To hear seventeen doing words inside a sentence.', tests: 'Knowing what the sentence means.', not: 'Saying it yourself.', sit: 'One rides, and the other says the sentence after the voice and acts it.' }],
+          ['breeze', 'More people and animals now. Somebody calls across the yard, and the wind takes one word away: who it was, or what they are doing.', { set: 'what-is-he-doing' }],
           ['signs', 'Now make the sentences yourself. A dog stands in the gate. Say that it is sleeping, and it sleeps.', {}],
+          ['space-day', 'A family from morning to night. Touch anybody to hear what they are doing. Say it after the voice.', {}],
+          ['forehead', 'Put it to use with other people. One holds the phone to their forehead, and the others act the word.', { deck: 'act' }],
         ],
         together: {
           before: 'Agree who reads aloud and who plays. Change places after every yard.',
@@ -141,7 +152,7 @@ export const TOPICS = {
       main: 'Make it happen',
       ways: [
         { name: 'One screen', link: ['../signs/?yard=1&one=1', 'Open the yard'], steps: ['A dog stands in the gate. Ask what it should do so that you can get past.', 'The class chooses and says the whole sentence aloud, for example [Ajá ń sùn|The dog is sleeping]. Nobody touches the screen before that.', 'One child pushes the signs, and the others say where to go.', 'Press Start over. Now make the other sentence, [Ajá ń sáré|The dog is running], and see what the dog does.'] },
-        { name: 'A phone each', link: ['../race/?set=what-is-he-doing&first=1', 'Open the race'], steps: ['Paste the link for the children. Everybody rides for two minutes.', 'Say stop. Everybody puts the phone down.', 'Each child acts one sentence from a road sign. The others say it.', 'Ride for two more minutes. Then ask for a sentence that was not in the game, with another person or an animal.'] },
+        { name: 'A phone each', link: ['../race/?set=what-is-he-doing&first=1', 'Open the race'], steps: ['Paste the link for the children. Everybody rides for two minutes.', 'Say stop. Everybody puts the phone down.', 'Each child acts one sentence they heard. The others say it.', 'Ride for two more minutes. Then ask for a sentence that was not in the game, with another person or an animal.'] },
         { name: 'No screen', steps: ['Write [Ajá|The dog], [Ọmọ|The child] and [Ìyá|Mother] on three sheets of paper, and [sùn|sleep], [sáré|run] and [jẹun|eat] on three more. Write [ń|happening now] on one.', 'The child with [ń|happening now] stands in the middle and stays there. Somebody comes to the left, and an action comes to the right.', 'The class reads the sentence aloud, and everybody acts it.', 'Change one sheet and read again. The child in the middle never changes.'] },
       ],
       check: ['Can each child do it?', '3 minutes', ['Act something for each child and ask who is doing what. The child answers with a whole sentence.', 'If a child says only the action, say the whole sentence and let them repeat it.', 'A child who finds this easy makes the next one up, and you act it.']],
@@ -158,6 +169,8 @@ export const TOPICS = {
           ['baby', 'Start here. Your child teaches a chick the names of the food.', { words: FOOD }],
           ['hungry', 'A goat asks for something to eat. Your child finds it.', { words: FOOD }],
           ['parrot', 'Is it really bread, or is the parrot being silly?', { words: FOOD }],
+          ['fish', 'Grandma asks for a food, and it swims past among other things.', { words: FOOD }],
+          ['errand', 'Grandma is going to cook. Your child fetches what she needs.', { words: FOOD }],
         ],
         together: {
           before: 'Look in the kitchen for two of these: {iresi_rice}, {buredi_bread}, {isu_yam}, {osan_orange}. Listen to their names.',
@@ -169,13 +182,16 @@ export const TOPICS = {
         },
       },
       2: {
-        words: [], sets: ['hungry-or-not'], voice: 'Lunch Rush speaks in recorded sentences. The puzzle and the yard are read.',
+        words: [], sets: ['hungry-or-not'], voice: 'Nearly every game here speaks. Only the party puzzle is read.',
         meet: ['Meet the sentences', 'Touch the ones with a speaker to hear them. Read the others aloud.'],
         can: 'By the end, you can say that you are hungry, what you want to eat, and that you have eaten.',
         path: [
           ['rush', 'People come in hungry and say what they want. The first shift is slow.', { shift: 1 }],
           ['whois', 'A party with five dishes. Everybody likes something different. Who stands where?', { case: 6, one: 1 }, { does: 'Five people say what they like and what they don’t like. Put each of them at the right dish.', teaches: '“I like” and “I don’t like” with food, and who is in front of whom.', sit: 'In the practice round you see the English. In the second round, begin with the sentences that say who doesn’t like something.' }],
           ['signs', 'There is yam in the gate. Say that you are hungry, and you can eat it.', { yard: 5, one: 1 }, { teaches: 'The order of the words in Ebi ń pa mí: hunger comes first, and “me” comes last.' }],
+          ['breeze', 'Somebody calls across the yard, and the wind takes one word away. Do they want to eat, or to drink?', { set: 'hungry-or-not' }],
+          ['window', 'An animal comes to the kitchen window. Who is it, and what does it want to eat?', {}],
+          ['space-kitchen', 'Father is cooking. Listen to him, pick up the right thing, and take it where it goes.', {}],
         ],
         together: {
           before: 'Agree that before dinner everybody has to say one sentence in Yorùbá.',
@@ -213,6 +229,8 @@ export const TOPICS = {
           ['hide', 'Start here. Put the puppy on things, under them and in them, and then find out where it is hiding.', {}],
           ['parrot', 'The names of things at home. Is it really a shoe?', { words: ['aga_chair', 'ibusun_bed', 'bata_shoe', 'fila_hat', 'sibi_spoon', 'awo_plate'] }],
           ['errand', 'Grandma needs something. Your child goes to fetch it.', { words: ['bata_shoe', 'fila_hat', 'sibi_spoon', 'aso_cloth'] }],
+          ['house', 'Everything in the house is asleep. Touch the bed or the chair, and it wakes up and says its name.', { words: ['aga_chair', 'ibusun_bed'] }],
+          ['baby', 'The child becomes the teacher. This shows you best what they remember.', { words: ['aga_chair', 'ibusun_bed', 'bata_shoe', 'fila_hat', 'sibi_spoon', 'awo_plate'] }],
         ],
         together: {
           before: 'Find a sock. Listen to {lori_atop}, {labe_under} and {ninu_inside} yourself first.',
@@ -224,14 +242,16 @@ export const TOPICS = {
         },
       },
       2: {
-        words: [], sets: ['where-is-it'], voice: 'In The Bedroom a voice says every sentence. In the puzzles and the yard you read them yourself.',
+        words: [], sets: ['where-is-it'], voice: 'In the rooms and in the wind a voice says every sentence. In the puzzles you read them yourself, and the yard says what you have built.',
         meet: ['Meet the sentences', 'The thing comes first, then [wà|is, in a place], then where. Touch the ones with a speaker to hear them, and read the others aloud.'],
         can: 'By the end, you can say where something is, and understand it when somebody tells you.',
         path: [
           ['space-where', 'Listen first. Touch things in the bedroom to hear where they are, and then put them where the brother says.', {}],
+          ['breeze', 'Somebody calls across the yard where a thing or an animal is, and the wind takes one word away. Catch it.', { set: 'where-is-it' }],
           ['whois', 'The animals got out, and somebody sends you messages about them. Put each animal where the message says.', { case: 2, one: 1 }, { does: 'Three messages say where three animals are. Put them there, and work out where the fourth one is.', teaches: '“On” and “under” with a tree and a table.', sit: 'One reads the messages aloud, and the other moves the animals.' }],
           ['signs', 'Now say it yourself. A cat is in your way, and it goes wherever your sentence says.', { yard: 4, one: 1 }, { teaches: 'How to say where somebody is: who, the word for being in a place, and the place.' }],
           ['whois', 'Five in a line at the stall. Who is in front, and who is behind?', { case: 4, one: 1 }, { does: 'Four sentences say who is in front of whom. Put everybody in line.', teaches: '“In front of” and “behind”.', sit: 'Stand up and make the line yourselves, with toys for the people who are missing.' }],
+          ['space-play', 'Last, nothing to get wrong. Move things about in the playroom, and hear in Yorùbá what you did.', {}],
         ],
         together: {
           before: 'Put a spoon on the table and a book in a bag.',
@@ -256,6 +276,8 @@ export const TOPICS = {
           ['baby', 'Start here. Your child shows a chick what each word means.', { words: ['ori_head', 'eti_ear', 'imu_nose', 'owo_hand', 'ese_leg'] }],
           ['giant', 'A giant names a part of his body. Tickle him there, and he laughs.', { words: ['irun_hair', 'oju_eye', 'eti_ear', 'eyin_tooth', 'ese_leg', 'orunkun_knee'] }],
           ['parrot', 'Is that really a nose, or is the parrot being silly?', { words: ['ori_head', 'eti_ear', 'imu_nose', 'enu_mouth', 'owo_hand', 'ese_leg'] }],
+          ['fish', 'Grandma asks for a word, and it swims past among the others.', { words: ['ori_head', 'eti_ear', 'imu_nose', 'owo_hand', 'ese_leg'] }],
+          ['stretchy', 'Nothing can go wrong here: pull a word long, and hear it slowly.', { words: ['eti_ear', 'eyin_tooth', 'orunkun_knee'] }],
         ],
         together: {
           before: 'Listen to these three and touch your own: {ori_head}, {imu_nose} and {eti_ear}.',
@@ -271,7 +293,7 @@ export const TOPICS = {
         meet: ['Meet the words', 'In the games below you will hear each of them inside a whole sentence.'],
         can: 'By the end, you can pick out a part of the body when somebody speaks at normal speed, and say that your head aches.',
         path: [
-          ['race', 'First the words alone, fast. Get behind the lorry with that picture.', { words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }],
+          ['race', 'First the words alone, fast. Get behind the lorry with that picture.', { words: ['ori_head', 'eti_ear', 'ete_lip', 'eyin_tooth', 'owo_hand', 'ese_leg'] }],
           ['rally', 'Now somebody says a whole sentence, such as “My ear keeps itching”. Drive through the gate with that part of the body.', { mode: 'pictures', only: 1, say: 'sentences', words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }, { does: 'A voice says a sentence with a part of the body in it. Steer through the gate that shows that part.', teaches: 'To find a word you know inside a sentence you may not understand yet.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you are through the gate.' }],
           ['breeze', 'Somebody calls across the yard, and the wind takes a word away. Which word was it?', { words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }],
           ['forehead', 'Put it to use with other people: point, act, and guess.', { deck: 'body' }],
@@ -293,6 +315,7 @@ export const TOPICS = {
           ['baby', 'Your child teaches a chick the same words.', { words: ['ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'awo_plate', 'sibi_spoon'] }],
           ['fish', 'Grandma asks for something, and it swims past among other things.', { words: ['ibusun_bed', 'aga_chair', 'ose_soap', 'awo_plate', 'sibi_spoon'] }],
           ['errand', 'Grandma needs something. Your child goes to fetch it.', { words: ['digi_mirror', 'ose_soap', 'sibi_spoon'] }],
+          ['parrot', 'Is that really a spoon, or is the parrot being silly?', { words: ['ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'awo_plate', 'sibi_spoon'] }],
         ],
         together: {
           before: 'Put a spoon and a plate on the table, and some soap. Listen to {sibi_spoon}, {awo_plate} and {ose_soap}.',
@@ -308,10 +331,12 @@ export const TOPICS = {
         meet: ['Meet the words', 'Passengers will say each of these inside a whole sentence.'],
         can: 'By the end, you can catch the name of a thing at home inside a sentence, and ask where something has gone.',
         path: [
-          ['race', 'First the words alone, fast. Get behind the lorry that is carrying it.', { words: ['ile_home', 'yara_room', 'ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'] }],
+          ['race', 'First the words alone, fast. Get behind the lorry that is carrying it.', { words: ['ile_home', 'ikoko_pot', 'ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'] }],
           ['okada', 'A passenger says a whole sentence, for example “Gàní has taken the key away”. Find the word you know in it, and stop at the shop that sells that.', { words: ['ibusun_bed', 'kokoro_key', 'aago_clock', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'] }],
           ['breeze', 'Now without the rush: somebody calls a sentence across the yard, and the wind takes one word away. Catch it.', { words: ['ile_home', 'yara_room', 'ibusun_bed', 'aga_chair', 'tabili_table', 'kokoro_key', 'ose_soap', 'abo_plate'] }],
-          ['space-where', 'Last, a bedroom to turn with a finger. A brother says where each thing belongs, and you put it there.', {}],
+          ['space-where', 'A bedroom to turn with a finger. A brother says where each thing belongs, and you put it there.', {}],
+          ['space-kitchen', 'Father is cooking, and he asks for things. Pick up the right one, and take it where it goes.', {}],
+          ['forehead', 'Put it to use with other people: point at a thing in the room, or pretend to use it, and guess.', { deck: 'home' }],
         ],
         home: 'Hide one thing from this page. The other person asks [Níbo lo kó wọn sí?|Where did you put them?] and you help with [lórí|on], [lábẹ́|under] and [nínú|in]. Good things to hide: {sibi_spoon}, {kokoro_key}, {ose_soap}.',
       },
@@ -330,6 +355,8 @@ export const TOPICS = {
           ['baby', 'Your child shows a chick what each word means.', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'ileke_beads'] }],
           ['sort', 'A closed box says what is inside. Is it something to wear or something to eat?', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'buredi_bread', 'osan_orange'] }],
           ['errand', 'Grandma wants to go out. Fetch what she needs.', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat'] }],
+          ['parrot', 'Is that really a hat, or is the parrot being silly?', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'ileke_beads'] }],
+          ['fish', 'Grandma asks for something, and it swims past among other things.', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'ileke_beads'] }],
         ],
         together: {
           before: 'Put shoes, trousers and a cap on the bed. Listen to {bata_shoe}, {sokoto_pants} and {fila_hat}.',
@@ -349,6 +376,7 @@ export const TOPICS = {
           ['okada', 'Passengers talk about their shoes, their clothes and what they want to buy. Stop at the shop that sells it.', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'alubosa_onion', 'buredi_bread', 'isu_yam'] }],
           ['breeze', 'Somebody calls across the yard what they need, and the wind takes one word away. Catch it.', { words: ['oja_market', 'owo_money', 'aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat'] }],
           ['rally', 'Market and money join in. Hear the sentence, and choose the gate.', { mode: 'pictures', only: 1, say: 'sentences', words: ['oja_market', 'owo_money', 'aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat'] }, { does: 'A voice says a whole sentence. Steer through the gate that shows something in it.', teaches: 'To find a word you know inside a sentence you may not understand yet.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you are through the gate.' }],
+          ['forehead', 'Put it to use with other people: act a word from the street, the market or the sky, and guess.', { deck: 'out' }],
         ],
         home: 'Send somebody to the market in your own kitchen: [Lọ ra|Go and buy], and then what you want, for example [Lọ ra bàtà|Go and buy shoes] or {buredi_bread}. They bring it, or say what it costs.',
       },
@@ -365,7 +393,8 @@ export const TOPICS = {
         path: [
           ['visit', 'Start here. People stand at the door and say who they are. Then a voice calls one of them, and your child lets that person in.', { words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling'] }, { does: 'People wait at the door. A voice names one, and the child lets that person in.', teaches: 'The words for people in a family.', tests: 'Knowing who the word means.', sit: 'Ask “Who is at the door?” before your child taps, and say the word together when the person goes in.' }],
           ['parrot', 'Is that really the father, or is the parrot being silly?', { words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling'] }],
-          ['family', 'Last, a family photo. Somebody is called, and your child finds them in it.', {}],
+          ['family', 'Now a family photo. Somebody is called, and your child finds them in it.', {}],
+          ['yard', 'Mother, Father and the children are hiding in the yard. Hear one of them called, and find them.', { words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling'] }, { does: 'People are hiding in a yard. A voice calls one of them, and the child finds that person.', teaches: 'The words for people in a family, by hearing each one next to its picture.', tests: 'Hearing who is called, and knowing who that is.' }],
         ],
         together: {
           before: 'Find a photo with your family in it. Listen to {baba_father}, {mama_mother} and {omo_child}, and point to each of them in the photo.',
@@ -384,6 +413,8 @@ export const TOPICS = {
           ['breeze', 'Start here, without any hurry. Somebody calls a sentence across the yard, and the wind takes one word away. Who was it about?', { words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling', 'b_ore', 'b_akekoo', 'b_oluko', 'alejo_guest'] }],
           ['race', 'Now on the road: hear a whole sentence, and get behind the lorry with that person on it.', { say: 'sentences', words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling', 'b_oluko'] }, { does: 'A voice says a whole sentence. Ride up behind the lorry that shows something in it.', teaches: 'To find a word you know inside a sentence, quickly.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you have caught the lorry.' }],
           ['family', 'Yorùbá says whether somebody is older or younger, and whether they are from your father’s side or your mother’s. Find the right person in the photo.', { level: 2 }],
+          ['space-day', 'The same family from morning to night. Touch anybody, and hear what they are doing.', {}],
+          ['story', 'Last, a story. A child falls in the road and goes home. Listen for who is speaking.', {}],
         ],
         home: 'Look at photos together. One of you points and asks [Ta ni yẹn?|Who is that?], and the other answers [Bàbá mi ni|It is my father] or [Ìyá mi ni|It is my mother]. Then say what the person is doing: [Ẹ̀gbọ́n mi ń ka ìwé|My older brother is reading a book].',
       },
@@ -401,6 +432,8 @@ export const TOPICS = {
           ['baby', 'Start here. Your child shows a chick what each word means.', { words: ['gege_pencil', 'aworan_picture', 'boolu_ball', 'aga_chair', 'ile-iwe_school'] }],
           ['fish', 'Grandma asks for something, and it swims past among other things. The book comes in here too.', { words: ['b_iwe', 'gege_pencil', 'aworan_picture', 'boolu_ball', 'aga_chair'] }],
           ['parrot', 'Is that really a book, or is the parrot being silly?', { words: ['b_iwe', 'gege_pencil', 'boolu_ball', 'aga_chair', 'aworan_picture'] }],
+          ['stretchy', 'Nothing can go wrong here: pull a word long, and hear it slowly.', { words: ['gege_pencil', 'aworan_picture', 'aga_chair'] }],
+          ['rally', 'The same words on the road: hear one, and steer to its picture.', { mode: 'pictures', only: 1, words: ['gege_pencil', 'aworan_picture', 'boolu_ball', 'aga_chair'] }, { teaches: 'To know each word quickly.', tests: 'Knowing which thing the word means. Both gates show things.' }],
         ],
         together: {
           before: 'Put a book, a pencil and a ball on the floor. Listen to {b_iwe}, {gege_pencil} and {boolu_ball}.',
@@ -419,6 +452,8 @@ export const TOPICS = {
           ['race', 'First the words alone, fast. Get behind the lorry with that picture.', { words: ['b_iwe', 'b_oluko', 'aga_chair', 'boolu_ball', 'aworan_picture', 'ile-iwe_school', 'gege_pencil'] }],
           ['breeze', 'Somebody calls a sentence across the yard, and the wind takes one word away. Catch it.', { words: ['b_iwe', 'b_oluko', 'b_akekoo', 'tabili_table', 'aga_chair', 'boolu_ball', 'aworan_picture', 'ile-iwe_school'] }],
           ['rally', 'Hear a whole sentence, and drive through the gate with something from it.', { mode: 'pictures', only: 1, say: 'sentences', words: ['aga_chair', 'boolu_ball', 'aworan_picture', 'gege_pencil'] }, { does: 'A voice says a whole sentence. Steer through the gate that shows something in it.', teaches: 'To find a word you know inside a sentence you may not understand yet.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you are through the gate.' }],
+          ['room3d', 'A room to turn with a finger. Touch a thing to hear its name, then find what Father asks for.', {}],
+          ['forehead', 'Put it to use with other people: act a word, and guess.', { deck: 'act' }],
         ],
         home: 'Hide a book. The other person asks [Níbo ni ìwé wà?|Where is the book?] and looks until they find it. Then they hide it, and you ask.',
       },
@@ -435,6 +470,8 @@ export const TOPICS = {
         path: [
           ['fish', 'Start here. Grandma asks for something, and it swims past among other things.', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'osupa_moon'] }],
           ['parrot', 'Is that really the moon, or is the parrot being silly?', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'ina_fire', 'osupa_moon', 'b_oorun', 'b_ojo'] }],
+          ['baby', 'The child becomes the teacher. This shows you best what they remember.', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'osupa_moon', 'b_oorun', 'b_ojo'] }],
+          ['sandbox', 'Last, nothing to win. Bring in a word, and the thing appears. Put two words together, and something happens.', {}],
         ],
         together: {
           before: 'Stand at a window together. Listen to {b_igi}, {eye_bird} and {b_oorun}, and look for each of them.',
@@ -452,6 +489,8 @@ export const TOPICS = {
         path: [
           ['breeze', 'Start here, without any hurry. Somebody calls a sentence across the yard, and the wind takes one word away. Catch it.', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'igbo_forest', 'b_oorun', 'b_ojo'] }],
           ['race', 'Now on the road: hear a whole sentence, and get behind the lorry with something from it.', { say: 'sentences', words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'b_oorun', 'b_ojo', 'osupa_moon'] }, { does: 'A voice says a whole sentence. Ride up behind the lorry that shows something in it.', teaches: 'To find a word you know inside a sentence, quickly.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you have caught the lorry.' }],
+          ['sandbox', 'Nothing to win here. Bring in a word, and the thing appears. Put two words together, and something happens.', {}],
+          ['forehead', 'Put it to use with other people: act a word from the street or the sky, and guess.', { deck: 'out' }],
         ],
         home: 'Each morning, look outside before anybody checks a phone. Say [Oòrùn ń ràn|The sun is shining] or [Òjò ń rọ̀|It is raining]. If it is cold, say what the cold is doing to you: [Òtútù ń mú mi|I am cold].',
       },

@@ -250,7 +250,7 @@ async function startRound() {
   if (teaching === 0) {
     teaching = 1;
     // the ghost's words are kept out of the child's first turns (on the path, the ghost uses words outside the step)
-    const others = memory.order(pool.filter((w) => !round.includes(w)));
+    const away = memory.order(pool.filter((w) => !round.includes(w))), kind = new Set(round.map((w) => w.category)), near = path.topic ? memory.order(content.words.filter((w) => kind.has(w.category) && !round.includes(w) && parrotFit.canUse(w))) : [], others = near.length >= 2 ? near : away; // from a topic page, of the topic's own kind
     const [a, b] = path.active && others.length >= 2 ? others : order.splice(0, 2);
     await demo(a, false);
     await demo(b, true);

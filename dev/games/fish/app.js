@@ -55,7 +55,8 @@ function chooseTargets() {
     const tiers = [...TIERS];
     while (tiers.length < Math.min(4, pictured.filter((w) => path.focus.includes(w.id)).length)) tiers.push(TIERS.at(-1));
     return path.choose(pictured, tiers.length, pictured).map((t, i) => {
-      let foils = foilsFor(t, tiers[i].kind, clean);
+      // from a topic page the other fish carry things of the topic's own kind
+      let foils = path.topic ? foilsFor(t, 'same', clean) : []; if (foils.length < 3) foils = foilsFor(t, tiers[i].kind, clean);
       if (foils.length < 3) foils = foilsFor(t, 'other', clean);
       return { target: t, foils, ...tiers[i] };
     });
