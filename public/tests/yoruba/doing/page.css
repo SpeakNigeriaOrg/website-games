@@ -17,3 +17,5 @@ ul.results { list-style: none; margin: 14px 0 1em; padding: 0; } ul.results li {
 html:not(.js) .choice { display: none; }
 .act .look button[data-t=pic] { cursor: pointer; }
 .answer ul.results li > b, .answer ul.results li > b [lang=yo] { color: #211c1b; font-size: 1.1875rem; } .answer ul.results li > span { color: #4c3a26; } .answer ul.results li > span [lang=yo] { color: inherit; }
+/* sentences to use: how each one is said, what it means, and to whom */
+ul.say { list-style: none; margin: 0 0 1em; padding: 0; border-bottom: 1px solid #b8924a; } ul.say li { padding: 9px 0; border-top: 1px solid #b8924a; line-height: 1.35; } ul.say li > [lang=yo] { font-size: 1.25rem; } ul.say li > span:not([lang]) { display: block; color: #4c3a26; } ul.say small { display: block; font-size: 1rem; margin-top: 3px; }

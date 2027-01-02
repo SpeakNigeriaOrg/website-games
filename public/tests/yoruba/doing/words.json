@@ -179,9 +179,77 @@
    "yo": "mu",
    "audio": "audio/77d928ab-f654-40fd-aadc-8ded2c5bb278.mp3"
   },
+  "slr:04310_00022287278": {
+   "yo": "Lọ bá mi ra owó sí orí ẹ̀rọ ìbánisọ̀rọ̀ mi.",
+   "en": "Go and buy credit for my phone.",
+   "audio": "spoken/04310_00022287278.mp3"
+  },
+  "slr:07505_01936711064": {
+   "yo": "Yá mi ní gègé ìkọ̀wé rẹ.",
+   "en": "Lend me your pen.",
+   "audio": "spoken/07505_01936711064.mp3"
+  },
+  "slr:00295_01309711201": {
+   "yo": "Ọ̀dọ̀ Ṣẹ̀fíù ni mo ti yá ẹ̀rọ ìbánisọ̀rọ̀ náà.",
+   "en": "It was from Ṣẹ̀fíù that I borrowed the phone.",
+   "audio": "spoken/00295_01309711201.mp3"
+  },
+  "slr:09334_01107654466": {
+   "yo": "A fẹ́ lọ dá aṣọ náà padà sí ilé aránṣọ.",
+   "en": "We want to take the cloth back to the tailor’s.",
+   "audio": "spoken/09334_01107654466.mp3"
+  },
+  "slr:00295_00868709560": {
+   "yo": "Ó ti tóbi jù, mi ò lè gbé e.",
+   "en": "It is too big, I cannot lift it.",
+   "audio": "spoken/00295_00868709560.mp3"
+  },
+  "slr:09697_01082644369": {
+   "yo": "Màá máa dúró dè ẹ́ ní ẹ̀bá ọ̀nà.",
+   "en": "I will be waiting for you by the road.",
+   "audio": "spoken/09697_01082644369.mp3"
+  },
   "kit:eyi_this_thing_person": {
    "yo": "èyí",
    "audio": "audio/d3c1c7cb-1710-4c57-8da2-fd9eccc2c198.mp3"
+  },
+  "slr:07505_00148750272": {
+   "yo": "Mi ò lè bá ẹ ṣé, má bínú.",
+   "en": "I cannot do it for you, don’t be angry.",
+   "audio": "spoken/07505_00148750272.mp3"
+  },
+  "slr:08784_00500830446": {
+   "yo": "Mi ò lè dé mọ́ lónìí, torí àwọn ọ̀rẹ́ méjì yìí ti bá mi jà.",
+   "en": "I can’t come today after all, because these two friends have quarrelled with me.",
+   "audio": "spoken/08784_00500830446.mp3"
+  },
+  "slr:08784_00184067496": {
+   "yo": "Ẹ ṣe kíákíá kí a má bàa pẹ́ dé.",
+   "en": "Hurry, so that we do not get there late.",
+   "audio": "spoken/08784_00184067496.mp3"
+  },
+  "slr:07049_01031676807": {
+   "yo": "Ẹ fún mi ní àsìkò díẹ̀ sí i.",
+   "en": "Give me a little more time.",
+   "audio": "spoken/07049_01031676807.mp3"
+  },
+  "ex:ab91a955": {
+   "yo": "Kúulé, ẹ ṣé fún bí ẹ ṣe dúró dè mí.",
+   "en": "Greetings, thank you for waiting for me.",
+   "audio": "audio/ex-ab91a955-c12a-4d20-a023-8862f45018a7.mp3",
+   "at": [
+    0.18,
+    1.48,
+    1.73,
+    2.09,
+    2.43,
+    2.49,
+    2.69,
+    2.9,
+    3.27,
+    3.45
+   ],
+   "end": 3.65
   },
   "kit:rin_to_walk": {
    "yo": "rìn",
@@ -363,6 +431,11 @@
    ],
    "end": 2.68
   },
+  "slr:04310_00813235591": {
+   "yo": "Màmá àgbà sọ fún Lájídé pé kó lọ gba àródan wá.",
+   "en": "Grandma told Lájídé to go and collect àródan.",
+   "audio": "spoken/04310_00813235591.mp3"
+  },
   "ex:73b87b1d": {
    "yo": "Ó dàbọ̀, ẹ kí gbogbo àwọn ará ilé fún mi.",
    "en": "Goodbye, greet everyone at home for me.",
@@ -381,6 +454,11 @@
    ],
    "end": 3.41
   },
+  "slr:00610_00202952083": {
+   "yo": "Mo ti fi àtẹ̀jíṣẹ́ ránṣẹ́ sí alága lórí ọ̀rọ̀ owó orí tí a fẹ́ san.",
+   "en": "I have sent the chairman a text message about the tax that we want to pay.",
+   "audio": "spoken/00610_00202952083.mp3"
+  },
   "ex:16aa1e2b": {
    "yo": "Ó dìmọ́ màmá rẹ̀ nígbà tí ó dé ilé.",
    "en": "He hugged his mother when he arrived home.",
@@ -397,6 +475,21 @@
     1.99
    ],
    "end": 2.36
+  },
+  "slr:08784_01482844097": {
+   "yo": "Ṣé o lè yá mi lówó títí di ìparí oṣù?",
+   "en": "Can you lend me money until the end of the month?",
+   "audio": "spoken/08784_01482844097.mp3"
+  },
+  "slr:03034_02130000328": {
+   "yo": "Túndé jẹ mí ní ẹgbẹ̀rún mẹ́wàá náírà.",
+   "en": "Túndé owes me ten thousand naira.",
+   "audio": "spoken/03034_02130000328.mp3"
+  },
+  "slr:07505_00553428416": {
+   "yo": "Dá ṣúgà náà padà sí ibi tó o ti gbé e.",
+   "en": "Put the sugar back where you got it.",
+   "audio": "spoken/07505_00553428416.mp3"
   },
   "ex:828325d1": {
    "yo": "Ó jẹ́ ọmọ dáadáa.",
@@ -1131,78 +1224,6 @@
    }
   ]
  },
- "arodan": {
-  "gba": {
-   "en": "Go and collect àródan.",
-   "words": [
-    {
-     "yo": "Lọ",
-     "en": "go",
-     "say": "kit:lo_go"
-    },
-    {
-     "yo": "gba",
-     "en": "receive"
-    },
-    {
-     "yo": "àródan",
-     "en": "àródan"
-    },
-    {
-     "yo": "wá",
-     "en": "come",
-     "say": "kit:wa_come"
-    }
-   ]
-  },
-  "ra": {
-   "en": "Go and buy àródan.",
-   "words": [
-    {
-     "yo": "Lọ",
-     "en": "go",
-     "say": "kit:lo_go"
-    },
-    {
-     "yo": "ra",
-     "en": "buy"
-    },
-    {
-     "yo": "àródan",
-     "en": "àródan"
-    },
-    {
-     "yo": "wá",
-     "en": "come",
-     "say": "kit:wa_come"
-    }
-   ]
-  },
-  "ja": {
-   "en": "Go and pick àródan.",
-   "words": [
-    {
-     "yo": "Lọ",
-     "en": "go",
-     "say": "kit:lo_go"
-    },
-    {
-     "yo": "já",
-     "en": "pick",
-     "say": "kit:ja_to_pluck_off"
-    },
-    {
-     "yo": "àródan",
-     "en": "àródan"
-    },
-    {
-     "yo": "wá",
-     "en": "come",
-     "say": "kit:wa_come"
-    }
-   ]
-  }
- },
  "home": {
   "came": {
    "en": "He has come back.",
@@ -1349,6 +1370,290 @@
        "say": "kit:mu_to_drink"
       }
      ]
+    }
+   }
+  ],
+  "credit": [
+   {
+    "pic": "credit",
+    "act": "Put the money on the phone",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Go and buy credit for my phone.",
+     "words": [
+      {
+       "yo": "Lọ",
+       "en": "go"
+      },
+      {
+       "yo": "bá",
+       "en": "for"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ra",
+       "en": "buy"
+      },
+      {
+       "yo": "owó",
+       "en": "money"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "orí",
+       "en": "top"
+      },
+      {
+       "yo": "ẹ̀rọ",
+       "en": "machine"
+      },
+      {
+       "yo": "ìbánisọ̀rọ̀",
+       "en": "for talking"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      }
+     ],
+     "say": "slr:04310_00022287278"
+    }
+   }
+  ],
+  "lend": [
+   {
+    "pic": "pen",
+    "act": "Lend her the pen",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Lend me your pen.",
+     "words": [
+      {
+       "yo": "Yá",
+       "en": "lend"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "ní",
+       "en": ""
+      },
+      {
+       "yo": "gègé",
+       "en": "pen"
+      },
+      {
+       "yo": "ìkọ̀wé",
+       "en": "for writing"
+      },
+      {
+       "yo": "rẹ",
+       "en": "your"
+      }
+     ],
+     "say": "slr:07505_01936711064"
+    }
+   },
+   {
+    "pic": "borrow",
+    "act": "Borrow the phone from Ṣẹ̀fíù",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It was from Ṣẹ̀fíù that I borrowed the phone.",
+     "words": [
+      {
+       "yo": "Ọ̀dọ̀",
+       "en": "place of"
+      },
+      {
+       "yo": "Ṣẹ̀fíù",
+       "en": "Ṣẹ̀fíù"
+      },
+      {
+       "yo": "ni",
+       "en": "it was"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "ti",
+       "en": "from"
+      },
+      {
+       "yo": "yá",
+       "en": "borrow"
+      },
+      {
+       "yo": "ẹ̀rọ",
+       "en": "phone"
+      },
+      {
+       "yo": "ìbánisọ̀rọ̀",
+       "en": ""
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      }
+     ],
+     "say": "slr:00295_01309711201"
+    }
+   }
+  ],
+  "back": [
+   {
+    "pic": "back",
+    "act": "Carry the cloth back",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "We want to take the cloth back to the tailor’s.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      },
+      {
+       "yo": "dá",
+       "en": ""
+      },
+      {
+       "yo": "aṣọ",
+       "en": "cloth"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "padà",
+       "en": "back"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "ilé",
+       "en": "house"
+      },
+      {
+       "yo": "aránṣọ",
+       "en": "tailor"
+      }
+     ],
+     "say": "slr:09334_01107654466"
+    }
+   }
+  ],
+  "heavy": [
+   {
+    "pic": "heavy",
+    "act": "Try to lift the box",
+    "undo": "Touch it to try again",
+    "row": {
+     "en": "It is too big, I cannot lift it.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "tóbi",
+       "en": "is big"
+      },
+      {
+       "yo": "jù",
+       "en": "too"
+      },
+      {
+       "yo": "mi",
+       "en": "I"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "lè",
+       "en": "can"
+      },
+      {
+       "yo": "gbé",
+       "en": "lift"
+      },
+      {
+       "yo": "e",
+       "en": "it"
+      }
+     ],
+     "say": "slr:00295_00868709560"
+    }
+   }
+  ],
+  "wait": [
+   {
+    "pic": "wait",
+    "act": "Go to the roadside",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I will be waiting for you by the road.",
+     "words": [
+      {
+       "yo": "Màá",
+       "en": "I will"
+      },
+      {
+       "yo": "máa",
+       "en": "-ing"
+      },
+      {
+       "yo": "dúró",
+       "en": "stand"
+      },
+      {
+       "yo": "dè",
+       "en": "wait for"
+      },
+      {
+       "yo": "ẹ́",
+       "en": "you"
+      },
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "ẹ̀bá",
+       "en": "side of"
+      },
+      {
+       "yo": "ọ̀nà",
+       "en": "road"
+      }
+     ],
+     "say": "slr:09697_01082644369"
     }
    }
   ]
