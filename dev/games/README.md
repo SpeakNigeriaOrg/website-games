@@ -333,3 +333,13 @@ The games strung into a scaffolded course: `path/index.html` (open http://localh
 - **What to record next:** `path/RECORD_NEXT.md`, ranked by what a recording unlocks (tone pairs, a compound's last part,
   everyday verbs, the day's words, re-records). `path/COVERAGE.md` is a reference map of the curriculum draft's items to
   our recordings, not a target.
+
+## Recordings beyond the kit
+
+Before calling a word silent, look for it in every collection we may use (our own sentences, OpenSLR 86, BibleTTS, FLEURS; kept in `~/Dev/tonecheck-models`). Visitors find the credits on `voices/`.
+
+- `tools/lines/` chooses whole sentences → `content/lines.json`. Any game opened with `?say=sentences` can ask with them (`engine/lines.js`).
+- `tools/bank/bank.py` (`find`, `align`, `pick`, `cut`, `check`) cuts words and sentences out of longer recordings → `content/bank.json`. Repeat `cut` and `check` until nothing is doubtful. Grade `tune` may be used in tone games, `word` only where the meaning is asked.
+- `tools/bank/join.py` (`find`, `align`, `make`, `check`, `again`) puts together sentences nobody read whole (`joined: true`). For games only, never for a lesson page.
+- Then run, in this order: `tools/bank/rows.mjs`, `tools/units/build.mjs`, `tools/topics/world.mjs`, `tools/topics/build.mjs`, `tools/lines/breeze.mjs`, `tools/weekly/build.mjs`.
+- `breeze/?week=12` plays the sentences of that week's two classes.
