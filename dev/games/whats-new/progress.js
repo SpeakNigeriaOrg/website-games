@@ -4,6 +4,10 @@
 // `at` is when it went online, in Central time. `look` leads to the exact place on the page.
 import { media } from '../engine/media.js';
 export const CHANGES = [
+  { at: '2027-01-02T09:11', page: 'yoruba/creatures/', also: ['yoruba/when/'], title: 'Animals: bites and stings, a sick animal, and meat', text: 'You can now say which animal bit, stung or butted you and where, and what you should do next. You can also tell a vet what is wrong with your animal, and order the meat that you want.' },
+  { at: '2027-01-02T09:11', page: 'yoruba/unwell/', also: ['yoruba/body/'], title: 'A new lesson: Ill or hurt', text: 'Call for help, say where it hurts and since when, understand what you are told at the doctor’s, and take a medicine as often as you should. At the end you hear what is wrong and touch the right place.' },
+  { at: '2027-01-02T09:11', page: 'yoruba/feelings/', also: ['yoruba/asking/', 'yoruba/family-words/', 'yoruba/in-colour/'], title: 'Feelings: what is wrong, worry, missing somebody, and the end of a quarrel', text: 'You can now ask a friend what is wrong, say that you are worried or miss somebody, say sorry and forgive, and find the right words for a family when somebody has died.' },
+  { at: '2027-01-02T09:11', page: 'yoruba/meeting-people/', title: 'A new lesson: Meeting people', text: 'Say that you did not understand, find out who is who at a family party, and take your leave. In one picture you follow a path through the family, and it tells you what to call each person.' },
   { at: '2027-01-02T09:10', page: 'yoruba/at-home/', title: 'House and home: when the light goes, and when something breaks', text: 'You can now say that the electricity has gone, that your phone is out of charge and that the door is broken. You can also ask for the toilet, rent a room, complain about noise and call for help.' },
   { at: '2027-01-02T09:10', page: 'yoruba/doing/', title: 'Bring, take and give: lend it, give it back, and say no', text: 'You can now ask a friend to lend you a pen or buy phone credit for you, say who owes you money, give a thing back, say that you can’t do something, and ask somebody to hurry or to wait.' },
   { at: '2027-01-02T08:38', page: 'topics/', title: 'In the house: a whole topic in 20 parts', text: 'What to say when the light has gone, when water has spilled, when a door is broken or a visitor knocks. Then come the rooms, where things are, cleaning and washing, errands, borrowing, rent and the neighbours. It has 239 words and sentences, and 191 of them can be heard.' },
@@ -246,23 +250,26 @@ export const CHANGES = [
 // The lesson pages in the order I am working through them. state: done (rebuilt; still being improved), now, or small (the first short version).
 export const STATES = { now: 'Being built now', done: 'Rebuilt', small: 'First short version' };
 export const PAGES = [
+  { href: 'yoruba/meeting-people/', name: 'Meeting people', state: 'done', text: 'Say that you did not understand, find out who everybody is, answer questions about yourself and say goodbye.' },
+  { href: 'yoruba/unwell/', name: 'Ill or hurt', state: 'done', text: 'Call for help, say where it hurts, and understand what you hear at the doctor’s and the pharmacy.' },
+  { href: 'yoruba/cooking/', name: 'Cooking', state: 'done', text: 'Pound it, press it, stir it or fry it. Then say whether it is still good.' },
   { href: 'yoruba/days/', name: 'Which day?', state: 'done', text: 'Tomorrow, on Friday, next week; counting from today; the market that comes back; the seven days and the months.' },
   { href: 'yoruba/telling-time/', name: 'What time is it?', state: 'done', text: 'Reading the clock, the parts of the day, before there were clocks, too early and too late.' },
   { href: 'yoruba/first/', name: 'The important word first', state: 'done', text: 'It was me, it wasn’t me, this is my child: ni and kọ́, told with a broken pot, a goat and a grandmother.' },
   { href: 'yoruba/describing/', name: 'Describing things', state: 'done', text: 'Small, big, too big, taller than, and which one you mean.' },
   { href: 'yoruba/asking/', name: 'Questions', state: 'done', text: 'What the other person already thinks when they ask: at the door, at supper, over a broken pot, in riddles and when Uncle is quiet.' },
   { href: 'yoruba/in-colour/', name: 'Colours', state: 'done', text: 'My red cloth and a blue car, white cloth dyed until it is dúdú, and why a ripe plantain and a red cloth share a word.' },
-  { href: 'yoruba/creatures/', name: 'Animals', state: 'done', text: 'Their names, and what people say when they talk about them: a ring game, praise, riddles, proverbs and a fight at the market.' },
-  { href: 'yoruba/doing/', name: 'Bring, take and give', state: 'done', text: 'Mú omi wá fún mi and the verbs behind it: lift, wipe, send, take a message, and an errand for something that does not exist.' },
+  { href: 'yoruba/creatures/', name: 'Animals', state: 'done', text: 'Their names, what to say when one bites or stings or is ill, which meat is which, and the sayings about them.' },
+  { href: 'yoruba/doing/', name: 'Bring, take and give', state: 'done', text: 'Ask somebody to bring, buy, lend or give back a thing, and say that you can’t.' },
   { href: 'yoruba/when/', name: 'Have you eaten yet?', state: 'done', text: 'ń, ti, tíì, màá and kì í, in one day of a Tortoise story and in what people say at home.' },
-  { href: 'yoruba/at-home/', name: 'House and home', state: 'done', text: 'In, on, under and outside, a visitor, a goat, and whose house it is.' },
-  { href: 'yoruba/eating/', name: 'Food', state: 'done', text: 'A table with eight things on it, a kitchen, a visitor, and seven orders.' },
+  { href: 'yoruba/at-home/', name: 'House and home', state: 'done', text: 'A visitor at the door, things in their places, no electricity, a broken door and noisy neighbours.' },
+  { href: 'yoruba/eating/', name: 'Food', state: 'done', text: 'Call a guest to the table, buy a meal, say what you don’t eat, and feed a child.' },
   { href: 'yoruba/counting/', name: 'Numbers', state: 'done', text: 'One to ten with anything you can count, prices, ages, shells sent as a message, and a box to look up the rest.' },
   { href: 'yoruba/family-words/', name: 'Family', state: 'done', text: 'Two families, and what you call everybody in them.' },
   { href: 'yoruba/greetings/', name: 'Greetings', state: 'done', text: 'Good morning to good night, and a greeting for whatever somebody is in the middle of.' },
   { href: 'yoruba/after-the-verb/', name: 'Verbs made of two words', state: 'done', text: 'To read is “read book” and to work is “do work”: many everyday Yorùbá verbs have a noun inside. When it stays, when it goes, and how the two words become one.' },
   { href: 'yoruba/joining/', name: 'How words grow together', state: 'done', text: 'Which vowel is lost when two words become one, and which tone you hear afterwards. Nobody fluent has read it yet.' },
-  { href: 'yoruba/feelings/', name: 'Feelings', state: 'done', text: 'One girl’s day: hungry, scared, sad, glad and loved. It leads back and forth to the body page.' },
+  { href: 'yoruba/feelings/', name: 'Feelings', state: 'done', text: 'Ask what is wrong, say that you are hungry, worried or sorry, and comfort somebody.' },
   { href: 'yoruba/body/', name: 'Body parts', state: 'done', text: 'The names, one sentence that fits every part, and then each part by itself with the words that are built from it.' },
   { href: 'yoruba/thank-you-2/', name: 'Thank you', state: 'done', text: 'Many ways to thank people, and what they answer.' },
   { href: 'yoruba/thank-you-3/', name: 'Thank you, a new version to compare', state: 'done', text: 'One family on New Year’s Day, and how everybody is thanked again the next morning.' },

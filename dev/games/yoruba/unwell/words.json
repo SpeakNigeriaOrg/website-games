@@ -1,0 +1,1437 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "since": {
+   "yo": "látàárọ̀",
+   "en": "since this morning",
+   "of": [
+    {
+     "yo": "láti",
+     "en": "since"
+    },
+    {
+     "yo": "àárọ̀",
+     "en": "morning"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "marks": {},
+   "how": "The “i” of {láti} is lost when the two words meet."
+  },
+  "wound": {
+   "yo": "gbọgbẹ́",
+   "en": "be wounded",
+   "of": [
+    {
+     "yo": "gbà",
+     "en": "receive"
+    },
+    {
+     "yo": "ọgbẹ́",
+     "en": "wound"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "marks": {},
+   "how": "“To be wounded” is to receive a wound. The “à” of {gbà} is lost when the two words meet."
+  }
+ },
+ "say": {
+  "kit:mi_my": {
+   "yo": "mi",
+   "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
+  },
+  "ex:c7257e12": {
+   "yo": "Jọ̀wọ́, ràn mí lọ́wọ́.",
+   "en": "Please, help me.",
+   "audio": "audio/ex-c7257e12-a95a-4c52-a6fa-3769e68f3022.mp3",
+   "at": [
+    0.01,
+    0.84,
+    1.11,
+    1.31
+   ],
+   "end": 1.79
+  },
+  "slr:00295_01510746009": {
+   "yo": "Ibà ló ń ṣe é látàárọ̀.",
+   "en": "She has had a fever since this morning.",
+   "audio": "spoken/00295_01510746009.mp3"
+  },
+  "slr:03034_01047522616": {
+   "yo": "Ẹsẹ̀ ń ro mí ooo, ta ló rán mi níṣẹ́ bọ́ọ̀lù gbígbá?",
+   "en": "Oh, my legs ache! Who sent me to play football?",
+   "audio": "spoken/03034_01047522616.mp3"
+  },
+  "slr:03349_00030437901": {
+   "yo": "Orí ń fọ́ mi láti oṣù kejì.",
+   "en": "I have had headaches since February.",
+   "audio": "spoken/03349_00030437901.mp3"
+  },
+  "slr:05223_01807961868": {
+   "yo": "Ọmọ bọ̀dá Kofí ṣubú.",
+   "en": "Brother Kofí’s child fell.",
+   "audio": "spoken/05223_01807961868.mp3"
+  },
+  "slr:01208_00990579992": {
+   "yo": "Òróró gbígbóná ta bà mí nígbà tí à ń dín ẹran.",
+   "en": "Hot oil splashed on me while we were frying meat.",
+   "audio": "spoken/01208_00990579992.mp3"
+  },
+  "slr:02484_01983019780": {
+   "yo": "Má jẹ́ kó dùn mí.",
+   "en": "Don’t let it hurt me.",
+   "audio": "spoken/02484_01983019780.mp3"
+  },
+  "slr:03397_01759774370": {
+   "yo": "Dókítà ní kí o wá sínú yàrá ìṣàyẹ̀wò.",
+   "en": "The doctor says that you should come into the examination room.",
+   "audio": "spoken/03397_01759774370.mp3"
+  },
+  "slr:03034_00981265646": {
+   "yo": "Abẹ́rẹ́ mẹ́ta ni ó gbà sí apá rẹ̀.",
+   "en": "She had three injections in her arm.",
+   "audio": "spoken/03034_00981265646.mp3"
+  },
+  "slr:01208_00694899898": {
+   "yo": "Ojú abẹ́rẹ́ náà ṣì ń dùn ún.",
+   "en": "The place of the injection still hurts her.",
+   "audio": "spoken/01208_00694899898.mp3"
+  },
+  "slr:01208_01702841608": {
+   "yo": "Mo fẹ́ ra oògùn.",
+   "en": "I want to buy medicine.",
+   "audio": "spoken/01208_01702841608.mp3"
+  },
+  "slr:07505_00535928257": {
+   "yo": "Wọ́n wà nílé ìgbọ̀nsẹ̀.",
+   "en": "They are in the toilet.",
+   "audio": "spoken/07505_00535928257.mp3"
+  },
+  "slr:03034_01434705197": {
+   "yo": "Ọmọ mi ti pé oṣù mẹ́jọ, ó sì ní eyín kan.",
+   "en": "My child is eight months old and has one tooth.",
+   "audio": "spoken/03034_01434705197.mp3"
+  },
+  "kit:digi_mirror": {
+   "yo": "dígí",
+   "audio": "audio/c595e4eb-cd16-44c4-ac48-f395fa1cf8ba.mp3"
+  },
+  "slr:07049_01316255284": {
+   "yo": "Bàbá àgbà ti lé ní ọgọ́rin ọdún.",
+   "en": "Grandpa is over eighty.",
+   "audio": "spoken/07049_01316255284.mp3"
+  },
+  "kit:aga_chair": {
+   "yo": "àga",
+   "audio": "audio/0b0a4784-72d0-478f-88cf-ab7c12f5dfa2.mp3"
+  },
+  "kit:ori_head": {
+   "yo": "orí",
+   "audio": "audio/d457764f-9b99-4911-8caf-1baf2130e5eb.mp3"
+  },
+  "kit:eti_ear": {
+   "yo": "etí",
+   "audio": "audio/426c0970-424e-42db-8bdb-63cc72310ecc.mp3"
+  },
+  "kit:eyin_tooth": {
+   "yo": "eyín",
+   "audio": "audio/a66c183a-f0b5-49ce-b06c-77b0c39deda6.mp3"
+  },
+  "slr:08421_01276850983": {
+   "yo": "Inú ń ro mí o.",
+   "en": "My stomach aches.",
+   "audio": "spoken/08421_01276850983.mp3"
+  },
+  "kit:eyin_back": {
+   "yo": "ẹ̀yìn",
+   "audio": "audio/a7a534be-efdf-40aa-baa7-9baf47331909.mp3"
+  },
+  "ex:b4b933f9": {
+   "yo": "Orúnkún mi ń dùn mí.",
+   "en": "My knee hurts.",
+   "audio": "audio/ex-b4b933f9-b6ed-45d3-a505-e5911a3cf85d.mp3",
+   "at": [
+    0.4,
+    1.05,
+    1.19,
+    1.27,
+    1.51
+   ],
+   "end": 1.56
+  },
+  "kit:ese_leg": {
+   "yo": "ẹsẹ̀",
+   "audio": "audio/62ca64f9-7c27-4200-9162-a0a7a374a43c.mp3"
+  },
+  "slr:03034_01157942821": {
+   "yo": "Eéwo mú mi lábẹ́ etí.",
+   "en": "I have a boil under my ear.",
+   "audio": "spoken/03034_01157942821.mp3"
+  },
+  "slr:05223_00254808948": {
+   "yo": "Ẹ̀jẹ̀ ń yọ ní etí ẹ.",
+   "en": "Blood is coming out of your ear.",
+   "audio": "spoken/05223_00254808948.mp3"
+  },
+  "slr:00295_01551962061": {
+   "yo": "Kọ́lá ti fi ẹsẹ̀ gún ìṣó.",
+   "en": "Kọ́lá has stepped on a nail.",
+   "audio": "spoken/00295_01551962061.mp3"
+  },
+  "kit:oko_panapana_firetruck": {
+   "yo": "ọkọ̀ panápaná",
+   "audio": "audio/b72c4a1a-84c6-4fcc-be8d-0fd2e5d2010c.mp3"
+  },
+  "ex:d2447a76": {
+   "yo": "Ara mi yá dáadáa.",
+   "en": "I am feeling well.",
+   "audio": "audio/ex-d2447a76-dc33-471e-ad6c-7a9552e1874a.mp3",
+   "at": [
+    0.01,
+    0.48,
+    0.73,
+    0.93
+   ],
+   "end": 2
+  },
+  "slr:08784_01503898276": {
+   "yo": "Ojú rẹ̀ funfun, ó dà bí ẹni tí ara ẹ̀ kò yá.",
+   "en": "His face is pale. He looks like somebody who is not well.",
+   "audio": "spoken/08784_01503898276.mp3"
+  },
+  "slr:02484_00173311565": {
+   "yo": "Ọyún ń yọ ní etí ẹ̀.",
+   "en": "Pus is coming out of her ear.",
+   "audio": "spoken/02484_00173311565.mp3"
+  },
+  "slr:04310_00971636263": {
+   "yo": "Ṣara gírí kí o lo àwọn ògùn tí dókítà kọ fún ẹ.",
+   "en": "Be firm with yourself and take the medicines that the doctor wrote down for you.",
+   "audio": "spoken/04310_00971636263.mp3"
+  },
+  "slr:01208_01446619232": {
+   "yo": "Àbẹ̀kẹ́ mu àgbo títí tí ó fi fẹ́ bì.",
+   "en": "Àbẹ̀kẹ́ drank herbal medicine until she nearly threw up.",
+   "audio": "spoken/01208_01446619232.mp3"
+  },
+  "ex:3c756096": {
+   "yo": "Ọmọ náà ń lùwẹ̀.",
+   "en": "The child is taking a bath.",
+   "audio": "audio/ex-3c756096-6e0c-4fe0-a375-1d504dcb16f6.mp3",
+   "at": [
+    0.17,
+    0.53,
+    0.77,
+    0.9
+   ],
+   "end": 1.18
+  },
+  "slr:07049_01162914798": {
+   "yo": "Lọ wẹ̀ kí o yé rùn.",
+   "en": "Go and wash, so that you stop smelling.",
+   "audio": "spoken/07049_01162914798.mp3"
+  },
+  "slr:00295_00725663214": {
+   "yo": "Màmá ní kí a máa fọ ẹsẹ̀ kí a tó bọ́ sórí ibùsùn.",
+   "en": "Mum says that we should wash our feet before we get into bed.",
+   "audio": "spoken/00295_00725663214.mp3"
+  },
+  "slr:03397_00754438846": {
+   "yo": "Oyún náà ti pé oṣù mẹ́jọ, Ìyá Bọ́lá ò ní pẹ́ ja ẹrù náà kalẹ̀.",
+   "en": "The pregnancy has reached eight months. Bọ́lá’s mother will soon put the load down.",
+   "audio": "spoken/03397_00754438846.mp3"
+  },
+  "slr:01208_00753509488": {
+   "yo": "Arómáṣọdún bímọ ọkùnrin làǹtilanti.",
+   "en": "Arómáṣọdún had a big baby boy.",
+   "audio": "spoken/01208_00753509488.mp3"
+  },
+  "ex:9707499d": {
+   "yo": "Ọmọ ọwọ́ náà ń sunkún.",
+   "en": "The baby is crying.",
+   "audio": "audio/ex-9707499d-a330-4b29-8fdf-905ffcf08501.mp3",
+   "at": [
+    0.01,
+    0.37,
+    0.61,
+    0.83,
+    0.9
+   ],
+   "end": 1.34
+  },
+  "slr:09697_00764365820": {
+   "yo": "Imú ọmọ ìkókó náà dọ̀tí.",
+   "en": "The baby’s nose is dirty.",
+   "audio": "spoken/09697_00764365820.mp3"
+  },
+  "kit:baluwe_bathroom": {
+   "yo": "balùwẹ̀",
+   "audio": "audio/317b946d-6311-4b36-9a0c-871142082b51.mp3"
+  },
+  "kit:subu_to_fall": {
+   "yo": "ṣubú",
+   "audio": "audio/17a45567-451a-4461-a869-07aa1da5ebd2.mp3"
+  },
+  "kit:pele_sorry": {
+   "yo": "pẹ̀lẹ́",
+   "audio": "audio/f4551fb4-0559-4934-b8bc-9459436f2712.mp3"
+  },
+  "ex:5f1d993d": {
+   "yo": "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?",
+   "en": "How can I help you?",
+   "audio": "audio/ex-5f1d993d-62f8-4ea2-9188-31dac66a7216.mp3",
+   "at": [
+    0.01,
+    0.69,
+    0.82,
+    1.01,
+    1.24,
+    1.42,
+    1.59,
+    1.76
+   ],
+   "end": 2.47
+  },
+  "ex:554f914f": {
+   "yo": "Ẹ ṣé fún ìrànlọ́wọ́ yín.",
+   "en": "Thank you for your help.",
+   "audio": "audio/ex-554f914f-9cfe-4619-947f-b152ec218868.mp3",
+   "at": [
+    0.01,
+    0.44,
+    0.81,
+    1.44,
+    2.37
+   ],
+   "end": 3.03
+  },
+  "slr:00295_00278884696": {
+   "yo": "Jùwọ́n ló gbà mí sílẹ̀ nígbà tí wàhálà pọ̀ fún mi.",
+   "en": "It was Jùwọ́n who saved me when I had a lot of trouble.",
+   "audio": "spoken/00295_00278884696.mp3"
+  },
+  "slr:08784_01032591250": {
+   "yo": "Èébì ń gbé ìyá olóyún yẹn.",
+   "en": "That pregnant woman feels sick.",
+   "audio": "spoken/08784_01032591250.mp3"
+  },
+  "slr:00295_01271831382": {
+   "yo": "Ikọ́ burúkú wo ni ò ń wú báyìí?",
+   "en": "What a bad cough you have!",
+   "audio": "spoken/00295_01271831382.mp3"
+  },
+  "slr:08784_00515252578": {
+   "yo": "Mo ti sùn lé ọrùn mi.",
+   "en": "I have slept on my neck.",
+   "audio": "spoken/08784_00515252578.mp3"
+  },
+  "slr:07508_00574923742": {
+   "yo": "Mo ò tíì wẹ̀ láti àárọ̀.",
+   "en": "I have not washed since this morning.",
+   "audio": "spoken/07508_00574923742.mp3"
+  },
+  "slr:08421_01458559247": {
+   "yo": "Àpá kan wà lẹ́yìn ọrùn mi.",
+   "en": "There is a scar on the back of my neck.",
+   "audio": "spoken/08421_01458559247.mp3"
+  },
+  "slr:02121_01620419686": {
+   "yo": "Dókítà ní kí wọ́n máa mu omi láàárọ̀ kùtùkùtù.",
+   "en": "The doctor says that they should drink water early in the morning.",
+   "audio": "spoken/02121_01620419686.mp3"
+  },
+  "ex:0005b2fd": {
+   "yo": "Mo lọ sí ilé ìwòsàn láti gba oògùn.",
+   "en": "I went to the hospital to get medicine.",
+   "audio": "audio/ex-0005b2fd-8a9e-4054-a6ce-a185506ee9f4.mp3",
+   "at": [
+    0.01,
+    0.27,
+    0.37,
+    1.02,
+    1.29,
+    1.9,
+    2.29,
+    2.51
+   ],
+   "end": 2.68
+  },
+  "slr:00610_01102417881": {
+   "yo": "Èní ni màmá Kọ́ládé yóò fi ilé ìwòsàn sílẹ̀.",
+   "en": "Today is the day when Kọ́ládé’s mother will leave the hospital.",
+   "audio": "spoken/00610_01102417881.mp3"
+  },
+  "ex:465d0445": {
+   "yo": "A gbọ́dọ̀ máa fọ eyín wa lẹ́ẹ̀mejì lójúmọ́.",
+   "en": "We need to brush our teeth twice daily.",
+   "audio": "audio/ex-465d0445-ca6a-49c3-953d-6fd8adecded2.mp3",
+   "at": [
+    0.08,
+    0.35,
+    0.69,
+    0.89,
+    1.34,
+    1.73,
+    1.94,
+    2.83
+   ],
+   "end": 3.52
+  },
+  "slr:04310_00631642349": {
+   "yo": "Ọ̀rẹ́ mi gbá bọ́ọ̀lù lẹ́ẹ̀mẹ́ta kó tó wọlé.",
+   "en": "My friend kicked the ball three times before it went in.",
+   "audio": "spoken/04310_00631642349.mp3"
+  }
+ },
+ "sore": {
+  "head": {
+   "en": "I have a headache.",
+   "words": [
+    {
+     "yo": "Orí",
+     "en": "head",
+     "say": "kit:ori_head"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "fọ́",
+     "en": "breaks"
+    },
+    {
+     "yo": "mi",
+     "en": "me"
+    }
+   ]
+  },
+  "ear": {
+   "en": "My ear hurts.",
+   "words": [
+    {
+     "yo": "Etí",
+     "en": "ear",
+     "say": "kit:eti_ear"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "dùn",
+     "en": "hurts"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ]
+  },
+  "tooth": {
+   "en": "My tooth hurts.",
+   "words": [
+    {
+     "yo": "Eyín",
+     "en": "tooth",
+     "say": "kit:eyin_tooth"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "dùn",
+     "en": "hurts"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ]
+  },
+  "throat": {
+   "en": "My throat hurts.",
+   "words": [
+    {
+     "yo": "Ọ̀nà",
+     "en": "way"
+    },
+    {
+     "yo": "ọ̀fun",
+     "en": "of the throat"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "dùn",
+     "en": "hurts"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ]
+  },
+  "chest": {
+   "en": "My chest hurts.",
+   "words": [
+    {
+     "yo": "Àyà",
+     "en": "chest"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "dùn",
+     "en": "hurts"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ]
+  },
+  "belly": {
+   "en": "My stomach aches.",
+   "words": [
+    {
+     "yo": "Inú",
+     "en": "inside"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "ro",
+     "en": "aches"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    },
+    {
+     "yo": "o",
+     "en": "oh"
+    }
+   ],
+   "say": "slr:08421_01276850983"
+  },
+  "back": {
+   "en": "My back aches.",
+   "words": [
+    {
+     "yo": "Ẹ̀yìn",
+     "en": "back",
+     "say": "kit:eyin_back"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "ro",
+     "en": "aches"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ]
+  },
+  "knee": {
+   "en": "My knee hurts.",
+   "words": [
+    {
+     "yo": "Orúnkún",
+     "en": "knee"
+    },
+    {
+     "yo": "mi",
+     "en": "my"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "dùn",
+     "en": "hurts"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ],
+   "say": "ex:b4b933f9"
+  },
+  "leg": {
+   "en": "My legs ache.",
+   "words": [
+    {
+     "yo": "Ẹsẹ̀",
+     "en": "leg",
+     "say": "kit:ese_leg"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "ro",
+     "en": "ache"
+    },
+    {
+     "yo": "mí",
+     "en": "me"
+    }
+   ]
+  }
+ },
+ "find": [
+  {
+   "key": "knee",
+   "say": "ex:b4b933f9",
+   "yo": "Orúnkún mi ń dùn mí.",
+   "en": "My knee hurts.",
+   "yes": "You heard orúnkún, the knee."
+  },
+  {
+   "key": "belly",
+   "say": "slr:08421_01276850983",
+   "yo": "Inú ń ro mí o.",
+   "en": "My stomach aches.",
+   "yes": "inú is the inside, and so the stomach too."
+  },
+  {
+   "key": "head",
+   "say": "slr:03349_00030437901",
+   "yo": "Orí ń fọ́ mi láti oṣù kejì.",
+   "en": "I have had headaches since February.",
+   "yes": "orí is the head. láti oṣù kejì says since when."
+  },
+  {
+   "key": "leg",
+   "say": "slr:03034_01047522616",
+   "yo": "Ẹsẹ̀ ń ro mí ooo, ta ló rán mi níṣẹ́ bọ́ọ̀lù gbígbá?",
+   "en": "Oh, my legs ache! Who sent me to play football?",
+   "yes": "ẹsẹ̀ is the leg or the foot."
+  },
+  {
+   "key": "ear",
+   "say": "slr:03034_01157942821",
+   "yo": "Eéwo mú mi lábẹ́ etí.",
+   "en": "I have a boil under my ear.",
+   "yes": "lábẹ́ etí is “under the ear”."
+  },
+  {
+   "key": "pan",
+   "say": "slr:01208_00990579992",
+   "yo": "Òróró gbígbóná ta bà mí nígbà tí à ń dín ẹran.",
+   "en": "Hot oil splashed on me while we were frying meat.",
+   "yes": "òróró gbígbóná is hot oil, so it came out of the pan."
+  },
+  {
+   "key": "nail",
+   "say": "slr:00295_01551962061",
+   "yo": "Kọ́lá ti fi ẹsẹ̀ gún ìṣó.",
+   "en": "Kọ́lá has stepped on a nail.",
+   "yes": "ìṣó is a nail."
+  },
+  {
+   "key": "box",
+   "say": "slr:01208_01702841608",
+   "yo": "Mo fẹ́ ra oògùn.",
+   "en": "I want to buy medicine.",
+   "yes": "oògùn is medicine."
+  }
+ ],
+ "moments": {
+  "hand": [
+   {
+    "pic": "hand",
+    "act": "Bring him over to her",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Please, help me.",
+     "words": [
+      {
+       "yo": "Jọ̀wọ́",
+       "en": "please"
+      },
+      {
+       "yo": "ràn",
+       "en": "help"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "lọ́wọ́",
+       "en": "at hand"
+      }
+     ],
+     "say": "ex:c7257e12"
+    }
+   }
+  ],
+  "call": [
+   {
+    "pic": "call",
+    "act": "Bring the ladder to the tree",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Help! Save me!",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "gbà",
+       "en": "save"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "o",
+       "en": "oh!"
+      }
+     ]
+    }
+   }
+  ],
+  "ask": [
+   {
+    "pic": "ask",
+    "act": "Pull the blanket down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "What is the matter with you?",
+     "words": [
+      {
+       "yo": "Kí",
+       "en": "what"
+      },
+      {
+       "yo": "ló",
+       "en": "is it that"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "ṣe",
+       "en": "does"
+      },
+      {
+       "yo": "ẹ́",
+       "en": "you"
+      }
+     ]
+    }
+   },
+   {
+    "pic": "noon",
+    "act": "Pull the sun up to noon",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "She has had a fever since this morning.",
+     "words": [
+      {
+       "yo": "Ibà",
+       "en": "fever"
+      },
+      {
+       "yo": "ló",
+       "en": "is it that"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "ṣe",
+       "en": "does"
+      },
+      {
+       "yo": "é",
+       "en": "her"
+      },
+      {
+       "yo": "látàárọ̀",
+       "en": "since morning"
+      }
+     ],
+     "say": "slr:00295_01510746009"
+    }
+   }
+  ],
+  "ball": [
+   {
+    "pic": "ball",
+    "act": "Roll the ball to him",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Oh, my legs ache! Who sent me to play football?",
+     "words": [
+      {
+       "yo": "Ẹsẹ̀",
+       "en": "legs"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "ro",
+       "en": "ache"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "ooo",
+       "en": "oh"
+      },
+      {
+       "yo": "ta",
+       "en": "who"
+      },
+      {
+       "yo": "ló",
+       "en": "is it that"
+      },
+      {
+       "yo": "rán",
+       "en": "sent"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "níṣẹ́",
+       "en": "on errand"
+      },
+      {
+       "yo": "bọ́ọ̀lù",
+       "en": "ball"
+      },
+      {
+       "yo": "gbígbá",
+       "en": "kicking"
+      }
+     ],
+     "say": "slr:03034_01047522616"
+    }
+   }
+  ],
+  "month": [
+   {
+    "pic": "month",
+    "act": "Turn back the calendar",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I have had headaches since February.",
+     "words": [
+      {
+       "yo": "Orí",
+       "en": "head"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "fọ́",
+       "en": "breaks"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "láti",
+       "en": "since"
+      },
+      {
+       "yo": "oṣù",
+       "en": "month"
+      },
+      {
+       "yo": "kejì",
+       "en": "second"
+      }
+     ],
+     "say": "slr:03349_00030437901"
+    }
+   }
+  ],
+  "fall": [
+   {
+    "pic": "trip",
+    "act": "Let him run",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Brother Kofí’s child fell.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "bọ̀dá",
+       "en": "big brother"
+      },
+      {
+       "yo": "Kofí",
+       "en": "Kofí"
+      },
+      {
+       "yo": "ṣubú",
+       "en": "fell"
+      }
+     ],
+     "say": "slr:05223_01807961868"
+    }
+   },
+   {
+    "pic": "oil",
+    "act": "Put the meat into the oil",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Hot oil splashed on me while we were frying meat.",
+     "words": [
+      {
+       "yo": "Òróró",
+       "en": "oil"
+      },
+      {
+       "yo": "gbígbóná",
+       "en": "hot"
+      },
+      {
+       "yo": "ta",
+       "en": "shot"
+      },
+      {
+       "yo": "bà",
+       "en": "onto"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "nígbà",
+       "en": "time"
+      },
+      {
+       "yo": "tí",
+       "en": "that"
+      },
+      {
+       "yo": "à",
+       "en": "we"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "dín",
+       "en": "fried"
+      },
+      {
+       "yo": "ẹran",
+       "en": "meat"
+      }
+     ],
+     "say": "slr:01208_00990579992"
+    }
+   }
+  ],
+  "plaster": [
+   {
+    "pic": "plaster",
+    "act": "Put the plaster on his knee",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Don’t let it hurt me.",
+     "words": [
+      {
+       "yo": "Má",
+       "en": "do not"
+      },
+      {
+       "yo": "jẹ́",
+       "en": "let"
+      },
+      {
+       "yo": "kó",
+       "en": "it"
+      },
+      {
+       "yo": "dùn",
+       "en": "hurt"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      }
+     ],
+     "say": "slr:02484_01983019780"
+    }
+   }
+  ],
+  "doctor": [
+   {
+    "pic": "room",
+    "act": "Bring her to the doctor",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The doctor says: come into the examination room.",
+     "words": [
+      {
+       "yo": "Dókítà",
+       "en": "doctor"
+      },
+      {
+       "yo": "ní",
+       "en": "says"
+      },
+      {
+       "yo": "kí",
+       "en": "that"
+      },
+      {
+       "yo": "o",
+       "en": "you"
+      },
+      {
+       "yo": "wá",
+       "en": "come"
+      },
+      {
+       "yo": "sínú",
+       "en": "into"
+      },
+      {
+       "yo": "yàrá",
+       "en": "room"
+      },
+      {
+       "yo": "ìṣàyẹ̀wò",
+       "en": "for tests"
+      }
+     ],
+     "say": "slr:03397_01759774370"
+    }
+   },
+   {
+    "pic": "three",
+    "act": "Put on the three plasters",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "She had three injections in her arm.",
+     "words": [
+      {
+       "yo": "Abẹ́rẹ́",
+       "en": "needle"
+      },
+      {
+       "yo": "mẹ́ta",
+       "en": "three"
+      },
+      {
+       "yo": "ni",
+       "en": "is it that"
+      },
+      {
+       "yo": "ó",
+       "en": "she"
+      },
+      {
+       "yo": "gbà",
+       "en": "received"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "apá",
+       "en": "arm"
+      },
+      {
+       "yo": "rẹ̀",
+       "en": "her"
+      }
+     ],
+     "say": "slr:03034_00981265646"
+    }
+   },
+   {
+    "pic": "still",
+    "act": "Pull the sun down",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The place of the injection still hurts her.",
+     "words": [
+      {
+       "yo": "Ojú",
+       "en": "face"
+      },
+      {
+       "yo": "abẹ́rẹ́",
+       "en": "needle"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ṣì",
+       "en": "still"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "dùn",
+       "en": "hurts"
+      },
+      {
+       "yo": "ún",
+       "en": "her"
+      }
+     ],
+     "say": "slr:01208_00694899898"
+    }
+   }
+  ],
+  "buy": [
+   {
+    "pic": "buy",
+    "act": "Put the money on the counter",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I want to buy medicine.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "ra",
+       "en": "buy"
+      },
+      {
+       "yo": "oògùn",
+       "en": "medicine"
+      }
+     ],
+     "say": "slr:01208_01702841608"
+    }
+   }
+  ],
+  "times": [
+   {
+    "pic": "twice",
+    "act": "Pull the sun across the day",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "twice a day",
+     "words": [
+      {
+       "yo": "lẹ́ẹ̀mejì",
+       "en": "two times"
+      },
+      {
+       "yo": "lójúmọ́",
+       "en": "in a day"
+      }
+     ]
+    }
+   },
+   {
+    "pic": "thrice",
+    "act": "Pull the sun across the day",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "three times a day",
+     "words": [
+      {
+       "yo": "lẹ́ẹ̀mẹ́ta",
+       "en": "three times"
+      },
+      {
+       "yo": "lójúmọ́",
+       "en": "in a day"
+      }
+     ]
+    }
+   }
+  ],
+  "toilet": [
+   {
+    "pic": "toilet",
+    "act": "Bring him to the door",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "They are in the toilet.",
+     "words": [
+      {
+       "yo": "Wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "wà",
+       "en": "are"
+      },
+      {
+       "yo": "nílé",
+       "en": "in the house"
+      },
+      {
+       "yo": "ìgbọ̀nsẹ̀",
+       "en": "for toilet"
+      }
+     ],
+     "say": "slr:07505_00535928257"
+    }
+   }
+  ],
+  "baby": [
+   {
+    "pic": "born",
+    "act": "Pull the curtain open",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "I am glad that you came safely through the birth.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "kú",
+       "en": "greetings"
+      },
+      {
+       "yo": "ewu",
+       "en": "danger"
+      },
+      {
+       "yo": "ọmọ",
+       "en": "child"
+      }
+     ]
+    }
+   },
+   {
+    "pic": "tooth",
+    "act": "Tickle the baby",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "My child is eight months old and has one tooth.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "pé",
+       "en": "reached"
+      },
+      {
+       "yo": "oṣù",
+       "en": "month"
+      },
+      {
+       "yo": "mẹ́jọ",
+       "en": "eight"
+      },
+      {
+       "yo": "ó",
+       "en": "and he"
+      },
+      {
+       "yo": "sì",
+       "en": "also"
+      },
+      {
+       "yo": "ní",
+       "en": "has"
+      },
+      {
+       "yo": "eyín",
+       "en": "tooth"
+      },
+      {
+       "yo": "kan",
+       "en": "one"
+      }
+     ],
+     "say": "slr:03034_01434705197"
+    }
+   }
+  ],
+  "aids": [
+   {
+    "pic": "glasses",
+    "act": "Put her glasses on",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Put on your glasses,",
+     "words": [
+      {
+       "yo": "Gbé",
+       "en": "lift"
+      },
+      {
+       "yo": "dígí",
+       "en": "glasses",
+       "say": "kit:digi_mirror"
+      },
+      {
+       "yo": "ẹ",
+       "en": "your"
+      },
+      {
+       "yo": "sójú",
+       "en": "to eyes"
+      }
+     ]
+    },
+    "then": {
+     "en": "so that you can read it well.",
+     "words": [
+      {
+       "yo": "kí",
+       "en": "so that"
+      },
+      {
+       "yo": "o",
+       "en": "you"
+      },
+      {
+       "yo": "lè",
+       "en": "can"
+      },
+      {
+       "yo": "kà",
+       "en": "read"
+      },
+      {
+       "yo": "á",
+       "en": "it"
+      },
+      {
+       "yo": "dáadáa",
+       "en": "well"
+      }
+     ]
+    }
+   },
+   {
+    "pic": "stick",
+    "act": "Give him his stick",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Grandpa is over eighty.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "àgbà",
+       "en": "elder"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "lé",
+       "en": "passed"
+      },
+      {
+       "yo": "ní",
+       "en": "at"
+      },
+      {
+       "yo": "ọgọ́rin",
+       "en": "eighty"
+      },
+      {
+       "yo": "ọdún",
+       "en": "years"
+      }
+     ],
+     "say": "slr:07049_01316255284"
+    }
+   },
+   {
+    "pic": "wheels",
+    "act": "Let her go to her friend",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "a wheelchair",
+     "words": [
+      {
+       "yo": "àga",
+       "en": "chair",
+       "say": "kit:aga_chair"
+      },
+      {
+       "yo": "onítáyà",
+       "en": "that has wheels"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

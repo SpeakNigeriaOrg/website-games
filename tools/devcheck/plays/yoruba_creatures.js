@@ -6,27 +6,36 @@
 // @run yoruba/creatures --query=check=acts1
 // @run yoruba/creatures --query=check=acts2
 // @run yoruba/creatures --query=check=acts3
+// @run yoruba/creatures --query=check=acts4
+// @run yoruba/creatures --query=check=acts5
 // @run yoruba/creatures --query=check=do1
 // @run yoruba/creatures --query=check=do2
+// @run yoruba/creatures --query=check=do3
 // @run yoruba/creatures --query=check=cold
 // @run yoruba/creatures --query=check=rest
 // @run yoruba/creatures --query=check=top SIZE=360x640
 // @run yoruba/creatures --query=check=acts1 SIZE=360x640
 // @run yoruba/creatures --query=check=acts2 SIZE=360x640
 // @run yoruba/creatures --query=check=acts3 SIZE=360x640
+// @run yoruba/creatures --query=check=acts4 SIZE=360x640
+// @run yoruba/creatures --query=check=acts5 SIZE=360x640
 // @run yoruba/creatures --query=check=do1 SIZE=360x640
 // @run yoruba/creatures --query=check=do2 SIZE=360x640
+// @run yoruba/creatures --query=check=do3 SIZE=360x640
 // @run yoruba/creatures --query=check=cold SIZE=360x640
 // @run yoruba/creatures --query=check=rest SIZE=360x640
 // @run yoruba/creatures --query=check=top SIZE=1280x760
 // @run yoruba/creatures --query=check=acts1 SIZE=1280x760
 // @run yoruba/creatures --query=check=acts2 SIZE=1280x760
 // @run yoruba/creatures --query=check=acts3 SIZE=1280x760
+// @run yoruba/creatures --query=check=acts4 SIZE=1280x760
+// @run yoruba/creatures --query=check=acts5 SIZE=1280x760
 // @run yoruba/creatures --query=check=do1 SIZE=1280x760
 // @run yoruba/creatures --query=check=do2 SIZE=1280x760
+// @run yoruba/creatures --query=check=do3 SIZE=1280x760
 // @run yoruba/creatures --query=check=cold SIZE=1280x760
 // @run yoruba/creatures --query=check=rest SIZE=1280x760
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { riddle: 'do1', ways: 'do1', morning: 'do2', job: 'do2' }; // parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { riddle: 'do1', ways: 'do1', morning: 'do2', job: 'do2', stung: 'do3', saki: 'do3', tie: 'do3' }; // parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $ = (s) => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.CREATURES?.ready, 'painted'); const { DATA: D, scenes } = CREATURES, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
@@ -35,6 +44,7 @@ const kit = (await (await fetch('../../content/content.json')).json()).words, ex
 const real = new Set();
 for (const w of kit) if (w.audio && w.inclusion.path !== 'excluded') for (const a of [w.audio, ...w.syllables.map((s) => s.audio)]) if (a) real.add(name(a));
 for (const e of ex) if (e.releaseOk && !e.captureFault && !e.checks.length) real.add(name(e.audio));
+for (const e of (await (await fetch('../../content/spoken.json')).json()).sentences) if (D.say['slr:' + e.id]) { real.add(name(e.audio)); must((await fetch('../../content/' + D.say['slr:' + e.id].audio, { method: 'HEAD' })).ok, e.audio + ' is not there'); }
 for (const [k, s] of Object.entries(D.say)) { must(real.has(name(s.audio)), k + ' is not a recording that may be played'); must(!stand.includes(name(s.audio)), k + ' is a joined stand-in'); }
 // ---- listen
 const heard = [], on = new Set(), start = HTMLMediaElement.prototype.play;
@@ -103,7 +113,13 @@ if (does('top')) { const s = kind('yard')[0]; window.scrollTo(0, 0); await wait(
 // ---- the pictures with lines of their own
 const btn = (s, k) => s.bar.querySelector(`[data-k="${k}"]`), press = async (s, k, what) => { await until(() => btn(s, k), `${what}: the button ${k}`, 12000); btn(s, k).click(); await wait(60); n++; slim(what); }, says = (s, c, what, ms = 9000) => until(() => s.cap.textContent.includes(c.yo ?? c.en) && s.cap.textContent.includes(c.en), what + ' is said', ms);
 const PLAY = {
-  async blood(s) { const A = s.A; await press(s, 'go', 'blood'); const k = s.keys; for (let i = 0; i < k.length; i++) { await until(() => s.i === i, 'thing ' + i, 9000); if (!A.none.includes(k[i])) { await press(s, 'blood', A.things[k[i]].en); must(s.got > 0, 'not counted'); } if (i === 2) break; } await until(() => s.keys[s.i] === 'okuta', 'the stone'); await press(s, 'blood', 'the stone'); must(s.cap.textContent.includes('no blood'), 'the stone has blood'); await shot('blood-stone'); },
+  async bite(s) { for (const w of Object.keys(s.A.who)) for (const p of Object.keys(s.A.where)) { const c = s.A.say[w][p]; await press(s, 'w-' + w, w); if (w === 'oyin') { b(s, 'n-' + p).click(); await wait(60); } else await press(s, 'p-' + p, p); must(s.who === w && s.where === p, 'another choice'); await says(s, c, c.yo); must(s.cap.textContent.includes(c.word), 'not word by word'); if (p === 'ese' || w === 'aja') { await wait(700); await shot(`bite-half-${w}-${p}`); } await wait(900); await shot(`bite-${w}-${p}`); } reach(s, 'n-imu'); reach(s, 'n-owo'); reach(s, 'n-ese'); },
+  async rules(s) { for (const k of ['tail', 'toy', 'sleep']) { await press(s, k, k); await says(s, s.A.caps[k], k); await wait(700); await shot('rules-half-' + k); await wait(900); await shot('rules-' + k); } },
+  async nose(s) { s.fresh(); await says(s, s.A.caps.a, 'the question'); await shot('nose-a'); for (const k of ['b', 'c']) { await press(s, 'next', k); await says(s, s.A.caps[k], k); await wait(500); await shot('nose-' + k); } must(s.cap.textContent.includes('15 minutes'), 'not how long to wash'); await press(s, 'next', 'again'); },
+  async verbs(s) { s.fresh(); for (const [i, k] of s.order.entries()) { const c = s.A.items[k]; must(s.i === i && s.cap.textContent.includes(c.gap) && !s.cap.textContent.includes(c.yo), 'the answer is given away'); if (!i) { await press(s, 'v-kan', 'the wrong verb'); must(!s.ok && s.cap.textContent.includes('No, '), 'the wrong verb is taken'); await shot('verbs-wrong'); } await press(s, 'v-' + c.verb, k); await says(s, c, k); must(s.ok, k + ' is not taken'); await wait(300); await shot('verbs-' + k); if (i === s.order.length - 1) must(s.cap.textContent.includes(`${s.order.length - 1} of ${s.order.length}`), 'miscounted'); await press(s, 'next', 'next'); } must(s.i === 0, 'it does not begin again'); },
+  async ill(s) { for (const k of ['leg', 'eyes', 'hit']) { await order([s.A.caps[k].say], () => b(s, 'i-' + k).click(), 'ill, ' + k); await says(s, s.A.caps[k], k); await wait(1400); await shot('ill-' + k); hushed(); } await press(s, 'eyes', 'eyes'); },
+  async meat(s) { for (const a of s.A.list) { reach(s, 'm-' + a.k); await order(a.say ? [a.say] : [], () => b(s, 'm-' + a.k).click(), a.yo); n++; } await shot('meat'); },
+  async parts(s) { for (const [k, w] of Object.entries(s.A.parts)) { reach(s, 'q-' + k); b(s, 'q-' + k).click(); await wait(50); must(s.live.textContent === `${w.yo}, ${w.en}`, k); n++; } await wait(700); await shot('parts'); },
   async saare(s) { s.fresh(); await press(s, 'next', 'huge'); await shot('saare-1'); await press(s, 'next', 'okra'); await shot('saare-2'); for (const k of ['leopard', 'goat', 'antelope']) { await press(s, k, k); await says(s, s.A.caps[k], k); await wait(1500); await shot('saare-' + k); } await press(s, 'again', 'again'); must(s.n === 0, 'the story does not begin again'); },
   async excuse(s) { s.fresh(); await says(s, s.A.caps.a, 'the proverb'); await shot('excuse-0'); for (const k of ['b', 'c']) { await press(s, 'next', k); await says(s, s.A.caps[k], k); await wait(500); await shot('excuse-' + k); } },
   async praise(s) { s.fresh(); for (const k of ['thin', 'tiro', 'gonbo']) { await press(s, k, k); await says(s, s.A.caps[k], k); await wait(700); await shot('praise-half-' + k); } await wait(900); await shot('praise-all'); await press(s, 'again', 'wiped'); must(s.val('thin') === 0, 'not wiped'); },
@@ -112,19 +128,17 @@ const PLAY = {
   async ring(s) { s.fresh(); await press(s, 'go', 'begin'); for (let i = 0; i < 4; i++) { await until(() => s.i === i, 'line ' + i, 9000); await says(s, s.A.lines[i], 'line ' + i); await press(s, 'cry', 'answer'); await wait(250); if (!i) await shot('ring-answer'); await until(() => s.push !== null, 'it pushes', 9000); await wait(250); await shot('ring-push-' + i); if (i % 2) b(s, 'gap').click(); else await press(s, 'hold', 'hold'); await shot('ring-held-' + i); } must(s.cap.textContent === s.A.safe, 'the goat is not safe'); await press(s, 'go', 'again'); await press(s, 'cry', 'answer'); await until(() => s.inside, 'nobody holds, and it is in', 9000); await wait(1600); await shot('ring-in'); },
   async paw(s) { s.fresh(); await press(s, 'claw', 'claws'); await says(s, s.A.caps.paw, 'the blade'); await wait(400); await shot('paw-out'); await press(s, 'eyes', 'out'); await says(s, s.A.caps.shut, 'not at home'); await wait(700); await shot('paw-gone'); await press(s, 'eyes', 'home'); await says(s, s.A.caps.open, 'the eyes'); },
   async glimpse(s) { s.fresh(); await press(s, 'erin', 'wrong'); await press(s, 'some', 'a glimpse'); await says(s, s.A.caps.bird, 'a glimpse'); await press(s, 'next', 'next'); for (const q of [2500, 3000, 2600]) { await wait(q); await shot('glimpse-' + q); } await press(s, 'some', 'wrong again'); await wait(1000); await shot('glimpse-waits'); await press(s, 'erin', 'an elephant'); await says(s, s.A.caps.erin, 'an elephant'); },
-  async plant(s) { s.fresh(); for (let i = 0; i < 4; i++) { await press(s, 'go', 'walk ' + i); await wait(900); await shot('plant-half-' + i); await wait(1300); await shot('plant-' + i); } must(!btn(s, 'go'), 'it walks out of the picture'); },
   async signs(s) { s.fresh(); await press(s, 'go', 'come'); await wait(2600); await shot('signs-feels'); await says(s, s.A.caps.a, 'the signs'); await wait(1300); await shot('signs-round'); await press(s, 'go', 'again'); },
   async giri(s) { s.fresh(); await shot('giri-0'); for (const k of ['left', 'right', 'left']) { await press(s, k, k); await wait(300); } await until(() => s.up, 'it goes up', 4000); await wait(250); await shot('giri-up'); await wait(600); await shot('giri-up2'); await says(s, s.A.caps.b, 'the bird'); await press(s, 'again', 'again'); await shot('giri-seen'); },
   async shout(s) { s.fresh(); for (const k of ['a', 'b', 'c']) { b(s, 'bird').click(); await says(s, s.A.caps[k], k); await wait(700); await shot('shout-' + k); await wait(900); } await press(s, 'again', 'again'); },
-  async bow(s) { for (const k of ['father', 'buffalo', 'bird']) { await press(s, k, k); await wait(700); await shot('bow-half-' + k); await says(s, s.A.caps[k], k); await wait(900); await shot('bow-' + k); } },
   async hens(s) { for (const k of ['corn', 'stones', 'look', 'goat']) { await press(s, k, k); await says(s, s.A.caps[k], k); await wait(1500); await shot('hens-' + k); } },
   async hawk(s) { s.fresh(); await shot('hawk-0'); await drag(b(s, 'shade'), -110 * s.k, 10 * s.k); await says(s, s.A.caps.a, 'the chick'); await shot('hawk-near'); await says(s, s.A.caps.b, 'the mother'); await shot('hawk-hid'); await press(s, 'go', 'away'); await wait(1700); await shot('hawk-out'); await says(s, s.A.caps.c, 'gone'); },
   async shell(s) { s.fresh(); await wait(1500); await shot('shell-open'); await press(s, 'shut', 'shut'); await wait(600); await shot('shell-shut'); await says(s, s.A.caps.c, 'it strolls'); await wait(1500); await shot('shell-strolls'); },
   async market(s) { s.fresh(); await shot('market-0'); for (const i of [1, 2, 3]) { await press(s, 'next', 'scene ' + i); await wait(900); await shot('market-' + i); } await press(s, 'sing', 'sing'); for (const [i, l] of s.A.song.entries()) { await says(s, l, 'line ' + i); await shot('market-song-' + i); await press(s, 'jo', 'answer'); if (i < 2) { await wait(300); await shot('market-answer-' + i); } } await until(() => s.n === 5, 'the end', 4000); await shot('market-end'); await press(s, 'again', 'again'); },
   async maan(s) { for (const w of Object.keys(s.A.who)) for (const d of Object.keys(s.A.does)) { await press(s, 'w-' + w, w); await press(s, 'd-' + d, d); must(s.cap.textContent.startsWith(`${s.A.who[w].yo} ${s.A.maa} ${s.A.does[d].yo}`), 'another sentence'); await wait(1700); await shot(`maan-${w}-${d}`); } },
   async call(s) { for (const i of [0, 1, 2]) { await press(s, 'w' + i, 'woman ' + i); await says(s, Object.values(s.A.caps)[i], 'woman ' + i); await wait(1200); await shot('call-' + i); } }
-}, THIRD = { blood: 1, saare: 1, excuse: 1, praise: 1, pit: 1, tree: 1, ring: 1, paw: 2, glimpse: 2, plant: 2, signs: 2, giri: 2, shout: 2, bow: 2, hens: 2, hawk: 3, shell: 3, market: 3, maan: 3, call: 3 };
-for (const s of scenes) { const k = s.box.dataset.scene; if (!PLAY[k] || !does('acts' + THIRD[k])) continue; await see(s); s.touched = true; s.quiet = false; heard.length = 0; await PLAY[k](s); const own = new Set(JSON.stringify(D.acts[k]).match(/(kit|ex):[\w-]+/g)?.map(file)); must(heard.every((h) => own.has(h)), k + ' plays a sound that is not its own'); hushed(); }
+}, THIRD = { bite: 4, rules: 5, nose: 5, verbs: 5, ill: 5, meat: 5, parts: 5, saare: 1, excuse: 1, praise: 1, pit: 1, tree: 1, ring: 1, paw: 2, glimpse: 2, signs: 2, giri: 2, shout: 2, hens: 2, hawk: 3, shell: 3, market: 3, maan: 3, call: 3 };
+for (const s of scenes) { const k = s.box.dataset.scene; if (!PLAY[k] || !does('acts' + THIRD[k])) continue; await see(s); s.touched = true; s.quiet = false; heard.length = 0; await PLAY[k](s); const own = new Set(JSON.stringify(D.acts[k]).match(/(kit|ex|slr):[\w-]+/g)?.map(file)); must(heard.every((h) => own.has(h)), k + ' plays a sound that is not its own'); hushed(); }
 if (does('rest')) {
   must(!document.querySelector('.tabs'), 'examples behind small words'); for (const d of $$('#place-tells > div, .tells > div')) must(getComputedStyle(d).visibility === 'visible' && d.offsetHeight > 20, 'words that cannot be read: ' + d.textContent.slice(0, 40));
   must(!document.querySelector('[data-scene=seam], [data-scene=hinge]'), 'an old cloth is left'); for (const k of Object.keys(D.acts)) must(kind(k).length === 1, k + ' has no picture');

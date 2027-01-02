@@ -50,7 +50,7 @@
    "marks": {
     "1": 1
    },
-   "how": "It is made in the way that {mú} joined {ẹran} in the leopard song: the “i” of {rí} drops out, and its high tone moves to {erin}."
+   "how": "The “i” of {rí} drops out, and its high tone moves to {erin}."
   },
   "alantakun": {
    "yo": "aláǹtakùn",
@@ -126,7 +126,7 @@
     7
    ],
    "marks": {},
-   "how": "This is the general word for lizards, snakes and tortoises: they use their chest to crawl. <a href=\"../doing/#use\">There is more about {fi} on the page about bringing and taking.</a>"
+   "how": "This is the general word for lizards, snakes and tortoises: they use their chest to crawl. <a href=\"../doing/#use\">There is more about {fi} in the lesson about bringing and taking.</a>"
   }
  },
  "say": {
@@ -170,25 +170,58 @@
    "yo": "erin",
    "audio": "audio/c0db8072-8961-4614-b332-b5bf60d8f7c8.mp3"
   },
-  "kit:okuta_stone": {
-   "yo": "òkúta",
-   "audio": "audio/d0d03bd3-c569-42fa-bf6c-81ac68cd3f9f.mp3"
-  },
-  "kit:esin_horse": {
-   "yo": "ẹṣin",
-   "audio": "audio/6af944de-2796-46c2-b384-f33b0c203476.mp3"
-  },
-  "kit:awo_plate": {
-   "yo": "àwo",
-   "audio": "audio/83736f3c-04c4-4638-b088-f5c79bc4c6a0.mp3"
+  "kit:eye_bird": {
+   "yo": "ẹyẹ",
+   "audio": "audio/d3987d7a-29c3-42c0-97b6-605e9ca00d32.mp3"
   },
   "kit:ile_home": {
    "yo": "ilé",
    "audio": "audio/d921b338-d4e7-44a1-b101-cfd675e4a2d3.mp3"
   },
-  "kit:eye_bird": {
-   "yo": "ẹyẹ",
-   "audio": "audio/d3987d7a-29c3-42c0-97b6-605e9ca00d32.mp3"
+  "slr:02436_01062104356": {
+   "yo": "Kí ló ṣe ẹ́ ní’mú?",
+   "en": "What happened to your nose?",
+   "audio": "spoken/02436_01062104356.mp3"
+  },
+  "slr:09697_00386236079": {
+   "yo": "Ẹsẹ̀ ẹran náà ti kán.",
+   "en": "The animal’s leg is broken.",
+   "audio": "spoken/09697_00386236079.mp3"
+  },
+  "slr:01208_00842353243": {
+   "yo": "Ipin máa ń wà lójú ajá náà ní gbogbo ìgbà.",
+   "en": "There is always discharge in the dog’s eyes.",
+   "audio": "spoken/01208_00842353243.mp3"
+  },
+  "slr:03034_01222630776": {
+   "yo": "Ìdí ọkọ̀ ni mo gbé ẹrù lọ ní àná nígbà tí ọkọ̀ gbá ajá àwọn màmá.",
+   "en": "I was taking a load to the motor park yesterday when a vehicle hit Mama’s dog.",
+   "audio": "spoken/03034_01222630776.mp3"
+  },
+  "slr:02121_00215059350": {
+   "yo": "Oyín ta á, ó sì sá lọ.",
+   "en": "A bee stung her, and she ran away.",
+   "audio": "spoken/02121_00215059350.mp3"
+  },
+  "slr:01208_02100893630": {
+   "yo": "Agbọ́n ta Ṣubúọ́lá.",
+   "en": "A wasp stung Ṣubúọ́lá.",
+   "audio": "spoken/01208_02100893630.mp3"
+  },
+  "slr:08421_01859320941": {
+   "yo": "Àwọn àgbò ń kan ara wọn pa.",
+   "en": "The rams are butting each other to death.",
+   "audio": "spoken/08421_01859320941.mp3"
+  },
+  "slr:02484_00968759546": {
+   "yo": "Ẹ fi ṣàkì mẹ́ta sórí ìrẹsì àkọ́kọ́.",
+   "en": "Put three pieces of tripe on the first rice.",
+   "audio": "spoken/02484_00968759546.mp3"
+  },
+  "slr:03349_00295894179": {
+   "yo": "Wọ́n so ẹran mọ́lẹ̀ lọ́jọ́ iléyá.",
+   "en": "They tied the animal down on the day of Iléyá.",
+   "audio": "spoken/03349_00295894179.mp3"
   },
   "ex:b3a566bf": {
    "yo": "Ọmọ ológbò ń ṣeré níta.",
@@ -218,6 +251,46 @@
   "kit:osupa_moon": {
    "yo": "òṣùpá",
    "audio": "audio/0d7eee1d-3526-4165-a56c-59631bb86eb6.mp3"
+  },
+  "slr:03349_02027858799": {
+   "yo": "Ejò paramọ́lẹ̀ burú púpọ̀.",
+   "en": "The viper is a very bad snake.",
+   "audio": "spoken/03349_02027858799.mp3"
+  },
+  "slr:07049_01210522679": {
+   "yo": "Ẹsẹ̀ àga náà ti kán.",
+   "en": "The leg of the chair has snapped.",
+   "audio": "spoken/07049_01210522679.mp3"
+  },
+  "slr:08421_02081959854": {
+   "yo": "Koríko ni ewúrẹ́ máa ń jẹ.",
+   "en": "It is grass that goats eat.",
+   "audio": "spoken/08421_02081959854.mp3"
+  },
+  "slr:00610_01944045933": {
+   "yo": "Fún mi ní ẹran àti ẹja jẹ.",
+   "en": "Give me meat and fish to eat.",
+   "audio": "spoken/00610_01944045933.mp3"
+  },
+  "slr:07049_01823753028": {
+   "yo": "Àwọn alápatà jẹ́ àwọn ènìyàn tó máa ń pa ẹran fún títà.",
+   "en": "Butchers are people who kill animals to sell the meat.",
+   "audio": "spoken/07049_01823753028.mp3"
+  },
+  "slr:02436_01183866596": {
+   "yo": "Ẹ̀sìn mùsùlùmí ò fàyè sílẹ̀ fún ajá jíjẹ.",
+   "en": "Islam does not allow eating dog.",
+   "audio": "spoken/02436_01183866596.mp3"
+  },
+  "slr:00295_00849678849": {
+   "yo": "Ṣé o ti jẹ ẹran ajá rí?",
+   "en": "Have you ever eaten dog?",
+   "audio": "spoken/00295_00849678849.mp3"
+  },
+  "slr:03397_00095310712": {
+   "yo": "Wọ́n ní kí a wá gba ẹran ọdún.",
+   "en": "They said we should come and get the festival meat.",
+   "audio": "spoken/03397_00095310712.mp3"
   },
   "ex:f36094d5": {
    "yo": "Ẹkùn jẹ́ ẹranko tó lágbára.",
@@ -264,6 +337,10 @@
    "yo": "ẹlẹ́dẹ̀",
    "audio": "audio/178ba957-006d-43cc-9065-b655c9c05bd7.mp3"
   },
+  "kit:esin_horse": {
+   "yo": "ẹṣin",
+   "audio": "audio/6af944de-2796-46c2-b384-f33b0c203476.mp3"
+  },
   "kit:ketekete_donkey": {
    "yo": "kẹ́tẹ́kẹ́tẹ́",
    "audio": "audio/b1d66fdf-f257-4b2d-9178-49e894125a95.mp3"
@@ -299,6 +376,51 @@
   "kit:amotekun_cheetah": {
    "yo": "àmọ̀tẹ́kùn",
    "audio": "audio/a13bd18b-7529-47ab-8d39-356ea1ffd334.mp3"
+  },
+  "slr:03034_00893415284": {
+   "yo": "Ẹran ọ̀sìn ni àgùntàn, ewúrẹ́, òbúkọ, ẹlẹ́dẹ̀ àti màálù.",
+   "en": "Sheep, goats, he-goats, pigs and cattle are animals that people keep.",
+   "audio": "spoken/03034_00893415284.mp3"
+  },
+  "slr:00610_02051130089": {
+   "yo": "Ẹran ìgbẹ́ ni ìgalà àti àgbọ̀nrín.",
+   "en": "Bushbuck are animals of the bush.",
+   "audio": "spoken/00610_02051130089.mp3"
+  },
+  "slr:08784_01357406601": {
+   "yo": "Ẹranko tí Jíbádé fẹ́ràn jù ni akọ ajá.",
+   "en": "The animal that Jíbádé likes best is a male dog.",
+   "audio": "spoken/08784_01357406601.mp3"
+  },
+  "ex:86431366": {
+   "yo": "A rí màlúù abo kan ní oko.",
+   "en": "We saw a female cow on the farm.",
+   "audio": "audio/ex-86431366-9c07-43d1-a83a-f1db1d3336e2.mp3",
+   "at": [
+    0.01,
+    0.35,
+    0.5,
+    1.16,
+    1.56,
+    1.77,
+    2.09
+   ],
+   "end": 2.69
+  },
+  "slr:02484_01417319851": {
+   "yo": "Àṣá gbé ọmọ adìẹ fò lọ.",
+   "en": "A hawk carried a chick away.",
+   "audio": "spoken/02484_01417319851.mp3"
+  },
+  "slr:07049_01107757511": {
+   "yo": "Ọmọ mẹ́rin ni ẹran náà bí.",
+   "en": "The animal had four young ones.",
+   "audio": "spoken/07049_01107757511.mp3"
+  },
+  "slr:03349_01505782680": {
+   "yo": "Àgbò náà sanra.",
+   "en": "The ram is fat.",
+   "audio": "spoken/03349_01505782680.mp3"
   },
   "ex:0445b04e": {
    "yo": "Mo rí kìnìún ní ọgbà ẹranko.",
@@ -376,70 +498,6 @@
      "say": "kit:erin_elephant"
     }
    }
-  },
-  "blood": {
-   "caps": {
-    "ask": {
-     "yo": "Kí ní ń lẹ́jẹ̀?",
-     "en": "What has blood?"
-    }
-   },
-   "things": {
-    "aja": {
-     "yo": "ajá",
-     "en": "dog",
-     "say": "kit:aja_dog"
-    },
-    "erin": {
-     "yo": "erin",
-     "en": "elephant",
-     "say": "kit:erin_elephant"
-    },
-    "okuta": {
-     "yo": "òkúta",
-     "en": "stone",
-     "say": "kit:okuta_stone"
-    },
-    "esin": {
-     "yo": "ẹṣin",
-     "en": "horse",
-     "say": "kit:esin_horse"
-    },
-    "awo": {
-     "yo": "àwo",
-     "en": "plate",
-     "say": "kit:awo_plate"
-    },
-    "maluu": {
-     "yo": "màlúù",
-     "en": "cow",
-     "say": "kit:maluu_cow"
-    },
-    "ile": {
-     "yo": "ilé",
-     "en": "house",
-     "say": "kit:ile_home"
-    },
-    "ewure": {
-     "yo": "ewúrẹ́",
-     "en": "goat"
-    },
-    "adie": {
-     "yo": "adìyẹ",
-     "en": "chicken",
-     "say": "kit:adiye_chicken"
-    },
-    "ejo": {
-     "yo": "ejò",
-     "en": "snake",
-     "say": "kit:ejo_snake"
-    }
-   },
-   "none": [
-    "okuta",
-    "awo",
-    "ile"
-   ]
   },
   "saare": {
    "caps": {
@@ -643,24 +701,6 @@
    "again": "Watch again",
    "next": "Here comes something else"
   },
-  "plant": {
-   "caps": {
-    "a": {
-     "en": "Take the elephant through the forest."
-    },
-    "b": {
-     "en": "It has swallowed the fruit whole."
-    },
-    "c": {
-     "en": "The seeds are out, a long way from the tree."
-    },
-    "d": {
-     "en": "A young tree grows where the elephant left them."
-    }
-   },
-   "go": "Walk on",
-   "again": "Begin again"
-  },
   "signs": {
    "caps": {
     "a": {
@@ -704,34 +744,6 @@
    },
    "again": "Begin again",
    "ask": "Touch the bird, and it will shout."
-  },
-  "bow": {
-   "caps": {
-    "father": {
-     "en": "His wife’s father. The man lies flat to greet him."
-    },
-    "buffalo": {
-     "en": "A buffalo. The man lies flat behind the grass and hopes that it will go away."
-    },
-    "bird": {
-     "yo": "tó ń gbàna lọ́wọ́ ẹni",
-     "en": "And still he collects bride price from us."
-    }
-   },
-   "picks": [
-    [
-     "father",
-     "His wife’s father"
-    ],
-    [
-     "buffalo",
-     "A buffalo"
-    ],
-    [
-     "bird",
-     "The partridge"
-    ]
-   ]
   },
   "hens": {
    "caps": {
@@ -814,14 +826,14 @@
      "en": "The snake looks for a way in."
     },
     "b": {
-     "en": "The back of the shell closes like a door."
+     "en": "The tortoise pulls in its head."
     },
     "c": {
      "yo": "Ebí ń pa ejò, ahún ń yan",
      "en": "The snake is hungry, and the tortoise strolls past."
     }
    },
-   "shut": "Close the back of the shell",
+   "shut": "Pull in its head",
    "again": "Let the snake try again"
   },
   "market": {
@@ -940,6 +952,331 @@
    },
    "ask": "Touch a woman, and she calls her pet.",
    "done": "Nobody can complain. The name was only for the animal."
+  },
+  "bite": {
+   "who": {
+    "aja": "Dog",
+    "oyin": "Bee",
+    "ejo": "Snake",
+    "efon": "Mosquito",
+    "agbo": "Ram"
+   },
+   "where": {
+    "imu": "on the nose",
+    "owo": "on the hand",
+    "ese": "on the leg"
+   },
+   "say": {
+    "aja": {
+     "imu": {
+      "yo": "Ajá bù mí nímú jẹ",
+      "en": "The dog bit me on the nose.",
+      "word": "dog · take a piece · me · at the nose · eat"
+     },
+     "owo": {
+      "yo": "Ajá bù mí lọ́wọ́ jẹ",
+      "en": "The dog bit me on the hand.",
+      "word": "dog · take a piece · me · at the hand · eat"
+     },
+     "ese": {
+      "yo": "Ajá bù mí lẹ́sẹ̀ jẹ",
+      "en": "The dog bit me on the leg.",
+      "word": "dog · take a piece · me · at the leg · eat"
+     }
+    },
+    "oyin": {
+     "imu": {
+      "yo": "Oyín ta mí nímú",
+      "en": "The bee stung me on the nose.",
+      "word": "bee · sting · me · at the nose"
+     },
+     "owo": {
+      "yo": "Oyín ta mí lọ́wọ́",
+      "en": "The bee stung me on the hand.",
+      "word": "bee · sting · me · at the hand"
+     },
+     "ese": {
+      "yo": "Oyín ta mí lẹ́sẹ̀",
+      "en": "The bee stung me on the leg.",
+      "word": "bee · sting · me · at the leg"
+     }
+    },
+    "ejo": {
+     "imu": {
+      "yo": "Ejò ṣán mi nímú",
+      "en": "The snake bit me on the nose.",
+      "word": "snake · bite · me · at the nose"
+     },
+     "owo": {
+      "yo": "Ejò ṣán mi lọ́wọ́",
+      "en": "The snake bit me on the hand.",
+      "word": "snake · bite · me · at the hand"
+     },
+     "ese": {
+      "yo": "Ejò ṣán mi lẹ́sẹ̀",
+      "en": "The snake bit me on the leg.",
+      "word": "snake · bite · me · at the leg"
+     }
+    },
+    "efon": {
+     "imu": {
+      "yo": "Ẹ̀fọn jẹ mí nímú",
+      "en": "The mosquito bit me on the nose.",
+      "word": "mosquito · eat · me · at the nose"
+     },
+     "owo": {
+      "yo": "Ẹ̀fọn jẹ mí lọ́wọ́",
+      "en": "The mosquito bit me on the hand.",
+      "word": "mosquito · eat · me · at the hand"
+     },
+     "ese": {
+      "yo": "Ẹ̀fọn jẹ mí lẹ́sẹ̀",
+      "en": "The mosquito bit me on the leg.",
+      "word": "mosquito · eat · me · at the leg"
+     }
+    },
+    "agbo": {
+     "imu": {
+      "yo": "Àgbò kàn mí nímú",
+      "en": "The ram butted me on the nose.",
+      "word": "ram · butt · me · at the nose"
+     },
+     "owo": {
+      "yo": "Àgbò kàn mí lọ́wọ́",
+      "en": "The ram butted me on the hand.",
+      "word": "ram · butt · me · at the hand"
+     },
+     "ese": {
+      "yo": "Àgbò kàn mí lẹ́sẹ̀",
+      "en": "The ram butted me on the leg.",
+      "word": "ram · butt · me · at the leg"
+     }
+    }
+   }
+  },
+  "rules": {
+   "caps": {
+    "tail": {
+     "yo": "Má fà á nírù",
+     "en": "Don’t pull its tail."
+    },
+    "toy": {
+     "yo": "Má ṣe fọwọ́ kan àwọn ohun ìṣeré ajá",
+     "en": "Don’t touch a dog’s toys."
+    },
+    "sleep": {
+     "yo": "Má ṣe sún mọ́ ajá nígbà tó bá ń jẹun tàbí tó bá ń sùn",
+     "en": "Don’t go near a dog while it is eating or sleeping."
+    }
+   },
+   "picks": [
+    [
+     "tail",
+     "Pull its tail"
+    ],
+    [
+     "toy",
+     "Take its toy"
+    ],
+    [
+     "sleep",
+     "Go near while it sleeps"
+    ]
+   ]
+  },
+  "nose": {
+   "caps": {
+    "a": {
+     "yo": "Kí ló ṣe ẹ́ ní’mú?",
+     "en": "What happened to your nose?",
+     "say": "slr:02436_01062104356"
+    },
+    "b": {
+     "yo": "Ajá bù mí nímú jẹ",
+     "en": "A dog bit me on the nose."
+    },
+    "c": {
+     "yo": "Fomi fọ ibẹ̀ dáadáa kó o sì lọ sọ́dọ̀ dókítà",
+     "en": "Wash the place well with water, and go to a doctor."
+    }
+   },
+   "soap": "Use soap, and keep washing for at least 15 minutes.",
+   "steps": [
+    "Answer her",
+    "What to do now",
+    "Begin again"
+   ]
+  },
+  "verbs": {
+   "ask": "Which verb is missing?",
+   "verbs": {
+    "bu": {
+     "yo": "bù … jẹ",
+     "who": "that is what a dog does"
+    },
+    "san": {
+     "yo": "ṣán",
+     "who": "that is what a snake does"
+    },
+    "ta": {
+     "yo": "ta",
+     "who": "that is for an animal with a sting"
+    },
+    "je": {
+     "yo": "jẹ",
+     "who": "that is what a mosquito does"
+    },
+    "kan": {
+     "yo": "kàn",
+     "who": "that is for an animal that hits with its head"
+    }
+   },
+   "items": {
+    "oyin": {
+     "name": "oyín",
+     "is": "bee",
+     "verb": "ta",
+     "gap": "Oyín … mí",
+     "yo": "Oyín ta mí",
+     "en": "A bee stung me."
+    },
+    "agbo": {
+     "name": "àgbò",
+     "is": "ram",
+     "verb": "kan",
+     "gap": "Àgbò … mí",
+     "yo": "Àgbò kàn mí",
+     "en": "A ram butted me."
+    },
+    "ejo": {
+     "name": "ejò",
+     "is": "snake",
+     "verb": "san",
+     "gap": "Ejò … mi",
+     "yo": "Ejò ṣán mi",
+     "en": "A snake bit me."
+    },
+    "aja": {
+     "name": "ajá",
+     "is": "dog",
+     "verb": "bu",
+     "gap": "Ajá … mí …",
+     "yo": "Ajá bù mí jẹ",
+     "en": "A dog bit me."
+    },
+    "efon": {
+     "name": "ẹ̀fọn",
+     "is": "mosquito",
+     "verb": "je",
+     "gap": "Ẹ̀fọn … mí",
+     "yo": "Ẹ̀fọn jẹ mí",
+     "en": "A mosquito bit me."
+    },
+    "agbon": {
+     "name": "agbọ́n",
+     "is": "wasp",
+     "verb": "ta",
+     "gap": "Agbọ́n … mí",
+     "yo": "Agbọ́n ta mí",
+     "en": "A wasp stung me."
+    }
+   }
+  },
+  "ill": {
+   "caps": {
+    "leg": {
+     "yo": "Ẹsẹ̀ ẹran náà ti kán.",
+     "en": "The animal’s leg is broken.",
+     "say": "slr:09697_00386236079"
+    },
+    "eyes": {
+     "yo": "Ipin máa ń wà lójú ajá náà ní gbogbo ìgbà.",
+     "en": "There is always discharge in the dog’s eyes.",
+     "say": "slr:01208_00842353243"
+    },
+    "hit": {
+     "yo": "Ìdí ọkọ̀ ni mo gbé ẹrù lọ ní àná nígbà tí ọkọ̀ gbá ajá àwọn màmá.",
+     "en": "I was taking a load to the motor park yesterday when a vehicle hit Mama’s dog.",
+     "say": "slr:03034_01222630776"
+    }
+   },
+   "picks": [
+    [
+     "leg",
+     "The goat’s leg"
+    ],
+    [
+     "eyes",
+     "The dog’s eyes"
+    ],
+    [
+     "hit",
+     "The dog on the road"
+    ]
+   ]
+  },
+  "meat": {
+   "list": [
+    {
+     "k": "maluu",
+     "yo": "màlúù",
+     "is": "cow",
+     "say": "kit:maluu_cow",
+     "meat": "ẹran màlúù",
+     "en": "beef"
+    },
+    {
+     "k": "adie",
+     "yo": "adìyẹ",
+     "is": "chicken",
+     "say": "kit:adiye_chicken",
+     "meat": "ẹran adìyẹ",
+     "en": "chicken"
+    },
+    {
+     "k": "agutan",
+     "yo": "àgùntàn",
+     "is": "sheep",
+     "meat": "ẹran àgùntàn",
+     "en": "mutton"
+    }
+   ]
+  },
+  "parts": {
+   "parts": {
+    "agogo": {
+     "yo": "àgógó",
+     "en": "beak"
+    },
+    "iye": {
+     "yo": "ìyẹ́",
+     "en": "feather"
+    },
+    "apa": {
+     "yo": "apá",
+     "en": "wing"
+    },
+    "eekanna": {
+     "yo": "èékánná",
+     "en": "claw"
+    },
+    "iwo": {
+     "yo": "ìwo",
+     "en": "horn"
+    },
+    "iru": {
+     "yo": "ìrù",
+     "en": "tail"
+    },
+    "patako": {
+     "yo": "pátákò",
+     "en": "hoof"
+    },
+    "ipe": {
+     "yo": "ìpẹ́",
+     "en": "scale"
+    }
+   }
   }
  },
  "places": {
@@ -1191,6 +1528,190 @@
  ],
  "coldAsk": "What does it look like?",
  "moments": {
+  "stung": [
+   {
+    "t": "A bee",
+    "pic": "bee",
+    "act": "Let the bee fly to her",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "A bee stung her, and she ran away.",
+     "words": [
+      {
+       "yo": "Oyín",
+       "en": "bee"
+      },
+      {
+       "yo": "ta",
+       "en": "sting"
+      },
+      {
+       "yo": "á",
+       "en": "her"
+      },
+      {
+       "yo": "ó",
+       "en": "she"
+      },
+      {
+       "yo": "sì",
+       "en": "and"
+      },
+      {
+       "yo": "sá",
+       "en": "run"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      }
+     ],
+     "say": "slr:02121_00215059350"
+    }
+   },
+   {
+    "t": "A wasp",
+    "pic": "wasp",
+    "act": "Let the wasp fly to Ṣubúọ́lá",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "A wasp stung Ṣubúọ́lá.",
+     "words": [
+      {
+       "yo": "Agbọ́n",
+       "en": "wasp"
+      },
+      {
+       "yo": "ta",
+       "en": "sting"
+      },
+      {
+       "yo": "Ṣubúọ́lá",
+       "en": "Ṣubúọ́lá"
+      }
+     ],
+     "say": "slr:01208_02100893630"
+    }
+   },
+   {
+    "t": "Two rams",
+    "pic": "rams",
+    "act": "Push the ram",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The rams are butting each other to death.",
+     "words": [
+      {
+       "yo": "Àwọn",
+       "en": ""
+      },
+      {
+       "yo": "àgbò",
+       "en": "ram"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "kan",
+       "en": "butt"
+      },
+      {
+       "yo": "ara",
+       "en": "body"
+      },
+      {
+       "yo": "wọn",
+       "en": "their"
+      },
+      {
+       "yo": "pa",
+       "en": "kill"
+      }
+     ],
+     "say": "slr:08421_01859320941"
+    }
+   }
+  ],
+  "saki": [
+   {
+    "pic": "saki",
+    "act": "Put the tripe on the first rice",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Put three pieces of tripe on the first rice.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "fi",
+       "en": "put"
+      },
+      {
+       "yo": "ṣàkì",
+       "en": "tripe"
+      },
+      {
+       "yo": "mẹ́ta",
+       "en": "three"
+      },
+      {
+       "yo": "sórí",
+       "en": "on"
+      },
+      {
+       "yo": "ìrẹsì",
+       "en": "rice"
+      },
+      {
+       "yo": "àkọ́kọ́",
+       "en": "first"
+      }
+     ],
+     "say": "slr:02484_00968759546"
+    }
+   }
+  ],
+  "tie": [
+   {
+    "pic": "tie",
+    "act": "Tie the ram to the post",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "They tied the animal down on the day of Iléyá.",
+     "words": [
+      {
+       "yo": "Wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "so",
+       "en": "tie"
+      },
+      {
+       "yo": "ẹran",
+       "en": "animal"
+      },
+      {
+       "yo": "mọ́lẹ̀",
+       "en": "down"
+      },
+      {
+       "yo": "lọ́jọ́",
+       "en": "on the day"
+      },
+      {
+       "yo": "iléyá",
+       "en": "Iléyá"
+      }
+     ],
+     "say": "slr:03349_00295894179"
+    }
+   }
+  ],
   "riddle": [
    {
     "pic": "riddle",

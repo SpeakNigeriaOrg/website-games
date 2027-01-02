@@ -97,7 +97,7 @@ export const SPOKEN = [
   ['00295_00278884696', 'Jùwọ́n ló gbà mí sílẹ̀ nígbà tí wàhálà pọ̀ fún mi.', 'It was Jùwọ́n who saved me when I had a lot of trouble.'],
   ['00295_01510746009', 'Ibà ló ń ṣe é látàárọ̀.', 'She has had a fever since this morning.'],
   ['03349_00030437901', 'Orí ń fọ́ mi láti oṣù kejì.', 'I have had headaches since February.'],
-  ['03034_01047522616', 'Ẹsẹ̀ ń ro mí ooo, ta ló rán mi níṣẹ́ bọ́ọ̀lù gbígbá?', 'Oh, my legs ache! Who told me to go and play football?'],
+  ['03034_01047522616', 'Ẹsẹ̀ ń ro mí ooo, ta ló rán mi níṣẹ́ bọ́ọ̀lù gbígbá?', 'Oh, my legs ache! Who sent me to play football?'],
   ['08421_01276850983', 'Inú ń ro mí o.', 'My stomach aches.'],
   ['00295_01271831382', 'Ikọ́ burúkú wo ni ò ń wú báyìí?', 'What a bad cough you have!'],
   ['08784_01032591250', 'Èébì ń gbé ìyá olóyún yẹn.', 'That pregnant woman feels sick.'],

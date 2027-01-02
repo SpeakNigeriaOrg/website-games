@@ -7,16 +7,22 @@
 // @run yoruba/feelings --query=check=do1
 // @run yoruba/feelings --query=check=do2
 // @run yoruba/feelings --query=check=do3
+// @run yoruba/feelings --query=check=do4
+// @run yoruba/feelings --query=check=do5
 // @run yoruba/feelings --query=check=rest
 // @run yoruba/feelings --query=check=top SIZE=360x640
 // @run yoruba/feelings --query=check=do1 SIZE=360x640
 // @run yoruba/feelings --query=check=do2 SIZE=360x640
 // @run yoruba/feelings --query=check=do3 SIZE=360x640
+// @run yoruba/feelings --query=check=do4 SIZE=360x640
+// @run yoruba/feelings --query=check=do5 SIZE=360x640
 // @run yoruba/feelings --query=check=rest SIZE=360x640
 // @run yoruba/feelings --query=check=top SIZE=1280x760
 // @run yoruba/feelings --query=check=do1 SIZE=1280x760
 // @run yoruba/feelings --query=check=do2 SIZE=1280x760
 // @run yoruba/feelings --query=check=do3 SIZE=1280x760
+// @run yoruba/feelings --query=check=do4 SIZE=1280x760
+// @run yoruba/feelings --query=check=do5 SIZE=1280x760
 // @run yoruba/feelings --query=check=rest SIZE=1280x760
 // @run yoruba/feelings --query=check=demo
 // @run yoruba/feelings --query=check=demo SIZE=360x640
@@ -24,7 +30,7 @@
 // @run yoruba/feelings --query=check=demo SIZE=1280x760
 // @run yoruba/feelings --query=check=demo SIZE=1280x640
 // @run yoruba/feelings --query=check=demo SIZE=1920x950
-const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { inside: 'do1', chest: 'do1', done: 'do1', laugh: 'do2', stone: 'do2', say: 'do2', sorry: 'do3', love: 'do3' }; // six parts, so that they can run side by side
+const part = new URLSearchParams(location.search).get('check'), does = (n) => !part || part === n, HALF = { ask: 'do4', bored: 'do4', inside: 'do1', done: 'do1', laugh: 'do2', chest: 'do1', hide: 'do4', calm: 'do4', say: 'do2', sorry: 'do3', quarrel: 'do5', love: 'do3' }; // eight parts, so that they can run side by side
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), must = (ok, what) => { if (!ok) throw new Error(what); }, until = async (f, what, ms = 15000) => { for (let t = 0; t < ms; t += 20) { if (f()) return; await wait(20); } throw new Error('never: ' + what); };
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], shot = async (n) => { window.__shot(n); await wait(420); };
 await until(() => window.FEELINGS?.ready, 'painted'); if (part !== 'demo') FEELINGS.demo.off = true; const { DATA: D, scenes } = FEELINGS, slim = (w) => must(document.documentElement.scrollWidth <= document.documentElement.clientWidth, `the page scrolls sideways (${w})`); slim('start');
@@ -33,6 +39,8 @@ const kit = (await (await fetch('../../content/content.json')).json()).words, ex
 const real = new Set();
 for (const w of kit) if (w.audio && w.inclusion.path !== 'excluded') for (const a of [w.audio, ...w.syllables.map((s) => s.audio)]) if (a) real.add(name(a));
 for (const e of ex) if (e.releaseOk && !e.captureFault && !e.checks.length) real.add(name(e.audio));
+for (const e of (await (await fetch('../../content/spoken.json')).json()).sentences) real.add(name(e.audio)); // read by volunteers
+for (const k of Object.keys(D.say)) must(/^(kit|ex|slr|cut):/.test(k), k + ' may not be played in a lesson');
 for (const [k, s] of Object.entries(D.say)) { must(real.has(name(s.audio)), k + ' is not a recording that may be played'); must(!stand.includes(name(s.audio)), k + ' is a joined stand-in'); }
 // ---- listen
 const heard = [], on = new Set(), start = HTMLMediaElement.prototype.play;
@@ -64,9 +72,9 @@ if (does('top')) {
 }
 if (does('demo')) { // by themselves, silently; and on a phone the picture and its words are on the screen together
   const room = innerHeight - document.querySelector('.where').offsetHeight, name_ = (s) => s.box.dataset.key ?? s.box.dataset.word ?? s.box.dataset.scene;
-  { const [s] = kind('mirror'); must(s.box.getBoundingClientRect().bottom + scrollY <= innerHeight, 'the first picture is cut off when the page opens'); } const bad = [];
-  for (const s of scenes) { const k = s.box.dataset.scene, h = Math.round((innerWidth < 760 && s.box.closest('.one, .grown') || s.box).getBoundingClientRect().height), most = k === 'mirror' ? innerHeight : room; if (h > most) bad.push(`${name_(s)}: ${h} high, and the screen has ${most}`); } must(!bad.length, bad.join('; '));
-  for (const s of scenes) { const k = s.box.dataset.scene; heard.length = 0; await see(s); await until(() => (k === 'mirror' ? s.f : k === 'visit' ? s.at : k === 'load' ? s.n === 3 : k === 'turn' ? s.s === 2 : k === 'grow' ? s.far === 1 : s.done), name_(s) + ' does nothing by itself', 20000); must(!heard.length, name_(s) + ' makes a sound by itself'); n++; }
+  { const [s] = kind('mirror'); must(s.box.getBoundingClientRect().bottom + scrollY <= innerHeight, 'the first picture is cut off when the page opens'); } const bad = []; // the picture, its sentence and the words about it; the name above them may already be out of sight
+  for (const s of scenes) { const k = s.box.dataset.scene, h = Math.round((innerWidth < 760 && (s.box.closest('.one')?.querySelector('.moments') ?? s.box.closest('.grown')) || s.box).getBoundingClientRect().height), most = k === 'mirror' ? innerHeight : room; if (h > most) bad.push(`${name_(s)}: ${h} high, and the screen has ${most}`); } must(!bad.length, bad.join('; '));
+  for (const s of scenes) { const k = s.box.dataset.scene; heard.length = 0; await see(s); await until(() => (k === 'mirror' ? s.f : k === 'visit' ? s.at : k === 'load' ? s.n === 3 : k === 'far' ? s.at === D.far.length - 1 : k === 'turn' ? s.s === 2 : k === 'grow' ? s.far === 1 : s.done), name_(s) + ' does nothing by itself', 20000); must(!heard.length, name_(s) + ' makes a sound by itself'); n++; }
 }
 // ---- his day: the reader does a thing, and then the words are said
 /** pulls the thing the way its arrow points, or rubs the night off */
@@ -91,6 +99,8 @@ for (const s of kind('moments')) {
   }
 }
 if (does('rest')) {
+must(!document.querySelector('#loss .look, #old .look'), 'a picture to play with where somebody has died');
+for (const s of kind('far')) { await see(s); await wait(700); s.at = null; for (const [i, d] of D.far.entries()) { await order(row(d.row), () => b(s, 'f' + i).click(), 'she misses ' + d.who); must(s.at === i && s.row === d.row && s.live.textContent.endsWith(d.row.en), d.who + ' is not said'); await wait(400); for (const q of d.row.words.keys()) if (b(s, 'b' + q) && !b(s, 'b' + q).hidden) await order([d.row.words[q].say ?? d.row.say], () => b(s, 'b' + q).click(), `${d.who}: ${d.row.words[q].yo}`); await shot('far-' + i); slim('far'); n++; } }
 for (const s of kind('load')) { await see(s); await wait(700); s.put(0); for (const i of [1, 2, 3]) { await order(row(D.load[i]), () => b(s, 'pot').click(), i + ' basins'); must(s.n === i && s.row === D.load[i], 'the wrong number of basins'); await wait(700); await shot('load-' + i); n++; } must(b(s, 'pot').hidden, 'a fourth basin'); await order([], () => b(s, 'down').click(), 'taking them down'); must(s.n === 0, 'they stay up'); }
 for (const s of kind('turn')) { await see(s); { const k = s.kind; await wait(120); must(s.box.closest('.moments').querySelector('h4') && s.s === 0, k + ' does not begin at the beginning'); await order([], () => b(s, 'turn').click(), k + ' turned'); await until(() => s.val('j') > .99, k + ' becomes one word', 6000); must(s.s === 1, k + ' is not turned'); await wait(200); await shot(`turn-${k}-1`); b(s, 'who').click(); await until(() => s.val('t') > .99, k + ' is let go', 6000); await wait(200); must(s.s === 2 && s.live.textContent.startsWith(D.turn[k][2].words[0].yo), k + ' is not let go'); await shot(`turn-${k}-2`); b(s, 'turn').click(); await until(() => s.val('v') < .01, k + ' begins again', 4000); must(s.s === 0, k + ' does not begin again'); n += 3; }
   await drag(b(s, 'turn'), -30 * s.k, 0); await wait(400); must(s.s === 0, 'a small pull turns the sentence'); await drag(b(s, 'turn'), -120 * s.k, 0); await until(() => s.s === 1 && s.val('j') > .99, 'the sentence turns when it is pulled', 6000); }

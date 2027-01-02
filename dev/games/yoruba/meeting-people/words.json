@@ -1,0 +1,1287 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "niyawo": {
+   "yo": "níyàwó",
+   "en": "to have a wife",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "to have"
+    },
+    {
+     "yo": "ìyàwó",
+     "en": "wife"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "{ìyàwó} begins with an i, and in front of an i {ní} keeps its n."
+  },
+  "loko": {
+   "yo": "lọ́kọ",
+   "en": "to have a husband",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "to have"
+    },
+    {
+     "yo": "ọkọ",
+     "en": "husband"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "In front of any other vowel the n turns into l. The same happens with {ọmọ}, “child”: {lọ́mọ} is to have children."
+  }
+ },
+ "say": {
+  "kit:mi_my": {
+   "yo": "mi",
+   "audio": "audio/b223fd3c-628e-4e36-b1e7-d9b7f8156f96.mp3"
+  },
+  "kit:egbon_older_sibling": {
+   "yo": "ẹ̀gbọ́n",
+   "audio": "audio/b6deb6e3-ba0c-43a5-9e0c-d5294eeb5679.mp3"
+  },
+  "kit:aburo_younger_sibling": {
+   "yo": "àbúrò",
+   "audio": "audio/4e31e85d-8496-4d21-abd2-4360aab69bd5.mp3"
+  },
+  "kit:oko_husband": {
+   "yo": "ọkọ",
+   "audio": "audio/aba6e211-9b0a-4b7d-b79c-ea3eb93a2d9e.mp3"
+  },
+  "kit:mama_mother": {
+   "yo": "màmá",
+   "audio": "audio/1d7b0953-8b28-4d3a-a282-c15bc3203b5a.mp3"
+  },
+  "kit:iya_mother": {
+   "yo": "ìyá",
+   "audio": "audio/4e018360-0332-4293-90a9-f4e9243c93e8.mp3"
+  },
+  "kit:yen_that": {
+   "yo": "yẹn",
+   "audio": "audio/8dd4c256-8655-4a4a-ae53-65cba18e640a.mp3"
+  },
+  "kit:e_you": {
+   "yo": "ẹ",
+   "audio": "audio/a11ed9b6-f34c-4bfd-9d43-0e4091b9ba3f.mp3"
+  },
+  "kit:jowo_please": {
+   "yo": "jọ̀wọ́",
+   "audio": "audio/00395b67-2e54-49c3-a408-17e58183dc25.mp3"
+  },
+  "kit:so_say": {
+   "yo": "sọ",
+   "audio": "audio/6255d988-e4aa-43ed-93b3-73e37feb805a.mp3"
+  },
+  "slr:09334_01949099296": {
+   "yo": "Ẹ̀gbọ́n mi ti ṣe ìgbéyàwó ní ọ̀sẹ̀ tó lọ.",
+   "en": "My older sister got married last week.",
+   "audio": "spoken/09334_01949099296.mp3"
+  },
+  "slr:03397_00003671547": {
+   "yo": "Ibi tí mo ti ń ṣiṣẹ́ nìyí.",
+   "en": "This is where I work.",
+   "audio": "spoken/03397_00003671547.mp3"
+  },
+  "ex:9dcaf2b0": {
+   "yo": "Ṣé ó wà nílé? Rárá, kò sí nílé.",
+   "en": "Is he/she at home? No, he/she isn't at home.",
+   "audio": "audio/ex-9dcaf2b0-66ef-43e7-b11b-69788e24a477.mp3",
+   "at": [
+    0.01,
+    0.33,
+    0.6,
+    0.83,
+    1.37,
+    2.16,
+    2.29,
+    2.51
+   ],
+   "end": 3.37
+  },
+  "slr:02121_01320199001": {
+   "yo": "Ìníolúwa ni orúkọ ọmọ àbúrò ìyàwó mi.",
+   "en": "The name of my wife’s younger sibling’s child is Ìníolúwa.",
+   "audio": "spoken/02121_01320199001.mp3"
+  },
+  "slr:06136_01623819071": {
+   "yo": "Kò yé mi o, ṣé Oshòdì lo wà?",
+   "en": "I don’t understand. Are you at Oshòdì?",
+   "audio": "spoken/06136_01623819071.mp3"
+  },
+  "slr:01523_00779544353": {
+   "yo": "Mo máa bọ́’lẹ̀ ní oríta-mẹ́rin yẹn o, ẹ jọ̀wọ́ ẹ rọra tẹná mọ́’kọ̀ o.",
+   "en": "I’m getting off at that crossroads, so please brake gently.",
+   "audio": "spoken/01523_00779544353.mp3"
+  },
+  "slr:00295_01804506403": {
+   "yo": "Akíntọ́pẹ́ jẹ́ àna sí Ògúnlésì.",
+   "en": "Akíntọ́pẹ́ is Ògúnlésì’s in-law.",
+   "audio": "spoken/00295_01804506403.mp3"
+  },
+  "slr:02121_01563504575": {
+   "yo": "Ilé ẹjọ́ ti tú ìgbéyàwó náà ká.",
+   "en": "The court has dissolved the marriage.",
+   "audio": "spoken/02121_01563504575.mp3"
+  },
+  "ex:73b87b1d": {
+   "yo": "Ó dàbọ̀, ẹ kí gbogbo àwọn ará ilé fún mi.",
+   "en": "Goodbye, greet everyone at home for me.",
+   "audio": "audio/ex-73b87b1d-63e0-45a6-aaed-4cd208d4160b.mp3",
+   "at": [
+    0.52,
+    0.73,
+    1.51,
+    1.75,
+    2.09,
+    2.43,
+    2.55,
+    2.85,
+    3.07,
+    3.25
+   ],
+   "end": 3.41
+  },
+  "slr:08784_01161358852": {
+   "yo": "Èdè mẹ́ta ni mo gbọ́ láti kékeré.",
+   "en": "I have understood three languages since I was small.",
+   "audio": "spoken/08784_01161358852.mp3"
+  },
+  "slr:06136_01625531988": {
+   "yo": "Ìrètí ni orúkọ ọmọ àbúrò màmá mi.",
+   "en": "My cousin’s name is Ìrètí.",
+   "audio": "spoken/06136_01625531988.mp3"
+  }
+ },
+ "kin": {
+  "mama": {
+   "is": "my mother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "màmá",
+      "en": "mother",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "màmá",
+      "en": "",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "aburomama": {
+   "is": "my mother's younger sister",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "younger one",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "màmá",
+      "en": "mother",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "màmá",
+      "en": "",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "cousin": {
+   "is": "my cousin",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ọmọ",
+      "en": "child"
+     },
+     {
+      "yo": "àbúrò",
+      "en": "younger one",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "màmá",
+      "en": "mother",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ọmọ",
+      "en": ""
+     },
+     {
+      "yo": "àbúrò",
+      "en": "",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "màmá",
+      "en": "",
+      "say": "kit:mama_mother"
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "egbon": {
+   "is": "my older sister",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older one",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "okoegbon": {
+   "is": "my older sister's husband",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ọkọ",
+      "en": "husband",
+      "say": "kit:oko_husband"
+     },
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older one",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ọkọ",
+      "en": "",
+      "say": "kit:oko_husband"
+     },
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "omoegbon": {
+   "is": "my older sister's child",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ọmọ",
+      "en": "child"
+     },
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "older one",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ọmọ",
+      "en": ""
+     },
+     {
+      "yo": "ẹ̀gbọ́n",
+      "en": "",
+      "say": "kit:egbon_older_sibling"
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "iyawo": {
+   "is": "my wife",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ìyàwó",
+      "en": "wife"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ìyàwó",
+      "en": ""
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "babaiyawo": {
+   "is": "my wife's father",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "bàbá",
+      "en": "father"
+     },
+     {
+      "yo": "ìyàwó",
+      "en": "wife"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "bàbá",
+      "en": ""
+     },
+     {
+      "yo": "ìyàwó",
+      "en": ""
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "iyaiyawo": {
+   "is": "my wife's mother",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ìyá",
+      "en": "mother",
+      "say": "kit:iya_mother"
+     },
+     {
+      "yo": "ìyàwó",
+      "en": "wife"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ìyá",
+      "en": "",
+      "say": "kit:iya_mother"
+     },
+     {
+      "yo": "ìyàwó",
+      "en": ""
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "aburoiyawo": {
+   "is": "my wife's younger sister",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "younger one",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "ìyàwó",
+      "en": "wife"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "àbúrò",
+      "en": "",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "ìyàwó",
+      "en": ""
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  },
+  "omoaburoiyawo": {
+   "is": "my wife's nephew",
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ọmọ",
+      "en": "child"
+     },
+     {
+      "yo": "àbúrò",
+      "en": "younger one",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "ìyàwó",
+      "en": "wife"
+     },
+     {
+      "yo": "mi",
+      "en": "my",
+      "say": "kit:mi_my"
+     }
+    ]
+   },
+   "bare": {
+    "en": "",
+    "words": [
+     {
+      "yo": "ọmọ",
+      "en": ""
+     },
+     {
+      "yo": "àbúrò",
+      "en": "",
+      "say": "kit:aburo_younger_sibling"
+     },
+     {
+      "yo": "ìyàwó",
+      "en": ""
+     },
+     {
+      "yo": "mi",
+      "en": "",
+      "say": "kit:mi_my"
+     }
+    ]
+   }
+  }
+ },
+ "find": [
+  "babaiyawo",
+  "omoegbon",
+  "aburomama",
+  "okoegbon",
+  "aburoiyawo",
+  "cousin",
+  "iyaiyawo",
+  "omoaburoiyawo"
+ ],
+ "says": [
+  {
+   "pic": "fast",
+   "v": 1,
+   "ask": "He has spoken so fast that you caught nothing.",
+   "to": "Kò yé mi.",
+   "not": [
+    "Ó ti yé mi.",
+    "Wọ́n á gbọ́."
+   ]
+  },
+  {
+   "pic": "who",
+   "v": 1,
+   "ask": "You don’t know the woman over there. Ask your friend.",
+   "to": "Ta ni yẹn?",
+   "not": [
+    "Ṣé ó ti yé ẹ?",
+    "Níbo ni ò ń gbé?"
+   ]
+  },
+  {
+   "pic": "slow",
+   "v": 0,
+   "ask": "Your friend’s words run together. Ask him to slow down.",
+   "to": "Jọ̀wọ́ rọra sọ̀rọ̀.",
+   "not": [
+    "Jọ̀wọ́ tún sọ.",
+    "Kò tọ́pẹ́."
+   ]
+  },
+  {
+   "pic": "parents",
+   "v": 1,
+   "ask": "Your own parents come in. Introduce them.",
+   "to": "Àwọn òbí mi nìyí.",
+   "not": [
+    "Àwọn àna mi nìyí.",
+    "Ọkọ ẹ̀gbọ́n mi nìyí."
+   ]
+  },
+  {
+   "pic": "near",
+   "v": 1,
+   "ask": "Somebody asks: “Níbo ni ò ń gbé?”",
+   "to": "Ní ẹ̀gbẹ́ ọjà ni mò ń gbé.",
+   "not": [
+    "Mi ò tíì níyàwó.",
+    "Ọmọ méjì ni mo ní."
+   ]
+  },
+  {
+   "pic": "greet",
+   "v": 1,
+   "ask": "You are the host now. A guest sends greetings to your parents.",
+   "to": "Wọ́n á gbọ́.",
+   "not": [
+    "Bẹ́ẹ̀ ni.",
+    "Ta ni yẹn?"
+   ]
+  },
+  {
+   "pic": "rise",
+   "v": 1,
+   "ask": "A guest thanks you for all that you have spent: “Ẹ kú ìnáwó.”",
+   "to": "Kò tọ́pẹ́.",
+   "not": [
+    "Ó dìgbà.",
+    "Kò yé mi."
+   ]
+  }
+ ],
+ "en": {
+  "Kò yé mi.": "I don’t understand.",
+  "Ó ti yé mi.": "I have understood.",
+  "Wọ́n á gbọ́.": "They will hear it.",
+  "Ta ni yẹn?": "Who is that?",
+  "Ṣé ó ti yé ẹ?": "Have you understood?",
+  "Níbo ni ò ń gbé?": "Where do you live?",
+  "Jọ̀wọ́ rọra sọ̀rọ̀.": "Please speak slowly.",
+  "Jọ̀wọ́ tún sọ.": "Please say it again.",
+  "Kò tọ́pẹ́.": "It is nothing to thank me for.",
+  "Àwọn òbí mi nìyí.": "These are my parents.",
+  "Àwọn àna mi nìyí.": "These are my in-laws.",
+  "Ọkọ ẹ̀gbọ́n mi nìyí.": "This is my older sister’s husband.",
+  "Ní ẹ̀gbẹ́ ọjà ni mò ń gbé.": "I live near the market.",
+  "Mi ò tíì níyàwó.": "I have no wife yet.",
+  "Ọmọ méjì ni mo ní.": "I have two children.",
+  "Bẹ́ẹ̀ ni.": "Yes.",
+  "Ó dìgbà.": "Until then."
+ },
+ "moments": {
+  "fast": [
+   {
+    "pic": "fast",
+    "act": "Let his words reach you",
+    "undo": "Do it again",
+    "row": {
+     "en": "I don’t understand.",
+     "words": [
+      {
+       "yo": "Kò",
+       "en": "not"
+      },
+      {
+       "yo": "yé",
+       "en": "be clear"
+      },
+      {
+       "yo": "mi.",
+       "en": "to me"
+      }
+     ]
+    }
+   }
+  ],
+  "slow": [
+   {
+    "pic": "slow",
+    "act": "Pull his words apart",
+    "undo": "Do it again",
+    "row": {
+     "en": "Please speak slowly.",
+     "words": [
+      {
+       "yo": "Jọ̀wọ́",
+       "en": "please"
+      },
+      {
+       "yo": "rọra",
+       "en": "gently"
+      },
+      {
+       "yo": "sọ̀rọ̀.",
+       "en": "speak"
+      }
+     ]
+    }
+   }
+  ],
+  "clear": [
+   {
+    "pic": "clear",
+    "act": "Pull the curtain away",
+    "undo": "Do it again",
+    "row": {
+     "en": "Have you understood?",
+     "words": [
+      {
+       "yo": "Ṣé",
+       "en": "?"
+      },
+      {
+       "yo": "ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "yé",
+       "en": "be clear"
+      },
+      {
+       "yo": "ẹ?",
+       "en": "you"
+      }
+     ]
+    },
+    "then": {
+     "en": "I have understood.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "yé",
+       "en": "be clear"
+      },
+      {
+       "yo": "mi.",
+       "en": "to me"
+      }
+     ]
+    }
+   }
+  ],
+  "meet": [
+   {
+    "t": "Your friend’s parents",
+    "pic": "parents",
+    "act": "Bring them over",
+    "undo": "Do it again",
+    "row": {
+     "en": "These are my parents.",
+     "words": [
+      {
+       "yo": "Àwọn",
+       "en": "several"
+      },
+      {
+       "yo": "òbí",
+       "en": "parent"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "nìyí.",
+       "en": "this is"
+      }
+     ]
+    }
+   },
+   {
+    "t": "A man introduces his wife’s parents",
+    "pic": "inlaws",
+    "act": "Open the door",
+    "undo": "Do it again",
+    "row": {
+     "en": "These are my in-laws.",
+     "words": [
+      {
+       "yo": "Àwọn",
+       "en": "several"
+      },
+      {
+       "yo": "àna",
+       "en": "in-law"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "nìyí.",
+       "en": "this is"
+      }
+     ]
+    }
+   },
+   {
+    "t": "A girl introduces her sister’s husband",
+    "pic": "sister",
+    "act": "Take the basin down",
+    "undo": "Do it again",
+    "row": {
+     "en": "This is my older sister’s husband.",
+     "words": [
+      {
+       "yo": "Ọkọ",
+       "en": "husband"
+      },
+      {
+       "yo": "ẹ̀gbọ́n",
+       "en": "sibling"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "nìyí.",
+       "en": "this is"
+      }
+     ]
+    }
+   }
+  ],
+  "who": [
+   {
+    "pic": "who",
+    "act": "Point at her",
+    "undo": "Do it again",
+    "row": {
+     "en": "Who is that?",
+     "words": [
+      {
+       "yo": "Ta",
+       "en": "who"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "yẹn?",
+       "en": "that"
+      }
+     ]
+    }
+   }
+  ],
+  "wed": [
+   {
+    "pic": "wed",
+    "act": "Bring the bride to him",
+    "undo": "Do it again",
+    "row": {
+     "en": "My older sister got married last week.",
+     "words": [
+      {
+       "yo": "Ẹ̀gbọ́n",
+       "en": "older sibling"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "ṣe",
+       "en": "do"
+      },
+      {
+       "yo": "ìgbéyàwó",
+       "en": "wedding"
+      },
+      {
+       "yo": "ní",
+       "en": "in"
+      },
+      {
+       "yo": "ọ̀sẹ̀",
+       "en": "week"
+      },
+      {
+       "yo": "tó",
+       "en": "that"
+      },
+      {
+       "yo": "lọ",
+       "en": "went"
+      }
+     ],
+     "say": "slr:09334_01949099296"
+    }
+   }
+  ],
+  "near": [
+   {
+    "pic": "near",
+    "act": "Walk home past the market",
+    "undo": "Do it again",
+    "row": {
+     "en": "I live near the market.",
+     "words": [
+      {
+       "yo": "Ní",
+       "en": "at"
+      },
+      {
+       "yo": "ẹ̀gbẹ́",
+       "en": "side"
+      },
+      {
+       "yo": "ọjà",
+       "en": "market"
+      },
+      {
+       "yo": "ni",
+       "en": "it is"
+      },
+      {
+       "yo": "mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "gbé.",
+       "en": "live"
+      }
+     ]
+    }
+   }
+  ],
+  "work": [
+   {
+    "pic": "work",
+    "act": "Open the shop",
+    "undo": "Do it again",
+    "row": {
+     "en": "This is where I work.",
+     "words": [
+      {
+       "yo": "Ibi",
+       "en": "place"
+      },
+      {
+       "yo": "tí",
+       "en": "that"
+      },
+      {
+       "yo": "mo",
+       "en": "I"
+      },
+      {
+       "yo": "ti",
+       "en": "there"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "ṣiṣẹ́",
+       "en": "work"
+      },
+      {
+       "yo": "nìyí",
+       "en": "this is"
+      }
+     ],
+     "say": "slr:03397_00003671547"
+    }
+   }
+  ],
+  "door": [
+   {
+    "pic": "door",
+    "act": "Open the door",
+    "undo": "Do it again",
+    "row": {
+     "en": "Is she at home? No, she isn’t.",
+     "words": [
+      {
+       "yo": "Ṣé",
+       "en": "question"
+      },
+      {
+       "yo": "ó",
+       "en": "she"
+      },
+      {
+       "yo": "wà",
+       "en": "be"
+      },
+      {
+       "yo": "nílé",
+       "en": "at home"
+      },
+      {
+       "yo": "Rárá",
+       "en": "no"
+      },
+      {
+       "yo": "kò",
+       "en": "not"
+      },
+      {
+       "yo": "sí",
+       "en": "be"
+      },
+      {
+       "yo": "nílé",
+       "en": "at home"
+      }
+     ],
+     "say": "ex:9dcaf2b0"
+    }
+   }
+  ],
+  "office": [
+   {
+    "pic": "office",
+    "act": "Pull the chair over",
+    "undo": "Do it again",
+    "row": {
+     "en": "Please sit down.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "jọ̀wọ́,",
+       "en": "please"
+      },
+      {
+       "yo": "ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "jókòó.",
+       "en": "sit down"
+      }
+     ]
+    }
+   }
+  ],
+  "leave": [
+   {
+    "t": "You pick up your bag",
+    "pic": "rise",
+    "act": "Go to the door",
+    "undo": "Do it again",
+    "row": {
+     "en": "Are you leaving already?",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "ti",
+       "en": "already"
+      },
+      {
+       "yo": "fẹ́",
+       "en": "want"
+      },
+      {
+       "yo": "máa",
+       "en": "be"
+      },
+      {
+       "yo": "lọ?",
+       "en": "going"
+      }
+     ]
+    },
+    "then": {
+     "en": "Yes.",
+     "words": [
+      {
+       "yo": "Bẹ́ẹ̀",
+       "en": "so"
+      },
+      {
+       "yo": "ni.",
+       "en": "it is"
+      }
+     ]
+    }
+   },
+   {
+    "t": "A greeting for the parents",
+    "pic": "greet",
+    "act": "Hand the greeting over",
+    "undo": "Do it again",
+    "row": {
+     "en": "Greet Father and Mother for me.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "bá",
+       "en": "help"
+      },
+      {
+       "yo": "mi",
+       "en": "me"
+      },
+      {
+       "yo": "kí",
+       "en": "greet"
+      },
+      {
+       "yo": "àwọn",
+       "en": "several"
+      },
+      {
+       "yo": "bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "àti",
+       "en": "and"
+      },
+      {
+       "yo": "màmá.",
+       "en": "mother"
+      }
+     ]
+    },
+    "then": {
+     "en": "They will hear it.",
+     "words": [
+      {
+       "yo": "Wọ́n",
+       "en": "they"
+      },
+      {
+       "yo": "á",
+       "en": "will"
+      },
+      {
+       "yo": "gbọ́.",
+       "en": "hear"
+      }
+     ]
+    }
+   },
+   {
+    "t": "On the road",
+    "pic": "road",
+    "act": "Walk on",
+    "undo": "Do it again",
+    "row": {
+     "en": "We will see each other again.",
+     "words": [
+      {
+       "yo": "Ojú",
+       "en": "eyes"
+      },
+      {
+       "yo": "á",
+       "en": "will"
+      },
+      {
+       "yo": "tún",
+       "en": "again"
+      },
+      {
+       "yo": "ra",
+       "en": "each other"
+      },
+      {
+       "yo": "rí",
+       "en": "see"
+      },
+      {
+       "yo": "o.",
+       "en": ""
+      }
+     ]
+    },
+    "then": {
+     "en": "May it be so.",
+     "words": [
+      {
+       "yo": "Àṣẹ.",
+       "en": "so be it"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

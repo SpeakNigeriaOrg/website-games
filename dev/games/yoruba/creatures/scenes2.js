@@ -5,7 +5,7 @@ import { DARK, WOODY, bush, doorway, hand, hut, oval, plate, shape, street, tree
 import { cat, dog, elephant, goatAt, hen, snake, tortoise } from '../looks/animals.js';
 import { Act, label } from './act.js';
 import { bubble, leaves, noise, tufts } from './scenes1.js';
-import { buffalo, chick, ijapa, leopardFace, limb, little, partridge, pit, prone, rat, squirrel, stalk } from './beasts.js';
+import { chick, ijapa, leopardFace, limb, little, partridge, pit, prone, rat, squirrel, stalk } from './beasts.js';
 const pause = (ms) => new Promise((r) => setTimeout(r, ms)), GRASS = () => mix(T.green, T.yellow, .35);
 
 /** the trunk of a tree, from the ground to above the picture */
@@ -68,20 +68,6 @@ export class Glimpse extends Act {
   async play() { if (this.touched) return; this.fresh(); await pause(2600); if (this.touched) return; this.n = 1; this.show(); }
 }
 
-// ---- the elephant plants trees
-const DROP = [[.3, 96], [.58, 176], [.84, 256]];
-export class Plant extends Act {
-  set() { this.fresh(); } fresh() { this.mine = {}; this.v = 0; this.jump('v', 0); this.tell(); }
-  tell() { const v = this.v, c = this.A.caps; this.line(v < .1 ? c.a : v < .3 ? c.b : v < .5 ? c.c : c.d); this.buttons(v < .99 ? ['go', this.A.go, () => this.walk()] : null, v > .1 && ['again', this.A.again, () => this.fresh()]); }
-  walk() { this.mine = {}; this.v = Math.min(1, [.22, .46, .72, 1].find((x) => x > this.v + .02) ?? 1); this.to('v', this.v, 1800); this.later(1800, () => this.tell()); this.buttons(); }
-  plan() { this.H = 296; } back() { const { W } = this; paint(rect(-4, 0, W + 8, 230, 0), '#b9d3c0', { dir: 3, bw: 20, coat: 1.4 }); hill(W, 186, '#7fa06a'); paint(rect(-4, 214, W + 8, 100, 0), GRASS(), { dir: 2, bw: 12, coat: 1.4 }); tufts(W, 218, 40); paint([[-4, 262], [W / 2, 256], [W + 4, 262], [W + 4, 284], [W / 2, 278], [-4, 284]], '#a98a58', { dir: 2, bw: 10 }); tree(34, 236, 1.35); for (const [a, b] of [[12, 92], [34, 106], [54, 88], [24, 122]]) { dab(a, b, 7, 7.4, T.black); dab(a, b, 5.6, 6, '#e0a02c'); } }
-  draw() { const v = this.val('v'), x = mixn(128, 372, clamp((v - .12) / .88)), eat = v < .22 ? Math.sin(clamp(v / .22) * Math.PI) : 0, going = this.anim.v && now() < this.anim.v.t0 + this.anim.v.ms;
-    for (const [t, X] of DROP) { const a = (v - t) * 4.2; if (a <= 0) continue; if (a < 1.6) { reseed(6); for (const [p, q, r] of [[-9, 0, 9], [8, 1, 10], [0, -8, 9]]) { dab(X + p, 252 + q, r + 1.6, r * .8 + 1.6, T.black); dab(X + p, 252 + q, r, r * .8, '#6b5136'); } for (const [p, q] of [[-8, -2], [5, -5], [10, 2], [-1, 1]]) dab(X + p, 252 + q, 2.6, 2, '#e8c678'); } const s = clamp((a - .55) / 1.3); if (s > .02) { if (s < .45) { line([[X, 250], [X - 1, 250 - 46 * s]], '#4f7a35', 3.4, { even: 1 }); for (const k of [-1, 1]) shape([[X, 250 - 46 * s, 1], [X + k * 9, 240 - 46 * s], [X + k * 14, 246 - 46 * s], [X + k * 6, 251 - 46 * s]], '#6fa04a', 1.5, { coat: 0 }); } else tree(X, 252, .3 + .62 * s); } }
-    if (v < .22 && v > .02) dab(mixn(54, x - 74, clamp(v / .18)), mixn(88, 150, clamp(v / .18)), 6, 6.4, '#e0a02c'); elephant(x, 282, .92, going ? Math.abs(Math.sin(v * 50)) * .4 : 0, v * 9, eat, v > .22 ? 1 : 0);
-    const b = this.spot('erin', 'erin', Math.min(300, x - 60), 190, 120, 96, this.A.go, () => this.tapped && this.walk()); this.carry(b, (X, y, first, p) => { if (first) { this.mine = {}; this.b0 = this.val('v'); } this.v = clamp(this.b0 + (X - p[0]) / 250); this.jump('v', this.v); }, () => this.tell()); }
-  async play() { for (let i = 0; i < 4; i++) { if (this.touched) return; this.walk(); await pause(2300); } }
-}
-
 // ---- the elephant reads the signs
 export class Signs extends Act {
   set() { this.fresh(); } fresh() { this.cap.textContent = ''; this.runs = {}; this.jump('feel', 0); this.buttons(['go', this.A.go, () => this.come()]); this.go(); }
@@ -114,17 +100,6 @@ export class Shout extends Act {
     for (let i = 0; i < 5; i++) { const k = clamp(f * 1.6 - i * .14); stalk(18 + i * 15, 236 + (i % 2) * 6, 1, k * 1.45 + .05); } shape([[44, 276, 1], [66, 244], [112, 232], [160, 246], [182, 276, 1]], '#8f5f36', 2.4, { dir: 4 }); if (!this.gone2) partridge(112, 238 - c * 3, 1.3, { open: c > .1 ? 1 : 0, up: c > .05 ? .7 : 0 }); else if (u < 1) partridge(mixn(112, -60, u), mixn(238, 20, ease(u)), 1.4, { fly: 1, f: .5 + .5 * Math.sin(u * 50), open: 1 });
     if (c > .05 && !this.gone2) { const t = this.n === 1 ? this.A.caps.a.yo : this.A.caps.b.yo; noise(56, 168, -1, c); label(t, 180, 44, 27, T.red, CREAM); } this.spot('bird', 'bird', 54, 156, 112, 92, 'The partridge', () => this.shout()); }
   async play() { if (this.touched) return; this.fresh(); for (let i = 0; i < 2; i++) { await pause(i ? 2600 : 700); if (this.touched) return; this.shout(); } }
-}
-
-// ---- two bows that look the same
-export class Bow extends Act {
-  set() { this.fresh(); } fresh() { this.who = null; this.jump('come', 0); this.jump('flat', 0); this.line(null); this.bars(); }
-  bars() { this.buttons(...this.A.picks.map(([k, t]) => [k, t, () => this.meet(k), this.who === k])); }
-  meet(k) { this.mine = {}; this.who = k; this.jump('come', 0); this.jump('flat', 0); this.to('come', 1, 1100); this.bars(); this.line(null); this.later(900, () => { if (k !== 'bird') this.to('flat', 1, 700); this.line(this.A.caps[k]); this.bump('glad', 800); }); }
-  plan() { this.H = 306; } back() { street(this.W, 236); tree(22, 232, 1.1); ground(this.W, 224, 90, '#b87a4e'); tufts(this.W, 300, 30); }
-  draw() { const c = this.val('come'), f = this.val('flat'), k = this.who, X = mixn(430, 282, ease(c)), z = .4; if (k === 'father') stand(person('uncle', .245), X, 284, 0, this.hop('glad')); if (k === 'buffalo') buffalo(X + 6, 276, 1.02, { h: this.hop('glad'), step: c < 1 ? c * 5 : 0 }); if (k === 'bird') { const x = X - 26, h = this.hop('glad'); partridge(x, 284, 1.75, { open: h, up: .6 }); shape([[x - 6, 222, 1], [x - 34, 214 - h * 4], [x - 62, 226 - h * 5], [x - 66, 236 - h * 5], [x - 34, 236], [x + 2, 244, 1]], '#7a5230', 2.6, { dir: 4 }); for (const q of [-58, -48, -38]) line([[x + q, 236 - h * 4], [x + q - 4, 244 - h * 4]], T.black, 2, { even: 1 }); }
-    const M = person('k_father', .225); if (f < .45) { g.save(); g.beginPath(); g.rect(0, 0, 360, 292); g.clip(); turned(100, 288 + f * 60, f * .9, () => stand(M, 0, 0, 0, k === 'bird' ? this.hop('glad') : 0)); g.restore(); if (k === 'bird' && this.hop('glad') > .05) noise(122, 128, 1, this.hop('glad')); } else prone(118, 286, .96, '#c9764a', '#7a4b31', '#211c1b'); if (k === 'buffalo' && f > .45) { reseed(8); for (let i = 0; i < 40; i++) { const x = rr(176, 226); stroke([[x, 304], [x + rr(-5, 5), 304 - rr(30, 66)]], mix(T.green, T.yellow, rr(.1, .45)), 4.6, { dry: .6 }); } } }
-  async play() { for (const [k] of this.A.picks) { if (this.touched) return; this.meet(k); await pause(3200); } }
 }
 
 // ---- corn and stones
@@ -161,11 +136,11 @@ export class Shell extends Act {
   set() { this.fresh(); } fresh() { this.mine = {}; this.shutIt = 0; this.jump('door', 0); this.jump('go', 0); this.runs = {}; this.run('s', 0, 1, 1800); this.line(this.A.caps.a); this.buttons(['shut', this.A.shut, () => this.close()]); }
   close() { if (this.shutIt) return; this.shutIt = 1; this.mine = {}; this.to('door', 1, 420); this.line(this.A.caps.b); this.buttons(); this.later(1500, () => { this.run('s', 1, 0, 2000); }); this.later(3000, () => { this.to('go', 1, 2600); this.line(this.A.caps.c); this.buttons(['again', this.A.again, () => this.fresh()]); }); }
   plan() { this.H = 290; } back() { const { W } = this; paint(rect(-4, 0, W + 8, 190, 0), '#a8c79a', { dir: 86, bw: 22, coat: 1.5 }); reseed(19); for (const x of [40, 150, 240, 326]) line([[x, 180], [x + rr(-4, 4), 70], [x, 0]], '#87977a', rr(10, 18)); paint(rect(-4, 172, W + 8, 130, 0), '#8f7348', { dir: 2, bw: 12, coat: 1.4 }); tufts(W, 176, 44); }
-  draw() { const s = this.at('s', 1), d = this.val('door'), w = this.val('go'), x = 214 + w * 26, y = 250 - Math.abs(Math.sin(w * 16)) * 2, k = 1.5, hide = this.shutIt && w < .05;
-    snake(mixn(-130, 30 + (this.shutIt ? 0 : Math.sin(now() / 400) * 3), ease(s)), 254, .86, s * 2); g.save(); if (hide) { /* its head and feet are in */ } tortoise(x, y, k, w > .05 && w < 1 ? .5 : 0, 1); if (hide) { const P = [[x + 40 * k, y - 26 * k], [x + 90 * k, y - 60 * k], [x + 90 * k, y], [x + 40 * k, y]]; void P; } g.restore();
-    // the back of the shell: a plate on a hinge over the opening
-    g.save(); g.translate(x - 42 * k, y - 46 * k); g.rotate(mixn(.55, 0, d)); reseed(7); shape([[-3 * k, -3 * k, 1], [13 * k, -5 * k, 1], [13 * k, 30 * k, 1], [-12 * k, 33 * k, 1], [-10 * k, 12 * k]], '#a06a3c', 3, { dir: 86 }); line([[-6 * k, 12 * k], [12 * k, 12 * k]], '#3d2415', 4, { even: 1 }); g.restore(); dab(x - 38 * k, y - 46 * k, 5, 5, '#d9a531'); if (d > .1 && d < 1) for (const q of [-14, 0, 14]) line([[x - 62 * k, y - 30 * k + q], [x - 72 * k, y - 30 * k + q * 1.4]], NOTE, 4, { even: 1 });
-    this.spot('door', 'door', x - 66 * k, y - 50 * k, 52 * k, 54 * k, this.A.shut, () => this.close()); }
+  draw() { const s = this.at('s', 1), d = this.val('door'), w = this.val('go'), x = 214 + w * 26, y = 250 - Math.abs(Math.sin(w * 16)) * 2, k = 1.5;
+    snake(mixn(-130, 20 + (this.shutIt ? 0 : Math.sin(now() / 400) * 3), ease(s)), 254, .86, s * 2);
+    // until it strolls away its head is towards the snake; when the head goes in, nothing is drawn beyond the edge of the shell
+    g.save(); g.beginPath(); g.rect(w > 0 ? -20 : x - mixn(90, 53, d) * k, 0, 420, 300); g.clip(); tortoise(x, y, k, w > .05 && w < 1 ? .5 : 0, 1, w > 0 ? 0 : 1); g.restore(); if (d > .9 && w <= 0) shape([[x - 51 * k, y - 17 * k, 1], [x - 46 * k, y - 36 * k], [x - 36 * k, y - 34 * k], [x - 38 * k, y - 16 * k, 1]], '#3d2415', 2, { coat: 0 });
+    this.spot('door', 'door', x - 90 * k, y - 56 * k, 64 * k, 58 * k, this.A.shut, () => this.close()); }
   async play() { if (this.touched) return; this.fresh(); await pause(2600); if (this.touched) return; this.close(); }
 }
 
