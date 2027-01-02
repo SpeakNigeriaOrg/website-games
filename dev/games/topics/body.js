@@ -10,7 +10,7 @@ const S = {
   wis: ['University of Wisconsin, pages on pain and illness'],
   row: ['E. C. Rowlands, Teach Yourself Yoruba, 1969'],
   prov: ['Oyekan Owomoyela, Yoruba Proverbs', 'https://yoruba.unl.edu'],
-  slr: ['OpenSLR 86, sentences read aloud by Yorùbá speakers. The English is ours', 'https://www.openslr.org/86/'],
+  slr: ['OpenSLR 86, sentences read aloud by Yorùbá speakers (CC BY-SA 4.0). The English is ours', 'https://www.openslr.org/86/'],
 };
 const H = 'yoruba/body/';
 export default {
