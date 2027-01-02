@@ -23,6 +23,7 @@
 // From the learning path: straight into a lap with the step's words (no picker), syllables mode unless ?mode= names
 // another; level 1 is a short, unhurried lap (4 gates; sequence: 3 two-syllable words). ?mode= also skips the picker
 // outside the path.
+import { loadLines, askFor, showLine, inSentences } from '../engine/lines.js';
 import { setPace, loadContent, path, createShell, audio, sfx, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, first } from '../engine/engine.js';
 setPace(1); // timed by hand
 import { fit, BAD, lookAlike, syllableWord, pictureWord, sequenceWord } from './fit.js';
@@ -181,7 +182,8 @@ let laps = 0; // laps finished this session: the first lap approaches more slowl
 /** Time to choose after the prompt ends (s): longer on the first lap, a little shorter on a streak. */
 const choiceTime = () => (timed ? Math.max(1.8, 2.6 - 0.12 * Math.min(streak, 6)) : 3.2);
 /** How long the prompt takes: the word, then each gate's turn (as speakGates plays them). */
-const promptSeconds = (opts) => (word.durationS || 0.9) + 0.15 + opts.reduce((n, o) => n + (mode !== 'pictures' ? o.durationS || 0.5 : 0.65) + 0.22, 0);
+let said = null; // pictures asked for with a whole sentence (?say=sentences)
+const promptSeconds = (opts) => ((said?.sentence && said.s) || word.durationS || 0.9) + 0.15 + opts.reduce((n, o) => n + (mode !== 'pictures' ? o.durationS || 0.5 : 0.65) + 0.22, 0);
 /** How far off the gates must start for the prompt, then the choosing time, to pass on the way: the distance the kart
  * covers in that time at the cruising speed, plus what it still carries from a sprint (speed settles exponentially). */
 function gateDistance(opts) {
@@ -206,7 +208,7 @@ async function speakGates(gen) {
 async function sayPrompt(gen) {
   talking++;
   try {
-    await audio.play(word.audio);
+    await audio.play(said?.url ?? word.audio);
     if (gen !== promptGen) return;
     await sleep(150);
     await speakGates(gen);
@@ -228,7 +230,8 @@ async function launchPair(options) {
   const side = opts[0].right ? 'left' : 'right';
   if (lastSides.length >= 2 && lastSides.slice(-2).every((s) => s === side)) opts = opts.reverse();
   lastSides.push(opts[0].right ? 'left' : 'right');
-  audio.preload([word.audio, ...opts.map((o) => o.audio)]);
+  said = mode === 'pictures' ? askFor(word, opts.filter((o) => !o.right).map((o) => ({ display: o.text }))) : null;
+  audio.preload([said?.url ?? word.audio, word.audio, ...opts.map((o) => o.audio)]);
   clearPair();
   drive.to = 0; // every pair starts between the lanes
   motion.target = cruise();
@@ -306,7 +309,8 @@ async function passRight(gate) {
   motion.v += KICK; // through the gate: a small push, which settles into the cruise
   scene.burst(scene.X(drive.x, 1), KY - 0.12, 16, ['#ffd23f', '#fff3b0', '#29a36a']);
   if (mode === 'sequence') return passRightSyllable(gate);
-  const said = audio.play(word.audio);
+  showLine(said, 3000);
+  const heard = audio.play(word.audio);
   const clean = queue.done();
   queue.remember(word.id);
   const slot = strip && clean ? shell.progressEl.children[strip.count] : null;
@@ -315,7 +319,7 @@ async function passRight(gate) {
   coinFlight = flyCoin(kartWrap, slot, '★').then(() => { if (clean) { strip.add(mode === 'pictures' ? `<img src="${img}" alt="">` : '⭐'); sfx.cheer(); } });
   streak++;
   motion.target = cruise();
-  await afterPass(said);
+  await afterPass(heard);
 }
 
 /** The pair arrived with no choice: through the middle, no coin, the word again; the item returns later. */
@@ -529,7 +533,7 @@ for (const up of ['pointerup', 'pointercancel']) addEventListener(up, () => { fi
 const shell = createShell({
   first: true,
   onStart: async () => {
-    content = await loadContent({ voices: path.only && ASKED === 'pictures' ? 'any' : fit.voices }); // pictures cut up no word, so whoever said it will do
+    content = await loadContent({ voices: (path.only || inSentences) && ASKED === 'pictures' ? 'any' : fit.voices }); await loadLines(inSentences && ASKED === 'pictures'); // pictures cut up no word, so whoever said it will do
     sylPool = content.words.filter((w) => !w.flags.some((f) => BAD.test(f))).flatMap((w) => w.syllables).filter((s) => s.audio && !s.flags.some((f) => BAD.test(f)));
     resize();
     engine.start();

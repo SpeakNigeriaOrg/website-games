@@ -47,7 +47,7 @@
     5
    ],
    "marks": {},
-   "how": "Two were born. The “í” of {bí} drops out. The “e” of {èjì} loses its low tone."
+   "how": "{èjì} is “two”, so this means that two were born. When the pieces are joined, the “í” of {bí} drops out, and the “e” of {èjì} loses its low tone."
   },
   "akobi": {
    "yo": "àkọ́bí",
@@ -74,7 +74,7 @@
     4
    ],
    "marks": {},
-   "how": "Nothing is lost here. The last piece is “to give birth”, so the first born is the one who was born first."
+   "how": "{kọ́} is “first” and {bí} is “to give birth”, so this is the child who was born first. No letter is lost when the pieces are joined."
   },
   "igbeyin": {
    "yo": "àbígbẹ̀yìn",
@@ -105,7 +105,7 @@
     8
    ],
    "marks": {},
-   "how": "This is the one who was born last. Here too every letter stays."
+   "how": "{gbẹ̀yìn} is “last”, so this is the child who was born last. Here too every letter stays."
   },
   "ojoibi": {
    "yo": "ọjọ́-ìbí",
@@ -130,7 +130,7 @@
     5
    ],
    "marks": {},
-   "how": "The two words stand side by side."
+   "how": "{ìbí} is “birth”, so this is the day of birth. The two words stand side by side and do not change."
   },
   "iyekan": {
    "yo": "iyèkan",
@@ -365,10 +365,6 @@
    ],
    "end": 5.3
   },
-  "kit:agba_adult": {
-   "yo": "àgbà",
-   "audio": "audio/c5dad138-4ff2-4896-91eb-0d48cd4c3270.mp3"
-  },
   "ex:9707499d": {
    "yo": "Ọmọ ọwọ́ náà ń sunkún.",
    "en": "The baby is crying.",
@@ -393,6 +389,10 @@
   "kit:oko_husband": {
    "yo": "ọkọ",
    "audio": "audio/aba6e211-9b0a-4b7d-b79c-ea3eb93a2d9e.mp3"
+  },
+  "kit:agba_adult": {
+   "yo": "àgbà",
+   "audio": "audio/c5dad138-4ff2-4896-91eb-0d48cd4c3270.mp3"
   },
   "ex:aab1b437": {
    "yo": "Ìfẹ́ àwọn òbí fún ọmọ wọn kò ní òpin.",

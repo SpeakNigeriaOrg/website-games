@@ -4,11 +4,14 @@ import frappe
 from speak_class import consent
 from speak_class.results import taught
 
+from speak_class.home import CONTACT
+
 no_cache = 1
 WORDS = {"missing": "Not signed", "withdrawn": "Withdrawn", "again": "Has to sign the new version", "signed": "Signed", "adult": "Adult, no form needed"}
 
 
 def get_context(context):
+    context.contact = CONTACT
     """who has signed: a teacher sees their own classes, a moderator everybody, also the children without a class"""
     user = frappe.session.user
     if user == "Guest":

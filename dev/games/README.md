@@ -290,6 +290,7 @@ pointed to by a lit button.
 - **Help at Home**: whole requests acted out. Add one in `home/requests.js` (what makes it true) with a recording in `home/audio/`.
   `?ask=cover,bed` on localhost picks the requests. Each is shown once, then asked again in the other voice.
 - **Okada Dash**: `okada/sentences.json` holds sentences with one known word in each; `?fares=3` shortens a round.
+  The game is about catching one known word in running speech: the passenger always says the word, and what grows is the variety of sentences round it. `node tools/okada_lines.mjs` finds them in OpenSLR 86 and our own recordings.
   It is built on the painted road kit, `road/` (read `road/README.md`), like every new game that drives through a town. What a shop
   sells is painted in `okada/wares.js`: one drawing makes the sign on the roof and the goods on display. The low-poly street and its
   picture boards are retired (1 January 2027): do not bring them back or copy them from the history.

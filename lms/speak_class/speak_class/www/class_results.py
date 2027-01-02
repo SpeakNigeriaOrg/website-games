@@ -5,10 +5,13 @@ from speak_class.results import grid, kept_for, one, taught
 from speak_class.homework import SLOTS, reached, stars, week_of
 from speak_class.recordings import of
 
+from speak_class.home import CONTACT
+
 no_cache = 1
 
 
 def get_context(context):
+    context.contact = CONTACT
     user, f = frappe.session.user, frappe.form_dict
     if user == "Guest":
         frappe.local.flags.redirect_location = "/login?redirect-to=" + quote("/class_results")

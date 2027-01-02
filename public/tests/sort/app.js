@@ -6,6 +6,7 @@
 // the place shakes its head, the parcel opens just long enough to show the thing and say its word, closes, and
 // comes back two parcels later. Only first-try placements fill the strip. The first parcel of a session is
 // carried by the ghost hand; that thing stays as an example. Demand: meaning from the heard word alone (apply).
+import { loadLines, askFor, showLine, inSentences } from '../engine/lines.js';
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, centre, path, first } from '../engine/engine.js';
 import { fit, PLACES, PLACE_ORDER, placeOf } from './fit.js';
 import { media } from '../engine/media.js';
@@ -134,7 +135,7 @@ const offsetTo = (node) => { const c = centre(node); return { x: c.x - dock.x, y
 async function say() {
   if (!turn) return;
   parcelImg.classList.add('talking');
-  await audio.play(turn.word.audio);
+  await audio.play(turn.ask?.url ?? turn.word.audio);
   parcelImg.classList.remove('talking');
 }
 
@@ -213,7 +214,9 @@ async function right(p) {
   thing.style.visibility = '';
   thing.classList.add('speaking');
   animate(p.el, [{ transform: 'scale(1)' }, { transform: 'scale(1.06, .95)', offset: 0.3 }, { transform: 'scale(.98, 1.03)', offset: 0.65 }, { transform: 'scale(1)' }], { duration: 500, fill: 'none' });
+  showLine(turn.ask);
   await audio.play(w.audio);
+  if (turn.ask?.sentence) await sleep(1500);
   thing.classList.remove('speaking');
   sfx.cheer();
   if (!turn.teaching) {
@@ -271,7 +274,7 @@ async function nextTurn() {
   teachWord = null;
   if (!word) return endRound();
   const place = places.find((p) => p.id === placeOf(word).id);
-  turn = { word, place, teaching, busy: false, helped: !teaching && (misses.get(word.id) || 0) >= 2 };
+  turn = { word, place, teaching, ask: teaching || misses.get(word.id) ? null : askFor(word), busy: false, helped: !teaching && (misses.get(word.id) || 0) >= 2 };
   // the parcel slides in from the right and says its word
   parcel.classList.remove('gone');
   pos = { x: innerWidth / 2 + dock.size, y: 0 };
@@ -337,7 +340,7 @@ function startRound() {
 const shell = createShell({
   first: true,
   onStart: async () => {
-    content = await loadContent({ voices: fit.voices });
+    content = await loadContent({ voices: inSentences ? 'any' : fit.voices }); await loadLines();
     startRound();
   },
   replay: () => say(),

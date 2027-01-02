@@ -27,6 +27,7 @@ export const TOPICS = {
         can: 'By the end, you can say which animal you saw and where you saw it, and read the sentence too.',
         path: [
           ['race', 'First, know who is who. Hear a name, and catch the lorry with that animal on its side.', { words: ['okere_squirrel', 'ekun_leopard', 'esin_horse', 'pepeye_duck', 'eye_bird', 'ejo_snake', 'alangba_lizard', 'aja_dog', 'erin_elephant', 'kiniun_lion', 'ijapa_tortoise'] }, { teaches: 'The names of eleven animals.', sit: 'Take turns: one rides, and the other says the name again. Play a second round if some animals are still a guess.' }],
+          ['breeze', 'Now the same names inside whole sentences, such as “The squirrel ran up the tree”. The wind takes one word away. Catch it.', { words: ['okere_squirrel', 'ekun_leopard', 'pepeye_duck', 'eye_bird', 'ejo_snake', 'alangba_lizard', 'aja_dog', 'erin_elephant', 'kiniun_lion', 'ijapa_tortoise'] }],
           ['climb', 'Now see how the names are written: hear one, and climb it.', { words: ['aja_dog', 'erin_elephant', 'ekun_leopard', 'ehoro_rabbit', 'elede_pig', 'okere_squirrel', 'ijapa_tortoise'] }],
           ['railway', 'When you know the animals, put them in sentences: “I saw a leopard at the zoo.” Change one carriage, and it was a lion.', { t: 'animals' }],
           ['story', 'A story in thirteen sentences about a dog that barks at night.', { s: 'dog' }, { name: 'The Little Dog', img: 'story/thumb-dog.jpg', does: 'A dog barks at night, and a father comes to the door. Thirteen short sentences tell the story.' }],
@@ -244,6 +245,116 @@ export const TOPICS = {
     },
     look: [['yoruba/at-home/', 'House and home in Yorùbá', 'Carry a book around a house, and see how the word for “on” changes when it arrives.']],
     group: 'Hide something while one child looks away. The others say where it is, in a whole sentence, and the child goes straight there.',
+  },
+  body: {
+    name: 'The body', pics: ['near-head', 'near-ear', 'near-nose', 'near-knee'], line: 'Head, ears, hands, feet, and how to say that something hurts.', classes: [5, 12], weeks: [3, 4, 5, 6], inClass: 'the body has classes', meet: ['Meet the words', 'Touch each picture, say the word after the voice, and put your hand on that part of yourself.'],
+    alone: 'Start on the right-hand level. Listen for the one word you know in each sentence, then read the whole sentence when it appears. The lesson goes through the body from the head down:',
+    levels: {
+      1: {
+        words: ['ori_head', 'eti_ear', 'imu_nose', 'enu_mouth', 'eyin_tooth', 'owo_hand', 'ese_leg', 'orunkun_knee'], can: 'By the end, your child can hear the name of a part of the body and touch it.',
+        path: [
+          ['baby', 'Start here. Your child shows a chick what each word means.', { words: ['ori_head', 'eti_ear', 'imu_nose', 'owo_hand', 'ese_leg'] }],
+          ['giant', 'A giant names a part of his body. Tickle him there, and he laughs.', { words: ['irun_hair', 'oju_eye', 'eti_ear', 'eyin_tooth', 'ese_leg', 'orunkun_knee'] }],
+          ['parrot', 'Is that really a nose, or is the parrot being silly?', { words: ['ori_head', 'eti_ear', 'imu_nose', 'enu_mouth', 'owo_hand', 'ese_leg'] }],
+        ],
+        together: {
+          before: 'Listen to these three and touch your own: {ori_head}, {imu_nose} and {eti_ear}.',
+          during: 'Each time a word is said, both of you touch that part of yourselves before your child answers in the game.',
+          stop: 'After one game, or when the giant has laughed enough.',
+          later: 'In the bath or while getting dressed, say the name of each part as you wash it or cover it.',
+          signs: 'Their hand goes to the right place before they look at the picture.',
+          none: 'Let the recording say the word, and you touch the part. Then your child plays the word and watches whether you get it right.',
+        },
+      },
+      2: {
+        words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'], voice: 'The sentences are spoken by many different people at their normal speed. Nobody catches every word at first. Listen for the part of the body.',
+        meet: ['Meet the words', 'In the games below you will hear each of them inside a whole sentence.'],
+        can: 'By the end, you can pick out a part of the body when somebody speaks at normal speed, and say that your head aches.',
+        path: [
+          ['race', 'First the words alone, fast. Get behind the lorry with that picture.', { words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }],
+          ['rally', 'Now somebody says a whole sentence, such as “My ear keeps itching”. Drive through the gate with that part of the body.', { mode: 'pictures', only: 1, say: 'sentences', words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }, { does: 'A voice says a sentence with a part of the body in it. Steer through the gate that shows that part.', teaches: 'To find a word you know inside a sentence you may not understand yet.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you are through the gate.' }],
+          ['breeze', 'Somebody calls across the yard, and the wind takes a word away. Which word was it?', { words: ['ori_head', 'irun_hair', 'eti_ear', 'ete_lip', 'eyin_tooth', 'orun_neck', 'owo_hand', 'ese_leg'] }],
+          ['forehead', 'Put it to use with other people: point, act, and guess.', { deck: 'body' }],
+        ],
+        home: 'In Yorùbá, the part that hurts comes first, and it does something to you: [Orí ń fọ́ mi|My head is breaking me], which is how you say “I have a headache”. The next time somebody at home says that something hurts, ask them to say which part: {ori_head}, {eti_ear}, {eyin_tooth} or {ese_leg}.',
+      },
+    },
+    look: [['yoruba/body/', 'The body in Yorùbá', 'One part at a time, and what people say with each.'], ['yoruba/feelings/', 'Feelings in Yorùbá', 'Hunger and sleep also come first in the sentence, as a headache does.']],
+    group: 'Everybody stands. One child says a part of the body, and the others touch it. Whoever is last says the next one.',
+  },
+  house: {
+    name: 'In the house', pics: ['house', 'bed', 'chair', 'clock'], line: 'Rooms, beds, chairs and keys, and how to ask where something has gone.', classes: [17, 26], weeks: [9, 10, 11, 12, 13], inClass: 'the house has classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Then find the same thing in your own home.'],
+    alone: 'Start on the right-hand level. Each passenger in Okada Dash says a different sentence with the same few words in it, so you get used to hearing them from many voices. The lesson goes through the rooms:',
+    levels: {
+      1: {
+        words: ['ile_home', 'yara_room', 'ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'awo_plate', 'sibi_spoon'], can: 'By the end, your child can hear the name of a thing at home and find it.',
+        path: [
+          ['house', 'Start here. Everything in the house is asleep. Touch a thing, and it wakes up and says its name.', { words: ['ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'awo_plate', 'sibi_spoon'] }],
+          ['baby', 'Your child teaches a chick the same words.', { words: ['ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'awo_plate', 'sibi_spoon'] }],
+          ['fish', 'Grandma asks for something, and it swims past among other things.', { words: ['ibusun_bed', 'aga_chair', 'ose_soap', 'awo_plate', 'sibi_spoon'] }],
+          ['errand', 'Grandma needs something. Your child goes to fetch it.', { words: ['digi_mirror', 'ose_soap', 'sibi_spoon'] }],
+        ],
+        together: {
+          before: 'Put a spoon and a plate on the table, and some soap. Listen to {sibi_spoon}, {awo_plate} and {ose_soap}.',
+          during: 'When a word comes that you have in the room, let your child run and touch the real one.',
+          stop: 'After one game.',
+          later: 'When you lay the table, ask for {sibi_spoon} and {awo_plate} by their Yorùbá names, and wait.',
+          signs: 'They bring the right thing when you say its name from another room.',
+          none: 'Let the recording ask, and you go and fetch. Your child checks whether you brought the right thing.',
+        },
+      },
+      2: {
+        words: ['ibusun_bed', 'kokoro_key', 'aago_clock', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'], voice: 'The sentences are spoken by many different people at their normal speed. Listen for the one thing you know.',
+        meet: ['Meet the words', 'Passengers will say each of these inside a whole sentence.'],
+        can: 'By the end, you can catch the name of a thing at home inside a sentence, and ask where something has gone.',
+        path: [
+          ['race', 'First the words alone, fast. Get behind the lorry that is carrying it.', { words: ['ile_home', 'yara_room', 'ibusun_bed', 'aga_chair', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'] }],
+          ['okada', 'A passenger says a whole sentence, for example “Gàní has taken the key away”. Find the word you know in it, and stop at the shop that sells that.', { words: ['ibusun_bed', 'kokoro_key', 'aago_clock', 'digi_mirror', 'ose_soap', 'abo_plate', 'sibi_spoon'] }],
+          ['breeze', 'Now without the rush: somebody calls a sentence across the yard, and the wind takes one word away. Catch it.', { words: ['ile_home', 'yara_room', 'ibusun_bed', 'aga_chair', 'tabili_table', 'kokoro_key', 'ose_soap', 'abo_plate'] }],
+          ['space-where', 'Last, a bedroom to turn with a finger. A brother says where each thing belongs, and you put it there.', {}],
+        ],
+        home: 'Hide one thing from this page. The other person asks [Níbo lo kó wọn sí?|Where did you put them?] and you help with [lórí|on], [lábẹ́|under] and [nínú|in]. Good things to hide: {sibi_spoon}, {kokoro_key}, {ose_soap}.',
+      },
+    },
+    look: [['yoruba/at-home/', 'At home in Yorùbá', 'The rooms, and what is on, under and in.'], ['topics/?t=where', 'Where is it?', 'The topic about on, under and in.']],
+    group: 'Send one child out. The others hide something from the room. When the child comes back, they may ask about one place at a time.',
+  },
+  market: {
+    name: 'Clothes and the market', pics: ['market', 'clothes', 'cap', 'shoes'], line: 'Shoes, trousers, caps and money, and sending somebody to buy something.', classes: [19, 36], weeks: [10, 17, 18], inClass: 'clothes are classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Which of these are you wearing now?'],
+    alone: 'Start on the right-hand level. “Market”, “shoes” and “clothes” come in more recorded sentences than almost any other words we have, so you will hear a new one nearly every time. To see what Yorùbá does with colours and clothes:',
+    levels: {
+      1: {
+        words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'ileke_beads'], can: 'By the end, your child can hear the name of something to wear and find it.',
+        path: [
+          ['stretchy', 'Start here. Nothing can go wrong, and each word is heard slowly.', { words: ['bata_shoe', 'sokoto_pants', 'fila_hat', 'ileke_beads'] }],
+          ['baby', 'Your child shows a chick what each word means.', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'ileke_beads'] }],
+          ['sort', 'A closed box says what is inside. Is it something to wear or something to eat?', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'buredi_bread', 'osan_orange'] }],
+          ['errand', 'Grandma wants to go out. Fetch what she needs.', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat'] }],
+        ],
+        together: {
+          before: 'Put shoes, trousers and a cap on the bed. Listen to {bata_shoe}, {sokoto_pants} and {fila_hat}.',
+          during: 'When you hear a word, put that thing on, even if it is not yours.',
+          stop: 'When everything is on, or after one game.',
+          later: 'In the morning, ask for each thing by its Yorùbá name while your child gets dressed.',
+          signs: 'They hand you a shoe when you say {bata_shoe} and nothing else.',
+          none: 'Let the recording say the word. Whoever finds the thing first wears it.',
+        },
+      },
+      2: {
+        words: ['oja_market', 'owo_money', 'aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat'], voice: 'The sentences are spoken by many different people at their normal speed. Listen for the one thing you know.',
+        meet: ['Meet the words', 'You will hear each of them inside many different sentences.'],
+        can: 'By the end, you can catch what somebody wants from the market inside a whole sentence, and send somebody to buy it.',
+        path: [
+          ['race', 'First the words alone, fast.', { words: ['oja_market', 'owo_money', 'aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'ileke_beads', 'moto_automobile'] }],
+          ['okada', 'Passengers talk about their shoes, their clothes and what they want to buy. Stop at the shop that sells it.', { words: ['aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat', 'alubosa_onion', 'buredi_bread', 'isu_yam'] }],
+          ['breeze', 'Somebody calls across the yard what they need, and the wind takes one word away. Catch it.', { words: ['oja_market', 'owo_money', 'aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat'] }],
+          ['rally', 'Market and money join in. Hear the sentence, and choose the gate.', { mode: 'pictures', only: 1, say: 'sentences', words: ['oja_market', 'owo_money', 'aso_cloth', 'bata_shoe', 'sokoto_pants', 'fila_hat'] }, { does: 'A voice says a whole sentence. Steer through the gate that shows something in it.', teaches: 'To find a word you know inside a sentence you may not understand yet.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you are through the gate.' }],
+        ],
+        home: 'Send somebody to the market in your own kitchen: [Lọ ra|Go and buy], and then what you want, for example [Lọ ra bàtà|Go and buy shoes] or {buredi_bread}. They bring it, or say what it costs.',
+      },
+    },
+    look: [['yoruba/in-colour/', 'Colours in Yorùbá', 'Red, black and white clothes, and how to say what colour something is.'], ['topics/?t=food&p=market', 'Food from the market', 'The market part of the topic about food.']],
+    group: 'Lay out clothes and pictures of food as market stalls. One child sends another to buy something, and the seller names a price.',
   },
 };
 /** Topics that are planned and have no page yet. They follow the units of the live classes. */

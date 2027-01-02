@@ -6,6 +6,7 @@ import frappe
 from speak_class import consent
 from speak_class.homework import LAST
 from speak_class.live import zone
+from speak_class.watch import outside
 
 ONCE = 24  # so many classes are planned at a time
 
@@ -50,7 +51,8 @@ def person(email, name, *roles):
         u = frappe.get_doc({"doctype": "User", "email": email, "first_name": first, "last_name": last, "user_type": "Website User", "send_welcome_email": int(can_write())})
         u.flags.no_welcome_mail = not can_write()
         u.insert(ignore_permissions=True)
-    if roles: frappe.get_doc("User", email).add_roles(*roles)
+    if roles and not set(roles) <= set(frappe.get_roles(email)):
+        u = frappe.get_doc("User", email); u.append_roles(*roles); u.save(ignore_permissions=True)  # the office may not change accounts itself
     return email
 
 
@@ -60,9 +62,11 @@ def write(batch, plan, minutes, tz, host):
 
 
 @frappe.whitelist(methods=["POST"])
-def preview(start, days, skip="", first=1):
-    office()
-    return [[no, str(d), t, title(no)] for no, d, t in dates(*read(start, days, skip), max(1, int(first)), ONCE)]
+def preview(start, days, skip="", first=1, timezone="America/Chicago", minutes=30):
+    office(); z = zone(timezone)
+    if not z: frappe.throw("The time zone has to be one like America/Chicago or Africa/Lagos.")
+    at = lambda d, t: datetime.combine(d, datetime.strptime(t, "%H:%M").time(), z)
+    return [[no, str(d), t, title(no), outside(at(d, t), at(d, t) + timedelta(minutes=int(minutes)))] for no, d, t in dates(*read(start, days, skip), max(1, int(first)), ONCE)]
 
 
 @frappe.whitelist(methods=["POST"])
@@ -114,3 +118,76 @@ def add_family(batch, email, parent, children="", adult=0):
     new = [s for s in into if not frappe.db.exists("LMS Batch Enrollment", {"batch": batch, "member": s})]
     for s in new: frappe.get_doc({"doctype": "LMS Batch Enrollment", "batch": batch, "member": s}).insert(ignore_permissions=True)
     return len(new)
+
+
+@frappe.whitelist(methods=["POST"])
+def invite(user):
+    """a letter to copy into WhatsApp, a text message or an e-mail, with a personal link that needs no password"""
+    from speak_class import door
+    office()
+    first = frappe.db.get_value("User", user, "first_name")
+    return f"Hello {first}, this is your personal link to your Speak Nigeria class page:\n{door.make(user)}\nOpen it on the phone, tablet or computer you will use for class. It works for 14 days. Please do not pass it on."
+
+
+@frappe.whitelist(methods=["POST"])
+def leave(batch, member):
+    """out of this group; the account, the form and the answers stay"""
+    office()
+    for n in frappe.get_all("LMS Batch Enrollment", {"batch": batch, "member": member}, pluck="name"): frappe.delete_doc("LMS Batch Enrollment", n, ignore_permissions=True)
+
+
+@frappe.whitelist(methods=["POST"])
+def rename(member, name):
+    office()
+    if not consent.is_child(member): frappe.throw("Only the name of a child is changed here.")
+    if consent.states([member])[member].state == "signed": frappe.throw("The form is already signed with this name.")
+    first, _, last = consent.clean(name).partition(" ")
+    u = frappe.get_doc("User", member); u.first_name, u.last_name = first, last; u.save(ignore_permissions=True)
+    for n in frappe.get_all("LMS Batch Enrollment", {"member": member}, pluck="name"): frappe.db.set_value("LMS Batch Enrollment", n, "member_name", u.full_name)
+
+
+def planned(name):
+    c = frappe.get_doc("LMS Live Class", name)
+    if not c.ours or str(c.date) < frappe.utils.nowdate(): frappe.throw("This class is over, or it is not one of ours.")
+    return c
+
+
+@frappe.whitelist(methods=["POST"])
+def move(name, day, hour):
+    """one class to another day or hour. The families get a letter (live.py), and the lessons stay in order"""
+    from speak_class.live import start
+    office(); c = planned(name)
+    try: d, t = date.fromisoformat(day), datetime.strptime(hour, "%H:%M").time()
+    except ValueError: frappe.throw("Please choose a day and an hour.")
+    if datetime.combine(d, t, zone(c.timezone)) < datetime.now(zone(c.timezone)): frappe.throw("This time is over already.")
+    c.date, c.time = d, t.strftime("%H:%M:%S"); c.save(ignore_permissions=True)
+    rows = sorted(frappe.get_all("LMS Live Class", {"batch_name": c.batch_name, "class_no": [">", 0], "date": [">=", frappe.utils.nowdate()]}, ["name", "class_no", "date", "time", "timezone"], limit=0), key=start)
+    for r, no in zip(rows, sorted(r.class_no for r in rows)):
+        if r.class_no != no: frappe.db.set_value("LMS Live Class", r.name, {"class_no": no, "title": title(no)})
+
+
+@frappe.whitelist(methods=["POST"])
+def cancel(name):
+    """no class on this date; its lesson goes to the next one (live.py)"""
+    office(); planned(name); frappe.delete_doc("LMS Live Class", name, ignore_permissions=True)
+
+
+@frappe.whitelist(methods=["POST"])
+def teacher(batch, email, name=""):
+    """one more teacher for a group, for example a substitute"""
+    office(); b = frappe.get_doc("LMS Batch", batch); who = person(email, name or email.split("@")[0], "Course Creator")
+    if who not in [i.instructor for i in b.instructors]: b.append("instructors", {"instructor": who}); b.save(ignore_permissions=True)
+
+
+@frappe.whitelist(methods=["POST"])
+def no_teacher(batch, user):
+    office(); b = frappe.get_doc("LMS Batch", batch); left = [i for i in b.instructors if i.instructor != user]
+    if not left: frappe.throw("A group needs a teacher. Please add the new one first.")
+    b.set("instructors", left); b.save(ignore_permissions=True)
+
+
+@frappe.whitelist(methods=["POST"])
+def setting(batch, what, on):
+    office()
+    if what not in ("class_record", "class_keep_answers"): frappe.throw("There is no such setting.")
+    frappe.db.set_value("LMS Batch", batch, what, int(bool(int(on))))

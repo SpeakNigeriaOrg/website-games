@@ -5,6 +5,7 @@
 // again. Big separate parts come first (hair, leg, eye, chest), small ones later (knee, palm, teeth, ear...). For
 // the small parts the view moves in close (face, belly, hands or legs). After a clean round an unscored speed round ends
 // with the giant collapsing with laughter. Demand: meaning.
+import { loadLines, askFor, showLine, inSentences } from '../engine/lines.js';
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, path, first } from '../engine/engine.js';
 import { fit, WORDS, EASY, HARD } from './fit.js';
 import { media } from '../engine/media.js';
@@ -160,7 +161,7 @@ const told = path.bundle ? (document.body.classList.add('writes'), document.body
 const short = (w) => english?.en(w.id) || w.gloss.split(/[;(]/)[0].trim();
 function write(part, touched = false) { if (!told) return; const w = wordOf(part); if (!w) return void (told.textContent = ''); const first = !introduced.has(part); introduced.add(part); told.innerHTML = `${touched ? '<i>that is</i>' : ''}<b lang="yo">${w.display}</b>${touched || first ? `<i>${short(w)}</i>` : ''}`; told.classList.toggle('touched', touched); }
 
-async function ask() { write(turn.part); await audio.play(wordOf(turn.part).audio); }
+async function ask() { write(turn.part); await audio.play(!turn.missed && turn.ask?.url || wordOf(turn.part).audio); }
 
 /** Show me first: where a part is on the page (the leg: from the knee to the toes). */
 function partBox(part) {
@@ -188,9 +189,10 @@ async function onGiantTap(e) {
     laughs++;
     const t = tickle(h.part, h.x, h.y, true);
     await sleep(350);
+    showLine(turn.ask);
     await audio.play(wordOf(turn.part).audio);
     await t;
-    await sleep(200);
+    await sleep(turn.ask?.sentence ? 1500 : 200);
     turn.busy = false;
     if (speed) return speedNext();
     return finishTurn();
@@ -222,7 +224,7 @@ async function finishTurn() {
 }
 
 async function startTurn(part, teaching = false) {
-  turn = { part, missed: false, teaching };
+  turn = { part, missed: false, teaching, ask: teaching || speed ? null : askFor(wordOf(part), Object.values(words)) };
   const v = viewFor(part);
   if (v !== view) await setView(v);
   await sleep(300);
@@ -323,7 +325,7 @@ function startRound() {
 const shell = createShell({
   first: true,
   onStart: async () => {
-    content = await loadContent({ voices: fit.voices });
+    content = await loadContent({ voices: inSentences ? 'any' : fit.voices }); await loadLines();
     words = Object.fromEntries(Object.entries(WORDS).map(([part, id]) => [part, content.byId[id]]));
     audio.preload(Object.values(words).filter(Boolean).map((w) => w.audio));
     if (img.complete) loadAlpha(); else img.addEventListener('load', loadAlpha, { once: true });

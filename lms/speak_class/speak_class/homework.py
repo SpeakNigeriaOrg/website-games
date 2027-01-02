@@ -78,3 +78,10 @@ def done(p, week, slots):
         k = hashlib.sha256(f"{student}/{w['b']}/{week}/{slot}".encode()).hexdigest()[:40]
         if not frappe.db.exists("Class Homework", {"homework_key": k}):
             frappe.get_doc({"doctype": "Class Homework", "student": student, "batch": w["b"], "week": week, "slot": slot, "done_at": frappe.utils.now_datetime(), "homework_key": k}).insert(ignore_permissions=True, ignore_if_duplicate=True)
+
+
+def ready_url(user):
+    """the page where a family tries out camera, microphone and sound before the first class"""
+    from speak_class.handoff import number
+    p, url = key(id=number(user)), frappe.conf.class_games_url
+    return url and p and url.replace("/weekly/", "/slides/ready") + "?p=" + p

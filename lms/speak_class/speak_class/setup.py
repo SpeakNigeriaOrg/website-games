@@ -10,3 +10,12 @@ def fields():
         "LMS Batch": [{"fieldname": "class_keep_answers", "fieldtype": "Check", "label": "Keep the answers of the live classes", "insert_after": "end_date"},
             {"fieldname": "class_record", "fieldtype": "Check", "label": "Record the live classes", "insert_after": "class_keep_answers"}]}, update=True)
     for job in frappe.get_all("Scheduled Job Type", {"method": "lms.lms.doctype.lms_live_class.lms_live_class.send_live_class_reminder"}, pluck="name"): frappe.db.set_value("Scheduled Job Type", job, "stopped", 1)
+    for k, v in (("session_expiry", "1440:00"), ("login_with_email_link_expiry", 60)): frappe.db.set_single_value("System Settings", k, v)  # signed in for 60 days: families come once or twice a week
+    for k in ("jobs", "statistics", "programming_exercises", "certifications", "allow_guest_access", "courses", "batches"): frappe.db.set_single_value("LMS Settings", k, 0)  # no use is made of them
+    mail()
+
+
+def mail(doc=None, method=None):
+    """signing in by a link in an e-mail is offered as soon as the site can send one"""
+    from speak_class.letters import can_write
+    frappe.db.set_single_value("System Settings", "login_with_email_link", int(can_write()))

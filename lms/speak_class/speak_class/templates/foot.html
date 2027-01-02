@@ -1,0 +1,13 @@
+<footer><p><b>Need help?</b> Write to <a href="mailto:{{ contact }}">{{ contact }}</a>.</p></footer></main>
+<script>
+// hours in this person's own time zone, and the way into class shown when it is time
+const day = (d) => { const a = new Date(d), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); const n = Math.round((a - b) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' }); };
+const clock = (d) => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+function tick() {
+  for (const e of document.querySelectorAll('[data-at]')) { const d = new Date(e.dataset.at * 1000); e.textContent = (e.dataset.before ?? '') + `${day(d)}, ${clock(d)}`; }
+  for (const c of document.querySelectorAll('[data-start]')) { const s = c.dataset.start * 1000, end = c.dataset.end * 1000, now = Date.now(), on = now > s - 9e5 && now < end + 36e5; c.querySelector('.now').hidden = !on; c.querySelector('.later').hidden = on; const w = c.querySelector('.when'), m = Math.ceil((s - now) / 6e4); w.textContent = on ? (m > 0 ? `Class starts in ${m} minute${m === 1 ? '' : 's'}` : now < end ? 'Class is on now' : 'Class has just finished') : `Next class: ${day(new Date(s))}, ${clock(new Date(s))}`; }
+}
+tick(); setInterval(tick, 15000); addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+document.getElementById('out')?.addEventListener('click', async () => { await fetch('/api/method/logout', { method: 'POST', headers: { 'X-Frappe-CSRF-Token': {{ (token or "") | tojson }} } }); location.href = '/login'; });
+{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u);if(/FBA[NV]|FB_IAB|Instagram|WhatsApp|Messenger|Snapchat|TikTok|musical_ly|MicroMessenger| Line\/|Telegram|GSA\/|; wv\)/.test(u)||(ios&&!/Safari\//.test(u))){const b=document.createElement('div'),to=ios?'Safari':'Chrome';b.id='inapp';b.className='note';b.innerHTML='<b>Please open this page in '+to+' first.</b><br>You are inside another app, where the camera and microphone often do not work.<br><a class="big do">Open in '+to+'</a><button type=button>Copy the link</button>';b.querySelector('a').href=ios?location.href.replace(/^https/,'x-safari-https'):'intent://'+location.href.replace(/^https:..|#.*/g,'')+'#Intent;scheme=https;package=com.android.chrome;end';b.querySelector('button').onclick=e=>navigator.clipboard.writeText(location.href).then(()=>{e.target.textContent='Copied. Paste it in '+to});document.querySelector('main').prepend(b)}}
+</script>

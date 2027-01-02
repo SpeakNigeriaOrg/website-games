@@ -4,6 +4,7 @@
 // crumbs, and the goat says the word again. Wrong: it sniffs, says what it was offered, pushes it back and
 // asks again. Only first-try turns fill the strip; late in the round it asks for two foods in a row.
 // Demand: meaning (which picture the heard word names). Nothing on screen marks the wanted food.
+import { loadLines, askFor, showLine, inSentences } from '../engine/lines.js';
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, sleep, el, path, first } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
 import { media } from '../engine/media.js';
@@ -120,13 +121,14 @@ function buildTurn(target, n, double) {
     onTap(b, () => choose(p));
     return p;
   }) };
+  turn.ask = double || firstTurn ? null : askFor(target, shown); // two foods at once are still asked for by name
   placePlates(true);
-  audio.preload(shown.map((w) => w.audio));
+  audio.preload([...shown.map((w) => w.audio), ...(turn.ask ? [turn.ask.url] : [])]);
 }
 
 /** The request: the food(s) still wanted, in order. */
 async function ask(live = () => true) {
-  const urls = turn.wants.slice(turn.step).map((w) => w.audio);
+  const urls = turn.ask && !turn.missed ? [turn.ask.url] : turn.wants.slice(turn.step).map((w) => w.audio);
   for (let i = 0; i < urls.length && live(); i++) { await talk(urls[i]); if (i < urls.length - 1) await sleep(450); }
 }
 
@@ -158,7 +160,9 @@ async function choose(p) {
     p.eaten = true;
     p.el.style.visibility = 'hidden';
     await munch();
+    showLine(turn.ask);
     await talk(p.word.audio);
+    if (turn.ask?.sentence) await sleep(1500);
     turn.step++;
     if (turn.step < turn.wants.length) {
       await sleep(300);
@@ -295,7 +299,7 @@ function pathFoods() {
 const shell = createShell({
   first: true,
   onStart: async () => {
-    content = await loadContent({ voices: fit.voices });
+    content = await loadContent({ voices: inSentences ? 'any' : fit.voices }); await loadLines();
     foods = fit.curated.map((id) => content.byId[id]).filter((w) => w && fit.canUse(w));
     if (path.active) foods = pathFoods();
     layout();

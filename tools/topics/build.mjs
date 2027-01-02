@@ -3,13 +3,15 @@
 import fs from 'node:fs';
 import { GAMES, SETS } from '../../dev/games/topics/games.js';
 import { TOPICS } from '../../dev/games/topics/topics.js';
-const NAMES = { ketekete_donkey: 'donkey', lori_atop: 'on', ninu_inside: 'in' }; // where the dictionary's first word is not the one a family would use
+const NAMES = { abo_plate: 'bowl', ketekete_donkey: 'donkey', lori_atop: 'on', ninu_inside: 'in' }; // where the dictionary's first word is not the one a family would use
 const G = new URL('../../dev/games/', import.meta.url).pathname, kit = new Map(JSON.parse(fs.readFileSync(G + 'content/content.json')).words.map((w) => [w.id, w])), bad = [], words = {};
+// what the kit cannot say itself comes from the bank of recordings (tools/bank/rows.mjs), as in the games
+for (const w of JSON.parse(fs.readFileSync(G + 'content/more.json')).words) if (!kit.get(w.id)?.audio || kit.get(w.id).inclusion?.path === 'excluded') kit.set(w.id, w);
 const has = (f, why) => { if (!fs.existsSync(G + f)) bad.push(`${why}: no ${f}`); }, short = (t) => t.split(/[,;(]/)[0].replace(/ of any species/, '').replace(/^An? /, '').trim();
 for (const [id, g] of Object.entries(GAMES)) { has(`${id}/index.html`, id); has(g.img, id); if (!SETS[g.set]) bad.push(`${id}: no set ${g.set}`); if (g.like && !GAMES[g.like]) bad.push(`${id}: like ${g.like}`); if (!g.sit || !g.does || !g.teaches || !g.tests) bad.push(`${id}: something is not filled in`); }
 for (const [t, T] of Object.entries(TOPICS)) { for (const p of T.pics) has(`slides/art/${p}.webp`, t); for (const l of T.look ?? []) has(l[0].replace(/[?#].*/, '') + 'index.html', t);
   for (const [l, L] of Object.entries(T.levels)) {
-    for (const id of [...L.words, ...[...(L.home ?? JSON.stringify(L.together ?? '')).matchAll(/\{(\w+)\}/g)].map((m) => m[1])]) { const w = kit.get(id); if (!w?.audio || !(w.image || L.art?.[id])) { bad.push(`${t} ${l}: ${id} has no voice or no picture`); continue; } words[id] = { yo: w.display.normalize('NFC'), en: NAMES[id] ?? short(w.gloss), audio: 'content/' + w.audio, image: w.image ? 'content/' + w.image : `slides/art/${L.art[id]}.webp` }; if (L.art?.[id]) has(`slides/art/${L.art[id]}.webp`, id); }
+    for (const id of [...L.words, ...[...(L.home ?? JSON.stringify(L.together ?? '')).matchAll(/\{(\w+)\}/g)].map((m) => m[1])]) { const w = kit.get(id); if (!w?.audio || !(w.image || L.art?.[id])) { bad.push(`${t} ${l}: ${id} has no voice or no picture`); continue; } words[id] = { yo: w.display.normalize('NFC'), en: NAMES[id] ?? short(w.gloss), audio: 'content/' + w.audio, image: w.image ? ('content/' + w.image).replace('content/../', '') : `slides/art/${L.art[id]}.webp` }; if (L.art?.[id]) has(`slides/art/${L.art[id]}.webp`, id); }
     for (const [g, why, o = {}] of L.path) { if (!GAMES[g]) { bad.push(`${t} ${l}: nothing written about ${g}`); continue; } if (!why) bad.push(`${t} ${l} ${g}: why?`); if (!o.words) continue; if (!GAMES[g].words) bad.push(`${g} takes no words`);
       const F = fs.existsSync(`${G}${g}/fit.js`) ? await import(`${G}${g}/fit.js`) : {}, f = F.modes?.find((m) => m.mode === o.mode) ?? F.fit, kitO = Object.fromEntries(kit); if (f?.canUse) for (const id of o.words) if (!f.canUse(kit.get(id), kitO)) bad.push(`${t} ${l}: ${g} cannot use ${id}`); } } }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }

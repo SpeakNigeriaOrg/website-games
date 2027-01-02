@@ -8,6 +8,7 @@
 // ignores the audio is left guessing among two or three bushes.
 import { loadContent, createShell, audio, sfx, onTap, Queue, memory, progressStrip, animate, confetti, ghost, finale, shuffle, pick, sleep, el, centre, path, first } from '../engine/engine.js';
 import { fit, APART } from './fit.js';
+import { loadLines, askFor, showLine, inSentences } from '../engine/lines.js';
 import { media } from '../engine/media.js';
 
 // By path level (1 first meeting, 2 practice, 3 the full game): clean finds to win, animals in the yard.
@@ -172,7 +173,7 @@ async function peekAll(ms = 1300) {
 
 async function promptTurn(live = () => true) {
   await sleep(250);
-  await audio.play(current.target.word.audio);
+  await audio.play(!current.missed && current.ask?.url || current.target.word.audio); // after a miss the word alone: that is the help
   if (!live()) return;
   await sleep(250);
   if (live()) await peekAll();
@@ -194,8 +195,9 @@ async function tapBush(bush) {
     sfx.cheer();
     const c = centre(a.el); confetti(c.x, c.y, 22);
     a.el.classList.add('joy');
+    showLine(current.ask);
     await audio.play(a.word.audio);
-    await sleep(500);
+    await sleep(current.ask?.sentence ? 1900 : 500);
     a.el.classList.remove('joy');
     if (!current.teaching) {
       const clean = queue.done();
@@ -259,6 +261,7 @@ async function nextTurn() {
   shell.lock();
   while (residents < want) { await arrive(cast[residents]); residents++; await sleep(200); }
   current = { target: cast.find((a) => a.word === word), missed: false };
+  current.ask = askFor(word, cast.map((a) => a.word));
   current.answer = shell.decision({ options: bushes.length });
   if (first.ask(word.id, () => bushes[current.target.bush].el)) queue.shown();
   await shell.prompt(promptTurn, { answerable: true });
@@ -302,7 +305,7 @@ function startRound() {
 const shell = createShell({
   first: true,
   onStart: async () => {
-    content = await loadContent({ voices: fit.voices });
+    content = await loadContent({ voices: inSentences ? 'any' : fit.voices }); await loadLines();
     pool = fit.curated.map((id) => content.byId[id]).filter((w) => w && fit.canUse(w));
     if (path.active) pool.push(...[...path.focus, ...path.review].map((id) => content.byId[id]).filter((w) => w && fit.canUse(w) && !pool.includes(w)));
     startRound();
