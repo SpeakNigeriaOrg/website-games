@@ -152,6 +152,11 @@ main .answer button.next { margin: 0 0 1em; text-decoration: none; min-height: 4
 .top .aloud { margin: .2em 0; font-size: 1.25rem; } .top .aloud b { color: #a3281f; }
 
 /* what this page adds to ../greetings/page.css */
-.look button[data-t=cloth] { cursor: grab; } .look button[data-t=cloth]:active { cursor: grabbing; }
-#dye-tells > div { white-space: normal; }
-.names li { grid-template-columns: minmax(6.4rem, max-content) 1fr; column-gap: .6rem; }
+.look button[data-t=pull] { cursor: grab; } .look button[data-t=pull]:active { cursor: grabbing; }
+#cold-says { min-height: 3.2em; } #vat-says { min-height: 3.2em; }
+.exact { list-style: none; margin: 0 auto; padding: 0 16px; max-width: 37rem; box-sizing: border-box; display: grid; grid-template-columns: 1fr; gap: 8px 20px; } .exact li { display: flex; gap: 12px; align-items: center; margin: 0; } .exact canvas { width: 52px; height: 52px; flex: none; } .exact small { display: block; font-size: 1rem; } .exact b { font-weight: 400; display: inline-block; min-width: 5.2rem; }
+@media (min-width: 620px) { .exact { grid-template-columns: 1fr 1fr; } }
+.grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; }
+@media (min-width: 760px) { .grows { grid-template-columns: 1fr 1fr; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }
+.look[data-scene=open] { max-width: 500px; margin-left: auto; margin-right: auto; }
+.js .look[data-scene=pick] { max-width: 860px; margin-left: auto; margin-right: auto; align-self: center; }
