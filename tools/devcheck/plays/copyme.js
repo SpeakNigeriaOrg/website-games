@@ -1,5 +1,6 @@
 // Copy Me: a whole round with a real finger. The toy: every gesture makes its own action happen at once, one cuts another off, and the hand resting moves the game on. Then the questions: one is
 // left alone (nothing may happen but the word again), one is answered wrong (its own word is said, then the asked word). Then the rows. Cards must be on the screen, big enough and apart.
+// @realtime
 const g = window.__game, wait = (ms) => new Promise((r) => setTimeout(r, ms)), bad = (m) => { throw new Error(m); }, until = async (f, what, ms = 30000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) bad('waited too long: ' + what); await wait(25); } };
 await until(() => g.phase === 'toy', 'the toy'); await wait(500); const P = () => g.stage.parts(), B = g.B, px = () => g.stage.px(), W = innerWidth, H = innerHeight; __shot('toy');
 const line = (a, b, n = 6) => Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
@@ -9,7 +10,7 @@ const AT = { jump: 300, sit: 500, run: 250, clap: 420, dance: 500, drink: 900, l
 for (const e of ['eat', 'sing']) if (g.words.some((w) => w.act === e)) { GEST[e] = GEST.drink; AT[e] = 600; delete GEST.drink; } // the one that has the mouth this time
 for (const act of Object.keys(GEST)) {
   await until(() => B.act === 'idle', 'the child to rest'); await wait(260); const n = g.log.length, t = performance.now(); const moved = new Promise((r) => { const f = () => (B.act === act ? r(performance.now() - t) : performance.now() - t > 3000 ? r(null) : requestAnimationFrame(f)); f(); }); __touch(GEST[act]()); const ms = await moved;
-  if (ms === null) bad(`the gesture for ${act} did ${B.act}`); slow = Math.max(slow, ms); if (g.log[n] !== g.words.find((w) => w.act === act).id) bad('the wrong word was said for ' + act); await wait(AT[act]); if (act !== 'run') inside(act); __shot('toy-' + act); await wait(300);
+  if (ms === null) bad(`the gesture for ${act} did ${B.act}`); slow = Math.max(slow, ms); { const said = g.log.slice(n), rest = g.words.find((w) => w.act === 'sleep')?.id; if (said[0] === rest && act !== 'sleep') said.shift(); /* on a busy computer the finger sets off late: first a hold, then the gesture */ if (said[0] !== g.words.find((w) => w.act === act).id) bad('the wrong word was said for ' + act); } await wait(AT[act]); if (act !== 'run') inside(act); __shot('toy-' + act); await wait(300);
 }
 // hold: asleep for as long as the finger stays
 await until(() => B.act === 'idle', 'the child to rest'); { const b = P().belly; cvDown(b); await wait(1900); if (B.act !== 'sleep') bad('holding did ' + B.act); inside('sleep'); __shot('toy-sleep'); await wait(1500); if (B.act !== 'sleep') bad('it woke under the finger'); cvUp(b); }

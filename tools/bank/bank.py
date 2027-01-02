@@ -44,10 +44,13 @@ def ours():
 CORPORA = dict(ours=ours, bible=bible, slr86=slr86, fleurs=fleurs)
 CREDIT = dict(ours='our own recordings', bible='BibleTTS (Open.Bible, Biblica), CC BY-SA 4.0, https://www.openslr.org/129/', slr86='OpenSLR 86 (Google), CC BY-SA 4.0, https://www.openslr.org/86/', fleurs='FLEURS (Google), CC BY 4.0, https://huggingface.co/datasets/google/fleurs')
 needs = lambda: [o for o in json.load(open(WORK + '/needs.json', encoding='utf8')) if not o.get('own')]
+ALSO = {'mọ́in-mọ́in': 'mọ́ínmọ́ín'}  # written otherwise in a collection, the same word said
 MOST = dict(ours=8, bible=14, slr86=10, fleurs=6)
 
 def find():
-    want = {tuple(o['key'].split(' ')): o['key'] for o in needs()}; longest = max(map(len, want)); hits = {}; n = collections.Counter()
+    want = {tuple(o['key'].split(' ')): o['key'] for o in needs()}
+    for k, v in list(want.items()): want.setdefault(tuple(v.replace('-', ' ').split(' ')), v)  # with and without a hyphen it is the same word
+    want.update({tuple(a.split(' ')): k for a, k in ALSO.items() if any(k == v for v in want.values())}); longest = max(map(len, want)); hits = {}; n = collections.Counter()
     for c, read in CORPORA.items():
         got = collections.defaultdict(list)
         for uid, sp, text, f in read():
@@ -207,11 +210,16 @@ def check():
     import torch; A = Light(); items = json.load(open(G + '/content/bank.json', encoding='utf8'))['items']; bare = lambda k: [r for w in k.split(' ') for _, r in lib.letters(w)]
     names = sorted({o['key'] for o in json.load(open(WORK + '/needs.json', encoding='utf8')) if o['n'] == 1} | {k for k in items if ' ' not in k}); ids = {k: [A.ix.get(r, A.ix['*']) for r in bare(k)] for k in {*names, *items}}; keys = [k for k in names if ids[k]]
     Y = torch.tensor([t for k in keys for t in ids[k]]); YL = torch.tensor([len(ids[k]) for k in keys]); bad = {}; near = []
+    def rate(k, f):
+        x = lib.load(f); lp = torch.tensor(A.emit(np.concatenate([np.zeros(3200, np.float32), x, np.zeros(3200, np.float32)]))); T = len(lp); loss = lambda y, yl: torch.nn.functional.ctc_loss(lp[:, None].expand(T, len(yl), lp.shape[1]), y, torch.full((len(yl),), T), yl, blank=0, reduction='none', zero_infinity=False); me = [A.ix.get(r, A.ix['*']) for r in bare(k)]
+        mine = float(loss(torch.tensor(me), torch.tensor([len(me)]))[0]); L = loss(Y, YL).numpy(); best = next(((keys[i], float(L[i])) for i in np.argsort(L) if ids[keys[i]] != me), ('', 99.)) if ' ' not in k else ('', 1e9); return best, mine / len(me), mine - best[1]
+    # how our own words, said alone and heard in many games, fare: that is the measure
+    import random; own = [w for w in json.load(open(G + '/content/content.json', encoding='utf8'))['words'] if w.get('audio') and (w.get('inclusion') or {}).get('path') == 'included' and plain(w['display']) in ids]; random.Random(1).shuffle(own); own = [rate(plain(w['display']), G + '/content/' + w['audio']) for w in own[:130]]
+    most, far = [float(np.percentile([o[i] for o in own], 92)) for i in (1, 2)]; print('our own words', len(own), 'heard as another word', sum(o[2] > 0 for o in own), 'limits: per letter', round(most, 2), 'behind another word by', round(far, 2), flush=True)
     for k, it in items.items():
         if it.get('joined'): continue
-        x = lib.load(G + '/' + it['audio']); lp = torch.tensor(A.emit(np.concatenate([np.zeros(3200, np.float32), x, np.zeros(3200, np.float32)]))); T = len(lp); loss = lambda y, yl: torch.nn.functional.ctc_loss(lp[:, None].expand(T, len(yl), lp.shape[1]), y, torch.full((len(yl),), T), yl, blank=0, reduction='none', zero_infinity=False)
-        mine = float(loss(torch.tensor(ids[k]), torch.tensor([len(ids[k])]))[0]); L = loss(Y, YL).numpy(); o = np.argsort(L); best = next(((keys[i], float(L[i])) for i in o if ids[keys[i]] != ids[k]), ('', 99.)) if ' ' not in k else ('', 1e9); short = mine / len(ids[k]); d = mine - best[1]
-        if d > 1.5 or short > 2.2: bad[k] = dict(heard=best[0], by=round(d, 1), each=round(short, 2), audio=it['audio'])
+        best, short, d = rate(k, G + '/' + it['audio'])
+        if d > max(0, far) or short > most: bad[k] = dict(heard=best[0], by=round(d, 1), each=round(short, 2), audio=it['audio'])
         elif d > 0: near.append((k, best[0], round(d, 1)))
     json.dump(bad, open(WORK + '/check.json', 'w'), ensure_ascii=False, indent=0); print('heard', sum(not i.get('joined') for i in items.values()), 'doubtful', len(bad), 'close', near)
     for k, b in bad.items(): print(' ', k, b)
