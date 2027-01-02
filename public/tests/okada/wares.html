@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Okada Dash: the painted goods</title><body style="margin:0;background:#c4cdc4"><div id="o"></div>
+<script defer src="../media-map.2a1d3ccc6ae1.js"></script>
+<script src="../road/paint/brush.js"></script><script src="../road/paint/cloth.js"></script><script src="../road/paint/heads.js"></script><script src="../road/paint/people.js"></script><script src="../road/paint/letters.js"></script><script src="../road/paint/street.js"></script><script src="../road/paint/folk.js"></script><script src="../road/paint/objects.js"></script><script src="../road/paint/atlas.js"></script><script src="wares.js"></script>
+<script>const t=performance.now(),a=paintAtlas(WARES,2048,2048,2);console.log('ms',Math.round(performance.now()-t),'scale',a.k.toFixed(2));
+// the thing and its shelf side by side, as they are in a shop
+const c=document.createElement('canvas');c.width=1960;c.height=1120;const x=c.getContext('2d');Object.keys(WARE).forEach((n,i)=>{const X=(i%7)*280,Y=(i/7|0)*373;for(const [k,px,py,w] of [['big_',35,0,210],['stock_',8,216,264]]){const [a0,b0,w0,h0]=CELLS[k+n].px;x.drawImage(a.canvas,a0+3,b0+3,w0-6,h0-6,X+px,Y+py,w,w*(h0-6)/(w0-6))}});o.append(c);window.DONE=1</script>
