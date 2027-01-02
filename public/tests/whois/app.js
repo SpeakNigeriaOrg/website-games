@@ -1,7 +1,7 @@
 // Who Goes Where?: a small detective puzzle that is read. Everybody in the scene says something in Yorùbá; put each thing or person where their words allow. cases.js holds the cases,
 // solve.js what a clue means. Nothing is scored but this: how many cases were solved without touching a word to see its English.
 //   ?case=1..6   begin there      &one   only that case      ?first=1   show me first: a practice round with the English comes before each case
-import { createShell, sfx, finale, confetti, shuffle, first, reducedMotion, centre } from '../engine/engine.js';
+import { createShell, sfx, finale, confetti, shuffle, first, reducedMotion, centre, audio } from '../engine/engine.js';
 import { media } from '../engine/media.js';
 import { strip, art, film } from '../slides/people.js';
 import { TALL, STRIPS } from '../slides/art/meta.js';
@@ -18,6 +18,9 @@ function figure(who) {
   const act = (id) => { const S = STRIPS[id], k = ++n, src = media(strip(id, who)), i = new Image(); const go = () => { if (k !== n) return; run?.cancel(); e.style.backgroundImage = `url("${src}")`; e.style.backgroundSize = S[0] * 100 + '% 100%'; e.style.backgroundPosition = '0 0'; e.dataset.act = id; e.style.translate = id === 'sleep' && C.kind === 'give' ? (innerWidth > innerHeight ? '6% 0' : '34% 0') : ''; if (!calm) run = film(e, S[0], S[1]); }; i.onload = go; i.src = src; if (i.complete && i.naturalWidth) go(); };
   return { e, act, /** a moment of something, and then standing again */ once(id) { act(id); const k = n; setTimeout(() => { if (k === n && phase !== 'solved' && phase !== 'sheet') act('smile'); }, 1300); }, stop() { n++; run?.cancel(); } };
 }
+/** What is recorded of the practice sets. In a case where every sentence can be heard, somebody touched with empty hands says theirs */
+const voices = fetch('../units/sets.json').then((r) => r.json()).then((d) => new Map(Object.values(d).flatMap((s) => [...s.lines, ...s.frames]).filter((l) => l.audio).map((l) => [l.yo, media(new URL('../' + l.audio, import.meta.url).href)]))).catch(() => new Map()); let said = new Map(); voices.then((m) => { said = m; });
+const speaks = () => C.kind === 'give' && C.clues.every((q) => said.has(q.yo));
 const isAnimal = (w) => ANIMALS.includes(w);
 
 // ---- words that can be touched
@@ -35,7 +38,7 @@ function tell(w, r) {
 // ---- a case on the screen. A piece is what is carried (a thing in 'give', a person or an animal in 'put'); a target is where it can go
 function build() {
   for (const f of figs.values()) f.stop(); hush(); turn++; C = (drill ? PRACTICE : CASES)[at]; G.classList.toggle('drill', drill); where = {}; pieces = new Map(); figs = new Map(); lines = []; targets = []; sel = null; helped = false; const give = C.kind === 'give';
-  G.replaceChildren(); const bg = `url("${pic('place-' + C.place)}")`; G.style.backgroundImage = give ? bg : 'none'; const h = E('header', ''); h.append(E('b', '', `${ONE ? '' : `<i>${at + 1} of ${CASES.length}</i> `}${C.title}`), E('span', '', `${drill ? '<em>Practice, with English.</em> ' : first.on ? '<em>On your own now.</em> ' : ''}${C.ask}`)); if (drill) { const b = E('button', 'skip', 'Skip'); b.type = 'button'; b.setAttribute('aria-label', 'Skip the practice'); b.onclick = () => { if (phase !== 'play') return; sfx.tap(); drill = false; build(); }; h.append(b); } G.append(h);
+  G.replaceChildren(); const bg = `url("${pic('place-' + C.place)}")`; G.style.backgroundImage = give ? bg : 'none'; const h = E('header', ''); h.append(E('b', '', `${ONE ? '' : `<i>${at + 1} of ${CASES.length}</i> `}${C.title}`), E('span', '', `${drill ? '<em>Practice, with English.</em> ' : first.on ? '<em>On your own now.</em> ' : ''}${C.ask}${speaks() ? ' Touch a person to hear them.' : ''}`)); if (drill) { const b = E('button', 'skip', 'Skip'); b.type = 'button'; b.setAttribute('aria-label', 'Skip the practice'); b.onclick = () => { if (phase !== 'play') return; sfx.tap(); drill = false; build(); }; h.append(b); } G.append(h);
   const tray = E('div', 'tray'), byWho = (w) => C.clues.filter((q) => q.by === w);
   const target = (id, e) => { const t = { id, e }; targets.push(t); e.dataset.choice = ''; e.__tap = () => touchTarget(t); return t; };
   if (give) { const rows = E('div', 'rows'); for (const w of C.people) { const r = E('div', 'who'), man = E('div', 'man'), hand = E('div', 'hand'), f = figure(w); f.act('smile'); man.append(f.e); r.append(man, bubble(byWho(w)), hand); rows.append(r); figs.set(w, f); const t = target(w, r); t.hold = hand; r.addEventListener('click', () => touchTarget(t)); } G.append(rows, tray); }
@@ -61,7 +64,7 @@ function fit() {
 // ---- carrying
 function pickUp(P) { hush(); sel?.e.classList.remove('sel'); sel = P; P?.e.classList.add('sel'); G.classList.toggle('carry', !!P); calmDown(); }
 function touchPiece(P) { if (phase !== 'play') return; if (sel && sel !== P && P.on) { move(sel, P.on); return; } if (sel === P) { pickUp(null); sfx.tick(); return; } sfx.tap(); pickUp(P); }
-function touchTarget(t) { if (phase !== 'play') return; const here = [...pieces.values()].find((p) => p.on === t); if (sel) { if (here === sel) pickUp(null); else move(sel, t); } else if (here) touchPiece(here); else if (figs.has(t.id)) { sfx.tap(); figs.get(t.id).once(PLAY[played++ % PLAY.length]); } } // somebody touched with empty hands plays a little: it says nothing about the clues
+function touchTarget(t) { if (phase !== 'play') return; const here = [...pieces.values()].find((p) => p.on === t); if (sel) { if (here === sel) pickUp(null); else move(sel, t); } else if (here) touchPiece(here); else if (figs.has(t.id)) { if (speaks()) { const q = C.clues.find((x) => x.by === t.id); if (q) audio.play(said.get(q.yo)); } else sfx.tap(); figs.get(t.id).once(PLAY[played++ % PLAY.length]); } } // somebody touched with empty hands plays a little: it says nothing about the clues
 const PLAY = ['laugh', 'dance', 'wave', 'jump', 'clap']; let played = 0;
 /** P goes to target t (or back to the tray). Whatever is there already changes places with it */
 function move(P, t) {
@@ -108,7 +111,7 @@ function end() {
   phase = 'end'; const n = CASES.filter((c) => clean[c.id]).length, f = finale(`<div class="end"><h2>All six solved</h2><p>${n ? `${n === 6 ? 'All of them' : n} without touching a word for help.` : 'Play again, and see how many you can solve without touching a word for help.'}</p><div class="tiles">${CASES.map((c, i) => `<button type="button" data-i="${i}">${clean[c.id] ? '⭐ ' : ''}${c.title}</button>`).join('')}</div></div>`, () => { clean = {}; at = 0; save(); open(); }, { best: false });
   f.querySelector('.end').style.cssText = 'display:grid;gap:10px;justify-items:center;width:100%'; f.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { f.remove(); at = +b.dataset.i; open(); }; });
 }
-const shell = createShell({ first: true, kit: false, answerable: true, onIdle: () => {}, onStart: () => { document.querySelector('.how-card')?.remove(); open(); } });
+const shell = createShell({ first: true, kit: false, answerable: true, onIdle: () => {}, onStart: async () => { document.querySelector('.how-card')?.remove(); await voices; open(); } });
 document.body.append(Object.assign(E('div', 'how-card', `<h1>Who Goes Where?</h1><p>Read what everybody says, and put everything in its place. Touch a word to see its English.</p>`)));
 { const s = document.querySelector('.first-switch small'), say = () => { const t = first.on ? 'You practise each puzzle with the English first. Then you read one without it.' : 'Off: no practice. Everything is in Yorùbá from the start.'; if (s.textContent !== t) s.textContent = t; }; if (s) { say(); new MutationObserver(say).observe(s, { childList: true }); } } // the engine's words speak of a ring, which would give the answer away here
 addEventListener('pointerdown', (e) => { if (!e.target.closest?.('.bubble')) hush(); }, true); addEventListener('resize', fit); new ResizeObserver(fit).observe(G); document.fonts?.ready.then(fit);

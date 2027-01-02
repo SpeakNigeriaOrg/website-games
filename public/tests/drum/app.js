@@ -30,7 +30,7 @@ function chooseWords() {
   const own = LEVELS.flatMap((lvl) => memory.order(lvl.ids.map((id) => content.byId[id]).filter(usable)).slice(0, lvl.take));
   if (!path.active) return own;
   // the learning path: focus words first, then review words, then the game's own; played shortest first
-  const pool = [...new Set([...fit.curated, ...path.focus, ...path.review])].map((id) => content.byId[id]).filter(usable);
+  const pool = [...new Set([...path.kin(content.words, fit.curated, usable), ...path.focus, ...path.review])].map((id) => content.byId[id]).filter(usable);
   return path.choose(pool, ROUND, own).sort((a, b) => a.syllables.length - b.syllables.length);
 }
 
