@@ -102,7 +102,7 @@
     5
    ],
    "marks": {},
-   "how": "You did a thing, and everybody understands that it was a good one. The {ṣé} in {ẹ ṣé} is the same word cut short."
+   "how": "So {ẹ ṣeun} is “you did a thing”. You do not have to say that it was a good thing, because the other person knows what they did for you."
   },
   "inawo": {
    "yo": "ìnáwó",
@@ -131,7 +131,7 @@
     5
    ],
    "marks": {},
-   "how": "The {ì} in front turns “to spend money” into “spending”, just as it turned “to help” into “help” in {ìrànlọ́wọ́}."
+   "how": "{ná} is “to spend”, and {owó} is “money”. The {ì} in front makes a noun out of them, “spending”, just as it made “help” out of “to help” in {ìrànlọ́wọ́}."
   },
   "tope": {
    "yo": "tọ́pẹ́",
@@ -156,7 +156,7 @@
    "marks": {
     "1": 1
    },
-   "how": "Grandma put {kò}, “not”, in front of it."
+   "how": "This is the end of Grandma’s answer, without the {kò}."
   },
   "dupe": {
    "yo": "dúpẹ́",
@@ -179,7 +179,7 @@
     4
    ],
    "marks": {},
-   "how": "You heard {ọpẹ́}, “thanks”, in Grandma’s answer."
+   "how": "{ọpẹ́} is “thanks”. It was also at the end of Grandma’s answer, {kò tọ́pẹ́}."
   },
   "modupe": {
    "yo": "Modúpẹ́",
@@ -208,7 +208,7 @@
     6
    ],
    "marks": {},
-   "how": "It is a whole sentence: {Mo dúpẹ́}."
+   "how": "The name is the sentence {Mo dúpẹ́}, “I give thanks”, written as one word."
   },
   "oluwaseun": {
    "yo": "Olúwaṣeun",
@@ -241,7 +241,7 @@
     10
    ],
    "marks": {},
-   "how": "People often shorten it to {Ṣeun}, which is the word you said to your friend for the stool."
+   "how": "The name says “the Lord did a thing”. Its end is the {ṣeun} of {o ṣeun}, which you said to your friend for the stool. Many people with this name are simply called {Ṣeun}."
   }
  },
  "say": {
@@ -442,7 +442,7 @@
       },
       {
        "yo": "ṣé",
-       "en": "did"
+       "en": "did it"
       }
      ],
      "say": "cut:ab91a955:1-2"
@@ -463,7 +463,7 @@
       },
       {
        "yo": "ṣé",
-       "en": "did",
+       "en": "did it",
        "say": "cut:ab91a955:1-2"
       },
       {
@@ -518,7 +518,7 @@
       },
       {
        "yo": "ṣé",
-       "en": "did"
+       "en": "did it"
       },
       {
        "yo": "fún",
@@ -742,7 +742,7 @@
       },
       {
        "yo": "ṣé",
-       "en": "did",
+       "en": "did it",
        "say": "cut:ab91a955:1-2"
       },
       {
@@ -1151,7 +1151,7 @@
       },
       {
        "yo": "ṣé",
-       "en": "did",
+       "en": "did it",
        "say": "kit:o_se_thank_you"
       },
       {
@@ -1187,7 +1187,7 @@
       },
       {
        "yo": "ṣé",
-       "en": "did",
+       "en": "did it",
        "say": "cut:ab91a955:1-2"
       },
       {
