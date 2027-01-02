@@ -44,7 +44,7 @@ if (does('rest')) {
   { const [s] = kind('gate'), says = document.getElementById('gate-says'), next = document.getElementById('gate-next'); await see(s); for (let i = 0; i < 3; i++) { const no = s.picks.find((x) => !x.dataset.ok), ok = s.picks.find((x) => x.dataset.ok); no.click(); must(/true/.test(says.textContent) && next.hidden, 'a true answer to another question'); ok.click(); must(says.textContent === D.gate[i].en && !next.hidden, 'the right answer'); await wait(200); await shot('gate-' + i); next.click(); await wait(60); n++; } must(s.n === 0, 'the questions begin again'); }
   for (const s of kind('grow')) { await see(s); b(s, 'g').click(); await until(() => s.far === 1, 'the word has grown', 6000); await shot('grow-' + s.box.dataset.word); n++; }
   for (const a of $$('[data-say]')) { heard.length = 0; a.click(); await until(() => heard.length, 'a sound for ' + a.textContent, 8000); must(heard[0] === name(D.say[a.dataset.say].audio), 'the wrong sound for ' + a.textContent); n++; }
-  for (const d of $$('.long details')) { d.querySelector('summary').click(); await wait(30); must(d.open && d.querySelector('p').offsetHeight > 0, 'a row that does not open'); n++; } slim('open rows');
+  for (const d of $$('.long details')) { must(d.open && d.querySelector('p').offsetHeight > 0, 'an example that waits for a press'); n++; } slim('open rows');
   for (const a of $$('a[href^="#"]')) must(document.querySelector(a.getAttribute('href')), a.getAttribute('href') + ' is nowhere');
 }
 return `${n} things done, ${rows.length} sentences on the signs`;

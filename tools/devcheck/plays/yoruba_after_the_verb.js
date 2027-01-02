@@ -53,6 +53,7 @@ const boards = async (s, act, what, next = s.row) => {
   slim(what);
 };
 
+must(!$$('.tabs').length, 'small words above a picture'); for (const p of $$('main .tells p:not(.nojs)')) must(p.closest('.shut') || p.getBoundingClientRect().height > 10 && getComputedStyle(p).visibility === 'visible', 'hidden until a press: ' + p.textContent.slice(0, 60));
 const held = (s) => { const r = b(s, 'pic').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, ptr = (el, type, x, y) => el.dispatchEvent(new PointerEvent(type, { pointerId: 7, bubbles: true, isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y }));
 const drag = async (el, dx, dy) => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; ptr(el, 'pointerdown', x, y); for (let k = 1; k <= 8; k++) { ptr(el, 'pointermove', x + dx * k / 8, y + dy * k / 8); await wait(12); } ptr(el, 'pointerup', x + dx, y + dy); await wait(60); };
 const hushed = () => { for (const a of on) a.pause(); };
@@ -75,9 +76,9 @@ if (does('demo')) { // by themselves, silently; and on a phone the picture and i
   for (const s of scenes.filter((x) => !['doing', 'cold'].includes(x.box.dataset.scene))) { const k = s.box.dataset.scene; heard.length = 0; await see(s); await until(() => (k === 'want' ? s.at : k === 'grow' ? s.far === 1 : s.done), name_(s) + ' does nothing by itself', 20000); must(!heard.length, name_(s) + ' makes a sound by itself'); n++; }
 }
 if (does('list')) {
-  const F = READ.FIELD, ids = F.words.map((w) => w.id).sort().join(); document.getElementById('words').scrollIntoView(); for (const t of $$('#field-tabs button')) { t.click(); await wait(750); must($$('#field .card').map((c) => c.dataset.w).sort().join() === ids, t.textContent + ': words are missing'); must(F.by === t.dataset.k, 'the order does not change'); slim(t.textContent); await shot('field-' + t.dataset.k); }
-  for (const w of F.words) { const c = F.card[w.id]; must(c.textContent.includes(w.of[0].yo) && c.textContent.includes(w.of[1].yo) && c.textContent.includes(w.en), w.yo + ': its parts are not in sight'); await order(w.say ? [w.say] : w.of.map((q) => q.say).filter(Boolean), () => c.click(), 'the card ' + w.yo); must(document.querySelector('#field .opened').textContent.includes(w.of[1].yo), w.yo + ' does not open'); n++; }
-  F.sort('thing'); F.show(F.words.find((w) => w.yo === 'pòwe'.normalize('NFC'))); $$('.opened button.piece')[0].click(); await wait(900); must(F.by === 'verb' && document.querySelector('#field section.lit .wordlist').children.length === 7, 'the other words with pa are not found');
+  const F = READ.FIELD, ids = F.words.map((w) => w.id).sort().join(); document.getElementById('words').scrollIntoView(); for (const how of ['verb', 'thing']) { must($$('.card', F.root[how]).map((c) => c.dataset.w).sort().join() === ids, how + ': words are missing'); F.root[how].scrollIntoView(); slim(how); await shot('field-' + how); }
+  for (const how of ['verb', 'thing']) for (const w of F.words) { const c = F.card[how][w.id]; must(c.textContent.includes(w.of[0].yo) && c.textContent.includes(w.of[1].yo) && c.textContent.includes(w.en), w.yo + ': its parts are not in sight'); await order(w.say ? [w.say] : w.of.map((q) => q.say).filter(Boolean), () => c.click(), 'the card ' + w.yo); must(document.querySelector('.field .opened').textContent.includes(w.of[1].yo), w.yo + ' does not open'); n++; }
+  F.show(F.words.find((w) => w.yo === 'pòwe'.normalize('NFC')), 'thing'); $$('.opened button.piece')[0].click(); await wait(900); must(document.querySelector('.field[data-by=verb] section.lit .wordlist').children.length === 7, 'the other words with pa are not found');
   const [s] = kind('cold'); await see(s); for (let i = 0; i < 8; i++) { const w = D.cold[s.want], key = s.want, wrong = s.keys.find((k) => k !== key), seen = s.all.filter((k) => b(s, 'p-' + k) && !b(s, 'p-' + k).hidden); must(s.keys.length === 4 && s.keys.includes(key) && seen.length === 4, 'not four pictures: ' + seen); await order([], () => b(s, 'p-' + wrong).click(), 'a wrong picture'); must(!s.right && s.says.textContent.includes(D.cold[wrong].en), 'a wrong picture is taken'); await order(w.say ? [w.say] : w.of.map((p) => p.say).filter(Boolean), () => b(s, 'p-' + key).click(), w.yo); must(s.right && s.says.textContent.startsWith('Yes') && !s.next.hidden, w.yo + ' is not taken'); await shot('cold-' + key); s.next.click(); await wait(200); n++; } must(!s.done.size, 'it does not begin again');
 }
 // ---- the reader does a thing, and then the words are said
@@ -88,7 +89,7 @@ const pull = async (s, far = 1) => { await see(s); const el = b(s, 'pic'), p = s
 const whole = async (s, what) => { await until(() => s.val('j') > .99, what + ': the boards become one word', 9000); await until(() => b(s, 'made') && !b(s, 'made').hidden, what + ': the made word is painted', 1500); must(b(s, 'made') && !b(s, 'made').hidden && b(s, 'made').getAttribute('aria-label').startsWith(s.row.made), what + ': the word that was made'); };
 for (const s of kind('moments')) {
   if (!does(HALF[s.box.dataset.key.split('-')[0]])) continue;
-  await see(s); const key = s.box.dataset.key, pick = (i) => (s.tabs[i] ? s.tabs[i].click() : s.choose(i));
+  await see(s); const key = s.box.dataset.key + (s.box.dataset.i ?? ''), pick = (i) => s.choose(i);
   for (const i of s.list.keys()) {
     const m = s.list[i], what = `${key}, ${m.pic}`; pick(i); await wait(120); must(s.m === i && !s.done, what + ' does not begin at the beginning'); if (s.tells.length > 1) must(s.tells[i].classList.contains('on'), 'the words under the picture do not change');
     const shown = (n) => b(s, 'b' + n) && !b(s, 'b' + n).hidden; if (m.shut) must(!shown(0) && getComputedStyle(s.tells[i]).visibility === 'hidden', what + ' gives the answer away'); if (m.blank !== undefined) must(!shown(m.blank), what + ' shows the word before it is true');

@@ -132,6 +132,55 @@
    },
    "how": "Oil begins with “e”. This is the seller whom nobody in white sits beside."
   },
+  "adire": {
+   "yo": "àdìrẹ",
+   "en": "tied and dyed cloth",
+   "of": [
+    {
+     "yo": "à",
+     "en": ""
+    },
+    {
+     "yo": "dì",
+     "en": "tie"
+    },
+    {
+     "yo": "rẹ",
+     "en": "dye"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "{à} in front makes the two verbs into the name of a thing."
+  },
+  "laro": {
+   "yo": "laró",
+   "en": "owns indigo",
+   "of": [
+    {
+     "yo": "ni",
+     "en": "own"
+    },
+    {
+     "yo": "aró",
+     "en": "indigo dye"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "This {ni} is “to own”. Its “i” drops out, and its “n” becomes “l”."
+  },
   "alawo": {
    "yo": "aláwọ̀",
    "en": "having the colour",
@@ -768,11 +817,37 @@
      "say": "cut:55280e75:4-4"
     }
    ]
+  },
+  "more": {
+   "en": "It has got darker.",
+   "words": [
+    {
+     "yo": "Ó",
+     "en": "it"
+    },
+    {
+     "yo": "ti",
+     "en": "has"
+    },
+    {
+     "yo": "dúdú",
+     "en": "got dark"
+    },
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "i",
+     "en": "it"
+    }
+   ]
   }
  },
  "wear": [
   {
    "key": "dudu",
+   "t": "dúdú",
    "row": {
     "en": "a dark cloth",
     "words": [
@@ -791,6 +866,7 @@
   },
   {
    "key": "ewe",
+   "t": "Green",
    "row": {
     "en": "a green cloth",
     "words": [
@@ -813,6 +889,7 @@
   },
   {
    "key": "orun",
+   "t": "Sky blue",
    "row": {
     "en": "a sky-blue cloth",
     "words": [
@@ -1194,6 +1271,63 @@
       {
        "yo": "láúláú",
        "en": "very"
+      }
+     ]
+    }
+   }
+  ],
+  "sheet": [
+   {
+    "pic": "sheet",
+    "act": "Unfold the sheet",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Everybody may ask for cheaper dyeing,",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "yẹ",
+       "en": "suits"
+      },
+      {
+       "yo": "ẹni",
+       "en": "person"
+      },
+      {
+       "yo": "gbogbo",
+       "en": "every"
+      },
+      {
+       "yo": "kó",
+       "en": "that they"
+      },
+      {
+       "yo": "dínwó",
+       "en": "lower the price"
+      },
+      {
+       "yo": "aró",
+       "en": "indigo"
+      }
+     ]
+    },
+    "then": {
+     "en": "but not somebody who wets the bed.",
+     "words": [
+      {
+       "yo": "kò",
+       "en": "not"
+      },
+      {
+       "yo": "yẹ",
+       "en": "suits"
+      },
+      {
+       "yo": "atọ̀ọ́lé",
+       "en": "bed-wetter"
       }
      ]
     }

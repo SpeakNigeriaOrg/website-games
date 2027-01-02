@@ -86,7 +86,7 @@ const LONG = [
   ['you, to several people or to somebody older', '{ẹ}', '{ẹ̀yin}', '{ẹ̀yin lẹ}', '{Ẹ̀yin lẹ ń kọrin yẹn, àbí?}', 'You are the ones singing that, aren’t you?'],
   ['they, or somebody older', '{wọ́n}', '{àwọn}', '{àwọn ni wọ́n}', '{Àwọn ni wọ́n gbé e jáde fún wa.}', 'They are the ones who brought it out for us.']];
 const table = `<div class="answer long"><p class="cols"><span>with a verb</span><span>alone, in front</span><span>with ni</span></p>
-${LONG.map(([en, a, b, c, ex, tr]) => `<details><summary><i>${en}</i><span>${prose(a)}</span><span>${prose(b)}</span><span>${prose(c)}</span></summary><p>${prose(ex)} ${tr}</p></details>`).join('\n')}</div>`;
+${LONG.map(([en, a, b, c, ex, tr]) => `<details open><summary><i>${en}</i><span>${prose(a)}</span><span>${prose(b)}</span><span>${prose(c)}</span></summary><p>${prose(ex)} ${tr}</p></details>`).join('\n')}</div>`;
 const PAGE = [
   { part: 1, h: 'It was, it wasn’t: {ni} and {kọ́}' },
   { id: 'not', before: ['Kẹ́hìndé is speaking, so {èmi}, “me”, is Kẹ́hìndé. Put {ni} behind the one who did it and {kọ́} behind the one who didn’t, and see where everybody looks.'], at: [look('signs', '', 'Two names, and ni or kọ́ to put behind each of them'), plainly(NAMES)], after: [
@@ -100,13 +100,13 @@ const PAGE = [
     '{Mo ń fọṣọ} is “I am washing clothes”. Here {ni} stands behind the whole sentence, and it says: this is what it is, there is nothing more to know. People end a sentence in this way when they explain themselves, and so do people who have something to hide.',
     'Then Táíwò blames the goat. But the goat is tied up, and its rope does not reach half way to the tree where the pot stood.',
     'Màmá also puts {ni} behind a whole sentence, but hers is a question. Is that what you think I am? Listen for it at the end of a question from your own mother.',
-    'It can be friendly too. [[Ǹlẹ́, ṣé àlàáfíà ni?|ex:5c310a40]] Hello, is all well?'], q: 'The washing is from Rowlands. Màmá’s question was written for the OpenSLR collection of Yorùbá speech (SLR86, CC BY-SA 4.0). The English is ours.' },
+    'It can be friendly too. [[Ǹlẹ́, ṣé àlàáfíà ni?|ex:5c310a40]] Hello, is all well? <a href="../greetings/#part-8">You answer with the same words.</a>'], q: 'The washing is from Rowlands. Màmá’s question was written for the OpenSLR collection of Yorùbá speech (SLR86, CC BY-SA 4.0). The English is ours.' },
 
   { part: 3, h: 'It was me: {èmi}, and why not {mo}', p: ['The goat could not have done it, and Táíwò knows that Màmá knows.'] },
   { id: 'me', at: [tale('me')], after: ['You know {mo} for “I”. {Mo} always needs a verb right after it, as in {mo fọ́}, “I broke”. In front of {ni} there is no verb, so “I” has to be a word that can stand alone: {èmi}. Each of these small words has a long partner.'] },
-  { id: 'names', h: 'I, you, she, we, they', before: ['Touch a row to see a sentence with it.'], at: [table] },
+  { id: 'names', h: 'I, you, she, we, they', before: ['Touch a row to see a sentence with it. <a href="../family-words/#part-3">For one older person you say {wọ́n}, “they”.</a>'], at: [table] },
   { id: 'joins', h: '{ló} is {ni} and {ó}', before: ['Many people would say {Èmi ló fọ́ ọ}. It means the same as {Èmi ni mo fọ́ ọ}.'], at: [grows(G, 'lo3', 'lo2')], after: [
-    'The same happens in {àwa la} and {ẹ̀yin lẹ}. Before {mo} and {wọ́n} nothing happens, because they do not begin with a vowel.',
+    'The same happens in {àwa la} and {ẹ̀yin lẹ}. Before {mo} and {wọ́n} nothing happens, because <a href="../joining/#idea">they do not begin with a vowel</a>.',
     'Elsewhere {ó} means “he” or “she”. Here it only keeps the place in front of the verb, and that is why it can follow “I”, or a whole crowd: {Gbogbo wọn ló pàtẹ́wọ́.} They all clapped.'] },
   { id: 'snake', h: 'It was the snake: {ni ó} in books', before: ['Táíwò was not the first to blame an animal. In the Bible God asks the man and the woman in the garden what they have done.'], at: [tale('garden')], after: ['{Ejò ni} is built like Táíwò’s {Ewúrẹ́ ni}. In books you will often see {ni ó} written out as it is here. When people speak you hear {ló}.'], q: 'The sentences about the pot are from Rowlands. The snake is in Genesis 3:13, in Biblica’s open Yorùbá Bible (CC BY-SA 4.0), and so is “He is the one who made it”. The sentences for “we”, “you” and “they” are from the OpenSLR collection and from people writing online. The English is ours.' },
 
@@ -131,7 +131,7 @@ const PAGE = [
   { part: 7, h: 'Saying the verb twice: {fífọ́} … {fọ́}', p: ['Màmá and Táíwò have both stopped talking. Grandmother has watched all of it from her stool, and now she takes an egg from under the chicken beside her.'] },
   { id: 'verb', at: [tale('egg')], after: ['It is a proverb about things that were said and cannot be unsaid. {Ẹyin} is eggs, {ọ̀rọ̀} is words, and between them is {ni} again, now only an “l”.'] },
   { id: 'copies', h: 'How {fífọ́} is made', before: ['You know {fọ́}: it is what happened to the pot. Grandmother says it twice. {Fífọ́} is “breaking”, and it goes to the front as a noun, like Táíwò or the goat.'], at: [grows(G, 'fifo')], after: [
-    'Then {fọ́} comes again in its own place, because a sentence needs its verb: breaking is what it does.',
+    'Then {fọ́} comes again in its own place, because a sentence needs its verb: breaking is what it does. <a href="../describing/#forms">“Tall” and “hard” also have a form like {fífọ́}.</a>',
     'No egg ever does anything else. Everybody knows that, and she says it firmly, as Màmá did. You say the verb twice when there is no doubt at all.',
     'It works for something that is slow as well:'] },
   { id: 'papa', verse: ['Pípẹ́ ni yó pẹ̀ẹ́, akólòlò á pe baba.', 'It may take long, but the stammerer will say “Papa”.'], after: [
@@ -150,18 +150,18 @@ const PAGE = [
   { id: 'niyi', h: '{nìyí} is {ni} and {èyí}', at: [grows(G, 'niyi')] },
   { id: 'praise', h: 'How people answer praise', before: [
     'The visitor looks at the clean shirts and at Táíwò’s wet arms, and she tells him that he is a good child. Nobody mentions the pot. Then she turns to Màmá and says how well she has brought him up. Màmá answers {Èmi náà kọ́, Ọlọ́run Ọba ni.} It isn’t my doing, it is God the King.',
-    'Kẹ́hìndé began the morning with {Èmi kọ́}, to get rid of blame. Màmá says it with one more word, {náà}, “either”, to hand on praise.'], q: '{Ọmọ rere ni ẹ́} is the first half of a sentence in the OpenSLR collection. Màmá’s answer is how several people answer praise online. The question at the gate and the sentence about the book came from a Yorùbá speaker.' },
+    'Kẹ́hìndé began the morning with {Èmi kọ́}, to get rid of blame. Màmá says it with one more word, {náà}, “either”, to hand on praise. <a href="../thank-you-2/#part-4">When somebody thanks you, you can also say that it was not much.</a>'], q: '{Ọmọ rere ni ẹ́} is the first half of a sentence in the OpenSLR collection. Màmá’s answer is how several people answer praise online. The question at the gate and the sentence about the book came from a Yorùbá speaker.' },
 
   { part: 10, h: 'Is there a {ni} in your name?', p: ['The visitor asks the girl on the step for her name. Her hair is finished, and she writes it in the wet earth where the pot stood.'] },
   { id: 'name', at: [look('tale', 'name')], after: ['Her name is a whole sentence. So are {Ọmọlọlá} and {Tolúwanimí}:'] },
   { id: 'open', at: [grows(G, 'omolara', 'omolola', 'toluwa')], after: [
     'In the first two, {ni} has lost its “i” and turned to “l” before a vowel, as in {ló}. In the third, {mí} does not begin with a vowel, so {ni} is still whole in the middle of the name.',
-    'What the parents put first is what they wanted to speak about. In {Ọmọlará} that is the child, and the rest of the name says what a child is to them.',
+    'What the parents put first is what they wanted to speak about. In {Ọmọlará} that is the child, and the rest of the name says what a child is to them. <a href="../family-words/#part-6">Kẹ́hìndé and Táíwò are named for the order in which they were born.</a>',
     'Some names have an “l” in the same place and say something else. {Ògúnlẹ́yẹ} has {ní}, “to have”, with a high voice: Ògún has honour. So if you think that there is a {ni} in your own name, ask somebody at home what it says and why they chose it.'], q: 'The first two names, and Ògúnlẹ́yẹ, are taken apart in S. O. Hassan’s study of Yorùbá names (<i>Fountain University Journal of Arts and Humanities</i>, 2025), the third in one by G. Fakuade, J. Friday-Otun and H. Adeosun (<i>Sociolinguistic Studies</i>).' },
 
   { part: 11, h: 'Practice: answer what was asked' },
   { id: 'turn', h: 'It’s my turn', before: ['It is evening, and Grandmother is giving out the rice.'], at: [choose('turn'), '<div class="answer"><p class="nikan" id="turn-says" aria-live="polite"></p></div>'], after: ['{Kàn} is “to touch” or “to reach”: the turn has reached me.'] },
-  { id: 'lamp', h: 'Bring each word to the front', before: ['Kẹ́hìndé has been to the market. Pull the lamp over her, over the cloth or over the market.'], at: [look('lamp', '', 'Kẹ́hìndé, a cloth and a market, with a lamp that you can pull along'), plainly(LAMP)], after: ['Listen to “bought”. It is {ra} when the thing she bought comes right behind it. When the cloth has gone to the front, you hear the verb’s own low voice again: {rà}.'] },
+  { id: 'lamp', h: 'Bring each word to the front', before: ['Kẹ́hìndé has been to the market. Pull the lamp over her, over the cloth or over the market.'], at: [look('lamp', '', 'Kẹ́hìndé, a cloth and a market, with a lamp that you can pull along'), plainly(LAMP)], after: ['Listen to “bought”. It is {ra} when the thing she bought comes right behind it. When the cloth has gone to the front, you hear the verb’s own low voice again: {rà}. <a href="../cooking/#part-2">The verbs for cooking rise and fall in the same way.</a>'] },
   { id: 'gate', h: 'Three questions, without English', before: ['Both answers are true. Only one of them answers the question.'], at: [look('gate', '', 'A picture, and a question about it'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo"></button><button type="button" lang="yo"></button></div><p class="nikan" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`], after: ['Then try it at home. When somebody calls through the door, or asks who finished the milk, answer with one word and {ni}.'], q: 'We made the market sentences, Màmá’s two sentences about buying the pot, and {Ọmọ mi nìyí} ourselves, after sentences in Rowlands and from a speaker. Most of the sentences on this page have no recording yet.' }
 ];
 const TOC = [['It was, it wasn’t: {ni} and {kọ́}', 'The pot'], ['Explaining yourself: {ni} at the end of a sentence', 'Excuses'], ['It was me: {èmi}, and why not {mo}', 'It was me'], ['When and where can come first too', 'When'], ['“Hair? Heaven!” Teasing with {kọ́} and {ni}', 'Teasing'], ['Saying firmly what everybody already knows', 'Firmly'], ['Saying the verb twice: {fífọ́} … {fọ́}', 'Verbs'], ['Not every, not all: {gbogbo} … {kọ́}', 'Not all'], ['Who is it? It’s me. This is my child.', 'Visitor'], ['Is there a {ni} in your name?', 'Names'], ['Practice: answer what was asked', 'Practice']];

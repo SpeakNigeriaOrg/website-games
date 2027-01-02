@@ -67,7 +67,7 @@ class Joined extends Space {
 const held = (v) => ({ from: v, v, t0: 0, ms: 1 });
 /** one picture at a time, in which the reader does the thing that the words say. A finger does it by pulling, a touch or a key does it by itself */
 class Moments extends Joined {
-  init() { this.list = D.moments[this.box.dataset.key]; this.root = this.box.closest('.moments'); this.tabs = [...this.root.querySelectorAll('.tabs button')]; this.tells = [...this.root.querySelectorAll('.tells > div')]; this.tabs.forEach((b, i) => { b.onclick = () => { hush(); this.choose(i); }; }); this.fresh(0); }
+  init() { const { key, i } = this.box.dataset; this.list = i === undefined ? D.moments[key] : [D.moments[key][+i]]; this.root = this.box.closest('.moments'); this.tabs = [...this.root.querySelectorAll('.tabs button')]; this.tells = [...this.root.querySelectorAll('.tells > div')]; this.tabs.forEach((b, i) => { b.onclick = () => { hush(); this.choose(i); }; }); this.fresh(0); }
   get cur() { return this.list[this.m]; } get pic() { return PIC[this.cur.pic]; }
   fresh(i) { this.m = i; this.row = this.cur.row; this.done = this.after = this.went = false; this.on = null; this.mine = {}; this.anim.u = held(0); this.anim.fade = held(0); this.anim.j = held(this.cur.whole ? 1 : 0); this.mist = this.marks = null; this.root.classList.toggle('shut', !!this.cur.shut); }
   blank(m) { return !this.done && (this.cur.shut || this.cur.blank === m && this.val('u') < .97 || this.cur.takes === m && this.val('u') > .4); }

@@ -1,0 +1,9 @@
+/* what this page adds to ../greetings/page.css */
+.look button[data-t=pull] { cursor: grab; } .look button[data-t=pull]:active { cursor: grabbing; }
+#set-says { min-height: 1.6em; }
+.answer.said p { min-height: 4.2em; margin: 8px 0; }
+.quick p { margin: 6px 0 0; } .quick a { min-height: 44px; display: inline-flex; align-items: center; }
+.ask { padding-bottom: 0; } .ask .aloud { font-size: 1.375rem; margin: .1em 0; color: #a3281f; } .ask p, .ask p + p { display: inline-block; margin: 0 14px 0 0; }
+.pairs table { width: 100%; border-collapse: collapse; } .pairs th { text-align: left; font-weight: 400; } .pairs td, .pairs th { padding: .45rem .6rem .45rem 0; vertical-align: top; } .pairs td { font-size: 1.25rem; } .pairs small { display: block; font-size: 1rem; } .names.pairs { columns: auto; display: block; max-width: 640px; }
+.grows { display: grid; grid-template-columns: 1fr; gap: 14px 20px; max-width: 1000px; margin: 0 auto; } .grows > * { min-width: 0; } .grows .look { width: 100%; margin: 0; }
+@media (min-width: 760px) { .grows { grid-template-columns: 1fr 1fr; } .grows > :only-child { grid-column: 1 / -1; width: 500px; max-width: 100%; margin: 0 auto; } }

@@ -44,22 +44,23 @@ const boards = async (s, act, what, next = s.row) => {
   slim(what);
 };
 
+must(!$$('.tabs').length, 'small words above a picture'); for (const p of $$('main .tells p:not(.nojs)')) must(p.closest('.shut') || p.getBoundingClientRect().height > 10 && getComputedStyle(p).visibility === 'visible', 'hidden until a press: ' + p.textContent.slice(0, 60));
 const held = (s) => { const r = b(s, 'pic').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, ptr = (el, type, x, y) => el.dispatchEvent(new PointerEvent(type, { pointerId: 7, bubbles: true, isPrimary: true, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y }));
 const drag = async (el, dx, dy) => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; ptr(el, 'pointerdown', x, y); for (let k = 1; k <= 8; k++) { ptr(el, 'pointermove', x + dx * k / 8, y + dy * k / 8); await wait(12); } ptr(el, 'pointerup', x + dx, y + dy); await wait(60); };
 const hushed = () => { for (const a of on) a.pause(); };
 const trees = Object.fromEntries(kind('tree').map((s) => [s.mode, s])), reach = (s, id) => { const r = b(s, id).getBoundingClientRect(), box = s.box.getBoundingClientRect(); must(r.width >= 40 && r.height >= 40 && r.left >= box.left - 1 && r.right <= box.right + 1, id + ' cannot be touched'); };
 if (does('top')) {
   const s = trees.touch; window.scrollTo(0, 0); await wait(100);
-  for (const [id, k] of Object.entries(D.kin)) { reach(s, 'k-' + id); await order(row(k.row), () => b(s, 'k-' + id).click(), k.is); must(s.at === id && s.row === k.row && $$('#touch-tells > div.on')[0]?.dataset.k === id, k.is + ' is not shown'); await wait(500); await shot('touch-' + id); slim(k.is); n++; }
+  for (const [id, k] of Object.entries(D.kin)) { reach(s, 'k-' + id); await order(row(k.row), () => b(s, 'k-' + id).click(), k.is); must(s.at === id && s.row === k.row && (!$$('#touch-tells > div').some((d) => d.dataset.k === id) || $$('#touch-tells > div.on')[0]?.dataset.k === id), k.is + ' is not shown'); await wait(500); await shot('touch-' + id); slim(k.is); n++; }
   for (const s of kind('line')) { await see(s); const d = D[s.box.dataset.of], bride = s.bride, most = bride ? 6 : 5, name_ = s.box.dataset.of; s.move(0); await wait(100); hushed();
     for (let m = 0; m < most; m++) { if (m) { hushed(); b(s, 'mover').click(); await wait(60); } must(s.n === m, 'the light does not go on'); for (let i = 0; i < 5; i++) { const key = bride ? (i < m ? 'before' : 'after') : i < m ? 'before' : i > m ? 'after' : 'me'; await wait(40); hushed(); if (key === 'me') { await order([], () => b(s, 'c' + i).click(), 'me'); continue; } await order(row(d.rows[key]), () => b(s, 'c' + i).click(), `${name_} ${m}, child ${i}`); must(s.row === d.rows[key] && $$(`#${name_}-tells > div.on`)[0]?.dataset.k === key, 'the wrong word'); must(b(s, 'c' + i).getAttribute('aria-label').includes(d.tags[key]), 'the wrong name above the child'); n++; } await shot(`line-${name_}-${m}`); }
     // pulled by hand from one end to the other: silent on the way, and it speaks when it is let go
     s.move(0); await wait(700); hushed(); heard.length = 0; const el = b(s, 'mover'), q = el.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, far = (most - 1) * s.step5 * s.k, seen = new Set(); ptr(el, 'pointerdown', x, y); for (let i = 1; i <= 30; i++) { ptr(el, 'pointermove', x + far * i / 30, y); seen.add(s.n); await wait(16); } must(!heard.length, 'it speaks on the way'); ptr(el, 'pointerup', x + far, y); must(seen.size === most && s.n === most - 1, 'it does not pass every place'); if (row(s.row).length) await until(() => heard.length, 'it speaks when it is let go', 5000); hushed(); n++; }
 }
 if (does('trees')) {
-  { const s = trees.build, press = (k) => $$(`#build-choices [data-of="${k[0]}"][data-k="${k[1]}"]`)[0]; await see(s);
-    for (const id of D.build) { press(['side', id[0]]).click(); press(['age', id[1]]).click(); await order(row(D.kin[id].row), () => press(['sex', id[2]]).click(), D.kin[id].is); must(s.at === id && $$('#build-choices [aria-pressed="true"]').length === 3 && $$('#build-tells > div.on')[0]?.dataset.k === id, D.kin[id].is + ' does not step forward'); await wait(500); await shot('build-' + id); n++; }
-    b(s, 'k-fyw').click(); must($$('#build-choices [aria-pressed="true"]').map((x) => x.dataset.k).join('') === 'yfw', 'the choices do not follow the person who was touched'); hushed(); }
+  { const s = trees.build, pick = (m, c) => b(s, 'n' + m + c).click(); await see(s);
+    for (const id of D.build) { for (const m of [0, 1, 2]) reach(s, 'n' + m + id[m]); pick(0, id[0]); pick(1, id[1]); await order(row(D.kin[id].row), () => pick(2, id[2]), D.kin[id].is); must(s.at === id && $$('#build-tells > div.on')[0]?.dataset.k === id, D.kin[id].is + ' does not step forward'); must([0, 1, 2].every((m) => b(s, 'n' + m + id[m]).getAttribute('aria-label').endsWith('chosen')), 'the boards do not show who it is'); await wait(500); await shot('build-' + id); n++; }
+    b(s, 'k-fyw').click(); must(s.at === 'fyw', 'somebody in the picture cannot be touched'); hushed(); }
   { const s = trees.find; await see(s); for (let i = 0; i < D.find.length; i++) { const want = D.find[i]; must(s.want === want && !s.right, 'the wrong round'); hushed(); const wrong = D.find[(i + 3) % D.find.length]; b(s, 'k-' + wrong).click(); must(!s.right && s.says.textContent.includes(D.kin[wrong].is) && s.more.hidden, 'a wrong person is taken'); await wait(60); await order(row(D.kin[want].row), () => b(s, 'k-' + want).click(), D.kin[want].is); must(s.right && s.says.textContent.startsWith('Yes') && !s.more.hidden, D.kin[want].is + ' is not taken'); if (i % 3 === 0) { await wait(900); await shot('find-' + want); } s.more.click(); await wait(120); n++; } must(s.i === 0, 'it does not begin again'); hushed(); }
 }
 // ---- the reader does a thing, and then the words are said
@@ -70,7 +71,7 @@ const pull = async (s, far = 1) => { await see(s); const el = b(s, 'pic'), p = s
 const whole = async (s, what) => { await until(() => s.val('j') > .99, what + ': the boards become one word', 9000); await until(() => b(s, 'made') && !b(s, 'made').hidden, what + ': the made word is painted', 1500); must(b(s, 'made') && !b(s, 'made').hidden && b(s, 'made').getAttribute('aria-label').startsWith(s.row.made), what + ': the word that was made'); };
 for (const s of kind('moments')) {
   if (!does(HALF[s.box.dataset.key])) continue;
-  await see(s); const key = s.box.dataset.key, pick = (i) => (s.tabs[i] ? s.tabs[i].click() : s.choose(i));
+  await see(s); const key = s.box.dataset.key + (s.box.dataset.i ?? ''), pick = (i) => s.choose(i);
   for (const i of s.list.keys()) {
     const m = s.list[i], what = `${key}, ${m.pic}`; pick(i); await wait(120); must(s.m === i && !s.done, what + ' does not begin at the beginning'); if (s.tells.length > 1) must(s.tells[i].classList.contains('on'), 'the words under the picture do not change');
     const shown = (n) => b(s, 'b' + n) && !b(s, 'b' + n).hidden; if (m.shut) must(!shown(0) && getComputedStyle(s.tells[i]).visibility === 'hidden', what + ' gives the answer away'); if (m.blank !== undefined) must(!shown(m.blank), what + ' shows the word before it is true');

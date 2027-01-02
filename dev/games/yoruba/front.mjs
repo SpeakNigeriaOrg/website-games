@@ -12,11 +12,12 @@ const HERE = import.meta.dirname, G = [
     ['eating', 'Food', 'Whoever is there is called to the food. What to say, what they answer, and who wants what.', 1],
     ['cooking', 'Cooking', 'Pound it, press it, stir it or fry it. The dish decides which word you need.', 1],
     ['at-home', 'House and home', 'Come home with Father, answer the door and put things away: to a place, and at a place.', 1],
-    ['days', 'Days and time', 'Yesterday and tomorrow, the days of the week and the clock.']]],
+    ['days', 'Which day?', 'See you tomorrow, on Friday or next week, and why a baby is named on the eighth day.', 1],
+    ['telling-time', 'What time is it?', 'Three in the afternoon or three at night. Read the clock, and arrange a call to Lagos.', 1]]],
   ['The world around you', 'Name what you see, count it and say what it is like.', [
-    ['creatures', 'Animals', 'Many of their names say where an animal lives or what it does.'],
+    ['creatures', 'Animals', 'Hear their names, then meet them in a ring game, a riddle, a few proverbs and a fight at the market.', 1],
     ['in-colour', 'Colours', 'Say “my red cloth” and “a blue car”, dye white cloth until it is dúdú, and find out why a ripe plantain and a red cloth share a word.', 1],
-    ['counting', 'Numbers', 'Counting up, counting back from twenty, prices and ages.'],
+    ['counting', 'Numbers', 'One to ten with anything you can count, prices, ages, and why the mother counts and then the child.', 1],
     ['describing', 'Describing things', 'Small, big, too big, taller than, and which one you mean.', 1]]],
   ['How sentences work', 'Each of these explains one pattern that you will hear every day.', [
     ['after-the-verb', 'Verbs made of two words', 'Why “eat” is longer when you are just hungry than when you ask for yam.', 1],

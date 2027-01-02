@@ -1,0 +1,1222 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "history": {
+  "iseju": {
+   "yo": "ìṣẹ́jú",
+   "en": "minute",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "ṣẹ́jú",
+     "en": "to blink"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "With {ì} in front, a verb can become the name of a thing. A minute is a blink."
+  },
+  "lale": {
+   "yo": "lálẹ́",
+   "en": "at night",
+   "say": "kit:lale_at_night",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "alẹ́",
+     "en": "night",
+     "say": "kit:ale_evening"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "The “í” of {ní} drops out, and its high tone moves to the “a”. The “n” turns into “l”."
+  },
+  "laaro": {
+   "yo": "láàárọ̀",
+   "en": "in the morning",
+   "of": [
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "àárọ̀",
+     "en": "morning"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    3,
+    4,
+    5
+   ],
+   "marks": {
+    "1": 1,
+    "2": 2
+   },
+   "how": "The high tone of {ní} takes the place of the low tone at the beginning of {àárọ̀}. The low tone moves on to the next vowel."
+  },
+  "idaji": {
+   "yo": "ìdájí",
+   "en": "before dawn",
+   "of": [
+    {
+     "yo": "ì",
+     "en": ""
+    },
+    {
+     "yo": "dá",
+     "en": "alone"
+    },
+    {
+     "yo": "jí",
+     "en": "to wake up"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "In the last dark part of the night, somebody who wakes up is awake alone."
+  },
+  "ojumo": {
+   "yo": "ojúmọ́",
+   "en": "daybreak, day",
+   "of": [
+    {
+     "yo": "ojú",
+     "en": "face",
+     "say": "kit:oju_eye"
+    },
+    {
+     "yo": "mọ́",
+     "en": "to be clean",
+     "say": "kit:mo_clean"
+    }
+   ],
+   "keep": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "marks": {},
+   "how": "At daybreak the face of the day becomes clean."
+  }
+ },
+ "say": {
+  "kit:ni_to_be": {
+   "yo": "ni",
+   "audio": "audio/788e9071-df8c-4ad5-be5d-bfdbc086117e.mp3"
+  },
+  "kit:ojo_day": {
+   "yo": "ọjọ́",
+   "audio": "audio/f178023b-420c-4530-b9f0-89ceb28618b3.mp3"
+  },
+  "ex:7cc1c3b4": {
+   "yo": "Àgbẹ̀ náà lọ sí oko rẹ̀ ní òwúrọ̀.",
+   "en": "The farmer went to his farm in the morning.",
+   "audio": "audio/ex-7cc1c3b4-9f1f-42b2-b861-957145182ea8.mp3",
+   "at": [
+    0.01,
+    0.46,
+    0.79,
+    0.95,
+    1.34,
+    1.79,
+    1.93,
+    2.44
+   ],
+   "end": 3.44
+  },
+  "ex:b2cc02bb": {
+   "yo": "Oòrùn máa ń gbóná ní ọ̀sán.",
+   "en": "The sun is usually hot in the afternoon.",
+   "audio": "audio/ex-b2cc02bb-496f-4c62-a68b-1e1cb3382a7d.mp3",
+   "at": [
+    0.01,
+    0.54,
+    0.67,
+    0.73,
+    1.21,
+    1.34
+   ],
+   "end": 1.98
+  },
+  "kit:ro_soft": {
+   "yo": "rọ̀",
+   "audio": "audio/d93c782c-ca7c-4280-805d-7e7be16aef3f.mp3"
+  },
+  "ex:e5e8300a": {
+   "yo": "Bàbá dé ilé ní alẹ́.",
+   "en": "Father arrived home at night.",
+   "audio": "audio/ex-e5e8300a-010d-45bf-9a84-bddf8129fb24.mp3",
+   "at": [
+    0.01,
+    0.58,
+    0.91,
+    1.23,
+    1.44
+   ],
+   "end": 1.96
+  },
+  "ex:a8d2c7a3": {
+   "yo": "Ajá náà máa ń gbó ní alẹ́.",
+   "en": "The dog is always barking at night.",
+   "audio": "audio/ex-a8d2c7a3-b09f-4962-915f-090c0186e49e.mp3",
+   "at": [
+    0.07,
+    0.5,
+    0.79,
+    1.11,
+    1.19,
+    1.42,
+    1.58
+   ],
+   "end": 2.01
+  },
+  "kit:ana_yesterday": {
+   "yo": "àná",
+   "audio": "audio/b8ead529-628b-4ef7-9a1b-ff7dab9b6288.mp3"
+  },
+  "ex:3b869578": {
+   "yo": "Ó dìmọ́ra arábìnrin rẹ̀ kí ó tó lọ.",
+   "en": "He hugged his sister before leaving.",
+   "audio": "audio/ex-3b869578-35b5-4e87-9102-f4778ecc0cdb.mp3",
+   "at": [
+    0.01,
+    0.06,
+    0.78,
+    1.52,
+    1.78,
+    1.89,
+    2.12,
+    2.35
+   ],
+   "end": 2.54
+  },
+  "ex:88e8cd1e": {
+   "yo": "A rí òṣùmàrè ní òfuurufú lẹ́yìn òjò.",
+   "en": "We saw a rainbow in the sky after the rain.",
+   "audio": "audio/ex-88e8cd1e-8be1-47fa-ab91-aa8ee900d4a9.mp3",
+   "at": [
+    0.01,
+    0.27,
+    0.8,
+    1.79,
+    2.45,
+    3.67,
+    6.37
+   ],
+   "end": 6.64
+  },
+  "kit:ya_ready": {
+   "yo": "yá",
+   "audio": "audio/803b30b8-6db3-46da-86db-3a9a8c9700ac.mp3"
+  },
+  "kit:lale_at_night": {
+   "yo": "lálẹ́",
+   "audio": "audio/00be6119-ac5f-4ee5-97af-af2a82d04db6.mp3"
+  },
+  "kit:ale_evening": {
+   "yo": "alẹ́",
+   "audio": "audio/5f71d316-816d-48e9-a487-cd2af995d52f.mp3"
+  },
+  "kit:oju_eye": {
+   "yo": "ojú",
+   "audio": "audio/a78c5d1d-04f9-40f0-ae11-401e98515da7.mp3"
+  },
+  "kit:mo_clean": {
+   "yo": "mọ́",
+   "audio": "audio/71109592-7727-4f5f-a339-746dfcbeebee.mp3"
+  },
+  "ex:734fb10b": {
+   "yo": "Oòrùn ti bọ̀.",
+   "en": "The sun has set.",
+   "audio": "audio/ex-734fb10b-6eb7-4548-bb26-a8d8d58dbd96.mp3",
+   "at": [
+    0.01,
+    0.68,
+    0.93
+   ],
+   "end": 1.37
+  },
+  "ex:3cf38c14": {
+   "yo": "Jọ̀wọ́, tètè wá.",
+   "en": "Please, come quickly.",
+   "audio": "audio/ex-3cf38c14-a48d-4da1-aa85-3ce854d634e1.mp3",
+   "at": [
+    0.01,
+    0.75,
+    1.18
+   ],
+   "end": 1.85
+  },
+  "ex:dba39001": {
+   "yo": "Yára wá síbí.",
+   "en": "Hurry up and come here.",
+   "audio": "audio/ex-dba39001-39ff-4a39-8348-438f26cac1e1.mp3",
+   "at": [
+    0.01,
+    0.49,
+    0.71
+   ],
+   "end": 1.06
+  }
+ },
+ "clock": [
+  {
+   "en": "It is three o’clock.",
+   "words": [
+    {
+     "yo": "Aago",
+     "en": "clock"
+    },
+    {
+     "yo": "mẹ́ta",
+     "en": "three"
+    },
+    {
+     "yo": "ni",
+     "en": "it is",
+     "say": "kit:ni_to_be"
+    }
+   ]
+  },
+  {
+   "en": "It is ten past three.",
+   "words": [
+    {
+     "yo": "Aago",
+     "en": "clock"
+    },
+    {
+     "yo": "mẹ́ta",
+     "en": "three"
+    },
+    {
+     "yo": "kọjá",
+     "en": "passes"
+    },
+    {
+     "yo": "ìṣẹ́jú",
+     "en": "minute"
+    },
+    {
+     "yo": "mẹ́wàá",
+     "en": "ten"
+    }
+   ]
+  },
+  {
+   "en": "It is half past three.",
+   "words": [
+    {
+     "yo": "Aago",
+     "en": "clock"
+    },
+    {
+     "yo": "mẹ́ta",
+     "en": "three"
+    },
+    {
+     "yo": "ààbọ̀",
+     "en": "half"
+    }
+   ]
+  },
+  {
+   "en": "It is ten to four.",
+   "words": [
+    {
+     "yo": "Aago",
+     "en": "clock"
+    },
+    {
+     "yo": "mẹ́rin",
+     "en": "four"
+    },
+    {
+     "yo": "ku",
+     "en": "short"
+    },
+    {
+     "yo": "ìṣẹ́jú",
+     "en": "minute"
+    },
+    {
+     "yo": "mẹ́wàá",
+     "en": "ten"
+    }
+   ]
+  },
+  {
+   "en": "It is four o’clock.",
+   "words": [
+    {
+     "yo": "Aago",
+     "en": "clock"
+    },
+    {
+     "yo": "mẹ́rin",
+     "en": "four"
+    },
+    {
+     "yo": "ni",
+     "en": "it is",
+     "say": "kit:ni_to_be"
+    }
+   ]
+  }
+ ],
+ "set": [
+  {
+   "at": 210,
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Aago",
+      "en": ""
+     },
+     {
+      "yo": "mẹ́ta",
+      "en": ""
+     },
+     {
+      "yo": "ààbọ̀",
+      "en": ""
+     }
+    ]
+   },
+   "en": "It is half past three."
+  },
+  {
+   "at": 230,
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Aago",
+      "en": ""
+     },
+     {
+      "yo": "mẹ́rin",
+      "en": ""
+     },
+     {
+      "yo": "ku",
+      "en": ""
+     },
+     {
+      "yo": "ìṣẹ́jú",
+      "en": ""
+     },
+     {
+      "yo": "mẹ́wàá",
+      "en": ""
+     }
+    ]
+   },
+   "en": "It is ten to four."
+  },
+  {
+   "at": 250,
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Aago",
+      "en": ""
+     },
+     {
+      "yo": "mẹ́rin",
+      "en": ""
+     },
+     {
+      "yo": "kọjá",
+      "en": ""
+     },
+     {
+      "yo": "ìṣẹ́jú",
+      "en": ""
+     },
+     {
+      "yo": "mẹ́wàá",
+      "en": ""
+     }
+    ]
+   },
+   "en": "It is ten past four."
+  },
+  {
+   "at": 300,
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Aago",
+      "en": ""
+     },
+     {
+      "yo": "márùn-ún",
+      "en": ""
+     },
+     {
+      "yo": "ni",
+      "en": "",
+      "say": "kit:ni_to_be"
+     }
+    ]
+   },
+   "en": "It is five o’clock."
+  },
+  {
+   "at": 330,
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Aago",
+      "en": ""
+     },
+     {
+      "yo": "márùn-ún",
+      "en": ""
+     },
+     {
+      "yo": "ààbọ̀",
+      "en": ""
+     }
+    ]
+   },
+   "en": "It is half past five."
+  },
+  {
+   "at": 350,
+   "row": {
+    "en": "",
+    "words": [
+     {
+      "yo": "Aago",
+      "en": ""
+     },
+     {
+      "yo": "mẹ́fà",
+      "en": ""
+     },
+     {
+      "yo": "ku",
+      "en": ""
+     },
+     {
+      "yo": "ìṣẹ́jú",
+      "en": ""
+     },
+     {
+      "yo": "mẹ́wàá",
+      "en": ""
+     }
+    ]
+   },
+   "en": "It is ten to six."
+  }
+ ],
+ "sky": [
+  {
+   "en": "The farmer went to his farm in the morning.",
+   "words": [
+    {
+     "yo": "Àgbẹ̀",
+     "en": "farmer"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "lọ",
+     "en": "went"
+    },
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "oko",
+     "en": "farm"
+    },
+    {
+     "yo": "rẹ̀",
+     "en": "his"
+    },
+    {
+     "yo": "ní",
+     "en": "in"
+    },
+    {
+     "yo": "òwúrọ̀",
+     "en": "morning"
+    }
+   ],
+   "say": "ex:7cc1c3b4"
+  },
+  {
+   "en": "The sun is usually hot in the afternoon.",
+   "words": [
+    {
+     "yo": "Oòrùn",
+     "en": "sun"
+    },
+    {
+     "yo": "máa",
+     "en": "usually"
+    },
+    {
+     "yo": "ń",
+     "en": "is"
+    },
+    {
+     "yo": "gbóná",
+     "en": "hot"
+    },
+    {
+     "yo": "ní",
+     "en": "in"
+    },
+    {
+     "yo": "ọ̀sán",
+     "en": "afternoon"
+    }
+   ],
+   "say": "ex:b2cc02bb"
+  },
+  {
+   "en": "It is getting late.",
+   "words": [
+    {
+     "yo": "Ọjọ́",
+     "en": "day",
+     "say": "kit:ojo_day"
+    },
+    {
+     "yo": "ti",
+     "en": "has"
+    },
+    {
+     "yo": "rọ̀",
+     "en": "become soft",
+     "say": "kit:ro_soft"
+    }
+   ]
+  },
+  {
+   "en": "Father arrived home in the evening.",
+   "words": [
+    {
+     "yo": "Bàbá",
+     "en": "father"
+    },
+    {
+     "yo": "dé",
+     "en": "arrived"
+    },
+    {
+     "yo": "ilé",
+     "en": "home"
+    },
+    {
+     "yo": "ní",
+     "en": "in"
+    },
+    {
+     "yo": "alẹ́",
+     "en": "evening"
+    }
+   ],
+   "say": "ex:e5e8300a"
+  },
+  {
+   "en": "The dog is always barking at night.",
+   "words": [
+    {
+     "yo": "Ajá",
+     "en": "dog"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "máa",
+     "en": "usually"
+    },
+    {
+     "yo": "ń",
+     "en": "is"
+    },
+    {
+     "yo": "gbó",
+     "en": "barking"
+    },
+    {
+     "yo": "ní",
+     "en": "at"
+    },
+    {
+     "yo": "alẹ́",
+     "en": "night"
+    }
+   ],
+   "say": "ex:a8d2c7a3"
+  }
+ ],
+ "hours": [
+  {
+   "h": 6,
+   "yo": "aago mẹ́fà àárọ̀"
+  },
+  {
+   "h": 12,
+   "yo": "aago méjìlá ọ̀sán"
+  },
+  {
+   "h": 18,
+   "yo": "aago mẹ́fà ìrọ̀lẹ́"
+  },
+  {
+   "h": 22,
+   "yo": "aago mẹ́wàá alẹ́"
+  },
+  {
+   "h": 26,
+   "yo": "aago méjì òru"
+  }
+ ],
+ "call": [
+  {
+   "h": 8,
+   "lagos": "aago mẹ́jọ àárọ̀",
+   "york": "aago méjì òru",
+   "en": "Eight in the morning in Lagos is two at night in New York. Your aunt is up, and you were asleep."
+  },
+  {
+   "h": 12,
+   "lagos": "aago méjìlá ọ̀sán",
+   "york": "aago mẹ́fà àárọ̀",
+   "en": "Noon in Lagos is six in the morning in New York. You are just getting up."
+  },
+  {
+   "h": 16,
+   "lagos": "aago mẹ́rin ọ̀sán",
+   "york": "aago mẹ́wàá àárọ̀",
+   "en": "Four in the afternoon in Lagos is ten in the morning in New York. You are both awake."
+  },
+  {
+   "h": 22,
+   "lagos": "aago mẹ́wàá alẹ́",
+   "york": "aago mẹ́rin ọ̀sán",
+   "en": "Ten in the evening in Lagos is four in the afternoon in New York. You are awake, and your aunt is going to bed."
+  }
+ ],
+ "moments": {
+  "three": [
+   {
+    "t": "Afternoon",
+    "pic": "threeday",
+    "act": "Pull the rope",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "three in the afternoon",
+     "words": [
+      {
+       "yo": "aago",
+       "en": "clock"
+      },
+      {
+       "yo": "mẹ́ta",
+       "en": "three"
+      },
+      {
+       "yo": "ọ̀sán",
+       "en": "afternoon"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Night",
+    "pic": "threenight",
+    "act": "Pull the rope",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "three at night",
+     "words": [
+      {
+       "yo": "aago",
+       "en": "clock"
+      },
+      {
+       "yo": "mẹ́ta",
+       "en": "three"
+      },
+      {
+       "yo": "òru",
+       "en": "night"
+      }
+     ]
+    }
+   }
+  ],
+  "cock": [
+   {
+    "t": "",
+    "pic": "cock",
+    "act": "Pull the sun up",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "The cock crows, and the lazy one hisses.",
+     "words": [
+      {
+       "yo": "Àkùkọ",
+       "en": "cock"
+      },
+      {
+       "yo": "ọ́",
+       "en": ""
+      },
+      {
+       "yo": "kọ",
+       "en": "crows"
+      },
+      {
+       "yo": "ọ̀lẹ",
+       "en": "lazy one"
+      },
+      {
+       "yo": "ẹ́",
+       "en": ""
+      },
+      {
+       "yo": "pòṣé",
+       "en": "hisses"
+      }
+     ]
+    }
+   }
+  ],
+  "nights": [
+   {
+    "t": "",
+    "pic": "nights",
+    "act": "Pull the moon across",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "in the night from Sunday to Monday",
+     "words": [
+      {
+       "yo": "lóru",
+       "en": "at night"
+      },
+      {
+       "yo": "ìjẹta",
+       "en": "two days ago"
+      },
+      {
+       "yo": "mọ́jú",
+       "en": "till morning"
+      },
+      {
+       "yo": "àná",
+       "en": "yesterday",
+       "say": "kit:ana_yesterday"
+      }
+     ]
+    }
+   }
+  ],
+  "before": [
+   {
+    "t": "Before you eat",
+    "pic": "rice",
+    "act": "Bring his mother in",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Before you eat!",
+     "words": [
+      {
+       "yo": "Kí",
+       "en": "that"
+      },
+      {
+       "yo": "o",
+       "en": "you"
+      },
+      {
+       "yo": "tó",
+       "en": "first"
+      },
+      {
+       "yo": "jẹun",
+       "en": "eat"
+      }
+     ]
+    },
+    "then": {
+     "en": "It is too late.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "pẹ́",
+       "en": "taken long"
+      },
+      {
+       "yo": "jù",
+       "en": "too"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Before he left",
+    "pic": "hug",
+    "act": "Bring him to his sister",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "He hugged his sister before leaving.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "he"
+      },
+      {
+       "yo": "dìmọ́ra",
+       "en": "hugged"
+      },
+      {
+       "yo": "arábìnrin",
+       "en": "sister"
+      },
+      {
+       "yo": "rẹ̀",
+       "en": "his"
+      },
+      {
+       "yo": "kí",
+       "en": "that"
+      },
+      {
+       "yo": "ó",
+       "en": "he"
+      },
+      {
+       "yo": "tó",
+       "en": "first"
+      },
+      {
+       "yo": "lọ",
+       "en": "left"
+      }
+     ],
+     "say": "ex:3b869578"
+    }
+   },
+   {
+    "t": "After",
+    "pic": "rainbow",
+    "act": "Pull the rain away",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "We saw a rainbow in the sky after the rain.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "rí",
+       "en": "saw"
+      },
+      {
+       "yo": "òṣùmàrè",
+       "en": "rainbow"
+      },
+      {
+       "yo": "ní",
+       "en": "in"
+      },
+      {
+       "yo": "òfuurufú",
+       "en": "sky"
+      },
+      {
+       "yo": "lẹ́yìn",
+       "en": "after"
+      },
+      {
+       "yo": "òjò",
+       "en": "rain"
+      }
+     ],
+     "say": "ex:88e8cd1e"
+    }
+   }
+  ],
+  "late": [
+   {
+    "t": "Too late",
+    "pic": "late",
+    "act": "Walk him to the market",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is too late.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "pẹ́",
+       "en": "taken long"
+      },
+      {
+       "yo": "jù",
+       "en": "too"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Too early",
+    "pic": "early",
+    "act": "Walk him to the market",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "It is too early.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "it"
+      },
+      {
+       "yo": "ti",
+       "en": "has"
+      },
+      {
+       "yo": "yá",
+       "en": "been quick",
+       "say": "kit:ya_ready"
+      },
+      {
+       "yo": "jù",
+       "en": "too"
+      }
+     ]
+    }
+   }
+  ],
+  "stew": [
+   {
+    "t": "Come late",
+    "pic": "watery",
+    "act": "Hold out your bowl",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Whoever comes late gets the watery end of the stew.",
+     "words": [
+      {
+       "yo": "Ẹni",
+       "en": "person"
+      },
+      {
+       "yo": "tí",
+       "en": "who"
+      },
+      {
+       "yo": "ó",
+       "en": "he"
+      },
+      {
+       "yo": "bá",
+       "en": "if"
+      },
+      {
+       "yo": "pẹ́",
+       "en": "is late"
+      },
+      {
+       "yo": "lẹ́yìn",
+       "en": "behind"
+      },
+      {
+       "yo": "ni",
+       "en": "is"
+      },
+      {
+       "yo": "à",
+       "en": "we"
+      },
+      {
+       "yo": "ń",
+       "en": "are"
+      },
+      {
+       "yo": "yọ́",
+       "en": "keeping"
+      },
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "ọbẹ̀",
+       "en": "stew"
+      },
+      {
+       "yo": "dè",
+       "en": "for"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Eat at once",
+    "pic": "hot",
+    "act": "Lift the spoon",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Nobody eats scalding stew in a hurry.",
+     "words": [
+      {
+       "yo": "A",
+       "en": "we"
+      },
+      {
+       "yo": "kì",
+       "en": "not"
+      },
+      {
+       "yo": "í",
+       "en": "ever"
+      },
+      {
+       "yo": "fi",
+       "en": "with"
+      },
+      {
+       "yo": "ìkánjú",
+       "en": "haste"
+      },
+      {
+       "yo": "lá",
+       "en": "lick"
+      },
+      {
+       "yo": "ọbẹ̀",
+       "en": "stew"
+      },
+      {
+       "yo": "gbígbóná",
+       "en": "hot"
+      }
+     ]
+    }
+   }
+  ],
+  "y1905": [
+   {
+    "t": "",
+    "pic": "y1905",
+    "act": "Push the long hand back",
+    "undo": "Touch it to do it again",
+    "told": "The hands have gone back by almost fourteen minutes. The sun stands where it stood.",
+    "row": {
+     "en": "",
+     "words": []
+    }
+   }
+  ],
+  "ring": [
+   {
+    "t": "",
+    "pic": "ring",
+    "act": "Pick up the phone",
+    "undo": "Touch it to do it again",
+    "row": {
+     "en": "Call me on Friday at four in the afternoon.",
+     "words": [
+      {
+       "yo": "Ẹ",
+       "en": "you"
+      },
+      {
+       "yo": "pè",
+       "en": "call"
+      },
+      {
+       "yo": "mí",
+       "en": "me"
+      },
+      {
+       "yo": "lọ́jọ́",
+       "en": "on the day"
+      },
+      {
+       "yo": "Ẹtì",
+       "en": "Friday"
+      },
+      {
+       "yo": "láago",
+       "en": "at the hour"
+      },
+      {
+       "yo": "mẹ́rin",
+       "en": "four"
+      },
+      {
+       "yo": "ọ̀sán",
+       "en": "afternoon"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

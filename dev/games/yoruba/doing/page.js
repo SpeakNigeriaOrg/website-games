@@ -63,7 +63,7 @@ const elder = (x, y, z, { baby = 0, point = 0, shake = 0, gums = 0, sit = 0 } = 
 
 // ---- a picture with choices under it. u goes from 0 to 1 at an even speed, and the picture says what is where at each moment
 class Errand extends Joined {
-  init() { this.root = this.box.closest('.act'); this.picks = [...this.root.querySelectorAll('button')]; this.tells = [...this.root.querySelectorAll('.tells > div')]; this.says = this.root.querySelector('.says'); this.mine = {}; this.rest = 1; this.set(); }
+  init() { this.root = this.box.closest('.act'); this.picks = [...this.root.querySelectorAll('button')]; this.tells = [...this.root.querySelectorAll('.results li')]; this.says = this.root.querySelector('.says'); this.mine = {}; this.rest = 1; this.set(); }
   get far() { const a = this.anim.t; return a ? clamp((now() - a.t0) / a.ms) : this.rest; }
   plan() { super.plan(); this.two = 0; this.y = this.floor; this.top = this.y + 204 * this.z - 58; this.H = this.top + 170; }
   ground() { Moments.prototype.ground.call(Object.assign(Object.create(this), { y: this.y - 8 })); }
@@ -72,18 +72,21 @@ class Errand extends Joined {
   press(b, l = this.picks) { l.forEach((x) => x.setAttribute('aria-pressed', x === b)); }
   tell(...t) { this.says.replaceChildren(...t); }
   /** moves, and then says the sentence if all of it is recorded */
-  async run(ms, sound = true) { hush(); const me = this.mine = {}; if (still) ms = 1; this.anim.t = { from: 0, v: 1, t0: now(), ms }; this.go(); await new Promise((r) => setTimeout(r, ms + 40)); if (this.mine !== me) return false; this.live.textContent = said(this.row); this.go(); if (sound && !this.quiet) this.all(); return true; }
+  async run(ms, sound = true) { if (!this.quiet) hush(); /* a picture that moves by itself does not cut off a sound that the reader asked for */ const me = this.mine = {}; if (still) ms = 1; this.anim.t = { from: 0, v: 1, t0: now(), ms }; this.go(); await new Promise((r) => setTimeout(r, ms + 40)); if (this.mine !== me) return false; if (!this.quiet) this.live.textContent = said(this.row); this.go(); if (sound && !this.quiet) this.all(); return true; }
+  /** the picture goes through the choices once by itself, without a sound, until the reader touches something. steps: each shows one choice and answers when it has ended */
+  async tour(steps) { const trip = this.trip = {}; for (const f of steps) { await f(); const me = this.mine; await wait(still ? 0 : 1900); if (this.trip !== trip || this.mine !== me || !this.quiet) return; } }
   /** the board that has to be changed will not stand still */
   async wobble(n) { const me = this.mine; for (let i = 0; i < 14 && this.mine === me; i++) { this.bump('b' + n, 380); await wait(1300); } }
 }
 class Act extends Errand {
   get pic() { return ACT[this.box.dataset.key]; } get floor() { return this.pic.floor; }
   scene() { this.pic.back(this.W, this.y, this); }
-  set() { this.list = DATA.acts[this.box.dataset.key]; this.like = Object.values(this.list); this.c = Object.keys(this.list)[0]; this.show(this.list[this.c], this.c); this.adds = this.picks.filter((b) => b.dataset.add); this.rest = this.pic.rest ?? 0;
+  set() { const all = DATA.acts[this.box.dataset.key], { only } = this.box.dataset; this.only = only; this.list = only ? { [only]: all[only] } : all; this.like = Object.values(this.list); this.c = Object.keys(this.list)[0]; this.show(this.list[this.c], this.c); this.adds = this.picks.filter((b) => b.dataset.add); this.rest = this.pic.rest ?? 0;
     for (const b of this.picks) b.onclick = () => { this.quiet = false; if (b.dataset.add) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); const [x, y] = this.adds.map((q) => q.getAttribute('aria-pressed') === 'true'); this.choose(x ? y ? 'both' : 'ba' : y ? 'fun' : 'none'); } else { this.press(b); this.choose(b.dataset.k); } }; }
   async choose(k) { this.c = k; this.show(this.list[k], k); if (await this.run(this.pic.ms[k] ?? this.pic.ms)) this.pic.bad?.[k] !== undefined && this.wobble(this.pic.bad[k]); }
-  play(sound) { this.choose(this.c, sound); }
-  draw() { this.pic.draw(this.W, this.y, this.far, this.c, this); this.boards(); }
+  mark(k) { if (this.adds.length) this.adds.forEach((b) => b.setAttribute('aria-pressed', k === 'both' || b.dataset.add === k)); else this.press(this.picks.find((b) => b.dataset.k === k)); }
+  play() { const ks = Object.keys(this.list); if (this.only) { this.choose(this.only); return; } this.tour((this.adds.length ? ks : [...ks, ks[0]]).map((k) => () => { this.mark(k); return this.choose(k); })); }
+  draw() { const { W, y } = this; this.pic.draw(W, y, this.far, this.c, this); this.boards(); if (this.only) { if (this.anim.t && this.far >= 1) small('Touch it to do it again', W / 2, 18, { z: 1.15, col: DARK }); this.spot('pic', 'pic', 0, 0, W, y, `${said(this.row)} Do it again`, () => { this.quiet = false; this.choose(this.only); }); } }
 }
 const ACT = {
   cup: { floor: 212, ms: 2600, back(W, y) { yard(W, y - 12); table(W / 2 + 56, y - 14, 84, 42); pot(W / 2 - 128, y - 30, .8, 0); paint(oval(W / 2 - 128, y - 72.5, 23, 4), '#7fb2c4', { coat: 0 }); },
@@ -136,7 +139,8 @@ class MapScene extends Errand {
   async send() { if (this.mode !== 'orders') this.fit(); if (this.mode === 'write') this.tell(''); const ok = this.good, done = await this.run(this.verb === 'gbe' ? 3000 : 5200, this.mode !== 'orders'); if (!done) return;
     if (this.mode === 'orders') { const r = DATA.errands[this.id], last = this.i === DATA.orders.length - 1; this.show(r); this.live.textContent = said(r); this.tell(`Yes. ${r.en}${last ? ' That was the last errand.' : ''}`); this.next.textContent = last ? 'Begin again' : 'Next'; this.next.hidden = false; this.go(); if (!this.quiet) this.all(); return; }
     if (this.mode === 'write') this.tell(ok ? `${{ ja: 'He picked it himself', ra: 'You paid for it', gba: 'The neighbour gave it to him', gbe: 'He lifted it and carried it here' }[this.verb]}, and ${this.who === 'mi' ? 'now it is in your hand' : 'now his mother has it'}.` : 'He comes back with empty hands. Change the verb or the thing.'); if (!ok) this.wobble(1); }
-  play() { if (this.mode === 'learn' || this.mode === 'send') this.send(); }
+  play() { if (this.mode === 'write') { this.send(); return; } if (this.mode !== 'send') return;
+    this.tour(['ja-ewe', 'ra-ewe', 'gba-ewe', 'ja-koko', 'gba-koko'].map((id) => () => { [this.verb, this.thing] = id.split('-'); for (const b of this.picks) b.setAttribute('aria-pressed', this[b.dataset.of] === b.dataset.k); return this.send(); })); }
   scene() { const { W, y } = this, X = (x) => this.X(x), h = y - 92; paint(rect(-4, 0, W + 8, y, 0), '#bcd6dc', { dir: 3, bw: 20, coat: 1.4 }); paint([[-6, h + 4, 1], [W * .2, h - 12], [W * .45, h - 2], [W * .72, h - 16], [W + 6, h, 1], [W + 6, y + 20, 1], [-6, y + 20, 1]], mix(T.green, T.yellow, .42), { dir: 4, bw: 12 });
     for (const k of ['ja', 'ra', 'gba']) { const [a, b] = this.spotOf(k), [c, d] = this.spotOf('home'); paint([[a - 9, b - 2, 1], [a + 9, b - 2, 1], [c + 24, d + 4, 1], [c - 24, d + 4, 1]], '#dba873', { dir: 80, bw: 8 }); }
     tree(X(84), y - 84, 1); for (const [a, b] of [[104, -92], [142, -92], [150, -78], [98, -76]]) sprig(X(a), y + b, .55, (a % 7) * .03 - .1); for (const a of [64, 76, 88]) line([[X(a), y - 62], [X(a), y - 80]], '#8a5a34', 4, { even: 1 }); line([[X(58), y - 73], [X(94), y - 73]], '#8a5a34', 4, { even: 1 });
@@ -186,7 +190,7 @@ class Street extends Errand {
   async pickVerb(k) { this.verb = k; this.was = this.n = 0; this.show(DATA.arodan[k]); this.homeB.hidden = true; this.onB.hidden = k !== 'gba'; this.onB.textContent = 'Send him'; this.nut = false; this.tell(''); if (k === 'gba') { delete this.anim.t; this.mine = {}; hush(); this.go(); return; } if (k === 'ja') this.n = 4; if (await this.run(2200)) { this.tell(k === 'ra' ? 'He holds out his hand and waits for the money.' : 'He looks for it in a tree. Nobody has told him what it looks like.'); this.wobble(1); } }
   async onward() { this.was = this.n; this.n = this.n === 3 ? 1 : this.n + 1; this.nut = false; this.tell(''); if (await this.run(2600, this.was === 0)) { this.tell({ 1: 'The neighbour lets him sit down and wait. The sun goes down a little.', 2: 'They do not have it here either. Perhaps next door?', 3: 'Nobody laughs until he has turned round.' }[this.n]); this.onB.textContent = this.n === 3 ? 'Send him round again' : 'To the next house'; this.homeB.hidden = false; } }
   async back2() { this.was = this.n; this.n = 0; this.homeB.hidden = true; if (await this.run(2400, false)) { this.nut = true; this.tell('He has no àródan, but grandma has a groundnut for him. Her feet have had a good rest.'); this.onB.textContent = 'Send him again'; this.go(); } }
-  play() { }
+  play() { this.tour([() => this.onward(), () => this.onward(), () => this.onward(), () => this.back2()]); }
   scene() { const { W, y } = this, h = y - 84; paint(rect(-4, 0, W + 8, y, 0), '#bcd6dc', { dir: 3, bw: 20, coat: 1.4 }); paint(rect(-4, h, W + 8, 120, 0), '#c98a58', { dir: 1, bw: 12, coat: 1.4 }); paint([[-6, h - 8], [W * .3, h - 24], [W * .6, h - 12], [W + 6, h - 26, 1], [W + 6, h + 6, 1], [-6, h + 6, 1]], mix(T.green, T.yellow, .4), { dir: 4 }); tree(this.X(92), y - 80, .84); for (const x of [150, 234, 316]) hut(this.X(x), y - 78, .66); const b = this.X(126); for (const k of [0, 0]) void k; paint(rect(b + 2, y - 74, 30, 5, 0), WOODY, { dir: 1 }); }
   draw() { const { y, n, was, verb } = this, v = this.anim.t ? this.far : 1, u = ph(v, 0, .62), A = this.spotOf(was), B = this.spotOf(n), X = (x) => this.X(x), stage = was + (n - was) * u, t = verb === 'gba' ? clamp((n === 0 ? 3 : stage) / 3) * (n === 0 && was === 0 ? 0 : 1) : 0; { const sx = X(180 + 150 * t), sy = 30 + 34 * t * t; dab(sx, sy, 17, 17, mix('#e9b23a', T.red, t * .5)); }
     const nod = (k) => (n === k && v > .62 && v < .98 ? Math.abs(Math.sin(v * 24)) * .5 : 0); who('k_few', .12, X(178), y - 70, 0, nod(1)); who('k_fym', .115, X(260), y - 70, 0, nod(2)); who('k_mew', .12, X(342), y - 70, 0, nod(3)); elder(X(66), y + 12, .2, { sit: 1 });
@@ -201,6 +205,6 @@ Object.assign(PIC, {
   drink: { tall: 20, back: room, pull: [104, 0], ms: 1300, grip: (W, y, v) => [W / 2 - 40 + 104 * v, y - 84, 96, 84], draw(W, y, h, v) { const x = W / 2, z = .44, X = x + 92, got = clamp((v - .8) / .2), hx = mixn(-82, -14, got), hy = mixn(70, 6, got); who('mother', .22, x - 104, y + 14, 1); boy(X, y + 16, z, { gx: -1, fx: hx, fy: hy, hF: 'grip', bend: got > .5 ? 1 : -1, mouth: got > .9 ? 'oh' : 'smile', eye: got > .9 ? 'happy' : 'open', hr: got * 6 }); const cx = mixn(x - 40, X + hx * z, clamp(v / .9)), cy = mixn(y - 84, y + 16 - (334 - hy) * z + 4, clamp(v / .9)); turned(cx, cy - h * 3, -.55 * got, () => glass(0, 0, .95, .8 - .3 * got)); } }
 });
 links(); await start({ act: Act, map: MapScene, home: Home, street: Street, moments: Moments, grow: Grow }, '[data-scene]'); nav(); document.documentElement.classList.add('painted');
-const all = demo(scenes, { home: () => { }, street: () => { }, map: (s) => s.play(), act: (s) => { if (s.box.dataset.key !== 'msg') s.play(); } });
+const all = demo(scenes, { home: () => { }, street: (s) => s.play(), map: (s) => s.play(), act: (s) => s.play() });
 const open = () => { if (location.hash === '#names') document.querySelector('#names details').open = true; }; addEventListener('hashchange', open); open();
 window.DOING = { ready: true, DATA, scenes, demo: all }; if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

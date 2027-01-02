@@ -52,17 +52,23 @@ const button = (s, f) => { const x = s.picks.find(f); must(x && !x.hidden, 'a bu
 const same = (a, c, what) => must(JSON.stringify(a) === JSON.stringify(c), `${what}: ${JSON.stringify(a)}`);
 // ---- the places that other pages link to
 if (does('rest')) for (const id of ['use', 'with', 'orders', 'part-6', 'names', 'more', ...[1, 2, 3, 4, 5, 7].map((i) => 'part-' + i)]) must(document.getElementById(id), '#' + id + ' is gone, and another page links to it');
-must(!$$('[data-scene="seam"]').length, 'there is an old cloth on the page');
+must(!$$('[data-scene="seam"]').length, 'there is an old cloth on the page'); must(!$$('.tabs, .pick').length, 'a picture changes only by small words');
+for (const x of $$('.choice button')) { const q = x.getBoundingClientRect(); must(q.height >= 50 && q.width >= 60 && x.scrollWidth <= x.clientWidth + 1, x.textContent + ' is too small, or its words do not fit'); }
+for (const l of $$('.results li')) must(l.getBoundingClientRect().height > 20 && l.textContent.length > 25, 'a result cannot be read without a press');
+if (does('rest')) for (const s of scenes.filter((x) => x.box.dataset.key === 'cup' || x.box.dataset.key === 'msg')) { const seen = [], show = s.show; s.show = function (r, k) { seen.push(k); return show.call(this, r, k); }; await see(s); s.quiet = true; s.play(); await until(() => seen.length >= 4, s.box.dataset.key + ': the picture goes through its choices by itself', 40000); s.mine = {}; s.show = show; await wait(100); must(new Set(seen).size === Object.keys(s.list).length, s.box.dataset.key + ' leaves a choice out'); s.quiet = false; n++; }
 // ---- one choice after another
 if (does('acts')) for (const s of kind('act')) {
   await see(s); const key = s.box.dataset.key, adds = s.adds.length;
   for (const k of Object.keys(s.list)) {
     const what = `${key}, ${k}`;
-    if (adds) { const want = [k === 'ba' || k === 'both', k === 'fun' || k === 'both']; await boards(s, () => { let hit = 0; s.adds.forEach((x, i) => { if ((x.getAttribute('aria-pressed') === 'true') !== want[i]) { x.click(); hit++; } }); if (!hit) s.choose(k); }, what, s.list[k]); }
+    if (s.only) await boards(s, () => b(s, 'pic').click(), what, s.list[k]);
+    else if (adds) { const want = [k === 'ba' || k === 'both', k === 'fun' || k === 'both']; await boards(s, () => { let hit = 0; s.adds.forEach((x, i) => { if ((x.getAttribute('aria-pressed') === 'true') !== want[i]) { x.click(); hit++; } }); if (!hit) s.choose(k); }, what, s.list[k]); }
     else await boards(s, () => button(s, (x) => x.dataset.k === k).click(), what, s.list[k]);
-    await still(s, what); must(s.c === k, what + ' is not chosen'); must(s.tells.filter((d) => d.classList.contains('on')).map((d) => d.dataset.k).join() === k, what + ': the words under the picture belong to another choice'); await until(() => s.live.textContent, what + ' is told to a screen reader', 2000); await shot(key + '-' + k);
+    await still(s, what); must(s.c === k, what + ' is not chosen'); must(s.only || s.tells.filter((d) => d.classList.contains('on')).map((d) => d.dataset.k).join() === k, what + ': another result is marked'); await until(() => s.live.textContent, what + ' is told to a screen reader', 2000); await shot(key + '-' + k);
   }
 }
+// ---- a picture that moves by itself leaves the sound of another picture alone
+if (does('map')) { const c = scene('cup'), s = scene('send'); await see(s); c.quiet = true; c.play(); await order(row(D.errands['ja-ewe']), () => s.picks.find((x) => x.dataset.k === 'ja').click(), 'an errand while the cup moves by itself'); c.trip = null; c.mine = {}; c.quiet = false; n++; }
 // ---- the nine errands
 const choose = (s, of, k) => button(s, (x) => x.dataset.of === of && x.dataset.k === k);
 if (does('map')) { const s = scene('send'), good = { ja: ['ewe'], ra: ['ewe', 'eyin'], gba: ['ewe', 'eyin', 'koko'] }; await see(s); let ends = new Set();

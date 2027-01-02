@@ -1,144 +1,138 @@
 // Writes words.json and index.html. No Yorùbá is typed without being looked up: in the kit, in a recorded sentence, or in plan/prototypes/time-forms.md, which says where each
-// form was copied from. All the prose of the page is in this file.
+// form was copied from. All the prose of the page is in this file. The clock and the parts of the day are in ../telling-time/.
 //   node dev/games/yoruba/days/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/days/build.mjs --check    changes nothing; fails if anything is out of date
 import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, X, cut, k, s, sent, line, row, made, J, prose, moments, cloths, grown, grows, plain, block, known, tells } = kit('time-forms.md');
-// ---- the first picture: a path with five days on it. order: today, tomorrow, the day after, and then the two behind him
-const PATH = [
-  sent('fd574be3', 'I arrived today.', ['today', 'it is that', 'I', 'arrived']),
+const { SAY, k, s, sent, line, row, prose, moments, block, known, tells } = kit('time-forms.md');
+const again = 'Touch it to do it again', day = k('ojo_day', 'day', 'ọjọ́'), tale = (pic, act, told) => [{ t: '', pic, act, undo: again, told, row: { en: '', words: [] } }];
+// ---- part 1: four days. order: today, tomorrow, the day after, yesterday
+const WALK = [
+  sent('2a12f378', 'He did not go to school today.', ['did not', 'go', 'to', 'school', 'today']),
   sent('463df2e7', 'I will go to the market tomorrow.', ['I will', 'go', 'to', 'market', 'tomorrow']),
-  line('Màá lọ rí ọ̀rẹ́ mi lọ́túnla', 'I will go and see my friend the day after tomorrow.', 'I will', 'go', 'see', 'friend', 'my', 'the day after tomorrow'),
-  line('Mo rí ajá rẹ níjẹta', 'I saw your dog the day before yesterday.', 'I', 'saw', k('aja_dog', 'dog', 'ajá'), 'your', 'the day before yesterday'),
-  sent('1d0cfb91', 'I met my friend yesterday.', ['I', 'met', 'friend', 'my', 'on', 'yesterday'])
+  line('Màá rí yín lọ́túnla', 'I will see you the day after tomorrow.', 'I will', 'see', 'you', 'the day after tomorrow'),
+  sent('567b87e3', 'I went to greet my father’s younger sister yesterday.', ['I', 'went', 'greet', 'younger one', 'father', 'woman', 'my', 'yesterday'])
 ];
-const PATH_P = [
-  ['{òní} is “today”. It comes first here, with {ni} behind it, because the day is what matters: he arrived today, and not on another day. <a href="../first/">There is a page about putting a word first.</a>'],
-  ['This is the sentence from above. In front of a day you usually say {ní}, “on”. {ní} and {ọ̀la} run together: the vowel of {ní} is lost, its {n} turns into {l}, and its high tone moves on to the next vowel. That makes {lọ́la}. {màá} is “I will”.'],
-  ['{ọ̀túnla} is “the day after tomorrow”. With {ní} it becomes {lọ́túnla}, just as {ọ̀la} became {lọ́la}.'],
-  ['{ìjẹta} is “the day before yesterday”. With {ní} it becomes {níjẹta}. In front of an {i} the {n} stays, so there is no {l} this time.', 'The word has {ẹ̀ta} in it, although English would say “two days ago”. Yorùbá counts today as the first day, yesterday as the second, and the day before yesterday as the third. <a href="../counting/#days">Count the days with her on the numbers page.</a>'.replace('{ẹ̀ta}', 'the number three')],
-  ['{àná} is “yesterday”. In the recording {ní} and {àná} are said one after the other. Most of the time they run together: {lánàá}. Two things happen. In front of any vowel except {i}, the {n} of {ní} turns into {l}. The high tone of {ní} takes the place of the low tone on {àná}, and that low tone moves on to the next vowel, which is why there are two vowels at the end. “Today” becomes {lónìí} in the same way. {pàdé} can mean “meet” or “met”, because a Yorùbá verb does not change for the past. The word for yesterday is what tells you.']
-].map((p, i) => ({ key: i, rows: [PATH[i]], p }));
-// ---- one day
-const SKY = [
-  sent('7cc1c3b4', 'The farmer went to his farm in the morning.', ['farmer', 'the', 'went', 'to', 'farm', 'his', 'in', 'morning']),
-  sent('b2cc02bb', 'The sun is usually hot in the afternoon.', ['sun', 'usually', 'is', 'hot', 'in', 'afternoon']),
-  line('Ọjọ́ ti rọ̀', 'It is getting late.', k('ojo_day', 'day', 'ọjọ́'), 'has', k('ro_soft', 'become soft', 'rọ̀')),
-  sent('e5e8300a', 'Father arrived home in the evening.', ['father', 'arrived', 'home', 'in', 'evening']),
-  sent('a8d2c7a3', 'The dog is always barking at night.', ['dog', 'the', 'usually', 'is', 'barking', 'at', 'night'])
+const WALK_P = [
+  ['Today is {òní}. <a href="../joining/#today">“On” is joined to the front of it</a>, which gives {lónìí}.', 'The sentence can be about a boy or a girl. Yorùbá uses <a href="../first/#names">the same word for “he” and “she”</a>.'],
+  ['Tomorrow is {ọ̀la}, and {lọ́la} in a sentence. <a href="../when/#will">{màá} is “I will”.</a>'],
+  ['The day after tomorrow is {ọ̀túnla}, and {lọ́túnla} in a sentence.'],
+  ['Yesterday is {àná}, and {lánàá} in a sentence. {lọ} is “go” in the sentence about tomorrow, and here it is “went”. <a href="../when/#told">The verb does not change</a>, and the day word tells you when.']
+].map((p, i) => ({ key: i, rows: [WALK[i]], p }));
+// ---- part 2: back to the dog
+const COUNT = [
+  row('Today is one.', k('oni_today', 'today', 'òní')),
+  row('Yesterday is two.', k('ana_yesterday', 'yesterday', 'àná')),
+  line('Mo rí ajá rẹ níjẹta', 'I saw your dog the day before yesterday.', 'I', 'saw', k('aja_dog', 'dog', 'ajá'), 'your', 'two days ago'),
+  line('Mo rí ajá rẹ níjẹrin', 'I saw your dog three days ago.', 'I', 'saw', k('aja_dog', 'dog', 'ajá'), 'your', 'three days ago')
 ];
-const SKY_P = [
-  ['Morning is {òwúrọ̀} or {àárọ̀}. The {ní} in front of it is the one that you met on the path.'],
-  ['{ọ̀sán} is the middle of the day and the afternoon.'],
-  ['{rọ̀} means to become soft. The sentence says that the day has become soft, because the strong heat of the afternoon is over. The same {rọ̀} is in {ìrọ̀lẹ́}, late afternoon or early evening.'],
-  ['{alẹ́} begins when it gets dark. It covers the evening and the part of the night when people are still awake.'],
-  ['The middle of the night, when everybody is asleep, is {òru}.']
-].map((p, i) => ({ key: i, rows: [SKY[i]], p }));
-// ---- the clock
-const C = s('aago', 'clock'), NI = k('ni_to_be', 'it is', 'ni'), PAST = s('kọjá', 'passes'), SHORT = s('ku', 'is short of'), MIN = s('ìṣẹ́jú', 'minute'), TEN = s('mẹ́wàá', 'ten'), HALF = s('ààbọ̀', 'half'), H = { 3: ['mẹ́ta', 'three'], 4: ['mẹ́rin', 'four'], 5: ['márùn-ún', 'five'], 6: ['mẹ́fà', 'six'] }, hour = (n) => s(H[n][0], H[n][1]), AAGO = { ...C, yo: 'Aago' };
-const at = (h, m) => { const [a, b] = [H[h][1], H[h + 1]?.[1]]; const r = m === 0 ? row(`It is ${a} o’clock.`, AAGO, hour(h), NI) : m === 10 ? row(`It is ten past ${a}.`, AAGO, hour(h), PAST, MIN, TEN) : m === 30 ? row(`It is half past ${a}.`, AAGO, hour(h), HALF) : row(`It is ten to ${b}.`, AAGO, hour(h + 1), SHORT, MIN, TEN); s(r.words.map((w) => w.yo).join(' '), ''); return r; };
-const CLOCK = [at(3, 0), at(3, 10), at(3, 30), at(3, 50), at(4, 0)];
-const CLOCK_P = [
-  ['{aago} is the clock. It is a short way of saying {agogo}, a bell, and the question about the time still asks how often it has struck: {Aago mélòó ló lù?}'],
-  ['{kọjá} is to pass, and you can also use it for walking past a house. The sentence says that the clock has passed three by ten minutes.'],
-  ['{ààbọ̀} is a half, so this is “three o’clock and a half”.'],
-  ['In the second half of the hour you name the next hour, as in English. {ku} says how much is still missing: ten minutes are missing before it is four.'],
-  ['On the full hour you only need {ni}, “it is”, after the number.']
-].map((p, i) => ({ key: i, rows: [CLOCK[i]], p }));
-const bare = (r) => ({ en: '', words: r.words.map((w) => ({ ...w, en: '' })) }), SET = [[3, 30], [3, 50], [4, 10], [5, 0], [5, 30], [5, 50]].map(([h, m]) => ({ at: h * 60 + m, row: bare(at(h, m)), en: at(h, m).en }));
+const COUNT_P = [
+  ['Start with today and count it: Tuesday, one.'],
+  ['Monday, two.'],
+  ['Sunday, three. {ìjẹta} is the day before yesterday, and the end of the word is <a href="../counting/#list">{ẹ̀ta}, “three”</a>. English says “two days ago”.'],
+  ['Saturday, four. {ìjẹrin} ends in {ẹ̀rin}, “four”. An English speaker calls the same day “three days ago”.']
+].map((p, i) => ({ key: i, rows: [COUNT[i]], p }));
 // ---- pictures
-const again = 'Touch it to do it again', day = k('ojo_day', 'day', 'ọjọ́');
+const meet = (yo, en, ...g) => line('Ẹ jẹ́ ká pàdé ' + yo, `Let us meet ${en}.`, 'you', 'let', 'us', 'meet', ...g), waited = sent('ab91a955', 'Greetings, thank you for waiting for me.', ['greetings', 'you', 'thanks', 'for', 'how', 'you', 'did', 'wait', 'for', 'me']);
 const M = {
-  week: [
-    { t: 'Monday', pic: 'aje', act: 'Pay for the yams', undo: again, row: line('Ọjọ́ Ajé', 'Monday', day, 'trade, wealth'), p: ['The day of trade. People also say {Mọ́ńdè}, from English, or {Àtìní}, which came through Hausa from Arabic.'] },
-    { t: 'Tuesday', pic: 'isegun', act: 'Help him pull', undo: again, row: line('Ọjọ́ Ìṣẹ́gun', 'Tuesday', day, 'victory'), p: ['The day of victory. Also {Túsìdeè} or {Àtàláátà}.'] },
-    { t: 'Wednesday', pic: 'ru', act: 'Pull the tablecloth away', undo: again, row: made(row('', day, s('rú', 'to upset')), 'Ọjọ́rú', 'Wednesday'), p: ['The day on which things get upset. Also {Wẹ́sìdeè} or {Àlàrùba}.'] },
-    { t: 'Thursday', pic: 'bo', act: 'Bring her in', undo: again, row: made(row('', day, s('bọ̀', 'to arrive')), 'Ọjọ́bọ̀', 'Thursday'), p: ['Wiktionary reads it as the day that somebody or something arrives. One textbook says that it is the day of sacrifice, and Rowlands that it is the day of creation. Also {Tọ́sìdeè} or {Àlàmísì}.'] },
-    { t: 'Friday', pic: 'eti', act: 'Pull the box open', undo: again, row: line('Ọjọ́ Ẹtì', 'Friday', day, 'it cannot be done'), p: ['{ẹtì} is something that cannot be done or does not work out, like opening this box. Many people say {Jímọ́ọ̀}, the day of the Friday prayers, or {Fúráìdeè}.'] },
-    { t: 'Saturday', pic: 'abameta', act: 'Bring the third one over', undo: again, row: line('Ọjọ́ Àbámẹ́ta', 'Saturday', day, 'three ideas'), p: ['{àbá} is an idea that you put to other people, and {mẹ́ta} is three. Also {Sátidé}.'] },
-    { t: 'Sunday', pic: 'aiku', act: 'Pull the shoot up', undo: again, row: line('Ọjọ́ Àìkú', 'Sunday', day, 'not dying'), p: ['{kú} is to die. {àì} in front of a verb means “not”, so {àìkú} is not dying. In the picture the tree was cut down, but it is still alive and grows again. Also {Sánńdè}, or {ọjọ́ Ìsinmi}, the day of rest.', 'You can hear it at the end of this: [[Àbúrò ìyá obìnrin mi wá sí ilé wa ní ọjọ́ Àìkú.|ex:d7a79b11]] “My mother’s younger sister visited our house on Sunday.”'] }
+  see: [
+    { t: 'Tomorrow', pic: 'see1', act: 'Walk to tomorrow', undo: again, row: sent('b4ee2e3c', 'Goodbye, mother, I will see you tomorrow.', ['', 'goodbye', 'mother', 'I will', 'see', 'you', 'tomorrow']), p: ['{lọ́la} is “tomorrow”. {yín} is “you” for your mother, or for several people.'] },
+    { t: 'On Friday', pic: 'see3', act: 'Walk to Friday', undo: again, row: line('Màá rí yín lọ́jọ́ Ẹtì', 'I will see you on Friday.', 'I will', 'see', 'you', 'on the day', 'Friday'), p: ['{lọ́jọ́} is “on the day”. Any day’s name can follow it. <a href="#names">The seven names</a>'] },
+    { t: 'Next week', pic: 'see7', act: 'Walk to next week', undo: again, row: line('Màá rí yín lọ́sẹ̀ tó ń bọ̀', 'I will see you next week.', 'I will', 'see', 'you', 'in the week', 'that', 'is', 'coming'), p: ['{ọ̀sẹ̀} is “week”, and {tó ń bọ̀} is “that is coming”.'] }
   ],
+  beasts: [{ t: '', pic: 'beasts', act: 'Bring her to the market', undo: again, row: line('lọ́jọ́ mẹ́sàn-án mẹ́sàn-án', 'every ninth day', 'on the day', 'nine', 'nine'), p: [] }],
+  weeks: tale('weeks', 'Let four weeks go by', 'Four weeks have passed. The market was held on seven days, and one of them was a Sunday.'),
+  ife: tale('ife', 'Carry the market to its next day', 'From Monday to the next Monday, counted from one to eight.'),
   pass: [
-    { t: 'Last year', pic: 'passes', act: 'Let the lorry go past him', undo: again, row: line('lọ́dún tó kọjá', 'last year', k('lodun_in_year', 'in the year', 'lọ́dún'), 'that', PAST), p: ['{tó kọjá} means “that has passed”, so this is “in the year that has passed”. It is the same {kọjá} as in “ten past three”.', '[[Mo lọ sí ìlú Ìbàdàn lọ́dún tó kọjá.|ex:c0c11331]] “I travelled to Ibadan last year.”', '[[Bàbá mi ra alùpùpù tuntun ní ọ̀sẹ̀ tó kọjá.|ex:9a166022]] “My father bought a new motorcycle last week.”'] },
-    { t: 'Next year', pic: 'comes', act: 'Let the other lorry come', undo: again, row: line('lọ́dún tó ń bọ̀', 'next year', k('lodun_in_year', 'in the year', 'lọ́dún'), 'that', 'is', 'coming'), p: ['{tó ń bọ̀} means “that is coming”, so this is “in the year that is coming”. Next week is {lọ́sẹ̀ tó ń bọ̀}.'] }
+    { t: 'Last year', pic: 'passes', act: 'Let the lorry go past him', undo: again, row: sent('c0c11331', 'I travelled to Ibadan last year.', ['I', 'went', 'to', 'city', 'Ibadan', 'in the year', 'that', 'passed']), p: ['{tó kọjá} is “that has passed”.', '[[Bàbá mi ra alùpùpù tuntun ní ọ̀sẹ̀ tó kọjá.|ex:9a166022]] “My father bought a new motorcycle last week.”'] },
+    { t: 'Next year', pic: 'comes', act: 'Let the lorry come back', undo: again, row: line('lọ́dún tó ń bọ̀', 'next year', k('lodun_in_year', 'in the year', 'lọ́dún'), 'that', 'is', 'coming'), p: ['{tó ń bọ̀} is “that is coming”, so next week is {lọ́sẹ̀ tó ń bọ̀}. The verb {bọ̀} is also the one for coming back.'] }
   ],
-  again: [
-    { t: 'Every day', pic: 'water', act: 'Pull the jug from day to day', undo: again, row: sent('3c74ac1d', 'You should drink water every day.', ['it', 'is right', 'that', 'you', 'drink', 'water', 'every day']), p: ['{ojúmọ́} is a day, and {ojoojúmọ́} is every day. To say “every” with a word for time, you repeat the beginning of the word: {ọ̀sẹ̀} is a week and {ọ̀sọ̀ọ̀sẹ̀} is every week, {ọdún} is a year and {ọdọọdún} is every year.'] },
-    { t: 'Twice a day', pic: 'teeth', act: 'Let the sun go down', undo: again, row: sent('465d0445', 'We need to brush our teeth twice daily.', ['we', 'must', 'always', 'wash', 'tooth', 'our', 'twice', 'in a day']), p: ['{lẹ́ẹ̀mejì} is “twice”, and {lójúmọ́} is “in a day”.'] }
-  ],
-  order: [
-    { t: 'After', pic: 'rainbow', act: 'Pull the rain away', undo: again, row: sent('88e8cd1e', 'We saw a rainbow in the sky after the rain.', ['we', 'saw', 'rainbow', 'in', 'sky', 'after', 'rain']), p: ['{lẹ́yìn} means “after” when you talk about time and “behind” when you talk about a place.'] },
-    { t: 'Before', pic: 'hug', act: 'Bring him to his sister', undo: again, row: sent('3b869578', 'He hugged his sister before leaving.', ['he', 'hugged', 'sister', 'his', 'that', 'he', 'then', 'left']), p: ['“Before he left” is {kí ó tó lọ}. The {ó} in the middle is “he” or “she”: you have to say who does the next thing.'] }
-  ],
-  late: [
-    { t: 'Too late', pic: 'late', act: 'Walk him to the market', undo: again, row: line('Ó ti pẹ́ jù', 'It is too late.', 'it', 'has', 'taken long', 'too'), p: ['{pẹ́} is to take a long time, and {jù} after it means “too much”. He took too long, and the market is closed.'] },
-    { t: 'Too early', pic: 'early', act: 'Walk him to the market', undo: again, row: line('Ó ti yá jù', 'It is too early.', 'it', 'has', k('ya_ready', 'been quick', 'yá'), 'too'), p: ['{yá} is to be quick, and also to be ready. Without {jù} the sentence means that it is time to start or to go: {Ó ti yá!}'] }
+  round: [
+    { t: 'Month', pic: 'osu', act: 'Turn the moon', undo: again, row: row('The new moon, and a month', s('oṣù', 'month')), p: ['{oṣù} is the new moon. The time until the next one is a month, and its name is {oṣù} too.'] },
+    { t: 'Year', pic: 'odun', act: 'Turn the year', undo: again, row: row('A festival, and a year', k('odun_year', 'year', 'ọdún')), p: ['{ọdún} is a festival. The time until it is held again is a year, also called {ọdún}.'] }
   ],
   birth: [
-    { t: 'The birthday', pic: 'cake', act: 'Light the candles', undo: again, row: sent('58abe23a', 'I remember my birthday.', ['I', 'remember', 'day', 'birth', 'my']), then: line('Ẹ kú ọjọ́ ìbí', 'Happy birthday!', 'you', 'greetings', 'day', 'birth'), p: ['A birthday is the day of birth, {ọjọ́ ìbí}. “Happy birthday” uses {kú}, like many other greetings. {ẹ} is for somebody older or for several people. To one friend you leave it out. <a href="../greetings/">The greetings page explains {kú}.</a>'] }
+    { t: 'Born', pic: 'grows', act: 'Let him grow up', undo: again, row: line('Wọ́n bí mi', 'I was born.', 'they', 'bore', 'me'), p: ['{Wọ́n bí mi ní ọdún 1993.} “I was born in 1993.” Word for word it is “they gave birth to me in the year 1993”.', '[[Mo rántí ọjọ́ ìbí mi.|ex:58abe23a]] “I remember my birthday.”'] },
+    { t: 'How old?', pic: 'cake', act: 'Light the candles', undo: again, row: line('Ọmọ ọdún mélòó ni ọ́', 'How old are you?', 'child', 'year', 'how many', 'is', 'you'), then: line('Ọmọ ọdún márùn-ún ni mí', 'I am five years old.', 'child', 'year', 'five', 'is', 'I'), p: ['You ask this of a child, or of somebody your own age. The answer is {Ọmọ ọdún márùn-ún ni mí}, “I am five years old”. {mélòó} asks <a href="../counting/#ask">how many</a>, and your number goes in its place.'] }
   ],
-  sayings: [
-    { t: 'The bat', pic: 'bat', act: 'Pull the sun down', undo: again, row: line('Bí alẹ́ kò lẹ́ òòbẹ̀ kì í fò', 'If night does not fall, the bat does not fly.', 'if', 'night', 'not', 'falls', 'bat', 'not', 'ever', 'flies'), p: ['It means that everything has its proper time, and that you cannot hurry it.'] },
-    { t: 'The cock', pic: 'cock', act: 'Pull the sun up', undo: again, row: line('Àkùkọ ọ́ kọ ọ̀lẹ ẹ́ pòṣé', 'The cock crows, and the lazy one hisses.', 'cock', '', 'crows', 'lazy one', '', 'hisses'), p: ['{pòṣé} is to hiss through your teeth because something annoys you. {ọ́} and {ẹ́} are not words with a meaning of their own. In Yorùbá the voice goes up at the end of the subject, just before the verb, and here that is written as an extra vowel.'] },
-    { t: 'The crooked moon', pic: 'moon', act: 'Lift him up to the moon', undo: again, row: line('Òṣùpá lé a ní kò gún', 'The moon comes out, and we say it is not straight.', k('osupa_moon', 'moon', 'òṣùpá'), 'appears', 'we', 'say', 'not', 'straight'), then: line('ẹni tọ́wọ́ ẹ̀ ẹ́ bá to kó tún un ṣe', 'Whoever can reach it may put it right.', 'the person', 'whose hand', 'his', '', 'if', 'reaches', 'should', 'again', 'it', 'make'), p: ['You say this to somebody who complains about a thing that nobody can change.'] }
+  again: [{ t: '', pic: 'water', act: 'Pull the jug from day to day', undo: again, row: sent('3c74ac1d', 'You should drink water every day.', ['it', 'is right', 'that', 'you', 'drink', 'water', 'every day']), p: [] }],
+  meet: [
+    { t: 'The day after tomorrow', pic: 'meet2', act: 'Go and meet them', undo: again, row: meet('lọ́túnla', 'the day after tomorrow', 'day after tomorrow'), then: waited, p: ['You are speaking to two friends. <a href="../greetings/#meet">{Ẹ} is also “you” for several people.</a>'] },
+    { t: 'On Friday', pic: 'meet3', act: 'Go and meet her', undo: again, row: meet('lọ́jọ́ Ẹtì', 'on Friday', 'on the day', 'Friday'), then: waited, p: ['You are speaking to your aunt, and {Ẹ} is “you” for her because she is older than you. Put any other day’s name after {lọ́jọ́}.'] }
   ]
 };
-const HISTORY = {
-  ana: J(k('ana_yesterday', 'yesterday', 'àná'), [s('à', ''), k('na_spend', 'to spend', 'ná')], [1]),
-  ojumo: J(s('ojúmọ́', 'day, daybreak'), [k('oju_eye', 'face', 'ojú'), k('mo_clean', 'to be clean', 'mọ́')], [3]),
-  idaji: J(s('ìdájí', 'before dawn'), [s('ì', ''), s('dá', 'alone'), s('jí', 'to wake up')], [1, 3]),
-  lale: grown(k('lale_at_night', 'at night', 'lálẹ́'), [s('ní', 'at'), k('ale_evening', 'night', 'alẹ́')], [0, 2, 3, 4], 'The “í” of {ní} drops out, and its high tone moves to the “a”. The “n” turns into “l”.', { 1: 1 }),
-  iseju: J(s('ìṣẹ́jú', 'minute'), [s('ì', ''), s('ṣẹ́jú', 'to blink')], [1])
-};
 const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
+const story = (key) => `<div class="moments" id="m-${key}"><div class="look" data-scene="tale" data-key="${key}"></div></div>`;
+const choose = (id, label, next) => `${look('choose', `data-key="${id}" role="group" aria-label="${label}"`)}\n<div class="answer said"><p id="${id}-says" aria-live="polite"></p>${next ? `<button type="button" class="next" id="${id}-next">${next}</button>` : ''}</div>`;
 // ---- the twelve months as they are in the dictionary
 const YEAR = [['January', 'seere_january'], ['February', 'erele_february'], ['March', 'erena_march'], ['April', 'igbe_april'], ['May', 'ebibi_may'], ['June', 'okudu_june'], ['July', 'agemo_july'], ['August', 'ogun_august'], ['September', 'owewe_september'], ['October', 'owawa_october'], ['November', 'beelu_november'], ['December', 'ope_december']].map(([en, id]) => [en, k(id, en).yo, id]);
 const months = `<div class="answer"><div class="names pairs months"><table><tbody>
 ${YEAR.map(([en, yo, id]) => `<tr><td>${en}</td><td>${prose(`[[${yo}|kit:${id}]]`)}</td></tr>`).join('\n')}
 </tbody></table></div></div>`;
-const PAGE = [
-  { part: 1, h: 'Seven days, and what their names say' },
-  { id: 'week', at: [moments('week', M.week)], after: ['These seven names are the ones that are taught, written and sung. In 1969 Rowlands wrote that not many people used them, and today you will hear them side by side with the names from English and Arabic.', 'Before there was a week of seven days there was the market week. Its markets are four days apart, and it is called a week of five, because the first market day is counted again at the end: {lọ́rọọrún}, every five days.'], q: 'The meanings are from Wiktionary, Yorùbá Yé Mi and Rowlands’ Teach Yourself Yoruba. The market week is described by A. B. Ellis (1894) and Samuel Johnson (1897).' },
-  { part: 2, h: 'Morning, afternoon and night' },
-  { id: 'day', at: [look('sky', 'role="group" aria-label="A house, a farm, and the sun that you can pull along"'), tells('sky-tells', SKY_P)] },
-  { id: 'when', h: 'In the morning, at night', before: ['In these recordings {ní} and the time are said as two words. Most of the time people run them together:'], at: [grows(HISTORY, 'lale')], after: ['So you hear {lálẹ́}, at night, and {lóru}, in the middle of the night. “In the morning” is {láàárọ̀} and “in the afternoon” is {lọ́sàn-án}. These two get one vowel more, as {lánàá} did: the low tone at the beginning of {àárọ̀} and {ọ̀sán} moves onto the high vowel after it, and that vowel is then written twice.', 'The greeting changes with the sun as well. <a href="../greetings/">Good morning, good afternoon and good night are on the greetings page.</a>'] },
-  { part: 3, h: 'What time is it?' },
-  { id: 'clock', at: [look('clock', 'role="group" aria-label="A clock with a hand that you can pull"'), tells('clock-tells', CLOCK_P)], after: ['You can ask in two ways. {Aago mélòó ló lù?} How many has the clock struck? {Kí ni aago wí?} What does the clock say?'], q: 'From Rowlands, Yorùbá Yé Mi and Wiktionary.' },
-  { part: 4, h: 'Last year, next year, every day' },
-  { id: 'pass', at: [moments('pass', M.pass)] },
-  { id: 'again', at: [moments('again', M.again)] },
-  { part: 5, h: 'Before, after, too late' },
-  { id: 'order', at: [moments('order', M.order)] },
-  { id: 'late', at: [moments('late', M.late)] },
-  { part: 6, h: 'The year' },
-  { id: 'birth', at: [moments('birth', M.birth)] },
-  { id: 'months', h: 'The months', before: ['Touch a name to hear it. {oṣù} is a month and also the new moon.'], at: [months], after: ['The old year begins in June. In July there is the festival of {Agẹmọ}, and in August there are many festivals for {Ògún}. Rowlands wrote in 1969 that these names were not in common use, and you will find them spelled in several ways.'] },
-  { part: 7, h: 'What people say, and some older words' },
-  { id: 'sayings', at: [moments('sayings', M.sayings)], after: ['There is also a proverb about how to treat time: {Ìgbà tí a bá dóko làárọ̀ ẹni}, “the time at which you get to your farm is your morning”. Owomoyela explains that you should use time as it suits you and not be its slave.'], q: 'Numbers 846, 1973, 1156 and 1008 in Oyekan Owomoyela’s collection of proverbs.' },
-  { id: 'inside', h: 'Yesterday, daybreak and minute', before: ['You have already used three of these four words on this page.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('ana', 'ojumo', 'idaji', 'iseju')], after: ['{àná}, yesterday, has {ná} in it, “to spend”, which is also the verb for spending money: yesterday is time that has been spent. {ojúmọ́} is daybreak, when the face of the day becomes clean. {ìdájí} is the last part of the night, when somebody who wakes up is awake alone. {ìṣẹ́jú}, a minute, comes from {ṣẹ́jú}, to blink.'], q: 'These explanations are from Wiktionary.' },
-  { part: 8, h: 'Set the clock', p: ['This time there is no English. Read the time on the boards, and pull the long hand until the clock shows it.'] },
-  { id: 'gate', at: [look('set', 'role="group" aria-label="A clock to set, and a time in Yorùbá"'), `<div class="answer"><p class="says" id="set-says" aria-live="polite"></p><button type="button" class="next" id="set-next" hidden>Next</button></div>`] }
-];
 const WEEK = [['Monday', 'Ọjọ́ Ajé', 'Mọ́ńdè'], ['Tuesday', 'Ọjọ́ Ìṣẹ́gun', 'Túsìdeè'], ['Wednesday', 'Ọjọ́rú', 'Wẹ́sìdeè'], ['Thursday', 'Ọjọ́bọ̀', 'Tọ́sìdeè'], ['Friday', 'Ọjọ́ Ẹtì', 'Jímọ́ọ̀'], ['Saturday', 'Ọjọ́ Àbámẹ́ta', 'Sátidé'], ['Sunday', 'Ọjọ́ Àìkú', 'Sánńdè']];
-const names = `<section class="part" id="names">
-<div class="answer opening"><h2>The days of the week</h2><p>Every day has a Yorùbá name, and beside it one that came from English or Arabic. What the Yorùbá names say is in part 1. People often type all these words without the marks: oni, ana, ola, ojo.</p></div>
-<div class="names pairs">
+const names = `<div class="names pairs">
 <table><thead><tr><th></th><th>In Yorùbá</th><th>Also said</th></tr></thead><tbody>
 ${WEEK.map(([en, a, b]) => `<tr><td>${en}</td><td>${prose(`{${a}}`)}</td><td>${prose(`{${b}}`)}</td></tr>`).join('\n')}
 </tbody></table>
-</div>
-</section>`;
-const TOC = [['Seven days, and what their names say:', 'trade, victory, a tablecloth.', 'Week'], ['Morning, afternoon and night:', 'a farmer, the sun and a dog.', 'Day'], ['What time is it?', 'Pull the hand of the clock.', 'Clock'], ['Last year, next year, every day:', 'two lorries and a jug of water.', 'Pass'], ['Before, after, too late:', 'rain, a hug and a closed market.', 'Before'], ['The year:', 'a birthday and twelve months.', 'Year'], ['What people say, and some older words:', 'a bat, a cock and a crooked moon.', 'Say'], ['Set the clock:', 'six times to read, without English.', 'Set']];
-const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'days/', title = 'Days and time in Yorùbá';
-const desc = 'Today is òní, yesterday is àná, tomorrow is ọ̀la. The seven days of the week and what their names mean, telling the time, and the months, in pictures you can pull.'.normalize('NFC');
-const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['òní', 'àná', 'ọ̀la', 'ọjọ́', 'aago'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Days and time', item: url }] }];
+</div>`;
+// ---- what each name says: the picture, what the reader does in it, the words
+const SAYS = [
+  ['aje', 'Pay for the yams', '{Ajé} is trade and wealth, and also the {òrìṣà} of trade. People wish each other money on a Monday.'],
+  ['isegun', 'Help him pull', '{ìṣẹ́gun} is victory. On a Tuesday people wish each other that.'],
+  ['ru', 'Pull the tablecloth away', '{rú} is to upset or stir up.'],
+  ['bo', 'Bring her in', '{bọ̀} is to arrive, and one dictionary reads the name as the day when somebody arrives. Two textbooks disagree with it: one says sacrifice, the other creation.'],
+  ['eti', 'Pull the box open', '{Ẹtì} is something that cannot be done, like opening this box. In the wars of the nineteenth century, kings and commanders thought Friday a bad day for an attack.'],
+  ['abameta', 'Bring the third one over', '{àbá} is an idea that you put to other people, and {mẹ́ta} is three. The dictionary gives this reading, and we know of no story that explains it.'],
+  ['aiku', 'Pull the shoot up', '{kú} is to die, and {àìkú} is not dying. The tree in the picture was cut down and grows again.']
+];
+const weekdays = `<ul class="weekdays">${SAYS.map(([pic, act, p], i) => `<li><div class="look" data-scene="day" data-pic="${pic}" data-act="${act}"></div><div><h4>${WEEK[i][0]}</h4><p class="name">${prose(`{${WEEK[i][1]}}`)}</p><p>${prose(p)}</p></div></li>`).join('\n')}</ul>`;
+// ---- the notice from a church: [what is written, which day of the week, in English]
+const NOTICE = [['Ọjọ́rú, aago 9 òwúrọ̀', 2, 'Wednesday, 9 in the morning'], ['Ọjọ́ Ẹtì, aago 6 ìrọ̀lẹ́', 4, 'Friday, 6 in the evening'], ['Ọjọ́ Àìkú, aago 10 òwúrọ̀', 6, 'Sunday, 10 in the morning']];
+for (const [yo] of NOTICE) s(yo, '');
+const notice = `<div class="answer"><div class="notice">${NOTICE.map(([yo, , en], i) => `<p${i ? '' : ' class="now"'}><span lang="yo">${yo.normalize('NFC')}</span><span class="en">${en}</span></p>`).join('')}</div></div>\n${look('notice', 'role="group" aria-label="The seven days of a week. Touch the day in the notice"')}\n<div class="answer said"><p id="notice-says" aria-live="polite"></p></div>`;
+const PAGE = [
+  { part: 1, h: 'Yesterday, today, tomorrow' },
+  { id: 'days', at: [look('walk', 'role="group" aria-label="Four days beside each other, Monday to Thursday, and a boy whom you can pull along"'), tells('walk-tells', WALK_P)] },
+
+  { part: 2, h: 'Today is the first day of the count', p: ['You last saw your friend’s dog on Sunday, and it is Tuesday today. Walk back from today and count the days aloud.'] },
+  { id: 'count', at: [look('count', 'role="group" aria-label="The days from Saturday to Tuesday, and a boy whom you can pull back"'), tells('count-tells', COUNT_P)], after: ['If you look for a three in the word for “three days ago”, you find a four. You and your friend mean the same Saturday.', 'Tomorrow and the day after have no number in their names, so you can use {lọ́la} and {lọ́túnla} without counting.'], q: 'The words are from Wiktionary.' },
+
+  { part: 3, h: 'The baby is named on the eighth day', p: ['Your cousin has a baby on Wednesday. Your aunt rings you and says:'] },
+  { id: 'naming', verse: ['Ọjọ́ kẹjọ ni à ń sọ ọmọ lórúkọ.', 'We name a child on the eighth day.'], at: [choose('naming', 'Two weeks. Choose the day on which you go to the naming')], after: ['She puts the day first, with {ni} after it. <a href="../first/#when">A day or a place can go to the front</a> when it is what you want people to hear. You need to know which day to come.', 'The day of birth was the first day, so the eighth day is the same day of the next week. A child born on a Sunday is named on a Sunday.', 'Not every family used to wait for the same day. Some {Ọ̀yọ́} families named a girl on the seventh day and a boy on the ninth, and a boy and a girl born together on the eighth. In other families it was the fifth day or the sixth. A Yorùbá writer explains the change: now it is the eighth day in most places, so that everybody is equal.', '[[Gbogbo ọmọ ló ní orúkọ tirẹ̀.|ex:e29574c8]] “Every child has a name of his or her own.”'], q: 'The customs are from a Yorùbá article on naming on the site Ọ̀rọ̀ Yorùbá. The telephone call is our own.' },
+
+  { part: 4, h: 'The market comes back', p: ['A market in the town of Akungba meets on Monday. The next time is on Friday. When is it after that? Touch the day.'] },
+  { id: 'market', at: [choose('market', 'Four weeks and a day. Put the market on its next day', 'Show the next market day')], after: ['People call this a market of five days, and they count as you have just counted: Monday is one, and on Friday, five, the market is back. The Yorùbá word for these five days is {ọrún}, and a market like this is an {ọjà ọrún}. Friday is then the first day of the next {ọrún}.', 'Many markets in Yorùbá towns and villages still meet like this. Neighbouring places choose different days, so that a trader can go from one to the next.'], q: 'The market of Monday and Friday is in a study by A. A. Ehinmowo and A. O. Ibitoye, 2010.' },
+  { id: 'rounds', h: 'Nine days, and seventeen', after: ['Go on counting from the first Monday. Friday is five, the Tuesday after it is nine, Saturday is thirteen and the next Wednesday is seventeen. Two of these days have names of their own. {isán} is the ninth day, and {ìtàdógún} is the seventeenth. There are markets that come back on {isán} and markets that come back on {ìtàdógún}.', '{ìtàdógún} has {ẹ̀ta}, three, and {ogún}, twenty, in it, because seventeen is <a href="../counting/#teens">three short of twenty</a>. The word is not only for markets. In D. O. Fagunwa’s novel Ìrìnkèrindò nínú Igbó Elégbèje the king tells the hunters to fix the day on which they will set out, and they fix {ìtàdógún}.'], q: 'The words are from Wiktionary, the dictionary of Samuel Crowther and a study by A. O. Okewande, 2020.' },
+  { id: 'beasts', h: 'Every ninth day', before: ['In the same novel an elephant and a leopard want to go to market. They leave their own skins at home and borrow human bodies, an arm here and a head there.'], at: [moments('beasts', M.beasts)], after: ['{mẹ́sàn-án} is nine. Fagunwa says it twice, {lọ́jọ́ mẹ́sàn-án mẹ́sàn-án}, and that makes it “every ninth day”.', 'At the market they met and fell in love, and the elephant rented a house in the town. They came to it every ninth day, when the market was held. In a whole year neither of them failed to come, and neither of them knew that the other one was an animal.', 'Then they had a son. He grew up tall and handsome, with large feet like his father’s and his mother’s speed, and nobody ever threw him in a wrestling match. He is one of the hunters who set out in the novel, and the story is told to explain what kind of man he is. Fagunwa does not say whether his parents ever found each other out. He does say how they kept from losing each other: market day was one, and on the ninth day they were both back.'], q: 'The story is in Ìrìnkèrindò nínú Igbó Elégbèje.' },
+  { part: 5, h: 'How {ọ̀sẹ̀} came to mean “week”' },
+  { id: 'weeks', before: ['{ọ̀sẹ̀} is an old word for the day on which people worship an {òrìṣà}. {ọ̀sẹ̀ Ògún} is the day of {Ògún}, and it comes back on every fifth day, as the market does.', 'From the 1820s, British ships stopped slave ships at sea and took the people on board to Sierra Leone. Many of them were Yorùbá. The missionaries there kept Sunday. The Yorùbá people called it {ọ̀sẹ̀}, because it was a day of worship too, and this {ọ̀sẹ̀} came back after seven days.', 'Around 1840 some of them came home to {Abẹ́òkúta}, where the market was still an {ọjà ọrún}. It is likely that they brought the new use of {ọ̀sẹ̀} with them. Now the town had two rounds of days at the same time.'], at: [story('weeks')], after: ['Once in four weeks both came on a Sunday. In 1875 Daniel Coker, who worked for the church in {Abẹ́òkúta}, complained that people stayed away “when the fifth day falls on a Thursday and Sunday”. His fifth day is the {ọrún} of the market.', 'Crowther’s dictionary of 1852 gives both meanings of {ọ̀sẹ̀}: a holy day, and the time from one holy day to the next. Today it is usually the time, a week, as in {ọ̀sẹ̀ tó kọjá}, last week. In the name {Abọ́sẹ̀dé} it is still the day. She is usually a girl who was born on a Sunday.'], q: 'The word in Sierra Leone is in a book by Sarah Tucker, 1854. Coker’s letter is quoted by T. Alanamu, 2018. {ọ̀sẹ̀ Ògún} is from Wiktionary, and the name from Wikipedia.' },
+  { id: 'ife', h: 'The market that moved to {Ọjọ́ Ajé}', before: ['{Èjìgbòmẹkùn} is a market in {Ilé-Ifẹ̀}. It used to be an {ọjà ọrún}, and now it meets every Monday. Monday is {Ọjọ́ Ajé}, the day of {Ajé}, the {òrìṣà} of trade, and people there say that this is why the market was given to it.', 'They call it a market of eight days. Count as you did for the baby: Monday is one, and the next Monday is eight.'], at: [story('ife')], q: 'The market was described to A. Ajayi and a colleague in 2019.' },
+  { part: 6, h: 'The seven days', p: ['You will read and hear both names of a day. The Yorùbá ones are in the news and in church notices. People who are talking about a traffic jam or a football match often use the names from English. {Jímọ́ọ̀} came from Arabic with the Friday prayer, and many people use it for Friday.'] },
+  { id: 'names', at: [names], after: ['[[Àbúrò ìyá obìnrin mi wá sí ilé wa ní ọjọ́ Àìkú.|ex:d7a79b11]] “My mother’s younger sister visited our house on Sunday.”'] },
+  { id: 'week', h: 'What the names say', at: [weekdays], after: ['We found no source that says who chose the seven names.'], q: 'The meanings are from Wiktionary and from the textbooks Yorùbá Yé Mi and Teach Yourself Yoruba. Friday in the wars is from Samuel Johnson’s history.' },
+  { id: 'notice', h: 'Practice: read the notice', before: ['This notice is from a church. Touch the day that is written in the first line, then go on to the next.'], at: [notice], q: 'The notice is from the Yorùbá order of service of the Celestial Church of Christ.' },
+
+  { part: 7, h: 'Weeks, months and years' },
+  { id: 'pass', h: 'Last and next', at: [moments('pass', M.pass)] },
+  { id: 'round', h: 'One word for the day and for the time', at: [moments('round', M.round)], after: ['{Ẹ kú ọdún}, one of <a href="../greetings/#live">the many greetings with {kú}</a>, is said at Christmas, at {Iléyá} and at New Year, because each of them is an {ọdún}. At New Year people add a wish: {Ọdún á yabo fún wa o!} “May the year be good to us.”', '{ya} is “turn out”, and {abo} is “female”. A year that is {abo} is one that goes gently and brings good things: children, food, health, money enough.'], q: 'What people wish for in this greeting is described by J. A. A. Ayoade, as quoted by A. K. Fayemi.' },
+  { id: 'birth', h: 'When were you born?', at: [moments('birth', M.birth)], after: ['Before births were written down, people dated them by something that everybody remembered, such as a war, a king’s crowning or a festival. Some people are still named for the day. A child called Abiodun was born at a festival, an {ọdún}. <a href="../joining/#names">Many names are short sentences</a> that have grown together.'], q: 'The name is from Samuel Johnson.' },
+  { id: 'months', h: 'A date', before: ['{Ọjọ́ 31 oṣù Kejìlá} is 31 December: day 31 of the twelfth month. News and notices count the months. Older names for them exist as well, and people do not all use the same list. These are the ones in the dictionary:'], at: ['MONTHS'] },
+  { id: 'again', h: 'Every day, every week', at: [moments('again', M.again)], after: ['To say “every”, repeat the beginning of the word. A week is {ọ̀sẹ̀} and every week is {ọ̀sọ̀ọ̀sẹ̀}. A year is {ọdún} and every year is {ọdọọdún}.'] },
+
+  { part: 8, h: 'Meet them on the right day' },
+  { id: 'horses', h: 'The day of the horses', before: ['Once a year the people of {Ìjẹ̀bú Òde} fill the open ground in front of the king’s palace, {Ojúde Ọba}. Riders come on decorated horses. The others walk in with their {regberegbe}, the group of people who were born within the same three years.', 'The day depends on {Iléyá}, the Muslim feast of sacrifice, which moves with the moon. BBC Yorùbá has described the day of the horses in two ways: once as two days after {Iléyá}, and once as its third day. Suppose that {Iléyá} is on a Wednesday. Count it yourself: Wednesday is one, Thursday two, Friday three. The festival is on Friday.', 'It is Tuesday today, and somebody who will be riding invites you: come on {ọjọ́ mẹ́rin òní}. Word for word it says “four days, today”. Choose your day.'], at: [choose('horses', 'One week. Today is Tuesday. Choose the day on which you go')], q: 'The day of the festival is from BBC Yorùbá. The riders and the age groups are described by BellaNaija. The invitation is our own, and its words, {ọjọ́ mẹ́rin òní}, are in the textbook Yorùbá Yé Mi.' },
+  { id: 'meet', h: 'Arrange to meet somebody', before: ['[[Ẹ jẹ́ ká pàdé níta ilé ẹ̀kọ́.|ex:062106bc]] “Let us meet outside the school.”', 'After these words you say the day. They will be there before you, and you <a href="../thank-you-2/">thank them</a> for waiting.'], at: [moments('meet', M.meet)], after: ['{lọ́la}, “tomorrow”, and {lọ́sẹ̀ tó ń bọ̀}, “next week”, go in the same place.', '<a href="../telling-time/">At what time? Telling the time in Yorùbá</a>'] }
+];
+const TOC = ['Yesterday, today, tomorrow', 'Today is the first day of the count', 'The baby is named on the eighth day', 'The market comes back', 'How {ọ̀sẹ̀} came to mean “week”', 'The seven days', 'Weeks, months and years', 'Meet them on the right day'], SHORT = ['Today', 'Count', 'Baby', 'Stall', 'Week', 'Days', 'Year', 'Meet'];
+const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'days/', title = 'Which day? Yorùbá words for meeting somebody';
+const desc = 'See you tomorrow, on Friday, next week: màá rí yín lọ́la. The days of the week in Yorùbá, and why a baby is named on the eighth day and a market comes back on the fifth.'.normalize('NFC');
+const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['òní', 'àná', 'ọ̀la', 'ọjọ́', 'ọ̀sẹ̀', 'ọdún'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Which day?', item: url }] }];
 const html = `<!doctype html>
 <!-- Made by build.mjs. Change it there. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}: òní, àná, ọ̀la</title>
+<title>${title}</title>
 <meta name="description" content="${desc}">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${url}">
@@ -162,33 +156,29 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>${prose('Today is {òní}, yesterday is {àná} and tomorrow is {ọ̀la}. Now listen for “tomorrow” in a sentence.')}</p>
-<p class="aloud">${prose('[[Màá lọ sí ọjà lọ́la.|ex:463df2e7]]')}</p>
-<p>I will go to the market tomorrow.</p>
-<p>${prose('It is the last word, but it is {lọ́la} and not {ọ̀la}. Where does the {l} come from? Pull the boy along the path to tomorrow.')}</p>
+<p class="aloud">${prose('[[Ó dàbọ̀, màmá, màá rí yín lọ́la.|ex:b4ee2e3c]]')}</p>
+<p>Goodbye, mother, I will see you tomorrow.</p>
 </section>
-<div class="look first-wall" data-scene="path" role="group" aria-label="A boy on a path with five days on it, whom you can pull along, and a sentence"></div>
-${tells('path-tells', PATH_P)}
-NAMES
+<div class="first-wall" id="see">${moments('see', M.see)}</div>
+<div class="answer quick"><p><a href="#birth">I was born in …</a> <a href="../telling-time/">What time is it?</a></p></div>
 <section class="part" id="more">
 <div class="answer opening"><h2>What else is on this page</h2>
-<p>If you want the words you will use every day, begin with the first three parts.</p>
 <ol>
-${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
+${TOC.map((a, i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${prose(a)}</a></li>`).join('\n')}
 </ol></div>
 ${PAGE.map(block).join('\n')}
 </section>
-<nav class="where" aria-label="Parts of this page">${['All', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
+<nav class="where" aria-label="Parts of this page">${['All', ...SHORT].map((t, i) => `<a href="#${i ? 'part-' + i : 'more'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../counting/">Numbers in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../first/">The important word first in Yorùbá</a> <a href="../doing/">Bring, take, give in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../telling-time/">Telling the time in Yorùbá</a> <a href="../when/">When something happens, in Yorùbá</a> <a href="../counting/">Numbers in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>
 </html>
-`.replace('NAMES', () => names);
+`.replace('MONTHS', () => months);
 const open = ({ p, ...o }) => o;
 write(import.meta.url, {
-  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: plain(HISTORY), say: SAY, path: PATH, sky: SKY, clock: CLOCK, set: SET, moments: Object.fromEntries(Object.entries(M).map(([key, l]) => [key, l.map(open)])) }, null, 1) + '\n',
+  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: {}, say: SAY, walk: WALK, count: COUNT, notice: NOTICE.map(([yo, at, en]) => ({ yo: yo.normalize('NFC'), at, en })), moments: Object.fromEntries(Object.entries(M).map(([key, l]) => [key, l.map(open)])) }, null, 1) + '\n',
   'index.html': html
 }, 'dev/games/yoruba/days/build.mjs');
 console.log(`${known.size} written forms looked up, ${Object.keys(SAY).length} sounds`);

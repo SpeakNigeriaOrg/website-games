@@ -31,17 +31,17 @@ const KINDS = [
     ['film-car', 'Come back, car!', 'A mother calls a car and it drives away.', 'films/tones/?f=come'],
     ['film-smile', 'Smile, please!', 'A father is asked to smile for a photo, and he walks out of it.', 'films/tones/?f=smile']]],
   ['step', 'One sentence, changed step by step', 'The picture changes, and the sentence changes with it.', 'Word order, questions, verbs, small grammar words.', [
-    ['lamp', 'What comes first', 'A lamp moves from the mother to the cloth. The lit word moves to the front.', Y + 'first/'],
-    ['blinds', 'Who, what, where', 'A blind covers one part, and the sentence asks about it.', Y + 'asking/'],
+    ['lamp', 'What comes first', 'A lamp moves from the mother to the cloth. The lit word moves to the front.', Y + 'first/#lamp'],
+    ['blinds', 'Who, what, where', 'A blind covers one part, and the sentence asks about it.', Y + 'asking/#part-3'],
     ['bring', 'Bring and take away', 'The boy comes, then goes. The last verb changes.', Y + 'doing/'],
     ['table', 'Eat or drink', 'The food changes, and so does the verb.', Y + 'eating/'],
     ['sit', 'To it, or at it', 'He goes to the chair, and then he is on it. One letter changes.', Y + 'at-home/']]],
   ['line', 'Things in order', 'Something moves along a line, and the words follow it.', 'Time, size, colour, and where one word stops and the next begins.', [
-    ['sun', 'Morning to night', 'The sun crosses the sky, with a sentence for each time of day.', Y + 'days/#day'],
+    ['sun', 'Morning to night', 'The sun crosses the sky, with a sentence for each time of day.', Y + 'telling-time/#day'],
     ['cap', 'Too small to too big', 'A cap grows through five sizes.', Y + 'describing/'],
     ['dye', 'Three colour words', 'A cloth goes through the dye pots. The colour changes more often than the word.', Y + 'in-colour/']]],
   ['compare', 'Count and compare', 'Things are added, taken away or pointed out, and the words change.', 'Numbers, describing words, family words.', [
-    ['cowries', 'Counting back from twenty', 'Cowries on a ring, from sixteen down to fourteen and up again.', Y + 'counting/'],
+    ['cowries', 'Counting back from twenty', 'Cowries on a ring, from sixteen down to fourteen and up again.', Y + 'counting/#road'],
     ['dogs', 'Six dogs', 'The small ones, the one that is small and white, and all the white ones.', Y + 'describing/#which'],
     ['children', 'Five children', 'A light moves along the children. Older and younger depend on where it stands.', Y + 'family-words/#five']]],
   ['act', 'A sentence acted out', 'Somebody does something, and the sentence is spoken.', 'Examples of any grammar point. Everyday sentences.', [
@@ -58,7 +58,7 @@ const clip = ([id, name, does, from]) => { const v = LIST[id]; if (!v || !fs.exi
   return `<li><video controls playsinline preload="none" width="${v.w}" height="${v.h}" poster="video/${id}.jpg" src="video/${id}.mp4" aria-label="${name}"></video>
 <p class="run" hidden><button type="button" class="play">Play</button><button type="button" class="full">Full screen</button></p>
 <h4>${name}</h4><p>${does}</p><p class="facts">${Math.round(v.seconds)} seconds, ${v.sound ? 'with sound' : 'no sound'}</p>
-<p class="do"><a class="save" href="video/${id}.mp4" download="yoruba-${id}.mp4">Download the video</a><a href="${place(from)}">${id.startsWith('film-') ? 'Open it with captions you can turn off' : 'Open the interactive one'}</a></p></li>`; };
+<p class="do"><a class="save" href="video/${id}.mp4" download="yoruba-${id}.mp4">Download the video</a><a href="${place(from)}">${id.startsWith('film-') ? 'Open it with captions you can turn off' : id === 'blinds' || id === 'cowries' ? 'Open the lesson' : 'Open the interactive one'}</a></p></li>`; };
 const still = ([id, name, note]) => { if (!fs.existsSync(path.join(HERE, 'still', id + '.jpg'))) bad.push('no still ' + id); return `<li><a href="still/${id}.jpg"><img src="still/${id}.jpg" alt="${name}" loading="lazy"></a><h4>${name}</h4><p>${note}</p><p class="do"><a class="save" href="still/${id}.jpg" download="yoruba-${id}.jpg">Download the picture</a></p></li>`; };
 const videos = KINDS.reduce((n, k) => n + k[4].length, 0);
 const html = `<!doctype html>
