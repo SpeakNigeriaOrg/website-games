@@ -45,7 +45,7 @@ function pedal(q) { if (q === gas) return; gas = q; if (q && phase === 'ride') {
 async function arrive(t) {
   t.over = true; tip(''); sign(null); const got = t.lorries.find((o) => o.lane === lane), ok = got?.w === t.w, L = scene.L; t.answer(ok); first.end(ok); shell.lock(); audio.stop();
   if (ok) {
-    right++; streak++; best = Math.max(best, streak); sfx.step(streak); horn(); const b = scene.board(got); confetti(b.x + b.w / 2, b.y + b.h / 2, 16); S.to = speed() * 1.5; S.bike.hopV = 260; name(t.w); got.cheer = 1; for (const o of t.lorries) o.go = (o === got ? 620 : -520) * o.zip;
+    right++; streak++; best = Math.max(best, streak); sfx.step(streak); horn(); const b = scene.board(got); confetti(b.x + b.w / 2, b.y + b.h / 2, 16); S.to = speed() * 1.5; S.bike.hopV = 260; if (!t.ask?.sentence) name(t.w); got.cheer = 1; for (const o of t.lorries) o.go = (o === got ? 620 : -520) * o.zip;
     const clean = queue.done(); queue.remember(t.w.id, { kind: 'chosen', choices: t.lorries.length }); if (clean) strip.add(`<img src="${face(t.w)}" alt="">`); showLine(t.ask, 3200); await speak(t.w); await wait(read ? 1300 : t.ask?.sentence ? 1300 : 260);
   } else { // behind the wrong one
     streak = 0; queue.miss(); queue.done(); queue.remember(t.w.id, { kind: 'chosen', choices: t.lorries.length }); S.to = 110; S.v *= .4; sfx.bump(); scene.puff(L.bx + 20, L.y(lane) - 10, 14, ['#8b7b70', '#b9a79a']); const good = t.lorries.find((o) => o.w === t.w);

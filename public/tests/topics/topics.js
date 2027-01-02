@@ -356,6 +356,109 @@ export const TOPICS = {
     look: [['yoruba/in-colour/', 'Colours in Yorùbá', 'Red, black and white clothes, and how to say what colour something is.'], ['topics/?t=food&p=market', 'Food from the market', 'The market part of the topic about food.']],
     group: 'Lay out clothes and pictures of food as market stalls. One child sends another to buy something, and the seller names a price.',
   },
+  family: {
+    name: 'Family and people', pics: ['family', 'one-smile-dad', 'one-smile-grandma', 'student'], line: 'Mother, father, children, friends and guests, and what people say about them.', classes: [49, 56], weeks: [25, 26, 27, 28], inClass: 'the family has classes', meet: ['Meet the people', 'Touch each picture and say the word after the voice. Which of them live with you?'],
+    alone: 'Start on the right-hand level. “Child” comes in more of our recorded sentences than any other word with a picture, so you will keep meeting it among new words. The lesson goes on to aunts, uncles and grandparents:',
+    levels: {
+      1: {
+        words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling'], can: 'By the end, your child can hear who somebody is in a family and find that person.',
+        path: [
+          ['visit', 'Start here. People stand at the door and say who they are. Then a voice calls one of them, and your child lets that person in.', { words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling'] }, { does: 'People wait at the door. A voice names one, and the child lets that person in.', teaches: 'The words for people in a family.', tests: 'Knowing who the word means.', sit: 'Ask “Who is at the door?” before your child taps, and say the word together when the person goes in.' }],
+          ['parrot', 'Is that really the father, or is the parrot being silly?', { words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling'] }],
+          ['family', 'Last, a family photo. Somebody is called, and your child finds them in it.', {}],
+        ],
+        together: {
+          before: 'Find a photo with your family in it. Listen to {baba_father}, {mama_mother} and {omo_child}, and point to each of them in the photo.',
+          during: 'When somebody is called in the game, ask your child who that is in your own family.',
+          stop: 'After one game, or when everybody is in the house.',
+          later: 'When somebody comes in at the door, ask [Ta ni yẹn?|Who is that?] Your child says who it is: {baba_father}, {mama_mother} or {egbon_older_sibling}.',
+          signs: 'They call somebody at home by the Yorùbá word without being asked.',
+          none: 'Let the recording say the word. You point to somebody in your photo, and your child says whether you are right.',
+        },
+      },
+      2: {
+        words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling', 'b_ore', 'b_akekoo', 'b_oluko', 'alejo_guest'], art: { omo_child: 'one-smile-child', baba_father: 'one-smile-dad', mama_mother: 'one-smile-mum' }, voice: 'The sentences are spoken by many different people at their normal speed. Listen for the one thing you know.',
+        meet: ['Meet the people', 'In the games below you will hear each of them inside a whole sentence.'],
+        can: 'By the end, you can catch who a sentence is about when somebody speaks at normal speed, and say who is in a photo.',
+        path: [
+          ['breeze', 'Start here, without any hurry. Somebody calls a sentence across the yard, and the wind takes one word away. Who was it about?', { words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling', 'b_ore', 'b_akekoo', 'b_oluko', 'alejo_guest'] }],
+          ['race', 'Now on the road: hear a whole sentence, and get behind the lorry with that person on it.', { say: 'sentences', words: ['omo_child', 'baba_father', 'mama_mother', 'egbon_older_sibling', 'b_oluko'] }, { does: 'A voice says a whole sentence. Ride up behind the lorry that shows something in it.', teaches: 'To find a word you know inside a sentence, quickly.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you have caught the lorry.' }],
+          ['family', 'Yorùbá says whether somebody is older or younger, and whether they are from your father’s side or your mother’s. Find the right person in the photo.', { level: 2 }],
+        ],
+        home: 'Look at photos together. One of you points and asks [Ta ni yẹn?|Who is that?], and the other answers [Bàbá mi ni|It is my father] or [Ìyá mi ni|It is my mother]. Then say what the person is doing: [Ẹ̀gbọ́n mi ń ka ìwé|My older brother is reading a book].',
+      },
+    },
+    look: [['yoruba/family-words/', 'Family in Yorùbá', 'Why older and younger matter more than brother and sister, and what to call everybody else.']],
+    group: 'Everybody draws one person from their family. Hold up a drawing and ask who it is. Whoever drew it answers, and the others say the word again.',
+  },
+  school: {
+    name: 'School and books', pics: ['school', 'book', 'student', 'teacher'], line: 'Books, pencils, tables and chairs, and the people in a classroom.', classes: [25, 26], weeks: [13], inClass: 'school things are classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Which of these can you see from where you sit?'],
+    alone: 'Start on the right-hand level. “Book” comes in many of our recorded sentences: about reading one, losing one and who wrote it. To say where the book is:',
+    levels: {
+      1: {
+        words: ['b_iwe', 'gege_pencil', 'aworan_picture', 'boolu_ball', 'aga_chair', 'tabili_table', 'ile-iwe_school'], can: 'By the end, your child can hear the name of something at school and find it.',
+        path: [
+          ['baby', 'Start here. Your child shows a chick what each word means.', { words: ['gege_pencil', 'aworan_picture', 'boolu_ball', 'aga_chair', 'ile-iwe_school'] }],
+          ['fish', 'Grandma asks for something, and it swims past among other things. The book comes in here too.', { words: ['b_iwe', 'gege_pencil', 'aworan_picture', 'boolu_ball', 'aga_chair'] }],
+          ['parrot', 'Is that really a book, or is the parrot being silly?', { words: ['b_iwe', 'gege_pencil', 'boolu_ball', 'aga_chair', 'aworan_picture'] }],
+        ],
+        together: {
+          before: 'Put a book, a pencil and a ball on the floor. Listen to {b_iwe}, {gege_pencil} and {boolu_ball}.',
+          during: 'When a word comes that you have on the floor, let your child run and touch the real one.',
+          stop: 'After one game.',
+          later: 'At bedtime, ask for a book: [Mú ìwé wá!|Bring a book!] Then read it together.',
+          signs: 'They bring a book when you say {b_iwe} from another room.',
+          none: 'Let the recording say the word, and you fetch the thing. Your child checks whether you brought the right one.',
+        },
+      },
+      2: {
+        words: ['b_iwe', 'b_oluko', 'b_akekoo', 'tabili_table', 'aga_chair', 'boolu_ball', 'aworan_picture', 'ile-iwe_school'], voice: 'The sentences are spoken by many different people at their normal speed. Listen for the one thing you know.',
+        meet: ['Meet the words', 'In the games below you will hear each of them inside a whole sentence.'],
+        can: 'By the end, you can catch what is being talked about in a classroom, and ask where the book is.',
+        path: [
+          ['race', 'First the words alone, fast. Get behind the lorry with that picture.', { words: ['b_iwe', 'b_oluko', 'aga_chair', 'boolu_ball', 'aworan_picture', 'ile-iwe_school', 'gege_pencil'] }],
+          ['breeze', 'Somebody calls a sentence across the yard, and the wind takes one word away. Catch it.', { words: ['b_iwe', 'b_oluko', 'b_akekoo', 'tabili_table', 'aga_chair', 'boolu_ball', 'aworan_picture', 'ile-iwe_school'] }],
+          ['rally', 'Hear a whole sentence, and drive through the gate with something from it.', { mode: 'pictures', only: 1, say: 'sentences', words: ['aga_chair', 'boolu_ball', 'aworan_picture', 'gege_pencil'] }, { does: 'A voice says a whole sentence. Steer through the gate that shows something in it.', teaches: 'To find a word you know inside a sentence you may not understand yet.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you are through the gate.' }],
+        ],
+        home: 'Hide a book. The other person asks [Níbo ni ìwé wà?|Where is the book?] and looks until they find it. Then they hide it, and you ask.',
+      },
+    },
+    look: [['yoruba/at-home/', 'House and home in Yorùbá', 'Carry a book around a house, and say what it is on, under and in.'], ['topics/?t=where', 'Where is it?', 'The topic about on, under and in.']],
+    group: 'Put six things from the classroom on a table. Everybody shuts their eyes while one child takes something away. The others say what is missing.',
+  },
+  outside: {
+    name: 'Outside', pics: ['tree', 'sun', 'rain', 'bird'], line: 'Trees, water, fire, birds and leaves, and whether the sun is shining.', classes: [67, 68], weeks: [34], inClass: 'sun and rain are classes', meet: ['Meet the words', 'Touch each picture and say the word after the voice. Which of these can you see from a window?'],
+    alone: 'Start on the right-hand level. Water and trees come in many of our recorded sentences. To say that it is hot or cold, which in Yorùbá is something the weather does to you:',
+    levels: {
+      1: {
+        words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'osupa_moon', 'b_oorun', 'b_ojo'], can: 'By the end, your child can hear the name of something outside and find it.',
+        path: [
+          ['fish', 'Start here. Grandma asks for something, and it swims past among other things.', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'osupa_moon'] }],
+          ['parrot', 'Is that really the moon, or is the parrot being silly?', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'ina_fire', 'osupa_moon', 'b_oorun', 'b_ojo'] }],
+        ],
+        together: {
+          before: 'Stand at a window together. Listen to {b_igi}, {eye_bird} and {b_oorun}, and look for each of them.',
+          during: 'Look up from the game when a word comes that you could see outside. Is it still there?',
+          stop: 'After one game.',
+          later: 'On a walk, touch a tree and say {b_igi}. Pick up a leaf and say {ewe_leaf}. Let your child find the next one.',
+          signs: 'They say the Yorùbá word when they see a bird.',
+          none: 'Let the recording say the word. Whoever sees one first, outside or in a book, gets to play the next word.',
+        },
+      },
+      2: {
+        words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'igbo_forest', 'b_oorun', 'b_ojo'], voice: 'The sentences are spoken by many different people at their normal speed. Listen for the one thing you know.',
+        meet: ['Meet the words', 'In the games below you will hear each of them inside a whole sentence.'],
+        can: 'By the end, you can catch a tree, a bird or the rain inside a whole sentence, and say what the weather is doing.',
+        path: [
+          ['breeze', 'Start here, without any hurry. Somebody calls a sentence across the yard, and the wind takes one word away. Catch it.', { words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'igbo_forest', 'b_oorun', 'b_ojo'] }],
+          ['race', 'Now on the road: hear a whole sentence, and get behind the lorry with something from it.', { say: 'sentences', words: ['b_igi', 'eye_bird', 'ewe_leaf', 'omi_water', 'ina_fire', 'b_oorun', 'b_ojo', 'osupa_moon'] }, { does: 'A voice says a whole sentence. Ride up behind the lorry that shows something in it.', teaches: 'To find a word you know inside a sentence, quickly.', tests: 'Hearing the word at normal speed, and knowing what it means.', not: 'Understanding the whole sentence. It is written out, with its English, once you have caught the lorry.' }],
+        ],
+        home: 'Each morning, look outside before anybody checks a phone. Say [Oòrùn ń ràn|The sun is shining] or [Òjò ń rọ̀|It is raining]. If it is cold, say what the cold is doing to you: [Òtútù ń mú mi|I am cold].',
+      },
+    },
+    look: [['yoruba/feelings/', 'Feelings in Yorùbá', 'Cold, heat and hunger come first in the sentence, and they do something to you.']],
+    group: 'Go to a window or outside. One child names something in Yorùbá, and everybody points to one. Whoever points last names the next thing.',
+  },
 };
 /** Topics that are planned and have no page yet. They follow the units of the live classes. */
-export const SOON = ['My face and body', 'My family', 'Greetings', 'Colours', 'Numbers'];
+export const SOON = ['Greetings', 'Colours', 'Numbers'];

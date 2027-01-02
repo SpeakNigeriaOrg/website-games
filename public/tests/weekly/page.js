@@ -7,7 +7,7 @@ function tell(n) { const m = read(), s = ['ear', 'play', 'home'].filter((x) => m
 const Q = new URLSearchParams(location.search), main = document.getElementById('main'), PASS = pass(), KEY = 'yo-weekly-v1' + (PASS ? '-' + PASS.id : ''), KIT = new URL('../content/', import.meta.url).href;
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } }, keep = (m) => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch { /* private window */ } };
 const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), D = await fetch('words.json').then((r) => r.json());
-const kits = (n) => (D.weeks[n - 1]?.words ?? []).filter((w) => w.kit && !w.cut), ids = (l) => [...new Set(l.map((w) => w.kit))].slice(0, 14).join(',');
+const kits = (n) => (D.weeks[n - 1]?.words ?? []).filter((w) => (w.kit && !w.cut) || w.more), ids = (l) => [...new Set(l.map((w) => w.kit ?? w.more))].slice(0, 14).join(',');
 /** Games that are played by ear and write nothing down by themselves: here they show each word and its meaning once its turn is over */
 const WRITTEN = new Set(['train', 'drum', 'stretchy', 'fish', 'baby', 'rally', 'house', 'where']);
 /** Where a card leads: the game, what it should bring first, and the way back here */
@@ -24,7 +24,7 @@ let voice = null; const hear = (a) => { voice?.pause(); voice = new Audio(media(
 /** What the listening game is this week: words to come, words already met, or both */
 const earKind = (n) => { const e = D.ears[n]; return !n ? 'Words for your first class' : e.focus.length + e.review.length < 6 ? 'New words to listen to' : !e.new ? 'Listen again: words you have met' : e.new < 3 ? 'New words and old ones' : 'Words for your next class'; };
 /** ... and the other one. Only games that bring the words of the classes say so */
-const MET = /&w\b|&set=|^whois|^forehead|^fireflies|^say|^home|^rush|^space-kitchen/, playKind = (n, w) => (w.two ? 'For two or more' : n && MET.test(w.play) ? 'Words you have met' : 'Just for fun');
+const MET = /&w\b|&set=|^breeze|^whois|^forehead|^fireflies|^say|^home|^rush|^space-kitchen/, playKind = (n, w) => (w.two ? 'For two or more' : n && MET.test(w.play) ? 'Words you have met' : 'Just for fun');
 
 function week(n) {
   const w = WEEKS[n], m = read(), done = (s) => !!m[`w${n}-${s}`], two = D.weeks[n - 1]?.titles;
@@ -33,6 +33,7 @@ function week(n) {
   const slots = [w.ear && 'ear', 'play', 'home'].filter(Boolean), over = slots.every(done);
   document.title = n ? `Week ${n}: this week’s games` : 'Games before the first class';
   main.innerHTML = `<h1>${n ? 'This week’s games' : 'Before the first class'}</h1><p class="sub">${n ? `Week ${n}: ${two.filter((t, i) => two.indexOf(t) === i).map(esc).join(' · ')}` : 'Three small things to try'}</p>${over ? '<p class="all" role="status">You did everything this week. Well done!</p>' : ''}<ul class="three">${cards.join('')}</ul>
+  ${w.play !== 'breeze' && D.calls[n] >= 4 ? `<a class="extra" href="../breeze/?${new URLSearchParams({ path: `w${n}-more`, week: n, level: n < 8 ? 1 : 2 })}"><img src="${media(new URL('../' + D.thumbs.breeze, import.meta.url).href)}" alt=""><span><b>If you want more: ${esc(GAMES.breeze[0])}</b>Hear the sentences from this week’s classes, and catch the word that the wind takes away.</span></a>` : ''}
   <p class="grown">For grown-ups: this is about ten minutes for the whole week, in any order and on any day. Nothing here is marked. You do not need to speak Yorùbá. <a href="./">All the weeks</a></p>`;
   main.querySelector('.tick').onclick = () => { const k = read(); if (k[`w${n}-home`]) delete k[`w${n}-home`]; else k[`w${n}-home`] = { t: Date.now() }; keep(k); tell(n); const y = scrollY; week(n); scrollTo(0, y); main.querySelector('.tick').focus({ preventScroll: true }); };
   // a game with no end of its own counts once somebody has been in it for a minute
