@@ -1,6 +1,16 @@
 /* what this page adds to ../greetings/page.css */
-.look button[data-t=blind] { cursor: grab; } .look button[data-t=blind]:active { cursor: grabbing; }
-#wall-tells > div, #came-tells > div { white-space: normal; }
-.names li { grid-template-columns: minmax(5.6rem, max-content) 1fr; column-gap: .6rem; }
-#gate-says { min-height: 1.6em; }
-main .answer .picks { display: flex; gap: 12px; margin: 14px 0; } main .answer .picks button { flex: 1; margin: 0; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.375rem/1.2 Andika; cursor: pointer; } main .answer .picks button:disabled { opacity: .4; } main .answer .picks button[aria-pressed=true]:disabled { opacity: 1; background: #234434; }
+:root { --pic: min(520px, max(400px, calc((100vh - 190px) * .72))); } /* the picture, the boards and the answers fit on one screen */
+.look[data-scene] { max-width: var(--pic); margin: 0 auto; }
+html:not(.js) .picks { display: none; }
+.talk .answer { max-width: var(--pic); padding-top: 0; padding-bottom: 0; } .talk .tabs { margin-top: 8px; }
+main .answer .picks { display: flex; gap: 10px; margin: 10px 0 6px; } main .answer .picks[hidden] { display: none; }
+main .answer .picks button { flex: 1 1 0; min-width: 0; white-space: normal; margin: 0; padding: 6px 8px; text-decoration: none; min-height: 56px; border: 0; background: #8f241c; color: #f7efdc; font: 400 1.125rem/1.25 Andika; cursor: pointer; } main .answer .picks button[hidden] { display: none; }
+main .answer .picks button span { display: block; font-size: .9375rem; color: inherit; } main .answer .picks button span[lang] { white-space: normal; font-size: 1.1875rem; } main .answer .picks button[aria-pressed=true] { background: #234434; } main .answer .picks button:focus-visible { outline: 3px dashed #211c1b; outline-offset: 2px; }
+.talk .says { min-height: 4.4em; margin: 6px 0 10px; line-height: 1.45; }
+.line { margin: .5em 0; font-size: 1.1875rem; line-height: 1.4; } .line span:not([lang]) { display: block; font-size: 1rem; color: #4c3a26; } .line a { display: inline-block; padding: 6px 0; }
+.talk .riddle { min-height: 7.6em; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6px; } .riddle p { margin: .3em 0; }
+.card { background: #f7ecd0; border: 2px solid #211c1b; padding: 4px 14px; } .card ol { list-style: decimal; padding-left: 1.3em; } .card li { display: list-item; min-height: 0; padding: 5px 0; font-size: 1.125rem; line-height: 1.5; }
+.ask { margin: 0; } .ask > div { border-top: 1px solid #b8924a; padding: 8px 0; } .ask dt [lang] { font-size: 1.375rem; } .ask dt span:not([lang]) { color: #4c3a26; } .ask dd { margin: 0 0 0 14px; } .ask .line { margin: .2em 0; }
+.tell { border-collapse: collapse; width: 100%; } .tell th, .tell td { border-top: 1px solid #b8924a; padding: 8px 10px 8px 0; text-align: left; vertical-align: top; font-weight: 400; } .tell td > [lang] { font-size: 1.25rem; } .tell small { display: block; font-size: 1rem; color: #4c3a26; } .tell td:first-child { min-width: 5.2rem; }
+.grows { max-width: 500px; margin: 0 auto; } .grows .look { width: 100%; margin: 0; }
+main .answer .line a { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }

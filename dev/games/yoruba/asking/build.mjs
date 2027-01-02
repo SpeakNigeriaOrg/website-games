@@ -2,132 +2,159 @@
 // form was copied from. All the prose of the page is in this file.
 //   node dev/games/yoruba/asking/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/asking/build.mjs --check    changes nothing; fails if anything is out of date
-import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, X, cut, k, s, sent, line, row, made, J, prose, moments, cloths, plain, block, known, tells } = kit('questions-forms.md');
-// ---- the first picture: a sentence in three windows. A blind over a window makes a question of it
-const LO = s('ló', 'it is that', { say: cut('e29574c8', 2) }), NI = k('ni_to_be', 'is it that', 'ni'), YES = k('beeni_yes', 'yes', 'bẹ́ẹ̀ni'), MAMA = k('mama_mother', 'mother', 'màmá');
-const WALL = {
-  who: [{ ...MAMA, yo: 'Màmá', name: 'Mother' }, { ...k('baba_father', 'father', 'bàbá'), yo: 'Bàbá', name: 'Father' }, { ...s('Adé', 'a boy’s name'), name: 'Ade' }],
-  what: [{ ...k('aso_cloth', 'cloth', 'aṣọ'), name: 'cloth' }, { ...k('bata_shoe', 'shoes', 'bàtà'), name: 'shoes' }, { ...k('isu_yam', 'yam', 'iṣu'), name: 'yam' }],
-  where: [{ ...k('oja_market', 'market', 'ọjà'), name: 'at the market' }, { ...s('Ìbàdàn', 'a city'), name: 'in Ibadan' }, { ...s('Èkó', 'Lagos'), name: 'in Lagos' }],
-  small: { bought: s('ra', 'bought', { say: cut('2c4d6718', 1) }), gone: k('ra_buy', 'bought', 'rà'), at: k('ni_at', 'at, in', 'ní'), lo: LO, ni: NI, from: s('ti', 'there'), ta: s('Ta', 'who'), ki: s('Kí', 'what'), nibo: s('Níbo', 'where') }
+import { kit, nfc, write } from '../looks/page_kit.mjs';
+const { SAY, X, k, s, sent, line, yo, prose, ps, joined, grows, plain, block, known } = kit('questions-forms.md');
+/** one half of a recorded question and its answer. from, to: where the silence between the two was measured in the file, in seconds */
+const half = (id, name, words, from, to) => { const key = `half:${id}:${name}`; SAY[key] = { yo: nfc(words), audio: SAY[X(id)].audio, clip: [from, to] }; return key; };
+const EATEN = half('6fa48926', 'ask', 'Ṣé o ti jẹun', 0, 2), IHAVE = half('6fa48926', 'yes', 'Bẹ́ẹ̀ni, mo ti jẹun', 2.03, 4.57), HOME = half('9dcaf2b0', 'ask', 'Ṣé ó wà nílé', 0, 1.4), NOTHOME = half('9dcaf2b0', 'no', 'Rárá, kò sí nílé', 1.4, 3.39);
+const with_ = (row, say) => ({ ...row, say }), SE = 'is it so?';
+
+// ---- the conversations. q: the question. a: what can be answered. kind: yes colours the pencil drawing in, no rubs it out, fit goes into the hole, miss bounces off it, open leaves it
+const NOT = line('Mi ò tíì jẹun', 'I haven’t eaten yet.', 'I', 'not', 'yet', 'eat a meal'), HUNGRY = sent('b52f48dd', 'I am hungry.', ['hunger', '-ing', 'kills', 'me']);
+const FINE = line('Wọ́n wà dáadáa', 'They are fine.', 'they', 'are', 'well'), DONTKNOW = line('Mi ò mọ ìgbà tí mo máa padà wá', 'I don’t know when I will come back.', 'I', 'not', 'know', 'time', 'that', 'I', 'will', 'return', 'come');
+const T = {
+  gate: {
+    aunt: { q: with_(line('Ṣé o ti jẹun', 'Have you eaten?', SE, 'you', 'already', 'eat a meal'), EATEN), a: [{ row: NOT, kind: 'no', says: 'You say no to all of it. She rubs out her drawing and goes to find you some food.' }, { row: HUNGRY, kind: 'no', says: 'So you have not eaten. She rubs out her drawing and goes to find you some food.' }] },
+    man: { q: line('Oúnjẹ wo lo jẹ', 'What food did you eat?', 'food', 'which', 'is it you', 'ate'), a: [{ row: NOT, kind: 'miss', says: 'He asked for a dish, and you have no dish to give him. What he thought was wrong.' }, { row: HUNGRY, kind: 'miss', says: 'This does not tell him what you ate. What he thought was wrong.' }] }
+  },
+  door: {
+    you: { tab: 'You', q: sent('5c310a40', 'Hello, is all well?', ['hello', SE, 'peace', 'is it']), a: [{ row: sent('2f0e13b9', 'I am fine.', ['I', 'am', 'well']), kind: 'yes', says: 'He thought that you were well. You only have to agree.' }] },
+    father: { tab: 'Your father', q: line('Bàbá ńkọ́', 'And your father?', 'father', 'how is?'), a: [{ row: FINE, kind: 'yes', says: 'Your father is well too.' }] },
+    mother: { tab: 'Your mother', q: line('Ìyá ńkọ́', 'And your mother?', 'mother', 'how is?'), a: [{ row: FINE, kind: 'yes', says: 'So is your mother.' }] }
+  },
+  bowls: {
+    which: { q: sent('c22866b2', 'Which one do you want?', ['which one', 'is it', 'you', 'want']), a: [{ row: line('Iyán ni mo fẹ́', 'I want pounded yam.', 'pounded yam', 'is it', 'I', 'want'), kind: 'fit', says: 'The bowl of pounded yam goes into the hole.' }, { row: line('Ìrẹsì ni mo fẹ́', 'I want rice.', 'rice', 'is it', 'I', 'want'), kind: 'fit', says: 'The rice goes into the hole.' }] }
+  },
+  mat: {
+    spoons: { tab: 'Uncle', q: line('Ṣíbí mélòó lo ní', 'How many spoons have you got?', 'spoon', 'how many', 'is it you', 'have'), a: [{ row: line('Mo ní ṣíbí méjì', 'I have two spoons.', 'I', 'have', 'spoon', 'two'), kind: 'fit', says: 'He knows that you have spoons. Only the number was missing.' }] },
+    cup: { tab: 'Ṣadé’s cup', q: line('Ife mi dà', 'Where is my cup?', 'cup', 'my', 'where is it?'), a: [{ t: 'Show her: it is behind you', kind: 'fit', says: 'She knows that she had a cup a moment ago. Only its place was missing.' }] },
+    worms: { tab: 'Ṣadé and your plate', q: line('Kí lò ń jẹ tó dà bí aràn yìí', 'What is this you’re eating that looks like worms?', 'what', 'is it you', '-ing', 'eat', 'that', 'looks', 'like', 'worm', 'this'), a: [{ t: 'Show her the packet', kind: 'fit', says: 'She can see that you are eating, and she thinks it looks like worms. Only its name was missing. It is noodles, from your bag.' }] }
+  },
+  pot: {
+    who: { tab: 'Who?', q: line('Ta ló fọ́ ọ', 'Who broke it?', 'who', 'is it that', 'broke', 'it'), a: [{ row: line('Ewúrẹ́ ni', 'It was the goat!', 'goat', 'it is'), kind: 'fit', says: 'She knows that somebody broke it. The goat fits into the hole.' }] },
+    you: { tab: 'You?', q: line('Ṣé ìwọ lo fọ́ ọ', 'Was it you who broke it?', SE, 'you', 'is it you', 'broke', 'it'), a: [{ row: line('Èmi kọ́', 'Not me!', 'me', 'it is not'), kind: 'no', says: 'She only thought that it might be you. You say no, and the drawing is gone.' }] },
+    why: { tab: 'Why?', q: line('Kí ló dé tí o fọ́ ọ', 'Why did you break it?', 'what', 'is it that', 'came', 'that', 'you', 'broke', 'it'), a: [{ row: line('Mi ò fọ́ ọ', 'I didn’t break it!', 'I', 'not', 'broke', 'it'), kind: 'miss', says: 'She asked for your reason. You have none, because you did not do it. Then the goat comes out, and she looks at it, and then at you.' }] }
+  },
+  uncle: {
+    lamp: { tab: 'By the lamp', q: line('Ṣé kò sí nǹkan', 'There’s nothing wrong, is there?', SE, 'not', 'there’s', 'thing'), a: [{ row: line('Kò sí nǹkan', 'Nothing.', 'not', 'there’s', 'thing'), kind: 'yes', says: 'He agrees with the good thing that she said. Look at his face.' }] },
+    later: { tab: 'Later, at the water jar', q: line('Bàbá ṣé kò sí nǹkan', 'Father, is there really nothing?', 'father', SE, 'not', 'there’s', 'thing'), a: [{ row: line('Àbúrò mi ń ṣàìsàn', 'My younger brother is ill.', 'younger brother', 'my', '-ing', 'be ill'), kind: 'no', says: 'Now he tells her, and he takes her hand.' }] }
+  },
+  trouble: {
+    knee: { tab: 'Your knee', q: line('Kí ló dé tí ò ń sunkún', 'Why are you crying?', 'what', 'is it that', 'came', 'that', 'you', '-ing', 'cry'), a: [{ row: sent('b4b933f9', 'My knee hurts.', ['knee', 'my', '-ing', 'hurt', 'me']), kind: 'fit', says: 'She can see that you are crying. Only the cause was missing.' }] },
+    sad: { tab: 'Ṣadé’s face', q: line('Kí ló ṣe ọ́', 'What has happened to you?', 'what', 'is it that', 'did', 'you'), a: [{ row: HUNGRY, kind: 'fit', says: 'Her face already said that something was wrong. Now you know what.' }] },
+    bucket: { tab: 'The bucket', q: sent('5f1d993d', 'How can I help you?', ['how', 'is it', 'I', 'do it', 'can', 'help', 'you', 'by hand']), a: [{ t: 'Show her: take the other side', kind: 'fit', says: 'She has already decided to help. Only the way was missing.' }] }
+  },
+  when: {
+    man: { q: line('Nígbà wo lò ń padà lọ sí ìlú yín', 'When are you going back to your town?', 'at time', 'which', 'is it you', '-ing', 'return', 'go', 'to', 'town', 'your'), a: [{ row: line('Ọ̀la ni', 'It is tomorrow.', 'tomorrow', 'it is'), kind: 'fit', says: 'He knew that you were leaving. Now he knows the day.' }, { row: DONTKNOW, kind: 'open', says: 'This answers a different question. He asked when you are leaving.' }] },
+    sade: { q: line('Nígbà wo lo máa padà wá', 'When will you come back?', 'at time', 'which', 'is it you', 'will', 'return', 'come'), a: [{ row: DONTKNOW, kind: 'open', says: 'The day is still missing, but you did not say that she was wrong. You are coming back.' }] }
+  }
 };
-const has = (yo) => s(yo, '').yo; ['Ta ló ra aṣọ ní ọjà', 'Kí ni Màmá rà ní ọjà', 'Níbo ni Màmá ti ra aṣọ', 'Màmá ra aṣọ ní ọjà'].forEach(has);
-const some = (...w) => row('', ...w), W0 = WALL, W1 = WALL.small;
-const WALL_P = [
-  { key: 'all', rows: [some(W0.who[0], W1.bought, W0.what[0], W1.at, W0.where[0])], p: ['Nothing is hidden yet, and this is the whole sentence. Pull down a blind to ask about one part of it.'] },
-  { key: 'who', rows: [some(W1.ta, W1.lo)], p: ['You cannot see who it was. {ta} is “who”, and it stands where the person stood. Behind it is {ló}, which is two words run together: {ni}, “is it”, and {ó}, “he” or “she”. Who is it that bought cloth?'] },
-  { key: 'what', rows: [some(W1.ki, W1.ni)], p: ['{kí} is “what”. The cloth stood behind the verb, but {kí} goes to the front of the sentence, with {ni} behind it.', '“Bought” also sounds lower now. It is {rà}, and it becomes {ra} only when the thing you buy comes straight after it.'] },
-  { key: 'where', rows: [some(W1.nibo, W1.ni)], p: ['{níbo} is “where”, and it goes to the front with {ni} behind it, like “what”. With a place, you also leave out {ní}, “at”, and put {ti} before the verb.'] }
+const btn = (a, i) => `<button type="button" data-i="${i}">${a.row ? `${yo(a.row.words.map((w) => w.yo).join(' '))}<span>${a.row.en}</span>` : `<span>${a.t}</span>`}</button>`;
+const talk = (key, label) => { const E = Object.entries(T[key]), tabs = E.some(([, q]) => q.tab); return `<div class="talk" id="k-${key}">${tabs ? `<div class="answer"><div class="tabs">${E.map(([n, q], i) => `<button type="button" aria-pressed="${!i}" data-k="${n}">${q.tab}</button>`).join('')}</div></div>` : ''}<div class="look" data-scene="talk" data-key="${key}" role="group" aria-label="${label}"></div>
+<div class="answer">${E.map(([n, q], i) => `<div class="picks${q.a.length > 1 ? ' two' : ''}" data-for="${n}"${i ? ' hidden' : ''}>${q.a.map(btn).join('')}</div>`).join('')}<p class="says" aria-live="polite"></p>${E.map(([, q]) => `<p class="nojs">${yo(q.q.words.map((w) => w.yo).join(' '))}? ${q.q.en} ${q.a.map((a) => `${a.row ? `${yo(a.row.words.map((w) => w.yo).join(' '))}. ${a.row.en}` : ''} ${a.says}`).join(' ')}</p>`).join('')}</div></div>`; };
+
+// ---- the sentence with and without ṣé
+const LIFT = { say: line('O ti jẹun', 'You have eaten.', 'you', 'already', 'eat a meal'), ask: with_(line('Ṣé o ti jẹun', 'Have you eaten?', SE, 'you', 'already', 'eat a meal'), EATEN) };
+
+// ---- riddles. at: what in the dark yard is the answer
+const RIDDLES = [
+  { at: 'fly', q: 'Kín ni ń bọ́ba mutí o?', en: 'What is it that drinks with the king?', a: 'Eṣinṣin ni o!', is: 'It is the housefly!', says: 'The fly sits on the rim of the king’s cup, and nobody stops it.' },
+  { at: 'rain', q: 'Kín ni ń kọjá lẹ́kùlé ọba tí kì í kọ́ba o?', en: 'What passes behind the king’s house and never greets him?', a: 'Àgbàrá òjò ni o!', is: 'It is rain water!', says: 'The rain water rushes past the palace wall. It does not stop to greet anybody.' },
+  { at: 'snail', q: 'Ìkòkò dúdú tìdí bọ̀gbẹ́, kín ni?', en: 'A black pot goes into the bush backside first. What is it?', a: 'Ìgbín ni o!', is: 'It is the snail!', says: 'The round black pot is its shell.' },
+  { at: 'beans', q: 'Òrúkú tindítindí, Òrúkú tindì tindì, Òrúkú bígba ọmọ, gbogbo wọn ló lé tiróò o. Kín ni o?', en: 'Òrúkú has two hundred children, and every one of them wears eye-black. What is it?', a: 'Erèé ni o!', is: 'It is beans!', says: 'The pod opens. Each bean has its small black eye.' }
+].map((r) => ({ ...r, q: s(r.q, '').yo, a: s(r.a, '').yo }));
+const WRONG = { fly: 'The fly is small and bold, and it has no children here.', rain: 'Rain water runs past. It does not sit down with anybody, and it is not black.', snail: 'The snail is round and black, and it is very slow.', beans: 'There are many beans, and they stay in their pod.', goat: 'The goat goes everywhere, but it is not one of these answers.' };
+const GIVEUP = [
+  { by: 'aunt', yo: 'Ẹ sọ pé kùn-ún-ùn!', en: 'Say “kùn-ún-ùn”!' }, { by: 'you', yo: 'Kùn-ún-ùn!', en: 'You say it after her.' }, { by: 'crow', yo: '', en: 'She crows over you.' }, { by: 'you', yo: 'A fara mọ́ ọn!', en: 'We accept it!' }, { by: 'aunt', yo: 'Eṣinṣin ni o!', en: 'It is the housefly!' }
+].map((r) => ({ ...r, yo: r.yo && s(r.yo, '').yo }));
+
+// ---- asking and telling
+const HANDS = [
+  ['ta', 'who', 'ẹni tí', 'the person who', 'person'], ['kí', 'what', 'ohun tí', 'the thing that', 'thing'], ['níbo', 'where', 'ibi tí', 'the place that', 'place'], ['ìgbà wo', 'which time', 'ìgbà tí', 'the time that', 'time']
+].map(([a, b, c, d, e]) => ({ ask: line(a, b, ...(a.includes(' ') ? ['time', 'which'] : [b])), tell: line(c, d, e, 'that'), pic: e }));
+
+// ---- practice: where does the question fit? The right picture is named first
+const FIT = [
+  { q: line('Ta ló jẹ gbogbo oúnjẹ inú abọ́ tán', 'Who ate up all the food in the bowl?', 'who', 'is it that', 'ate', 'all', 'food', 'inside', 'bowl', 'to the end'), pics: ['eatenup', 'fullbowl', 'alone'], yes: 'The food is gone, and there are three people who could have eaten it.', no: { fullbowl: 'Here nobody has eaten anything.', alone: 'Here you can see who is eating, and there is still food in the bowl.' } },
+  { q: line('Kí ló dé tí ò ń sunkún', 'Why are you crying?', 'what', 'is it that', 'came', 'that', 'you', '-ing', 'cry'), pics: ['cries', 'laughs', 'sleeps'], yes: 'Everybody can see the tears. Only the cause is missing.', no: { laughs: 'Nobody is crying here.', sleeps: 'Nobody is crying here.' } },
+  { q: line('Ṣé kò sí nǹkan', 'There’s nothing wrong, is there?', SE, 'not', 'there’s', 'thing'), pics: ['worried', 'bandage', 'nobody'], yes: 'He smiles, but his eyes are worried. You do not know yet whether something is wrong.', no: { bandage: 'Here you can already see that something is wrong. Ask what happened.', nobody: 'There is nobody here to ask.' } },
+  { q: sent('c22866b2', 'Which one do you want?', ['which one', 'is it', 'you', 'want']), pics: ['two', 'one', 'none'], yes: 'There are two bowls, so there is something to choose.', no: { one: 'With one bowl there is nothing to choose.', none: 'The tray is empty.' } },
+  { q: line('Ife mi dà', 'Where is my cup?', 'cup', 'my', 'where is it?'), pics: ['seeks', 'drinks', 'shelf'], yes: 'She has the jug in her hand, and the cup that she had is gone.', no: { drinks: 'She has her cup in her hand.', shelf: 'The cups are all there, and nobody is looking for one.' } },
+  { q: with_(line('Ṣé ó wà nílé', 'Is she at home?', SE, 'she', 'is', 'at home'), HOME), pics: ['visitor', 'hug', 'together'], yes: 'The door is shut, and the visitor does not know who is inside.', no: { hug: 'The visitor can see her already.', together: 'They are already sitting together.' } }
 ];
-// ---- one window: did he come?
-const OLU = s('Olú', 'a man’s name'), WA = k('wa_come', 'came', 'wá'), SE = s('Ṣé', 'is it so?'), BI = s('bí', 'is it so?');
-const CAME = { yes: row('He came.', OLU, WA), sure: row('Yes, he came.', { ...YES, yo: 'Bẹ́ẹ̀ni' }), no: row('No.', s('Rárá', 'no')), ask: [row('Did he come?', SE, OLU, WA), row('Did he come?', OLU, WA, BI), row('Did he come?', SE, OLU, WA, BI)] };
-const CAME_P = [
-  { key: 'see', rows: [CAME.yes], p: ['Olú is here, and everybody can see it. {wá} is “came”. Pull down the blind.'] },
-  { key: 'ask-0', rows: [CAME.ask[0]], p: ['Now nobody can see whether he came. {ṣé} goes to the very front, and no other word moves.'] },
-  { key: 'ask-1', rows: [CAME.ask[1]], p: ['{bí} asks the same thing, but it stands at the very end.'] },
-  { key: 'ask-2', rows: [CAME.ask[2]], p: ['They can also both be there. {ṣé} never goes to the end, and {bí} never goes to the front.'] },
-  { key: 'yes', rows: [CAME.sure], p: ['{bẹ́ẹ̀ni} is yes. You can say the whole sentence after it.'] },
-  { key: 'no', rows: [CAME.no], p: ['{rárá} is no. There is nobody in the window.'] }
-];
-// ---- pictures
-const again = 'Touch it to ask again';
-const M = {
-  who: [
-    { t: 'The door', pic: 'door', act: 'Open the door', undo: again, row: line('Ìwọ ta ni', 'Who are you?', 'you', 'who', 'is'), then: sent('6bd1161f', 'A visitor came to our house.', ['visitor', 'one', 'came', 'to', 'house', 'our']), p: ['{ìwọ} is “you”. It comes before {ta ni}, “who is it?”. An older visitor would be {ẹ}, not {ìwọ}, and you would not ask for their name in this way.'] },
-    { t: 'The cup', pic: 'cup', act: 'Hold out the cup', undo: again, row: line('Kí lo fẹ́', 'What do you want?', 'what', 'is it that you', 'want'), then: sent('a2921261', 'I want to drink water.', ['I', 'want', 'drink', 'water']), p: ['{fẹ́} is “want”. {kí} is at the front with {ni} behind it, just as when you asked what Mother bought. But {ni} and {o}, “you”, run together, and people say {lo}: not {Kí ni o fẹ́?}, but {Kí lo fẹ́?} In the answer the thing that he wants is back in its place after the verb.'] },
-    { t: 'The book', pic: 'book', act: 'Ask him to step aside', undo: again, row: line('Ìwé mi dà', 'Where is my book?', 'book', 'my', 'where is it?'), then: sent('6128c040', 'This is my book.', ['this', 'is', 'book', 'my']), p: ['{dà} never goes to the front. It stands at the end, behind the thing that you miss. It asks what has become of something that ought to be here, so it can sound a little cross. If you only want to know the place, there is {níbo ni} … {wà}.'] }
-  ],
-  count: [
-    { t: 'The books', pic: 'books', act: 'Take the cloth away', undo: again, row: line('Ìwé mélòó ló wà lóríi tábìlì', 'How many books are on the table?', 'book', 'how many', 'is it that it', 'is', 'on top', 'table'), then: line('Ìwé mẹ́ta ló wà lóríi tábìlì', 'There are three books on the table.', 'book', 'three', 'it is that it', 'is', 'on top', 'table'), p: ['{mélòó} is “how many”. It stands behind the books, exactly where the number stands in the answer. “How many books” goes to the front as one piece. Behind it is {ló}, which is {ni} and {ó} run together.'] },
-    { t: 'The pepper', pic: 'price', act: 'Pay for the pepper', undo: again, row: line('Eélòó ni ata yìí', 'How much is this pepper?', 'how much', 'is', 'pepper', 'this'), then: line('Ogúnun náírà ni', 'It is twenty naira.', 'twenty', 'naira', 'it is'), p: ['{eélòó} is how much, when you ask for a price.'] },
-    { t: 'The cloth', pic: 'cloth', act: 'Pull out the black one', undo: again, row: line('Aṣọ wo lẹ fẹ́ rà', 'Which cloth do you want to buy?', 'cloth', 'which', 'is it that you', 'want', 'buy'), then: line('Dúdú ni mo fẹ́', 'I want the black one.', 'black', 'it is that', 'I', 'want'), p: ['{wo} is which. {lẹ} is {ni} and {ẹ}, the polite “you”, run together, just as {ló} was {ni} and {ó}. <a href="../in-colour/">More about black, red and white.</a>'] }
-  ],
-  how: [
-    { t: 'The day', pic: 'day', act: 'Pull the sky along to her birthday', undo: again, row: line('Ọjọ́ wo ni ọjọ́-ìbí rẹ', 'When is your birthday?', 'day', 'which', 'is', 'day of birth', 'your'), then: line('Ọ̀la ni', 'It is tomorrow.', 'tomorrow', 'it is'), p: ['To ask when, you ask which day it is, as here, or which time: {nígbà wo}.'] },
-    { t: 'The bicycle', pic: 'bike', act: 'Pull the bicycle to the market', undo: again, row: line('Báwo lo ṣe máa dé ọjà', 'How will you get to the market?', 'how', 'is it that you', 'do it', 'will', 'reach', 'market'), then: line('Mà á gun kẹ̀kẹ́ẹ̀ mi ni', 'I will ride my bicycle.', 'I will', '', 'ride', 'bicycle', 'my', 'it is'), p: ['After {báwo}, how, the verb gets a helper: {ṣe}, to do. The question really says: how will you do it, to reach the market?'] },
-    { t: 'The knee', pic: 'knee', act: 'Take the cloth off the knee', undo: again, row: line('Kí ló dé tí ò ń sunkún', 'Why are you crying?', 'what', 'is it that', 'came', 'that', 'you', '-ing', 'cry'), then: sent('b4b933f9', 'My knee hurts.', ['knee', 'my', '-ing', 'hurt', 'me']), p: ['To ask why, you ask what has come: {kí ló dé}. By itself it means “What is the matter?” <a href="../body/">More about everything that can hurt.</a>'] }
-  ],
-  yes: [
-    { t: 'The house', pic: 'home', act: 'Open the door', undo: again, row: line('Ṣé Ṣadé wà nílé', 'Is she at home?', SE, 'a name', 'is', 'at home'), then: line('Rárá o ó ti jáde', 'No. She has gone out.', 'no', '', 'she', 'already', 'went out'), p: ['This is what you ask at the door of a friend.'] },
-    { t: 'The night', pic: 'night', act: 'Take the night away', undo: again, row: line('Ṣé ẹ sùn dáadáa', 'Did you sleep well?', SE, 'you', 'slept', 'well'), then: line('Bẹ́ẹ̀ ni mà', 'Yes, ma’am.', 'yes', '', 'ma’am'), p: ['Many greetings are questions. The usual answer to this one is yes. <a href="../greetings/">The greetings have a page of their own.</a>'] },
-    { t: 'The brother', pic: 'cross', act: 'Take the tray away from his face', undo: again, row: line('Ṣé kò bínú', 'Isn’t he annoyed?', SE, 'he is not', 'annoyed'), then: line('kò bínú', 'He is not annoyed.', 'he is not', 'annoyed'), p: ['If there is a “not” in the question, a bare yes or no can be misunderstood. Answer with the whole sentence, as here.'] }
-  ],
-  radio: [{ t: 'The radio', pic: 'radio', act: 'Turn it on', undo: again, row: made(row('', s('a', 'one that'), s('sọ̀rọ̀', 'talks'), s('má', 'does not'), k('gba_to_take', 'take', 'gbà'), k('esi_answer', 'answer', 'èsì')), 'asọ̀rọ̀mágbèsì', 'a radio'), then: sent('c068018d', 'The radio is on the table.', ['radio', 'is', 'on top of', 'table']), p: ['Literally it is “one who speaks and does not take an answer”.'] }],
-  sayings: [
-    { t: 'The way', pic: 'way', act: 'Bring her along the road', undo: again, row: line('Abèèrè kì í ṣìnà', 'One who asks does not get lost.', 'one who asks', 'never', '', 'misses the way'), p: ['{béèrè} is to ask, and {abèèrè} is a person who asks.'] },
-    { t: 'The water pot', pic: 'stream', act: 'Walk on past the neighbour', undo: again, row: line('Oko lò ń lọ tàbí odò', 'To the farm, or to the stream?', 'farm', 'is it that you', '-ing', 'go', 'or', 'stream'), p: ['This proverb is about a question that has an obvious answer. The people of Ọ̀yọ́ see you with a water pot on your head, and still they ask. {tàbí} is or.'] },
-    { t: 'The hairdresser', pic: 'vulture', act: 'Bring in the next customer', undo: again, row: line('Kí ni ìbá mú igún dé ọ̀dọ̀ onídìrí', 'What brings a vulture to the hairdresser?', 'what', 'is it that', 'would', 'take', 'vulture', 'arrive', 'place of', 'hairdresser'), p: ['A vulture has no feathers on its head. This is said of somebody who has no business being where they are.'] }
-  ],
-  riddles: [
-    { t: 'The cup of the king', pic: 'fly', act: 'Lift the cup', undo: again, row: line('Kín ni ń bá ọba mutí', 'What drinks with the king?', 'what', 'is it that', '-ing', 'joins', 'king', 'drinks'), then: row('It is a fly.', s('eṣinṣin', 'fly')), p: ['A fly drinks from anybody’s cup, even from the king’s.'] },
-    { t: 'The palace', pic: 'rain', act: 'Pull the cloud over the palace', undo: again, row: line('Kín ló ń kọjá lójúde ọba tí kò kí ọba o', 'What passes the king and does not greet him?', 'what', 'is it that', '-ing', 'passes', 'outside the home of', 'king', 'that', 'does not', 'greet', 'king', ''), then: row('It is rainwater.', s('Àgbàrá', 'torrent'), s('òjò', 'rain')), p: ['{kí} is here twice as two different words. In {kín ló} it is what, and in {kò kí ọba} it is to greet.'] }
-  ]
-};
-// ---- words with a question in them
-const ANY = s('kí', 'any'), HISTORY = {
-  bawo: J(s('báwo', 'how'), [s('bá', 'to happen to do'), s('èwo', 'which')], [2], { loses: 1 }),
-  nibo: J(s('níbo', 'where'), [k('ni_at', 'at', 'ní'), s('ibo', 'where')], [2], { loses: 1 }),
-  ibeere: J(s('ìbéèrè', 'a question'), [s('ì', ''), s('bí', 'to ask'), s('èèrè', 'explanation')], [1, 2], { loses: 1 }),
-  idahun: J(s('ìdáhùn', 'an answer'), [s('ì', ''), s('dá', 'to give'), k('ohun_voice', 'voice', 'ohùn')], [1, 3], { loses: 1 }),
-  enikeni: J(s('ẹnikẹ́ni', 'anyone'), [k('eni_person', 'person', 'ẹni'), ANY, k('eni_person', 'person', 'ẹni')], [3, 4], { loses: 1 }),
-  ohunkohun: J(s('ohunkóhun', 'anything'), [k('ohun_thing', 'thing', 'ohun'), ANY, k('ohun_thing', 'thing', 'ohun')], [4, 5], { loses: 1 }),
-  ibikibi: J(s('ibikíbi', 'anywhere'), [k('ibi_place', 'place', 'ibi'), ANY, k('ibi_place', 'place', 'ibi')], [3, 4], { loses: 1 })
-};
-// ---- yes or no, without English
-const Q = (id, pic, yes, no, ...gloss) => { const r = sent(id, yes, gloss); return { pic, plain: r, ask: { en: '', words: [{ yo: 'Ṣé', en: '' }, ...r.words.map((w, i) => ({ yo: i ? w.yo : w.yo[0].toLowerCase() + w.yo.slice(1), en: '' }))] }, yes, no }; };
-const GATE = [Q('3ae3aaca', 'dog', 'The dog is sleeping.', 'The dog is awake.', 'dog', 'the', '-ing', 'sleep'), Q('8eeb00ae', 'book', 'My book is on the table.', 'The book is not on the table.', 'book', 'my', 'is', 'on top of', 'table'), Q('560582cc', 'door', 'The door is shut.', 'The door is open.', 'door', 'the', 'shut', 'tight'), Q('32259ff9', 'child', 'The child is playing.', 'The child is not playing.', 'child', 'the', '-ing', 'play'), Q('a57f0451', 'kitchen', 'Mother is in the kitchen.', 'Nobody is in the kitchen.', 'mother', 'is', 'in', 'house', 'cooking')];
-const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
+
+// ---- a word that has run together
+const H = { lo: joined(s('lo', 'is it you'), [k('ni_to_be', 'is it', 'ni'), s('o', 'you')], '{ni} gives up its “i”, and its “n” becomes an “l”. In {lò ń} the same has happened to {ò}, the “you” that stands in front of {ń}.') };
+
+// ---- lines of text that are said
+const say = (t, en, key) => `<p class="line">${key ? prose(`[[${t}|${key}]]`) : prose(`{${t}}`)} <span>${en}</span></p>`;
+const html_ = (...x) => x.join('\n'), A = (...x) => `<div class="answer">${x.join('\n')}</div>`, p = (...t) => ps(t), h3 = (t) => `<h3>${prose(t)}</h3>`, foot = (t) => `<p class="quiet">${prose(t)}</p>`;
+const look = (scene, label, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs} role="group" aria-label="${label}"></div>`;
+
 const PAGE = [
-  { part: 1, h: 'Who, what and where' },
-  { id: 'who', before: ['Here are three real questions, each with its answer. In two of them the question word is not at the very front.'], at: [moments('who', M.who)], q: 'The questions are from Oyekan Owomoyela’s collection of proverbs, the textbook Yorùbá Yé Mi and the Journal of West African Languages.' },
+  { part: 1, h: 'The door: people suppose that you are well' },
+  { id: 'door', before: ['Uncle takes your bag and asks one thing after another.'], at: [talk('door', 'Your uncle at his door, with what he thinks above his head')], after: ['{àlàáfíà} is peace, health, everything as it should be. {Àlàáfíà ni} is a whole sentence, “it is peace”, so this is {ṣé} in front of a sentence again.', 'To ask about your parents he only has to name them and put {ńkọ́} behind them. In your answer {wọ́n} is “they”, and it is also how you speak of one older person with respect.', 'Your uncle does not know how you are. He could have asked whether anybody was ill. He says the good thing instead, and you have only to agree with it. When you ask after somebody in this way, the question is also a good wish.', 'The morning greeting works like that too:'], more: [A(say('Ẹ káàárọ̀ o. A à jí bí?', 'Good morning. Have we not woken up?'), say('A jíire o.', 'We have woken well.'), p('Here the question is made by {bí} at the end. You will meet it in <a href="../greetings/">greetings</a> and in older books. Yorùbá people are so well known for asking this that they are called {Ọmọ Káàárọ̀-oòjíire}, the children of “Good morning, did you wake up well?”'))], q: 'The morning greeting is from the textbook Yorùbá Yé Mi.' },
+  { id: 'yes', h: 'Yes, no, and the safest answer', at: [A(say('Ṣé o ti jẹun?', 'Have you eaten?', EATEN), say('Bẹ́ẹ̀ni, mo ti jẹun.', 'Yes, I have eaten.', IHAVE), say('Ṣé ó wà nílé?', 'Is she at home?', HOME), say('Rárá, kò sí nílé.', 'No, she isn’t at home.', NOTHOME))], after: ['{bẹ́ẹ̀ni} is yes and {rárá} is no. In both answers a whole sentence follows, and that sentence makes clear what your yes or no is about.'] },
+  { id: 'voice', h: 'The voice can ask without {ṣé}', at: [A(say('O ti jẹun.', 'You have eaten.'), say('O ti jẹun?', 'You have eaten?'))], after: ['To ask with your voice, start higher and stay higher until the end. The ups and downs of the words stay as they were, because in Yorùbá they belong to the words.', 'An English speaker wants to push up only the last word. Don’t: a Yorùbá word that is bent upwards can turn into a different word. If you are not sure of your voice, use {ṣé}, and everybody will hear that you are asking.'], q: 'What the voice does in such a question was measured by Fajobi in “The nature of Yoruba intonation: a new experimental study”.' },
 
-  { part: 2, h: 'How many, how much and which' },
-  { id: 'count', at: [moments('count', M.count)], q: 'The first two are from Yorùbá Yé Mi. It writes {ni ó} as two words, and it writes some vowels double, the way they are spoken: {lóríi}, {ogúnun}. The cloth is from Wiktionary.' },
+  { part: 2, h: 'Supper: most of it is settled, and one piece is missing' },
+  { id: 'supper', before: ['There is rice in one bowl and pounded yam in the other. Your aunt lifts both lids and holds the bowls out to you.'], at: [talk('bowls', 'Your aunt with two bowls, and what she thinks above her head')], after: ['{èwo} is “which one”. You are hungry and there is food in front of you, so Aunt does not ask whether you want any. She takes it for granted that you do. Here that is kind.', 'When a piece is missing, the word for the missing piece usually goes to the front with {ni}, “is it”, behind it. The answer can go to the same place: {Iyán ni mo fẹ́}, it is pounded yam that I want. <a href="../first/">There is a page about putting the important word first.</a>'] },
+  { id: 'mat', h: 'What do they already know?', before: ['Three more questions come while you eat. Each of them leaves out something different.'], at: [talk('mat', 'Your uncle and Ṣadé at supper, and what each of them thinks')], after: ['{mélòó} is “how many”. It stands behind the spoons, where {méjì}, two, will stand in the answer. {dà} comes behind the thing that has gone. You ask it about something that ought to be there.', '{kí} is “what”. In Ṣadé’s long question {lò} stands behind it. That is {ni} and {ò} in one word, and in the neighbour’s question {lo} was {ni} and {o}.'], more: [grows(H, 'lo'), A(p('<a href="../joining/">How words run together has a page of its own.</a>', 'Ṣadé goes on looking at the noodles, and you look at her yam. Then she says:'), say('Ò ń wò mí ni?', 'Are you looking at me?'), p('She is inviting you. Somebody who is eating should offer some to whoever is near, and friends can do it with this question. You can say it to somebody of your own age or younger. To your uncle it would be rude, even with the respectful {ẹ} in place of {ò}. To him you say {Ẹ wá jẹun}, come and eat.'))], q: 'The invitations are from a study by R. O. Ikotun in the Journal of West African Languages (2011). Ṣadé’s question about the worms was read aloud by a speaker for the OpenSLR collection of Yorùbá (CC BY-SA 4.0), and the English is ours.' },
 
-  { part: 3, h: 'When, how and why' },
-  { id: 'how', at: [moments('how', M.how)], q: 'The birthday is from Wiktionary, the other two are from Yorùbá Yé Mi, which writes {ni o} as two words.' },
+  { part: 3, h: 'The pot: three questions about one accident' },
+  { id: 'pot', before: ['There is a crash in the kitchen. When your aunt comes running, the pot is in pieces and you are the only person there. Behind the door, where she cannot see it, is the tail of a goat.'], at: [talk('pot', 'Your aunt, a broken pot, you, and the tail of a goat')], after: ['{Ta ló fọ́ ọ?} accuses nobody yet. {Ṣé ìwọ lo fọ́ ọ?} names you, and gives you room to say no.', '{Kí ló dé tí o fọ́ ọ?} has already decided that you broke it, and waits for the reason. “Because I was in a hurry” would fit, and so would “because it was slippery”, but with any reason at all you have said that you did it. That is why this question feels so unfair to somebody who did not. The only way out is to say the sentence that it skipped: {Mi ò fọ́ ọ}, I didn’t break it.', '{Kí ló dé} by itself means “what has happened?” With {tí} and a sentence after it, it is “why?”: what has happened, that you broke it?', 'There is another broken pot on <a href="../first/">the page about the important word</a>, where you can see how the person who is blamed answers.'] },
+  { id: 'children', h: 'How many children do you have?', at: [A(say('Ọmọ mélòó lo ní?', 'How many children do you have?'))], after: ['In London or Houston this is small talk. It is built like the question about the spoons: that there are children is settled, and only the number is missing. Somebody who has longed for a child and has none must now tell you so.', 'There is a Yorùbá rule against asking: {A kì í ka ọmọ fún ọlọ́mọ}, one does not count people’s children for them. Some say that counting brings harm to the children. Some say that it shames people who have none. In one study most of the adults kept the rule, and fewer than half of the young people knew it.', 'If you already know the children, there is a warmer question: {Àwọn ọmọ ńkọ́?} How are the children?'], q: 'The rule and the study are from A. Adebileje (2012). {Ṣé ìwọ lo fọ́ ọ?} is from E. C. Rowlands, Teach Yourself Yoruba (1969).' },
 
-  { part: 4, h: 'Yes or no?', p: ['So far something was missing from the sentence, and you asked for it. But sometimes you know the whole sentence and only want to know whether it is true.'] },
-  { id: 'came', at: [look('hide', 'data-mode="came" role="group" aria-label="A window with a blind, and a sentence"'), tells('came-tells', CAME_P)] },
-  { id: 'yes', at: [moments('yes', M.yes)], q: 'From Yorùbá Yé Mi, and from Stevick and Aremu’s Yoruba Basic Course.' },
+  { part: 4, h: 'Riddles in the dark' },
+  { id: 'riddles', before: ['Supper is over and it is dark, which is the proper time. People used to say that somebody who tells riddles by day must be lazy.', 'Your aunt calls {Ààlọ́ o!} and everybody answers {Ààlọ̀!} It is one word. She says the end of it high, because she is calling you. You say it low, to tell her that you are ready.'], at: [`<div class="talk" id="k-night"><div class="answer riddle"><div id="riddle-text"></div></div>${look('night', 'The yard at night, with your aunt, a lamp, and things in the dark')}<div class="answer"><div class="picks" id="riddle-picks"><button type="button" id="riddle-go">${yo(nfc('Ààlọ̀!'))}<span>Answer her</span></button></div><p class="says" id="riddle-says" aria-live="polite"></p>${RIDDLES.map((r) => `<p class="nojs">${yo(r.q)} ${r.en} ${yo(r.a)} ${r.is}</p>`).join('')}</div></div>`], after: ['A riddle is a question with almost everything settled. You are told what the thing does or where it is found. Only its name is missing, and you call it out with {ni o!}', 'The king’s two riddles are funny because of what you expect of a person. Nobody simply helps himself from the king’s cup, and nobody walks past his house without a greeting. But {kín ni} asks “what”, not “who”, and that is your clue: it is not a person at all.'] },
+  { id: 'giveup', h: 'When nobody knows', before: ['If nobody can find it, the riddler does not simply tell you. First you have to give up, in the proper way.'], at: [`<div class="talk">${look('giveup', 'Your aunt, who grows taller, and the children')}<div class="answer"><div class="picks"><button type="button" id="giveup-go"><span>Give up</span></button></div>${GIVEUP.map((r) => `<p class="nojs">${r.yo ? yo(r.yo) + ' ' : ''}${r.en}</p>`).join('')}</div></div>`], after: ['She may tease you as much as she likes when you don’t know, and you are not allowed to be angry. Afterwards you may ask her why that is the answer, and she has to explain it properly.'] },
+  { id: 'dinner', h: 'Play it at dinner', at: [A(`<div class="card"><ol>${['One person calls {Ààlọ́ o!} Nobody hears a riddle until everybody has answered {Ààlọ̀!}', 'Ask one of the four, or make one up. Say what the thing does, and end with {Kín ni o?}', 'Whoever knows it calls the name with {ni o!}', 'If nobody knows, say {Ẹ sọ pé kùn-ún-ùn!} They say it. Crow over them in any words you like. They say {A fara mọ́ ọn!} and then you tell them.', 'Anybody may ask why.'].map((t) => `<li>${prose(t)}</li>`).join('')}</ol></div>`)], after: ['Someone at the table may know other riddles, and other words for giving up. Let them take the next turn.'], q: 'The four riddles, and these words for giving up, are from {Ìfáárà sí Lítíréṣọ̀ Alohùn Yorùbá}, a course book of the National Open University of Nigeria, written in Yorùbá (2023). It takes some of its riddles from Agbájé (2013). In the book the riddler also has a line to crow with, which we have left out because we are not sure of its meaning.' },
 
-  { part: 5, h: 'Words made of questions and answers' },
-  { id: 'inside', before: ['Some of the words that you have used on this page have older words inside them. {báwo}, “how”, has {èwo}, “which”, in it, and {níbo}, “where”, has {ní}, “at”. {ìdáhùn}, an answer, has {ohùn}, a voice.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('bawo', 'nibo', 'ibeere', 'idahun')] },
-  { id: 'any', before: ['{ẹni} is “person”. Say it twice with {kí} in the middle, and it means anyone at all. The same works for a thing and a place. We do not know whether this {kí} is the same word as {kí}, what.'], at: [cloths('enikeni', 'ohunkohun', 'ibikibi')] },
-  { id: 'radio', at: [moments('radio', M.radio)], after: ['A Yorùbá king is called {Kábíyèsí}. Wiktionary gives two explanations of the name, and both are about asking: “Who can dare question?” and “There is no one who shall question you.”'], q: 'The parts of these words are from Wiktionary.' },
+  { part: 5, h: 'Uncle is very quiet' },
+  { id: 'uncle', before: ['The others are laughing. Uncle sits a little apart, with his phone face down beside him. When Ṣadé looks at him he smiles. She asks him something.'], at: [talk('uncle', 'Ṣadé and her father')], after: ['{kò sí nǹkan} is “there is nothing”. Ṣadé says the good thing, as your uncle did at the door, and leaves her father only to agree with it. So he does. Her question had his answer ready in it.', 'Later she finds him at the water jar. He is washing his face for the second time, and she asks again in the same words. The first time he could give her the answer that her question offered. Now she has watched him wash his face, and both of them know it. Asking again tells him that she has seen something, and that she wants the longer answer.', 'When an aunt or a friend asks you the same small question twice, this may be why.'] },
+  { id: 'trouble', h: 'When you can already see it', at: [talk('trouble', 'Three people in trouble, and somebody who asks')], after: ['To somebody in tears you would not say “all is well, isn’t it?”. You take the trouble for granted, because you can both see it, and you ask what it is. {Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?} goes one step further: that I will help is settled, and I only ask how.', 'So you have two ways to ask after somebody you care about. If you don’t know how they are, say the good thing. If you can see that something is wrong, ask about that.'] },
+  { id: 'not', h: '“No” to something with “not” in it', before: ['{Kò sí nǹkan} has a “not” in it. If Uncle had said only “yes” or only “no”, would you be sure what he meant? Yorùbá speakers use both words here, and the English yes and no do not always match them. So say the sentence:'], at: [A(say('Rárá, kò sí nǹkan.', 'No, there is nothing.'))], after: ['In Nigerian English people say “Hope no problem?” It asks for the same good answer as {Ṣé kò sí nǹkan?}'], q: 'Ṣadé’s two questions come from an essay in Yorùbá, {Ọ̀fọ̀ ṣẹ̀ wá nínú ẹbí wa}, signed {Ìyábọ̀}, on the blog {ọ̀rọ̀ yorùbá}. There too the children are told that there is nothing, and one of them asks their father again. The family in this lesson is ours.' },
 
-  { part: 6, h: 'What people say about asking, and two riddles' },
-  { id: 'sayings', at: [moments('sayings', M.sayings)], q: 'Numbers 73, 764 and 412 in Oyekan Owomoyela’s collection of proverbs.' },
-
-  { id: 'riddles', h: 'Two riddles', before: ['A riddle is a question that somebody asks for fun.'], at: [moments('riddles', M.riddles)], q: 'Both riddles were written down by Adegbodu.' },
-
-  { part: 7, h: 'Look and answer', p: ['Now without any English. Read the question, look at the picture, and answer.'] },
-  { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture and a question"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo" data-a="yes">${YES.yo}</button><button type="button" lang="yo" data-a="no">rárá</button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`], q: 'We made these questions by putting {ṣé} in front of sentences that we have recorded.' }
+  { part: 6, h: 'The gate: when will you come back?' },
+  { id: 'when', before: ['In the morning the neighbour is leaning on his wall again. He asks you something, and so does Ṣadé.'], at: [talk('when', 'The neighbour and Ṣadé at the gate, each thinking of a bus')], after: ['{nígbà wo} is “when”: {ìgbà}, time, and {wo}, which. Both of them ask you for a day. For the neighbour it is settled that you are leaving. For Ṣadé it is settled that you will come again.'] },
+  { id: 'asking', h: 'You ask with one word and tell with another', before: ['English says “when” in the question and “when” in the answer. In Yorùbá the question has {ìgbà wo}, which time, and the answer has {ìgbà tí}, the time that. {wo} leaves the place empty and asks you to fill it. With {tí} you are speaking of the time itself, even if you don’t know the day.'], at: [`<div class="talk"><div class="answer"><div class="tabs" id="hands-tabs">${HANDS.map((h, i) => `<button type="button" aria-pressed="${!i}" data-k="${i}">${h.ask.en === 'which time' ? 'when' : h.ask.en}</button>`).join('')}</div></div>${look('hands', 'One person who asks and one who tells')}</div>`, `<div class="answer"><table class="tell"><thead><tr><th>Asking</th><th>Telling</th></tr></thead><tbody>${[['ta', 'who', 'ẹni tí', 'the person who', 'Ẹni tó bá ṣiṣẹ́ takuntakun yóò ṣàṣeyọrí.', 'Whoever works hard will succeed. ({tó} is {tí} and {ó}.)', 'ex:2d1be7b3'], ['kí', 'what', 'ohun tí', 'the thing that', 'Má ṣe gba ohun tí kì í ṣe tìẹ.', 'Don’t take what is not yours.', 'ex:5b168451'], ['níbo', 'where', 'ibi tí', 'the place that', 'Mi ò mọ ibi tí ó wà.', 'I don’t know where it is.'], ['ìgbà wo', 'when', 'ìgbà tí', 'the time that', 'Ó sun ẹkún nígbà tí ó gbọ́ ìròyìn náà.', 'She cried when she heard the news.', 'ex:8f385588']].map(([a, b, c, d, e, f, key]) => `<tr><td>${prose(`{${a}}`)}<small>${b}</small></td><td>${prose(`{${c}}`)}<small>${d}</small>${say(e, prose(f), key)}</td></tr>`).join('')}</tbody></table></div>`], after: ['A proverb about Tortoise uses both words of the last pair. He was leaving on a journey, and people asked him when he would be back:'], more: [A(say('Àjàpá ń lọ sájò, wọ́n ní ìgbà wo ni yó dèé, ó ní ó dìgbàtí òún bá tẹ́.', 'Tortoise was going on a journey. They asked him at what time he would return. He said: at the time when he had disgraced himself.'), p('You can say it about somebody who will not stop until it has gone badly.'))] },
+  { id: 'ask', h: 'Ask somebody', at: [A(say('Ìbéèrè kì í jẹ́ kí ẹni ó ṣìnà.', 'Asking keeps a person from losing the way.'))], after: ['A Yorùbá dictionary of 1852 already has this proverb, in almost the same words.', 'Here are three questions to take to an older relative:'], more: [A(say('Ààlọ́ o!', 'Then give them one of the riddles, and ask them for one of theirs.'), say('Kí ni èyí?', 'What is this? Point at anything in their kitchen.'), say('Ṣé ẹ ti jẹun?', 'Have you eaten? For an older person, {o} becomes {ẹ}.'.replace(/\{(.+?)\}/g, (_, a) => yo(nfc(a)))))], q: 'Proverbs 158 and 991 in Oyekan Owomoyela’s Yoruba Proverbs (2005). The dictionary is Samuel Crowther’s.' }
 ];
-const names = `<section class="part" id="names">
-<div class="answer opening"><h2>All the question words</h2><p>You have just used the first three. The others come up in the pictures below. People often type them without the marks: ta ni, ki ni, nibo, se.</p></div>
-<div class="names">
-${[['Something is missing', [['ta', 'who'], ['kí', 'what'], ['níbo', 'where'], ['dà', 'where is it? Behind the thing you miss'], ['èwo', 'which one'], ['mélòó', 'how many'], ['eélòó', 'how much'], ['báwo', 'how'], ['nígbà wo', 'when'], ['kí ló dé', 'why; what is the matter']]], ['Yes or no', [['ṣé', 'is it so? At the front'], ['bí', 'is it so? At the very end'], ['bẹ́ẹ̀ni', 'yes'], ['rárá', 'no']]]].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([yo, en]) => `<li>${prose(yo === 'bẹ́ẹ̀ni' ? `[[bẹ́ẹ̀ni|${YES.say}]]` : `{${yo}}`)} <span>${en}</span></li>`).join('')}</ul></div>`).join('\n')}
-</div>
-</section>`;
-const TOC = [['Who, what and where:', 'a door, a cup and a lost book.', 'Who'], ['How many, how much and which:', 'on the table and at the market.', 'Count'], ['When, how and why:', 'a birthday, a bicycle and a knee.', 'Why'], ['Yes or no?', 'A word at the front, or a word at the end.', 'Yes'], ['Words made of questions and answers:', 'anyone, anywhere, and a radio.', 'Inside'], ['What people say about asking, and two riddles:', 'a road, a water pot, a vulture and a king.', 'Sayings'], ['Look and answer:', 'five pictures without English.', 'Answer']];
-const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'asking/', title = 'Questions in Yorùbá';
-const desc = 'Who is ta, what is kí, where is níbo, and the question word goes to the front. For yes or no you put ṣé before the sentence. Pull a blind over part of a picture and see the question appear.'.normalize('NFC');
-const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['ta', 'kí', 'níbo', 'mélòó', 'báwo', 'ṣé'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Questions', item: url }] }];
+
+// ---- the table
+const ROWS = [['To ask whether something is so', [
+  ['ṣé', 'at the front of a whole sentence', [['Ṣé o ti jẹun?', 'Have you eaten?', EATEN], ['Ṣé ó wà nílé?', 'Is she at home?', HOME], ['Ǹlẹ́, ṣé àlàáfíà ni?', 'Hello, is all well?', 'ex:5c310a40']]],
+  ['bí', 'at the end, mostly in greetings and older books', [['A à jí bí?', 'Have we not woken up?']]],
+  ['ǹjẹ́', 'at the front, mostly in writing and careful speech', [['Ǹjẹ́ o ti dé olú ìlú orílẹ̀-èdè rẹ rí?', 'Have you ever been to your country’s capital?']]],
+  ['àbí', 'between two things, “or”; at the end, “right?”', [['Ṣé iṣẹ́ lo fẹ́ kọ́ àbí ìwé lo fẹ́ kà?', 'Do you want to learn a trade, or go to school?'], ['Ọmọ rere ni ẹ́, àbí bẹ́ẹ̀ kọ́?', 'You’re a good child, aren’t you?']]]]],
+['To ask for the piece that is missing', [
+  ['ta', 'who', [['Ta ni yẹn?', 'Who is that?']]], ['kí', 'what', [['Kí lo fẹ́?', 'What do you want?']]], ['èwo', 'which one', [['Èwo ni o fẹ́?', 'Which one do you want?', 'ex:c22866b2']]],
+  ['wo', 'which …, behind the thing', [['Oúnjẹ wo lo jẹ?', 'What food did you eat?']]], ['mélòó', 'how many …, behind the thing', [['Ṣíbí mélòó lo ní?', 'How many spoons have you got?']]], ['èló, eélòó', 'how much money', [['Èló ni wọ́n ń ta ìwé náà?', 'How much are they selling the book for?']]],
+  ['níbo, ibo', 'where', [['Níbo lò ń lọ?', 'Where are you going?'], ['Ibo lẹ fi ọ̀bẹ sí?', 'Where did you put the knife?']]], ['dà', 'where has it got to? Behind the thing', [['Ife mi dà?', 'Where is my cup?']]], ['ńkọ́', 'and how is …? Behind the person', [['Bàbá ńkọ́?', 'And your father?']]],
+  ['nígbà wo, ìgbà wo', 'when', [['Nígbà wo lo máa padà wá?', 'When will you come back?']]], ['báwo', 'how', [['Báwo ni iṣẹ́ ṣe ń lọ?', 'How is work going?', 'ex:38166aa1'], ['Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́?', 'How can I help you?', 'ex:5f1d993d']]],
+  ['kí ló dé', 'what has happened?', [['Kí ló dé?', 'What has happened?']]], ['kí ló dé tí', 'why', [['Kí ló dé tí ò ń sunkún?', 'Why are you crying?']]]]]];
+const table = `<div id="names" class="answer">${ROWS.map(([h, l]) => `<h3>${h}</h3>\n<dl class="ask">${l.map(([w, en, ex]) => `<div><dt>${w.split(', ').map((x) => prose(`{${x}}`)).join(', ')} <span>${en}</span></dt>${ex.map(([t, e, key]) => `<dd>${say(t, e, key)}</dd>`).join('')}</div>`).join('\n')}</dl>`).join('\n')}
+<p>${prose('After {báwo} the verb has {ṣe} in front of it. People often type these words without marks: se, ta ni, ki ni, nibo.')}</p>
+<p class="quiet">${prose('The longer examples with {ǹjẹ́}, {àbí}, {èló} and {ibo} were read aloud by speakers for the OpenSLR collection (CC BY-SA 4.0), and the English is ours. Touch a red sentence to hear it. The others are not recorded yet.')}</p></div>`;
+PAGE.push({ part: 7, h: 'The question words in one table' }, { id: 'table', at: [table] },
+  { id: 'gate', h: 'Practice: where does the question fit?', before: ['Read or listen to the question. Touch the picture in which it is the right thing to ask.'], at: [`<div class="talk">${look('fit', 'A question and three pictures')}<div class="answer"><p class="says" id="fit-says" aria-live="polite"></p><div class="picks"><button type="button" id="fit-next" hidden><span>Next</span></button></div></div></div>`], q: '{Ta ló jẹ gbogbo oúnjẹ inú abọ́ tán?} is from the OpenSLR collection.' });
+
+const TOC = [['The door:', 'is all well?', 'Door'], ['Supper:', 'which, how many, where?', 'Supper'], ['The pot:', 'who broke it?', 'Pot'], ['Riddles in the dark', '', 'Riddles'], ['Uncle is very quiet', '', 'Uncle'], ['The gate:', 'when will you come back?', 'Gate'], ['The table:', 'if you only want to look up a question word, go there.', 'Table']];
+const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'asking/', title = 'Questions in Yorùbá: what does the other person already think?';
+const desc = 'Put ṣé in front of a sentence and it is a question. Ta, kí, èwo and the others ask for one missing piece of something that is already settled. One evening in a Yorùbá family, with four riddles and a table of every question word.'.normalize('NFC');
+const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['ṣé', 'ta', 'kí', 'èwo', 'mélòó', 'níbo', 'nígbà wo', 'báwo'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'Questions', item: url }] }];
 const html = `<!doctype html>
 <!-- Made by build.mjs. Change it there. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}: ta, kí, níbo, ṣé</title>
+<title>Questions in Yorùbá: ṣé, ta, kí, èwo, níbo</title>
 <meta name="description" content="${desc}">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="${title}">
+<meta property="og:title" content="Questions in Yorùbá">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
 <link rel="icon" href="data:,">
@@ -146,33 +173,36 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p class="aloud">${prose('{Màmá ra aṣọ ní ọjà.}')}</p>
-<p>Mother bought cloth at the market.</p>
-<p>Somebody tells you this, but there is one part that you did not catch. In English you ask “Who bought cloth?”, “What did Mother buy?” or “Where did Mother buy cloth?”. What do you ask in Yorùbá? Pull a blind down over the part that you want to ask about.</p>
+<p>You have come to stay with your mother’s sister and her husband. You have been on the road since morning and have had nothing to eat. At the gate your aunt and a neighbour each ask you about it. Answer them both.</p>
 </section>
-<div class="look first-wall" data-scene="hide" data-mode="wall" role="group" aria-label="Three windows with blinds, and a sentence"></div>
-${tells('wall-tells', WALL_P)}
-<div class="answer"><p>${prose('Whichever blind you pull down, the question word is at the front with {ni} behind it, and there is no word like “did”. The answer can go to the front in the same way. <a href="../first/">There is a page about putting a word first.</a>')}</p></div>
-NAMES
+${talk('gate', 'Your aunt and a neighbour at the gate, and above each of them what they think')}
+<div class="answer">
+<p>${prose('Your aunt asked {Ṣé o ti jẹun?} Her question was easy to answer. She said the whole thing, “you have eaten”, and asked you whether it was so. You could say no to all of it.')}</p>
+<p>${prose('The neighbour asked {Oúnjẹ wo lo jẹ?} He had already decided that you ate, and he only wanted to know what. Before you could tell him that you were hungry, you had to tell him that he was wrong, and not every child will say that to a grown-up.')}</p>
+<p>Both of them asked about the same supper. <b>Every question carries something that the person who asks already thinks.</b></p>
+<p><a href="#part-7">If you only want to look up a question word, go to the table.</a></p></div>
+<section class="part" id="came">
+<div class="answer opening"><h2><span>${prose('{ṣé} stands in front of a whole sentence')}</span></h2></div>
+${look('lift', 'Your aunt, what she thinks, and her sentence with and without ṣé')}
+<div class="answer"><p>${prose('Without {ṣé}, your aunt is telling you that you have eaten. With it, she is asking. Nothing else in the sentence changes. English has to turn “you have” round into “have you”. In Yorùbá, if you can say something, you can ask it: put {ṣé} in front.')}</p></div>
+</section>
 <section class="part" id="more">
-<div class="answer opening"><h2>What else is on this page</h2>
-<p>To ask your first questions you need parts 1 and 4: who, what and where, and then yes or no.</p>
+<div class="answer opening"><h2>This evening</h2>
 <ol>
 ${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
 </ol></div>
 ${PAGE.map(block).join('\n')}
 </section>
-<nav class="where" aria-label="Parts of this page">${['All', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
+<nav class="where" aria-label="Parts of this page">${['Top', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'came'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../days/">Days and time in Yorùbá</a> <a href="../first/">The important word first in Yorùbá</a> <a href="../describing/">Describing things in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../at-home/">House and home in Yorùbá</a> <a href="../counting/">Numbers in Yorùbá</a> <a href="../in-colour/">Colours in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../first/">The important word first in Yorùbá</a> <a href="../joining/">How Yorùbá words grow together</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../eating/">Food and eating in Yorùbá</a> <a href="../counting/">Numbers in Yorùbá</a> <a href="../days/">Days and time in Yorùbá</a> <a href="../feelings/">Feelings in Yorùbá</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>
 </html>
-`.replace('NAMES', () => names);
-const bare = ({ p, ...o }) => o;
+`;
 write(import.meta.url, {
-  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: plain(HISTORY), say: SAY, wall: WALL, came: CAME, gate: GATE, moments: Object.fromEntries(Object.entries(M).map(([key, l]) => [key, l.map(bare)])) }, null, 1) + '\n',
+  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: plain(H), say: SAY, talk: T, lift: LIFT, riddles: RIDDLES, wrong: WRONG, giveup: GIVEUP, hands: HANDS, fit: FIT }, null, 1) + '\n',
   'index.html': html
 }, 'dev/games/yoruba/asking/build.mjs');
 console.log(`${known.size} written forms looked up, ${Object.keys(SAY).length} sounds`);

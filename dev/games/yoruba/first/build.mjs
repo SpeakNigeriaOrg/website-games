@@ -1,99 +1,181 @@
-// Writes words.json and index.html. No Yorùbá is typed without being looked up: in the kit, in a recorded sentence, or in plan/prototypes/stress-forms.md, which says where each
-// form was copied from. All the prose of the page is in this file.
+// Writes words.json and index.html. No Yorùbá is typed without being looked up: in the kit, in a recorded sentence, or in plan/prototypes/first-forms.md, which says where each
+// form was copied from. All the prose of the page is in this file. What we understand about the subject, and why the page is told in this order: plan/prototypes/first-meaning.md.
 //   node dev/games/yoruba/first/build.mjs            run it after every kit rebuild
 //   node dev/games/yoruba/first/build.mjs --check    changes nothing; fails if anything is out of date
-import { kit, write } from '../looks/page_kit.mjs';
-const { SAY, X, cut, k, s, sent, line, row, made, J, prose, moments, cloths, grown, grows, plain, block, known, tells } = kit('stress-forms.md');
-const cap = (w) => ({ ...w, yo: w.yo[0].toUpperCase() + w.yo.slice(1) }), LO = s('ló', 'it is that', { say: cut('e29574c8', 2) }), NI = k('ni_to_be', 'it is that', 'ni');
-const WHO = [k('mama_mother', 'mother', 'màmá'), k('baba_father', 'father', 'bàbá')], WHAT = [k('aso_cloth', 'cloth', 'aṣọ'), k('bata_shoe', 'shoes', 'bàtà')], PLACE = k('oja_market', 'market', 'ọjà'), RA = s('ra', 'bought', { say: cut('2c4d6718', 1) }), GONE = k('ra_buy', 'bought', 'rà'), AT = k('ni_at', 'at, in', 'ní'), FROM = s('ti', 'there');
-// ---- the first picture: a lamp over a stage. English shouts the word, Yorùbá brings it to the front
-const full = (slot, who, what, up) => { const [a, b] = [WHO[who], WHAT[what]], [A, B] = [a.en, b.en]; return slot === undefined ? row(`${A[0].toUpperCase() + A.slice(1)} bought ${B} at the market.`, cap(a), RA, b, AT, PLACE) : slot === 0 ? row(`${A.toUpperCase()} bought ${B} at the market.`, cap(a), LO, RA, b, AT, PLACE) : slot === 1 ? row(`${A[0].toUpperCase() + A.slice(1)} bought ${B.toUpperCase()} at the market.`, cap(b), NI, cap(a), GONE, AT, PLACE) : row(`${A[0].toUpperCase() + A.slice(1)} bought ${B} at the MARKET.`, cap(PLACE), NI, cap(a), FROM, RA, b); };
-const LAMP = [full(undefined, 0, 0), full(0, 0, 0), full(1, 0, 0), full(2, 0, 0)];
-const LAMP_P = [
-  ['This is the ordinary sentence. It tells you what happened, and no part of it matters more than another. The lamp is not over anything yet.'],
-  ['It was Mother, and nobody else. She was at the front already, and now {ló} stands behind her: “it is she who”. Pull the lamp on to the cloth.'],
-  ['It was cloth, and not something else. {aṣọ} has moved to the front of the sentence, and {ni}, “it is”, stands behind it. Most words go to the front in this way: first the word, then {ni}.', '“Bought” also sounds lower now. It is {rà}, and it becomes {ra} only when the thing you buy comes straight after it.'],
-  ['It was at the market, and not somewhere else. {ọjà} is at the front with {ni} behind it, just like the cloth. With a place, you also leave out {ní}, “at”, and put {ti} before the verb.']
-].map((p, i) => ({ key: i, rows: [LAMP[i]], p }));
-// ---- pictures
-const again = 'Touch it to do it again';
-const M = {
-  not: [
-    { t: 'The pot', pic: 'broke', act: 'Pull the curtain away', undo: again, row: line('Ṣé ìwọ lo fọ́ ọ', 'Did YOU break it?', 'is it so', 'you', 'it is that you', 'broke', 'it'), then: line('Èmi kọ́ Táíwò ni', 'It was not me. It was Taiwo.', 'I', 'it is not', 'Taiwo', 'it is'), p: ['{ìwọ} is “you”, and it is at the front because the question is about who did it. In the answer {kọ́} stands behind {èmi}, “I”, where you would expect {ni}. It says the opposite of {ni}: it was not this one.'] },
-    { t: 'The red spot', pic: 'blood', act: 'Bring the tin that was knocked over', undo: again, row: line('Ẹ̀jẹ̀ kọ́', 'It is not blood.', 'blood', 'it is not'), then: line('Ọ̀dà ni', 'It is paint.', 'paint', 'it is'), p: ['{kọ́} comes after the word that is wrong, and {ni} after the word that is right. If you already know {kò} for “not”: that one goes before a verb.'] }
-  ],
-  me: [
-    { t: 'The new dress', pic: 'mine', act: 'Pull her to the front', undo: again, row: sent('c2e96ee8', 'I am the one who bought that new dress.', ['I', 'it is that', 'I', 'bought', 'cloth', 'new', 'the']), p: ['{èmi} is at the front with {ni} behind it. {mo} still stands before the verb, so “I” is in the sentence twice.'] },
-    { t: 'Today', pic: 'today', act: 'Tear off yesterday', undo: again, row: sent('fd574be3', 'I arrived TODAY.', ['today', 'it is that', 'I', 'arrived']), p: ['{òní} is “today”. A time can go to the front just like a person, a thing or a place.'] },
-    { t: 'Every child', pic: 'names', act: 'Pull the pencil along', undo: again, row: sent('e29574c8', 'Every child has a name of his or her own.', ['every', 'child', 'it is that', 'has', 'name', 'their own']), p: ['This is the {ló} that stood behind Mother. The {ó} in it means “he” or “she”, and it stays the same even for many children.'] }
-  ],
-  verb: [
-    { t: 'The pot on the table', pic: 'smash', act: 'Push the pot off the table', undo: again, row: line('Fífọ́ ló fọ́', 'It is BROKEN.', 'breaking', 'it is that it', 'broke'), p: ['{fọ́} is to break. The noun at the front is {fífọ́}, “breaking”. To make it, you say the first consonant of the verb once more, with a high {í}. After {ló} comes {fọ́} itself.'] },
-    { t: 'The word that will not come', pic: 'papa', act: 'Help the word out', undo: again, row: line('Pípẹ́ ni yó pẹ̀ẹ́ akólòlò á pe baba', 'It may take long, but he will say Papa.', 'taking long', 'it is that', 'it will', 'take long', 'stammerer', 'will', 'call', 'father'), p: ['{pẹ́} is to take long, and {pípẹ́} is made from it in the same way as {fífọ́}. An {akólòlò} is somebody who stammers. People say this about anybody who needs a little longer.'] }
-  ],
-  sayings: [
-    { t: 'The palm oil', pic: 'oil', act: 'Let the other one come nearer', undo: again, row: line('Epo ni mo rù', 'What I am carrying is OIL!', 'palm oil', 'it is that', 'I', 'carry'), then: line('oníyangí má ba tèmi jẹ́', 'You with the sand, do not spoil mine!', 'sand carrier', 'do not', 'spoil', 'mine', ''), p: ['{epo}, palm oil, is at the front, because that is what the other one has to hear: sand would spoil it. The proverb says that whoever has something that is easily spoilt should say so in time.'] },
-    { t: 'The cuckoo', pic: 'wet', act: 'Let the bird go where it wants', undo: again, row: line('Ẹ̀lúlùú ìwọ ló fòjò pa ara rẹ', 'Cuckoo, YOU got yourself wet.', 'cuckoo', 'you', 'it is that', 'let the rain', 'beat', 'body', 'your'), p: ['{ìwọ}, “you”, is at the front: the cuckoo has only itself to blame. The question about the pot had {lo} in this place, and here it is {ló}. You can say either. For “I” there are two ways as well: {Èmi ni mo fọ́ ọ} or {Èmi ló fọ́ ọ}, “I am the one who broke it”.'] }
-  ]
+import assert from 'node:assert/strict';
+import { kit, low, nfc, write } from '../looks/page_kit.mjs';
+const { SAY, X, s, has, learn, prose, yo, joined, grows, plain, block, known } = kit('first-forms.md');
+/** one sentence as the pictures show it: [what is said before it], small word, the word in front | ni or kọ́ | what both people know. All of it together stands in the sources */
+const F = (en, front, ni, rest = '', o = {}) => { const all = [o.before, o.pre, front, ni && o.glued ? ni + o.glued : ni, rest].filter(Boolean).join(' '); assert(o.wrong || has(all), `${all} is not in first-forms.md`); if (!o.wrong) learn(all); return { en: [].concat(en), front: nfc(front), ni: nfc(ni ?? ''), rest: nfc(rest), yo: nfc(all), ...Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? nfc(v) : v])) }; };
+const only = (en) => ({ en: [].concat(en), yo: '', front: '', ni: '', rest: '' }); // something that is told in English only
+// ---- the pictures. act: what the reader does; row: what somebody says
+const again = 'See it again';
+const T = {
+  pot: { undo: again, beats: [
+    { act: 'Roll the ball', ms: 2600, row: null },
+    { act: 'Touch Màmá', ms: 900, row: F('Was it you who broke it?', 'ìwọ', 'lo', 'fọ́ ọ', { pre: 'Ṣé', ask: 1 }) },
+    { act: 'Touch Kẹ́hìndé', ms: 800, row: F('It wasn’t me.', 'Èmi', 'kọ́') },
+    { act: 'Touch her again', ms: 900, row: F('It was Táíwò.', 'Táíwò', 'ni') }] },
+  wash: { undo: again, beats: [
+    { act: 'Splash the water', ms: 1100, row: F('What are you doing?', 'Kí', 'lò', 'ń ṣe', { ask: 1 }) },
+    { act: 'Touch Táíwò', ms: 1300, row: F('I’m washing clothes, that’s all.', 'Mo ń fọṣọ', 'ni') },
+    { act: 'Touch the ball behind him', ms: 1300, row: F('It was the goat.', 'Ewúrẹ́', 'ni') },
+    { act: 'Look at the goat', ms: 1700, row: F('Do I look like a fool?', 'mo jọ òmùgọ̀', 'ni', '', { pre: 'Ṣé', ask: 1 }) }] },
+  me: { undo: again, beats: [
+    { act: 'Put “mo” in front of “ni”', ms: 2300, row: F('“Mo” cannot stand there.', 'mo', 'ni', '', { wrong: 1, slide: 1 }) },
+    { act: 'Put “èmi” there', ms: 1100, row: F('It was me.', 'Èmi', 'ni') },
+    { act: 'Let him finish', ms: 1500, row: F('I am the one who broke it.', 'Èmi', 'ni', 'mo fọ́ ọ') }] },
+  garden: { undo: again, beats: [
+    { act: 'Touch the man', ms: 1000, row: only('He points to the woman.') },
+    { act: 'Touch the woman', ms: 1500, row: F('It was the snake that tricked me.', 'Ejò', 'ni', 'ó tàn mí jẹ') }] },
+  hair: { undo: again, beats: [
+    { act: 'Touch Ọmọlará', ms: 900, row: only('“When will my hair be finished?”') },
+    { act: 'Touch Kẹ́hìndé', ms: 800, row: F('Hair?', 'Irun', 'kọ́', '', { part: 1 }) },
+    { act: 'Touch her again', ms: 900, row: F('Heaven!', 'ọ̀run', 'ni') }] },
+  firm: { undo: again, beats: [
+    { act: 'Touch Táíwò', ms: 900, row: only('“It was only a pot.”') },
+    { act: 'Touch Màmá', ms: 1800, row: F(['You must listen to what I tell you:', 'I am the one who gave birth to you.'], 'èmi', 'ni', 'mo bí ẹ', { before: 'O gbọdọ̀ gbọ́ ohun tí mo bá sọ fún ẹ' }) }] },
+  egg: { undo: again, beats: [
+    { act: 'Touch Grandmother', ms: 1400, row: F('Words are eggs:', 'Ẹyin', 'l', '', { glued: 'ọ̀rọ̀' }) },
+    { act: 'Let go of the egg', ms: 1300, hand: 1, row: F('if one falls to the ground, it breaks.', 'fífọ́', 'ní', 'ń fọ́', { before: 'bó bá balẹ̀' }) },
+    { act: 'Try to pick it up', ms: 1900, hand: 1, row: F('if one falls to the ground, it breaks.', 'fífọ́', 'ní', 'ń fọ́', { before: 'bó bá balẹ̀' }) }] },
+  visitor: { undo: again, beats: [
+    { act: 'Knock at the gate', ms: 1300, row: F('Who is that?', 'Ta', 'ni', 'yẹn', { ask: 1 }) },
+    { act: 'Touch the gate', ms: 1900, row: F('It’s me.', 'Èmi', 'ni') },
+    { act: 'Touch Màmá', ms: 1500, row: F('This is my child.', 'Ọmọ mi', 'nìyí') },
+    { act: 'Touch the visitor', ms: 1300, row: F('You are a good child.', 'Ọmọ rere', 'ni', 'ẹ́') },
+    { act: 'Touch Màmá', ms: 1000, row: F('It isn’t my doing.', 'Èmi náà', 'kọ́') },
+    { act: 'Touch her again', ms: 1000, row: F('It is God the King.', 'Ọlọ́run Ọba', 'ni') }] },
+  name: { undo: again, beats: [{ act: 'Ask her for her name', ms: 2600, row: null }] }
 };
-const N = s('ni', 'it is that'), HISTORY = {
-  lo3: J(s('ló', 'it is that he or she'), [N, s('ó', 'he or she')], [1], { loses: 1 }),
-  la: J(s('la', 'it is that we'), [N, s('a', 'we')], [1], { loses: 1 }),
-  le: J(s('lẹ', 'it is that you, several or older'), [N, s('ẹ', 'you')], [1], { loses: 1 }),
-  niyi: grown(s('nìyí', 'this is'), [N, s('èyí', 'this')], [0, 1, 3, 4], 'The “è” drops out, but its low tone stays and moves to the vowel of {ni}.', { 1: 2 }),
-  rira: J(s('rírà', 'buying'), [s('rí', 'its beginning, once more'), s('rà', 'to buy')], [2]),
-  fifo: J(s('fífọ́', 'breaking'), [s('fí', 'its beginning, once more'), s('fọ́', 'to break')], [2]),
-  pipe: J(s('pípẹ́', 'taking long'), [s('pí', 'its beginning, once more'), s('pẹ́', 'to take long')], [2])
+const CHOOSE = {
+  bought: { start: 'What does Màmá think of? Touch it', picks: [
+    { label: 'Yesterday', row: F('I bought it yesterday.', 'Àná', 'ni', 'mo rà á') },
+    { label: 'The hills of Ìdànrè', row: F('I bought it in Ìdànrè.', 'Ìdànrè', 'ni', 'mo ti rà á') }] },
+  turn: { start: 'Who gets the next plate? Touch one', picks: [
+    { label: 'Táíwò, who has come from the side', row: F('It’s my turn!', 'Èmi', 'ló', 'kàn'), says: 'The girl was next, and she says so. Táíwò goes to the end of the line.' },
+    { label: 'The girl at the front of the line', row: only('She was next.'), says: 'Everybody gets a plate in their turn, and nobody has to say anything.' }] }
 };
-// ---- a question and two short answers
-const bare = (r) => ({ en: '', words: r.words.map((w) => ({ ...w, en: '' })) }), nl = { yo: 'ni' }, TA = s('Ta', ''), KI = s('Kí', ''), NIBO = s('Níbo', '');
-const ASK = (slot, a, b) => (slot === 0 ? row('', TA, LO, RA, WHAT[b]) : slot === 1 ? row('', KI, NI, cap(WHO[a]), GONE) : row('', NIBO, NI, cap(WHO[a]), FROM, RA, WHAT[b]));
-['Ta ló ra aṣọ', 'Kí ni Màmá rà', 'Níbo ni Màmá ti ra aṣọ', 'Màmá ni', 'Aṣọ ni', 'Ọjà ni'].forEach((x) => s(x, ''));
-const ANS = (slot, a, b) => `${cap([WHO[a], WHAT[b], PLACE][slot]).yo} ${nl.yo}`, GATE = [[0, 0, 0, 1], [1, 0, 0, 2], [2, 1, 1, 0], [1, 1, 1, 0], [0, 1, 0, 2], [2, 0, 1, 1]].map(([slot, who, what, other]) => ({ slot, who, what, ask: bare(ASK(slot, who, what)), full: bare(full(slot, who, what)), picks: [{ yo: ANS(slot, who, what), ok: 1 }, { yo: ANS(other, who, what) }], en: ['It was ' + ['Mother', 'Father'][who], ['It was cloth', 'It was shoes'][what], 'It was at the market'][slot] + '. The answer stands where the question word stood.' }));
-const look = (scene, attrs = '') => `<div class="look" data-scene="${scene}" ${attrs}></div>`;
+const LAMP = [
+  F('Kẹ́hìndé bought cloth at the market.', '', '', 'Kẹ́hìndé ra aṣọ ní ọjà'), F(['It was Kẹ́hìndé', 'who bought cloth at the market.'], 'Kẹ́hìndé', 'ló', 'ra aṣọ ní ọjà'),
+  F(['It was cloth', 'that Kẹ́hìndé bought at the market.'], 'Aṣọ', 'ni', 'Kẹ́hìndé rà ní ọjà'), F(['It was at the market', 'that Kẹ́hìndé bought cloth.'], 'Ọjà', 'ni', 'Kẹ́hìndé ti ra aṣọ')];
+const ANS = [F('It was Kẹ́hìndé.', 'Kẹ́hìndé', 'ni'), F('It was cloth.', 'Aṣọ', 'ni'), F('It was the market.', 'Ọjà', 'ni')];
+const ASK = [F('', 'Ta', 'ló', 'ra aṣọ', { ask: 1 }), F('', 'Kí', 'ni', 'Kẹ́hìndé rà', { ask: 1 }), F('', 'Níbo', 'ni', 'Kẹ́hìndé ti ra aṣọ', { ask: 1 })];
+const GATE = [[0, 1], [1, 2], [2, 0]].map(([ok, other]) => ({ ask: ASK[ok], full: LAMP[ok + 1], picks: [{ yo: ANS[ok].yo, ok: 1 }, { yo: ANS[other].yo }], en: ['Who bought cloth? It was Kẹ́hìndé.', 'What did Kẹ́hìndé buy? It was cloth.', 'Where did Kẹ́hìndé buy cloth? At the market.'][ok] }));
+const CLOTH = F('Not every cloth is dried in the sun.', 'Gbogbo aṣọ', 'kọ́', 'là ń sá lóòrùn');
+const NAMES = [F('It was me.', 'Èmi', 'ni'), F('It wasn’t me.', 'Èmi', 'kọ́'), F('It was Táíwò.', 'Táíwò', 'ni')]; learn('Táíwò kọ́');
+// ---- words that grow out of older ones
+const N = s('ni', 'it is'), G = {
+  lo3: joined(s('ló', 'ni and ó'), [N, s('ó', 'he, she, it')], 'The “i” of {ni} drops out, and its “n” becomes “l”.'),
+  lo2: joined(s('lo', 'ni and o'), [N, s('o', 'you')], 'This is the {lo} in Màmá’s question: {Ṣé ìwọ lo fọ́ ọ?}'),
+  niyi: joined(s('nìyí', 'this is'), [N, s('èyí', 'this')], 'The “è” drops out. Its low voice stays, and you hear it on the “i” of {ni}.'),
+  fifo: joined(s('fífọ́', 'breaking'), [s('fí', 'first sound'), s('fọ́', 'to break')], 'Say the first sound of the verb once more with a high “í”, and then the verb.'),
+  omolara: joined(s('Ọmọlará', 'a name'), [s('ọmọ', 'child'), N, s('ará', 'family')], '{ọmọ ni ará}. A child is family.'),
+  omolola: joined(s('Ọmọlọlá', 'a name'), [s('ọmọ', 'child'), N, s('ọlá', 'wealth')], '{ọmọ ni ọlá}. A child is wealth.'),
+  toluwa: joined(s('Tolúwanimí', 'a name'), [s('ti', 'of'), s('Olúwa', 'the Lord'), N, s('mí', 'me')], '{ti Olúwa ni mí}. I belong to God.')
+};
+// ---- the page
+const told = (r) => (r.yo ? `${yo(r.yo + (r.ask ? '?' : ''))} ${r.en.join(' ')}` : r.en.join(' ')), plainly = (l) => `<div class="nojs answer">${l.filter(Boolean).map((r) => `<p>${told(r)}</p>`).join('')}</div>`;
+const look = (scene, key = '', label = '') => `<div class="look" data-scene="${scene}"${key ? ` data-key="${key}"` : ''}${label ? ` role="group" aria-label="${label}"` : ''}></div>`;
+const tale = (key) => look('tale', key) + '\n' + plainly(T[key].beats.map((b) => b.row).filter((r, i, all) => !r?.wrong && JSON.stringify(r) !== JSON.stringify(all[i - 1]))), choose = (key) => look('choose', key, CHOOSE[key].start) + '\n' + plainly(CHOOSE[key].picks.map((p) => p.row));
+const LONG = [
+  ['I', '{mo}', '{èmi}', '{èmi ni mo}, {èmi ló}', '[[Èmi ni mo ra aṣọ tuntun náà.|ex:c2e96ee8]]', 'I am the one who bought that new dress.'],
+  ['you', '{o}', '{ìwọ}', '{ìwọ lo}', '{Ṣé ìwọ lo fọ́ ọ?}', 'Was it you who broke it?'],
+  ['he, she', '{ó}', '{òun}', '{òun ló}', '{Òun ló ṣe é.}', 'He is the one who made it.'],
+  ['we', '{a}', '{àwa}', '{àwa la}', '{Àwa la ó máa wá.}', 'We are the ones who will come.'],
+  ['you, to several people or to somebody older', '{ẹ}', '{ẹ̀yin}', '{ẹ̀yin lẹ}', '{Ẹ̀yin lẹ ń kọrin yẹn, àbí?}', 'You are the ones singing that, aren’t you?'],
+  ['they, or somebody older', '{wọ́n}', '{àwọn}', '{àwọn ni wọ́n}', '{Àwọn ni wọ́n gbé e jáde fún wa.}', 'They are the ones who brought it out for us.']];
+const table = `<div class="answer long"><p class="cols"><span>with a verb</span><span>alone, in front</span><span>with ni</span></p>
+${LONG.map(([en, a, b, c, ex, tr]) => `<details><summary><i>${en}</i><span>${prose(a)}</span><span>${prose(b)}</span><span>${prose(c)}</span></summary><p>${prose(ex)} ${tr}</p></details>`).join('\n')}</div>`;
 const PAGE = [
-  { part: 1, h: 'Not me, him' },
-  { id: 'not', before: ['Often you put a word first because somebody has the wrong idea. Then you may also want to say what it was not.'], at: [moments('not', M.not)], q: 'Both are from Rowlands’ Teach Yourself Yoruba.' },
+  { part: 1, h: 'It was, it wasn’t: {ni} and {kọ́}' },
+  { id: 'not', before: ['Kẹ́hìndé is speaking, so {èmi}, “me”, is Kẹ́hìndé. Put {ni} behind the one who did it and {kọ́} behind the one who didn’t, and see where everybody looks.'], at: [look('signs', '', 'Two names, and ni or kọ́ to put behind each of them'), plainly(NAMES)], after: [
+    'When one word matters, English speakers push it up with their voice. In Yorùbá, up and down are part of the word, so a word that is pushed up can turn into something else.',
+    'A researcher listened to Americans who were learning Yorùbá, some of them children who heard it at home. They said words high where English would lean on them. [[Owó|kit:owo_money]], money, came out as {ówó}. {Oko}, a farm, came out as {ókó}, which is not a word, or as {òkò}, a stone for throwing.',
+    'So let every word keep its own tune, and if one of them matters, bring it to the front.',
+    '<a href="../asking/">What {ṣé} does, and how else people ask who broke a pot: Questions in Yorùbá.</a>'], q: 'Màmá’s question and Kẹ́hìndé’s answer are from E. C. Rowlands, <i>Teach Yourself Yoruba</i> (1969). The learners are in Olanike Ola Orie’s study of 2006.' },
 
-  { part: 2, h: 'I, today, and every child' },
-  { id: 'me', at: [moments('me', M.me)], q: 'All three are sentences that we have recorded.' },
+  { part: 2, h: 'Explaining yourself: {ni} at the end of a sentence', p: ['Màmá finds Táíwò beside the tub. He is washing a shirt that was dry already. Its pegs are still on it.'] },
+  { id: 'end', at: [tale('wash')], after: [
+    '{Mo ń fọṣọ} is “I am washing clothes”. Here {ni} stands behind the whole sentence, and it says: this is what it is, there is nothing more to know. People end a sentence in this way when they explain themselves, and so do people who have something to hide.',
+    'Then Táíwò blames the goat. But the goat is tied up, and its rope does not reach half way to the tree where the pot stood.',
+    'Màmá also puts {ni} behind a whole sentence, but hers is a question. Is that what you think I am? Listen for it at the end of a question from your own mother.',
+    'It can be friendly too. [[Ǹlẹ́, ṣé àlàáfíà ni?|ex:5c310a40]] Hello, is all well?'], q: 'The washing is from Rowlands. Màmá’s question was written for the OpenSLR collection of Yorùbá speech (SLR86, CC BY-SA 4.0). The English is ours.' },
 
-  { part: 3, h: 'Small words that run together' },
-  { id: 'joins', before: ['Behind Mother you saw {ló}, and in the question about the pot you saw {lo}. Both are {ni} run together with the small word that follows it. The same happens with “we” and with the “you” for several people or somebody older.'], how: 'Lift a cloth, then touch an old word.', at: [cloths('lo3', 'la', 'le')], after: ['Before a vowel, {ni} loses its own vowel and its {n} turns into {l}. {mo} and {wọ́n} do not begin with a vowel, so {ni} stays whole before them, as it did in “I am the one who bought that new dress”.'], q: 'From Rowlands’ Teach Yourself Yoruba.' },
+  { part: 3, h: 'It was me: {èmi}, and why not {mo}', p: ['The goat could not have done it, and Táíwò knows that Màmá knows.'] },
+  { id: 'me', at: [tale('me')], after: ['You know {mo} for “I”. {Mo} always needs a verb right after it, as in {mo fọ́}, “I broke”. In front of {ni} there is no verb, so “I” has to be a word that can stand alone: {èmi}. Each of these small words has a long partner.'] },
+  { id: 'names', h: 'I, you, she, we, they', before: ['Touch a row to see a sentence with it.'], at: [table] },
+  { id: 'joins', h: '{ló} is {ni} and {ó}', before: ['Many people would say {Èmi ló fọ́ ọ}. It means the same as {Èmi ni mo fọ́ ọ}.'], at: [grows(G, 'lo3', 'lo2')], after: [
+    'The same happens in {àwa la} and {ẹ̀yin lẹ}. Before {mo} and {wọ́n} nothing happens, because they do not begin with a vowel.',
+    'Elsewhere {ó} means “he” or “she”. Here it only keeps the place in front of the verb, and that is why it can follow “I”, or a whole crowd: {Gbogbo wọn ló pàtẹ́wọ́.} They all clapped.'] },
+  { id: 'snake', h: 'It was the snake: {ni ó} in books', before: ['Táíwò was not the first to blame an animal. In the Bible God asks the man and the woman in the garden what they have done.'], at: [tale('garden')], after: ['{Ejò ni} is built like Táíwò’s {Ewúrẹ́ ni}. In books you will often see {ni ó} written out as it is here. When people speak you hear {ló}.'], q: 'The sentences about the pot are from Rowlands. The snake is in Genesis 3:13, in Biblica’s open Yorùbá Bible (CC BY-SA 4.0), and so is “He is the one who made it”. The sentences for “we”, “you” and “they” are from the OpenSLR collection and from people writing online. The English is ours.' },
 
-  { part: 4, h: 'What happened, and not who did it' },
-  { id: 'verb', before: ['So far a person, a thing, a place or a day has gone to the front. But what if the important part is what happened? The pot is not just dirty, it is broken. When the cloth went to the front, it left its old place empty. A verb cannot leave its place empty, because the sentence still needs its verb. So it is said twice: once at the front, as a noun, and once in its usual place.'], at: [moments('verb', M.verb)] },
-  { id: 'copies', before: ['Here are the two nouns from the pictures, and one more from the verb you met first, {rà}, to buy.'], at: [cloths('rira', 'fifo', 'pipe')], after: ['With {rírà} you can say {Rírà ni bàbá ra bàtà}: Father <b>bought</b> the shoes. Nobody gave them to him.'], q: 'The broken pot is from Rowlands, the stammerer is number 1879 in Oyekan Owomoyela’s collection of proverbs, and the shoes are from the Universal Dependencies notes on Yorùbá.' },
+  { part: 4, h: 'When and where can come first too', p: ['Màmá sits down with the biggest piece in her lap. The pot was almost new.'] },
+  { id: 'when', at: [choose('bought')], after: [
+    'Ìdànrè is a town among steep hills in Oǹdó State, and that is how far she has carried it.',
+    '“I bought it” is the same both times. First she wants them to hear how new it was, and then how far it came. She is not correcting anybody, and nobody has asked. A day or a place can go to the front because it is what hurts.',
+    'When a place stands in front, {ti} stays behind near the verb: from there.',
+    'You can hear a day in front here: [[Òní ni mo dé.|ex:fd574be3]] I arrived today. <a href="../days/">The words for the days have a page of their own.</a>'] },
 
-  { part: 5, h: 'What people say' },
-  { id: 'sayings', at: [moments('sayings', M.sayings)], q: 'Numbers 290 and 1496 in Oyekan Owomoyela’s collection of proverbs.' },
+  { part: 5, h: '“Hair? Heaven!” Teasing with {kọ́} and {ni}', p: ['Kẹ́hìndé was in the middle of doing Ọmọlará’s hair when all this began. She has been blamed for a pot, her brother has blamed a goat, and now Ọmọlará asks when her hair will be finished.'] },
+  { id: 'hair', at: [tale('hair')], after: [
+    '{Irun} is hair and {ọ̀run} is heaven, or the sky. It makes no sense, and it is not meant to. You take the other person’s word, turn it down with {kọ́}, and offer one that only sounds like it. It tells Ọmọlará that this is not the time.',
+    'Nigerians do it in English as well. If a friend goes on about travelling abroad, you may hear “Abroad kọ́, abroad ni.” Say it to a friend, and never to somebody older.'], q: 'The hair is an example in Wiktionary, which calls it sarcastic.' },
 
-  { part: 6, h: 'Everyday sentences with ni' },
-  { id: 'met', before: ['{ni} is not only for correcting somebody. When you show people your book, your dog or your mother, English begins with “this is”. Yorùbá begins with the one you are showing: {Ìwé mi nìyí.} This is my book. {Ajá mi nìyí.} This is my dog. {Ìyá mi nìyí.} This is my mother. The last word is {ni} run together with {èyí}, “this”.'], at: [grows(HISTORY, 'niyi')], after: ['You can also put “this” at the front: [[Èyí ni ìwé mi.|ex:6128c040]] [[Èyí ni ilé mi.|ex:524a5451]] This is my house. That fits when you choose one from several: this one, and not that one.', 'Other small sentences have {ni} at the end. {Àlàáfíà ni}: all is well. And {bẹ́ẹ̀ ni}, yes, says “it is so”. People often type these small words without the marks: ni, lo, ko.', 'Questions are built like this too. {ta} is “who”, {kí} is “what” and {níbo} is “where”, and each of them stands at the front with {ni} behind it, just where the lamp put Mother, the cloth and the market. <a href="../asking/">There is a page about questions.</a>'] },
+  { part: 6, h: 'Saying firmly what everybody already knows', p: ['Táíwò thinks that it is over now.'] },
+  { id: 'firm', at: [tale('firm')], after: [
+    'Until now, a word went to the front because somebody lacked it. Màmá did not know who broke the pot, and the children did not know how new it was. But Táíwò knows who his mother is.',
+    'She says it first because she wants it to stand firm. {Ni} says “it is so”, and that is worth saying to somebody who knows it and is behaving as if he didn’t.',
+    'Those are the two reasons to put a word in front of {ni}. The other person does not have it, or the other person has it and needs to feel its weight.'], q: 'Màmá’s sentence is from the OpenSLR collection. The English is ours.' },
 
-  { part: 7, h: 'Answer what was asked', p: ['Here are the three question words from just above, without any English. Both answers are true, but only one of them is an answer to the question.'] },
-  { id: 'gate', at: [look('gate', 'role="group" aria-label="A picture, and a question about it"'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo"></button><button type="button" lang="yo"></button></div><p class="says" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`] }
+  { part: 7, h: 'Saying the verb twice: {fífọ́} … {fọ́}', p: ['Màmá and Táíwò have both stopped talking. Grandmother has watched all of it from her stool, and now she takes an egg from under the chicken beside her.'] },
+  { id: 'verb', at: [tale('egg')], after: ['It is a proverb about things that were said and cannot be unsaid. {Ẹyin} is eggs, {ọ̀rọ̀} is words, and between them is {ni} again, now only an “l”.'] },
+  { id: 'copies', h: 'How {fífọ́} is made', before: ['You know {fọ́}: it is what happened to the pot. Grandmother says it twice. {Fífọ́} is “breaking”, and it goes to the front as a noun, like Táíwò or the goat.'], at: [grows(G, 'fifo')], after: [
+    'Then {fọ́} comes again in its own place, because a sentence needs its verb: breaking is what it does.',
+    'No egg ever does anything else. Everybody knows that, and she says it firmly, as Màmá did. You say the verb twice when there is no doubt at all.',
+    'It works for something that is slow as well:'] },
+  { id: 'papa', verse: ['Pípẹ́ ni yó pẹ̀ẹ́, akólòlò á pe baba.', 'It may take long, but the stammerer will say “Papa”.'], after: [
+    '{Pẹ́} is to take long. You can say this to anybody who needs a little more time.',
+    'Nigerian Pidgin doubles the verb too: <span lang="pcm">Nà wàka we̱ à wàka</span>, I really walked. So do many languages of West Africa, and several that grew up across the Atlantic, such as Haitian and Trinidadian Creole.'], q: 'The proverbs are numbers 1550 and 1879 in Oyekan Owomoyela’s <i>Yoruba Proverbs</i> (2005). The Pidgin sentence is from the <i>Atlas of Pidgin and Creole Language Structures</i>.' },
+
+  { part: 8, h: 'Not every, not all: {gbogbo} … {kọ́}', p: ['Màmá would like to say one more thing to Táíwò, who is sitting with his back to everybody. Grandmother gives her a cloth to hang. It is deep blue, and she has had it for many years.'] },
+  { id: 'cloth', at: [look('hang', '', 'A shirt, a towel and a deep blue cloth, to hang in the sun or in the shade'), plainly([CLOTH])], after: [
+    '{Gbogbo aṣọ} is “every cloth”. With {kọ́} behind it you turn down “every” and keep the rest: some cloths are dried in the sun, but not all of them. The proverb says that some matters need gentler hands than others.',
+    'So {kọ́} can say more than “not this one”. Put it behind {gbogbo}, and it says “not all”.'], q: 'From the OpenSLR collection. Number 4260 in Owomoyela is the same proverb with {kì í ṣe gbogbo aṣọ}, and the meaning is his.' },
+
+  { part: 9, h: 'Who is it? It’s me. This is my child.', p: ['There is a knock at the gate, and Grandmother calls.'] },
+  { id: 'met', at: [tale('visitor')], after: [
+    'Grandmother knows the voice, and that is why {Èmi ni} is enough.',
+    'The visitor can see that there is a boy in front of her. What she doesn’t know is whose he is, so “my child” comes first, where English begins with “this”. Show people your book in the same way, or your father: {Ìwé mi nìyí. Bàbá mi nìyí.}'] },
+  { id: 'niyi', h: '{nìyí} is {ni} and {èyí}', at: [grows(G, 'niyi')] },
+  { id: 'praise', h: 'How people answer praise', before: [
+    'The visitor looks at the clean shirts and at Táíwò’s wet arms, and she tells him that he is a good child. Nobody mentions the pot. Then she turns to Màmá and says how well she has brought him up. Màmá answers {Èmi náà kọ́, Ọlọ́run Ọba ni.} It isn’t my doing, it is God the King.',
+    'Kẹ́hìndé began the morning with {Èmi kọ́}, to get rid of blame. Màmá says it with one more word, {náà}, “either”, to hand on praise.'], q: '{Ọmọ rere ni ẹ́} is the first half of a sentence in the OpenSLR collection. Màmá’s answer is how several people answer praise online. The question at the gate and the sentence about the book came from a Yorùbá speaker.' },
+
+  { part: 10, h: 'Is there a {ni} in your name?', p: ['The visitor asks the girl on the step for her name. Her hair is finished, and she writes it in the wet earth where the pot stood.'] },
+  { id: 'name', at: [look('tale', 'name')], after: ['Her name is a whole sentence. So are {Ọmọlọlá} and {Tolúwanimí}:'] },
+  { id: 'open', at: [grows(G, 'omolara', 'omolola', 'toluwa')], after: [
+    'In the first two, {ni} has lost its “i” and turned to “l” before a vowel, as in {ló}. In the third, {mí} does not begin with a vowel, so {ni} is still whole in the middle of the name.',
+    'What the parents put first is what they wanted to speak about. In {Ọmọlará} that is the child, and the rest of the name says what a child is to them.',
+    'Some names have an “l” in the same place and say something else. {Ògúnlẹ́yẹ} has {ní}, “to have”, with a high voice: Ògún has honour. So if you think that there is a {ni} in your own name, ask somebody at home what it says and why they chose it.'], q: 'The first two names, and Ògúnlẹ́yẹ, are taken apart in S. O. Hassan’s study of Yorùbá names (<i>Fountain University Journal of Arts and Humanities</i>, 2025), the third in one by G. Fakuade, J. Friday-Otun and H. Adeosun (<i>Sociolinguistic Studies</i>).' },
+
+  { part: 11, h: 'Practice: answer what was asked' },
+  { id: 'turn', h: 'It’s my turn', before: ['It is evening, and Grandmother is giving out the rice.'], at: [choose('turn'), '<div class="answer"><p class="nikan" id="turn-says" aria-live="polite"></p></div>'], after: ['{Kàn} is “to touch” or “to reach”: the turn has reached me.'] },
+  { id: 'lamp', h: 'Bring each word to the front', before: ['Kẹ́hìndé has been to the market. Pull the lamp over her, over the cloth or over the market.'], at: [look('lamp', '', 'Kẹ́hìndé, a cloth and a market, with a lamp that you can pull along'), plainly(LAMP)], after: ['Listen to “bought”. It is {ra} when the thing she bought comes right behind it. When the cloth has gone to the front, you hear the verb’s own low voice again: {rà}.'] },
+  { id: 'gate', h: 'Three questions, without English', before: ['Both answers are true. Only one of them answers the question.'], at: [look('gate', '', 'A picture, and a question about it'), `<div class="answer"><div class="picks" id="gate-picks"><button type="button" lang="yo"></button><button type="button" lang="yo"></button></div><p class="nikan" id="gate-says" aria-live="polite"></p><button type="button" class="next" id="gate-next" hidden>Next</button></div>`], after: ['Then try it at home. When somebody calls through the door, or asks who finished the milk, answer with one word and {ni}.'], q: 'We made the market sentences, Màmá’s two sentences about buying the pot, and {Ọmọ mi nìyí} ourselves, after sentences in Rowlands and from a speaker. Most of the sentences on this page have no recording yet.' }
 ];
-const LONG = [['I', '{mo}', '{èmi}'], ['you', '{o}', '{ìwọ}'], ['he, she', '{ó}', '{òun}'], ['we', '{a}', '{àwa}'], ['you, several or older', '{ẹ}', '{ẹ̀yin}'], ['they', '{wọ́n}', '{àwọn}']];
-const names = `<section class="part" id="names">
-<div class="answer opening"><h2>What if it was I?</h2><p>${prose('{màmá} and {aṣọ} can stand at the front just as they are. “I” cannot: {mo} is always said together with the verb that follows it. At the front you need a longer word for “I”, {èmi}. The other small words of this kind have a longer form too.')}</p></div>
-<div class="names pairs">
-<table><thead><tr><th></th><th>Before the verb</th><th>At the front</th></tr></thead><tbody>
-${LONG.map(([en, v, n]) => `<tr><td>${en}</td><td>${prose(v)}</td><td>${prose(n)}</td></tr>`).join('\n')}
-</tbody></table>
-</div>
-</section>`;
-const TOC = [['Not me, him:', 'a broken pot and a red spot.', 'Not me'], ['I, today, and every child:', 'three sentences with something at the front.', 'Today'], ['Small words that run together:', 'ló, la and lẹ.', 'Joined'], ['What happened, and not who did it:', 'a verb at the front.', 'Verbs'], ['What people say:', 'palm oil and a wet cuckoo.', 'Sayings'], ['Everyday sentences with ni:', 'my book, my house and yes.', 'Daily'], ['Answer what was asked:', 'questions without English.', 'Answer']];
-const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'first/', title = 'The important word first in Yorùbá';
-const desc = 'English says the important word louder. Yorùbá puts it first, with ni behind it: Màmá ló ra aṣọ, it was Mother who bought cloth. Pull a lamp over the picture and watch the words move.'.normalize('NFC');
-const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['ni', 'ló', 'kọ́', 'èmi'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'The important word first', item: url }] }];
+const TOC = [['It was, it wasn’t: {ni} and {kọ́}', 'The pot'], ['Explaining yourself: {ni} at the end of a sentence', 'Excuses'], ['It was me: {èmi}, and why not {mo}', 'It was me'], ['When and where can come first too', 'When'], ['“Hair? Heaven!” Teasing with {kọ́} and {ni}', 'Teasing'], ['Saying firmly what everybody already knows', 'Firmly'], ['Saying the verb twice: {fífọ́} … {fọ́}', 'Verbs'], ['Not every, not all: {gbogbo} … {kọ́}', 'Not all'], ['Who is it? It’s me. This is my child.', 'Visitor'], ['Is there a {ni} in your name?', 'Names'], ['Practice: answer what was asked', 'Practice']];
+const URL0 = 'https://games.speaknigeria.org/yoruba/', url = URL0 + 'first/', title = 'In Yorùbá, the word that matters comes first';
+const desc = 'How to say “it was me”, “it wasn’t me” and “it is” in Yorùbá: Èmi ni, Èmi kọ́. The word that matters comes first, with ni or kọ́ behind it. A broken pot, two twins and their mother show when people say it.'.normalize('NFC');
+const ld = [{ '@context': 'https://schema.org', '@type': 'LearningResource', name: title, url, inLanguage: 'en', teaches: ['ni', 'kọ́', 'ló', 'èmi', 'nìyí'].map((x) => x.normalize('NFC')), learningResourceType: 'interactive picture', isAccessibleForFree: true }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Yorùbá', item: URL0 }, { '@type': 'ListItem', position: 2, name: 'The important word first', item: url }] }];
+const body = PAGE.map(block).join('\n'); // before the head, because it looks the words up
 const html = `<!doctype html>
 <!-- Made by build.mjs. Change it there. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}: ni, ló, kọ́</title>
+<title>It was me, it wasn’t me, it is: ni and kọ́ in Yorùbá</title>
 <meta name="description" content="${desc}">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${url}">
@@ -117,33 +199,31 @@ ${['../brother-sister/', '../thank-you-2/'].map((d) => `<link rel="stylesheet" h
 <main>
 <h1>${title}</h1>
 <section class="answer top">
-<p>Say these two sentences out loud.</p>
-<p class="aloud"><b>Mother</b> bought cloth.</p>
-<p class="aloud">Mother bought <b>cloth</b>.</p>
-<p>The words are the same. Only your voice tells the listener what matters: that it was Mother and not somebody else, or that it was cloth and not something else.</p>
-<p>${prose('In Yorùbá the height of your voice is already part of each word: {màmá}, “mother”, starts low and ends high. So how do you say that it was Mother? In the picture, pull the lamp over her and watch the sentence.')}</p>
+<p>${prose('Kẹ́hìndé and her twin brother Táíwò were hanging up the washing. Now the water pot is broken, and Màmá looks at Kẹ́hìndé, because Kẹ́hìndé is the one who is still there.')}</p>
 </section>
-<div class="look first-wall" data-scene="lamp" role="group" aria-label="Mother, cloth and a market, a lamp that you can pull along, and a sentence"></div>
-${tells('lamp-tells', LAMP_P)}
-NAMES
+<div class="first-wall" id="pot">${tale('pot')}</div>
+<section class="part" id="idea">
+<div class="answer"><p>${prose('In English you would lean on two words: “It wasn’t <em>me</em>. It was <em>Táíwò</em>.” Kẹ́hìndé leans on nothing. She says the word that matters first, and puts a small word behind it:')}</p>
+<p class="nikan"><b lang="yo">ni</b> it is this one.</p><p class="nikan"><b lang="yo">${nfc('kọ́')}</b> it is not this one.</p>
+<p>Nobody has to say “broke the pot” again. It is lying there.</p></div>
+</section>
 <section class="part" id="more">
-<div class="answer opening"><h2>What else is on this page</h2>
+<div class="answer opening"><h2>What is on this page</h2>
 <ol>
-${TOC.map(([a, b], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${a}</a> ${b}</li>`).join('\n')}
+${TOC.map(([a], i) => `<li><b>${i + 1}</b> <a href="#part-${i + 1}">${prose(a)}</a></li>`).join('\n')}
 </ol></div>
-${PAGE.map(block).join('\n')}
+${body}
 </section>
-<nav class="where" aria-label="Parts of this page">${['All', ...TOC.map((t) => t[2])].map((t, i) => `<a href="#${i ? 'part-' + i : 'names'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
+<nav class="where" aria-label="Parts of this page">${['Top', ...TOC.map((t) => t[1])].map((t, i) => `<a href="#${i ? 'part-' + i : 'pot'}"><b>${i || '·'}</b> <span>${t}</span></a>`).join('')}</nav>
 </main>
-<footer><a href="../days/">Days and time in Yorùbá</a> <a href="../asking/">Questions in Yorùbá</a> <a href="../describing/">Describing things in Yorùbá</a> <a href="../greetings/">Greetings in Yorùbá</a> <a href="../../">All the games</a></footer>
+<footer><a href="../asking/">Questions in Yorùbá</a> <a href="../joining/">How Yorùbá words grow together</a> <a href="../days/">Days and time in Yorùbá</a> <a href="../../">All the games</a></footer>
 ${['../feelings/puppets', ...['brush', 'cloth', 'letters', 'hand', '../thank-you-2/letters', 'heads', 'people', '../thank-you-2/folk'].map((x) => (x.startsWith('..') ? x : '../thank-you/' + x)), '../family-words/kin'].map((x) => `<script src="${x}.js" defer></script>`).join('\n')}
 <script src="page.js" type="module"></script>
 </body>
 </html>
-`.replace('NAMES', () => names);
-const open = ({ p, ...o }) => o;
+`;
 write(import.meta.url, {
-  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', history: plain(HISTORY), say: SAY, lamp: LAMP, gate: GATE, moments: Object.fromEntries(Object.entries(M).map(([key, l]) => [key, l.map(open)])) }, null, 1) + '\n',
+  'words.json': JSON.stringify({ note: 'Made by build.mjs. Do not edit.', grown: plain(G), say: SAY, tale: T, choose: CHOOSE, lamp: LAMP, gate: GATE, cloth: CLOTH, names: NAMES }, null, 1) + '\n',
   'index.html': html
 }, 'dev/games/yoruba/first/build.mjs');
 console.log(`${known.size} written forms looked up, ${Object.keys(SAY).length} sounds`);

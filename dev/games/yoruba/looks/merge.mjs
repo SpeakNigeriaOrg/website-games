@@ -23,6 +23,7 @@ export const ODD = {
   'oúnjẹ': 'ohun without its h; of jíjẹ only jẹ is left, with the high tone of jí on the vowel before it (Wiktionary; recorded)',
   'ṣiṣẹ́': 'ṣe gives up its e even to an i (Wiktionary; recorded)',
   'jìyà': 'jẹ gives up its ẹ even to an i (Wiktionary)',
+  'jíṣẹ́': 'jẹ́ gives up its ẹ even to an i, as in jìyà (Wiktionary; Samuel Crowther, 1852: je-ise)',
   'ìgboyà': 'the high tone of gbó is lost (Wiktionary; the verb gbóyà keeps it)',
   'ìbejì': 'the high tone of bí is lost (Wiktionary)',
   'ibùsùn': 'neither i is left: the vowel is u, like the one in sùn (Wiktionary)',

@@ -27,7 +27,7 @@ const RIPE = [
 ];
 const M = {
   bag: [
-    { t: 'This bag', pic: 'this', act: 'Point at the bag', undo: again, row: row('a red bag', BAG, RED), then: line('Àpò yìí pupa', 'This bag is red.', 'bag', k('yii_this', 'this', 'yìí'), 'is red'), p: ['{yìí} is “this”. There is no separate word for “is”, because {pupa} can mean “to be red” all by itself. {dúdú} and {funfun} work in the same way.'] },
+    { t: 'This bag', pic: 'this', act: 'Point at the bag', undo: again, row: row('a red bag', BAG, RED), then: line('Àpò yìí pupa', 'This bag is red.', 'bag', k('yii_this', 'this', 'yìí'), 'is red'), p: ['{yìí} is “this”. There is no separate word for “is”, because {pupa} can mean “to be red” all by itself. {dúdú} and {funfun} work in the same way. <a href="../describing/">Small, big, hot and clean do too, on the page about describing things.</a>'] },
     { t: 'Very red', pic: 'bright', act: 'Brush off the dust', undo: again, row: line('Ó pupa fòò', 'It is bright red.', 'it', 'is red', 'very'), p: ['{fòò} makes the red stronger, and it is kept for red. White has a word of its own for that.'] }
   ],
   life: [

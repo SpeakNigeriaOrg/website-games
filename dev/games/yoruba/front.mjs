@@ -21,9 +21,10 @@ const HERE = import.meta.dirname, G = [
   ['How sentences work', 'Each of these explains one pattern that you will hear every day.', [
     ['after-the-verb', 'Verbs made of two words', 'Why “eat” is longer when you are just hungry than when you ask for yam.', 1],
     ['joining', 'How words grow together', 'Why “at” and “head” become one word for “on”, and which tone you hear when two vowels meet.', 1],
-    ['doing', 'Bring, take and give', 'Several verbs in a row, in the order in which things happen.'],
-    ['asking', 'Questions', 'Who, what, where, when, how and why, and yes or no.'],
-    ['first', 'The important word first', 'How to say that it was Mother, and not somebody else.']]],
+    ['doing', 'Bring, take and give', 'Send a boy for leaves, eggs or a key. One verb decides whether he picks it, buys it or asks the neighbour.', 1],
+    ['when', 'Have you eaten yet?', 'Small words that tell people whether a thing is done, going on or still to come.', 1],
+    ['asking', 'Questions', 'Ask who, what, where, when, why and how, and hear what the other person already thinks.', 1],
+    ['first', 'The important word first', 'It was me, it wasn’t me, this is my child: ni and kọ́, told with a broken pot.', 1]]],
   ['The story of a word', '', [
     ['heads-together', 'Let’s put our heads together', 'One word, the old story about it, and what it is made of.']]],
 ];

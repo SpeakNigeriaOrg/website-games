@@ -1,0 +1,2067 @@
+{
+ "note": "Made by build.mjs. Do not edit.",
+ "grown": {
+  "soko": {
+   "yo": "sóko",
+   "en": "to the farm",
+   "of": [
+    {
+     "yo": "sí",
+     "en": "to",
+     "say": "kit:si_toward"
+    },
+    {
+     "yo": "oko",
+     "en": "farm"
+    }
+   ],
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "marks": {
+    "1": 1
+   },
+   "how": "People run {sí} and {oko} together when they say that somebody is going to the farm. The “í” of {sí} drops out, and its high tone moves to the “o”."
+  }
+ },
+ "say": {
+  "kit:si_toward": {
+   "yo": "sí",
+   "audio": "audio/b9603acb-3dfb-42a8-b827-0ed2dcffa4b1.mp3"
+  },
+  "ex:7c099fec": {
+   "yo": "Mo ti jẹun.",
+   "en": "I have eaten.",
+   "audio": "audio/ex-7c099fec-3a22-4232-9054-7c6a996c6c69.mp3",
+   "at": [
+    0.09,
+    0.34,
+    0.57
+   ],
+   "end": 0.94
+  },
+  "ex:c75741e1": {
+   "yo": "A mú olè náà",
+   "en": "we caught the thief",
+   "audio": "audio/ex-c75741e1-c813-4ed3-a042-f202d80c186e.mp3",
+   "at": [
+    0.09,
+    0.35,
+    0.66,
+    0.96
+   ],
+   "end": 1.23
+  },
+  "ex:821658f5": {
+   "yo": "Mo ra bàtà tuntun.",
+   "en": "I bought new shoes.",
+   "audio": "audio/ex-821658f5-0313-4811-b2c7-20dd5dae2fcb.mp3",
+   "at": [
+    0.09,
+    0.4,
+    0.62,
+    1.01
+   ],
+   "end": 1.44
+  },
+  "ex:b310d1cb": {
+   "yo": "Ọmọ náà ṣubú lójú ọ̀nà.",
+   "en": "The child fell on the road.",
+   "audio": "audio/ex-b310d1cb-f018-4aaf-adbc-43497975852a.mp3",
+   "at": [
+    0.01,
+    0.34,
+    0.63,
+    1.05,
+    1.31
+   ],
+   "end": 1.65
+  },
+  "ex:e5e8300a": {
+   "yo": "Bàbá dé ilé ní alẹ́.",
+   "en": "Father arrived home at night.",
+   "audio": "audio/ex-e5e8300a-010d-45bf-9a84-bddf8129fb24.mp3",
+   "at": [
+    0.01,
+    0.58,
+    0.91,
+    1.23,
+    1.44
+   ],
+   "end": 1.96
+  },
+  "ex:5b168451": {
+   "yo": "Má ṣe gba ohun tí kì í ṣe tìẹ.",
+   "en": "Do not take what does not belong to you.",
+   "audio": "audio/ex-5b168451-5d40-4ca8-a682-5df659209ca0.mp3",
+   "at": [
+    0.01,
+    0.36,
+    0.61,
+    1.28,
+    1.64,
+    1.83,
+    2.03,
+    2.08,
+    2.35
+   ],
+   "end": 2.75
+  },
+  "ex:d81ce32f": {
+   "yo": "Ìyá mi ń dáná ìrẹsì fún wa.",
+   "en": "My mother is cooking rice for us.",
+   "audio": "audio/ex-d81ce32f-a1e3-46e4-88d2-bb92a68f1279.mp3",
+   "at": [
+    0.61,
+    0.97,
+    1.17,
+    1.27,
+    1.9,
+    2.59,
+    2.85
+   ],
+   "end": 2.96
+  },
+  "ex:cc0a18a6": {
+   "yo": "Bàbá ń sọ̀rọ̀ lórí fóònù.",
+   "en": "Father is talking on the phone.",
+   "audio": "audio/ex-cc0a18a6-a200-48bb-b264-6efe70dc165a.mp3",
+   "at": [
+    0.08,
+    0.45,
+    0.61,
+    1.05,
+    1.37
+   ],
+   "end": 1.8
+  },
+  "ex:9707499d": {
+   "yo": "Ọmọ ọwọ́ náà ń sunkún.",
+   "en": "The baby is crying.",
+   "audio": "audio/ex-9707499d-a330-4b29-8fdf-905ffcf08501.mp3",
+   "at": [
+    0.01,
+    0.37,
+    0.61,
+    0.83,
+    0.9
+   ],
+   "end": 1.34
+  },
+  "ex:a8d2c7a3": {
+   "yo": "Ajá náà máa ń gbó ní alẹ́.",
+   "en": "The dog is always barking at night.",
+   "audio": "audio/ex-a8d2c7a3-b09f-4962-915f-090c0186e49e.mp3",
+   "at": [
+    0.07,
+    0.5,
+    0.79,
+    1.11,
+    1.19,
+    1.42,
+    1.58
+   ],
+   "end": 2.01
+  },
+  "ex:463df2e7": {
+   "yo": "Màá lọ sí ọjà lọ́la.",
+   "en": "I will go to the market tomorrow.",
+   "audio": "audio/ex-463df2e7-0228-4f70-8a24-af791d957b8b.mp3",
+   "at": [
+    0.33,
+    0.77,
+    0.96,
+    1.83,
+    2.54
+   ],
+   "end": 3.74
+  },
+  "ex:b4ee2e3c": {
+   "yo": "Ó dàbọ̀, màmá, màá rí yín lọ́la.",
+   "en": "Goodbye, mother, I will see you tomorrow.",
+   "audio": "audio/ex-b4ee2e3c-6dc3-4a47-bf3c-71a7605c88ca.mp3",
+   "at": [
+    0.01,
+    0.39,
+    0.79,
+    1.55,
+    1.93,
+    2.16,
+    2.41
+   ],
+   "end": 3.25
+  },
+  "kit:o_ti_to_enough": {
+   "yo": "ó ti tó",
+   "audio": "audio/86914645-8033-4b49-ab0d-66a6d376927b.mp3"
+  },
+  "ex:734fb10b": {
+   "yo": "Oòrùn ti bọ̀.",
+   "en": "The sun has set.",
+   "audio": "audio/ex-734fb10b-6eb7-4548-bb26-a8d8d58dbd96.mp3",
+   "at": [
+    0.01,
+    0.68,
+    0.93
+   ],
+   "end": 1.37
+  },
+  "ex:63c7eb11": {
+   "yo": "Màmá ti pèsè oúnjẹ alẹ́.",
+   "en": "Mummy has prepared dinner.",
+   "audio": "audio/ex-63c7eb11-37e5-4fe6-9bfb-9c9dded7c999.mp3",
+   "at": [
+    0.01,
+    0.59,
+    0.83,
+    1.44,
+    1.91
+   ],
+   "end": 2.54
+  },
+  "ex:fd59f124": {
+   "yo": "omi náà ti gbóná",
+   "en": "the water is already hot",
+   "audio": "audio/ex-fd59f124-f5a2-476d-b027-e3c90a71bc59.mp3",
+   "at": [
+    0.04,
+    0.51,
+    0.77,
+    0.97
+   ],
+   "end": 1.3
+  },
+  "ex:22a3e344": {
+   "yo": "Mo parí iṣẹ́ mi ní àkókò.",
+   "en": "I finished my work on time.",
+   "audio": "audio/ex-22a3e344-b3ec-45a3-b6f7-711933e292dd.mp3",
+   "at": [
+    0.2,
+    0.49,
+    0.89,
+    1.17,
+    1.35,
+    1.75
+   ],
+   "end": 2.23
+  },
+  "ex:2a12f378": {
+   "yo": "Kò lọ sí ilé-ẹ̀kọ́ lónìí.",
+   "en": "He/She did not go to school today.",
+   "audio": "audio/ex-2a12f378-d926-46fd-812a-6219afcc77a4.mp3",
+   "at": [
+    0.01,
+    0.25,
+    0.52,
+    0.94,
+    1.65
+   ],
+   "end": 2.42
+  },
+  "ex:0235b1d2": {
+   "yo": "Mo fẹ́ jẹun.",
+   "en": "I want to eat.",
+   "audio": "audio/ex-0235b1d2-f098-484c-847d-6d5c32d4f0f2.mp3",
+   "at": [
+    0.15,
+    0.64,
+    0.94
+   ],
+   "end": 1.29
+  },
+  "ex:05cee2e2": {
+   "yo": "Kò fẹ́ jẹun.",
+   "en": "He/She does not want to eat.",
+   "audio": "audio/ex-05cee2e2-9d17-4eba-b3a9-81d8ec4db6c9.mp3",
+   "at": [
+    0.01,
+    0.35,
+    0.66
+   ],
+   "end": 1.48
+  },
+  "ex:253c485a": {
+   "yo": "Ọmọ náà ń ṣeré.",
+   "en": "The child is playing",
+   "audio": "audio/ex-253c485a-a63e-4a7e-b702-3138c04b4be3.mp3",
+   "at": [
+    0.09,
+    0.51,
+    0.79,
+    0.8
+   ],
+   "end": 1.3
+  },
+  "ex:e01b39cc": {
+   "yo": "mi ò ní lọ sí ọjà ní ọ̀la",
+   "en": "i will not go to the market tomorrow",
+   "audio": "audio/ex-e01b39cc-43e0-44d4-b9c2-cbc1966c3712.mp3",
+   "at": [
+    0.01,
+    0.11,
+    0.17,
+    0.39,
+    0.5,
+    0.65,
+    1.1,
+    1.73
+   ],
+   "end": 2.18
+  },
+  "ex:b2cf8d30": {
+   "yo": "A máa ń gbàdúrà lálẹ́.",
+   "en": "We usually pray at night.",
+   "audio": "audio/ex-b2cf8d30-6444-466f-a46c-abcfdfce6bb7.mp3",
+   "at": [
+    0.02,
+    0.11,
+    0.51,
+    0.59,
+    1.23
+   ],
+   "end": 1.78
+  },
+  "ex:6fa48926": {
+   "yo": "Ṣé o ti jẹun? Bẹ́ẹ̀ni, mo ti jẹun.",
+   "en": "Have you eaten? Yes, I have eaten.",
+   "audio": "audio/ex-6fa48926-e2a9-45b9-9fb6-cd65106e0567.mp3",
+   "at": [
+    0.01,
+    0.62,
+    0.9,
+    1.06,
+    1.98,
+    3.24,
+    3.62,
+    3.85
+   ],
+   "end": 4.55
+  },
+  "ex:567b87e3": {
+   "yo": "Mo lọ kí àbúrò bàbá obìnrin mi lánàá.",
+   "en": "I went to greet my father's younger sister yesterday.",
+   "audio": "audio/ex-567b87e3-e0b4-4f8f-812a-db58927430a6.mp3",
+   "at": [
+    0.01,
+    0.25,
+    0.44,
+    0.65,
+    1.53,
+    2.05,
+    2.46,
+    2.7
+   ],
+   "end": 3.52
+  },
+  "ex:d708b80d": {
+   "yo": "Mo mọ̀ ọ́n dáadáa.",
+   "en": "I know him/her very well.",
+   "audio": "audio/ex-d708b80d-63c8-475a-ac23-a266232caebf.mp3",
+   "at": [
+    0.09,
+    0.41,
+    0.64,
+    1.17
+   ],
+   "end": 1.64
+  },
+  "ex:3db20d05": {
+   "yo": "Mo ní ajá kékeré kan.",
+   "en": "I have a little dog.",
+   "audio": "audio/ex-3db20d05-be26-41a8-a241-265108d64b3e.mp3",
+   "at": [
+    0.01,
+    0.18,
+    0.48,
+    0.93,
+    1.4
+   ],
+   "end": 1.64
+  },
+  "ex:763eacc0": {
+   "yo": "Yàrá mi tóbi.",
+   "en": "My room is big.",
+   "audio": "audio/ex-763eacc0-6849-45c7-8b39-b5ac6ad3d3b7.mp3",
+   "at": [
+    0.01,
+    0.46,
+    0.66
+   ],
+   "end": 1.03
+  },
+  "ex:a30541f7": {
+   "yo": "Ẹ̀gbọ́n bàbá obìnrin mi ń gbé ní Èkó.",
+   "en": "My father's older sister lives in Lagos.",
+   "audio": "audio/ex-a30541f7-11da-48d5-873a-7e0f7ff29e30.mp3",
+   "at": [
+    0.01,
+    0.49,
+    0.85,
+    1.25,
+    1.33,
+    1.49,
+    1.71,
+    1.93
+   ],
+   "end": 2.48
+  },
+  "ex:fdc5ba52": {
+   "yo": "Tí o bá ṣiṣẹ́ takuntakun, wàá ṣàṣeyọrí.",
+   "en": "If you work hard, you will succeed.",
+   "audio": "audio/ex-fdc5ba52-19be-4bbd-a979-6d1792d017b9.mp3",
+   "at": [
+    0.18,
+    0.71,
+    0.93,
+    1.12,
+    1.6,
+    2.82,
+    3.33
+   ],
+   "end": 4.53
+  },
+  "ex:5ff0c182": {
+   "yo": "Mo máa parí iṣẹ́ mi lálẹ́ yìí.",
+   "en": "I will finish my work tonight.",
+   "audio": "audio/ex-5ff0c182-1182-44c5-8970-a38b7304a27b.mp3",
+   "at": [
+    0.06,
+    0.33,
+    0.91,
+    1.41,
+    1.91,
+    2.04,
+    2.49
+   ],
+   "end": 2.79
+  },
+  "ex:33997675": {
+   "yo": "Òtítọ́ náà yóò hàn ní ọjọ́ kan.",
+   "en": "The truth will come out one day.",
+   "audio": "audio/ex-33997675-f542-4d89-a565-5ba60b3ec66a.mp3",
+   "at": [
+    0.05,
+    0.69,
+    1.01,
+    1.41,
+    1.55,
+    1.88,
+    2.22
+   ],
+   "end": 2.46
+  },
+  "ex:08a5ef78": {
+   "yo": "Má sunkún, ohun gbogbo máa dára.",
+   "en": "Don’t cry, everything will be fine.",
+   "audio": "audio/ex-08a5ef78-5697-427f-81e5-927827f99a53.mp3",
+   "at": [
+    0.09,
+    0.42,
+    1.17,
+    1.53,
+    1.88,
+    2.13
+   ],
+   "end": 2.47
+  },
+  "ex:ba8f1712": {
+   "yo": "A gbọ́dọ̀ máa tọ́jú irun wa.",
+   "en": "We need to take care of our hair.",
+   "audio": "audio/ex-ba8f1712-95e0-4521-b35a-5044c9611d02.mp3",
+   "at": [
+    0.09,
+    0.24,
+    0.65,
+    0.88,
+    1.51,
+    1.77
+   ],
+   "end": 1.89
+  }
+ },
+ "both": [
+  {
+   "en": "He stole yams.",
+   "words": [
+    {
+     "yo": "Ó",
+     "en": "he"
+    },
+    {
+     "yo": "jí",
+     "en": "steal"
+    },
+    {
+     "yo": "iṣu",
+     "en": "yam"
+    }
+   ]
+  },
+  {
+   "en": "You haven’t let Tortoise go yet?",
+   "words": [
+    {
+     "yo": "Ẹ",
+     "en": "you"
+    },
+    {
+     "yo": "ò",
+     "en": "not"
+    },
+    {
+     "yo": "tíì",
+     "en": "yet"
+    },
+    {
+     "yo": "tú",
+     "en": "untie"
+    },
+    {
+     "yo": "Ìjàpá",
+     "en": "Tortoise"
+    },
+    {
+     "yo": "sílẹ̀",
+     "en": "down"
+    }
+   ]
+  }
+ ],
+ "act": [
+  {
+   "en": "Mummy has prepared dinner.",
+   "words": [
+    {
+     "yo": "Màmá",
+     "en": "Mummy"
+    },
+    {
+     "yo": "ti",
+     "en": "done"
+    },
+    {
+     "yo": "pèsè",
+     "en": "prepare"
+    },
+    {
+     "yo": "oúnjẹ",
+     "en": "food"
+    },
+    {
+     "yo": "alẹ́",
+     "en": "evening"
+    }
+   ],
+   "say": "ex:63c7eb11",
+   "light": [
+    1
+   ],
+   "yes": "The cooking is done, so you can sit down.",
+   "tiles": [
+    [
+     "sit",
+     "You sit down at the table"
+    ],
+    [
+     "door",
+     "You wait at the kitchen door",
+     "You would wait there while she was still cooking."
+    ],
+    [
+     "dress",
+     "You put on your shoes",
+     "Nobody has said that you are going out."
+    ]
+   ]
+  },
+  {
+   "en": "My mother is cooking rice for us.",
+   "words": [
+    {
+     "yo": "Ìyá",
+     "en": "mother"
+    },
+    {
+     "yo": "mi",
+     "en": "my"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "dáná",
+     "en": "cook"
+    },
+    {
+     "yo": "ìrẹsì",
+     "en": "rice"
+    },
+    {
+     "yo": "fún",
+     "en": "for"
+    },
+    {
+     "yo": "wa",
+     "en": "us"
+    }
+   ],
+   "say": "ex:d81ce32f",
+   "light": [
+    2
+   ],
+   "yes": "The cooking has begun and is not over, so you wait.",
+   "tiles": [
+    [
+     "door",
+     "You wait at the kitchen door"
+    ],
+    [
+     "eat",
+     "You eat from a full plate",
+     "There is nothing to eat yet. She is still cooking."
+    ],
+    [
+     "wash",
+     "You wash the plates",
+     "Nobody has eaten yet, so the plates are clean."
+    ]
+   ]
+  },
+  {
+   "en": "Father is talking on the phone.",
+   "words": [
+    {
+     "yo": "Bàbá",
+     "en": "Father"
+    },
+    {
+     "yo": "ń",
+     "en": "-ing"
+    },
+    {
+     "yo": "sọ̀rọ̀",
+     "en": "talk"
+    },
+    {
+     "yo": "lórí",
+     "en": "on"
+    },
+    {
+     "yo": "fóònù",
+     "en": "phone"
+    }
+   ],
+   "say": "ex:cc0a18a6",
+   "light": [
+    1
+   ],
+   "yes": "He is in the middle of it, so you are quiet.",
+   "tiles": [
+    [
+     "hush",
+     "You put a finger to your lips"
+    ],
+    [
+     "shout",
+     "You shout for him",
+     "He would not hear the person on the phone."
+    ],
+    [
+     "shoesTo",
+     "You hand him his shoes",
+     "He is not going anywhere. He is still talking."
+    ]
+   ]
+  },
+  {
+   "en": "I will go to the market tomorrow.",
+   "words": [
+    {
+     "yo": "Màá",
+     "en": "I will"
+    },
+    {
+     "yo": "lọ",
+     "en": "go"
+    },
+    {
+     "yo": "sí",
+     "en": "to"
+    },
+    {
+     "yo": "ọjà",
+     "en": "market"
+    },
+    {
+     "yo": "lọ́la",
+     "en": "tomorrow"
+    }
+   ],
+   "say": "ex:463df2e7",
+   "light": [
+    0
+   ],
+   "yes": "The market is still to come, so there is time for a list.",
+   "tiles": [
+    [
+     "write",
+     "You write a list"
+    ],
+    [
+     "unpack",
+     "You unpack a full bag",
+     "Nobody has bought anything yet. The market is tomorrow."
+    ],
+    [
+     "carry",
+     "You carry the shopping in",
+     "There is no shopping yet. The market is tomorrow."
+    ]
+   ]
+  },
+  {
+   "en": "The water is hot now.",
+   "words": [
+    {
+     "yo": "omi",
+     "en": "water"
+    },
+    {
+     "yo": "náà",
+     "en": "the"
+    },
+    {
+     "yo": "ti",
+     "en": "done"
+    },
+    {
+     "yo": "gbóná",
+     "en": "be hot"
+    }
+   ],
+   "say": "ex:fd59f124",
+   "light": [
+    2
+   ],
+   "yes": "It has become hot, so you can wash.",
+   "tiles": [
+    [
+     "bathe",
+     "You take the bucket and go to wash"
+    ],
+    [
+     "light",
+     "You light the fire",
+     "The fire has done its work. The water is hot already."
+    ],
+    [
+     "stay",
+     "You wait beside the pot",
+     "You would wait while it was still getting hot."
+    ]
+   ]
+  },
+  {
+   "en": "I have eaten.",
+   "words": [
+    {
+     "yo": "Mo",
+     "en": "I"
+    },
+    {
+     "yo": "ti",
+     "en": "done"
+    },
+    {
+     "yo": "jẹun",
+     "en": "eat"
+    }
+   ],
+   "say": "ex:7c099fec",
+   "light": [
+    1
+   ],
+   "yes": "The eating is done, so you cover the pot.",
+   "tiles": [
+    [
+     "cover",
+     "You put the lid on the pot"
+    ],
+    [
+     "fill",
+     "You fill a plate",
+     "That is for somebody who has not eaten yet."
+    ],
+    [
+     "ladle",
+     "You wait with the ladle",
+     "You would wait for somebody who was still eating."
+    ]
+   ]
+  }
+ ],
+ "moments": {
+  "eaten": [
+   {
+    "t": "I have eaten",
+    "pic": "eaten",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Let Grandma ask",
+      "ms": 1100,
+      "row": {
+       "en": "Have you eaten?",
+       "words": [
+        {
+         "yo": "Ṣé",
+         "en": "question"
+        },
+        {
+         "yo": "o",
+         "en": "you"
+        },
+        {
+         "yo": "ti",
+         "en": "done"
+        },
+        {
+         "yo": "jẹun",
+         "en": "eat"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Say that you have eaten",
+      "ms": 1900,
+      "row": {
+       "en": "I have eaten.",
+       "words": [
+        {
+         "yo": "Mo",
+         "en": "I"
+        },
+        {
+         "yo": "ti",
+         "en": "done"
+        },
+        {
+         "yo": "jẹun",
+         "en": "eat"
+        }
+       ],
+       "say": "ex:7c099fec"
+      }
+     }
+    ]
+   },
+   {
+    "t": "I am eating",
+    "pic": "eating",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Let Grandma ask",
+      "ms": 1100,
+      "row": {
+       "en": "Have you eaten?",
+       "words": [
+        {
+         "yo": "Ṣé",
+         "en": "question"
+        },
+        {
+         "yo": "o",
+         "en": "you"
+        },
+        {
+         "yo": "ti",
+         "en": "done"
+        },
+        {
+         "yo": "jẹun",
+         "en": "eat"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Say that you are eating",
+      "ms": 1700,
+      "row": {
+       "en": "I am eating.",
+       "words": [
+        {
+         "yo": "Mò",
+         "en": "I"
+        },
+        {
+         "yo": "ń",
+         "en": "-ing"
+        },
+        {
+         "yo": "jẹun",
+         "en": "eat"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "t": "Not yet",
+    "pic": "yet",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Let Grandma ask",
+      "ms": 1100,
+      "row": {
+       "en": "Have you eaten?",
+       "words": [
+        {
+         "yo": "Ṣé",
+         "en": "question"
+        },
+        {
+         "yo": "o",
+         "en": "you"
+        },
+        {
+         "yo": "ti",
+         "en": "done"
+        },
+        {
+         "yo": "jẹun",
+         "en": "eat"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Say that you haven’t eaten yet",
+      "ms": 2000,
+      "row": {
+       "en": "I haven’t eaten yet.",
+       "words": [
+        {
+         "yo": "Mi",
+         "en": "I"
+        },
+        {
+         "yo": "ò",
+         "en": "not"
+        },
+        {
+         "yo": "tíì",
+         "en": "yet"
+        },
+        {
+         "yo": "jẹun",
+         "en": "eat"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "night": [
+   {
+    "pic": "night",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Let him in",
+      "ms": 2000,
+      "row": {
+       "en": "Tortoise went to his father-in-law’s farm.",
+       "words": [
+        {
+         "yo": "Ìjàpá",
+         "en": "Tortoise"
+        },
+        {
+         "yo": "lọ",
+         "en": "go"
+        },
+        {
+         "yo": "sí",
+         "en": "to"
+        },
+        {
+         "yo": "oko",
+         "en": "farm"
+        },
+        {
+         "yo": "àna",
+         "en": "father-in-law"
+        },
+        {
+         "yo": "rẹ̀",
+         "en": "his"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Dig up a yam",
+      "ms": 2600,
+      "row": {
+       "en": "He stole yams.",
+       "words": [
+        {
+         "yo": "Ó",
+         "en": "he"
+        },
+        {
+         "yo": "jí",
+         "en": "steal"
+        },
+        {
+         "yo": "iṣu",
+         "en": "yam"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Light the lamp",
+      "ms": 1800,
+      "row": {
+       "en": "We caught the thief.",
+       "words": [
+        {
+         "yo": "A",
+         "en": "we"
+        },
+        {
+         "yo": "mú",
+         "en": "catch"
+        },
+        {
+         "yo": "olè",
+         "en": "thief"
+        },
+        {
+         "yo": "náà",
+         "en": "the"
+        }
+       ],
+       "say": "ex:c75741e1"
+      }
+     }
+    ]
+   }
+  ],
+  "news": [
+   {
+    "t": "New shoes",
+    "pic": "bought",
+    "act": "Put on the new shoes",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "I bought new shoes.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "ra",
+       "en": "buy"
+      },
+      {
+       "yo": "bàtà",
+       "en": "shoe"
+      },
+      {
+       "yo": "tuntun",
+       "en": "new"
+      }
+     ],
+     "say": "ex:821658f5"
+    }
+   },
+   {
+    "t": "A fall",
+    "pic": "fell",
+    "act": "See what happened",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "The child fell on the road.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ṣubú",
+       "en": "fall"
+      },
+      {
+       "yo": "lójú",
+       "en": "on"
+      },
+      {
+       "yo": "ọ̀nà",
+       "en": "road"
+      }
+     ],
+     "say": "ex:b310d1cb"
+    }
+   },
+   {
+    "t": "Father",
+    "pic": "home",
+    "act": "Bring Father home",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "Father came home in the evening.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "Father"
+      },
+      {
+       "yo": "dé",
+       "en": "arrive"
+      },
+      {
+       "yo": "ilé",
+       "en": "home"
+      },
+      {
+       "yo": "ní",
+       "en": "in"
+      },
+      {
+       "yo": "alẹ́",
+       "en": "evening"
+      }
+     ],
+     "say": "ex:e5e8300a"
+    }
+   }
+  ],
+  "morning": [
+   {
+    "pic": "morning",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Let the people come",
+      "ms": 2800,
+      "row": {
+       "en": "They are going to the farm.",
+       "words": [
+        {
+         "yo": "Wọ́n",
+         "en": "they"
+        },
+        {
+         "yo": "ń",
+         "en": "-ing"
+        },
+        {
+         "yo": "lọ",
+         "en": "go"
+        },
+        {
+         "yo": "sóko",
+         "en": "to the farm"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Ask what he did",
+      "ms": 900,
+      "row": {
+       "en": "What did Tortoise do?",
+       "words": [
+        {
+         "yo": "Kí",
+         "en": "what"
+        },
+        {
+         "yo": "ni",
+         "en": "is it"
+        },
+        {
+         "yo": "Ìjàpá",
+         "en": "Tortoise"
+        },
+        {
+         "yo": "ṣe",
+         "en": "do"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Hear the answer",
+      "ms": 900,
+      "row": {
+       "en": "He stole yams.",
+       "words": [
+        {
+         "yo": "Ó",
+         "en": "he"
+        },
+        {
+         "yo": "jí",
+         "en": "steal"
+        },
+        {
+         "yo": "iṣu",
+         "en": "yam"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Hear what she tells Tortoise",
+      "ms": 900,
+      "row": {
+       "en": "Don’t take what is not yours.",
+       "words": [
+        {
+         "yo": "Má",
+         "en": "don’t"
+        },
+        {
+         "yo": "ṣe",
+         "en": "do"
+        },
+        {
+         "yo": "gba",
+         "en": "take"
+        },
+        {
+         "yo": "ohun",
+         "en": "thing"
+        },
+        {
+         "yo": "tí",
+         "en": "that"
+        },
+        {
+         "yo": "kì",
+         "en": "not"
+        },
+        {
+         "yo": "í",
+         "en": ""
+        },
+        {
+         "yo": "ṣe",
+         "en": "is"
+        },
+        {
+         "yo": "tìẹ",
+         "en": "yours"
+        }
+       ],
+       "say": "ex:5b168451"
+      }
+     }
+    ]
+   }
+  ],
+  "busy": [
+   {
+    "t": "In the pot",
+    "pic": "cooks",
+    "act": "Stir the pot",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "My mother is cooking rice for us.",
+     "words": [
+      {
+       "yo": "Ìyá",
+       "en": "mother"
+      },
+      {
+       "yo": "mi",
+       "en": "my"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "dáná",
+       "en": "cook"
+      },
+      {
+       "yo": "ìrẹsì",
+       "en": "rice"
+      },
+      {
+       "yo": "fún",
+       "en": "for"
+      },
+      {
+       "yo": "wa",
+       "en": "us"
+      }
+     ],
+     "say": "ex:d81ce32f"
+    }
+   },
+   {
+    "t": "On the phone",
+    "pic": "phones",
+    "act": "Come in with a question",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "Father is talking on the phone.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "Father"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "sọ̀rọ̀",
+       "en": "talk"
+      },
+      {
+       "yo": "lórí",
+       "en": "on"
+      },
+      {
+       "yo": "fóònù",
+       "en": "phone"
+      }
+     ],
+     "say": "ex:cc0a18a6"
+    }
+   },
+   {
+    "t": "The baby",
+    "pic": "cries",
+    "act": "Put the cup down",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "The baby is crying.",
+     "words": [
+      {
+       "yo": "Ọmọ",
+       "en": "child"
+      },
+      {
+       "yo": "ọwọ́",
+       "en": "hand"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "sunkún",
+       "en": "cry"
+      }
+     ],
+     "say": "ex:9707499d"
+    }
+   },
+   {
+    "t": "I’m coming!",
+    "pic": "calls",
+    "act": "Answer your mother",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "I’m coming!",
+     "words": [
+      {
+       "yo": "Mò",
+       "en": "I"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "bọ̀",
+       "en": "come"
+      }
+     ]
+    }
+   }
+  ],
+  "dog": [
+   {
+    "t": "Tonight",
+    "pic": "barks",
+    "act": "Make the dog bark",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "The dog is barking.",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "dog"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ń",
+       "en": "-ing"
+      },
+      {
+       "yo": "gbó",
+       "en": "bark"
+      }
+     ]
+    }
+   },
+   {
+    "t": "Every night",
+    "pic": "always",
+    "act": "Make the dog bark",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "The dog always barks at night.",
+     "words": [
+      {
+       "yo": "Ajá",
+       "en": "dog"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "máa",
+       "en": "always"
+      },
+      {
+       "yo": "ń",
+       "en": ""
+      },
+      {
+       "yo": "gbó",
+       "en": "bark"
+      },
+      {
+       "yo": "ní",
+       "en": "in"
+      },
+      {
+       "yo": "alẹ́",
+       "en": "night"
+      }
+     ],
+     "say": "ex:a8d2c7a3"
+    }
+   }
+  ],
+  "noon": [
+   {
+    "pic": "noon",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Hear a promise",
+      "ms": 1600,
+      "row": {
+       "en": "I will plant yams tomorrow.",
+       "words": [
+        {
+         "yo": "Màá",
+         "en": "I will"
+        },
+        {
+         "yo": "gbin",
+         "en": "plant"
+        },
+        {
+         "yo": "iṣu",
+         "en": "yam"
+        },
+        {
+         "yo": "lọ́la",
+         "en": "tomorrow"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Hear another promise",
+      "ms": 1800,
+      "row": {
+       "en": "I won’t steal yams any more.",
+       "words": [
+        {
+         "yo": "Mi",
+         "en": "I"
+        },
+        {
+         "yo": "ò",
+         "en": "not"
+        },
+        {
+         "yo": "ní",
+         "en": "will"
+        },
+        {
+         "yo": "jí",
+         "en": "steal"
+        },
+        {
+         "yo": "iṣu",
+         "en": "yam"
+        },
+        {
+         "yo": "mọ́",
+         "en": "any more"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "count": [
+   {
+    "t": "The market",
+    "pic": "list",
+    "act": "Open the list",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "I will go to the market tomorrow.",
+     "words": [
+      {
+       "yo": "Màá",
+       "en": "I will"
+      },
+      {
+       "yo": "lọ",
+       "en": "go"
+      },
+      {
+       "yo": "sí",
+       "en": "to"
+      },
+      {
+       "yo": "ọjà",
+       "en": "market"
+      },
+      {
+       "yo": "lọ́la",
+       "en": "tomorrow"
+      }
+     ],
+     "say": "ex:463df2e7"
+    }
+   },
+   {
+    "t": "Goodbye",
+    "pic": "calendar",
+    "act": "Mark the day",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "Goodbye, mother, I will see you tomorrow.",
+     "words": [
+      {
+       "yo": "Ó",
+       "en": "good"
+      },
+      {
+       "yo": "dàbọ̀",
+       "en": "bye"
+      },
+      {
+       "yo": "màmá",
+       "en": "mother"
+      },
+      {
+       "yo": "màá",
+       "en": "I will"
+      },
+      {
+       "yo": "rí",
+       "en": "see"
+      },
+      {
+       "yo": "yín",
+       "en": "you"
+      },
+      {
+       "yo": "lọ́la",
+       "en": "tomorrow"
+      }
+     ],
+     "say": "ex:b4ee2e3c"
+    }
+   },
+   {
+    "t": "Father",
+    "pic": "window",
+    "act": "Tell the children",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "Your father won’t be long.",
+     "words": [
+      {
+       "yo": "Bàbá",
+       "en": "father"
+      },
+      {
+       "yo": "yín",
+       "en": "your"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "ní",
+       "en": "will"
+      },
+      {
+       "yo": "pẹ́",
+       "en": "be late"
+      },
+      {
+       "yo": "dé",
+       "en": "arrive"
+      },
+      {
+       "yo": "o",
+       "en": ""
+      }
+     ]
+    }
+   }
+  ],
+  "drink": [
+   {
+    "pic": "pour",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Pour up to the line",
+      "ms": 1900,
+      "row": {
+       "en": "That’s enough.",
+       "words": [
+        {
+         "yo": "ó",
+         "en": "it"
+        },
+        {
+         "yo": "tó",
+         "en": "is enough"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Go on pouring",
+      "ms": 1900,
+      "row": {
+       "en": "It was enough already!",
+       "words": [
+        {
+         "yo": "ó",
+         "en": "it"
+        },
+        {
+         "yo": "ti",
+         "en": "already"
+        },
+        {
+         "yo": "tó",
+         "en": "is enough"
+        }
+       ],
+       "say": "kit:o_ti_to_enough"
+      }
+     }
+    ]
+   }
+  ],
+  "evening": [
+   {
+    "pic": "evening",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Let the sun go down",
+      "ms": 2400,
+      "row": {
+       "en": "The sun has set.",
+       "words": [
+        {
+         "yo": "Oòrùn",
+         "en": "sun"
+        },
+        {
+         "yo": "ti",
+         "en": "done"
+        },
+        {
+         "yo": "bọ̀",
+         "en": "go in"
+        }
+       ],
+       "say": "ex:734fb10b"
+      }
+     },
+     {
+      "act": "Let the people come back",
+      "ms": 2800,
+      "row": {
+       "en": "They are coming back from the farm.",
+       "words": [
+        {
+         "yo": "Wọ́n",
+         "en": "they"
+        },
+        {
+         "yo": "ń",
+         "en": "-ing"
+        },
+        {
+         "yo": "bọ̀",
+         "en": "come"
+        },
+        {
+         "yo": "láti",
+         "en": "from"
+        },
+        {
+         "yo": "oko",
+         "en": "farm"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Hear what they ask the old man",
+      "ms": 900,
+      "row": {
+       "en": "You haven’t let Tortoise go yet?",
+       "words": [
+        {
+         "yo": "Ẹ",
+         "en": "you"
+        },
+        {
+         "yo": "ò",
+         "en": "not"
+        },
+        {
+         "yo": "tíì",
+         "en": "yet"
+        },
+        {
+         "yo": "tú",
+         "en": "untie"
+        },
+        {
+         "yo": "Ìjàpá",
+         "en": "Tortoise"
+        },
+        {
+         "yo": "sílẹ̀",
+         "en": "down"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Hear all of them",
+      "ms": 900,
+      "row": {
+       "en": "That’s enough!",
+       "words": [
+        {
+         "yo": "ó",
+         "en": "it"
+        },
+        {
+         "yo": "ti",
+         "en": "already"
+        },
+        {
+         "yo": "tó",
+         "en": "is enough"
+        }
+       ],
+       "say": "kit:o_ti_to_enough"
+      }
+     }
+    ]
+   }
+  ],
+  "waiting": [
+   {
+    "t": "The market",
+    "pic": "sellers",
+    "act": "Sit down",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "The market sellers haven’t come yet.",
+     "words": [
+      {
+       "yo": "Àwọn",
+       "en": "the"
+      },
+      {
+       "yo": "ọlọ́jà",
+       "en": "sellers"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "tíì",
+       "en": "yet"
+      },
+      {
+       "yo": "dé",
+       "en": "arrive"
+      }
+     ]
+    }
+   },
+   {
+    "t": "The bath",
+    "pic": "unwashed",
+    "act": "Show him the way",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "I haven’t washed since this morning.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "ò",
+       "en": "not"
+      },
+      {
+       "yo": "tíì",
+       "en": "yet"
+      },
+      {
+       "yo": "wẹ̀",
+       "en": "wash"
+      },
+      {
+       "yo": "láti",
+       "en": "from"
+      },
+      {
+       "yo": "àárọ̀",
+       "en": "morning"
+      }
+     ]
+    }
+   }
+  ],
+  "ready": [
+   {
+    "t": "Dinner",
+    "pic": "dinner",
+    "act": "Put the food on the table",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "Mummy has prepared dinner.",
+     "words": [
+      {
+       "yo": "Màmá",
+       "en": "Mummy"
+      },
+      {
+       "yo": "ti",
+       "en": "done"
+      },
+      {
+       "yo": "pèsè",
+       "en": "prepare"
+      },
+      {
+       "yo": "oúnjẹ",
+       "en": "food"
+      },
+      {
+       "yo": "alẹ́",
+       "en": "evening"
+      }
+     ],
+     "say": "ex:63c7eb11"
+    }
+   },
+   {
+    "t": "Hot water",
+    "pic": "hot",
+    "act": "Go and wash",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "The water is hot now.",
+     "words": [
+      {
+       "yo": "omi",
+       "en": "water"
+      },
+      {
+       "yo": "náà",
+       "en": "the"
+      },
+      {
+       "yo": "ti",
+       "en": "done"
+      },
+      {
+       "yo": "gbóná",
+       "en": "be hot"
+      }
+     ],
+     "say": "ex:fd59f124"
+    }
+   },
+   {
+    "t": "I heard you",
+    "pic": "heard",
+    "act": "Cover your ears",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "I have heard you.",
+     "words": [
+      {
+       "yo": "Mo",
+       "en": "I"
+      },
+      {
+       "yo": "ti",
+       "en": "done"
+      },
+      {
+       "yo": "gbọ́",
+       "en": "hear"
+      },
+      {
+       "yo": "ẹ",
+       "en": "you"
+      }
+     ]
+    }
+   }
+  ],
+  "dark": [
+   {
+    "pic": "dark",
+    "undo": "Touch it to see it again",
+    "beats": [
+     {
+      "act": "Hold the light to Tortoise",
+      "ms": 1500,
+      "row": {
+       "en": "The way there belongs to Tortoise.",
+       "words": [
+        {
+         "yo": "Àlọ",
+         "en": "way there"
+        },
+        {
+         "yo": "ti",
+         "en": "of"
+        },
+        {
+         "yo": "alábaun",
+         "en": "Tortoise"
+        }
+       ]
+      }
+     },
+     {
+      "act": "Hold the light to his father-in-law",
+      "ms": 1700,
+      "row": {
+       "en": "The way back belongs to his father-in-law.",
+       "words": [
+        {
+         "yo": "àbọ̀",
+         "en": "way back"
+        },
+        {
+         "yo": "ti",
+         "en": "of"
+        },
+        {
+         "yo": "àna-a",
+         "en": "father-in-law"
+        },
+        {
+         "yo": "rẹ̀",
+         "en": "his"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "moon": [
+   {
+    "pic": "moon",
+    "act": "Let the dog howl",
+    "undo": "Touch it to see it again",
+    "row": {
+     "en": "A dog’s howling never kills the moon.",
+     "words": [
+      {
+       "yo": "Òkìkí",
+       "en": "noise"
+      },
+      {
+       "yo": "ajá",
+       "en": "dog"
+      },
+      {
+       "yo": "kì",
+       "en": "not"
+      },
+      {
+       "yo": "í",
+       "en": "ever"
+      },
+      {
+       "yo": "pa",
+       "en": "kill"
+      },
+      {
+       "yo": "oṣù",
+       "en": "moon"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

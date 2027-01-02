@@ -1,0 +1,35 @@
+// The grown-ups of this page, painted with the brush, the heads and the clothes of ../thank-you/ and ../family-words/kin.js, in the way of ../when/people.js. Their arms are painted apart
+// from their bodies, so that a hand can point, carry or be held. Everybody looks to the left unless they are flipped; y is the ground.
+import { person } from '../looks/acts.js';
+import { shape } from '../looks/props.js';
+const CAP = (col) => { const H = S([[-66, -146, 1], [-70, -196], [-34, -222], [30, -230], [80, -214], [90, -170], [76, -128, 1], [40, -152], [-20, -158]]); paint(H, col, { dir: 10 }); inside(H, () => { for (let i = 0; i < 9; i++) dab(-60 + i * 18, -178 - (i % 2) * 18, 5, 5, T.yellow); }); line(H, T.black, 3.4, { closed: 1, t0: .7, t1: .7 }); };
+const manHead = (o, k) => { face34({ skin: k, jaw: o.old ? 7 : 3, cheek: o.old ? 3 : 1, nose: 3, mouth: 2, smile: 4, lid: 3, browW: 7, fold: o.old ? 2.4 : .8, look: -4, old: o.old ? 1 : 0, ...(o.old ? { browcol: T.grey } : {}), ...o.face }); if (o.hat) CAP(o.hat); else crop34({ h: 0 }); if (o.beard) beard34(o.old ? T.grey : mix(T.black, k[1], .2)); };
+const BODY = {
+  man(o) { const k = SK[o.skin], c = o.c; shoe(-44, 0, 0); shoe(44, -2, 4); trousers(0, -326, o.legs);
+    if (o.trim) wear('-34,-556 -66,-540 -88,-486 -96,-300 -100,-206! 0,-192 104,-206! 100,-300 92,-486 72,-542 34,-558', c, { sh: '26,-566! 20,-460 40,-330 24,-180! 160,-180! 160,-566!', folds: ['-58,-350 -62,-230', '40,-330 44,-220'] });
+    else wear('-34,-556 -64,-540 -84,-486! -70,-310! 0,-300 74,-310! 88,-486 70,-542 34,-558', c, { sh: '26,-566! 20,-460 36,-380 24,-290! 140,-290! 140,-566!', folds: ['-48,-350 -18,-360', '44,-360 38,-330'] });
+    if (o.trim) { line([[-36, -552], [-26, -500], [-4, -470], [22, -500], [36, -554]], o.trim, 8, { even: 1 }); line([[-4, -470], [-3, -390]], o.trim, 7, { even: 1 }); } else for (let i = 0; i < 5; i++) dab(-4, -520 + i * 42, 4, 4, T.white);
+    neck(0, -556, k); at(-2, -566, .57, -2, () => manHead(o, k)); },
+  /** he sits on a stool of his own; the seat is at -196 */
+  sit(o) { const k = SK[o.skin], c = o.c, w = '#8a5a34', d = o.legs; for (const a of [-50, 62]) { paint(rect(a, -184, 16, 184, 0), w, { dir: 88 }); line(rect(a, -184, 16, 184, 1), T.black, 2.6, { closed: 1 }); } const Z = [[-72, -206, 1], [92, -208, 1], [90, -182, 1], [-70, -180, 1]]; paint(Z, lt(w, .15), { dir: 2 }); line(Z, T.black, 3, { closed: 1 });
+    shoe(-92, 0, 0); shoe(-40, -2, 3); wear(along([[24, -232], [-30, -232], [-46, -120], [-44, -26]], [92, 84, 62, 48]), dk(d, .2)); wear(along([[14, -226], [-76, -228], [-98, -120], [-96, -24]], [92, 86, 62, 48]), d, { sh: [[-84, -260, 1], [-80, -20, 1], [40, -20, 1], [60, -260, 1]] });
+    wear('-26,-466 -52,-450 -68,-400 -66,-200! 10,-186 80,-198! 86,-400 64,-452 36,-468', c, { sh: '30,-476! 24,-380 44,-300 34,-180! 140,-180! 140,-476!', folds: ['-46,-230 -20,-242 6,-236', '40,-250 36,-220'] });
+    if (o.trim) { line([[-26, -462], [4, -436], [36, -464]], o.trim, 7, { even: 1 }); line([[4, -436], [4, -380]], o.trim, 6, { even: 1 }); }
+    neck(4, -466, k); at(2, -474, .56, -3, () => manHead(o, k)); },
+  woman(o) { const k = SK[o.skin], c = o.c; slipper(-34, 0, 0, k, T.yellow); slipper(50, -2, 5, k, T.yellow); limb('-46,-80! -46,-30 -28,-20! -14,-22! -12,-80!', k); limb('26,-80! 32,-26 50,-22! 62,-26! 62,-80!', k);
+    wear('-56,-330! -74,-200 -70,-52! 6,-42 86,-56! 94,-200 78,-330!', o.skirt, { print: print(o.prints ?? 'keys', 1.6, 8), sh: '28,-340! 24,-200 38,-30! 140,-30! 140,-340!', mul: '#a39c98' });
+    wear('-30,-508 -58,-492 -78,-440 -66,-318! 4,-306 84,-318! 90,-440 68,-494 34,-510', c, { sh: '30,-516! 22,-420 40,-350 26,-296! 140,-296! 140,-516!' });
+    neck(2, -506, k); at(-2, -514, .56, -4, () => { face34({ skin: k, jaw: -2, cheek: 5, nose: 1, mouth: 3, smile: 6, lid: 3, look: -5, fold: o.old ? 2.2 : .6, old: o.old ? 1 : 0, ...(o.old ? { browcol: T.grey } : {}), ...o.face }); tie34(o.tie, { kr: -24, print: () => { for (let i = 0; i < 24; i++) dab(rr(-60, 90), rr(-220, -130), 4, 4, o.dots ?? T.yellow); } }); }); earring(38, -554); }
+};
+const AT = { man: [[-60, -512], [72, -516], 112], sit: [[-50, -428], [66, -424], 96], woman: [[-50, -464], [70, -468], 100] }; // the two shoulders, and how long half an arm is
+const WHO = {
+  aunt: ['woman', { skin: 'deep', c: '#5f9a6a', skirt: '#e2b23a', prints: 'wheels', tie: T.yellow, dots: T.green }], uncle: ['man', { skin: 'warm', c: '#7fb0cc', legs: '#2c3f5c', beard: 1 }], uncleSits: ['sit', { skin: 'warm', c: '#7fb0cc', legs: '#2c3f5c', beard: 1 }],
+  man: ['man', { skin: 'dark', c: '#b9643f', legs: '#5a4a3a', hat: T.blue, old: 1 }], king: ['man', { skin: 'red', c: T.white, trim: '#c9a45c', legs: '#e6dcc0', old: 1, beard: 1 }]
+};
+const MOOD = { '': {}, _oh: { teeth: 1, mouthy: 4, smile: 1, browA: -4 }, _glad: { smile: 11, teeth: 1 }, _firm: { smile: -5, lid: 4 }, _sad: { smile: -6, lid: 5, browA: -6, fold: 2 }, _brave: { smile: 7, lid: 5, browA: -6, fold: 2 } };
+for (const [n, [b, o]] of Object.entries(WHO)) for (const [mood, f] of Object.entries(MOOD)) { const id = 'w_' + n + mood; ALL[id] = () => BODY[b]({ ...o, face: { ...o.face, ...f } }); ROOM[id] = b === 'man' ? [-150, 150, 800] : b === 'sit' ? [-170, 150, 710] : [-150, 150, 750]; }
+const reachTo = ([sx, sy], [hx, hy], len, bend) => { let dx = hx - sx, dy = hy - sy, d = Math.hypot(dx, dy) || 1; const m = Math.min(d, len * 1.98); dx *= m / d; dy *= m / d; const h = Math.sqrt(Math.max(0, len * len - m * m / 4)) * bend, e = [sx + dx / 2 - dy / m * h, sy + dy / 2 + dx / m * h], w = [sx + dx, sy + dy], a = Math.atan2(w[1] - e[1], w[0] - e[0]); return { e, w, a }; };
+const arm = (s, r, k, c, pose) => { reseed(12); limb(along([s, r.e, r.w], [34, 30, 23]), k); hand(r.w[0], r.w[1], r.a * 180 / Math.PI - 90, .92, k, pose); sleeve([[s[0] - Math.sign(s[0]) * 8, s[1] - 18], [s[0] + (r.e[0] - s[0]) * .68, s[1] + (r.e[1] - s[1]) * .68]], [48, 46], c); };
+/** somebody with a far and a near hand, given in the units of the body (the head is at about -640). It answers where the two hands are on the canvas */
+export const fig = (who, x, y, z, { flip = 0, far, near, farBend = far ? -1 : 1, nearBend = -1, farPose = 'hang', nearPose = 'hang', hop = 0, front = 0, mood = '', held } = {}) => { const [b, o] = WHO[who], [fs, ns, len] = AT[b], k = SK[o.skin], F = reachTo(fs, far ?? [fs[0] - 20, fs[1] + len * 1.92], len, farBend), N = reachTo(ns, near ?? [ns[0] + 18, ns[1] + len * 1.92], len, nearBend), m = person('w_' + who + mood, z), Y = y - hop * 7, sx = flip ? -1 : 1, tip = (r) => [x + sx * (r.w[0] + Math.cos(r.a) * 24) * z, Y + (r.w[1] + Math.sin(r.a) * 24) * z];
+  const draw = (fn) => { g.save(); g.translate(x, Y); g.scale(sx * z, z); fn(); g.restore(); }; if (!front) draw(() => arm(fs, F, k, o.c, farPose)); g.save(); g.translate(x, Y); g.scale(sx, 1); g.drawImage(m.c, m.l, -m.t, m.w, m.h); g.restore(); if (front) draw(() => arm(fs, F, k, o.c, farPose)); held?.(tip(F), tip(N)); draw(() => arm(ns, N, k, o.c, nearPose)); return { far: tip(F), near: tip(N) }; };
